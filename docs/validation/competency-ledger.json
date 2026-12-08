@@ -65,8 +65,13 @@
       "title": "What value was originally reported and what was later revised?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-03, TMP-02  \n**Verification:** Q, N\n\n- Fixture: 2024 GDP estimate 100 published 2025-02-01, revised to 102 on 2025-04-01 for same reference period.\n- Expected: Original 100, revised 102, revision link and dates; as known in March: 100.\n- Negative case / prohibited behaviour: Treat revision as real GDP growth from 100 to 102.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Local snapshot and revision values; publication-specific availability and economic observation identity still outstanding.",
+      "batch5": {
+        "test": "test_cq04_revision_values",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-05",
@@ -130,8 +135,13 @@
       "title": "Which assumptions are needed for a particular theorem?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-02, SCI-05  \n**Verification:** Q, N\n\n- Fixture: Theorem T depends on A1 and A2; proof P establishes T; model also assumes A3.\n- Expected: Return A1, A2 and P as recorded dependencies; A3 is not a recorded theorem dependency.\n- Negative case / prohibited behaviour: Infer T unconditionally or infer all model assumptions are necessary.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Result-specific recorded necessary conditions; proof artefact and formal non-entailment outstanding.",
+      "batch5": {
+        "test": "test_cq09_result_specific_conditions",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-10",
@@ -143,8 +153,13 @@
       "title": "Who introduced a model and where was it published?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-07, PRV-02  \n**Verification:** Q, N\n\n- Fixture: P published 2001; authors A and B; contribution C attributes introduction of M to A; B has another contribution.\n- Expected: Return P, 2001, both authors and recorded introduction attribution to A.\n- Negative case / prohibited behaviour: Infer every coauthor originated every idea.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Publication date and separate attribution/coauthorship; other contribution and formal non-entailment outstanding.",
+      "batch5": {
+        "test": "test_cq10_contribution_not_coauthorship",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-11",
@@ -250,8 +265,13 @@
       "title": "Does a published assumption become an observed fact?",
       "original_contract": "**Category:** Science  \n**Requirements:** EPI-01, TMP-05  \n**Verification:** Q, N\n\n- Fixture: A is a model assumption stated in publication P dated 2001.\n- Expected: A remains an assumption; 2001 is publication metadata.\n- Negative case / prohibited behaviour: Infer A is observed or economically valid from 2001.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Explicit role and date retrieval; complete provenance fixture and formal non-entailment outstanding.",
+      "batch5": {
+        "test": "test_cq18_publication_does_not_change_role",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-19",
@@ -434,8 +454,13 @@
       "title": "Can the mathematical structure of a model be reconstructed?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-02, MAT-01  \n**Verification:** Q, N\n\n- Fixture: S has assumptions A, equation E, variables x and y, parameter k and method U.\n- Expected: Retrieve each with its relationship to S.\n- Negative case / prohibited behaviour: Treat parameter k as an observed value.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Linked mathematical expression and symbol; full equation/parameter/method reconstruction outstanding.",
+      "batch5": {
+        "test": "test_cq30_math_component",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-31",
@@ -472,8 +497,13 @@
       "title": "Can intended application and model limitations be retrieved together?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-04, CTX-03  \n**Verification:** Q, N\n\n- Fixture: M intended for problem P under condition C; documented limitation L.\n- Expected: Return P, C and L.\n- Negative case / prohibited behaviour: Claim universal applicability.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Application specification and limitation role; intended problem, conditions and formal non-entailment outstanding.",
+      "batch5": {
+        "test": "test_cq33_limitation_and_application",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-34",
@@ -522,8 +552,13 @@
       "title": "What is the context of an empirical estimate?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-08, EPI-02  \n**Verification:** Q, N\n\n- Fixture: Study S estimates effect 0.2 with interval [0.1,0.3], dataset D, method M and identification condition C.\n- Expected: Return estimate, interval, D, M, C.\n- Negative case / prohibited behaviour: Treat estimate as exact universal theorem.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Point estimate, dataset, method and target; interval and identification assumptions outstanding.",
+      "batch5": {
+        "test": "test_cq37_estimate_context",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-38",
@@ -643,8 +678,13 @@
       "title": "Can uncertainty types be kept separate?",
       "original_contract": "**Category:** Evidence  \n**Requirements:** EPI-02  , PRV-05\n**Verification:** Q, N\n\n- Fixture: Extraction confidence 0.98; statistical confidence interval [0.1,0.3]; source reliability unknown.\n- Expected: Return distinct values and unknown reliability.\n- Negative case / prohibited behaviour: Interpret 0.98 as probability claim is true.\n- Remediation acceptance case: Quantitative assessments carry assessor, method, target and scale; no aggregation of incomparable scales.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Typed targets and missing numeric reliability; confidence interval, explicit unknown state and cross-scale aggregation policy outstanding.",
+      "batch5": {
+        "test": "test_cq46_separate_assessments",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-47",
@@ -716,12 +756,17 @@
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-01  \n**Verification:** R\n\n- Fixture: Fixture contains qualified assertion, literal, resource, multiple sources and dates.\n- Expected: RDF parse and graph-isomorphic round trip preserves all semantics represented in triples.\n- Negative case / prohibited behaviour: Require a nonstandard fourth RDF triple position.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "N-Triples and RDF/XML graph isomorphism with lexical integer preservation; Turtle lexical fidelity defect outstanding.",
+      "remaining": "Verified Turtle export via N-Triples subset for five adversarial lexical forms; general Turtle ingestion, dataset round-trip and integration with future exporters outstanding.",
       "algorithm_cases": [
         "test_cq51_roundtrip"
       ],
       "algorithm_test": "tests/test_competency_batch3.py",
-      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment",
+      "batch5": {
+        "test": "test_cq51_lossless_turtle_export",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-52",
@@ -1145,8 +1190,13 @@
       "title": "Same model name, incompatible specifications?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-01, SCI-02, SCI-03, SEM-03  \n**Verification:** Q, N\n\n- Fixture: S1 and S2 share label; S1 assumes P, S2 omits P; no relaxation evidence.\n- Expected: Distinct specification IDs; no automatic assumption inheritance or relaxation.\n- Negative case / prohibited behaviour: Infer equivalence or relaxation from name or omission.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Explicit graph identity and role isolation; formal non-entailment outstanding.",
+      "batch5": {
+        "test": "test_cq78_equal_labels_do_not_merge",
+        "file": "tests/test_competency_batch5.py",
+        "regime": "Explicit graph and Python; no OWL inference"
+      }
     },
     {
       "id": "CQ-79",
