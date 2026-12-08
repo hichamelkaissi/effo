@@ -1,0 +1,339 @@
+[
+  {
+    "id": "CQ-05",
+    "claim": "Assumption is returned for its own specification only",
+    "fixtures": [
+      "tests/fixtures/science_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?spec ?p WHERE {?r e:scientificRole e:AssumptionRole; e:roleContext ?spec; e:roleContent ?p}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/science/spec1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/p"
+        }
+      ]
+    ],
+    "case_id": "CQ-05-Q01"
+  },
+  {
+    "id": "CQ-19",
+    "claim": "Derived record retains two premises and method",
+    "fixtures": [
+      "tests/fixtures/provenance_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?premise ?method WHERE {p:a3 e:sourceProfile e:Derived; e:hasProvenance/e:derivationActivity ?d. ?d e:inputAssertion ?premise; e:activityMethod ?method}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/a1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/method"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/a2"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/method"
+        }
+      ]
+    ],
+    "case_id": "CQ-19-Q02"
+  },
+  {
+    "id": "CQ-29",
+    "claim": "Family, model, specifications and application remain separate",
+    "fixtures": [
+      "tests/fixtures/science_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?family ?model ?spec ?app WHERE {?model e:memberOfFamily ?family. ?spec e:specifiesModel ?model. OPTIONAL {?app e:usesSpecification ?spec}}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/science/family"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/model"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/spec1"
+        },
+        null
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/science/family"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/model"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/spec2"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/application"
+        }
+      ]
+    ],
+    "case_id": "CQ-29-Q03"
+  },
+  {
+    "id": "CQ-43",
+    "claim": "Source version and literal locator retrieved without invention",
+    "fixtures": [
+      "tests/fixtures/provenance_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?source ?locator WHERE {p:a1 e:hasProvenance ?p. ?p e:sourceVersion ?source; e:sourceLocator ?locator}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/s1"
+        },
+        {
+          "literal": "p. 4"
+        }
+      ]
+    ],
+    "case_id": "CQ-43-Q04"
+  },
+  {
+    "id": "CQ-45",
+    "claim": "Independent assertions and source identities retained",
+    "fixtures": [
+      "tests/fixtures/provenance_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?a ?source WHERE {?a e:assertsContent f:prop; e:reviewStatus e:Approved; e:sourceProfile e:CorpusDerived; e:hasProvenance/e:sourceVersion ?source}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/a1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/s1"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/a2"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/s2"
+        }
+      ]
+    ],
+    "case_id": "CQ-45-Q05"
+  },
+  {
+    "id": "CQ-45",
+    "claim": "Independent assessments preserve assessor and conclusion",
+    "fixtures": [
+      "tests/fixtures/provenance_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?a ?who ?method ?conclusion WHERE {?a e:assessmentTarget p:a1; e:assessor ?who; e:assessmentMethod ?method; e:assessmentConclusion ?conclusion}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/eval1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/reviewer1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/method"
+        },
+        {
+          "iri": "https://w3id.org/effo/Supports"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/eval2"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/reviewer2"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/provenance/method"
+        },
+        {
+          "iri": "https://w3id.org/effo/Challenges"
+        }
+      ]
+    ],
+    "case_id": "CQ-45-Q06"
+  },
+  {
+    "id": "CQ-50",
+    "claim": "Unknown and not applicable temporal states remain distinct",
+    "fixtures": [
+      "tests/fixtures/context_positive.ttl",
+      "tests/fixtures/temporal_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?t ?state WHERE {VALUES ?t {f:time t:atemporal t:year} ?t e:qualificationState ?state}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/time"
+        },
+        {
+          "iri": "https://w3id.org/effo/Unknown"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/atemporal"
+        },
+        {
+          "iri": "https://w3id.org/effo/NotApplicable"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/year"
+        },
+        {
+          "iri": "https://w3id.org/effo/Specified"
+        }
+      ]
+    ],
+    "case_id": "CQ-50-Q07"
+  },
+  {
+    "id": "CQ-71",
+    "claim": "One proposition has two contextual scientific roles",
+    "fixtures": [
+      "tests/fixtures/science_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?role ?context WHERE {?r e:roleContent s:p; e:scientificRole ?role; e:roleContext ?context}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/AssumptionRole"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/spec1"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/HypothesisRole"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/science/study"
+        }
+      ]
+    ],
+    "case_id": "CQ-71-Q08"
+  },
+  {
+    "id": "CQ-76",
+    "claim": "Four temporal axes retrieved separately",
+    "fixtures": [
+      "tests/fixtures/temporal_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?ref ?obs ?pub ?rec WHERE {t:observation e:referencePeriod ?ref; e:observationTime ?obs. t:observationSource e:publicationTime ?pub. t:observationRecord e:recordingTime ?rec}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/year"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/tFeb1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/tMar1"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/temporal/tApr1"
+        }
+      ]
+    ],
+    "case_id": "CQ-76-Q09"
+  },
+  {
+    "id": "CQ-80",
+    "claim": "Bag projection retains two identical evidence rows",
+    "fixtures": [
+      "tests/fixtures/cq80_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "bag",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?conclusion ?source WHERE {?a e:assessmentTarget f:assertion; e:assessmentConclusion ?conclusion; e:hasEvidence/e:evidenceSource ?source}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/Supports"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/source"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/Supports"
+        },
+        {
+          "iri": "https://w3id.org/effo/fixture/source"
+        }
+      ]
+    ],
+    "case_id": "CQ-80-Q10"
+  },
+  {
+    "id": "CQ-80",
+    "claim": "Identity-aware projection retains both assessment identifiers",
+    "fixtures": [
+      "tests/fixtures/cq80_positive.ttl"
+    ],
+    "graph_selection": "Explicit union of listed fixture graphs only",
+    "entailment_regime": "simple RDF retrieval; no OWL inference",
+    "comparison": "set",
+    "query": "PREFIX e: <https://w3id.org/effo/> PREFIX f: <https://w3id.org/effo/fixture/> PREFIX p: <https://w3id.org/effo/fixture/provenance/> PREFIX s: <https://w3id.org/effo/fixture/science/> PREFIX t: <https://w3id.org/effo/fixture/temporal/> SELECT ?a WHERE {?a e:assessmentTarget f:assertion}",
+    "expected": [
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/assessment1"
+        }
+      ],
+      [
+        {
+          "iri": "https://w3id.org/effo/fixture/assessment2"
+        }
+      ]
+    ],
+    "case_id": "CQ-80-Q11"
+  }
+]

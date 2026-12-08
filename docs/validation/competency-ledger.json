@@ -1,0 +1,1120 @@
+{
+  "baseline": "0.2.0-draft",
+  "scope_status": "draft; unchanged",
+  "questions": [
+    {
+      "id": "CQ-01",
+      "profile": "F+L",
+      "requirements": [
+        "FIN-01",
+        "SEM-02",
+        "SEM-06",
+        "SEM-07"
+      ],
+      "title": "Who owes whom under a particular loan?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** SEM-02, SEM-06, FIN-01  , SEM-07\n**Verification:** Q, N\n\n- Fixture: Loan L creates obligation O; A is creditor, B debtor.\n- Expected: O: debtor B, creditor A; L creates O.\n- Negative case / prohibited behaviour: Reverse creditor and debtor or identify loan with obligation.\n- Remediation acceptance case: The loan occurrence and an attributed proposition about it have distinct identifiers; retain participant roles independently of assertion stance.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-02",
+      "profile": "F",
+      "requirements": [
+        "CTX-01",
+        "TMP-01",
+        "TMP-04"
+      ],
+      "title": "What was a bank’s rating on a given date?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-01, CTX-01, TMP-04  \n**Verification:** Q\n\n- Fixture: A has rating AAA during [2024-01-01, 2025-01-01), AA during [2025-01-01, 2026-01-01).\n- Expected: On 2024-12-31: AAA; on 2025-01-01: AA.\n- Negative case / prohibited behaviour: Return both as simultaneously applicable in the same rating context.",
+      "executable_cases": [],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed.",
+      "algorithm_cases": [
+        "CQ-02-boundary-before",
+        "CQ-02-boundary-at-end"
+      ],
+      "algorithm_fixture": "tests/fixtures/temporal_positive.ttl",
+      "algorithm_regime": "Explicit RDF graph; exact civil date comparison; no OWL inference",
+      "algorithm_test": "tests/test_competency.py"
+    },
+    {
+      "id": "CQ-03",
+      "profile": "F",
+      "requirements": [
+        "TMP-02"
+      ],
+      "title": "What rating information was publicly available at that date?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-02  \n**Verification:** Q, N\n\n- Fixture: Rating AA valid from 2025-01-01 but published 2025-01-03; no earlier disclosure recorded.\n- Expected: As of 2025-01-02, AA is not in the publicly available information set; actual rating may be AA.\n- Negative case / prohibited behaviour: Use later publication in an earlier information set.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-04",
+      "profile": "F",
+      "requirements": [
+        "TMP-02",
+        "TMP-03"
+      ],
+      "title": "What value was originally reported and what was later revised?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-03, TMP-02  \n**Verification:** Q, N\n\n- Fixture: 2024 GDP estimate 100 published 2025-02-01, revised to 102 on 2025-04-01 for same reference period.\n- Expected: Original 100, revised 102, revision link and dates; as known in March: 100.\n- Negative case / prohibited behaviour: Treat revision as real GDP growth from 100 to 102.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-05",
+      "profile": "F",
+      "requirements": [
+        "SCI-01",
+        "SCI-02"
+      ],
+      "title": "What assumptions does a particular option-pricing specification impose?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-01, SCI-02  \n**Verification:** Q, N\n\n- Fixture: Model family M has specification S1 with constant volatility and S2 with stochastic volatility.\n- Expected: S1 returns constant volatility; S2 returns stochastic volatility.\n- Negative case / prohibited behaviour: Propagate S1 assumption to every member of M.",
+      "executable_cases": [
+        "CQ-05-Q01"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-06",
+      "profile": "L",
+      "requirements": [
+        "SCI-03"
+      ],
+      "title": "Which models relax constant volatility?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-03  \n**Verification:** Q, N\n\n- Fixture: Specification S2 explicitly relaxes assumption A of S1; S3 merely cites S1.\n- Expected: Return S2 and its relation to A.\n- Negative case / prohibited behaviour: Return S3 based solely on citation.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-07",
+      "profile": "L",
+      "requirements": [
+        "MOD-03",
+        "SCI-03"
+      ],
+      "title": "Under which conditions do two model formulations coincide?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-03, MOD-03  \n**Verification:** Q, N\n\n- Fixture: S2 reduces to S1 under parameter restriction theta=0.\n- Expected: Return conditional equivalence and theta=0.\n- Negative case / prohibited behaviour: Infer unconditional identity or owl:sameAs.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-08",
+      "profile": "L",
+      "requirements": [
+        "SCI-04"
+      ],
+      "title": "What is the intended use of a model and where has it actually been applied?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-04  \n**Verification:** Q, N\n\n- Fixture: M intended for valuation; application X uses M on dataset D; proposed stress test Y has not been performed.\n- Expected: Valuation is an intended use; X is documented; Y is proposed.\n- Negative case / prohibited behaviour: Classify Y as completed or empirically validated.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-09",
+      "profile": "F+L",
+      "requirements": [
+        "SCI-02",
+        "SCI-05"
+      ],
+      "title": "Which assumptions are needed for a particular theorem?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-02, SCI-05  \n**Verification:** Q, N\n\n- Fixture: Theorem T depends on A1 and A2; proof P establishes T; model also assumes A3.\n- Expected: Return A1, A2 and P as recorded dependencies; A3 is not a recorded theorem dependency.\n- Negative case / prohibited behaviour: Infer T unconditionally or infer all model assumptions are necessary.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-10",
+      "profile": "F+L",
+      "requirements": [
+        "PRV-02",
+        "SCI-07"
+      ],
+      "title": "Who introduced a model and where was it published?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-07, PRV-02  \n**Verification:** Q, N\n\n- Fixture: P published 2001; authors A and B; contribution C attributes introduction of M to A; B has another contribution.\n- Expected: Return P, 2001, both authors and recorded introduction attribution to A.\n- Negative case / prohibited behaviour: Infer every coauthor originated every idea.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-11",
+      "profile": "L",
+      "requirements": [
+        "MAT-01",
+        "MAT-02"
+      ],
+      "title": "Do two expressions using the same symbol represent the same quantity?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-01, MAT-02  \n**Verification:** Q, N\n\n- Fixture: r in S1 denotes interest rate; r in S2 denotes return.\n- Expected: Two distinct symbol bindings and meanings.\n- Negative case / prohibited behaviour: Merge quantities based on typography.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-12",
+      "profile": "L",
+      "requirements": [
+        "MAT-03",
+        "MAT-05"
+      ],
+      "title": "Can a monetary amount be added directly to a probability?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-03, MAT-05  \n**Verification:** V, C\n\n- Fixture: Expression adds GBP 100 to probability 0.2.\n- Expected: Invalid ordinary dimensional addition.\n- Negative case / prohibited behaviour: Accept expression because both operands are numeric.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-13",
+      "profile": "F+L",
+      "requirements": [
+        "EPI-03",
+        "PRV-03",
+        "SCI-08"
+      ],
+      "title": "Which studies support or challenge a hypothesis?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** SCI-08, PRV-03, EPI-03  \n**Verification:** Q, N\n\n- Fixture: H supported by finding F1 from P1; challenged by F2 from P2; methods differ.\n- Expected: Return both findings, respective methods and sources.\n- Negative case / prohibited behaviour: Assert H and its negation as accepted facts.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-14",
+      "profile": "L",
+      "requirements": [
+        "EPI-04"
+      ],
+      "title": "Does a correlation establish causation?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** EPI-04  \n**Verification:** N\n\n- Fixture: X associated with Y; Y associated with Z; no causal evidence.\n- Expected: Association only; no causal entailment.\n- Negative case / prohibited behaviour: Infer X causes Y or Z.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-15",
+      "profile": "F+L",
+      "requirements": [
+        "CTX-03",
+        "FIN-05"
+      ],
+      "title": "Does an expired rule still apply today?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** CTX-03, FIN-05  \n**Verification:** Q, N\n\n- Fixture: Rule R valid [2024-01-01, 2025-01-01), query as of 2025-02-01 in its jurisdiction.\n- Expected: R is historical, not effective on query date.\n- Negative case / prohibited behaviour: Assert current applicability from existence of R.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-16",
+      "profile": "F",
+      "requirements": [
+        "SEM-05"
+      ],
+      "title": "Is the absence of a reported liability evidence that it equals zero?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-05  \n**Verification:** Q, N\n\n- Fixture: Entity A has no recorded liability value; B explicitly reports zero.\n- Expected: A unknown; B zero.\n- Negative case / prohibited behaviour: Impute zero to A.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-17",
+      "profile": "F+L",
+      "requirements": [
+        "MOD-01",
+        "MOD-03"
+      ],
+      "title": "Can banking and accounting refer to the same obligation?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-01, MOD-03  \n**Verification:** Q, N\n\n- Fixture: Both modules reference obligation O; accounting records asset and liability classifications from opposite perspectives.\n- Expected: Same obligation IRI; distinct perspective-specific records.\n- Negative case / prohibited behaviour: Merge asset and liability classifications.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-18",
+      "profile": "F",
+      "requirements": [
+        "EPI-01",
+        "TMP-05"
+      ],
+      "title": "Does a published assumption become an observed fact?",
+      "original_contract": "**Category:** Science  \n**Requirements:** EPI-01, TMP-05  \n**Verification:** Q, N\n\n- Fixture: A is a model assumption stated in publication P dated 2001.\n- Expected: A remains an assumption; 2001 is publication metadata.\n- Negative case / prohibited behaviour: Infer A is observed or economically valid from 2001.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-19",
+      "profile": "F",
+      "requirements": [
+        "PRV-04"
+      ],
+      "title": "Can we trace an inferred assertion back to its premises?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** PRV-04  \n**Verification:** Q, N\n\n- Fixture: Inference I derived assertion C from A and B using rule R.\n- Expected: Retrieve A, B, R and derived status.\n- Negative case / prohibited behaviour: Label C as directly reported by source.",
+      "executable_cases": [
+        "CQ-19-Q02"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-20",
+      "profile": "L",
+      "requirements": [
+        "MOD-05"
+      ],
+      "title": "Is an extracted relation part of the approved ontology?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-05  \n**Verification:** Q, N\n\n- Fixture: Candidate predicate P proposed from passage; canonical predicate Q approved.\n- Expected: P candidate; Q approved.\n- Negative case / prohibited behaviour: Promote P automatically.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-21",
+      "profile": "F",
+      "requirements": [
+        "SEM-01",
+        "SEM-02"
+      ],
+      "title": "What kind of thing is each object?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-01, SEM-02  \n**Verification:** Q, N\n\n- Fixture: Bank A, lender role R, loan L, report D are explicitly typed.\n- Expected: Return four distinct categories and their links.\n- Negative case / prohibited behaviour: Identify report with loan.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-22",
+      "profile": "F",
+      "requirements": [
+        "SEM-03"
+      ],
+      "title": "Are identical labels sufficient for identity?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-03  \n**Verification:** Q, N\n\n- Fixture: Two legal entities named Alpha with different verified identifiers.\n- Expected: Two distinct entities.\n- Negative case / prohibited behaviour: Merge on label alone.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-23",
+      "profile": "F",
+      "requirements": [
+        "QA-05",
+        "SEM-03"
+      ],
+      "title": "Can a canonical term be identified and understood?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-03, QA-05  \n**Verification:** V\n\n- Fixture: Term T has stable IRI, label and definition; candidate U lacks definition.\n- Expected: T passes annotation checks; U fails release check.\n- Negative case / prohibited behaviour: Accept U as a released term.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-24",
+      "profile": "F",
+      "requirements": [
+        "SEM-04",
+        "SEM-06"
+      ],
+      "title": "What is the direction of a relationship?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-04, SEM-06  \n**Verification:** E, N\n\n- Fixture: A lends to B under L; inverse borrower relation defined for this pattern.\n- Expected: B borrows from A under L.\n- Negative case / prohibited behaviour: Infer B lends to A.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-25",
+      "profile": "F+L",
+      "requirements": [
+        "FIN-01",
+        "SEM-06"
+      ],
+      "title": "Can a multi-party contract retain all roles?",
+      "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-06, FIN-01  \n**Verification:** Q, N\n\n- Fixture: Contract L has lender A, borrower B, guarantor C, currency GBP.\n- Expected: Retrieve three participants with roles and GBP.\n- Negative case / prohibited behaviour: Treat guarantor as borrower without evidence.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-26",
+      "profile": "F",
+      "requirements": [
+        "CTX-04",
+        "TMP-04"
+      ],
+      "title": "Is an unknown end date the same as an ongoing interval?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-04, CTX-04  \n**Verification:** Q, N\n\n- Fixture: Record A has unknown end; B explicitly ongoing; C has year-only precision.\n- Expected: Return three distinct temporal states/precision.\n- Negative case / prohibited behaviour: Assign a fabricated date or assume A ongoing.\n- Remediation acceptance case: Test finite endpoint equality, unknown versus unbounded versus ongoing end, UTC-equivalent instants and a partial month straddling a cutoff. Expected: correct boundary results and explicit indeterminate status where comparison is undecidable.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-27",
+      "profile": "F",
+      "requirements": [
+        "TMP-02"
+      ],
+      "title": "When was a historical observation recorded locally?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-02  \n**Verification:** Q\n\n- Fixture: Observation references 2024-12-31, published 2025-02-01, ingested 2025-02-03.\n- Expected: Return all three dates separately.\n- Negative case / prohibited behaviour: Treat ingestion as public availability.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-28",
+      "profile": "F",
+      "requirements": [
+        "CTX-04",
+        "TMP-05"
+      ],
+      "title": "Can an atemporal theorem have a publication date without a validity interval?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-05, CTX-04  \n**Verification:** Q, V\n\n- Fixture: T proved in publication P dated 2001; no economic validity interval applicable.\n- Expected: Publication year 2001; validity not applicable.\n- Negative case / prohibited behaviour: Require a validity start date for T.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-29",
+      "profile": "F",
+      "requirements": [
+        "SCI-01"
+      ],
+      "title": "Can model family, specification and application be distinguished?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-01  \n**Verification:** Q, N\n\n- Fixture: Family M contains S1 and S2; application X uses S2.\n- Expected: Return M, S1, S2, X as separate objects and links.\n- Negative case / prohibited behaviour: Identify X with M.",
+      "executable_cases": [
+        "CQ-29-Q03"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-30",
+      "profile": "F+L",
+      "requirements": [
+        "MAT-01",
+        "SCI-02"
+      ],
+      "title": "Can the mathematical structure of a model be reconstructed?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-02, MAT-01  \n**Verification:** Q, N\n\n- Fixture: S has assumptions A, equation E, variables x and y, parameter k and method U.\n- Expected: Retrieve each with its relationship to S.\n- Negative case / prohibited behaviour: Treat parameter k as an observed value.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-31",
+      "profile": "L",
+      "requirements": [
+        "MOD-03",
+        "SCI-03"
+      ],
+      "title": "Is a special case necessarily equivalent to its general model?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-03, MOD-03  \n**Verification:** Q, N\n\n- Fixture: S1 is a special case of S2 under restriction R.\n- Expected: Return direction and restriction.\n- Negative case / prohibited behaviour: Infer unrestricted equivalence.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-32",
+      "profile": "L",
+      "requirements": [
+        "SCI-03"
+      ],
+      "title": "Can alternative formulations be related without merging them?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-03  \n**Verification:** Q, N\n\n- Fixture: S1 and S2 are alternative formulations with different representations; equivalence not established.\n- Expected: Return alternative-formulation link.\n- Negative case / prohibited behaviour: Infer mathematical equivalence.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-33",
+      "profile": "F+L",
+      "requirements": [
+        "CTX-03",
+        "SCI-04"
+      ],
+      "title": "Can intended application and model limitations be retrieved together?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-04, CTX-03  \n**Verification:** Q, N\n\n- Fixture: M intended for problem P under condition C; documented limitation L.\n- Expected: Return P, C and L.\n- Negative case / prohibited behaviour: Claim universal applicability.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-34",
+      "profile": "L",
+      "requirements": [
+        "SCI-05"
+      ],
+      "title": "Does a sufficient assumption imply necessity?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-05  \n**Verification:** Q, N\n\n- Fixture: Theorem T established under sufficient condition C only.\n- Expected: Return C as sufficient; necessity unknown.\n- Negative case / prohibited behaviour: Infer C necessary.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-35",
+      "profile": "F+L",
+      "requirements": [
+        "EPI-01",
+        "SCI-06"
+      ],
+      "title": "Can positive and normative statements be separated?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-06, EPI-01  \n**Verification:** Q, N\n\n- Fixture: Claim A describes measured employment; B recommends a policy conditional on welfare objective W.\n- Expected: Return descriptive A and normative B with W.\n- Negative case / prohibited behaviour: Treat B as empirical observation.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-36",
+      "profile": "L",
+      "requirements": [
+        "SCI-07"
+      ],
+      "title": "Does citing a paper establish endorsement or intellectual priority?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-07  \n**Verification:** Q, N\n\n- Fixture: P2 cites P1 critically; neither priority nor derivation recorded.\n- Expected: Return citation and critical context.\n- Negative case / prohibited behaviour: Infer endorsement, derivation or priority.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-37",
+      "profile": "F+L",
+      "requirements": [
+        "EPI-02",
+        "SCI-08"
+      ],
+      "title": "What is the context of an empirical estimate?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-08, EPI-02  \n**Verification:** Q, N\n\n- Fixture: Study S estimates effect 0.2 with interval [0.1,0.3], dataset D, method M and identification condition C.\n- Expected: Return estimate, interval, D, M, C.\n- Negative case / prohibited behaviour: Treat estimate as exact universal theorem.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-38",
+      "profile": "L",
+      "requirements": [
+        "MAT-01",
+        "MAT-02"
+      ],
+      "title": "Can different symbols denote the same quantity?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-01, MAT-02  \n**Verification:** Q\n\n- Fixture: x and y in distinct specifications explicitly bind to quantity Q.\n- Expected: Return Q for both without merging symbol tokens.\n- Negative case / prohibited behaviour: Infer different meanings merely from notation.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-39",
+      "profile": "L",
+      "requirements": [
+        "MAT-03"
+      ],
+      "title": "Can currencies and units be distinguished?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-03  \n**Verification:** Q, C\n\n- Fixture: 100 GBP and 100 USD; no conversion rate supplied.\n- Expected: Separate amounts; conversion required for aggregation.\n- Negative case / prohibited behaviour: Sum to 200 GBP.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-40",
+      "profile": "L",
+      "requirements": [
+        "MAT-04"
+      ],
+      "title": "Can types of mathematical expressions be distinguished?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-04  \n**Verification:** Q\n\n- Fixture: Fixtures contain an accounting identity, definition, model equation, inequality, optimisation problem and stochastic relation.\n- Expected: Return each recorded expression type.\n- Negative case / prohibited behaviour: Treat every equality as empirical law.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-41",
+      "profile": "L",
+      "requirements": [
+        "MAT-05"
+      ],
+      "title": "Can a scoped numerical constraint be checked?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-05  \n**Verification:** V, C\n\n- Fixture: Simplified probability model requires p in [0,1]; p=0.3 and p=1.2.\n- Expected: 0.3 passes; 1.2 fails.\n- Negative case / prohibited behaviour: Apply probability constraint to arbitrary interest rates.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-42",
+      "profile": "L",
+      "requirements": [
+        "MAT-06",
+        "MAT-07"
+      ],
+      "title": "Can a mathematical expression be exchanged without losing structure?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-06  , MAT-07\n**Verification:** R\n\n- Fixture: Expression x+y with locally scoped variable identifiers encoded using candidate mathematical format.\n- Expected: Round trip preserves operator and bindings.\n- Negative case / prohibited behaviour: Retain only a display string while claiming structural equivalence.\n- Remediation acceptance case: For declared executable subset test typed operators, scoped proof, dimension mismatch and numerical tolerance; unsupported stochastic operators must be explicitly flagged, not approximated silently.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-43",
+      "profile": "F",
+      "requirements": [
+        "PRV-01"
+      ],
+      "title": "Where exactly did a claim originate?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** PRV-01  \n**Verification:** Q, V\n\n- Fixture: Claim C extracted from document D, version 2, section 3, paragraph 4.\n- Expected: Return source and locator.\n- Negative case / prohibited behaviour: Invent page number absent from source.",
+      "executable_cases": [
+        "CQ-43-Q04"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-44",
+      "profile": "F",
+      "requirements": [
+        "PRV-02",
+        "TMP-03"
+      ],
+      "title": "Can multiple contributors and publication versions be tracked?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** PRV-02, TMP-03  \n**Verification:** Q\n\n- Fixture: P v1 and v2 have recorded contributors and dates; v2 corrects v1.\n- Expected: Return versions, respective contributor roles and dates.\n- Negative case / prohibited behaviour: Overwrite v1 or attach v2 authorship to v1 without evidence.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-45",
+      "profile": "F",
+      "requirements": [
+        "CTX-02",
+        "PRV-03",
+        "PRV-05"
+      ],
+      "title": "Can evidence records refer to the same proposition?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** PRV-03, CTX-02  , PRV-05\n**Verification:** Q, R\n\n- Fixture: Two independent source assertions A1 and A2 refer to proposition P.\n- Expected: One P, two assertions and distinct evidence.\n- Negative case / prohibited behaviour: Collapse sources into one assertion.\n- Remediation acceptance case: Two assessments of the same assertion by distinct assessors retain their method, target and conclusion independently of source metadata.",
+      "executable_cases": [
+        "CQ-45-Q05",
+        "CQ-45-Q06"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-46",
+      "profile": "F",
+      "requirements": [
+        "EPI-02",
+        "PRV-05"
+      ],
+      "title": "Can uncertainty types be kept separate?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** EPI-02  , PRV-05\n**Verification:** Q, N\n\n- Fixture: Extraction confidence 0.98; statistical confidence interval [0.1,0.3]; source reliability unknown.\n- Expected: Return distinct values and unknown reliability.\n- Negative case / prohibited behaviour: Interpret 0.98 as probability claim is true.\n- Remediation acceptance case: Quantitative assessments carry assessor, method, target and scale; no aggregation of incomparable scales.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-47",
+      "profile": "F",
+      "requirements": [
+        "EPI-01",
+        "SCI-02"
+      ],
+      "title": "Can epistemic categories be queried?",
+      "original_contract": "**Category:** Evidence  \n**Requirements:** EPI-01  , SCI-02\n**Verification:** Q, N\n\n- Fixture: Fixtures contain observation, definition, assumption, hypothesis, theorem, forecast, regulatory statement and counterfactual.\n- Expected: Return distinct recorded categories.\n- Negative case / prohibited behaviour: Treat forecast as realised observation.\n- Remediation acceptance case: Represent assumption and hypothesis as contextual roles, not disjoint intrinsic content classes; distinguish stance from structural type.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-48",
+      "profile": "F",
+      "requirements": [
+        "CTX-01",
+        "CTX-07",
+        "RDF-01"
+      ],
+      "title": "Can all applicable contextual components be recovered?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-01, RDF-01  , CTX-07\n**Verification:** Q, R\n\n- Fixture: Statement S has subject A, predicate P, object B, interval T, provenance D, condition K, status E.\n- Expected: Recover all seven components and assertion identity.\n- Negative case / prohibited behaviour: Discard context during retrieval.\n- Remediation acceptance case: Recover the declared linked closure, including independent assessments, roles, source identity and exact RDF literal lexical form/datatype/language tag where applicable; a flat SELECT is insufficient.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-49",
+      "profile": "F",
+      "requirements": [
+        "CTX-02",
+        "CTX-03",
+        "EPI-03"
+      ],
+      "title": "Can two assertions have different contexts without contradiction?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-02, CTX-03, EPI-03  \n**Verification:** Q, N\n\n- Fixture: P asserted by source D1 under scenario K1 and D2 under K2 with different statuses.\n- Expected: Preserve both assertion IDs and contexts.\n- Negative case / prohibited behaviour: Merge contexts or assert P globally.\n- Remediation acceptance case: K1 and K2 are truth-relevant scopes and therefore yield distinct qualified propositions over the same atom. Two sources for K1 retain independent assertion records referring to the same qualified proposition.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-50",
+      "profile": "F",
+      "requirements": [
+        "CTX-04",
+        "TMP-04"
+      ],
+      "title": "Can unknown and not applicable be distinguished?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-04, TMP-04  \n**Verification:** Q, V\n\n- Fixture: Temporal claim with unknown time; theorem with time not applicable; observed claim with explicit time.\n- Expected: Return each state separately.\n- Negative case / prohibited behaviour: Reject atemporal theorem for missing validity date.",
+      "executable_cases": [
+        "CQ-50-Q07"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-51",
+      "profile": "F",
+      "requirements": [
+        "RDF-01"
+      ],
+      "title": "Can the graph be represented using standard RDF?",
+      "original_contract": "**Category:** Context  \n**Requirements:** RDF-01  \n**Verification:** R\n\n- Fixture: Fixture contains qualified assertion, literal, resource, multiple sources and dates.\n- Expected: RDF parse and graph-isomorphic round trip preserves all semantics represented in triples.\n- Negative case / prohibited behaviour: Require a nonstandard fourth RDF triple position.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-52",
+      "profile": "F",
+      "requirements": [
+        "QA-08",
+        "RDF-02"
+      ],
+      "title": "Can validation and logical reasoning produce different outcomes?",
+      "original_contract": "**Category:** Context  \n**Requirements:** RDF-02, QA-08  \n**Verification:** E, V\n\n- Fixture: Class requires some value in OWL; explicit record lacks value and shape requires one.\n- Expected: OWL fixture may be consistent; explicit-data validation fails.\n- Negative case / prohibited behaviour: Equate missing explicit field with logical contradiction.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-53",
+      "profile": "L",
+      "requirements": [
+        "RDF-03"
+      ],
+      "title": "Can database projection preserve meaning?",
+      "original_contract": "**Category:** Context  \n**Requirements:** RDF-03  \n**Verification:** R\n\n- Fixture: RDF fixture projected to property graph and back using documented mapping.\n- Expected: Preserve identifiers, assertion context, literal datatypes and provenance.\n- Negative case / prohibited behaviour: Lose qualifiers or silently promote qualified claims.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-54",
+      "profile": "L",
+      "requirements": [
+        "FIN-01"
+      ],
+      "title": "Can ownership, exchange and settlement be distinguished?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-01  \n**Verification:** Q, N\n\n- Fixture: A owns asset X; transaction T transfers X to B; payment P settles obligation O.\n- Expected: Return parties, asset, event and settlement separately.\n- Negative case / prohibited behaviour: Identify transfer of asset with settlement of every obligation.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-55",
+      "profile": "L",
+      "requirements": [
+        "FIN-02"
+      ],
+      "title": "Can stocks and flows be separated?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-02  \n**Verification:** Q, C\n\n- Fixture: Assets 100 at year end; revenue 20 over year; both GBP; group scope.\n- Expected: Return stock instant and flow period with scope.\n- Negative case / prohibited behaviour: Add as same-period stock without justified transformation.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-56",
+      "profile": "L",
+      "requirements": [
+        "FIN-02"
+      ],
+      "title": "Can financial reporting scopes be distinguished?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-02  \n**Verification:** Q, N\n\n- Fixture: Group assets 100, solo entity assets 60 for same date and currency.\n- Expected: Return scope-specific values.\n- Negative case / prohibited behaviour: Treat as conflicting or sum them automatically.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-57",
+      "profile": "L",
+      "requirements": [
+        "FIN-03"
+      ],
+      "title": "Can risk be distinguished from realised loss?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-03  \n**Verification:** Q, N\n\n- Fixture: Exposure 100, vulnerability V, risk assessment R, realised loss 0.\n- Expected: Return separate concepts and values.\n- Negative case / prohibited behaviour: Infer absence of risk from zero realised loss.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-58",
+      "profile": "L",
+      "requirements": [
+        "EPI-04",
+        "FIN-04"
+      ],
+      "title": "Can conditional monetary transmission be represented?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-04, EPI-04  \n**Verification:** Q, N\n\n- Fixture: Rate increase may raise funding cost under repricing condition C; evidence D.\n- Expected: Return directed qualified mechanism with C and D.\n- Negative case / prohibited behaviour: Infer universal causal chain.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-59",
+      "profile": "F+L",
+      "requirements": [
+        "CTX-03",
+        "FIN-05"
+      ],
+      "title": "Which regulatory rule applies to a given institution?",
+      "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-05, CTX-03  \n**Verification:** Q, V\n\n- Fixture: R applies in jurisdiction J to bank class B during interval T, exception X; fixtures include eligible bank, exempt bank, foreign bank.\n- Expected: Only eligible non-exempt bank in T passes applicability test.\n- Negative case / prohibited behaviour: Apply R to exempt or foreign bank.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-60",
+      "profile": "F",
+      "requirements": [
+        "MOD-02"
+      ],
+      "title": "Can module dependencies be inspected?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-02  \n**Verification:** R, V\n\n- Fixture: Banking imports core; bridge imports banking and accounting; versions pinned.\n- Expected: Return dependency graph and versions.\n- Negative case / prohibited behaviour: Hide undeclared dependency.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-61",
+      "profile": "L",
+      "requirements": [
+        "MOD-03"
+      ],
+      "title": "Can closely related terms remain distinct?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-03  \n**Verification:** Q, N\n\n- Fixture: Liquidity and solvency mapped as related but not equivalent.\n- Expected: Return related mapping, no identity entailment.\n- Negative case / prohibited behaviour: Infer equivalence from similarity.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-62",
+      "profile": "F",
+      "requirements": [
+        "MOD-04",
+        "QA-06"
+      ],
+      "title": "Can a new module be added safely?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-04, QA-06  \n**Verification:** R, E\n\n- Fixture: Add test domain importing core without modifying unrelated module.\n- Expected: Existing regression tests pass; documented new dependency.\n- Negative case / prohibited behaviour: Silently change prior meanings.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-63",
+      "profile": "F",
+      "requirements": [
+        "MOD-06",
+        "QA-07"
+      ],
+      "title": "Are external standards reused responsibly?",
+      "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-06, QA-07  \n**Verification:** V\n\n- Fixture: Candidate import has version, licence, mapping and review record.\n- Expected: Inventory complete; incompatible or unreviewed import blocked from release.\n- Negative case / prohibited behaviour: Assume MIT overrides imported licence.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-64",
+      "profile": "F",
+      "requirements": [
+        "QA-01"
+      ],
+      "title": "Does the ontology conform to the selected logical profile?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-01  \n**Verification:** V\n\n- Fixture: One valid fixture and one construct outside selected profile.\n- Expected: Profile checker accepts valid, flags out-of-profile construct.\n- Negative case / prohibited behaviour: Claim profile compliance from syntax alone.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-65",
+      "profile": "F",
+      "requirements": [
+        "QA-02"
+      ],
+      "title": "Can an unintended unsatisfiable class be detected?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-02  \n**Verification:** E\n\n- Fixture: Class C is subclass of two explicitly disjoint classes; no C instance.\n- Expected: Reasoner flags C unsatisfiable even if ontology consistent.\n- Negative case / prohibited behaviour: Equate consistency with all named classes satisfiable.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-66",
+      "profile": "F",
+      "requirements": [
+        "QA-02"
+      ],
+      "title": "Can a genuine logical inconsistency be detected?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-02  \n**Verification:** E\n\n- Fixture: Same individual explicitly belongs to two disjoint classes.\n- Expected: Reasoner reports inconsistency.\n- Negative case / prohibited behaviour: Release inconsistent fixture as valid.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-67",
+      "profile": "F",
+      "requirements": [
+        "QA-03",
+        "QA-10",
+        "RDF-02",
+        "RDF-04"
+      ],
+      "title": "Can record constraints reject deliberately invalid data?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-03, RDF-02  , QA-10, RDF-04\n**Verification:** V\n\n- Fixture: Required single explicit value; valid record has one, invalid records have none or two.\n- Expected: Valid passes; both invalid fail.\n- Negative case / prohibited behaviour: Pass invalid records because OWL remains consistent.\n- Remediation acceptance case: Validate complete resource and literal assertion records; reject missing mandatory links, unknown designators, relative denotation IRI, wrong argument mode and invalid targeted records. Verify target coverage as well as violation reports.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-68",
+      "profile": "F",
+      "requirements": [
+        "QA-04",
+        "QA-09",
+        "QA-11"
+      ],
+      "title": "Can every mandatory requirement be traced to a test?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-04  , QA-09, QA-11\n**Verification:** V\n\n- Fixture: Requirements registry and CQ mappings; remove mapping for a mandatory requirement.\n- Expected: Complete registry passes; missing mapping flagged.\n- Negative case / prohibited behaviour: Claim coverage with unmapped MUST.\n- Remediation acceptance case: Manifest must classify every requirement and CQ by release scope; an in-scope mandatory requirement with no applicable test contract fails. Distinguish planned mapping from executed evidence.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-69",
+      "profile": "F",
+      "requirements": [
+        "QA-06",
+        "QA-08"
+      ],
+      "title": "Can semantic changes be reproduced and audited?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-06, QA-08  \n**Verification:** R, V\n\n- Fixture: Release v1 and v2 with deprecated term, migration and test environment.\n- Expected: Retrieve version, migration, changelog; repeat recorded test outcome.\n- Negative case / prohibited behaviour: Silently reuse changed identifier with incompatible meaning.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-70",
+      "profile": "F",
+      "requirements": [
+        "CTX-02",
+        "CTX-03"
+      ],
+      "title": "Same atom, different truth-relevant scope?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-02, CTX-03  \n**Verification:** Q, N\n\n- Fixture: Atom A in scopes K1 and K2; records R1 and R2 reference K1; R3 references K2.\n- Expected: Two qualified propositions, three assertion records; R1/R2 share content.\n- Negative case / prohibited behaviour: Merge distinct scope or infer unconditional A.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-71",
+      "profile": "F",
+      "requirements": [
+        "EPI-01",
+        "SCI-02",
+        "SEM-02"
+      ],
+      "title": "One proposition used in distinct scientific roles?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-02, EPI-01, SEM-02  \n**Verification:** Q, N\n\n- Fixture: P adopted by model M and tested by investigation I.\n- Expected: One proposition with two role records, each linked to its context.\n- Negative case / prohibited behaviour: Infer truth or intrinsic disjointness of roles.",
+      "executable_cases": [
+        "CQ-71-Q08"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-72",
+      "profile": "F",
+      "requirements": [
+        "CTX-03",
+        "CTX-06",
+        "QA-11"
+      ],
+      "title": "Explicit negation versus denial and absence?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-06, CTX-03, QA-11  \n**Verification:** Q, N\n\n- Fixture: Record affirmation of NOT(P), denial of P, unrelated missing query, and consistent graph not entailing P.\n- Expected: Distinguish all four; reasoner entails neither P nor NOT(P) solely from quoted records.\n- Negative case / prohibited behaviour: Treat denial or empty query as a negative fact.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-73",
+      "profile": "F",
+      "requirements": [
+        "CTX-01",
+        "CTX-05"
+      ],
+      "title": "Nested logical conditions?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-05, CTX-01  \n**Verification:** V, R, N\n\n- Fixture: NOT(AND(P,Q)) and AND(NOT(P),Q); valid OR(P,Q), implication(P,Q); malformed unary AND and cyclic expression.\n- Expected: Distinct trees round-trip; valid operator arities pass; malformed and cyclic expressions fail.\n- Negative case / prohibited behaviour: Flatten scope or automatically evaluate quoted expressions.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-74",
+      "profile": "F",
+      "requirements": [
+        "CTX-03",
+        "RDF-04",
+        "SEM-04"
+      ],
+      "title": "Quoted domain and predicate designators?",
+      "original_contract": "**Category:** Context  \n**Requirements:** RDF-04, CTX-03, SEM-04  \n**Verification:** V, N\n\n- Fixture: Registered object, data and class-membership modes; quoted object relation with domain D; malformed direction, unknown designator, relative IRI and literal in object mode.\n- Expected: Registry validates correct modes and rejects malformed records; quotation does not entail D(subject).\n- Negative case / prohibited behaviour: Infer typing or base relation from quotation.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-75",
+      "profile": "F",
+      "requirements": [
+        "TMP-02",
+        "TMP-04"
+      ],
+      "title": "Audience-specific availability?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-02, TMP-04  \n**Verification:** Q\n\n- Fixture: Report available to regulator on Jan 2 and public on Jan 5; cutoff Jan 3.\n- Expected: Regulator query includes report; public query excludes it; unknown audience availability is flagged unknown.\n- Negative case / prohibited behaviour: Equate publication or private access with public availability.",
+      "executable_cases": [],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed.",
+      "algorithm_cases": [
+        "CQ-75-regulator",
+        "CQ-75-public",
+        "CQ-75-unknown"
+      ],
+      "algorithm_fixture": "tests/fixtures/temporal_positive.ttl",
+      "algorithm_regime": "Explicit RDF graph; exact civil date comparison; no OWL inference",
+      "algorithm_test": "tests/test_competency.py"
+    },
+    {
+      "id": "CQ-76",
+      "profile": "F",
+      "requirements": [
+        "TMP-02"
+      ],
+      "title": "Reference period versus observation event?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-02  \n**Verification:** Q\n\n- Fixture: 2024 GDP observation collected Feb 2025, published Mar 2025, recorded Apr 2025.\n- Expected: Four distinct axes retrieved with their values.\n- Negative case / prohibited behaviour: Use publication date as reference period.",
+      "executable_cases": [
+        "CQ-76-Q09"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-77",
+      "profile": "F",
+      "requirements": [
+        "TMP-02",
+        "TMP-03"
+      ],
+      "title": "Revision recorded after cutoff?",
+      "original_contract": "**Category:** Time  \n**Requirements:** TMP-03, TMP-02  \n**Verification:** Q\n\n- Fixture: Original value 100 recorded Feb 1; correction 102 effective Mar 1 recorded Apr 1. Query knowledge-base as of Mar 15.\n- Expected: 100 at March recording cutoff; 102 at April 2 for applicable effective date; both records retained.\n- Negative case / prohibited behaviour: Backdate knowledge-base availability to effective supersession.",
+      "executable_cases": [],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed.",
+      "algorithm_cases": [
+        "CQ-77-before-recording",
+        "CQ-77-after-recording"
+      ],
+      "algorithm_fixture": "tests/fixtures/temporal_positive.ttl",
+      "algorithm_regime": "Explicit RDF graph; exact civil date comparison; no OWL inference",
+      "algorithm_test": "tests/test_competency.py"
+    },
+    {
+      "id": "CQ-78",
+      "profile": "F+L",
+      "requirements": [
+        "SCI-01",
+        "SCI-02",
+        "SCI-03",
+        "SEM-03"
+      ],
+      "title": "Same model name, incompatible specifications?",
+      "original_contract": "**Category:** Science  \n**Requirements:** SCI-01, SCI-02, SCI-03, SEM-03  \n**Verification:** Q, N\n\n- Fixture: S1 and S2 share label; S1 assumes P, S2 omits P; no relaxation evidence.\n- Expected: Distinct specification IDs; no automatic assumption inheritance or relaxation.\n- Negative case / prohibited behaviour: Infer equivalence or relaxation from name or omission.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-79",
+      "profile": "F",
+      "requirements": [
+        "PRV-01",
+        "PRV-04",
+        "QA-10"
+      ],
+      "title": "Mandatory source anchor missing?",
+      "original_contract": "**Category:** Provenance  \n**Requirements:** PRV-01, PRV-04, QA-10  \n**Verification:** V, Q\n\n- Fixture: Candidate extraction with unknown source version and location; otherwise equivalent approved record with identifiable anchor.\n- Expected: Candidate representable; incomplete approved record fails; complete record passes applicable shape.\n- Negative case / prohibited behaviour: Promote unknown mandatory provenance to approval.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-80",
+      "profile": "F",
+      "requirements": [
+        "CTX-07",
+        "PRV-05",
+        "QA-04",
+        "QA-11"
+      ],
+      "title": "Identical projected rows from different evidence?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** QA-04, QA-11, PRV-05, CTX-07  \n**Verification:** Q, R\n\n- Fixture: Two independently identified evidence assessments project same conclusion and source label.\n- Expected: Bag comparison returns two rows before DISTINCT; identity-aware query returns both assessment IDs.\n- Negative case / prohibited behaviour: Silently collapse records using set comparison.",
+      "executable_cases": [
+        "CQ-80-Q10",
+        "CQ-80-Q11"
+      ],
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-81",
+      "profile": "F",
+      "requirements": [
+        "MOD-04",
+        "QA-06"
+      ],
+      "title": "Extension alters baseline entailment?",
+      "original_contract": "**Category:** Quality  \n**Requirements:** MOD-04, QA-06  \n**Verification:** E, N, R\n\n- Fixture: Baseline consistent and does not entail C(a); extension entails C(a) via new axiom.\n- Expected: Regression detects changed entailment on bounded signature and requires migration decision.\n- Negative case / prohibited behaviour: Claim conservative extension from import acyclicity or finite tests.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    },
+    {
+      "id": "CQ-82",
+      "profile": "L",
+      "requirements": [
+        "MAT-01",
+        "MAT-02",
+        "MAT-06",
+        "MAT-07"
+      ],
+      "title": "Capture-avoiding bound variable renaming?",
+      "original_contract": "**Category:** Mathematics  \n**Requirements:** MAT-01, MAT-02, MAT-06, MAT-07  \n**Verification:** C, R\n\n- Fixture: Rename bound x to fresh z in integral with free y; try renaming to y.\n- Expected: Fresh renaming preserves binding and semantics; capture-inducing renaming rejected or safely freshened.\n- Negative case / prohibited behaviour: Identify variables by glyph alone.",
+      "executable_cases": [],
+      "status": "DEFERRED_BY_DRAFT_SCOPE",
+      "remaining": "Outside foundational capability profile"
+    },
+    {
+      "id": "CQ-83",
+      "profile": "F",
+      "requirements": [
+        "CTX-01",
+        "CTX-05",
+        "CTX-07",
+        "RDF-01"
+      ],
+      "title": "Compound content through atomic interface?",
+      "original_contract": "**Category:** Context  \n**Requirements:** CTX-01, CTX-05, CTX-07, RDF-01  \n**Verification:** R, V\n\n- Fixture: Qualified implication with nested conjunction exported through atomic interface.\n- Expected: Return structured content or explicit unsupported conversion; preserve original expression graph.\n- Negative case / prohibited behaviour: Fabricate atomic triple or discard conditions.",
+      "executable_cases": [],
+      "status": "OPEN",
+      "remaining": "Full original contract and all required verification methods remain to be assessed."
+    }
+  ]
+}
