@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.8> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.9> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -262,3 +262,34 @@ e:Maximise a owl:NamedIndividual .
 e:PointEstimation a owl:NamedIndividual .
 e:IntervalEstimation a owl:NamedIndividual .
 e:HypothesisTesting a owl:NamedIndividual .
+
+# Alpha 9: model-local causal graph and uncertainty descriptions
+e:CausalGraph a owl:Class ; rdfs:label "CausalGraph"@en ; rdfs:comment "Declared causal graph structure, not a verified causal theory."@en ; rdfs:subClassOf e:InformationContent .
+e:CausalEdge a owl:Class ; rdfs:label "CausalEdge"@en ; rdfs:comment "Directed causal assumption within a graph."@en ; rdfs:subClassOf e:InformationContent .
+e:CausalQuery a owl:Class ; rdfs:label "CausalQuery"@en ; rdfs:comment "Specification of a question under a declared causal graph."@en ; rdfs:subClassOf e:InformationContent .
+e:InterventionAssignment a owl:Class ; rdfs:label "InterventionAssignment"@en ; rdfs:comment "Variable-value assignment usable in an observation or hypothetical intervention."@en ; rdfs:subClassOf e:InformationContent .
+e:UncertaintyDescription a owl:Class ; rdfs:label "UncertaintyDescription"@en ; rdfs:comment "Method-qualified description of uncertainty, not a generic truth score."@en ; rdfs:subClassOf e:InformationContent .
+e:graphVariable a owl:ObjectProperty ; rdfs:label "graphVariable"@en ; rdfs:comment "Variable belonging to the specified graph."@en ; rdfs:domain e:CausalGraph ; rdfs:range e:MathematicalSymbol .
+e:graphEdge a owl:ObjectProperty ; rdfs:label "graphEdge"@en ; rdfs:comment "Model-local directed edge, not a world-level causal fact."@en ; rdfs:domain e:CausalGraph ; rdfs:range e:CausalEdge .
+e:graphProfile a owl:ObjectProperty ; rdfs:label "graphProfile"@en ; rdfs:comment "Declared graph validation profile."@en ; rdfs:domain e:CausalGraph .
+e:edgeCause a owl:ObjectProperty ; rdfs:label "edgeCause"@en ; rdfs:comment "Tail of a model-local causal edge."@en ; rdfs:domain e:CausalEdge ; rdfs:range e:MathematicalSymbol .
+e:edgeEffect a owl:ObjectProperty ; rdfs:label "edgeEffect"@en ; rdfs:comment "Head of a model-local causal edge."@en ; rdfs:domain e:CausalEdge ; rdfs:range e:MathematicalSymbol .
+e:queryGraph a owl:ObjectProperty ; rdfs:label "queryGraph"@en ; rdfs:comment "Graph assumed by a causal query."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:CausalGraph .
+e:queryMode a owl:ObjectProperty ; rdfs:label "queryMode"@en ; rdfs:comment "Observational, interventional or counterfactual query mode."@en ; rdfs:domain e:CausalQuery .
+e:queryOutcome a owl:ObjectProperty ; rdfs:label "queryOutcome"@en ; rdfs:comment "Outcome variable of the query."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:MathematicalSymbol .
+e:queryObservation a owl:ObjectProperty ; rdfs:label "queryObservation"@en ; rdfs:comment "Observed assignment, not an intervention."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:InterventionAssignment .
+e:queryIntervention a owl:ObjectProperty ; rdfs:label "queryIntervention"@en ; rdfs:comment "Hypothetical fixed assignment under intervention."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:InterventionAssignment .
+e:assignmentVariable a owl:ObjectProperty ; rdfs:label "assignmentVariable"@en ; rdfs:comment "Variable assigned a value."@en ; rdfs:domain e:InterventionAssignment ; rdfs:range e:MathematicalSymbol .
+e:uncertaintyTarget a owl:ObjectProperty ; rdfs:label "uncertaintyTarget"@en ; rdfs:comment "Explicit target of uncertainty description."@en ; rdfs:domain e:UncertaintyDescription .
+e:uncertaintyKind a owl:ObjectProperty ; rdfs:label "uncertaintyKind"@en ; rdfs:comment "Declared uncertainty category."@en ; rdfs:domain e:UncertaintyDescription .
+e:uncertaintyMethod a owl:ObjectProperty ; rdfs:label "uncertaintyMethod"@en ; rdfs:comment "Method underlying the description."@en ; rdfs:domain e:UncertaintyDescription ; rdfs:range e:AssessmentMethod .
+e:assignmentNumber a owl:DatatypeProperty ; rdfs:label "assignmentNumber"@en ; rdfs:comment "Exact finite decimal assigned value."@en ; rdfs:domain e:InterventionAssignment ; rdfs:range xsd:decimal .
+e:AcyclicGraphProfile a owl:NamedIndividual .
+e:FeedbackGraphProfile a owl:NamedIndividual .
+e:ObservationalQuery a owl:NamedIndividual .
+e:InterventionalQuery a owl:NamedIndividual .
+e:CounterfactualQuery a owl:NamedIndividual .
+e:AleatoryUncertainty a owl:NamedIndividual .
+e:ParameterUncertainty a owl:NamedIndividual .
+e:StructuralUncertainty a owl:NamedIndividual .
+e:AmbiguityUncertainty a owl:NamedIndividual .

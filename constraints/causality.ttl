@@ -1,0 +1,6 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:CausalGraphShape a sh:NodeShape ; sh:targetClass e:CausalGraph ; sh:nodeKind sh:IRI ; sh:property [ sh:path e:graphVariable ; sh:minCount 1 ; sh:class e:MathematicalSymbol ] ; sh:property [ sh:path e:graphProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:AcyclicGraphProfile e:FeedbackGraphProfile) ] ; sh:property [ sh:path e:graphEdge ; sh:class e:CausalEdge ] .
+e:CausalEdgeShape a sh:NodeShape ; sh:targetClass e:CausalEdge ; sh:property [ sh:path e:edgeCause ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] ; sh:property [ sh:path e:edgeEffect ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] .
+e:CausalQueryShape a sh:NodeShape ; sh:targetClass e:CausalQuery ; sh:property [ sh:path e:queryGraph ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:CausalGraph ] ; sh:property [ sh:path e:queryMode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ObservationalQuery e:InterventionalQuery e:CounterfactualQuery) ] ; sh:property [ sh:path e:queryOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] .

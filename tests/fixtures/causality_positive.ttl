@@ -1,0 +1,16 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/causality/> .
+f:x a e:MathematicalSymbol ; e:mathSort e:RealSort .
+f:y a e:MathematicalSymbol ; e:mathSort e:RealSort .
+f:z a e:MathematicalSymbol ; e:mathSort e:RealSort .
+f:g a e:CausalGraph ; e:graphProfile e:AcyclicGraphProfile ; e:graphVariable f:x,f:y,f:z ; e:graphEdge f:zx,f:zy,f:xy .
+f:zx a e:CausalEdge ; e:edgeCause f:z ; e:edgeEffect f:x .
+f:zy a e:CausalEdge ; e:edgeCause f:z ; e:edgeEffect f:y .
+f:xy a e:CausalEdge ; e:edgeCause f:x ; e:edgeEffect f:y .
+f:a a e:InterventionAssignment ; e:assignmentVariable f:x ; e:assignmentNumber 1.0 .
+f:b a e:InterventionAssignment ; e:assignmentVariable f:x ; e:assignmentNumber 0.0 .
+f:obs a e:CausalQuery ; e:queryGraph f:g ; e:queryMode e:ObservationalQuery ; e:queryOutcome f:y ; e:queryObservation f:a .
+f:act a e:CausalQuery ; e:queryGraph f:g ; e:queryMode e:InterventionalQuery ; e:queryOutcome f:y ; e:queryIntervention f:a .
+f:cf a e:CausalQuery ; e:queryGraph f:g ; e:queryMode e:CounterfactualQuery ; e:queryOutcome f:y ; e:queryObservation f:b ; e:queryIntervention f:a .
+f:u a e:UncertaintyDescription ; e:uncertaintyTarget f:g ; e:uncertaintyKind e:StructuralUncertainty ; e:uncertaintyMethod f:m .
+f:m a e:AssessmentMethod ; e:methodVersion "1" .
