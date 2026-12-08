@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/EFFO-logo.svg" alt="EFFO — Economic & Financial Foundational Ontology" width="100%">
+  <img src="assets/logo.png" alt="EFFO — Economic & Financial Foundational Ontology" width="100%">
 </p>
 
 ## About
