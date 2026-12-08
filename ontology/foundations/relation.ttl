@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/relation> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/relation/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/entity> .
+e:RoleType a owl:Class ; rdfs:label "RoleType"@en ; rdfs:comment "Controlled designation of a contextual role."@en ; rdfs:subClassOf e:Entity .
+e:RoleAssignment a owl:Class ; rdfs:label "RoleAssignment"@en ; rdfs:comment "Record of a bearer occupying a designated role in context."@en ; rdfs:subClassOf e:Entity .
+e:RelationOccurrence a owl:Class ; rdfs:label "RelationOccurrence"@en ; rdfs:comment "Identified relationship involving participants."@en ; rdfs:subClassOf e:Entity .
+e:RelationDesignator a owl:Class ; rdfs:label "RelationDesignator"@en ; rdfs:comment "Registry entry denoting a predicate without asserting it."@en ; rdfs:subClassOf e:InformationContent .
+e:ArgumentSignature a owl:Class ; rdfs:label "ArgumentSignature"@en ; rdfs:comment "Declared constraint on a predicate argument."@en ; rdfs:subClassOf e:InformationContent .
+e:RegistryVersion a owl:Class ; rdfs:label "RegistryVersion"@en ; rdfs:comment "Identified version of a predicate registry."@en ; rdfs:subClassOf e:InformationContent .
+e:roleBearer a owl:ObjectProperty ; rdfs:label "roleBearer"@en ; rdfs:comment "Bearer of the contextual role."@en ; rdfs:domain e:RoleAssignment ; rdfs:range e:Entity .
+e:roleType a owl:ObjectProperty ; rdfs:label "roleType"@en ; rdfs:comment "Designation assigned to the bearer."@en ; rdfs:domain e:RoleAssignment ; rdfs:range e:RoleType .
+e:assignmentContext a owl:ObjectProperty ; rdfs:label "assignmentContext"@en ; rdfs:comment "Context of the role assignment."@en ; rdfs:domain e:RoleAssignment ; rdfs:range e:Entity .
+e:predicateIRI a owl:DatatypeProperty ; rdfs:label "predicateIRI"@en ; rdfs:comment "IRI of the denoted predicate."@en ; rdfs:domain e:RelationDesignator ; rdfs:range xsd:anyURI .
+e:predicateMode a owl:ObjectProperty ; rdfs:label "predicateMode"@en ; rdfs:comment "Mode of predicate denotation."@en ; rdfs:domain e:RelationDesignator .
+e:direction a owl:ObjectProperty ; rdfs:label "direction"@en ; rdfs:comment "Direction of the denotation."@en ; rdfs:domain e:RelationDesignator .
+e:registryVersion a owl:ObjectProperty ; rdfs:label "registryVersion"@en ; rdfs:comment "Version of the registry declaring the designator."@en ; rdfs:domain e:RelationDesignator ; rdfs:range e:RegistryVersion .
+e:subjectSignature a owl:ObjectProperty ; rdfs:label "subjectSignature"@en ; rdfs:comment "Constraint on the denotation subject."@en ; rdfs:domain e:RelationDesignator ; rdfs:range e:ArgumentSignature .
+e:objectSignature a owl:ObjectProperty ; rdfs:label "objectSignature"@en ; rdfs:comment "Constraint on the denotation object."@en ; rdfs:domain e:RelationDesignator ; rdfs:range e:ArgumentSignature .

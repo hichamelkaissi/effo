@@ -1,0 +1,30 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/epistemology> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/epistemology/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/relation> .
+e:Expression a owl:Class ; rdfs:label "Expression"@en ; rdfs:comment "Structured syntactic expression."@en ; rdfs:subClassOf e:InformationContent .
+e:AtomicContent a owl:Class ; rdfs:label "AtomicContent"@en ; rdfs:comment "Unasserted subject designator object pattern."@en ; rdfs:subClassOf e:Expression .
+e:CompoundExpression a owl:Class ; rdfs:label "CompoundExpression"@en ; rdfs:comment "Expression composed using a logical constructor."@en ; rdfs:subClassOf e:Expression .
+e:NotExpression a owl:Class ; rdfs:label "NotExpression"@en ; rdfs:comment "Negation expression."@en ; rdfs:subClassOf e:CompoundExpression .
+e:AndExpression a owl:Class ; rdfs:label "AndExpression"@en ; rdfs:comment "Conjunction expression."@en ; rdfs:subClassOf e:CompoundExpression .
+e:OrExpression a owl:Class ; rdfs:label "OrExpression"@en ; rdfs:comment "Disjunction expression."@en ; rdfs:subClassOf e:CompoundExpression .
+e:ImpliesExpression a owl:Class ; rdfs:label "ImpliesExpression"@en ; rdfs:comment "Material implication expression."@en ; rdfs:subClassOf e:CompoundExpression .
+e:Proposition a owl:Class ; rdfs:label "Proposition"@en ; rdfs:comment "Truth-evaluable content with logical structure and scope."@en ; rdfs:subClassOf e:InformationContent .
+e:AssertionRecord a owl:Class ; rdfs:label "AssertionRecord"@en ; rdfs:comment "Identified record of advancing or reporting content."@en ; rdfs:subClassOf e:InformationContent .
+e:AssertionAct a owl:Class ; rdfs:label "AssertionAct"@en ; rdfs:comment "Occurrence of making an assertion."@en ; rdfs:subClassOf e:Occurrence .
+e:ScientificRoleAssignment a owl:Class ; rdfs:label "ScientificRoleAssignment"@en ; rdfs:comment "Contextual scientific use of a proposition."@en ; rdfs:subClassOf e:Entity .
+e:EvidenceAssessment a owl:Class ; rdfs:label "EvidenceAssessment"@en ; rdfs:comment "Identified evaluation of evidence concerning a target."@en ; rdfs:subClassOf e:Entity .
+e:subjectResource a owl:ObjectProperty ; rdfs:label "subjectResource"@en ; rdfs:comment "Resource in the subject position."@en ; rdfs:domain e:AtomicContent .
+e:predicateDesignator a owl:ObjectProperty ; rdfs:label "predicateDesignator"@en ; rdfs:comment "Designator for the quoted predicate."@en ; rdfs:domain e:AtomicContent ; rdfs:range e:RelationDesignator .
+e:objectResource a owl:ObjectProperty ; rdfs:label "objectResource"@en ; rdfs:comment "Resource in the object position."@en ; rdfs:domain e:AtomicContent .
+e:objectLiteral a owl:DatatypeProperty ; rdfs:label "objectLiteral"@en ; rdfs:comment "Literal in the object position."@en ; rdfs:domain e:AtomicContent .
+e:operands a owl:ObjectProperty ; rdfs:label "operands"@en ; rdfs:comment "Ordered RDF list of operand expressions."@en ; rdfs:domain e:CompoundExpression .
+e:hasExpression a owl:ObjectProperty ; rdfs:label "hasExpression"@en ; rdfs:comment "Expression associated with the proposition."@en ; rdfs:domain e:Proposition ; rdfs:range e:Expression .
+e:assertsContent a owl:ObjectProperty ; rdfs:label "assertsContent"@en ; rdfs:comment "Proposition advanced or reported."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:Proposition .
+e:stance a owl:ObjectProperty ; rdfs:label "stance"@en ; rdfs:comment "Position taken towards the proposition."@en ; rdfs:domain e:AssertionRecord .
+e:reviewStatus a owl:ObjectProperty ; rdfs:label "reviewStatus"@en ; rdfs:comment "Workflow review status, not truth."@en ; rdfs:domain e:AssertionRecord .
+e:roleContent a owl:ObjectProperty ; rdfs:label "roleContent"@en ; rdfs:comment "Content used in a scientific role."@en ; rdfs:domain e:ScientificRoleAssignment ; rdfs:range e:Proposition .
+e:scientificRole a owl:ObjectProperty ; rdfs:label "scientificRole"@en ; rdfs:comment "Designation of scientific use."@en ; rdfs:domain e:ScientificRoleAssignment .
+e:roleContext a owl:ObjectProperty ; rdfs:label "roleContext"@en ; rdfs:comment "Model or investigation adopting the content."@en ; rdfs:domain e:ScientificRoleAssignment ; rdfs:range e:Entity .
