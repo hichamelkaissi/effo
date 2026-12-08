@@ -1,0 +1,16 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/science/> .
+f:family a e:ModelFamily .
+f:model a e:ScientificModel ; e:memberOfFamily f:family .
+f:spec1 a e:ModelSpecification ; e:specifiesModel f:model .
+f:spec2 a e:ModelSpecification ; e:specifiesModel f:model .
+f:study a e:ScientificInvestigation .
+f:p a e:Proposition .
+f:role1 a e:ScientificRoleAssignment ; e:roleContent f:p ; e:scientificRole e:AssumptionRole ; e:roleContext f:spec1 .
+f:role2 a e:ScientificRoleAssignment ; e:roleContent f:p ; e:scientificRole e:HypothesisRole ; e:roleContext f:study .
+f:application a e:ModelApplication ; e:usesSpecification f:spec2 .
+f:result a e:ScientificResult ; e:resultContent f:p ; e:resultSpecification f:spec1 .
+f:assertion a e:AssertionRecord ; e:assertsContent f:p .
+f:comparison a e:ModelComparison ; e:comparisonBaseline f:spec1 ; e:comparisonTarget f:spec2 ; e:comparisonKind e:ConditionalEquivalenceComparison ; e:comparisonAssertion f:assertion ; e:comparisonCondition f:p .
+f:source a e:SourceVersion .
+f:contribution a e:ScientificContribution ; e:contributionAgent f:agent ; e:contributionModel f:model ; e:contributionSource f:source ; e:contributionKind e:IntroductionContribution .

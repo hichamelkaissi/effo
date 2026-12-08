@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.4> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.5> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -105,3 +105,45 @@ e:Candidate a owl:NamedIndividual ; rdfs:label "Candidate"@en .
 e:Approved a owl:NamedIndividual ; rdfs:label "Approved"@en .
 e:Dimensionless a owl:NamedIndividual ; rdfs:label "Dimensionless"@en .
 e:assertingAgent a owl:ObjectProperty ; rdfs:domain e:AssertionAct ; rdfs:range e:Entity ; rdfs:label "assertingAgent"@en ; rdfs:comment "Agent making the original assertion act, distinct from an extractor or reviewer."@en .
+
+# Alpha 5 experimental scientific profile.
+e:ScientificModel a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificModel"@en ; rdfs:comment "Identifiable scientific model, independent of a particular specification."@en .
+e:ScientificTheory a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificTheory"@en ; rdfs:comment "Identifiable explanatory or theoretical framework."@en .
+e:ModelFamily a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelFamily"@en ; rdfs:comment "Identifiable grouping of related scientific models."@en .
+e:ModelSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelSpecification"@en ; rdfs:comment "Identifiable formulation of a scientific model."@en .
+e:ScientificInvestigation a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ScientificInvestigation"@en ; rdfs:comment "Identifiable scientific investigation."@en .
+e:ModelApplication a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ModelApplication"@en ; rdfs:comment "Identifiable use of a particular specification."@en .
+e:ScientificResult a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificResult"@en ; rdfs:comment "Identifiable result with associated proposition and scientific context."@en .
+e:ModelComparison a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelComparison"@en ; rdfs:comment "Attributed comparison of two specifications; not an identity assertion."@en .
+e:ScientificContribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificContribution"@en ; rdfs:comment "Attributed intellectual contribution distinct from authorship or citation."@en .
+e:specifiesModel a owl:ObjectProperty ; rdfs:domain e:ModelSpecification ; rdfs:range e:ScientificModel ; rdfs:label "specifiesModel"@en ; rdfs:comment "Model specified by this formulation."@en .
+e:memberOfFamily a owl:ObjectProperty ; rdfs:domain e:ScientificModel ; rdfs:range e:ModelFamily ; rdfs:label "memberOfFamily"@en ; rdfs:comment "Explicit model family membership."@en .
+e:usesSpecification a owl:ObjectProperty ; rdfs:domain e:ModelApplication ; rdfs:range e:ModelSpecification ; rdfs:label "usesSpecification"@en ; rdfs:comment "Specification used in the application."@en .
+e:resultContent a owl:ObjectProperty ; rdfs:domain e:ScientificResult ; rdfs:range e:Proposition ; rdfs:label "resultContent"@en ; rdfs:comment "Proposition expressed by the result."@en .
+e:resultSpecification a owl:ObjectProperty ; rdfs:domain e:ScientificResult ; rdfs:range e:ModelSpecification ; rdfs:label "resultSpecification"@en ; rdfs:comment "Specification within which the result is obtained."@en .
+e:comparisonBaseline a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:ModelSpecification ; rdfs:label "comparisonBaseline"@en ; rdfs:comment "Baseline specification in a comparison."@en .
+e:comparisonTarget a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:ModelSpecification ; rdfs:label "comparisonTarget"@en ; rdfs:comment "Target specification in a comparison."@en .
+e:comparisonKind a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:label "comparisonKind"@en ; rdfs:comment "Kind of attributed comparison."@en .
+e:comparisonAssertion a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:AssertionRecord ; rdfs:label "comparisonAssertion"@en ; rdfs:comment "Assertion record documenting the comparison."@en .
+e:comparisonCondition a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:Proposition ; rdfs:label "comparisonCondition"@en ; rdfs:comment "Explicit condition qualifying a comparison."@en .
+e:contributionAgent a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:Entity ; rdfs:label "contributionAgent"@en ; rdfs:comment "Agent credited with the contribution."@en .
+e:contributionModel a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:ScientificModel ; rdfs:label "contributionModel"@en ; rdfs:comment "Model to which the contribution relates."@en .
+e:contributionSource a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:SourceVersion ; rdfs:label "contributionSource"@en ; rdfs:comment "Source version documenting the attribution."@en .
+e:contributionKind a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:label "contributionKind"@en ; rdfs:comment "Kind of contribution attributed."@en .
+e:specificationComponent a owl:ObjectProperty ; rdfs:domain e:ModelSpecification ; rdfs:range e:InformationContent ; rdfs:label "specificationComponent"@en ; rdfs:comment "Identified component of a specification; mathematical typing deferred."@en .
+e:ScientificModel owl:disjointWith e:ModelSpecification .
+e:AssumptionRole a owl:NamedIndividual ; rdfs:label "AssumptionRole"@en .
+e:HypothesisRole a owl:NamedIndividual ; rdfs:label "HypothesisRole"@en .
+e:DefinitionRole a owl:NamedIndividual ; rdfs:label "DefinitionRole"@en .
+e:LimitationRole a owl:NamedIndividual ; rdfs:label "LimitationRole"@en .
+e:NecessaryConditionRole a owl:NamedIndividual ; rdfs:label "NecessaryConditionRole"@en .
+e:SufficientConditionRole a owl:NamedIndividual ; rdfs:label "SufficientConditionRole"@en .
+e:ExtensionComparison a owl:NamedIndividual ; rdfs:label "ExtensionComparison"@en .
+e:GeneralisationComparison a owl:NamedIndividual ; rdfs:label "GeneralisationComparison"@en .
+e:SpecialisationComparison a owl:NamedIndividual ; rdfs:label "SpecialisationComparison"@en .
+e:RelaxationComparison a owl:NamedIndividual ; rdfs:label "RelaxationComparison"@en .
+e:ConditionalEquivalenceComparison a owl:NamedIndividual ; rdfs:label "ConditionalEquivalenceComparison"@en .
+e:AlternativeFormulationComparison a owl:NamedIndividual ; rdfs:label "AlternativeFormulationComparison"@en .
+e:IntroductionContribution a owl:NamedIndividual ; rdfs:label "IntroductionContribution"@en .
+e:ExtensionContribution a owl:NamedIndividual ; rdfs:label "ExtensionContribution"@en .
+e:FormalisationContribution a owl:NamedIndividual ; rdfs:label "FormalisationContribution"@en .

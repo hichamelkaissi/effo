@@ -1,11 +1,11 @@
 # EFFO — Experimental foundational implementation
 
-**Current version:** 0.1.0-alpha.4  
-**Development stage:** Phase 1.1d — Provenance and epistemic assessments  
+**Current version:** 0.1.0-alpha.5  
+**Development stage:** Phase 1.1e — Scientific models and intellectual relationships  
 **Status:** Experimental; not a validated public release  
 **Baseline:** EFFO-ADR-001 v0.2.0-draft and revised ontological commitments and contextual representation specifications.
 
-Alpha 4 supersedes Alpha 3. Maintainer acceptance of the ADR is not assumed. The proposed namespace `https://w3id.org/effo/` is provisional: W3ID pull request [#7454](https://github.com/perma-id/w3id.org/pull/7454) was submitted, but registration and live redirects have not been verified for this snapshot. Module version IRIs identify alpha.4; live version-specific redirects remain unresolved. No external ontology imports are used.
+Alpha 5 supersedes Alpha 4. Source baseline: the distributed Alpha 4 implementation archive (not a fresh GitHub snapshot). Maintainer acceptance of the ADR is not assumed. The proposed namespace `https://w3id.org/effo/` is provisional: W3ID pull request [#7454](https://github.com/perma-id/w3id.org/pull/7454) was submitted, but registration and live redirects have not been verified for this snapshot. Module version IRIs identify alpha.5; live version-specific redirects remain unresolved. No external ontology imports are used.
 
 ## 1. Current implementation
 
@@ -31,6 +31,12 @@ The context module extends the existing import closure without a new module IRI.
 
 EvidenceAssessment records are independent of both sources and assertions. Each requires a kind, target, assessor, versioned method, qualitative conclusion and at least one typed evidence item linked to a source version. A numerical value requires an identified decimal scale with explicit inclusive bounds and unit designation. Extraction confidence targets an extraction activity; source reliability targets a source version; statistical and model uncertainty currently target propositions in this bounded profile; epistemic evaluations target propositions or assertion records. The latter kinds will need refined domain-specific targets and methods in later modules. Supports/Challenges/Inconclusive are a minimal qualitative vocabulary; they are not universal categories for all future assessment methods. No universal confidence score or aggregation is implemented. Identical assessments remain independently identifiable. Scientific role assignments are checked separately from assertion stance. All checks use explicit RDF data, not a reasoner or graph mutation. Provenance and temporal/expression validators are complementary; the new validator does not itself run complete expression or temporal-graph validation. Unknown mandatory anchors cannot be satisfied by missing RDF values; free-text locator authenticity and sentinel recognition are not verified. No automatic fact projection, source trust evaluation or proof verification is performed. PROV-O mapping and complete record-closure recovery remain outstanding.
 
+### Alpha 5 scientific record profile
+
+The existing context module adds nine classes and fifteen object properties. Model identity, family membership, model specification and actual application are separate; a specification references one explicitly typed model, an application references one specification, and results reference both a proposition and a specification. Model and specification are declared disjoint. A single proposition can serve as an assumption in one specification and a hypothesis in a separate investigation. The new named role vocabulary is validated for explicit scientific contexts; legacy role records remain subject to the previous validator. Necessary and sufficient condition roles target results, but this does not prove either relation. Specification components can reference named content; mathematical typing and variable binding are deferred.
+
+Comparison records distinguish extension, generalisation, specialisation, relaxation, conditional equivalence and alternative formulation. They link two distinct named specifications and an assertion record; conditional equivalence requires explicit proposition conditions. This scaffold neither verifies the comparison assertion expresses the claimed relationship nor requires its full provenance, and cannot establish a mathematical equivalence, parameter mapping or actual relaxation. Contributions link a named agent, model, source version and contribution kind; attribution is not verified and authorship alone does not generate a contribution. ScientificTheory is a vocabulary scaffold. Intended uses, application evidence, proof links, empirical results and full mathematical components remain deferred in accordance with the proposed later profiles SCI-03–08 and MAT-01–07. No automatic truth projection, identity merging or universal equivalence inference is added. The synthetic scientific fixture is intentionally partial and is not a complete assertion or provenance fixture. Scientific checks do not invoke the other validators. These tests provide partial evidence for SCI-01/02 and CQ-05/29/71; CQ-78 and the mixed/later profiles are not certified. No new module IRI is required.
+
 ## 2. Repository layout
 
 | Path | Purpose |
@@ -53,6 +59,10 @@ EvidenceAssessment records are independent of both sources and assertions. Each 
 | `scripts/validate_provenance.py` | Explicit provenance and assessment validation |
 | `tests/fixtures/provenance_positive.ttl` | Synthetic source, attribution, derivation and assessment records |
 | `tests/test_provenance.py` | Positive and negative provenance tests |
+| `constraints/science.ttl` | Structural scientific SHACL slice |
+| `scripts/validate_science.py` | Explicit scientific record validation |
+| `tests/fixtures/science_positive.ttl` | Synthetic partial scientific record fixture |
+| `tests/test_science.py` | Scientific record regression tests |
 | `requirements-dev.txt` | Direct development dependency pins |
 | `docs/specifications/` | Architectural specifications, audit and proposed decisions |
 
@@ -70,6 +80,12 @@ The test loader merges local Turtle files explicitly and checks import closure o
 The positive fixture tests shared proposition retrieval with opposite stances. The negative SHACL fixture is generated in memory by adding a second object kind. The SPARQL test uses set comparison over the asserted fixture graph, without entailment. SHACL tests skip when pySHACL is unavailable; a skip is not a pass. Procedural validation supplements SHACL and does not replace release-level conformance.
 
 ## 4. Verification evidence
+
+### Current Alpha 5 evidence
+
+Executed `python -m pytest -q --disable-warnings` from the extracted Alpha 4 baseline extended to Alpha 5: **85 passed, 8 skipped, 579 warnings**. The eight skipped cases require pySHACL, unavailable in this runtime. An initial bare `pytest` invocation failed during collection due to the module search path; the documented `python -m pytest` invocation succeeded. Ontology union: 745 triples, 52 classes, 77 object properties and 15 datatype properties. All previous tests retained. No OWL reasoner/profile checker was executed. The tests validate structural records, not scientific truth or complete competency coverage. No live W3ID verification or GitHub writes were performed.
+
+Historical Alpha 4 evidence below is not current evidence.
 
 Current Alpha 4 suite executed against the implementation derived from uploaded `effo-main (2).zip` (commit 1f9229b96a5226ffbf442f2b4e669e6b4a8f0b9a):
 
@@ -95,7 +111,7 @@ Historical evidence: Alpha 1 reported 5 passed and 2 skipped; Alpha 2 reported 2
 ## 5. Remaining limitations
 
 - Temporal profile is experimental. Complete OWL-Time mapping, named cross-domain conversion, general-purpose temporal retrieval, source/evidence verification, observation modelling, legacy migration, all linked-record constraints and full competency test contracts remain outstanding. `ongoingAsOf` is a bounded consistency check, not a complete theory of ongoing events.
-- Provenance and assessments are partial experimental profiles. Source authentication, full recovery, PROV-O alignment and complete constraint coverage remain pending, as do scientific models and mathematical and quantitative modules.
+- Provenance and assessments are partial experimental profiles. Source authentication, full recovery, PROV-O alignment and complete constraint coverage remain pending, as do complete scientific model profiles and mathematical and quantitative modules.
 - The fixture registry is not a production financial predicate vocabulary. Full IRI grammar, version lifecycle enforcement, full datatype lexical coverage, controlled vocabulary declarations and general-purpose graph import remain incomplete.
 - Structural identity canonicalisation and complete record validation remain outstanding. Recursive expression traversal may require an iterative implementation for extremely deep inputs.
 - Full SHACL execution, OWL 2 DL profile checks, consistency and satisfiability reasoning, formal non-entailment, interoperability and executable competency tests are outstanding.
@@ -103,4 +119,4 @@ Historical evidence: Alpha 1 reported 5 passed and 2 skipped; Alpha 2 reported 2
 
 ## 6. Next increment
 
-Phase 1.1e: scientific models and intellectual relationships. Continue incrementally with mathematical foundations, then execute the applicable release gates before claiming a validated release.
+Phase 1.1f: mathematical and quantitative foundations. Then uncertainty and causality, followed by the applicable release gates.

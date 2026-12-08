@@ -1,0 +1,48 @@
+"""Explicit scientific record profile; no theorem proving or model equivalence inference."""
+from rdflib import RDF
+from validate_provenance import E, one, typed, require, ProvenanceError
+from validate_temporal import _iri
+
+
+def validate(g):
+    def records(c, *props):
+        nodes=set(g.subjects(RDF.type,c))
+        for p in props: nodes.update(g.subjects(p,None))
+        for n in nodes: typed(g,n,c)
+        return nodes
+    def link(n,p,c): return typed(g,one(g,n,p),c)
+    for n in records(E.ModelSpecification,E.specifiesModel,E.specificationComponent):
+        m=link(n,E.specifiesModel,E.ScientificModel)
+        require(n!=m and (n,RDF.type,E.ScientificModel) not in g,'Model/specification identity collision')
+        for x in g.objects(n,E.specificationComponent): require(_iri(x),'Component must have named identity')
+    for n in records(E.ScientificModel,E.memberOfFamily):
+        for x in g.objects(n,E.memberOfFamily): typed(g,x,E.ModelFamily)
+    for n in records(E.ModelApplication,E.usesSpecification): link(n,E.usesSpecification,E.ModelSpecification)
+    for n in records(E.ScientificResult,E.resultContent,E.resultSpecification):
+        link(n,E.resultContent,E.Proposition); link(n,E.resultSpecification,E.ModelSpecification)
+    # Existing legacy assignments are left to the Alpha 4 validator unless using this profile's roles.
+    roles={E.AssumptionRole,E.HypothesisRole,E.DefinitionRole,E.LimitationRole,E.NecessaryConditionRole,E.SufficientConditionRole}
+    for n in set(g.subjects(RDF.type,E.ScientificRoleAssignment))|set(g.subjects(E.scientificRole,None)):
+        kinds=set(g.objects(n,E.scientificRole))
+        contexts=set(g.objects(n,E.roleContext))
+        scoped=any((c,RDF.type,k) in g for c in contexts for k in (E.ModelSpecification,E.ScientificInvestigation,E.ScientificResult))
+        if not (kinds & roles or scoped): continue
+        typed(g,n,E.ScientificRoleAssignment); link(n,E.roleContent,E.Proposition)
+        k=one(g,n,E.scientificRole); ctx=one(g,n,E.roleContext)
+        require(k in roles,'Unknown scientific role in scientific profile')
+        allowed={E.ModelSpecification,E.ScientificInvestigation,E.ScientificResult}
+        if k in {E.NecessaryConditionRole,E.SufficientConditionRole}: allowed={E.ScientificResult}
+        require(_iri(ctx) and any((ctx,RDF.type,c) in g for c in allowed),'Invalid scientific role context')
+    for n in records(E.ModelComparison,E.comparisonBaseline,E.comparisonTarget,E.comparisonKind,E.comparisonAssertion,E.comparisonCondition):
+        a=link(n,E.comparisonBaseline,E.ModelSpecification); b=link(n,E.comparisonTarget,E.ModelSpecification)
+        require(a!=b,'Comparison endpoints must differ')
+        k=one(g,n,E.comparisonKind)
+        require(k in {E.ExtensionComparison,E.GeneralisationComparison,E.SpecialisationComparison,E.RelaxationComparison,E.ConditionalEquivalenceComparison,E.AlternativeFormulationComparison},'Unknown comparison kind')
+        ar=link(n,E.comparisonAssertion,E.AssertionRecord); link(ar,E.assertsContent,E.Proposition)
+        conditions=list(g.objects(n,E.comparisonCondition))
+        if k==E.ConditionalEquivalenceComparison: require(bool(conditions),'Conditional equivalence requires explicit condition')
+        for x in conditions: typed(g,x,E.Proposition)
+    for n in records(E.ScientificContribution,E.contributionAgent,E.contributionModel,E.contributionSource,E.contributionKind):
+        require(_iri(one(g,n,E.contributionAgent)),'Contribution needs named agent')
+        link(n,E.contributionModel,E.ScientificModel); link(n,E.contributionSource,E.SourceVersion)
+        require(one(g,n,E.contributionKind) in {E.IntroductionContribution,E.ExtensionContribution,E.FormalisationContribution},'Unknown contribution kind')
