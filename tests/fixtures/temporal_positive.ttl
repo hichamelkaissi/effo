@@ -1,0 +1,28 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/temporal/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:year a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint f:jan24 ; e:endEndpoint f:jan25 .
+f:jan24 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2024-01-01"^^xsd:date .
+f:jan25 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-01"^^xsd:date .
+f:jan2 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-02"^^xsd:date .
+f:jan5 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-05"^^xsd:date .
+f:mar1 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-03-01"^^xsd:date .
+f:apr1 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-04-01"^^xsd:date .
+f:feb1 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-02-01"^^xsd:date .
+f:tJan2 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint f:jan2 .
+f:tJan5 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint f:jan5 .
+f:tMar1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint f:mar1 .
+f:tApr1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint f:apr1 .
+f:tFeb1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint f:feb1 .
+f:regulator a e:Entity .
+f:public a e:Entity .
+f:report a e:SourceVersion ; e:publicationTime f:tJan2 ; e:hasAvailability f:regAvail,f:pubAvail .
+f:regAvail a e:AvailabilityRecord ; e:audience f:regulator ; e:availabilityTime f:tJan2 ; e:availabilityEvidence f:regReceipt .
+f:pubAvail a e:AvailabilityRecord ; e:audience f:public ; e:availabilityTime f:tJan5 ; e:availabilityEvidence f:publicationLog .
+f:observation e:referencePeriod f:year ; e:observationTime f:tFeb1 .
+f:observationSource a e:SourceVersion ; e:publicationTime f:tMar1 .
+f:observationRecord a e:AssertionRecord ; e:recordingTime f:tApr1 .
+f:original a e:AssertionRecord ; e:recordingTime f:tFeb1 .
+f:correction a e:AssertionRecord ; e:recordingTime f:tApr1 ; e:supersedes f:original ; e:revisionActivity f:revision .
+f:revision a e:RevisionActivity ; e:revisionEffectiveTime f:tMar1 .
+f:atemporal a e:TemporalContext ; e:qualificationState e:NotApplicable .
