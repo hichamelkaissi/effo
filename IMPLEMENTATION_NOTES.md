@@ -1,34 +1,71 @@
-# EFFO Phase 1.1a — experimental foundational slice
+# EFFO — Experimental foundational implementation
 
-Version: 0.1.0-alpha.1 (local prototype, not a public release). Based on EFFO-ADR-001 v0.2.0-draft, OC and CKR revised specifications. Maintainer acceptance of the ADR is not assumed. The proposed namespace https://w3id.org/effo/ is provisional until registration is accepted; availability and live redirects are not confirmed. Do not publish it as a registered canonical namespace yet. No external imports are used. Extract the archive into the repository root; all files are new unless an existing path conflicts. Preserve the existing documentation and licence.
+**Current version:** 0.1.0-alpha.2  
+**Development stage:** Phase 1.1b — Predicate registry and formal expression validation  
+**Status:** Experimental; not a validated public release  
+**Baseline:** EFFO-ADR-001 v0.2.0-draft and revised ontological commitments and contextual representation specifications.
 
-## Scope
+Alpha 2 supersedes Alpha 1. Maintainer acceptance of the ADR is not assumed. The proposed namespace `https://w3id.org/effo/` is provisional: W3ID pull request [#7454](https://github.com/perma-id/w3id.org/pull/7454) was submitted, but registration and live redirects have not been verified for this snapshot. Module version IRIs identify alpha.2; live version-specific redirects remain unresolved. No external ontology imports are used.
 
-Entity, relation, epistemology and context modules, a root import entry point, term inventory, minimal SHACL shapes, synthetic fixture and pytest smoke tests. The canonical proposition vocabulary and non-projection policy follow ADR-02/06. Only PersistentEntity versus Occurrence is broadly disjoint. The registry includes declarations, not a complete executable predicate-signature registry. Controlled values in the fixture are illustrative. Temporal contexts currently record qualification state only; exact and imprecise temporal arithmetic, source availability, complete provenance, evidence assessment, scientific modules, AST arity/cycle checks, full registry verification, literal lexical preservation, identity normalisation and all formal release gates remain pending. The fixture is deliberately candidate-only, not an approved assertion fixture. No claim of full competency-question satisfaction is made.
+## 1. Current implementation
 
-## Run
+The implementation comprises four foundational modules (entity, relation, epistemology and context), a root import entry point, a term inventory, minimal SHACL constraints, synthetic fixtures, a predicate registry prototype and executable Python validation and tests. Existing term IRIs and import topology are retained from Alpha 1. Only `PersistentEntity` versus `Occurrence` is broadly disjoint. The canonical proposition vocabulary and non-projection policy follow ADR-02/06.
 
-From the repository root, using a virtual environment (Python 3.11+ recommended):
+Alpha 2 adds `signatureKind`, `signatureTargetIRI` and `registryIdentifier`. The synthetic predicate registry is separate from instance data and pinned by a SHA-256 sidecar. This checks fixture integrity; it is not a trust signature, a production registry or an enforcement mechanism for immutability across registry releases.
+
+The procedural validator checks registry declarations and ground Boolean abstract syntax trees (ASTs), including ordered RDF list integrity, arity, cycles, shared list tails, resource/literal distinctions, reverse object signatures, explicit class evidence, exact datatype constraints and legacy `contentKind` consistency. It does not evaluate truth or project quoted atoms as asserted facts. Missing explicit type evidence is a validation failure, not logical negation. RDFLib lexical checks cover supported datatypes only; unknown datatype lexical validation is rejected. The loading helper disables RDFLib literal normalisation and is intended for single-threaded use.
+
+## 2. Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `ontology/effo.ttl` | Root ontology and import entry point |
+| `ontology/foundations/` | Entity, relation, epistemology and context modules |
+| `constraints/context.ttl` | Minimal SHACL shapes |
+| `registry/terms.json` | Vocabulary inventory |
+| `scripts/validate_expressions.py` | Procedural predicate and expression validation |
+| `tests/fixtures/context_positive.ttl` | Synthetic candidate-only assertion fixture |
+| `tests/fixtures/predicate_registry.ttl` | Synthetic predicate registry |
+| `tests/fixtures/predicate_registry.sha256` | Registry fixture checksum |
+| `tests/test_foundation.py` | Foundation smoke and conformance tests |
+| `tests/test_expressions.py` | Predicate and expression regression tests |
+| `requirements-dev.txt` | Direct development dependency pins |
+| `docs/specifications/` | Architectural specifications, audit and proposed decisions |
+
+## 3. Run the tests
+
+From the repository root, preferably in a virtual environment (Python 3.11+ recommended):
 
 ```sh
 python -m pip install -r requirements-dev.txt
-python -m pytest -q tests/test_foundation.py
+python -m pytest -q
 ```
 
-The test loader merges local Turtle files explicitly and checks the import closure offline; a general OWL tool will need a local import resolver or catalog, not remote W3ID downloads. Dependencies are proposed direct pins, not a fully resolved lockfile. The SHACL tests skip if pySHACL is missing; a skip is not a pass. The positive fixture tests shared proposition retrieval with opposite stances. The negative SHACL fixture is generated in memory by adding a second object kind. The SPARQL test uses set comparison, asserted fixture graph, no entailment. Absence of the base triple is a graph inspection, not an OWL non-entailment proof.
+The test loader merges local Turtle files explicitly and checks import closure offline. A general OWL tool requires a local import resolver or catalogue while live W3ID redirects are unavailable. Dependencies are direct pins, not a fully resolved lockfile.
 
-## Evidence from this run
+The positive fixture tests shared proposition retrieval with opposite stances. The negative SHACL fixture is generated in memory by adding a second object kind. The SPARQL test uses set comparison over the asserted fixture graph, without entailment. SHACL tests skip when pySHACL is unavailable; a skip is not a pass. Procedural validation supplements SHACL and does not replace release-level conformance.
 
-Five pytest cases passed; two SHACL cases skipped because pySHACL was unavailable. RDF and shape parsing and graph round-trips, local import closure, term registry agreement, SPARQL retrieval and absence of a directly asserted quoted base triple were checked. RDFLib 7.5.0; parser deprecation warnings were observed. No OWL profile checker or reasoner was executed. No GitHub changes were made.
+## 4. Verification evidence
 
-Next: complete the predicate registry, AST and record validation in a bounded increment, then implement temporal and scientific modules. Do not represent the 47 foundational requirements as satisfied by this slice.
+On 8 December 2026, the complete Python suite was re-executed from the uploaded `effo-main.zip` repository snapshot:
 
-Namespace migration: all ontology IRIs, imports, fixtures, SHACL and registry references were migrated together. The local import-closure test does not require live W3ID redirects.
+```text
+28 passed, 2 skipped, 579 warnings
+```
 
-## Alpha 2 increment — Phase 1.1b (2026-12-08)
+Two SHACL tests were skipped. This reproduces the Alpha 2 pass/skip counts; parser deprecation warnings were observed. RDF parsing and graph round-trips, local import closure, term registry agreement, SPARQL retrieval and the predicate/expression regression suite were exercised. No OWL profile checker or reasoner was executed. Absence of directly asserted quoted base triples is a graph inspection, not proof of logical non-entailment. No formal audit closure, full competency-question satisfaction or maintainer approval is claimed.
 
-Version 0.1.0-alpha.2 supersedes the experimental Alpha 1 package; the W3ID request #7454 is pending in the supplied conversation. Existing term IRIs and import topology are retained. The new relation vocabulary adds signatureKind, signatureTargetIRI and registryIdentifier. The separate synthetic predicate registry fixture is pinned by its SHA-256 sidecar; this is a fixture integrity check, not a trust signature or production registry. No external ontology imports are introduced. All module version IRIs advance to alpha.2; live version IRI redirects remain unresolved.
+Historical Alpha 1 evidence: five tests passed and two SHACL tests were skipped. This is retained for traceability, not as current Alpha 2 evidence.
 
-The procedural validator checks registry declarations and ground Boolean ASTs, including ordered list integrity, arity, cycles, shared list tails, resource/literal distinction, reverse object signatures, explicit class evidence, exact datatype constraints and legacy contentKind consistency. It does not evaluate truth or project quoted atoms. It uses explicit type membership only; missing evidence is a validation failure, not negation. RDFLib lexical checks cover supported datatypes only; unknown datatype lexical validation is rejected. Registry data and instance data are separate. The parser disables RDFLib literal normalisation during loading; this helper is intended for single-threaded use. Full RDF IRI grammar, version lifecycle/immutability enforcement across registry releases, full datatype lexical coverage, controlled vocabulary declarations, expression identity canonicalisation and general-purpose graph import remain incomplete. The AST validator uses recursive traversal; extremely deep inputs may require a future iterative implementation. The fixture registry is not a production financial predicate vocabulary.
+## 5. Remaining limitations
 
-Run `python -m pytest -q` from the repository root. This increment was tested locally: 28 passed, 2 skipped (pySHACL unavailable). The prior Alpha 1 evidence above is historical. No OWL reasoner/profile check was executed; absence of directly asserted base triples is not proof of non-entailment. SHACL constraints are unchanged; procedural validation supplements them and is not a replacement for release-level conformance. No formal audit closure or maintainer approval is claimed. Next: Phase 1.1c, temporal comparison and validity/availability profiles.
+- Temporal contexts currently record qualification state only; temporal arithmetic, precision, source availability and revision comparison remain pending.
+- Complete provenance, evidence assessment, scientific models and mathematical and quantitative modules remain pending.
+- The fixture registry is not a production financial predicate vocabulary. Full IRI grammar, version lifecycle enforcement, full datatype lexical coverage, controlled vocabulary declarations and general-purpose graph import remain incomplete.
+- Structural identity canonicalisation and complete record validation remain outstanding. Recursive expression traversal may require an iterative implementation for extremely deep inputs.
+- Full SHACL execution, OWL 2 DL profile checks, consistency and satisfiability reasoning, formal non-entailment, interoperability and executable competency tests are outstanding.
+- The 47 proposed foundational requirements must not be represented as satisfied by this experimental slice.
+
+## 6. Next increment
+
+Phase 1.1c: temporal ontology and comparison algorithms, including validity, precision and availability profiles. Continue incrementally with provenance, scientific models and mathematical foundations, then execute the applicable release gates before claiming a validated release.
