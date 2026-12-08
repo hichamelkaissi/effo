@@ -47,8 +47,13 @@
       "title": "What rating information was publicly available at that date?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-02  \n**Verification:** Q, N\n\n- Fixture: Rating AA valid from 2025-01-01 but published 2025-01-03; no earlier disclosure recorded.\n- Expected: As of 2025-01-02, AA is not in the publicly available information set; actual rating may be AA.\n- Negative case / prohibited behaviour: Use later publication in an earlier information set.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Public availability independent of publication; synthetic source, not rating-specific.",
+      "algorithm_cases": [
+        "test_cq03_public_cutoff"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-04",
@@ -313,8 +318,13 @@
       "title": "Can a canonical term be identified and understood?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-03, QA-05  \n**Verification:** V\n\n- Fixture: Term T has stable IRI, label and definition; candidate U lacks definition.\n- Expected: T passes annotation checks; U fails release check.\n- Negative case / prohibited behaviour: Accept U as a released term.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Nonblank annotation checks; shared release validator and canonical IRI resolution outstanding.",
+      "algorithm_cases": [
+        "test_cq23_annotation_inventory"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-24",
@@ -354,8 +364,13 @@
       "title": "Is an unknown end date the same as an ongoing interval?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-04, CTX-04  \n**Verification:** Q, N\n\n- Fixture: Record A has unknown end; B explicitly ongoing; C has year-only precision.\n- Expected: Return three distinct temporal states/precision.\n- Negative case / prohibited behaviour: Assign a fabricated date or assume A ongoing.\n- Remediation acceptance case: Test finite endpoint equality, unknown versus unbounded versus ongoing end, UTC-equivalent instants and a partial month straddling a cutoff. Expected: correct boundary results and explicit indeterminate status where comparison is undecidable.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Unknown, unbounded, ongoing observation and imprecise cutoff tested; explicit year granularity and full retrieval outstanding.",
+      "algorithm_cases": [
+        "test_cq26_unknown_unbounded_ongoing_precision"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-27",
@@ -381,8 +396,13 @@
       "title": "Can an atemporal theorem have a publication date without a validity interval?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-05, CTX-04  \n**Verification:** Q, V\n\n- Fixture: T proved in publication P dated 2001; no economic validity interval applicable.\n- Expected: Publication year 2001; validity not applicable.\n- Negative case / prohibited behaviour: Require a validity start date for T.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Independent publication and validity axes on synthetic retrieval slice; complete theorem and provenance validation outstanding.",
+      "algorithm_cases": [
+        "test_cq28_atemporal_publication"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-29",
@@ -689,8 +709,13 @@
       "title": "Can the graph be represented using standard RDF?",
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-01  \n**Verification:** R\n\n- Fixture: Fixture contains qualified assertion, literal, resource, multiple sources and dates.\n- Expected: RDF parse and graph-isomorphic round trip preserves all semantics represented in triples.\n- Negative case / prohibited behaviour: Require a nonstandard fourth RDF triple position.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "N-Triples and RDF/XML graph isomorphism with lexical integer preservation; Turtle lexical fidelity defect outstanding.",
+      "algorithm_cases": [
+        "test_cq51_roundtrip"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-52",
@@ -976,8 +1001,13 @@
       "title": "Nested logical conditions?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-05, CTX-01  \n**Verification:** V, R, N\n\n- Fixture: NOT(AND(P,Q)) and AND(NOT(P),Q); valid OR(P,Q), implication(P,Q); malformed unary AND and cyclic expression.\n- Expected: Distinct trees round-trip; valid operator arities pass; malformed and cyclic expressions fail.\n- Negative case / prohibited behaviour: Flatten scope or automatically evaluate quoted expressions.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Distinct nested expressions, valid operators, malformed arity and cycle; formal non-entailment outstanding.",
+      "algorithm_cases": [
+        "test_cq73_nested_trees"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-74",
@@ -990,8 +1020,13 @@
       "title": "Quoted domain and predicate designators?",
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-04, CTX-03, SEM-04  \n**Verification:** V, N\n\n- Fixture: Registered object, data and class-membership modes; quoted object relation with domain D; malformed direction, unknown designator, relative IRI and literal in object mode.\n- Expected: Registry validates correct modes and rejects malformed records; quotation does not entail D(subject).\n- Negative case / prohibited behaviour: Infer typing or base relation from quotation.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Object-mode guards and explicit non-materialisation; data/membership modes covered by existing regression tests; formal non-entailment outstanding.",
+      "algorithm_cases": [
+        "test_cq74_registry_guards"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-75",
@@ -1074,8 +1109,13 @@
       "title": "Mandatory source anchor missing?",
       "original_contract": "**Category:** Provenance  \n**Requirements:** PRV-01, PRV-04, QA-10  \n**Verification:** V, Q\n\n- Fixture: Candidate extraction with unknown source version and location; otherwise equivalent approved record with identifiable anchor.\n- Expected: Candidate representable; incomplete approved record fails; complete record passes applicable shape.\n- Negative case / prohibited behaviour: Promote unknown mandatory provenance to approval.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Python validation of candidate versus approved missing anchors; shape-level equivalent and retrieval contract outstanding.",
+      "algorithm_cases": [
+        "test_cq79_approval_anchor"
+      ],
+      "algorithm_test": "tests/test_competency_batch3.py",
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
     },
     {
       "id": "CQ-80",
