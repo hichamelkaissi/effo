@@ -142,3 +142,11 @@ Function records require explicit domain and codomain set records, but the mappi
 `python -m pytest -q --disable-warnings` in the extracted repository: 101 passed, 10 skipped, 579 warnings. Baseline: 85 passed, 8 skipped. SHACL tests skipped because pySHACL is unavailable. No OWL reasoner or profile checker executed. The mathematical fixture is synthetic and not a complete scientific assertion record. W3ID activation was not checked.
 
 See `docs/references/mathematical_foundations.md` for the reference register. No books are distributed with this package.
+
+## Alpha 7 — Phase 1.1f.2: bounded quantity semantics
+
+Current version: `0.1.0-alpha.7`. Baseline: distributed Alpha 6 archive. Earlier version notes are historical. MAT-03 and MAT-05 are partially addressed, not certified complete. The existing context module is extended; no new ontology import IRI is required.
+
+Quantity values separate the exact finite decimal magnitude, semantic kind and unit. A bounded Python profile recognises monetary amounts in GBP and USD, probabilities in ratios and percentages, rate differences in ratios, percentages and basis points, and elapsed durations in seconds and minutes. Conversions use exact rational arithmetic. Cross-currency conversion is rejected, not inferred from dimensional equality. Ordinary addition of probabilities is rejected pending explicit event semantics; distinct kinds cannot be added even if dimensionally alike. Monetary addition checks currency but not economic comparability (valuation date, accounting basis, consolidation or stock/flow status); callers must establish those separately. No interest-rate annualisation, FX observations, general dimensional algebra, unit registry versioning, measurement uncertainty or QUDT mapping is implemented. The unit profile is hard-coded and does not interpret arbitrary external RDF unit declarations. The SHACL shape is structural; Python enforces the additional bounded semantics. No textbooks are redistributed.
+
+Validation: `python -m pytest -q --disable-warnings`: 117 passed, 12 skipped, 579 warnings. SHACL tests skipped because pySHACL is unavailable. No OWL profile or reasoner check was executed. W3ID registration status not checked. Next: optimisation, probability and statistical foundations.

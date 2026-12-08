@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.6> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.7> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -203,3 +203,28 @@ e:ModelEquationRole a owl:NamedIndividual .
 e:InequalityRole a owl:NamedIndividual .
 e:ConstraintRole a owl:NamedIndividual .
 e:GeneralExpressionRole a owl:NamedIndividual .
+
+# Alpha 7 quantity profile
+e:QuantityKind a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityKind"@en ; rdfs:comment "Semantic kind of measurable magnitude, distinct from its dimension."@en .
+e:QuantityUnit a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityUnit"@en ; rdfs:comment "Unit or scale used to express a quantity kind."@en .
+e:QuantityValue a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "QuantityValue"@en ; rdfs:comment "Recorded numeric magnitude with explicit kind and unit."@en .
+e:QuantityDimension a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityDimension"@en ; rdfs:comment "Dimensional category in the bounded quantity profile."@en .
+e:quantityKind a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityKind ; rdfs:label "quantityKind"@en ; rdfs:comment "Semantic kind of recorded magnitude."@en .
+e:quantityUnit a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityUnit ; rdfs:label "quantityUnit"@en ; rdfs:comment "Unit of the recorded magnitude."@en .
+e:kindDimension a owl:ObjectProperty ; rdfs:domain e:QuantityKind ; rdfs:range e:QuantityDimension ; rdfs:label "kindDimension"@en ; rdfs:comment "Dimension associated with a kind."@en .
+e:unitDimension a owl:ObjectProperty ; rdfs:domain e:QuantityUnit ; rdfs:range e:QuantityDimension ; rdfs:label "unitDimension"@en ; rdfs:comment "Dimension associated with a unit."@en .
+e:quantityNumber a owl:DatatypeProperty ; rdfs:domain e:QuantityValue ; rdfs:range xsd:decimal ; rdfs:label "quantityNumber"@en ; rdfs:comment "Exact finite decimal magnitude."@en .
+e:MoneyDimension a e:QuantityDimension .
+e:RatioDimension a e:QuantityDimension .
+e:TimeDimension a e:QuantityDimension .
+e:MonetaryAmount a e:QuantityKind ; e:kindDimension e:MoneyDimension .
+e:Probability a e:QuantityKind ; e:kindDimension e:RatioDimension .
+e:RateDifference a e:QuantityKind ; e:kindDimension e:RatioDimension .
+e:ElapsedDuration a e:QuantityKind ; e:kindDimension e:TimeDimension .
+e:GBP a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+e:USD a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+e:PureRatio a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:Percent a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:BasisPoint a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:Second a e:QuantityUnit ; e:unitDimension e:TimeDimension .
+e:Minute a e:QuantityUnit ; e:unitDimension e:TimeDimension .
