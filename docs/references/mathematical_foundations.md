@@ -19,3 +19,7 @@ The source files were supplied for consultation. The register uses their bibliog
 * A vector is not identified with a particular coordinate list, and a linear map is not identified with a particular matrix representation (Axler chapters 1–3). The corresponding basis and linear map profiles are not implemented yet.
 * Structural equivalence under bound-variable renaming is not general mathematical equivalence. No OWL identity axiom follows from a matching expression key.
 * OpenMath, Content MathML and QUDT remain interoperability candidates; no formal mapping is claimed here.
+
+## Alpha 8 — bounded mathematical modelling profiles
+
+Boyd and Vandenberghe (2004), sections 4.1–4.2, provide the reference topics for separating objective, decision variables and constraints. Casella and Berger (2024 reprint), sections 1.2, 1.4–1.6 and 2.2, provide the reference topics for probabilities, random variables, distributions and expectations; chapters 7–9 distinguish point estimation, hypothesis testing and interval estimation. These section references are grounded in the supplied contents and bibliographic pages. The finite exact-decimal representation, RDF structures and Python checks are original EFFO design choices; the references do not certify the implementation. Full source-text verification of each mathematical definition and broader interoperability remain outstanding.

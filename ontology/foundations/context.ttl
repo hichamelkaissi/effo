@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.7> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.8> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -228,3 +228,37 @@ e:Percent a e:QuantityUnit ; e:unitDimension e:RatioDimension .
 e:BasisPoint a e:QuantityUnit ; e:unitDimension e:RatioDimension .
 e:Second a e:QuantityUnit ; e:unitDimension e:TimeDimension .
 e:Minute a e:QuantityUnit ; e:unitDimension e:TimeDimension .
+
+# Alpha 8 bounded optimisation and probability profiles
+e:OptimisationProblem a owl:Class ; rdfs:label "OptimisationProblem"@en ; rdfs:comment "Specification of an objective, decision symbols and admissibility conditions."@en ; rdfs:subClassOf e:InformationContent .
+e:ProbabilitySpace a owl:Class ; rdfs:label "ProbabilitySpace"@en ; rdfs:comment "Sample space, event sigma algebra and probability measure."@en ; rdfs:subClassOf e:MathematicalObject .
+e:FiniteProbabilitySpace a owl:Class ; rdfs:label "FiniteProbabilitySpace"@en ; rdfs:comment "Finite nonempty sample space with its full power set and explicit atomic masses."@en ; rdfs:subClassOf e:ProbabilitySpace .
+e:ProbabilityAtom a owl:Class ; rdfs:label "ProbabilityAtom"@en ; rdfs:comment "Mass assignment to one outcome in a finite probability space."@en ; rdfs:subClassOf e:InformationContent .
+e:RandomVariable a owl:Class ; rdfs:label "RandomVariable"@en ; rdfs:comment "Measurable mapping from a probability space to a measurable target."@en ; rdfs:subClassOf e:MathematicalFunction .
+e:FiniteRandomVariable a owl:Class ; rdfs:label "FiniteRandomVariable"@en ; rdfs:comment "Real-valued random variable with explicit values on finite outcomes."@en ; rdfs:subClassOf e:RandomVariable .
+e:OutcomeValue a owl:Class ; rdfs:label "OutcomeValue"@en ; rdfs:comment "Assignment of a real value to an outcome."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalInference a owl:Class ; rdfs:label "StatisticalInference"@en ; rdfs:comment "Specified inferential procedure and its target."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalEstimate a owl:Class ; rdfs:label "StatisticalEstimate"@en ; rdfs:comment "Recorded estimate produced by an inferential procedure."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalDataset a owl:Class ; rdfs:label "StatisticalDataset"@en ; rdfs:comment "Identified collection of observations."@en ; rdfs:subClassOf e:InformationContent .
+e:objectiveExpression a owl:ObjectProperty ; rdfs:label "objectiveExpression"@en ; rdfs:comment "Explicit objectiveExpression link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalExpressionRecord .
+e:decisionSymbol a owl:ObjectProperty ; rdfs:label "decisionSymbol"@en ; rdfs:comment "Explicit decisionSymbol link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalSymbol .
+e:constraintExpression a owl:ObjectProperty ; rdfs:label "constraintExpression"@en ; rdfs:comment "Explicit constraintExpression link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalExpressionRecord .
+e:optimisationDirection a owl:ObjectProperty ; rdfs:label "optimisationDirection"@en ; rdfs:comment "Explicit optimisationDirection link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem .
+e:sampleOutcome a owl:ObjectProperty ; rdfs:label "sampleOutcome"@en ; rdfs:comment "Explicit sampleOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteProbabilitySpace ; rdfs:range e:MathematicalObject .
+e:atomicMass a owl:ObjectProperty ; rdfs:label "atomicMass"@en ; rdfs:comment "Explicit atomicMass link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteProbabilitySpace ; rdfs:range e:ProbabilityAtom .
+e:massOutcome a owl:ObjectProperty ; rdfs:label "massOutcome"@en ; rdfs:comment "Explicit massOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range e:MathematicalObject .
+e:randomSpace a owl:ObjectProperty ; rdfs:label "randomSpace"@en ; rdfs:comment "Explicit randomSpace link in the bounded mathematical profile."@en ; rdfs:domain e:RandomVariable ; rdfs:range e:ProbabilitySpace .
+e:outcomeAssignment a owl:ObjectProperty ; rdfs:label "outcomeAssignment"@en ; rdfs:comment "Explicit outcomeAssignment link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteRandomVariable ; rdfs:range e:OutcomeValue .
+e:assignedOutcome a owl:ObjectProperty ; rdfs:label "assignedOutcome"@en ; rdfs:comment "Explicit assignedOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:OutcomeValue ; rdfs:range e:MathematicalObject .
+e:inferenceDataset a owl:ObjectProperty ; rdfs:label "inferenceDataset"@en ; rdfs:comment "Explicit inferenceDataset link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference ; rdfs:range e:StatisticalDataset .
+e:inferenceTarget a owl:ObjectProperty ; rdfs:label "inferenceTarget"@en ; rdfs:comment "Explicit inferenceTarget link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference ; rdfs:range e:MathematicalSymbol .
+e:inferenceMethod a owl:ObjectProperty ; rdfs:label "inferenceMethod"@en ; rdfs:comment "Explicit inferenceMethod link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference .
+e:estimateProcedure a owl:ObjectProperty ; rdfs:label "estimateProcedure"@en ; rdfs:comment "Explicit estimateProcedure link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:StatisticalInference .
+e:estimateQuantity a owl:ObjectProperty ; rdfs:label "estimateQuantity"@en ; rdfs:comment "Explicit estimateQuantity link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:QuantityValue .
+e:massNumber a owl:DatatypeProperty ; rdfs:label "massNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range xsd:decimal .
+e:assignedNumber a owl:DatatypeProperty ; rdfs:label "assignedNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:OutcomeValue ; rdfs:range xsd:decimal .
+e:Minimise a owl:NamedIndividual .
+e:Maximise a owl:NamedIndividual .
+e:PointEstimation a owl:NamedIndividual .
+e:IntervalEstimation a owl:NamedIndividual .
+e:HypothesisTesting a owl:NamedIndividual .

@@ -1,0 +1,6 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:FiniteProbabilityShape a sh:NodeShape ; sh:targetClass e:FiniteProbabilitySpace ; sh:nodeKind sh:IRI ; sh:property [ sh:path e:sampleOutcome ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ; sh:property [ sh:path e:atomicMass ; sh:minCount 1 ; sh:class e:ProbabilityAtom ] .
+e:ProbabilityAtomShape a sh:NodeShape ; sh:targetClass e:ProbabilityAtom ; sh:property [ sh:path e:massOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ; sh:property [ sh:path e:massNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0.0 ; sh:maxInclusive 1.0 ] .
+e:OptimisationShape a sh:NodeShape ; sh:targetClass e:OptimisationProblem ; sh:property [ sh:path e:objectiveExpression ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalExpressionRecord ] ; sh:property [ sh:path e:decisionSymbol ; sh:minCount 1 ; sh:class e:MathematicalSymbol ] ; sh:property [ sh:path e:optimisationDirection ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Minimise e:Maximise) ] .

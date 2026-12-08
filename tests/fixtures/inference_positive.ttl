@@ -1,0 +1,19 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/inference/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:s a e:FiniteProbabilitySpace ; e:sampleOutcome f:a,f:b ; e:atomicMass f:pa,f:pb .
+f:a a e:MathematicalObject . f:b a e:MathematicalObject .
+f:pa a e:ProbabilityAtom ; e:massOutcome f:a ; e:massNumber 0.25 .
+f:pb a e:ProbabilityAtom ; e:massOutcome f:b ; e:massNumber 0.75 .
+f:r a e:FiniteRandomVariable ; e:randomSpace f:s ; e:outcomeAssignment f:va,f:vb .
+f:va a e:OutcomeValue ; e:assignedOutcome f:a ; e:assignedNumber 0.0 .
+f:vb a e:OutcomeValue ; e:assignedOutcome f:b ; e:assignedNumber 2.0 .
+f:ctx a e:InformationContent .
+f:x a e:MathematicalSymbol ; e:symbolScope f:ctx ; e:mathSort e:RealSort ; e:symbolGlyph "x" .
+f:v a e:MathematicalExpression ; e:mathConstructor e:SymbolNode ; e:mathSymbol f:x .
+f:obj a e:MathematicalExpressionRecord ; e:mathContext f:ctx ; e:mathRoot f:v ; e:mathFreeSymbol f:x ; e:mathExpressionRole e:GeneralExpressionRole .
+f:opt a e:OptimisationProblem ; e:objectiveExpression f:obj ; e:decisionSymbol f:x ; e:optimisationDirection e:Minimise .
+f:data a e:StatisticalDataset .
+f:proc a e:StatisticalInference ; e:inferenceDataset f:data ; e:inferenceTarget f:x ; e:inferenceMethod e:PointEstimation .
+f:estimate a e:StatisticalEstimate ; e:estimateProcedure f:proc ; e:estimateQuantity f:qty .
+f:qty a e:QuantityValue ; e:quantityKind e:Probability ; e:quantityUnit e:PureRatio ; e:quantityNumber 0.25 .
