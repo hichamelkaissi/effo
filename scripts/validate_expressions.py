@@ -101,6 +101,11 @@ def validate(reg, data, schema):
     for n in candidates: walk(n)
     for p in data.subjects(RDF.type,E.Proposition):
         require(iri(p),'proposition requires IRI'); n=one(data,p,E.hasExpression); walk(n)
-        kinds=list(data.objects(p,E.contentKind)); expected=E.AtomicProposition if (n,RDF.type,E.AtomicContent) in data else E.CompoundProposition
-        require(not kinds or kinds==[expected],'legacy kind mismatch')
+    # Alpha 10 uses contentKind for communicative classification, not syntax.
+    # Constructor identity is already checked by walk().
+    if __package__:
+        from .validate_content_kinds import validate as validate_kinds
+    else:
+        from validate_content_kinds import validate as validate_kinds
+    validate_kinds(data)
     return len(done)

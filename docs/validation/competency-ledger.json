@@ -32,7 +32,7 @@
         "TMP-01",
         "TMP-04"
       ],
-      "title": "What was a bank\u2019s rating on a given date?",
+      "title": "What was a bank’s rating on a given date?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-01, CTX-01, TMP-04  \n**Verification:** Q\n\n- Fixture: A has rating AAA during [2024-01-01, 2025-01-01), AA during [2025-01-01, 2026-01-01).\n- Expected: On 2024-12-31: AAA; on 2025-01-01: AA.\n- Negative case / prohibited behaviour: Return both as simultaneously applicable in the same rating context.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
@@ -549,7 +549,7 @@
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-06, EPI-01  \n**Verification:** Q, N\n\n- Fixture: Claim A describes measured employment; B recommends a policy conditional on welfare objective W.\n- Expected: Return descriptive A and normative B with W.\n- Negative case / prohibited behaviour: Treat B as empirical observation.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Bounded curated content kinds and conditional objective references implemented. Full objective semantics, provenance of classification, complete epistemic roles and formal CI evidence remain open. SCI-06 remains later scope.",
+      "remaining": "Bounded curated content kinds and conditional objective references implemented. Full objective semantics, provenance of classification, complete epistemic roles and formal CI evidence remain open. SCI-06 remains later scope. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
       "remediation1": {
         "test_file": "tests/test_remediation_d1.py",
         "regimes": [
@@ -557,6 +557,13 @@
           "SHACL",
           "OWL reasoner pending"
         ]
+      },
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_alpha10_classification_in_atomic_interface"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
       }
     },
     {
@@ -749,7 +756,14 @@
         "CQ-48-B2"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Full original contract and all required verification methods remain to be assessed. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_linked_recovery"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
+      }
     },
     {
       "id": "CQ-49",
@@ -780,7 +794,14 @@
         "CQ-50-Q07"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Full original contract and all required verification methods remain to be assessed. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_unknown_qualification_and_root_selection"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
+      }
     },
     {
       "id": "CQ-51",
@@ -792,7 +813,7 @@
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-01  \n**Verification:** R\n\n- Fixture: Fixture contains qualified assertion, literal, resource, multiple sources and dates.\n- Expected: RDF parse and graph-isomorphic round trip preserves all semantics represented in triples.\n- Negative case / prohibited behaviour: Require a nonstandard fourth RDF triple position.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Verified Turtle export via N-Triples subset for five adversarial lexical forms; general Turtle ingestion, dataset round-trip and integration with future exporters outstanding.",
+      "remaining": "Verified Turtle export via N-Triples subset for five adversarial lexical forms; general Turtle ingestion, dataset round-trip and integration with future exporters outstanding. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
       "algorithm_cases": [
         "test_cq51_roundtrip"
       ],
@@ -802,6 +823,13 @@
         "test": "test_cq51_lossless_turtle_export",
         "file": "tests/test_competency_batch5.py",
         "regime": "Explicit graph and Python; no OWL inference"
+      },
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_roundtrip_recovery"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
       }
     },
     {
@@ -1297,7 +1325,14 @@
         "CQ-80-Q11"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Full original contract and all required verification methods remain to be assessed. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_linked_recovery"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
+      }
     },
     {
       "id": "CQ-81",
@@ -1346,7 +1381,7 @@
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-01, CTX-05, CTX-07, RDF-01  \n**Verification:** R, V\n\n- Fixture: Qualified implication with nested conjunction exported through atomic interface.\n- Expected: Return structured content or explicit unsupported conversion; preserve original expression graph.\n- Negative case / prohibited behaviour: Fabricate atomic triple or discard conditions.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Ground explicit graph atomic interface guard and independent full graph export; complete contextual recovery, approved-record validation and broader expression profiles outstanding.",
+      "remaining": "Ground explicit graph atomic interface guard and independent full graph export; complete contextual recovery, approved-record validation and broader expression profiles outstanding. D2 adds bounded graph recovery; named graph membership, full applicability conditions, boundary class evidence and full profile validation remain outstanding.",
       "batch6": {
         "file": "tests/test_competency_batch6.py",
         "tests": [
@@ -1354,6 +1389,13 @@
           "test_cq83_atomic_control"
         ],
         "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      },
+      "remediation_d2": {
+        "file": "tests/test_remediation_d2.py",
+        "tests": [
+          "test_compound_recovery"
+        ],
+        "regime": "Bounded explicit graph recovery; no formal entailment or dataset certification"
       }
     }
   ]

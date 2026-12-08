@@ -1,6 +1,9 @@
 """Curated explicit content classification, not natural-language interpretation."""
 from rdflib import RDF
-from scripts.validate_expressions import E, require, one, iri
+if __package__:
+    from .validate_expressions import E, require, one, iri
+else:
+    from validate_expressions import E, require, one, iri
 KINDS={E.DescriptiveContent,E.PositiveTheoreticalContent,E.NormativeContent,E.MethodologicalContent}
 
 def validate(g):

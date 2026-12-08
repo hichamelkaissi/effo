@@ -2,7 +2,10 @@
 from decimal import Decimal
 import re
 from rdflib import RDF, XSD, Literal
-from validate_temporal import E, _iri, read_extent
+if __package__:
+    from .validate_temporal import E, _iri, read_extent
+else:
+    from validate_temporal import E, _iri, read_extent
 
 class ProvenanceError(ValueError): pass
 
