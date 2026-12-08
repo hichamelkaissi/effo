@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/provenance/> .
+@prefix c: <https://w3id.org/effo/fixture/> .
+@prefix t: <https://w3id.org/effo/fixture/temporal/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:work a e:SourceWork .
+f:s1 a e:SourceVersion ; e:sourceWork f:work ; e:hasContributor f:credit1,f:credit2 .
+f:s2 a e:SourceVersion ; e:sourceWork f:work .
+f:credit1 a e:ContributorAssignment ; e:contributor f:author1 ; e:contributorRole e:Author .
+f:credit2 a e:ContributorAssignment ; e:contributor f:author2 ; e:contributorRole e:Author .
+f:method a e:AssessmentMethod ; e:methodVersion "1" .
+f:act a e:AssertionAct ; e:assertingAgent f:author1 .
+f:extract a e:ExtractionActivity ; e:activityMethod f:method .
+f:p1 a e:ProvenanceRecord ; e:sourceVersion f:s1 ; e:sourceLocator "p. 4" ; e:originalAct f:act ; e:extractionActivity f:extract .
+f:p2 a e:ProvenanceRecord ; e:sourceVersion f:s2 ; e:sourceLocator "p. 7" .
+f:a1 a e:AssertionRecord ; e:assertsContent c:prop ; e:stance e:Affirmed ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance f:p1 ; e:recordingTime t:tFeb1 .
+f:a2 a e:AssertionRecord ; e:assertsContent c:prop ; e:stance e:Denied ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance f:p2 ; e:recordingTime t:tApr1 .
+f:derive a e:DerivationActivity ; e:activityMethod f:method ; e:inputAssertion f:a1,f:a2 .
+f:p3 a e:ProvenanceRecord ; e:derivationActivity f:derive .
+f:a3 a e:AssertionRecord ; e:assertsContent c:prop ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:Derived ; e:hasProvenance f:p3 ; e:recordingTime t:tApr1 .
+f:ev1 a e:EvidenceItem ; e:evidenceSource f:s1 .
+f:ev2 a e:EvidenceItem ; e:evidenceSource f:s2 .
+f:scale a e:AssessmentScale ; e:scaleMinimum 0.0 ; e:scaleMaximum 1.0 ; e:scaleUnit e:Dimensionless .
+f:eval1 a e:EvidenceAssessment ; e:assessmentTarget f:a1 ; e:assessmentKind e:EpistemicEvaluation ; e:assessor f:reviewer1 ; e:assessmentMethod f:method ; e:assessmentConclusion e:Supports ; e:hasEvidence f:ev1 .
+f:eval2 a e:EvidenceAssessment ; e:assessmentTarget f:a1 ; e:assessmentKind e:EpistemicEvaluation ; e:assessor f:reviewer2 ; e:assessmentMethod f:method ; e:assessmentConclusion e:Challenges ; e:hasEvidence f:ev2 .
+f:eval3 a e:EvidenceAssessment ; e:assessmentTarget f:extract ; e:assessmentKind e:ExtractionConfidence ; e:assessor f:reviewer1 ; e:assessmentMethod f:method ; e:assessmentConclusion e:Inconclusive ; e:hasEvidence f:ev1 ; e:assessmentValue 0.8 ; e:assessmentScale f:scale .
+f:role1 a e:ScientificRoleAssignment ; e:roleContent c:prop ; e:roleContext f:model1 ; e:scientificRole f:Assumption .
+f:role2 a e:ScientificRoleAssignment ; e:roleContent c:prop ; e:roleContext f:model2 ; e:scientificRole f:Hypothesis .
+f:extract2 a e:ExtractionActivity ; e:activityMethod f:method .
+f:p4 a e:ProvenanceRecord ; e:sourceVersion f:s1 ; e:sourceLocator "p. 4" ; e:originalAct f:act ; e:extractionActivity f:extract2 .
+f:a4 a e:AssertionRecord ; e:assertsContent c:prop ; e:stance e:Reported ; e:reviewStatus e:Candidate ; e:sourceProfile e:CorpusDerived ; e:hasProvenance f:p4 .
+f:p5 a e:ProvenanceRecord ; e:originalAct f:act .
+f:a5 a e:AssertionRecord ; e:assertsContent c:prop ; e:stance e:Affirmed ; e:reviewStatus e:Approved ; e:sourceProfile e:Direct ; e:hasProvenance f:p5 ; e:recordingTime t:tFeb1 .

@@ -1,11 +1,11 @@
 # EFFO — Experimental foundational implementation
 
-**Current version:** 0.1.0-alpha.3  
-**Development stage:** Phase 1.1c — Temporal ontology and comparison algorithms  
+**Current version:** 0.1.0-alpha.4  
+**Development stage:** Phase 1.1d — Provenance and epistemic assessments  
 **Status:** Experimental; not a validated public release  
 **Baseline:** EFFO-ADR-001 v0.2.0-draft and revised ontological commitments and contextual representation specifications.
 
-Alpha 3 supersedes Alpha 2. Maintainer acceptance of the ADR is not assumed. The proposed namespace `https://w3id.org/effo/` is provisional: W3ID pull request [#7454](https://github.com/perma-id/w3id.org/pull/7454) was submitted, but registration and live redirects have not been verified for this snapshot. Module version IRIs identify alpha.3; live version-specific redirects remain unresolved. No external ontology imports are used.
+Alpha 4 supersedes Alpha 3. Maintainer acceptance of the ADR is not assumed. The proposed namespace `https://w3id.org/effo/` is provisional: W3ID pull request [#7454](https://github.com/perma-id/w3id.org/pull/7454) was submitted, but registration and live redirects have not been verified for this snapshot. Module version IRIs identify alpha.4; live version-specific redirects remain unresolved. No external ontology imports are used.
 
 ## 1. Current implementation
 
@@ -25,6 +25,12 @@ Validity (`hasValidity`), observation (`observationTime`), reference period (`re
 
 `local_snapshot` takes an explicit correction family, recording/availability cutoff and effective cutoff. An optional audience selects the evidence-availability rather than local-recording view. Corrections are selected only when their cutoff conditions and lineage are definite; uncertainty is reported separately and competing eligible correction heads remain contested. The `selected` set is the definite-evidence frontier, not a guarantee that no unknown correction exists; consumers must inspect `uncertain` and `contested`. The procedure never deletes or mutates source records. This is a bounded correction-family algorithm, not a complete historical KG retrieval engine. It does not prove provenance authenticity, resolve source disagreement, or define when evidence itself has been revised.
 
+### Alpha 4 provenance and evidence profile
+
+The context module extends the existing import closure without a new module IRI. SourceWork and SourceVersion are separate; contributor assignments identify an agent and role without inferring invention. AssertionAct, ExtractionActivity, DerivationActivity, AssertionRecord and ProvenanceRecord have distinct record identities. The original asserting agent is independent of the extractor or assessor. Approved records require an explicit source profile (CorpusDerived, Derived or Direct), a proposition, stance, explicit applicability and validity contexts, exact qualified recording time and provenance. Corpus-derived approval requires a named, explicitly typed source version and a nonblank locator in each provenance record; derived approval requires inputs and a versioned method; direct approval requires an original act and asserting agent. Candidates may lack anchors. This is structural eligibility for review, not authentication, proof of locator precision, or evidence that an approval is justified. The validator detects cyclic supplied derivation lineage. Legacy temporal-only candidate fixtures remain partial records, not complete approval fixtures.
+
+EvidenceAssessment records are independent of both sources and assertions. Each requires a kind, target, assessor, versioned method, qualitative conclusion and at least one typed evidence item linked to a source version. A numerical value requires an identified decimal scale with explicit inclusive bounds and unit designation. Extraction confidence targets an extraction activity; source reliability targets a source version; statistical and model uncertainty currently target propositions in this bounded profile; epistemic evaluations target propositions or assertion records. The latter kinds will need refined domain-specific targets and methods in later modules. Supports/Challenges/Inconclusive are a minimal qualitative vocabulary; they are not universal categories for all future assessment methods. No universal confidence score or aggregation is implemented. Identical assessments remain independently identifiable. Scientific role assignments are checked separately from assertion stance. All checks use explicit RDF data, not a reasoner or graph mutation. Provenance and temporal/expression validators are complementary; the new validator does not itself run complete expression or temporal-graph validation. Unknown mandatory anchors cannot be satisfied by missing RDF values; free-text locator authenticity and sentinel recognition are not verified. No automatic fact projection, source trust evaluation or proof verification is performed. PROV-O mapping and complete record-closure recovery remain outstanding.
+
 ## 2. Repository layout
 
 | Path | Purpose |
@@ -43,6 +49,10 @@ Validity (`hasValidity`), observation (`observationTime`), reference period (`re
 | `tests/test_expressions.py` | Predicate and expression regression tests |
 | `tests/fixtures/temporal_positive.ttl` | Synthetic temporal slice (not a complete assertion/provenance fixture) |
 | `tests/test_temporal.py` | Temporal and historical retrieval regression tests |
+| `constraints/provenance.ttl` | Structural approval and assessment SHACL slice |
+| `scripts/validate_provenance.py` | Explicit provenance and assessment validation |
+| `tests/fixtures/provenance_positive.ttl` | Synthetic source, attribution, derivation and assessment records |
+| `tests/test_provenance.py` | Positive and negative provenance tests |
 | `requirements-dev.txt` | Direct development dependency pins |
 | `docs/specifications/` | Architectural specifications, audit and proposed decisions |
 
@@ -61,6 +71,17 @@ The positive fixture tests shared proposition retrieval with opposite stances. T
 
 ## 4. Verification evidence
 
+Current Alpha 4 suite executed against the implementation derived from uploaded `effo-main (2).zip` (commit 1f9229b96a5226ffbf442f2b4e669e6b4a8f0b9a):
+
+```
+71 passed, 6 skipped, 579 warnings
+```
+
+RDFLib 7.5.0; pySHACL unavailable. Six skipped tests are positive/negative contextual, temporal and provenance SHACL cases. The ontology union has 605 triples, 43 classes, 62 object properties and 15 datatype properties (120 inventory terms). All previous tests retained. New tests cover approval prerequisites, competing attributed claims, original attribution and separate extractions, derivation cycle rejection, assessment identity, target kinds, scale bounds and missing evidence. These support PRV-01–05 and EPI-01–03 and selected aspects of CQ-19, CQ-45, CQ-46, CQ-71, CQ-79 and CQ-80. They do not establish full competency coverage, formal non-entailment, OWL profile compliance or SHACL conformance. The source snapshot specifications are unchanged. No live W3ID checks or external imports performed.
+
+### Historical Alpha 3 verification (not current evidence)
+
+
 On 8 December 2026, the complete Alpha 3 Python suite was executed against the implementation derived from the uploaded `effo-main (1).zip` snapshot (commit a7618147fe205e2b9dce99852ed474055ecfe223):
 
 ```text
@@ -74,7 +95,7 @@ Historical evidence: Alpha 1 reported 5 passed and 2 skipped; Alpha 2 reported 2
 ## 5. Remaining limitations
 
 - Temporal profile is experimental. Complete OWL-Time mapping, named cross-domain conversion, general-purpose temporal retrieval, source/evidence verification, observation modelling, legacy migration, all linked-record constraints and full competency test contracts remain outstanding. `ongoingAsOf` is a bounded consistency check, not a complete theory of ongoing events.
-- Complete provenance, evidence assessment, scientific models and mathematical and quantitative modules remain pending.
+- Provenance and assessments are partial experimental profiles. Source authentication, full recovery, PROV-O alignment and complete constraint coverage remain pending, as do scientific models and mathematical and quantitative modules.
 - The fixture registry is not a production financial predicate vocabulary. Full IRI grammar, version lifecycle enforcement, full datatype lexical coverage, controlled vocabulary declarations and general-purpose graph import remain incomplete.
 - Structural identity canonicalisation and complete record validation remain outstanding. Recursive expression traversal may require an iterative implementation for extremely deep inputs.
 - Full SHACL execution, OWL 2 DL profile checks, consistency and satisfiability reasoning, formal non-entailment, interoperability and executable competency tests are outstanding.
@@ -82,4 +103,4 @@ Historical evidence: Alpha 1 reported 5 passed and 2 skipped; Alpha 2 reported 2
 
 ## 6. Next increment
 
-Phase 1.1d: provenance and epistemic assessments. Continue incrementally with scientific models and mathematical foundations, then execute the applicable release gates before claiming a validated release.
+Phase 1.1e: scientific models and intellectual relationships. Continue incrementally with mathematical foundations, then execute the applicable release gates before claiming a validated release.

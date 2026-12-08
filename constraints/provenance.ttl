@@ -1,0 +1,22 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:ApprovalProvenanceShape a sh:NodeShape ; sh:targetSubjectsOf e:reviewStatus ; sh:property [ sh:path e:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:or (
+ [ sh:property [ sh:path e:reviewStatus ; sh:hasValue e:Candidate ] ]
+ [ sh:property [ sh:path e:reviewStatus ; sh:hasValue e:Approved ] ;
+   sh:property [ sh:path e:sourceProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:CorpusDerived e:Derived e:Direct) ] ;
+   sh:property [ sh:path e:hasProvenance ; sh:minCount 1 ; sh:class e:ProvenanceRecord ] ;
+   sh:property [ sh:path e:recordingTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+   sh:or (
+     [ sh:property [ sh:path e:sourceProfile ; sh:hasValue e:CorpusDerived ] ; sh:property [ sh:path e:hasProvenance ; sh:node e:CorpusAnchorShape ] ]
+     [ sh:property [ sh:path e:sourceProfile ; sh:hasValue e:Derived ] ; sh:property [ sh:path e:hasProvenance ; sh:node [ sh:property [ sh:path e:derivationActivity ; sh:minCount 1 ; sh:class e:DerivationActivity ] ] ] ]
+     [ sh:property [ sh:path e:sourceProfile ; sh:hasValue e:Direct ] ; sh:property [ sh:path e:hasProvenance ; sh:node [ sh:property [ sh:path e:originalAct ; sh:minCount 1 ; sh:class e:AssertionAct ] ] ] ]
+   ) ] ) .
+e:CorpusAnchorShape a sh:NodeShape ; sh:property [ sh:path e:sourceVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ; sh:property [ sh:path e:sourceLocator ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ] .
+e:AssessmentShape a sh:NodeShape ; sh:targetClass e:EvidenceAssessment ; sh:targetSubjectsOf e:assessmentTarget ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:assessor ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:assessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ;
+ sh:property [ sh:path e:assessmentKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ExtractionConfidence e:SourceReliability e:StatisticalUncertainty e:ModelUncertainty e:EpistemicEvaluation) ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .

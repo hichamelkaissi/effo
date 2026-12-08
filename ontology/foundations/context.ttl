@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.3> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.4> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -51,3 +51,57 @@ e:Unknown a owl:NamedIndividual ; rdfs:label "Unknown"@en .
 e:Unbounded a owl:NamedIndividual ; rdfs:label "Unbounded"@en .
 e:Specified a owl:NamedIndividual ; rdfs:label "Specified"@en .
 e:NotApplicable a owl:NamedIndividual ; rdfs:label "NotApplicable"@en .
+
+# Alpha 4 provenance and assessment profile.
+e:SourceWork a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SourceWork"@en ; rdfs:comment "Identifiable source work independent of a particular version."@en .
+e:ContributorAssignment a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "ContributorAssignment"@en ; rdfs:comment "Identified contribution to a source version in a specified role."@en .
+e:ExtractionActivity a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ExtractionActivity"@en ; rdfs:comment "Activity extracting an assertion from a source."@en .
+e:DerivationActivity a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "DerivationActivity"@en ; rdfs:comment "Activity deriving a record from input assertions."@en .
+e:EvidenceItem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EvidenceItem"@en ; rdfs:comment "Identified evidence item cited in an assessment."@en .
+e:AssessmentMethod a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentMethod"@en ; rdfs:comment "Identified version of an assessment or derivation method."@en .
+e:AssessmentScale a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentScale"@en ; rdfs:comment "Identified numeric scale with declared inclusive bounds and unit designation."@en .
+e:sourceWork a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:SourceWork ; rdfs:label "sourceWork"@en ; rdfs:comment "Work instantiated by a source version."@en .
+e:hasContributor a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:ContributorAssignment ; rdfs:label "hasContributor"@en ; rdfs:comment "Contributor assignment for this version."@en .
+e:contributor a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:range e:Entity ; rdfs:label "contributor"@en ; rdfs:comment "Agent credited with a contribution."@en .
+e:contributorRole a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:label "contributorRole"@en ; rdfs:comment "Designation of contribution role, not invention."@en .
+e:sourceProfile a owl:ObjectProperty ; rdfs:domain e:AssertionRecord ; rdfs:label "sourceProfile"@en ; rdfs:comment "Provenance profile of an assertion record."@en .
+e:originalAct a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:AssertionAct ; rdfs:label "originalAct"@en ; rdfs:comment "Original assertion act, if known."@en .
+e:extractionActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:ExtractionActivity ; rdfs:label "extractionActivity"@en ; rdfs:comment "Separate extraction activity."@en .
+e:derivationActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:DerivationActivity ; rdfs:label "derivationActivity"@en ; rdfs:comment "Separate derivation activity."@en .
+e:inputAssertion a owl:ObjectProperty ; rdfs:domain e:DerivationActivity ; rdfs:range e:AssertionRecord ; rdfs:label "inputAssertion"@en ; rdfs:comment "Input record used by derivation."@en .
+e:activityMethod a owl:ObjectProperty ; rdfs:range e:AssessmentMethod ; rdfs:label "activityMethod"@en ; rdfs:comment "Versioned method used by activity."@en .
+e:assessmentTarget a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessmentTarget"@en ; rdfs:comment "Target evaluated by the assessment."@en .
+e:assessor a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessor"@en ; rdfs:comment "Identified assessor."@en .
+e:assessmentMethod a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "assessmentMethod"@en ; rdfs:comment "Versioned method used for assessment."@en .
+e:assessmentConclusion a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentConclusion"@en ; rdfs:comment "Explicit qualitative conclusion, not truth."@en .
+e:hasEvidence a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "hasEvidence"@en ; rdfs:comment "Identified evidence used in evaluation."@en .
+e:assessmentKind a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentKind"@en ; rdfs:comment "Kind of evaluation determining admissible targets."@en .
+e:assessmentScale a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentScale ; rdfs:label "assessmentScale"@en ; rdfs:comment "Numeric scale of this assessment."@en .
+e:evidenceSource a owl:ObjectProperty ; rdfs:domain e:EvidenceItem ; rdfs:range e:SourceVersion ; rdfs:label "evidenceSource"@en ; rdfs:comment "Source version supplying an evidence item."@en .
+e:scaleUnit a owl:ObjectProperty ; rdfs:domain e:AssessmentScale ; rdfs:label "scaleUnit"@en ; rdfs:comment "Explicit unit designation, including dimensionless."@en .
+e:sourceIdentifier a owl:DatatypeProperty ; rdfs:domain e:SourceVersion ; rdfs:range xsd:string ; rdfs:label "sourceIdentifier"@en ; rdfs:comment "External source identifier as recorded."@en .
+e:methodVersion a owl:DatatypeProperty ; rdfs:domain e:AssessmentMethod ; rdfs:range xsd:string ; rdfs:label "methodVersion"@en ; rdfs:comment "Version identifier of method."@en .
+e:assessmentValue a owl:DatatypeProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range xsd:decimal ; rdfs:label "assessmentValue"@en ; rdfs:comment "Numeric value on its identified scale."@en .
+e:scaleMinimum a owl:DatatypeProperty ; rdfs:domain e:AssessmentScale ; rdfs:range xsd:decimal ; rdfs:label "scaleMinimum"@en ; rdfs:comment "Inclusive lower bound of scale."@en .
+e:scaleMaximum a owl:DatatypeProperty ; rdfs:domain e:AssessmentScale ; rdfs:range xsd:decimal ; rdfs:label "scaleMaximum"@en ; rdfs:comment "Inclusive upper bound of scale."@en .
+e:CorpusDerived a owl:NamedIndividual ; rdfs:label "CorpusDerived"@en .
+e:Derived a owl:NamedIndividual ; rdfs:label "Derived"@en .
+e:Direct a owl:NamedIndividual ; rdfs:label "Direct"@en .
+e:ExtractionConfidence a owl:NamedIndividual ; rdfs:label "ExtractionConfidence"@en .
+e:SourceReliability a owl:NamedIndividual ; rdfs:label "SourceReliability"@en .
+e:StatisticalUncertainty a owl:NamedIndividual ; rdfs:label "StatisticalUncertainty"@en .
+e:ModelUncertainty a owl:NamedIndividual ; rdfs:label "ModelUncertainty"@en .
+e:EpistemicEvaluation a owl:NamedIndividual ; rdfs:label "EpistemicEvaluation"@en .
+e:Supports a owl:NamedIndividual ; rdfs:label "Supports"@en .
+e:Challenges a owl:NamedIndividual ; rdfs:label "Challenges"@en .
+e:Inconclusive a owl:NamedIndividual ; rdfs:label "Inconclusive"@en .
+e:Author a owl:NamedIndividual ; rdfs:label "Author"@en .
+e:Editor a owl:NamedIndividual ; rdfs:label "Editor"@en .
+e:Affirmed a owl:NamedIndividual ; rdfs:label "Affirmed"@en .
+e:Denied a owl:NamedIndividual ; rdfs:label "Denied"@en .
+e:Reported a owl:NamedIndividual ; rdfs:label "Reported"@en .
+e:Questioned a owl:NamedIndividual ; rdfs:label "Questioned"@en .
+e:Candidate a owl:NamedIndividual ; rdfs:label "Candidate"@en .
+e:Approved a owl:NamedIndividual ; rdfs:label "Approved"@en .
+e:Dimensionless a owl:NamedIndividual ; rdfs:label "Dimensionless"@en .
+e:assertingAgent a owl:ObjectProperty ; rdfs:domain e:AssertionAct ; rdfs:range e:Entity ; rdfs:label "assertingAgent"@en ; rdfs:comment "Agent making the original assertion act, distinct from an extractor or reviewer."@en .
