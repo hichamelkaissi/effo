@@ -1,0 +1,46 @@
+"""Fail-closed checks for local ontology dependency inventory and byte identity.
+
+An inventory entry is not independent evidence of licence or semantic approval.
+"""
+from hashlib import sha256
+from pathlib import Path
+from rdflib import RDF, OWL
+from scripts.validate_expressions import parse
+
+
+def ontology_inventory(root):
+    root = Path(root)
+    entries = {}
+    for path in sorted((root / 'ontology').rglob('*.ttl')):
+        g = parse(path)
+        ids = list(g.subjects(RDF.type, OWL.Ontology))
+        if len(ids) != 1 or str(ids[0]) in entries:
+            raise ValueError(f'Invalid or duplicate ontology identifier: {path}')
+        identifier = ids[0]
+        versions = list(g.objects(identifier, OWL.versionIRI))
+        if len(versions) != 1:
+            raise ValueError(f'Missing or ambiguous version: {path}')
+        entries[str(identifier)] = {'path': path.relative_to(root).as_posix(),
+            'version': str(versions[0]), 'sha256': sha256(path.read_bytes()).hexdigest(),
+            'imports': sorted(str(x) for x in g.objects(identifier, OWL.imports))}
+    if not entries:
+        raise ValueError('Empty ontology inventory')
+    return entries
+
+
+def require_local_imports(entries):
+    """Current foundation policy: only the local import closure is admitted.
+
+    External imports require a later reviewed, versioned inventory policy.
+    """
+    unknown = sorted({dep for entry in entries.values() for dep in entry['imports']} - set(entries))
+    if unknown:
+        raise ValueError('Unreviewed external import: ' + ', '.join(unknown))
+
+
+def require_same_version_bytes(previous, current):
+    """Flag changes under an identical version; not a semantic equivalence test."""
+    for identifier in previous.keys() & current.keys():
+        old, new = previous[identifier], current[identifier]
+        if old['version'] == new['version'] and old['sha256'] != new['sha256']:
+            raise ValueError(f'Changed bytes under same version: {identifier}')

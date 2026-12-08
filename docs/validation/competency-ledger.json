@@ -14,8 +14,15 @@
       "title": "Who owes whom under a particular loan?",
       "original_contract": "**Category:** Economic reality  \n**Requirements:** SEM-02, SEM-06, FIN-01  , SEM-07\n**Verification:** Q, N\n\n- Fixture: Loan L creates obligation O; A is creditor, B debtor.\n- Expected: O: debtor B, creditor A; L creates O.\n- Negative case / prohibited behaviour: Reverse creditor and debtor or identify loan with obligation.\n- Remediation acceptance case: The loan occurrence and an attributed proposition about it have distinct identifiers; retain participant roles independently of assertion stance.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Synthetic role identifiers and independent stance only; financial creation relation, loan semantics and formal non-entailment outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq01_roles_independent_of_stance"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-02",
@@ -225,8 +232,15 @@
       "title": "Does an expired rule still apply today?",
       "original_contract": "**Category:** Economic reality  \n**Requirements:** CTX-03, FIN-05  \n**Verification:** Q, N\n\n- Fixture: Rule R valid [2024-01-01, 2025-01-01), query as of 2025-02-01 in its jurisdiction.\n- Expected: R is historical, not effective on query date.\n- Negative case / prohibited behaviour: Assert current applicability from existence of R.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Temporal exclusion only; regulatory jurisdiction and formal non-projection outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq15_expired_rule_temporal_component"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-16",
@@ -252,8 +266,15 @@
       "title": "Can banking and accounting refer to the same obligation?",
       "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-01, MOD-03  \n**Verification:** Q, N\n\n- Fixture: Both modules reference obligation O; accounting records asset and liability classifications from opposite perspectives.\n- Expected: Same obligation IRI; distinct perspective-specific records.\n- Negative case / prohibited behaviour: Merge asset and liability classifications.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Shared IRI and distinct contextual role records only; real domain modules, accounting semantics and formal non-entailment outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq17_shared_identity_contexts"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-18",
@@ -528,7 +549,7 @@
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-06, EPI-01  \n**Verification:** Q, N\n\n- Fixture: Claim A describes measured employment; B recommends a policy conditional on welfare objective W.\n- Expected: Return descriptive A and normative B with W.\n- Negative case / prohibited behaviour: Treat B as empirical observation.",
       "executable_cases": [],
       "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Explicit descriptive/normative content classification and welfare-objective relation not implemented; SCI-06 later scope, EPI-01 foundational portion still requires an applicable contract. Do not treat existing assumption-role tests as certification."
     },
     {
       "id": "CQ-36",
@@ -696,8 +717,15 @@
       "title": "Can epistemic categories be queried?",
       "original_contract": "**Category:** Evidence  \n**Requirements:** EPI-01  , SCI-02\n**Verification:** Q, N\n\n- Fixture: Fixtures contain observation, definition, assumption, hypothesis, theorem, forecast, regulatory statement and counterfactual.\n- Expected: Return distinct recorded categories.\n- Negative case / prohibited behaviour: Treat forecast as realised observation.\n- Remediation acceptance case: Represent assumption and hypothesis as contextual roles, not disjoint intrinsic content classes; distinguish stance from structural type.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Assumption/hypothesis roles on shared proposition; observation, theorem, forecast, regulation, counterfactual and complete stance checks outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq47_contextual_categories"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-48",
@@ -871,8 +899,15 @@
       "title": "Which regulatory rule applies to a given institution?",
       "original_contract": "**Category:** Economic reality  \n**Requirements:** FIN-05, CTX-03  \n**Verification:** Q, V\n\n- Fixture: R applies in jurisdiction J to bank class B during interval T, exception X; fixtures include eligible bank, exempt bank, foreign bank.\n- Expected: Only eligible non-exempt bank in T passes applicability test.\n- Negative case / prohibited behaviour: Apply R to exempt or foreign bank.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Temporal component only; jurisdiction, eligibility and exception semantics outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq59_temporal_exclusion_only"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-60",
@@ -934,8 +969,15 @@
       "title": "Are external standards reused responsibly?",
       "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-06, QA-07  \n**Verification:** V\n\n- Fixture: Candidate import has version, licence, mapping and review record.\n- Expected: Inventory complete; incompatible or unreviewed import blocked from release.\n- Negative case / prohibited behaviour: Assume MIT overrides imported licence.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Local-only import guard; candidate standards inventory, licence review, mapping tests and approved external imports outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq63_no_unreviewed_external_import"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-64",
@@ -1023,8 +1065,15 @@
       "title": "Can every mandatory requirement be traced to a test?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-04  , QA-09, QA-11\n**Verification:** V\n\n- Fixture: Requirements registry and CQ mappings; remove mapping for a mandatory requirement.\n- Expected: Complete registry passes; missing mapping flagged.\n- Negative case / prohibited behaviour: Claim coverage with unmapped MUST.\n- Remediation acceptance case: Manifest must classify every requirement and CQ by release scope; an in-scope mandatory requirement with no applicable test contract fails. Distinguish planned mapping from executed evidence.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Scope and mapping integrity only; applicable test-level requirement mapping and executed evidence audit outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq68_scope_and_missing_mapping"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-69",
@@ -1036,8 +1085,15 @@
       "title": "Can semantic changes be reproduced and audited?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-06, QA-08  \n**Verification:** R, V\n\n- Fixture: Release v1 and v2 with deprecated term, migration and test environment.\n- Expected: Retrieve version, migration, changelog; repeat recorded test outcome.\n- Negative case / prohibited behaviour: Silently reuse changed identifier with incompatible meaning.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Same-version byte change guard; persistent version inventory, changelog, deprecation, migration and replay of released environments outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq69_version_byte_identity"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     },
     {
       "id": "CQ-70",
@@ -1281,8 +1337,16 @@
       "title": "Compound content through atomic interface?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-01, CTX-05, CTX-07, RDF-01  \n**Verification:** R, V\n\n- Fixture: Qualified implication with nested conjunction exported through atomic interface.\n- Expected: Return structured content or explicit unsupported conversion; preserve original expression graph.\n- Negative case / prohibited behaviour: Fabricate atomic triple or discard conditions.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Ground explicit graph atomic interface guard and independent full graph export; complete contextual recovery, approved-record validation and broader expression profiles outstanding.",
+      "batch6": {
+        "file": "tests/test_competency_batch6.py",
+        "tests": [
+          "test_cq83_compound_rejected_without_mutation",
+          "test_cq83_atomic_control"
+        ],
+        "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      }
     }
   ]
 }
