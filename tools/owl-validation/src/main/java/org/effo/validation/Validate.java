@@ -64,6 +64,7 @@ public final class Validate {
             require(!r.isEntailed(positive), "G6 sample: quoted triple not entailed");
             require(!r.isEntailed(negative), "G6 sample: negated quoted triple not entailed");
         } finally { r.dispose(); }
+        CompetencyChecks.run();
         System.out.println("Selected formal checks passed; not a complete release certification.");
     }
 }

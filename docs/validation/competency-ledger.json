@@ -25,7 +25,7 @@
         "TMP-01",
         "TMP-04"
       ],
-      "title": "What was a bank\u2019s rating on a given date?",
+      "title": "What was a bank’s rating on a given date?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-01, CTX-01, TMP-04  \n**Verification:** Q\n\n- Fixture: A has rating AAA during [2024-01-01, 2025-01-01), AA during [2025-01-01, 2026-01-01).\n- Expected: On 2024-12-31: AAA; on 2025-01-01: AA.\n- Negative case / prohibited behaviour: Return both as simultaneously applicable in the same rating context.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
@@ -336,8 +336,14 @@
       "title": "What is the direction of a relationship?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-04, SEM-06  \n**Verification:** E, N\n\n- Fixture: A lends to B under L; inverse borrower relation defined for this pattern.\n- Expected: B borrows from A under L.\n- Negative case / prohibited behaviour: Infer B lends to A.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Synthetic inverse property, not actual loan pattern; CI execution pending.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-25",
@@ -727,8 +733,15 @@
       "title": "Can validation and logical reasoning produce different outcomes?",
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-02, QA-08  \n**Verification:** E, V\n\n- Fixture: Class requires some value in OWL; explicit record lacks value and shape requires one.\n- Expected: OWL fixture may be consistent; explicit-data validation fails.\n- Negative case / prohibited behaviour: Equate missing explicit field with logical contradiction.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Matched existential/explicit-cardinality synthetic controls; both CI jobs pending.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java",
+          "tests/test_competency_batch4.py"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-53",
@@ -825,8 +838,14 @@
       "title": "Can module dependencies be inspected?",
       "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-02  \n**Verification:** R, V\n\n- Fixture: Banking imports core; bridge imports banking and accounting; versions pinned.\n- Expected: Return dependency graph and versions.\n- Negative case / prohibited behaviour: Hide undeclared dependency.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Foundational dependency graph only; pinned import declarations and domain modules outstanding.",
+      "batch4": {
+        "files": [
+          "tests/test_competency_batch4.py"
+        ],
+        "execution": "local tests supplied; see increment report"
+      }
     },
     {
       "id": "CQ-61",
@@ -850,8 +869,15 @@
       "title": "Can a new module be added safely?",
       "original_contract": "**Category:** Modularity  \n**Requirements:** MOD-04, QA-06  \n**Verification:** R, E\n\n- Fixture: Add test domain importing core without modifying unrelated module.\n- Expected: Existing regression tests pass; documented new dependency.\n- Negative case / prohibited behaviour: Silently change prior meanings.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Synthetic additive extension only; sampled semantic check pending CI, not conservative-extension proof.",
+      "batch4": {
+        "files": [
+          "tests/test_competency_batch4.py",
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-63",
@@ -875,8 +901,14 @@
       "title": "Does the ontology conform to the selected logical profile?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-01  \n**Verification:** V\n\n- Fixture: One valid fixture and one construct outside selected profile.\n- Expected: Profile checker accepts valid, flags out-of-profile construct.\n- Negative case / prohibited behaviour: Claim profile compliance from syntax alone.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Positive and negative profile controls pending CI.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-65",
@@ -887,8 +919,14 @@
       "title": "Can an unintended unsatisfiable class be detected?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-02  \n**Verification:** E\n\n- Fixture: Class C is subclass of two explicitly disjoint classes; no C instance.\n- Expected: Reasoner flags C unsatisfiable even if ontology consistent.\n- Negative case / prohibited behaviour: Equate consistency with all named classes satisfiable.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Unsatisfiable named class control pending CI.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-66",
@@ -899,8 +937,14 @@
       "title": "Can a genuine logical inconsistency be detected?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-02  \n**Verification:** E\n\n- Fixture: Same individual explicitly belongs to two disjoint classes.\n- Expected: Reasoner reports inconsistency.\n- Negative case / prohibited behaviour: Release inconsistent fixture as valid.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Inconsistent ABox control pending CI.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-67",
@@ -914,8 +958,14 @@
       "title": "Can record constraints reject deliberately invalid data?",
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-03, RDF-02  , QA-10, RDF-04\n**Verification:** V\n\n- Fixture: Required single explicit value; valid record has one, invalid records have none or two.\n- Expected: Valid passes; both invalid fail.\n- Negative case / prohibited behaviour: Pass invalid records because OWL remains consistent.\n- Remediation acceptance case: Validate complete resource and literal assertion records; reject missing mandatory links, unknown designators, relative denotation IRI, wrong argument mode and invalid targeted records. Verify target coverage as well as violation reports.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Generic explicit cardinality and focus-node report only; complete assertion validation outstanding; CI pending.",
+      "batch4": {
+        "files": [
+          "tests/test_competency_batch4.py"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-68",
@@ -1145,8 +1195,14 @@
       "title": "Extension alters baseline entailment?",
       "original_contract": "**Category:** Quality  \n**Requirements:** MOD-04, QA-06  \n**Verification:** E, N, R\n\n- Fixture: Baseline consistent and does not entail C(a); extension entails C(a) via new axiom.\n- Expected: Regression detects changed entailment on bounded signature and requires migration decision.\n- Negative case / prohibited behaviour: Claim conservative extension from import acyclicity or finite tests.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Bounded changed-entailment detection pending CI; migration governance not enforced.",
+      "batch4": {
+        "files": [
+          "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
+        ],
+        "execution": "pending CI"
+      }
     },
     {
       "id": "CQ-82",
