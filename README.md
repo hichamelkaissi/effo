@@ -1,3 +1,5 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 <p align="center">
   <img src="assets/logo.png" alt="EFFO — Economic & Financial Foundational Ontology" width="100%">
 </p>
@@ -18,4 +20,4 @@ Contribution guidance will be added here.
 
 ## License
 
-To be determined.
+This project is licensed under the MIT License. See the [`LICENSE`](LICENSE) file.
