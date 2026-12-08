@@ -1,0 +1,239 @@
+"""ADR-04 temporal comparison prototype. No truth assertion or graph mutation."""
+from dataclasses import dataclass
+from datetime import date
+from fractions import Fraction
+import re
+from rdflib import Namespace, RDF, XSD, Literal, URIRef
+from urllib.parse import urlsplit
+
+E = Namespace('https://w3id.org/effo/')
+DATE, INSTANT = 'CivilDate', 'OffsetInstant'
+NEG, POS = float('-inf'), float('inf')
+DAY = 86400
+MAX_DAY = date.max.toordinal()
+
+class TemporalError(ValueError):
+    pass
+
+def value(text, domain):
+    """Exact comparison scalar; timezone offsets normalised without rounding."""
+    if not isinstance(text, str):
+        raise TemporalError('Expected lexical string')
+    try:
+        if domain == DATE and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', text):
+            return date.fromisoformat(text).toordinal()
+        if domain == INSTANT:
+            m = re.fullmatch(r'([0-9]{4}-[0-9]{2}-[0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]+))?(Z|[+-][0-9]{2}:[0-9]{2})', text)
+            if m:
+                d,h,mi,s,frac,tz=m.groups(); h,mi,s=map(int,(h,mi,s))
+                if h>23 or mi>59 or s>59: raise TemporalError('Unsupported clock value')
+                off=0
+                if tz!='Z':
+                    oh,om=map(int,tz[1:].split(':'))
+                    if oh>14 or om>59 or (oh==14 and om): raise TemporalError('Invalid offset')
+                    off=(oh*60+om)*60*(1 if tz[0]=='+' else -1)
+                v=Fraction((date.fromisoformat(d).toordinal()-1)*DAY+h*3600+mi*60+s-off)
+                if frac: v+=Fraction(int(frac),10**len(frac))
+                if not 0<=v<MAX_DAY*DAY: raise TemporalError('UTC outside supported years')
+                return v
+    except (ValueError, OverflowError) as exc:
+        raise TemporalError(str(exc)) from exc
+    raise TemporalError('Unsupported lexical form or comparison domain')
+
+@dataclass(frozen=True)
+class Bounds:
+    lo: object
+    hi: object
+    unknown: bool=False
+    hi_open: bool=False
+
+@dataclass(frozen=True)
+class Endpoint:
+    mode: str
+    lower: str|None=None
+    upper: str|None=None
+
+    def bounds(self, domain, side):
+        if domain not in (DATE,INSTANT): raise TemporalError('Unknown domain')
+        if self.mode=='Exact' and self.lower is not None and self.upper is None:
+            v=value(self.lower,domain); return Bounds(v,v)
+        if self.mode=='Imprecise' and self.lower is not None and self.upper is not None:
+            a,b=value(self.lower,domain),value(self.upper,domain)
+            if a>b: raise TemporalError('Reversed imprecision bounds')
+            return Bounds(a,b)
+        if self.lower is None and self.upper is None:
+            if self.mode=='Unknown':
+                return Bounds(1,MAX_DAY,True) if domain==DATE else Bounds(0,MAX_DAY*DAY,True,True)
+            if self.mode=='Unbounded' and side in ('start','end'):
+                v=NEG if side=='start' else POS; return Bounds(v,v)
+        raise TemporalError('Invalid endpoint mode or fields')
+
+@dataclass(frozen=True)
+class Extent:
+    state: str
+    domain: str|None=None
+    kind: str|None=None
+    start: Endpoint|None=None
+    end: Endpoint|None=None
+
+    def bounds(self):
+        if self.state in ('Unknown','NotApplicable'):
+            if any(x is not None for x in (self.domain,self.kind,self.start,self.end)):
+                raise TemporalError('Unqualified extent carries values')
+            return None
+        if self.state!='Specified' or self.domain not in (DATE,INSTANT) or self.start is None:
+            raise TemporalError('Invalid specified extent')
+        a=self.start.bounds(self.domain,'instant' if self.kind=='Instant' else 'start')
+        if self.kind=='Instant' and self.end is None: return a,None
+        if self.kind=='Interval' and self.end is not None:
+            b=self.end.bounds(self.domain,'end')
+            if a.lo>=b.hi: raise TemporalError('No admissible ordered endpoints')
+            return a,b
+        raise TemporalError('Invalid extent kind or cardinality')
+
+def _has_above(b,t): return b.hi>t
+
+def membership(extent, query, domain):
+    t=value(query,domain)
+    try: bounds=extent.bounds()
+    except TemporalError: return 'Invalid'
+    if extent.state=='NotApplicable': return 'NotApplicable'
+    if bounds is None or extent.domain!=domain: return 'Indeterminate'
+    a,b=bounds
+    if b is None:
+        possible=a.lo<=t<=a.hi and not (a.hi_open and t==a.hi)
+        if not possible: return 'DefiniteOutside'
+        if a.unknown: return 'Indeterminate'
+        return 'DefiniteInside' if a.lo==a.hi==t else 'PossibleInside'
+    inside=a.lo<=t and _has_above(b,t)
+    if not inside: return 'DefiniteOutside'
+    if a.unknown or b.unknown: return 'Indeterminate'
+    # Outside is feasible iff an admissible start > t or end <= t exists.
+    outside_start=a.hi>t and b.hi>t and a.lo<b.hi
+    if domain==DATE: outside_start=outside_start and b.hi>t+1
+    outside_end=b.lo<=t and a.lo<min(b.hi,t)
+    return 'PossibleInside' if outside_start or outside_end else 'DefiniteInside'
+
+def cutoff(extent, query, domain):
+    t=value(query,domain)
+    try: bounds=extent.bounds()
+    except TemporalError: return 'Invalid'
+    if bounds is None or extent.domain!=domain: return 'Indeterminate'
+    a,b=bounds
+    if b is not None: return 'Invalid'
+    if a.unknown: return 'Indeterminate'
+    if a.hi<=t: return 'DefiniteAvailable'
+    if a.lo>t: return 'DefiniteUnavailable'
+    return 'PossibleAvailable'
+
+def _one(g,node,p,required=True):
+    v=list(g.objects(node,p))
+    if len(v)>1 or (required and len(v)!=1): raise TemporalError(f'{node}: cardinality of {p}')
+    return v[0] if v else None
+
+def _iri(v):
+    return isinstance(v,URIRef) and bool(urlsplit(str(v)).scheme) and not any(c.isspace() or c in '<>"{}|\\^`' for c in str(v))
+
+def _name(v):
+    if not isinstance(v,URIRef) or not str(v).startswith(str(E)): raise TemporalError('Expected EFFO designation')
+    return str(v)[len(str(E)):]
+
+def _lex(g,n,p,domain):
+    v=_one(g,n,p,False)
+    if v is None: return None
+    allowed=(XSD.date,) if domain==DATE else (XSD.dateTime,XSD.dateTimeStamp)
+    if not isinstance(v,Literal) or v.datatype not in allowed: raise TemporalError('Wrong temporal datatype')
+    return str(v)
+
+def read_endpoint(g,n,domain):
+    if not _iri(n) or (n,RDF.type,E.TemporalEndpoint) not in g: raise TemporalError('Untyped or anonymous endpoint')
+    mode=_name(_one(g,n,E.endpointMode)); exact,lo,hi=(_lex(g,n,p,domain) for p in (E.endpointValue,E.earliestValue,E.latestValue))
+    granularity=_one(g,n,E.temporalGranularity,False)
+    if granularity is not None and (not isinstance(granularity,Literal) or granularity.datatype not in (None,XSD.string) or granularity.language): raise TemporalError('Invalid granularity')
+    if mode=='Exact' and exact is not None and lo is None and hi is None: return Endpoint(mode,exact)
+    if mode=='Imprecise' and exact is None and lo is not None and hi is not None and granularity is not None and str(granularity).strip(): return Endpoint(mode,lo,hi)
+    if mode in ('Unknown','Unbounded') and exact is None and lo is None and hi is None and granularity is None: return Endpoint(mode)
+    raise TemporalError('Inconsistent endpoint fields')
+
+def read_extent(g,n):
+    if not _iri(n) or (n,RDF.type,E.TemporalContext) not in g: raise TemporalError('Untyped or anonymous extent')
+    state=_name(_one(g,n,E.qualificationState)); d,k,s,e=(_one(g,n,p,False) for p in (E.temporalDomain,E.temporalKind,E.startEndpoint,E.endEndpoint))
+    domain=_name(d) if d is not None else None
+    ext=Extent(state,domain,_name(k) if k is not None else None,read_endpoint(g,s,domain) if s is not None else None,read_endpoint(g,e,domain) if e is not None else None)
+    ext.bounds(); return ext
+
+def validate_temporal_graph(g):
+    """Check all explicit temporal contexts and targets of declared temporal links."""
+    roles=(E.hasValidity,E.observationTime,E.referencePeriod,E.publicationTime,E.recordingTime,E.availabilityTime,E.revisionEffectiveTime,E.ongoingAsOf)
+    nodes=set(g.subjects(RDF.type,E.TemporalContext))
+    for role in roles:
+        for owner in set(g.subjects(role,None)):
+            nodes.add(_one(g,owner,role))
+    for n in nodes:
+        ext=read_extent(g,n)
+        ongoing=_one(g,n,E.ongoingAsOf,False)
+        if ongoing is not None:
+            asof=read_extent(g,ongoing)
+            if (ext.state!='Specified' or ext.kind!='Interval' or asof.state!='Specified' or asof.kind!='Instant' or asof.start.mode!='Exact' or ext.domain!=asof.domain or ongoing==n):
+                raise TemporalError('Invalid ongoing observation')
+            if membership(ext,asof.start.lower,asof.domain) in ('DefiniteOutside','Invalid'):
+                raise TemporalError('Ongoing observation contradicts interval')
+    return nodes
+
+def availability(g,source,audience,query,domain):
+    """Existential evidence for availability by cutoff, never inferred from publication."""
+    if not _iri(source) or not _iri(audience): raise TemporalError("Expected source and audience IRIs")
+    statuses=[]
+    for r in g.objects(source,E.hasAvailability):
+        if not _iri(r) or (r,RDF.type,E.AvailabilityRecord) not in g: raise TemporalError('Invalid availability record')
+        a=_one(g,r,E.audience)
+        if not _iri(a): raise TemporalError("Invalid audience IRI")
+        if a!=audience: continue
+        if not any(_iri(x) for x in g.objects(r,E.availabilityEvidence)): statuses.append('Indeterminate'); continue
+        statuses.append(cutoff(read_extent(g,_one(g,r,E.availabilityTime)),query,domain))
+    if 'Invalid' in statuses: return 'Invalid'
+    for s in ('DefiniteAvailable','PossibleAvailable','Indeterminate'):
+        if s in statuses: return s
+    return 'DefiniteUnavailable' if statuses else 'Indeterminate'
+
+def local_snapshot(g, records, recorded_cutoff, effective_cutoff, domain, audience=None):
+    """Conservative local snapshot; ambiguous corrections retained as uncertain.
+    Input is an explicitly selected correction family, not the entire KG.
+    """
+    # Validate both query values even for an empty family.
+    value(recorded_cutoff,domain); value(effective_cutoff,domain)
+    records=set(records); parents={}; status={}; uncertain=set(); eligible=set()
+    for r in records:
+        if not _iri(r) or (r,RDF.type,E.AssertionRecord) not in g: raise TemporalError('Not an assertion record')
+        parents[r]=set(g.objects(r,E.supersedes))
+        if not parents[r]<=records: raise TemporalError('Incomplete correction family')
+        t=_one(g,r,E.recordingTime,False)
+        if audience is None:
+            status[r]=cutoff(read_extent(g,t),recorded_cutoff,domain) if t is not None else 'Indeterminate'
+        else:
+            sources={s for prov in g.objects(r,E.hasProvenance) for s in g.objects(prov,E.sourceVersion)}
+            states=[availability(g,s,audience,recorded_cutoff,domain) for s in sources]
+            status[r]=next((x for x in ('Invalid','DefiniteAvailable','PossibleAvailable','Indeterminate') if x in states),'DefiniteUnavailable' if states else 'Indeterminate')
+        if parents[r]:
+            act=_one(g,r,E.revisionActivity,False)
+            if act is not None and (act,RDF.type,E.RevisionActivity) not in g: raise TemporalError('Invalid revision activity')
+            eff=_one(g,act,E.revisionEffectiveTime,False) if act is not None else None
+            s=cutoff(read_extent(g,eff),effective_cutoff,domain) if eff is not None else 'Indeterminate'
+            if 'Invalid' in (s,status[r]): raise TemporalError('Invalid revision cutoff')
+            if 'DefiniteUnavailable' in (s,status[r]): status[r]='DefiniteUnavailable'
+            elif s!='DefiniteAvailable' or status[r]!='DefiniteAvailable': status[r]='Indeterminate'
+        if status[r]=='Invalid': raise TemporalError('Invalid recording cutoff')
+    def ancestors(r,path):
+        if r in path: raise TemporalError('Cyclic revisions')
+        return parents[r].union(*(ancestors(p,path|{r}) for p in parents[r]))
+    lineage={r:ancestors(r,set()) for r in records}
+    for r,s in status.items():
+        if s=='DefiniteAvailable':
+            if all(status[p]=='DefiniteAvailable' for p in lineage[r]): eligible.add(r)
+            else: uncertain.add(r)
+        elif s!='DefiniteUnavailable': uncertain.add(r)
+    removed=set().union(*(lineage[r] for r in eligible))
+    heads=eligible-removed
+    # Multiple eligible heads sharing an ancestor are contested, not arbitrarily ranked.
+    contested={r for r in heads if any(r!=q and (lineage[r]&lineage[q]) for q in heads)}
+    return {'selected':heads,'uncertain':uncertain,'contested':contested,'superseded':removed}
