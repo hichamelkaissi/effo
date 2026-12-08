@@ -21,7 +21,7 @@ def validate(g):
     for n in records(E.ScientificResult,E.resultContent,E.resultSpecification):
         link(n,E.resultContent,E.Proposition); link(n,E.resultSpecification,E.ModelSpecification)
     # Existing legacy assignments are left to the Alpha 4 validator unless using this profile's roles.
-    roles={E.AssumptionRole,E.HypothesisRole,E.DefinitionRole,E.LimitationRole,E.NecessaryConditionRole,E.SufficientConditionRole}
+    roles={E.AssumptionRole,E.HypothesisRole,E.DefinitionRole,E.LimitationRole,E.NecessaryConditionRole,E.SufficientConditionRole,E.ObservationRole}
     for n in set(g.subjects(RDF.type,E.ScientificRoleAssignment))|set(g.subjects(E.scientificRole,None)):
         kinds=set(g.objects(n,E.scientificRole))
         contexts=set(g.objects(n,E.roleContext))
@@ -32,6 +32,7 @@ def validate(g):
         require(k in roles,'Unknown scientific role in scientific profile')
         allowed={E.ModelSpecification,E.ScientificInvestigation,E.ScientificResult}
         if k in {E.NecessaryConditionRole,E.SufficientConditionRole}: allowed={E.ScientificResult}
+        if k==E.ObservationRole: allowed={E.ScientificInvestigation}
         require(_iri(ctx) and any((ctx,RDF.type,c) in g for c in allowed),'Invalid scientific role context')
     for n in records(E.ModelComparison,E.comparisonBaseline,E.comparisonTarget,E.comparisonKind,E.comparisonAssertion,E.comparisonCondition):
         a=link(n,E.comparisonBaseline,E.ModelSpecification); b=link(n,E.comparisonTarget,E.ModelSpecification)

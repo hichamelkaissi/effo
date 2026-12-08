@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/epistemology> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/epistemology/0.1.0-alpha.9> ; owl:imports <https://w3id.org/effo/ontology/relation> .
+<https://w3id.org/effo/ontology/epistemology> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/epistemology/0.1.0-alpha.10> ; owl:imports <https://w3id.org/effo/ontology/relation> .
 e:Expression a owl:Class ; rdfs:label "Expression"@en ; rdfs:comment "Structured syntactic expression."@en ; rdfs:subClassOf e:InformationContent .
 e:AtomicContent a owl:Class ; rdfs:label "AtomicContent"@en ; rdfs:comment "Unasserted subject designator object pattern."@en ; rdfs:subClassOf e:Expression .
 e:CompoundExpression a owl:Class ; rdfs:label "CompoundExpression"@en ; rdfs:comment "Expression composed using a logical constructor."@en ; rdfs:subClassOf e:Expression .
@@ -28,3 +28,13 @@ e:reviewStatus a owl:ObjectProperty ; rdfs:label "reviewStatus"@en ; rdfs:commen
 e:roleContent a owl:ObjectProperty ; rdfs:label "roleContent"@en ; rdfs:comment "Content used in a scientific role."@en ; rdfs:domain e:ScientificRoleAssignment ; rdfs:range e:Proposition .
 e:scientificRole a owl:ObjectProperty ; rdfs:label "scientificRole"@en ; rdfs:comment "Designation of scientific use."@en ; rdfs:domain e:ScientificRoleAssignment .
 e:roleContext a owl:ObjectProperty ; rdfs:label "roleContext"@en ; rdfs:comment "Model or investigation adopting the content."@en ; rdfs:domain e:ScientificRoleAssignment ; rdfs:range e:Entity .
+
+# Bounded curated content classification; distinct from scientific use and stance.
+e:ContentKind a owl:Class ; rdfs:label "ContentKind"@en ; rdfs:comment "Designation of the communicative content of a proposition, not its truth or scientific use."@en ; rdfs:subClassOf e:InformationContent .
+e:contentKind a owl:ObjectProperty ; rdfs:label "contentKind"@en ; rdfs:comment "Explicit curated classification of a proposition; no default classification or truth implication."@en ; rdfs:domain e:Proposition ; rdfs:range e:ContentKind .
+e:conditionalObjective a owl:ObjectProperty ; rdfs:label "conditionalObjective"@en ; rdfs:comment "Explicit objective content conditioning a normative recommendation; does not establish achievement or endorsement."@en ; rdfs:domain e:Proposition ; rdfs:range e:Proposition .
+e:DescriptiveContent a owl:NamedIndividual, e:ContentKind ; rdfs:label "Descriptive content"@en .
+e:PositiveTheoreticalContent a owl:NamedIndividual, e:ContentKind ; rdfs:label "Positive theoretical content"@en .
+e:NormativeContent a owl:NamedIndividual, e:ContentKind ; rdfs:label "Normative content"@en .
+e:MethodologicalContent a owl:NamedIndividual, e:ContentKind ; rdfs:label "Methodological content"@en .
+e:ObservationRole a owl:NamedIndividual ; rdfs:label "Observation role"@en .

@@ -115,7 +115,9 @@ def test_cq69_version_byte_identity():
     previous=json.loads((ROOT/'docs/validation/ontology-inventory-alpha9.json').read_text()); current=ontology_inventory(ROOT)
     assert set(previous)==set(current)  # Alpha 9 baseline only
     require_same_version_bytes(previous,current)
-    assert previous==current
+    assert current==json.loads((ROOT/'docs/validation/ontology-inventory-alpha10.json').read_text())
+    previous=current
+    current=deepcopy(current)
     entry=next(iter(current.values())); entry['sha256']='0'*64
     with pytest.raises(ValueError,match='Changed bytes under same version'): require_same_version_bytes(previous,current)
 

@@ -64,6 +64,35 @@ public final class Validate {
             require(!r.isEntailed(positive), "G6 sample: quoted triple not entailed");
             require(!r.isEntailed(negative), "G6 sample: negated quoted triple not entailed");
         } finally { r.dispose(); }
+        // CQ-35: a reported recommendation is not automatically an observation
+        // or an endorsed claim. Explicit positive controls ensure the test is not vacuous.
+        var recommendation = d.getOWLNamedIndividual(iri("validation/recommendation"));
+        var observation = d.getOWLNamedIndividual(iri("validation/observationRoleRecord"));
+        var measured = d.getOWLNamedIndividual(iri("validation/measured"));
+        var report = d.getOWLNamedIndividual(iri("validation/recommendationReport"));
+        var recommendationRole = d.getOWLNamedIndividual(iri("validation/recommendationRole"));
+        var kind = d.getOWLObjectProperty(iri("contentKind"));
+        var role = d.getOWLObjectProperty(iri("scientificRole"));
+        var roleContent = d.getOWLObjectProperty(iri("roleContent"));
+        var stance = d.getOWLObjectProperty(iri("stance"));
+        for (OWLEntity entity : Set.<OWLEntity>of(recommendation, observation, measured, report, recommendationRole))
+            m.addAxiom(o,d.getOWLDeclarationAxiom(entity));
+        m.addAxiom(o,d.getOWLObjectPropertyAssertionAxiom(kind,recommendation,d.getOWLNamedIndividual(iri("NormativeContent"))));
+        m.addAxiom(o,d.getOWLObjectPropertyAssertionAxiom(kind,measured,d.getOWLNamedIndividual(iri("DescriptiveContent"))));
+        m.addAxiom(o,d.getOWLObjectPropertyAssertionAxiom(roleContent,observation,measured));
+        m.addAxiom(o,d.getOWLObjectPropertyAssertionAxiom(roleContent,recommendationRole,recommendation));
+        m.addAxiom(o,d.getOWLObjectPropertyAssertionAxiom(d.getOWLObjectProperty(iri("assertsContent")),report,recommendation));
+        var observedRole = d.getOWLNamedIndividual(iri("ObservationRole"));
+        var observed = d.getOWLObjectPropertyAssertionAxiom(role,observation,observedRole);
+        var reported = d.getOWLObjectPropertyAssertionAxiom(stance,report,d.getOWLNamedIndividual(iri("Reported")));
+        m.addAxiom(o,observed); m.addAxiom(o,reported);
+        r = new ReasonerFactory().createReasoner(o);
+        try {
+            require(r.isConsistent(), "CQ-35 classification fixture consistent");
+            require(r.isEntailed(observed) && r.isEntailed(reported), "CQ-35 positive controls");
+            require(!r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(role,recommendationRole,observedRole)), "CQ-35 observation role not inferred for recommendation");
+            require(!r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(stance,report,d.getOWLNamedIndividual(iri("Affirmed")))), "CQ-35 reported content not automatically endorsed");
+        } finally { r.dispose(); }
         CompetencyChecks.run();
         System.out.println("Selected formal checks passed; not a complete release certification.");
     }

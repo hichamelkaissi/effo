@@ -32,7 +32,7 @@
         "TMP-01",
         "TMP-04"
       ],
-      "title": "What was a bank’s rating on a given date?",
+      "title": "What was a bank\u2019s rating on a given date?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-01, CTX-01, TMP-04  \n**Verification:** Q\n\n- Fixture: A has rating AAA during [2024-01-01, 2025-01-01), AA during [2025-01-01, 2026-01-01).\n- Expected: On 2024-12-31: AAA; on 2025-01-01: AA.\n- Negative case / prohibited behaviour: Return both as simultaneously applicable in the same rating context.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
@@ -548,8 +548,16 @@
       "title": "Can positive and normative statements be separated?",
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-06, EPI-01  \n**Verification:** Q, N\n\n- Fixture: Claim A describes measured employment; B recommends a policy conditional on welfare objective W.\n- Expected: Return descriptive A and normative B with W.\n- Negative case / prohibited behaviour: Treat B as empirical observation.",
       "executable_cases": [],
-      "status": "OPEN",
-      "remaining": "Explicit descriptive/normative content classification and welfare-objective relation not implemented; SCI-06 later scope, EPI-01 foundational portion still requires an applicable contract. Do not treat existing assumption-role tests as certification."
+      "status": "PARTIAL_CONTRACT",
+      "remaining": "Bounded curated content kinds and conditional objective references implemented. Full objective semantics, provenance of classification, complete epistemic roles and formal CI evidence remain open. SCI-06 remains later scope.",
+      "remediation1": {
+        "test_file": "tests/test_remediation_d1.py",
+        "regimes": [
+          "explicit graph",
+          "SHACL",
+          "OWL reasoner pending"
+        ]
+      }
     },
     {
       "id": "CQ-36",
