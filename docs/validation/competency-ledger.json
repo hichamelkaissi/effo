@@ -25,7 +25,7 @@
         "TMP-01",
         "TMP-04"
       ],
-      "title": "What was a bank’s rating on a given date?",
+      "title": "What was a bank\u2019s rating on a given date?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-01, CTX-01, TMP-04  \n**Verification:** Q\n\n- Fixture: A has rating AAA during [2024-01-01, 2025-01-01), AA during [2025-01-01, 2026-01-01).\n- Expected: On 2024-12-31: AAA; on 2025-01-01: AA.\n- Negative case / prohibited behaviour: Return both as simultaneously applicable in the same rating context.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
@@ -177,8 +177,10 @@
       ],
       "title": "Which studies support or challenge a hypothesis?",
       "original_contract": "**Category:** Evidence  \n**Requirements:** SCI-08, PRV-03, EPI-03  \n**Verification:** Q, N\n\n- Fixture: H supported by finding F1 from P1; challenged by F2 from P2; methods differ.\n- Expected: Return both findings, respective methods and sources.\n- Negative case / prohibited behaviour: Assert H and its negation as accepted facts.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-13-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -214,8 +216,10 @@
       ],
       "title": "Is the absence of a reported liability evidence that it equals zero?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-05  \n**Verification:** Q, N\n\n- Fixture: Entity A has no recorded liability value; B explicitly reports zero.\n- Expected: A unknown; B zero.\n- Negative case / prohibited behaviour: Impute zero to A.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-16-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -279,8 +283,10 @@
       ],
       "title": "What kind of thing is each object?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-01, SEM-02  \n**Verification:** Q, N\n\n- Fixture: Bank A, lender role R, loan L, report D are explicitly typed.\n- Expected: Return four distinct categories and their links.\n- Negative case / prohibited behaviour: Identify report with loan.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-21-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -291,8 +297,10 @@
       ],
       "title": "Are identical labels sufficient for identity?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-03  \n**Verification:** Q, N\n\n- Fixture: Two legal entities named Alpha with different verified identifiers.\n- Expected: Two distinct entities.\n- Negative case / prohibited behaviour: Merge on label alone.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-22-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -330,8 +338,10 @@
       ],
       "title": "Can a multi-party contract retain all roles?",
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-06, FIN-01  \n**Verification:** Q, N\n\n- Fixture: Contract L has lender A, borrower B, guarantor C, currency GBP.\n- Expected: Retrieve three participants with roles and GBP.\n- Negative case / prohibited behaviour: Treat guarantor as borrower without evidence.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-25-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -355,8 +365,10 @@
       ],
       "title": "When was a historical observation recorded locally?",
       "original_contract": "**Category:** Time  \n**Requirements:** TMP-02  \n**Verification:** Q\n\n- Fixture: Observation references 2024-12-31, published 2025-02-01, ingested 2025-02-03.\n- Expected: Return all three dates separately.\n- Negative case / prohibited behaviour: Treat ingestion as public availability.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-27-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -572,8 +584,10 @@
       ],
       "title": "Can multiple contributors and publication versions be tracked?",
       "original_contract": "**Category:** Evidence  \n**Requirements:** PRV-02, TMP-03  \n**Verification:** Q\n\n- Fixture: P v1 and v2 have recorded contributors and dates; v2 corrects v1.\n- Expected: Return versions, respective contributor roles and dates.\n- Negative case / prohibited behaviour: Overwrite v1 or attach v2 authorship to v1 without evidence.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-44-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -629,8 +643,10 @@
       ],
       "title": "Can all applicable contextual components be recovered?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-01, RDF-01  , CTX-07\n**Verification:** Q, R\n\n- Fixture: Statement S has subject A, predicate P, object B, interval T, provenance D, condition K, status E.\n- Expected: Recover all seven components and assertion identity.\n- Negative case / prohibited behaviour: Discard context during retrieval.\n- Remediation acceptance case: Recover the declared linked closure, including independent assessments, roles, source identity and exact RDF literal lexical form/datatype/language tag where applicable; a flat SELECT is insufficient.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-48-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -643,8 +659,10 @@
       ],
       "title": "Can two assertions have different contexts without contradiction?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-02, CTX-03, EPI-03  \n**Verification:** Q, N\n\n- Fixture: P asserted by source D1 under scenario K1 and D2 under K2 with different statuses.\n- Expected: Preserve both assertion IDs and contexts.\n- Negative case / prohibited behaviour: Merge contexts or assert P globally.\n- Remediation acceptance case: K1 and K2 are truth-relevant scopes and therefore yield distinct qualified propositions over the same atom. Two sources for K1 retain independent assertion records referring to the same qualified proposition.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-49-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -910,8 +928,10 @@
       ],
       "title": "Same atom, different truth-relevant scope?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-02, CTX-03  \n**Verification:** Q, N\n\n- Fixture: Atom A in scopes K1 and K2; records R1 and R2 reference K1; R3 references K2.\n- Expected: Two qualified propositions, three assertion records; R1/R2 share content.\n- Negative case / prohibited behaviour: Merge distinct scope or infer unconditional A.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-70-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {
@@ -940,8 +960,10 @@
       ],
       "title": "Explicit negation versus denial and absence?",
       "original_contract": "**Category:** Context  \n**Requirements:** CTX-06, CTX-03, QA-11  \n**Verification:** Q, N\n\n- Fixture: Record affirmation of NOT(P), denial of P, unrelated missing query, and consistent graph not entailing P.\n- Expected: Distinguish all four; reasoner entails neither P nor NOT(P) solely from quoted records.\n- Negative case / prohibited behaviour: Treat denial or empty query as a negative fact.",
-      "executable_cases": [],
-      "status": "OPEN",
+      "executable_cases": [
+        "CQ-72-B2"
+      ],
+      "status": "PARTIAL_CONTRACT",
       "remaining": "Full original contract and all required verification methods remain to be assessed."
     },
     {

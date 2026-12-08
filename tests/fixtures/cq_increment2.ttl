@@ -1,0 +1,28 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/cq2/> .
+@prefix c: <https://w3id.org/effo/fixture/> .
+@prefix t: <https://w3id.org/effo/fixture/temporal/> .
+@prefix p: <https://w3id.org/effo/fixture/provenance/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:A a e:PersistentEntity ; rdfs:label "Alpha" .
+f:B a e:PersistentEntity ; rdfs:label "Alpha" .
+f:loan a e:RelationOccurrence .
+f:report a e:InformationArtefact .
+f:lender a e:RoleType .
+f:borrower a e:RoleType .
+f:guarantor a e:RoleType .
+f:r1 a e:RoleAssignment ; e:roleBearer f:A ; e:roleType f:lender ; e:assignmentContext f:loan .
+f:r2 a e:RoleAssignment ; e:roleBearer f:B ; e:roleType f:borrower ; e:assignmentContext f:loan .
+f:r3 a e:RoleAssignment ; e:roleBearer f:C ; e:roleType f:guarantor ; e:assignmentContext f:loan .
+f:scope1 a e:ApplicabilityContext ; e:qualificationState e:Specified .
+f:scope2 a e:ApplicabilityContext ; e:qualificationState e:Specified .
+f:p1 a e:Proposition ; e:hasExpression c:atom ; e:hasValidity t:year ; e:hasApplicability f:scope1 .
+f:p2 a e:Proposition ; e:hasExpression c:atom ; e:hasValidity t:year ; e:hasApplicability f:scope2 .
+f:a1 a e:AssertionRecord ; e:assertsContent f:p1 ; e:stance e:Affirmed ; e:hasProvenance p:p1 .
+f:a2 a e:AssertionRecord ; e:assertsContent f:p1 ; e:stance e:Reported ; e:hasProvenance p:p2 .
+f:a3 a e:AssertionRecord ; e:assertsContent f:p2 ; e:stance e:Denied ; e:hasProvenance p:p2 .
+f:negative a e:NotExpression ; e:operands (c:atom) .
+f:negProp a e:Proposition ; e:hasExpression f:negative ; e:hasValidity t:year ; e:hasApplicability f:scope1 .
+f:a4 a e:AssertionRecord ; e:assertsContent f:negProp ; e:stance e:Affirmed .
+f:liabilityZero a e:AtomicContent ; e:subjectResource f:B ; e:predicateDesignator f:liability ; e:objectLiteral 0 .
