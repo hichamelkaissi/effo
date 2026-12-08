@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.5> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.6> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -147,3 +147,59 @@ e:AlternativeFormulationComparison a owl:NamedIndividual ; rdfs:label "Alternati
 e:IntroductionContribution a owl:NamedIndividual ; rdfs:label "IntroductionContribution"@en .
 e:ExtensionContribution a owl:NamedIndividual ; rdfs:label "ExtensionContribution"@en .
 e:FormalisationContribution a owl:NamedIndividual ; rdfs:label "FormalisationContribution"@en .
+
+# Alpha 6: bounded mathematical syntax profile.
+e:MathematicalObject a owl:Class ; rdfs:label "MathematicalObject"@en ; rdfs:comment "Abstract mathematical entity, distinct from its written representation."@en ; rdfs:subClassOf e:AbstractObject .
+e:MathematicalSet a owl:Class ; rdfs:label "MathematicalSet"@en ; rdfs:comment "Collection of mathematical elements considered as a set."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalScalar a owl:Class ; rdfs:label "MathematicalScalar"@en ; rdfs:comment "Element of a specified scalar system."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalVector a owl:Class ; rdfs:label "MathematicalVector"@en ; rdfs:comment "Element of a vector space, independent of coordinates."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalMatrix a owl:Class ; rdfs:label "MathematicalMatrix"@en ; rdfs:comment "Rectangular array of entries with ordered indices."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalFunction a owl:Class ; rdfs:label "MathematicalFunction"@en ; rdfs:comment "Mapping assigning each domain element exactly one codomain element."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalSymbol a owl:Class ; rdfs:label "MathematicalSymbol"@en ; rdfs:comment "Identified symbol declaration with a local scope and sort."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalOperator a owl:Class ; rdfs:label "MathematicalOperator"@en ; rdfs:comment "Identified operation designator with a declared signature."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalExpression a owl:Class ; rdfs:label "MathematicalExpression"@en ; rdfs:comment "Structured mathematical syntax, not its denotation."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalExpressionRecord a owl:Class ; rdfs:label "MathematicalExpressionRecord"@en ; rdfs:comment "Root expression with explicit free symbols and interpretation context."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalNotation a owl:Class ; rdfs:label "MathematicalNotation"@en ; rdfs:comment "Recorded notation for a mathematical expression."@en ; rdfs:subClassOf e:InformationArtefact .
+e:MathematicalSort a owl:Class ; rdfs:label "MathematicalSort"@en ; rdfs:comment "Declared type in a mathematical expression profile."@en ; rdfs:subClassOf e:AbstractObject .
+e:mathDomain a owl:ObjectProperty ; rdfs:label "mathDomain"@en ; rdfs:comment "Declared domain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathCodomain a owl:ObjectProperty ; rdfs:label "mathCodomain"@en ; rdfs:comment "Declared codomain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathSort a owl:ObjectProperty ; rdfs:label "mathSort"@en ; rdfs:comment "Declared sort of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalSort .
+e:symbolScope a owl:ObjectProperty ; rdfs:label "symbolScope"@en ; rdfs:comment "Scope owning a symbol declaration."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:InformationContent .
+e:denotesMathObject a owl:ObjectProperty ; rdfs:label "denotesMathObject"@en ; rdfs:comment "Explicit interpretation of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalObject .
+e:mathRoot a owl:ObjectProperty ; rdfs:label "mathRoot"@en ; rdfs:comment "Root of a structured expression."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalExpression .
+e:mathFreeSymbol a owl:ObjectProperty ; rdfs:label "mathFreeSymbol"@en ; rdfs:comment "Explicitly declared free symbol."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalSymbol .
+e:mathContext a owl:ObjectProperty ; rdfs:label "mathContext"@en ; rdfs:comment "Local interpretation context."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:InformationContent .
+e:mathConstructor a owl:ObjectProperty ; rdfs:label "mathConstructor"@en ; rdfs:comment "Syntax constructor of an expression node."@en ; rdfs:domain e:MathematicalExpression .
+e:mathSymbol a owl:ObjectProperty ; rdfs:label "mathSymbol"@en ; rdfs:comment "Symbol referenced by a variable node."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathOperator a owl:ObjectProperty ; rdfs:label "mathOperator"@en ; rdfs:comment "Operator designated by an application or binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalOperator .
+e:mathArguments a owl:ObjectProperty ; rdfs:label "mathArguments"@en ; rdfs:comment "Ordered RDF list of expression operands."@en ; rdfs:domain e:MathematicalExpression .
+e:mathBoundSymbol a owl:ObjectProperty ; rdfs:label "mathBoundSymbol"@en ; rdfs:comment "Symbol introduced by a binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathBody a owl:ObjectProperty ; rdfs:label "mathBody"@en ; rdfs:comment "Body within a binder scope."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalExpression .
+e:notationFor a owl:ObjectProperty ; rdfs:label "notationFor"@en ; rdfs:comment "Structured expression represented by this notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range e:MathematicalExpressionRecord .
+e:mathExpressionRole a owl:ObjectProperty ; rdfs:label "mathExpressionRole"@en ; rdfs:comment "Declared purpose of an expression in its local context."@en ; rdfs:domain e:MathematicalExpressionRecord .
+e:symbolGlyph a owl:DatatypeProperty ; rdfs:label "symbolGlyph"@en ; rdfs:comment "Display glyph, not an identity key."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range xsd:string .
+e:mathNumber a owl:DatatypeProperty ; rdfs:label "mathNumber"@en ; rdfs:comment "Exact decimal literal in the scalar profile."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range xsd:decimal .
+e:notationText a owl:DatatypeProperty ; rdfs:label "notationText"@en ; rdfs:comment "Recorded source notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
+e:notationFormat a owl:DatatypeProperty ; rdfs:label "notationFormat"@en ; rdfs:comment "Format of recorded notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
+e:RealSort a e:MathematicalSort .
+e:BooleanSort a e:MathematicalSort .
+e:Add a e:MathematicalOperator .
+e:Subtract a e:MathematicalOperator .
+e:Multiply a e:MathematicalOperator .
+e:Divide a e:MathematicalOperator .
+e:EqualReal a e:MathematicalOperator .
+e:LessReal a e:MathematicalOperator .
+e:AndMath a e:MathematicalOperator .
+e:NotMath a e:MathematicalOperator .
+e:ForAllReal a e:MathematicalOperator .
+e:ExistsReal a e:MathematicalOperator .
+e:NumberNode a owl:NamedIndividual .
+e:SymbolNode a owl:NamedIndividual .
+e:ApplicationNode a owl:NamedIndividual .
+e:BinderNode a owl:NamedIndividual .
+e:IdentityRole a owl:NamedIndividual .
+e:DefinitionRole a owl:NamedIndividual .
+e:ModelEquationRole a owl:NamedIndividual .
+e:InequalityRole a owl:NamedIndividual .
+e:ConstraintRole a owl:NamedIndividual .
+e:GeneralExpressionRole a owl:NamedIndividual .

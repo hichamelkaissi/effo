@@ -1,0 +1,97 @@
+"""Bounded, non-evaluating real/Boolean expression profile. No theorem proving."""
+from decimal import Decimal, InvalidOperation
+from rdflib import Namespace, URIRef, Literal, RDF, XSD
+E = Namespace('https://w3id.org/effo/')
+R, B = E.RealSort, E.BooleanSort
+SIGNATURES = {E.Add:((R,R),R), E.Subtract:((R,R),R), E.Multiply:((R,R),R), E.Divide:((R,R),R), E.EqualReal:((R,R),B), E.LessReal:((R,R),B), E.AndMath:((B,B),B), E.NotMath:((B,),B)}
+BINDERS = {E.ForAllReal, E.ExistsReal}
+ROLES = {E.IdentityRole,E.DefinitionRole,E.ModelEquationRole,E.InequalityRole,E.ConstraintRole,E.GeneralExpressionRole}
+FIELDS = {E.mathNumber,E.mathSymbol,E.mathOperator,E.mathArguments,E.mathBoundSymbol,E.mathBody}
+
+def one(g,n,p):
+    vals=list(g.objects(n,p))
+    if len(vals)!=1: raise ValueError(f'{n}: expected exactly one {p}')
+    return vals[0]
+
+def typed(g,n,t):
+    if not isinstance(n,URIRef) or (n,RDF.type,t) not in g: raise ValueError(f'{n}: expected named {t}')
+
+def rdf_list(g,n):
+    seen=set(); result=[]
+    while n!=RDF.nil:
+        if isinstance(n,Literal) or n in seen: raise ValueError('malformed or cyclic operand list')
+        seen.add(n); result.append(one(g,n,RDF.first)); n=one(g,n,RDF.rest)
+    return result
+
+def expression_key(g,record):
+    """Return sort and structural key modulo bound-variable renaming only."""
+    typed(g,record,E.MathematicalExpressionRecord)
+    ctx=one(g,record,E.mathContext)
+    if not isinstance(ctx,URIRef): raise ValueError('context must be named')
+    free=set(g.objects(record,E.mathFreeSymbol)); used=set()
+    role=one(g,record,E.mathExpressionRole)
+    if role not in ROLES: raise ValueError('unknown expression role')
+    def symbol(s,owner):
+        typed(g,s,E.MathematicalSymbol)
+        if one(g,s,E.symbolScope)!=owner: raise ValueError('symbol scope mismatch')
+        sort=one(g,s,E.mathSort)
+        if sort not in (R,B): raise ValueError('unsupported symbol sort')
+        glyph=one(g,s,E.symbolGlyph)
+        if not isinstance(glyph,Literal) or glyph.language or glyph.datatype not in (None,XSD.string) or not str(glyph): raise ValueError('invalid glyph')
+        return sort
+    for s in free: symbol(s,ctx)
+    def walk(n,env,path):
+        typed(g,n,E.MathematicalExpression)
+        if n in path: raise ValueError('cyclic expression')
+        path=path|{n}; k=one(g,n,E.mathConstructor)
+        expected={E.NumberNode:{E.mathNumber},E.SymbolNode:{E.mathSymbol},E.ApplicationNode:{E.mathOperator,E.mathArguments},E.BinderNode:{E.mathOperator,E.mathBoundSymbol,E.mathBody}}.get(k)
+        if expected is None or {p for p in FIELDS if (n,p,None) in g}!=expected: raise ValueError('constructor fields mismatch')
+        if k==E.NumberNode:
+            v=one(g,n,E.mathNumber)
+            if not isinstance(v,Literal) or v.datatype!=XSD.decimal or v.ill_typed: raise ValueError('expected decimal')
+            try: d=Decimal(str(v))
+            except InvalidOperation: raise ValueError('invalid decimal')
+            if not d.is_finite(): raise ValueError('nonfinite decimal')
+            return R,('number',d)
+        if k==E.SymbolNode:
+            s=one(g,n,E.mathSymbol)
+            for i,(bound,sort) in enumerate(reversed(env)):
+                if s==bound:return sort,('bound',i,sort)
+            if s not in free: raise ValueError('undeclared or escaped symbol')
+            used.add(s); return symbol(s,ctx),('free',s)
+        op=one(g,n,E.mathOperator)
+        if k==E.ApplicationNode:
+            if op not in SIGNATURES: raise ValueError('unsupported application operator')
+            args=rdf_list(g,one(g,n,E.mathArguments)); sig,out=SIGNATURES[op]
+            if len(args)!=len(sig): raise ValueError('operator arity mismatch')
+            children=[walk(a,env,path) for a in args]
+            if tuple(t for t,_ in children)!=sig: raise ValueError('operator sort mismatch')
+            return out,('application',op,tuple(key for _,key in children))
+        if op not in BINDERS: raise ValueError('unsupported binder')
+        s=one(g,n,E.mathBoundSymbol); sort=symbol(s,n)
+        if sort!=R or s in free or any(s==a for a,_ in env): raise ValueError('invalid bound declaration')
+        t,key=walk(one(g,n,E.mathBody),env+[(s,sort)],path)
+        if t!=B: raise ValueError('quantifier body must be Boolean')
+        return B,('binder',op,sort,key)
+    t,key=walk(one(g,record,E.mathRoot),[],set())
+    if used!=free: raise ValueError('unused free symbol declaration')
+    if role!=E.GeneralExpressionRole and t!=B: raise ValueError('statement role requires Boolean expression')
+    return t,key
+
+def validate(g):
+    errors=[]
+    for r in set(g.subjects(RDF.type,E.MathematicalExpressionRecord))|set(g.subjects(E.mathRoot,None)):
+        try: expression_key(g,r)
+        except (ValueError,RecursionError) as exc: errors.append(f'{r}: {exc}')
+    for f in g.subjects(RDF.type,E.MathematicalFunction):
+        try:
+            for p in (E.mathDomain,E.mathCodomain):typed(g,one(g,f,p),E.MathematicalSet)
+        except ValueError as exc:errors.append(str(exc))
+    for n in g.subjects(RDF.type,E.MathematicalNotation):
+        try:
+            typed(g,one(g,n,E.notationFor),E.MathematicalExpressionRecord)
+            for p in (E.notationText,E.notationFormat):
+                v=one(g,n,p)
+                if not isinstance(v,Literal) or v.language or v.datatype not in (None,XSD.string) or not str(v):raise ValueError('invalid notation field')
+        except ValueError as exc:errors.append(str(exc))
+    return errors

@@ -1,0 +1,12 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/math/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:ctx a e:InformationContent .
+f:r a e:MathematicalExpressionRecord ; e:mathContext f:ctx ; e:mathRoot f:q ; e:mathExpressionRole e:IdentityRole .
+f:q a e:MathematicalExpression ; e:mathConstructor e:BinderNode ; e:mathOperator e:ForAllReal ; e:mathBoundSymbol f:x ; e:mathBody f:eq .
+f:x a e:MathematicalSymbol ; e:symbolScope f:q ; e:mathSort e:RealSort ; e:symbolGlyph "x" .
+f:eq a e:MathematicalExpression ; e:mathConstructor e:ApplicationNode ; e:mathOperator e:EqualReal ; e:mathArguments (f:v f:v) .
+f:v a e:MathematicalExpression ; e:mathConstructor e:SymbolNode ; e:mathSymbol f:x .
+f:note a e:MathematicalNotation ; e:notationFor f:r ; e:notationFormat "LaTeX" ; e:notationText "forall x: x=x" .
+f:reals a e:MathematicalSet .
+f:fn a e:MathematicalFunction ; e:mathDomain f:reals ; e:mathCodomain f:reals .

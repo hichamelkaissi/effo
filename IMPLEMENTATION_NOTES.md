@@ -1,3 +1,7 @@
+# Current implementation: Alpha 6 (0.1.0-alpha.6)
+
+Earlier sections are retained as historical implementation notes. See the final Alpha 6 section for current scope and evidence.
+
 # EFFO — Experimental foundational implementation
 
 **Current version:** 0.1.0-alpha.5  
@@ -120,3 +124,21 @@ Historical evidence: Alpha 1 reported 5 passed and 2 skipped; Alpha 2 reported 2
 ## 6. Next increment
 
 Phase 1.1f: mathematical and quantitative foundations. Then uncertainty and causality, followed by the applicable release gates.
+
+## Alpha 6 — Phase 1.1f.1: formal mathematical foundations
+
+Current version: `0.1.0-alpha.6`. Baseline: uploaded `effo-main (3).zip` (Alpha 5). Previous notes below/above are historical, not current version declarations. The existing context module was extended to avoid a new W3ID import route. Existing specifications remain unchanged.
+
+### Supported experimental profile
+
+Mathematical objects (sets, scalars, vectors, matrices, functions) are distinguished from expression syntax, symbol declarations and recorded notation. The executable subset is real/Boolean syntax, not a solver. Decimal literals represent exact finite decimals; no general real-number encoding is claimed. Operators are fixed in `scripts/validate_mathematics.py`: binary real addition, subtraction, multiplication, division; real equality and less-than; binary Boolean conjunction and unary negation. Division is syntactically typed but definedness (including division by zero) is not checked. Single-variable universal and existential real quantifiers require Boolean bodies. Operator identifiers are declared in RDF; signatures are currently Python constants, not a separately versioned external registry.
+
+Each record has a named interpretation context, a root and an explicit set of free symbol declarations. Each bound declaration is owned by its binder; reuse outside its lexical scope is rejected. Ordered RDF operand lists preserve argument order. All expression nodes reachable from a record are checked for constructor fields, arity, types and cycles. Unreferenced expression nodes are not covered. Explicit RDF typing is required; no inferred class membership is used by this validator. A structural key replaces bound symbols with lexical binder distances while preserving free symbol IRIs. This is a comparison tool only, not a globally unique proposition identifier, semantic equivalence test or substitution algorithm. Roles are declared and checked for Boolean sort where applicable; truth, theorem status, and whether a statement really is an identity or definition are not verified. Source notation is stored independently; its correspondence to the structured syntax is not parsed or certified.
+
+Function records require explicit domain and codomain set records, but the mapping itself is not validated. Vector and matrix classes are scaffolding only. No unit conversions, optimisation, stochastic expressions, symbolic calculus, proof checking, numerical evaluation, general alpha-conversion/substitution, or OpenMath/MathML round-trip is implemented. MAT-01/02/04/06 are partially addressed; no requirement is certified complete. MAT-03/05/07 and full mathematical validation remain outstanding. Mathematical requirements were allocated to later profiles in the proposed baseline; this experimental increment does not silently change that release contract.
+
+### Test evidence
+
+`python -m pytest -q --disable-warnings` in the extracted repository: 101 passed, 10 skipped, 579 warnings. Baseline: 85 passed, 8 skipped. SHACL tests skipped because pySHACL is unavailable. No OWL reasoner or profile checker executed. The mathematical fixture is synthetic and not a complete scientific assertion record. W3ID activation was not checked.
+
+See `docs/references/mathematical_foundations.md` for the reference register. No books are distributed with this package.
