@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.2> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.3> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -15,3 +15,39 @@ e:qualificationState a owl:ObjectProperty ; rdfs:label "qualificationState"@en ;
 e:sourceVersion a owl:ObjectProperty ; rdfs:label "sourceVersion"@en ; rdfs:comment "Identified source version."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:SourceVersion .
 e:sourceLocator a owl:DatatypeProperty ; rdfs:label "sourceLocator"@en ; rdfs:comment "Location within source."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range xsd:string .
 e:recordedAt a owl:DatatypeProperty ; rdfs:label "recordedAt"@en ; rdfs:comment "Time of recording, with precision retained."@en ; rdfs:domain e:AssertionRecord .
+
+# Alpha 3 temporal profile; validation is procedural as well as SHACL.
+e:TemporalEndpoint a owl:Class ; rdfs:label "TemporalEndpoint"@en ; rdfs:comment "Endpoint specification, distinct from the time it denotes."@en ; rdfs:subClassOf e:InformationContent .
+e:AvailabilityRecord a owl:Class ; rdfs:label "AvailabilityRecord"@en ; rdfs:comment "Evidence of availability of a source version to a particular audience."@en ; rdfs:subClassOf e:InformationContent .
+e:RevisionActivity a owl:Class ; rdfs:label "RevisionActivity"@en ; rdfs:comment "Correction activity distinct from real-world change."@en ; rdfs:subClassOf e:Occurrence .
+e:temporalDomain a owl:ObjectProperty ; rdfs:label "temporalDomain"@en ; rdfs:comment "CivilDate or OffsetInstant comparison domain."@en ; rdfs:domain e:TemporalContext .
+e:temporalKind a owl:ObjectProperty ; rdfs:label "temporalKind"@en ; rdfs:comment "Instant or Interval extent kind."@en ; rdfs:domain e:TemporalContext .
+e:startEndpoint a owl:ObjectProperty ; rdfs:label "startEndpoint"@en ; rdfs:comment "Start bound or instant value."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalEndpoint .
+e:endEndpoint a owl:ObjectProperty ; rdfs:label "endEndpoint"@en ; rdfs:comment "Exclusive end bound."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalEndpoint .
+e:endpointMode a owl:ObjectProperty ; rdfs:label "endpointMode"@en ; rdfs:comment "Exact, Imprecise, Unknown or Unbounded."@en ; rdfs:domain e:TemporalEndpoint .
+e:observationTime a owl:ObjectProperty ; rdfs:label "observationTime"@en ; rdfs:comment "Time at which observation occurred."@en ; rdfs:range e:TemporalContext .
+e:referencePeriod a owl:ObjectProperty ; rdfs:label "referencePeriod"@en ; rdfs:comment "Period to which measurement refers."@en ; rdfs:range e:TemporalContext .
+e:publicationTime a owl:ObjectProperty ; rdfs:label "publicationTime"@en ; rdfs:comment "Publication time, not proof of availability."@en ; rdfs:domain e:SourceVersion ; rdfs:range e:TemporalContext .
+e:recordingTime a owl:ObjectProperty ; rdfs:label "recordingTime"@en ; rdfs:comment "Local recording time, independently qualified."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:TemporalContext .
+e:hasAvailability a owl:ObjectProperty ; rdfs:label "hasAvailability"@en ; rdfs:comment "Audience-specific availability record."@en ; rdfs:domain e:SourceVersion ; rdfs:range e:AvailabilityRecord .
+e:audience a owl:ObjectProperty ; rdfs:label "audience"@en ; rdfs:comment "Audience explicitly covered by availability evidence."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:Entity .
+e:availabilityEvidence a owl:ObjectProperty ; rdfs:label "availabilityEvidence"@en ; rdfs:comment "Evidence supporting the availability record."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:Entity .
+e:availabilityTime a owl:ObjectProperty ; rdfs:label "availabilityTime"@en ; rdfs:comment "Earliest evidenced availability time or bounded possibilities."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:TemporalContext .
+e:supersedes a owl:ObjectProperty ; rdfs:label "supersedes"@en ; rdfs:comment "Explicit correction of another assertion record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:AssertionRecord .
+e:revisionActivity a owl:ObjectProperty ; rdfs:label "revisionActivity"@en ; rdfs:comment "Correction activity associated with successor record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:RevisionActivity .
+e:revisionEffectiveTime a owl:ObjectProperty ; rdfs:label "revisionEffectiveTime"@en ; rdfs:comment "Time at which correction takes effect."@en ; rdfs:domain e:RevisionActivity ; rdfs:range e:TemporalContext .
+e:ongoingAsOf a owl:ObjectProperty ; rdfs:label "ongoingAsOf"@en ; rdfs:comment "Observation of ongoing status, not unboundedness."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalContext .
+e:endpointValue a owl:DatatypeProperty ; rdfs:label "endpointValue"@en ; rdfs:comment "Exact temporal value in the declared comparison domain."@en ; rdfs:domain e:TemporalEndpoint .
+e:earliestValue a owl:DatatypeProperty ; rdfs:label "earliestValue"@en ; rdfs:comment "Inclusive earliest possible endpoint value."@en ; rdfs:domain e:TemporalEndpoint .
+e:latestValue a owl:DatatypeProperty ; rdfs:label "latestValue"@en ; rdfs:comment "Inclusive latest possible endpoint value."@en ; rdfs:domain e:TemporalEndpoint .
+e:temporalGranularity a owl:DatatypeProperty ; rdfs:label "temporalGranularity"@en ; rdfs:comment "Declared granularity of endpoint representation."@en ; rdfs:domain e:TemporalEndpoint ; rdfs:range xsd:string .
+e:CivilDate a owl:NamedIndividual ; rdfs:label "CivilDate"@en .
+e:OffsetInstant a owl:NamedIndividual ; rdfs:label "OffsetInstant"@en .
+e:Instant a owl:NamedIndividual ; rdfs:label "Instant"@en .
+e:Interval a owl:NamedIndividual ; rdfs:label "Interval"@en .
+e:Exact a owl:NamedIndividual ; rdfs:label "Exact"@en .
+e:Imprecise a owl:NamedIndividual ; rdfs:label "Imprecise"@en .
+e:Unknown a owl:NamedIndividual ; rdfs:label "Unknown"@en .
+e:Unbounded a owl:NamedIndividual ; rdfs:label "Unbounded"@en .
+e:Specified a owl:NamedIndividual ; rdfs:label "Specified"@en .
+e:NotApplicable a owl:NamedIndividual ; rdfs:label "NotApplicable"@en .
