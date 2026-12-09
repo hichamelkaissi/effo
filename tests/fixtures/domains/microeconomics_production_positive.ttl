@@ -1,0 +1,63 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/production/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Entirely synthetic models. Assertions about a model are not actual-firm observations.
+f:standard a e:ModelSpecification, e:MicroeconomicModelSpecification .
+f:nonconvex a e:ModelSpecification, e:MicroeconomicModelSpecification .
+f:source a e:SourceVersion .
+f:productionMathSet a e:MathematicalSet .
+f:costFeasible a e:MathematicalSet .
+f:profitFeasible a e:MathematicalSet .
+f:productionMapping a e:MathematicalFunction .
+f:costObjective a e:MathematicalFunction .
+f:profitObjective a e:MathematicalFunction .
+f:costMapping a e:MathematicalFunction .
+f:profitMapping a e:MathematicalFunction .
+f:technologyClaim a e:Proposition .
+f:functionClaim a e:Proposition .
+f:costClaim a e:Proposition .
+f:profitClaim a e:Proposition .
+f:conditionalFactorClaim a e:Proposition .
+f:supplyClaim a e:Proposition .
+f:dualityClaim a e:Proposition .
+f:scaleClaim a e:Proposition .
+f:optimisationClaim a e:Proposition .
+f:positivePrices a e:Proposition ; rdfs:comment "Positive factor prices in this illustrative model, not a global axiom." .
+f:costAttainment a e:Proposition ; rdfs:comment "Finite minimum attained for the locally fixed output target." .
+f:profitAttainment a e:Proposition ; rdfs:comment "Finite supremum attained for the locally fixed price vector." .
+f:differentiability a e:Proposition ; rdfs:comment "Local differentiability of the conditional value function." .
+f:matchingValues a e:Proposition ; rdfs:comment "Matched cost or profit and factor-demand representation and local parameterisation." .
+f:formula a e:MathematicalNotation ; e:notationText "\\partial c(w,q)/\\partial w_i = h_i(w,q)"^^xsd:string ; e:notationFormat "latex"^^xsd:string .
+f:mathValue a e:MathematicalNotation ; e:notationText "c(w,q)=2q\\sqrt{w_1w_2}"^^xsd:string ; e:notationFormat "latex"^^xsd:string .
+
+# A distinct technology is representable without adopting convexity or smoothness.
+f:nonconvexMathSet a e:MathematicalSet .
+f:nonconvexTechnologyClaim a e:Proposition ; rdfs:comment "An illustrative non-convex feasible technology; not an assertion about firms in the world." .
+f:nonconvexSet a e:ProductionSetSpecification ; e:productionSetModel f:nonconvex ; e:productionSetMapping f:nonconvexMathSet .
+f:nonconvexTechnology a e:ProductionTechnologySpecification ; e:productionTechnologyModel f:nonconvex ; e:productionTechnologySet f:nonconvexSet ; e:productionTechnologyClaim f:nonconvexTechnologyClaim .
+
+f:productionSet a e:ProductionSetSpecification ; e:productionSetModel f:standard ; e:productionSetMapping f:productionMathSet .
+f:technology a e:ProductionTechnologySpecification ; e:productionTechnologyModel f:standard ; e:productionTechnologySet f:productionSet ; e:productionTechnologyClaim f:technologyClaim .
+f:function a e:ProductionFunctionSpecification ; e:productionFunctionModel f:standard ; e:productionFunctionTechnology f:technology ; e:productionFunctionMapping f:productionMapping ; e:productionFunctionClaim f:functionClaim .
+f:costMin a e:FirmCostMinimisation, e:OptimisationProblemDescription ; e:optimisationModel f:standard ; e:optimisationFeasibleSet f:costFeasible ; e:optimisationObjective f:costObjective ; e:optimisationCharacterisation f:optimisationClaim ; e:firmOptimisationTechnology f:technology .
+f:profitMax a e:FirmProfitMaximisation, e:OptimisationProblemDescription ; e:optimisationModel f:standard ; e:optimisationFeasibleSet f:profitFeasible ; e:optimisationObjective f:profitObjective ; e:optimisationCharacterisation f:optimisationClaim ; e:firmOptimisationTechnology f:technology .
+f:cost a e:CostFunctionSpecification ; e:costFunctionModel f:standard ; e:costFunctionOptimisation f:costMin ; e:costFunctionMapping f:costMapping ; e:costFunctionClaim f:costClaim .
+f:profit a e:ProfitFunctionSpecification ; e:profitFunctionModel f:standard ; e:profitFunctionOptimisation f:profitMax ; e:profitFunctionMapping f:profitMapping ; e:profitFunctionClaim f:profitClaim .
+f:factors a e:ConditionalFactorDemandSpecification ; e:conditionalFactorDemandModel f:standard ; e:conditionalFactorDemandOptimisation f:costMin ; e:conditionalFactorDemandClaim f:conditionalFactorClaim .
+f:supply a e:FirmSupplyCorrespondenceSpecification ; e:firmSupplyModel f:standard ; e:firmSupplyOptimisation f:profitMax ; e:firmSupplyClaim f:supplyClaim .
+f:duality a e:ProductionDualitySpecification ; e:productionDualityModel f:standard ; e:productionDualityCost f:cost ; e:productionDualityProfit f:profit ; e:productionDualityClaim f:dualityClaim .
+f:returns a e:ReturnsToScaleSpecification ; e:returnsToScaleModel f:standard ; e:returnsToScaleTechnology f:technology ; e:returnsToScaleClaim f:scaleClaim .
+
+f:rule a e:ProductionTheoryRule ; e:productionRuleRequires f:positivePrices, f:costAttainment, f:differentiability, f:matchingValues ; e:productionRuleConclusion f:conditionalFactorClaim ; e:productionRuleSource f:source ; e:productionRuleFormula f:formula .
+f:standardContext a e:EpistemicEvaluationContext ; e:evaluationModel f:standard ; e:evaluationQuestion "Are the registered assumptions met for this conditional envelope claim?"^^xsd:string .
+f:nonconvexContext a e:EpistemicEvaluationContext ; e:evaluationModel f:nonconvex ; e:evaluationQuestion "Does the non-convex and non-differentiable alternative meet this rule's conditions?"^^xsd:string .
+f:adoptPrices a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ; e:assessedProposition f:positivePrices ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptCost a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ; e:assessedProposition f:costAttainment ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptDiff a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ; e:assessedProposition f:differentiability ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptMatch a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ; e:assessedProposition f:matchingValues ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:rejectDiff a e:AssumptionAssessment ; e:modelAssumptionAssessment f:nonconvex ; e:assessedProposition f:differentiability ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:unknownPrices a e:AssumptionAssessment ; e:modelAssumptionAssessment f:nonconvex ; e:assessedProposition f:positivePrices ; e:assessmentSource f:source ; e:assumptionDisposition "undecided"^^xsd:string .
+f:validApplication a e:ProductionRuleApplication ; e:productionApplicationModel f:standard ; e:productionApplicationRule f:rule ; e:productionApplicationAssessment f:adoptPrices, f:adoptCost, f:adoptDiff, f:adoptMatch ; e:productionApplicationClaim f:conditionalFactorClaim ; e:productionApplicationEpistemicContext f:standardContext ; e:productionApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:nonconvexApplication a e:ProductionRuleApplication ; e:productionApplicationModel f:nonconvex ; e:productionApplicationRule f:rule ; e:productionApplicationAssessment f:rejectDiff, f:unknownPrices ; e:productionApplicationClaim f:conditionalFactorClaim ; e:productionApplicationEpistemicContext f:nonconvexContext ; e:productionApplicationStatus "assumptions-violated"^^xsd:string .

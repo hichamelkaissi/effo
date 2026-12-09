@@ -1,0 +1,180 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Bounded entry-data constraints: not a theorem prover, economic model solver or
+# mechanism for inferring universal assumptions from absent assertions.
+e:ProductionSetSpecificationShape a sh:NodeShape ; sh:targetClass e:ProductionSetSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionSetModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:productionSetMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalSet] .
+
+e:ProductionTechnologySpecificationShape a sh:NodeShape ; sh:targetClass e:ProductionTechnologySpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionTechnologyModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:productionTechnologySet; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionSetSpecification] ;
+  sh:property [sh:path e:productionTechnologyClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ProductionFunctionSpecificationShape a sh:NodeShape ; sh:targetClass e:ProductionFunctionSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionFunctionModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:productionFunctionTechnology; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionTechnologySpecification] ;
+  sh:property [sh:path e:productionFunctionMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction] ;
+  sh:property [sh:path e:productionFunctionClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:FirmCostMinimisationShape a sh:NodeShape ; sh:targetClass e:FirmCostMinimisation ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:optimisationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:optimisationFeasibleSet; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalSet] ;
+  sh:property [sh:path e:optimisationObjective; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction] ;
+  sh:property [sh:path e:optimisationCharacterisation; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] ;
+  sh:property [sh:path e:firmOptimisationTechnology; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionTechnologySpecification] .
+
+e:FirmProfitMaximisationShape a sh:NodeShape ; sh:targetClass e:FirmProfitMaximisation ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:optimisationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:optimisationFeasibleSet; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalSet] ;
+  sh:property [sh:path e:optimisationObjective; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction] ;
+  sh:property [sh:path e:optimisationCharacterisation; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] ;
+  sh:property [sh:path e:firmOptimisationTechnology; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionTechnologySpecification] .
+
+e:CostFunctionSpecificationShape a sh:NodeShape ; sh:targetClass e:CostFunctionSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:costFunctionModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:costFunctionOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:FirmCostMinimisation] ;
+  sh:property [sh:path e:costFunctionMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction] ;
+  sh:property [sh:path e:costFunctionClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ProfitFunctionSpecificationShape a sh:NodeShape ; sh:targetClass e:ProfitFunctionSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:profitFunctionModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:profitFunctionOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:FirmProfitMaximisation] ;
+  sh:property [sh:path e:profitFunctionMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction] ;
+  sh:property [sh:path e:profitFunctionClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ConditionalFactorDemandSpecificationShape a sh:NodeShape ; sh:targetClass e:ConditionalFactorDemandSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:conditionalFactorDemandModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:conditionalFactorDemandOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:FirmCostMinimisation] ;
+  sh:property [sh:path e:conditionalFactorDemandClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:FirmSupplyCorrespondenceSpecificationShape a sh:NodeShape ; sh:targetClass e:FirmSupplyCorrespondenceSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:firmSupplyModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:firmSupplyOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:FirmProfitMaximisation] ;
+  sh:property [sh:path e:firmSupplyClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ProductionDualitySpecificationShape a sh:NodeShape ; sh:targetClass e:ProductionDualitySpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionDualityModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:productionDualityCost; sh:minCount 1; sh:maxCount 1; sh:class e:CostFunctionSpecification] ;
+  sh:property [sh:path e:productionDualityProfit; sh:minCount 1; sh:maxCount 1; sh:class e:ProfitFunctionSpecification] ;
+  sh:property [sh:path e:productionDualityClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ReturnsToScaleSpecificationShape a sh:NodeShape ; sh:targetClass e:ReturnsToScaleSpecification ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:returnsToScaleModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:returnsToScaleTechnology; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionTechnologySpecification] ;
+  sh:property [sh:path e:returnsToScaleClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+
+e:ProductionTheoryRuleShape a sh:NodeShape ; sh:targetClass e:ProductionTheoryRule ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionRuleRequires; sh:minCount 1; sh:class e:Proposition] ;
+  sh:property [sh:path e:productionRuleConclusion; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] ;
+  sh:property [sh:path e:productionRuleSource; sh:minCount 1; sh:maxCount 1; sh:class e:SourceVersion] ;
+  sh:property [sh:path e:productionRuleFormula; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalNotation] .
+
+e:ProductionRuleApplicationShape a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ; sh:nodeKind sh:IRI ;
+  sh:property [sh:path e:productionApplicationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification] ;
+  sh:property [sh:path e:productionApplicationRule; sh:minCount 1; sh:maxCount 1; sh:class e:ProductionTheoryRule] ;
+  sh:property [sh:path e:productionApplicationAssessment; sh:minCount 1; sh:class e:AssumptionAssessment] ;
+  sh:property [sh:path e:productionApplicationClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] ;
+  sh:property [sh:path e:productionApplicationEpistemicContext; sh:minCount 1; sh:maxCount 1; sh:class e:EpistemicEvaluationContext] .
+
+e:ProductionRuleApplicationStatusShape a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:property [ sh:path e:productionApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+   sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:ProductionTechnologyModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionTechnologySpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Production set belongs to a different economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionTechnologyModel ?m ; e:productionTechnologySet ?s . ?s e:productionSetModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ProductionFunctionModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionFunctionSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Function and technology must refer to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionFunctionModel ?m ; e:productionFunctionTechnology ?t . ?t e:productionTechnologyModel ?other . FILTER (?m != ?other) }"""] .
+
+e:FirmCostMinimisationModelConsistency a sh:NodeShape ; sh:targetClass e:FirmCostMinimisation ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Production optimisation and technology must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:optimisationModel ?m ; e:firmOptimisationTechnology ?t . ?t e:productionTechnologyModel ?other . FILTER (?m != ?other) }"""] .
+
+e:FirmProfitMaximisationModelConsistency a sh:NodeShape ; sh:targetClass e:FirmProfitMaximisation ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Production optimisation and technology must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:optimisationModel ?m ; e:firmOptimisationTechnology ?t . ?t e:productionTechnologyModel ?other . FILTER (?m != ?other) }"""] .
+
+e:CostFunctionSpecificationModelConsistency a sh:NodeShape ; sh:targetClass e:CostFunctionSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Value function and optimiser must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:costFunctionModel ?m ; e:costFunctionOptimisation ?o . ?o e:optimisationModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ProfitFunctionSpecificationModelConsistency a sh:NodeShape ; sh:targetClass e:ProfitFunctionSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Value function and optimiser must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:profitFunctionModel ?m ; e:profitFunctionOptimisation ?o . ?o e:optimisationModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ConditionalFactorDemandSpecificationModelConsistency a sh:NodeShape ; sh:targetClass e:ConditionalFactorDemandSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Supply or factor demand and optimiser must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:conditionalFactorDemandModel ?m ; e:conditionalFactorDemandOptimisation ?o . ?o e:optimisationModel ?other . FILTER (?m != ?other) }"""] .
+
+e:FirmSupplyCorrespondenceSpecificationModelConsistency a sh:NodeShape ; sh:targetClass e:FirmSupplyCorrespondenceSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Supply or factor demand and optimiser must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:firmSupplyModel ?m ; e:firmSupplyOptimisation ?o . ?o e:optimisationModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ProductionDualityModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionDualitySpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Both production duality functions must share the claimed model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionDualityModel ?m ; e:productionDualityCost ?c ; e:productionDualityProfit ?p . ?c e:costFunctionModel ?cm . ?p e:profitFunctionModel ?pm . FILTER (?m != ?cm || ?m != ?pm) }"""] .
+
+e:ReturnsToScaleModelConsistency a sh:NodeShape ; sh:targetClass e:ReturnsToScaleSpecification ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Returns to scale classification must refer to the technology model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:returnsToScaleModel ?m ; e:returnsToScaleTechnology ?t . ?t e:productionTechnologyModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ProductionApplicationContextModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Rule application epistemic context refers to a different model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationModel ?m ; e:productionApplicationEpistemicContext ?ctx . ?ctx e:evaluationModel ?other . FILTER (?m != ?other) }"""] .
+
+e:ProductionApplicationAssessmentModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Assumption assessment refers to a different model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationModel ?m ; e:productionApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?other . FILTER (?m != ?other) }"""] .
+
+e:ProductionApplicationAssessmentRelevance a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Application references an assessment of a proposition not required by its rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:productionRuleRequires ?p } }"""] .
+
+e:ProductionApplicationConclusionConsistency a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Application claim does not match the conclusion registered for its rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationRule ?r ; e:productionApplicationClaim ?c . ?r e:productionRuleConclusion ?other . FILTER (?c != ?other) }"""] .
+
+e:ProductionSatisfiedMustHaveAllPremises a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "All registered premises require an adopted assessment from this model to claim assumptions-satisfied." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r . ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }"""] .
+
+e:ProductionSatisfiedRejectsNonAdopted a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Cannot report assumptions-satisfied while a required premise is rejected or undecided." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition ?d . FILTER (?d != "adopted"^^xsd:string) }"""] .
+
+e:ProductionViolatedNeedsRejection a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "A violated status requires an explicitly rejected required premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-violated"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }"""] .
+
+e:ProductionUnresolvedCannotHaveRejection a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "An unresolved status cannot hide a rejected premise; use assumptions-violated." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string }"""] .
+
+e:ProductionUnresolvedMustHaveGap a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint ; sh:message "Unresolved status requires at least one required premise not explicitly adopted." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:productionApplicationStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }"""] .
+
