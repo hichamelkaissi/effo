@@ -1,0 +1,48 @@
+{
+  "release_ready": false,
+  "contracts": [
+    {
+      "id": "ECQ-009",
+      "requirement": "CORE-05",
+      "commitment": "EOC-05",
+      "owner": "resources",
+      "scenario": "Retrieve a machine, a licence to use it, and a service supplied using it with separate identifiers.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve a machine, a licence to use it, and a service supplied using it with separate identifiers.",
+      "release_certified": false,
+      "bounded_scope": "Named material resource, minimal entitlement and actual service occurrence",
+      "python_cases": [
+        "tests.test_core_resources::test_ecq009_machine_licence_service",
+        "tests.test_core_resources::test_resource_multiple_uses"
+      ],
+      "owl_controls": [
+        "CORE resources ECQ-009 separate resource entitlement service"
+      ],
+      "remaining": "Formal CI and semantic review"
+    },
+    {
+      "id": "ECQ-010",
+      "requirement": "CORE-05",
+      "commitment": "EOC-05",
+      "owner": "resources",
+      "scenario": "Do not identify licence with machine or infer ownership from resource use.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "Do not identify licence with machine or infer ownership from resource use.",
+      "release_certified": false,
+      "bounded_scope": "Material resource versus entitlement; fresh ownership predicate probe only",
+      "python_cases": [
+        "tests.test_core_resources::test_resource_rejects[collision]",
+        "tests.test_core_resources::test_resource_rejects[self]"
+      ],
+      "owl_controls": [
+        "CORE resources ECQ-010 resource distinct from entitlement",
+        "CORE resources ownership probe not entailed"
+      ],
+      "remaining": "Canonical ownership semantics after Phase 2.4; formal CI and semantic review"
+    }
+  ]
+}

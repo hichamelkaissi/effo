@@ -1,0 +1,14 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+e:CoreResourceEntitlementShape a sh:NodeShape ; sh:targetClass e:ResourceEntitlement ; sh:targetSubjectsOf e:entitlementResource ; sh:nodeKind sh:IRI ; sh:class e:ResourceEntitlement ;
+    sh:property [ sh:path e:entitlementResource ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicResource ] .
+e:CoreResourceUseRecordShape a sh:NodeShape ; sh:targetClass e:ResourceUseRecord ; sh:targetSubjectsOf e:usedResource, e:resourceUseOccurrence, e:resourceUseContext, e:resourceUseKind, e:resourceUseValidity ; sh:nodeKind sh:IRI ; sh:class e:ResourceUseRecord ;
+    sh:property [ sh:path e:usedResource ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicResource ] ;
+    sh:property [ sh:path e:resourceUseOccurrence ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Occurrence ] ;
+    sh:property [ sh:path e:resourceUseContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Context ] ;
+    sh:property [ sh:path e:resourceUseKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:ResourceUseKind ; sh:in (e:ProductiveCapitalUse e:IntermediateInputUse e:FinalConsumptionUse) ] ;
+    sh:property [ sh:path e:resourceUseValidity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ] .
+e:CoreMaterialResourceBoundary a sh:NodeShape ; sh:targetClass e:MaterialResource ; sh:and ( [ sh:not [ sh:class e:ResourceEntitlement ] ] [ sh:not [ sh:class e:CommoditySpecification ] ] [ sh:not [ sh:class e:HumanCapitalCapability ] ] [ sh:not [ sh:class e:QuantityValue ] ] [ sh:not [ sh:class e:Occurrence ] ] ) .
+e:CoreServiceProvisionBoundary a sh:NodeShape ; sh:targetClass e:ServiceProvision ; sh:and ( [ sh:not [ sh:class e:CommoditySpecification ] ] [ sh:not [ sh:class e:ResourceEntitlement ] ] [ sh:not [ sh:class e:QuantityValue ] ] [ sh:not [ sh:class e:PersistentEntity ] ] ) .
+e:CoreResourceUseRecordBoundary a sh:NodeShape ; sh:targetClass e:ResourceUseRecord ; sh:and ( [ sh:not [ sh:class e:ServiceProvision ] ] [ sh:not [ sh:class e:ResourceEntitlement ] ] ) .

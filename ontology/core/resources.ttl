@@ -1,0 +1,29 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/core/resources> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/core/resources/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/effo> .
+
+e:EconomicResource a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "EconomicResource"@en ; rdfs:comment "Identifiable entity available for economic use in a stated setting; not a universal classification of all useful things."@en .
+e:MaterialResource a owl:Class ; rdfs:subClassOf e:EconomicResource ; rdfs:label "MaterialResource"@en ; rdfs:comment "Resource with material identity, independently identifiable from rights and measures concerning it."@en .
+e:ProducedGood a owl:Class ; rdfs:subClassOf e:MaterialResource ; rdfs:label "ProducedGood"@en ; rdfs:comment "Material product resulting from production; its subsequent economic use is independently qualified."@en .
+e:NaturalResource a owl:Class ; rdfs:subClassOf e:MaterialResource ; rdfs:label "NaturalResource"@en ; rdfs:comment "Material resource originating in natural processes; does not imply unrestricted access."@en .
+e:ServiceProvision a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ServiceProvision"@en ; rdfs:comment "Actual performance of a service, distinct from its description, entitlement and measured output."@en .
+e:CommoditySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommoditySpecification"@en ; rdfs:comment "Description identifying a type of good or service for a stated exchange or modelling purpose."@en .
+e:HumanCapitalCapability a owl:Class ; rdfs:subClassOf e:Characteristic ; rdfs:label "HumanCapitalCapability"@en ; rdfs:comment "Productive capability associated with a human bearer; neither the person nor a right over the person."@en .
+e:ResourceEntitlement a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "ResourceEntitlement"@en ; rdfs:comment "Identifiable entitlement concerning access to or use of a resource; minimal interface for the later rights module, not a legal determination."@en .
+e:ResourceUseRecord a owl:Class ; rdfs:subClassOf e:RelationOccurrence ; rdfs:label "ResourceUseRecord"@en ; rdfs:comment "Contextual record of a resource used in an identified occurrence; does not establish ownership."@en .
+e:ResourceUseKind a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "ResourceUseKind"@en ; rdfs:comment "Controlled designation of the economic use of a resource."@en .
+e:entitlementResource a owl:ObjectProperty ; rdfs:domain e:ResourceEntitlement ; rdfs:range e:EconomicResource ; rdfs:label "entitlementResource"@en ; rdfs:comment "Resource to which the recorded entitlement relates."@en .
+e:usedResource a owl:ObjectProperty ; rdfs:domain e:ResourceUseRecord ; rdfs:range e:EconomicResource ; rdfs:label "usedResource"@en ; rdfs:comment "Resource identified in the contextual use record."@en .
+e:resourceUseOccurrence a owl:ObjectProperty ; rdfs:domain e:ResourceUseRecord ; rdfs:range e:Occurrence ; rdfs:label "resourceUseOccurrence"@en ; rdfs:comment "Occurrence in which the resource is used."@en .
+e:resourceUseContext a owl:ObjectProperty ; rdfs:domain e:ResourceUseRecord ; rdfs:range e:Context ; rdfs:label "resourceUseContext"@en ; rdfs:comment "Context qualifying the resource use."@en .
+e:resourceUseKind a owl:ObjectProperty ; rdfs:domain e:ResourceUseRecord ; rdfs:range e:ResourceUseKind ; rdfs:label "resourceUseKind"@en ; rdfs:comment "Designation of the economic use in this record."@en .
+e:resourceUseValidity a owl:ObjectProperty ; rdfs:domain e:ResourceUseRecord ; rdfs:range e:TemporalContext ; rdfs:label "resourceUseValidity"@en ; rdfs:comment "Temporal qualification of the resource use record."@en .
+e:ProductiveCapitalUse a owl:NamedIndividual, e:ResourceUseKind ; rdfs:label "ProductiveCapitalUse"@en ; rdfs:comment "Use of a resource as a productive capital input in a context."@en .
+e:IntermediateInputUse a owl:NamedIndividual, e:ResourceUseKind ; rdfs:label "IntermediateInputUse"@en ; rdfs:comment "Use of a resource as an intermediate input in a context."@en .
+e:FinalConsumptionUse a owl:NamedIndividual, e:ResourceUseKind ; rdfs:label "FinalConsumptionUse"@en ; rdfs:comment "Use of a resource for final consumption in a context."@en .
+
+e:MaterialResource rdfs:subClassOf e:PersistentEntity ; owl:disjointWith e:ResourceEntitlement, e:CommoditySpecification, e:HumanCapitalCapability, e:QuantityValue .
+e:ServiceProvision owl:disjointWith e:CommoditySpecification, e:ResourceEntitlement, e:QuantityValue .
+e:ResourceUseRecord owl:disjointWith e:ServiceProvision, e:ResourceEntitlement .

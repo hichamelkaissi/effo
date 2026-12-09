@@ -29,3 +29,27 @@ def agents_evidence(root, cases, owl_passes=()):
         result='bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable'
         out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':result,'evidence':evidence,'release_certified':False})
     return out
+
+
+def resources_evidence(root, cases, owl_passes=()):
+    root=Path(root)
+    planned={r['id']:r for r in json.loads((root/'docs/specifications/core/core-manifest.json').read_text())['competency_contracts'] if r['owner']=='resources'}
+    manifest=json.loads((root/'docs/specifications/core/resources-evidence-contract.json').read_text())
+    rows=manifest['contracts']
+    if manifest['release_ready'] is not False or len(rows)!=len(planned) or {r['id'] for r in rows}!=set(planned):
+        raise ValueError('Core resources scope mismatch')
+    expected=set(json.loads((root/'docs/validation/owl-pass-contract.json').read_text())['expected_pass_entries'])
+    out=[]
+    for row in rows:
+        if any(row[k]!=planned[row['id']][k] for k in ('requirement','commitment','owner','scenario','kind','verification','expected_outcome')):
+            raise ValueError('Core resources contract changes original scenario')
+        if row['release_certified'] is not False or not row['python_cases'] or not set(row['owl_controls'])<=expected:
+            raise ValueError('Invalid resources evidence')
+        evidence=[]
+        for identity in row['python_cases']:
+            module,sep,name=identity.partition('::')
+            if not sep or module!='tests.test_core_resources' or not name:raise ValueError('Invalid resources case identity')
+            evidence.append({'case':identity,'outcome':cases.get((module,name),'not_reported')})
+        evidence.extend({'case':'OWL::'+c,'outcome':'passed' if c in owl_passes else 'not_reported'} for c in row['owl_controls'])
+        out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':'bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable','evidence':evidence,'release_certified':False,'remaining':row['remaining']})
+    return out
