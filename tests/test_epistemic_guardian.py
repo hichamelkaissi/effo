@@ -67,8 +67,8 @@ def test_pyshacl_real_engine():
   g=fixture()
   if case=='source_mismatch':
    g.set((X.recordAuthentication,E.guardianAuthSource,X.otherSource));g.add((X.otherSource,RDF.type,E.SourceVersion))
-  result=pyshacl.validate(data_graph=g,shacl_graph=shapes,ont_graph=ontology_graph(),inference='rdfs',advanced=True)[0]
-  assert result is expected
+  result,_,report=pyshacl.validate(data_graph=g,shacl_graph=shapes,ont_graph=ontology_graph(),inference='rdfs',advanced=True)
+  assert result is expected, f'{case}: {report}'
 
 def test_lock():assert check()[0]==34
 def test_key_distinctions():

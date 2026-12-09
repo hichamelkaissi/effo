@@ -83,6 +83,9 @@ def conforms(g):
  shapes=Graph()
  for item in SHAPES:shapes+=load(item)
  ok,_,report=validate(data_graph=g,shacl_graph=shapes,ont_graph=vocabulary(),inference='rdfs',advanced=True)
+ if not ok:
+  import sys
+  print('Diamond pySHACL validation report:', report, file=sys.stderr)
  return bool(ok)
 def test_locks():
  assert check('macroeconomic-model-evolution')==(37,32)
