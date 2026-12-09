@@ -1,0 +1,111 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:EpistemicStateSpaceShape38 a sh:NodeShape ; sh:targetClass e:EpistemicStateSpace ;
+ sh:property [ sh:path e:egtStateSpaceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] .
+
+e:EpistemicAccessibilityRelationShape38 a sh:NodeShape ; sh:targetClass e:EpistemicAccessibilityRelation ;
+ sh:property [ sh:path e:egtAccessibilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtAccessibilityHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:AgentKnowledgeAttributionShape38 a sh:NodeShape ; sh:targetClass e:AgentKnowledgeAttribution ;
+ sh:property [ sh:path e:egtEpistemicModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtEpistemicHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:egtEpistemicContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtEpistemicAccessibility ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicAccessibilityRelation ] .
+
+e:AgentBeliefOperatorAttributionShape38 a sh:NodeShape ; sh:targetClass e:AgentBeliefOperatorAttribution ;
+ sh:property [ sh:path e:egtBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtBeliefHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:egtBeliefContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:NestedEpistemicAttributionShape38 a sh:NodeShape ; sh:targetClass e:NestedEpistemicAttribution ;
+ sh:property [ sh:path e:egtNestedModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtNestedHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:egtNestedAbout ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AgentBeliefOperatorAttribution ] .
+
+e:EveryoneKnowsAttributionShape38 a sh:NodeShape ; sh:targetClass e:EveryoneKnowsAttribution ;
+ sh:property [ sh:path e:egtGroupModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtGroupContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtGroupParticipant ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:CommonKnowledgeAttributionShape38 a sh:NodeShape ; sh:targetClass e:CommonKnowledgeAttribution ;
+ sh:property [ sh:path e:egtCommonModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtCommonContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtCommonParticipant ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:CommonPriorHypothesisShape38 a sh:NodeShape ; sh:targetClass e:CommonPriorHypothesis ;
+ sh:property [ sh:path e:egtPriorModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtPriorClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtPriorParticipant ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:EpistemicVerificationAssessmentShape38 a sh:NodeShape ; sh:targetClass e:EpistemicVerificationAssessment ;
+ sh:property [ sh:path e:egtVerificationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtVerificationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtVerificationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
+
+e:EpistemicConditionalRuleShape38 a sh:NodeShape ; sh:targetClass e:EpistemicConditionalRule ;
+ sh:property [ sh:path e:egtRulePremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:egtRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:EpistemicConditionalApplicationShape38 a sh:NodeShape ; sh:targetClass e:EpistemicConditionalApplication ;
+ sh:property [ sh:path e:egtApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:egtApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicConditionalRule ] ;
+ sh:property [ sh:path e:egtApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:egtApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
+
+e:EGTNestingShape a sh:NodeShape ; sh:targetClass e:NestedEpistemicAttribution ;
+ sh:property [ sh:path e:egtNestingDepth ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ] .
+
+e:EGTVerificationShape a sh:NodeShape ; sh:targetClass e:EpistemicVerificationAssessment ;
+ sh:property [ sh:path e:egtVerificationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("verified-in-model"^^xsd:string "refuted-in-model"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:AlignmentEpistemicgametheory0 a sh:NodeShape ; sh:targetClass e:AgentKnowledgeAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtEpistemicModel ?m ; e:egtEpistemicHolder ?target . FILTER NOT EXISTS { ?target e:gtParticipantModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory1 a sh:NodeShape ; sh:targetClass e:AgentKnowledgeAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtEpistemicModel ?m ; e:egtEpistemicAccessibility ?target . FILTER NOT EXISTS { ?target e:egtAccessibilityModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory2 a sh:NodeShape ; sh:targetClass e:AgentBeliefOperatorAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtBeliefModel ?m ; e:egtBeliefHolder ?target . FILTER NOT EXISTS { ?target e:gtParticipantModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory3 a sh:NodeShape ; sh:targetClass e:NestedEpistemicAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtNestedModel ?m ; e:egtNestedHolder ?target . FILTER NOT EXISTS { ?target e:gtParticipantModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory4 a sh:NodeShape ; sh:targetClass e:NestedEpistemicAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtNestedModel ?m ; e:egtNestedAbout ?target . FILTER NOT EXISTS { ?target e:egtBeliefModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory5 a sh:NodeShape ; sh:targetClass e:CommonKnowledgeAttribution ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtCommonModel ?m ; e:egtCommonParticipant ?target . FILTER NOT EXISTS { ?target e:gtParticipantModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory6 a sh:NodeShape ; sh:targetClass e:CommonPriorHypothesis ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtPriorModel ?m ; e:egtPriorParticipant ?target . FILTER NOT EXISTS { ?target e:gtParticipantModel ?m } }""" ] .
+
+e:AlignmentEpistemicgametheory7 a sh:NodeShape ; sh:targetClass e:EpistemicConditionalApplication ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:egtApplicationModel ?m ; e:egtApplicationContext ?target . FILTER NOT EXISTS { ?target e:evaluationModel ?m } }""" ] .
+
+e:ApplicationStatusEpistemicgametheory a sh:NodeShape ; sh:targetClass e:EpistemicConditionalApplication ;
+ sh:property [ sh:path e:egtApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] ;
+ sh:sparql [ sh:message "No unregistered premise assessments or cross-model assessments." ; sh:select """SELECT $this WHERE {
+ $this e:egtApplicationRule ?r ; e:egtApplicationModel ?m ; e:egtApplicationAssessment ?a .
+ FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:egtRulePremise ?p }
+ }""" ] ;
+ sh:sparql [ sh:message "Satisfied status requires all and only assessed, adopted premises." ; sh:select """SELECT $this WHERE {
+ $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?r ; e:egtApplicationModel ?m . FILTER(STR(?status) = 'assumptions-satisfied')
+ { ?r e:egtRulePremise ?p . FILTER NOT EXISTS { $this e:egtApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = 'adopted') } }
+ UNION { $this e:egtApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != 'adopted') }
+ }""" ] ;
+ sh:sparql [ sh:message "Violated status requires a rejected registered premise." ; sh:select """SELECT $this WHERE {
+ $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?r . FILTER(STR(?status) = 'assumptions-violated')
+ FILTER NOT EXISTS { $this e:egtApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:egtRulePremise ?p . FILTER(STR(?d) = 'rejected') }
+ }""" ] .
