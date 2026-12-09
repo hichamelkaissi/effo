@@ -1,0 +1,56 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:DiamondModelShape a sh:NodeShape ; sh:targetClass e:DiamondOverlappingGenerationsModel ;
+ sh:property [ sh:path e:diaCohort ; sh:minCount 1 ; sh:class e:DiamondCohortSpecification ] ;
+ sh:property [ sh:path e:diaHousehold ; sh:minCount 1 ; sh:class e:DiamondHouseholdProblem ] ;
+ sh:property [ sh:path e:diaProduction ; sh:minCount 1 ; sh:class e:DiamondProductionSpecification ] ;
+ sh:property [ sh:path e:diaBudget ; sh:minCount 1 ; sh:class e:DiamondBudgetConstraint ] ;
+ sh:property [ sh:path e:diaEuler ; sh:minCount 1 ; sh:class e:DiamondEulerCondition ] ;
+ sh:property [ sh:path e:diaCapital ; sh:minCount 1 ; sh:class e:DiamondCapitalLaw ] ;
+ sh:sparql [ sh:message "Diamond household equations must reference their own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this ?p ?v . VALUES (?p ?inverse) { (e:diaCohort e:diaCohortModel) (e:diaHousehold e:diaHouseholdModel) (e:diaBudget e:diaBudgetModel) (e:diaEuler e:diaEulerModel) (e:diaCapital e:diaCapitalModel) } FILTER NOT EXISTS { ?v ?inverse $this } }""" ] .
+e:DiamondCohortShape a sh:NodeShape ; sh:targetClass e:DiamondCohortSpecification ;
+ sh:property [ sh:path e:diaCohortModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaCohortTiming ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondHouseholdShape a sh:NodeShape ; sh:targetClass e:DiamondHouseholdProblem ;
+ sh:property [ sh:path e:diaHouseholdModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaHouseholdObjective ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondProductionShape a sh:NodeShape ; sh:targetClass e:DiamondProductionSpecification ;
+ sh:property [ sh:path e:diaProductionText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondBudgetShape a sh:NodeShape ; sh:targetClass e:DiamondBudgetConstraint ;
+ sh:property [ sh:path e:diaBudgetModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaBudgetText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondEulerShape a sh:NodeShape ; sh:targetClass e:DiamondEulerCondition ;
+ sh:property [ sh:path e:diaEulerModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaEulerText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondCapitalShape a sh:NodeShape ; sh:targetClass e:DiamondCapitalLaw ;
+ sh:property [ sh:path e:diaCapitalModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaCapitalText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:DiamondCandidateShape a sh:NodeShape ; sh:targetClass e:DiamondSteadyStateCandidate ;
+ sh:property [ sh:path e:mmCandidateModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:diaCandidateModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] ;
+ sh:sparql [ sh:message "Steady-state candidate must be owned by the same macro model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaCandidateModel ?m ; e:mmCandidateModel ?n . FILTER (?m != ?n) }""" ] .
+e:DiamondEfficiencyShape a sh:NodeShape ; sh:targetClass e:DiamondEfficiencyAssessment ;
+ sh:property [ sh:path e:diaEfficiencyModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaEfficiencyCandidate ; sh:minCount 1 ; sh:class e:DiamondSteadyStateCandidate ] ;
+ sh:property [ sh:path e:diaEfficiencyCriterion ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:diaEfficiencyStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string ) ] ;
+ sh:sparql [ sh:message "Efficiency assessment must concern a candidate from the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaEfficiencyModel ?m ; e:diaEfficiencyCandidate ?c . FILTER NOT EXISTS { ?c e:diaCandidateModel ?m } }""" ] .
+e:DiamondMultiplicityShape a sh:NodeShape ; sh:targetClass e:DiamondMultiplicityAssessment ;
+ sh:property [ sh:path e:diaMultiplicityModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaMultiplicityStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string ) ] .
+e:DiamondClaimShape a sh:NodeShape ; sh:targetClass e:DiamondConditionalClaim ;
+ sh:property [ sh:path e:mmClaimModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:mmClaimPremise ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
+ sh:property [ sh:path e:mmClaimSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:diaClaimModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
+ sh:property [ sh:path e:diaClaimAssumption ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
+ sh:property [ sh:path e:diaClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Theoretical claim and all its premises must belong to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaClaimModel ?m ; e:mmClaimModel ?n . FILTER (?m != ?n) }""" ] ;
+ sh:sparql [ sh:message "A Diamond claim cannot borrow an assumption from another model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaClaimModel ?m ; e:diaClaimAssumption ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel ?m } }""" ] .
+e:DiamondTransferShape a sh:NodeShape ; sh:targetClass e:DiamondEmpiricalTransfer ;
+ sh:property [ sh:path e:diaTransferClaim ; sh:minCount 1 ; sh:class e:DiamondConditionalClaim ] ;
+ sh:property [ sh:path e:diaTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
+ sh:property [ sh:path e:diaTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Supported transfer needs independent empirical evidence and a warrant with the exact theoretical premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaTransferStatus "supported" ; e:diaTransferClaim ?c . FILTER (NOT EXISTS { $this e:diaTransferEvidence ?v } || NOT EXISTS { $this e:diaTransferWarrant ?w . ?w e:guardianWarrantPremise ?c }) }""" ] .

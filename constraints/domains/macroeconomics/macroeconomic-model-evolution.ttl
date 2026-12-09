@@ -1,0 +1,31 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:EvolutionRevisionShape a sh:NodeShape ; sh:targetClass e:EconomicModelRevision ;
+ sh:property [ sh:path e:emrChildModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:emrParentModel ; sh:minCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:emrSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:emrRevisionKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:or ( [ sh:property [ sh:path e:emrAssumptionChange ; sh:minCount 1 ] ] [ sh:property [ sh:path e:emrEquationChange ; sh:minCount 1 ] ] ) ;
+ sh:sparql [ sh:message "A model revision cannot list its child as its own parent." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:emrChildModel ?m ; e:emrParentModel ?m }""" ] .
+e:EvolutionAssumptionChangeShape a sh:NodeShape ; sh:targetClass e:EconomicAssumptionChange ;
+ sh:property [ sh:path e:emrChangeOperation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "add"^^xsd:string "remove"^^xsd:string "relax"^^xsd:string "strengthen"^^xsd:string "replace"^^xsd:string "retain"^^xsd:string ) ] ;
+ sh:property [ sh:path e:emrChangeRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Changed assumptions require before or after representation according to operation." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:emrChangeOperation ?op . FILTER ((?op IN ("remove", "relax", "strengthen", "replace", "retain") && NOT EXISTS {$this e:emrAssumptionBefore ?b}) || (?op IN ("add", "relax", "strengthen", "replace", "retain") && NOT EXISTS {$this e:emrAssumptionAfter ?a})) }""" ] .
+e:EvolutionEquationChangeShape a sh:NodeShape ; sh:targetClass e:EconomicEquationChange ;
+ sh:property [ sh:path e:emrEquationOperation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "add"^^xsd:string "remove"^^xsd:string "replace"^^xsd:string "retain"^^xsd:string ) ] ;
+ sh:property [ sh:path e:emrEquationRationale ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "A replaced or removed equation needs an old equation; an added or replaced equation needs a new one." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:emrEquationOperation ?op . FILTER ((?op IN ("remove", "replace", "retain") && NOT EXISTS {$this e:emrEquationBefore ?b}) || (?op IN ("add", "replace", "retain") && NOT EXISTS {$this e:emrEquationAfter ?a})) }""" ] .
+e:EvolutionNovelModelShape a sh:NodeShape ; sh:targetClass e:EconomicNovelModelRegistration ;
+ sh:property [ sh:path e:emrNovelModel ; sh:minCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:emrNovelSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:emrNovelIdentifier ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:EvolutionImpactShape a sh:NodeShape ; sh:targetClass e:EconomicModelChangeImpact ;
+ sh:property [ sh:path e:emrImpactClaim ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:emrImpactStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
+ sh:property [ sh:path e:emrImpactLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] .
+e:EvolutionEquivalenceShape a sh:NodeShape ; sh:targetClass e:EconomicModelEquivalenceAssessment ;
+ sh:property [ sh:path e:emrComparisonLeft ; sh:minCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:emrComparisonRight ; sh:minCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:emrEquivalenceStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string ) ] ;
+ sh:property [ sh:path e:emrEquivalenceScope ; sh:minCount 1 ; sh:datatype xsd:string ] .

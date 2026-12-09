@@ -1,0 +1,74 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth> ;
+ rdfs:label "macroeconomic model evolution"@en ;
+ rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en .
+
+e:EconomicModelLineage a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicModelLineage"@en ; rdfs:comment "A documented genealogy of model specifications that may include novel, hybrid and renamed economic theories; no canonical list is exhaustive."@en .
+
+e:EconomicModelRevision a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicModelRevision"@en ; rdfs:comment "An evidence-attributed relation from one model specification to another with explicit changes; revision is not automatic equivalence."@en .
+
+e:EconomicAssumptionChange a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicAssumptionChange"@en ; rdfs:comment "One specified alteration to a model assumption, with a typed change operation and an explanation."@en .
+
+e:EconomicEquationChange a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicEquationChange"@en ; rdfs:comment "One alteration of a model equation, condition or solution concept without implying validity of new results."@en .
+
+e:EconomicNovelModelRegistration a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicNovelModelRegistration"@en ; rdfs:comment "An attributed new economic model whose relation to published model families may be unknown, mixed or entirely original."@en .
+
+e:EconomicModelEquivalenceAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicModelEquivalenceAssessment"@en ; rdfs:comment "Context-bound comparative analysis of two model specifications; semantic equivalence is not assumed."@en .
+
+e:EconomicModelChangeImpact a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicModelChangeImpact"@en ; rdfs:comment "Assessment of which earlier theorems or empirical interpretations survive changed assumptions; unresolved is admissible."@en .
+
+e:emrChildModel a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:ModelSpecification ; rdfs:label "emrChildModel"@en ; rdfs:comment "Model specification created or modified; may be any economic subdomain."@en .
+
+e:emrParentModel a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:ModelSpecification ; rdfs:label "emrParentModel"@en ; rdfs:comment "Prior model used as a comparison anchor, not as an inherited set of axioms."@en .
+
+e:emrSource a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:SourceVersion ; rdfs:label "emrSource"@en ; rdfs:comment "Versioned scholarly source or other provenance for the claimed model relationship."@en .
+
+e:emrAssumptionChange a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:EconomicAssumptionChange ; rdfs:label "emrAssumptionChange"@en ; rdfs:comment "Explicit assumption-level change, zero or more."@en .
+
+e:emrEquationChange a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:EconomicEquationChange ; rdfs:label "emrEquationChange"@en ; rdfs:comment "Explicit structural law or equation change, zero or more."@en .
+
+e:emrAssumptionBefore a owl:ObjectProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range e:InformationContent ; rdfs:label "emrAssumptionBefore"@en ; rdfs:comment "Assumption specification being replaced, weakened, strengthened or removed."@en .
+
+e:emrAssumptionAfter a owl:ObjectProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range e:InformationContent ; rdfs:label "emrAssumptionAfter"@en ; rdfs:comment "New assumption specification, if an after-condition exists."@en .
+
+e:emrEquationBefore a owl:ObjectProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range e:InformationContent ; rdfs:label "emrEquationBefore"@en ; rdfs:comment "Condition or equation from previous model, if applicable."@en .
+
+e:emrEquationAfter a owl:ObjectProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range e:InformationContent ; rdfs:label "emrEquationAfter"@en ; rdfs:comment "Condition or equation proposed for new model, if applicable."@en .
+
+e:emrChangeImpact a owl:ObjectProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range e:EconomicModelChangeImpact ; rdfs:label "emrChangeImpact"@en ; rdfs:comment "Reassessment of previously derived propositions after the model change."@en .
+
+e:emrImpactClaim a owl:ObjectProperty ; rdfs:domain e:EconomicModelChangeImpact ; rdfs:range e:Proposition ; rdfs:label "emrImpactClaim"@en ; rdfs:comment "An exact model-related proposition whose validity under the new assumptions is examined."@en .
+
+e:emrNovelModel a owl:ObjectProperty ; rdfs:domain e:EconomicNovelModelRegistration ; rdfs:range e:ModelSpecification ; rdfs:label "emrNovelModel"@en ; rdfs:comment "A genuinely new proposed model not required to fit any textbook-specific class."@en .
+
+e:emrNovelSource a owl:ObjectProperty ; rdfs:domain e:EconomicNovelModelRegistration ; rdfs:range e:SourceVersion ; rdfs:label "emrNovelSource"@en ; rdfs:comment "Source introducing the new model."@en .
+
+e:emrComparisonLeft a owl:ObjectProperty ; rdfs:domain e:EconomicModelEquivalenceAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "emrComparisonLeft"@en ; rdfs:comment "First specification being compared."@en .
+
+e:emrComparisonRight a owl:ObjectProperty ; rdfs:domain e:EconomicModelEquivalenceAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "emrComparisonRight"@en ; rdfs:comment "Second specification being compared."@en .
+
+e:emrRevisionKind a owl:DatatypeProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range xsd:string ; rdfs:label "emrRevisionKind"@en ; rdfs:comment "Proposed lineage description, e.g. revision, extension, hybrid, or reinterpretation; not equivalence."@en .
+
+e:emrChangeOperation a owl:DatatypeProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range xsd:string ; rdfs:label "emrChangeOperation"@en ; rdfs:comment "Operation: add, remove, relax, strengthen, replace, or retain."@en .
+
+e:emrEquationOperation a owl:DatatypeProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range xsd:string ; rdfs:label "emrEquationOperation"@en ; rdfs:comment "Operation: add, remove, replace, or retain."@en .
+
+e:emrChangeRationale a owl:DatatypeProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range xsd:string ; rdfs:label "emrChangeRationale"@en ; rdfs:comment "Text identifying the mathematical change and its stated scope."@en .
+
+e:emrEquationRationale a owl:DatatypeProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range xsd:string ; rdfs:label "emrEquationRationale"@en ; rdfs:comment "Text identifying the changed equation or boundary condition and its scope."@en .
+
+e:emrImpactStatus a owl:DatatypeProperty ; rdfs:domain e:EconomicModelChangeImpact ; rdfs:range xsd:string ; rdfs:label "emrImpactStatus"@en ; rdfs:comment "unresolved, supported, challenged or withdrawn, not a truth value."@en .
+
+e:emrImpactLimitations a owl:DatatypeProperty ; rdfs:domain e:EconomicModelChangeImpact ; rdfs:range xsd:string ; rdfs:label "emrImpactLimitations"@en ; rdfs:comment "What has not been checked, including necessary proof obligations."@en .
+
+e:emrNovelIdentifier a owl:DatatypeProperty ; rdfs:domain e:EconomicNovelModelRegistration ; rdfs:range xsd:string ; rdfs:label "emrNovelIdentifier"@en ; rdfs:comment "Identifier assigned to this distinct model registration."@en .
+
+e:emrEquivalenceStatus a owl:DatatypeProperty ; rdfs:domain e:EconomicModelEquivalenceAssessment ; rdfs:range xsd:string ; rdfs:label "emrEquivalenceStatus"@en ; rdfs:comment "unresolved, supported or challenged, never implied by lineage."@en .
+
+e:emrEquivalenceScope a owl:DatatypeProperty ; rdfs:domain e:EconomicModelEquivalenceAssessment ; rdfs:range xsd:string ; rdfs:label "emrEquivalenceScope"@en ; rdfs:comment "Precisely scoped equivalence criteria, assumptions and variables."@en .
