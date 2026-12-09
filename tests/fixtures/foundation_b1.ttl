@@ -1,0 +1,45 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix b: <https://w3id.org/effo/fixture/b1/> .
+@prefix f: <https://w3id.org/effo/fixture/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic identities and five named role assignments in a relationship.
+b:A a e:PersistentEntity ; rdfs:label "Alpha" ; b:verifiedIdentifier "synthetic-A" .
+b:B a e:PersistentEntity ; rdfs:label "Alpha" ; b:verifiedIdentifier "synthetic-B" .
+b:A owl:differentFrom b:B . # explicit fixture evidence, not a unique-name assumption
+b:C a e:PersistentEntity .
+b:loan a e:RelationOccurrence .
+b:obligation a e:Entity .
+b:GBP a e:AbstractObject .
+b:Lender a e:RoleType .
+b:Borrower a e:RoleType .
+b:Guarantor a e:RoleType .
+b:Obligation a e:RoleType .
+b:Currency a e:RoleType .
+b:rL a e:RoleAssignment ; e:roleBearer b:A ; e:roleType b:Lender ; e:assignmentContext b:loan .
+b:rB a e:RoleAssignment ; e:roleBearer b:B ; e:roleType b:Borrower ; e:assignmentContext b:loan .
+b:rG a e:RoleAssignment ; e:roleBearer b:C ; e:roleType b:Guarantor ; e:assignmentContext b:loan .
+b:rO a e:RoleAssignment ; e:roleBearer b:obligation ; e:roleType b:Obligation ; e:assignmentContext b:loan .
+b:rC a e:RoleAssignment ; e:roleBearer b:GBP ; e:roleType b:Currency ; e:assignmentContext b:loan .
+
+# The same content reported in two separately identified source carriers.
+b:atom a e:AtomicContent ; e:subjectResource b:loan ; e:predicateDesignator f:rating ; e:objectResource f:AAA .
+b:p a e:Proposition ; e:hasExpression b:atom ; e:hasValidity b:unknownTime ; e:hasApplicability b:scope .
+b:unknownTime a e:TemporalContext ; e:qualificationState e:Unknown .
+b:scope a e:ApplicabilityContext ; e:qualificationState e:NotApplicable .
+b:work a e:SourceWork .
+b:carrier1 a e:SourceVersion ; e:sourceWork b:work .
+b:carrier2 a e:SourceVersion ; e:sourceWork b:work .
+b:act a e:AssertionAct ; e:assertingAgent b:A .
+b:prov1 a e:ProvenanceRecord ; e:sourceVersion b:carrier1 ; e:sourceLocator "p. 1" ; e:originalAct b:act .
+b:prov2 a e:ProvenanceRecord ; e:sourceVersion b:carrier2 ; e:sourceLocator "p. 2" .
+b:claim1 a e:AssertionRecord ; e:assertsContent b:p ; e:stance e:Affirmed ; e:reviewStatus e:Candidate ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:prov1 .
+b:claim2 a e:AssertionRecord ; e:assertsContent b:p ; e:stance e:Denied ; e:reviewStatus e:Candidate ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:prov2 .
+
+# Distinct explicit-data states; local demonstration predicates only.
+b:missing a e:Entity .
+b:zero a e:Entity ; b:reportedValue 0 .
+b:falseRecord a e:Entity ; b:reportedFlag false .
+b:na a e:Entity ; b:applicability b:scope .

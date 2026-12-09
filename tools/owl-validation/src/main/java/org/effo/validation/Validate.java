@@ -46,6 +46,7 @@ public final class Validate {
         } finally { r.dispose(); }
         SemanticBoundaries.run(m,o);
         EpistemicBoundaries.run(m,o);
+        RoleBoundaries.run(m,o);
         // Synthetic ABox deliberately isolated from production ontology files.
         var a = d.getOWLNamedIndividual(iri("validation/atom"));
         var s = d.getOWLNamedIndividual(iri("validation/bank"));

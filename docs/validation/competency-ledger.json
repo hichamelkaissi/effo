@@ -15,13 +15,23 @@
       "original_contract": "**Category:** Economic reality  \n**Requirements:** SEM-02, SEM-06, FIN-01  , SEM-07\n**Verification:** Q, N\n\n- Fixture: Loan L creates obligation O; A is creditor, B debtor.\n- Expected: O: debtor B, creditor A; L creates O.\n- Negative case / prohibited behaviour: Reverse creditor and debtor or identify loan with obligation.\n- Remediation acceptance case: The loan occurrence and an attributed proposition about it have distinct identifiers; retain participant roles independently of assertion stance.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Synthetic role identifiers and independent stance only; financial creation relation, loan semantics and formal non-entailment outstanding.",
+      "remaining": "Integrated synthetic role assignments and attributed claim tested locally; new OWL controls pending CI. Actual loan creates obligation and debtor/creditor financial semantics remain L.",
       "batch6": {
         "file": "tests/test_competency_batch6.py",
         "tests": [
           "test_cq01_roles_independent_of_stance"
         ],
         "regime": "Explicit RDF/Python or repository metadata; no OWL inference"
+      },
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_multiparty_retrieval",
+          "test_b1_claim_and_roles_independent",
+          "test_b1_content_carrier_act",
+          "test_b1_role_context_isolation"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
       }
     },
     {
@@ -321,7 +331,14 @@
         "CQ-16-B2"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Four distinct explicit data states tested locally; missing-value logical non-entailment controls pending CI.",
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_missing_zero_false_na"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
+      }
     },
     {
       "id": "CQ-17",
@@ -406,13 +423,21 @@
         "CQ-21-B2"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed.",
+      "remaining": "Category signature and content/carrier/act/role fixture tested; formal controls pending CI and identity criteria review/approval outstanding.",
       "remediation_d5b": {
         "report": "docs/validation/remediation_d5b.md",
         "python_file": "tests/test_remediation_d5b.py",
         "formal_file": "tools/owl-validation/src/main/java/org/effo/validation/EpistemicBoundaries.java",
         "formal_status": "CI_PENDING",
         "note": "Bounded additional tests; see report for question-specific evidence and limitations; original acceptance conditions unchanged."
+      },
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_category_and_property_signature",
+          "test_b1_content_carrier_act"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
       }
     },
     {
@@ -427,13 +452,20 @@
         "CQ-22-B2"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed.",
+      "remaining": "Identical labels with explicit synthetic difference evidence tested; formal no-unique-name and equality controls pending CI.",
       "remediation_d5b": {
         "report": "docs/validation/remediation_d5b.md",
         "python_file": "tests/test_remediation_d5b.py",
         "formal_file": "tools/owl-validation/src/main/java/org/effo/validation/EpistemicBoundaries.java",
         "formal_status": "CI_PENDING",
         "note": "Bounded additional tests; see report for question-specific evidence and limitations; original acceptance conditions unchanged."
+      },
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_shared_labels_distinct_identifiers"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
       }
     },
     {
@@ -447,12 +479,19 @@
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-03, QA-05  \n**Verification:** V\n\n- Fixture: Term T has stable IRI, label and definition; candidate U lacks definition.\n- Expected: T passes annotation checks; U fails release check.\n- Negative case / prohibited behaviour: Accept U as a released term.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Nonblank annotation checks; shared release validator and canonical IRI resolution outstanding.",
+      "remaining": "Local registry labels/definitions reconciled against shipped ontology; shared release annotation validator and public IRI resolution remain outstanding.",
       "algorithm_cases": [
         "test_cq23_annotation_inventory"
       ],
       "algorithm_test": "tests/test_competency_batch3.py",
-      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment",
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_registry_text_matches_ontology"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
+      }
     },
     {
       "id": "CQ-24",
@@ -465,12 +504,20 @@
       "original_contract": "**Category:** Foundations  \n**Requirements:** SEM-04, SEM-06  \n**Verification:** E, N\n\n- Fixture: A lends to B under L; inverse borrower relation defined for this pattern.\n- Expected: B borrows from A under L.\n- Negative case / prohibited behaviour: Infer B lends to A.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Synthetic inverse property, not actual loan pattern; CI execution pending.",
+      "remaining": "Actual role property signature and directed retrieval tested; role domain/range and reverse non-entailment controls pending CI; no financial inverse axiom introduced.",
       "batch4": {
         "files": [
           "tools/owl-validation/src/main/java/org/effo/validation/CompetencyChecks.java"
         ],
         "execution": "pending CI"
+      },
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_category_and_property_signature",
+          "test_b1_multiparty_retrieval"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
       }
     },
     {
@@ -486,7 +533,16 @@
         "CQ-25-B2"
       ],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Full original contract and all required verification methods remain to be assessed."
+      "remaining": "Five-role synthetic fixture tested; formal controls pending CI; actual contract semantics remain L.",
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_multiparty_retrieval",
+          "test_b1_duplicate_role_records_retained",
+          "test_b1_role_context_isolation"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
+      }
     },
     {
       "id": "CQ-26",
@@ -1323,7 +1379,7 @@
       "original_contract": "**Category:** Quality  \n**Requirements:** QA-03, RDF-02  , QA-10, RDF-04\n**Verification:** V\n\n- Fixture: Required single explicit value; valid record has one, invalid records have none or two.\n- Expected: Valid passes; both invalid fail.\n- Negative case / prohibited behaviour: Pass invalid records because OWL remains consistent.\n- Remediation acceptance case: Validate complete resource and literal assertion records; reject missing mandatory links, unknown designators, relative denotation IRI, wrong argument mode and invalid targeted records. Verify target coverage as well as violation reports.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Generic explicit cardinality and focus-node report only; complete assertion validation outstanding; CI pending.",
+      "remaining": "Ordinary role-record validator and six SHACL cases added; SHACL execution and complete mandatory-profile coverage outstanding.",
       "batch4": {
         "files": [
           "tests/test_competency_batch4.py"
@@ -1361,6 +1417,17 @@
           "test_invalid_interchange_iri"
         ],
         "regime": "Explicit RDF/Python validation and lossless graph exchange; no external ontology inference"
+      },
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_malformed_role_fields",
+          "test_b1_untyped_assignment_discovered",
+          "test_b1_untyped_role_rejected",
+          "test_b1_relative_identifier_rejected",
+          "test_b1_role_shapes"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
       }
     },
     {
@@ -1537,12 +1604,19 @@
       "original_contract": "**Category:** Context  \n**Requirements:** RDF-04, CTX-03, SEM-04  \n**Verification:** V, N\n\n- Fixture: Registered object, data and class-membership modes; quoted object relation with domain D; malformed direction, unknown designator, relative IRI and literal in object mode.\n- Expected: Registry validates correct modes and rejects malformed records; quotation does not entail D(subject).\n- Negative case / prohibited behaviour: Infer typing or base relation from quotation.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Object-mode guards and explicit non-materialisation; data/membership modes covered by existing regression tests; formal non-entailment outstanding.",
+      "remaining": "Existing registry checks plus actual role-property direction review; new quoted-role domain non-entailment control pending CI.",
       "algorithm_cases": [
         "test_cq74_registry_guards"
       ],
       "algorithm_test": "tests/test_competency_batch3.py",
-      "algorithm_regime": "Explicit RDF and Python; no OWL entailment"
+      "algorithm_regime": "Explicit RDF and Python; no OWL entailment",
+      "acceptance_b1": {
+        "file": "tests/test_semantics_b1.py",
+        "tests": [
+          "test_b1_category_and_property_signature"
+        ],
+        "regime": "Explicit RDF, SPARQL and named record validation; SHACL checks require PySHACL; formal B1 controls separately in owl-pass-contract.json."
+      }
     },
     {
       "id": "CQ-75",
@@ -1640,7 +1714,7 @@
       "original_contract": "**Category:** Science  \n**Requirements:** SCI-01, SCI-02, SCI-03, SEM-03  \n**Verification:** Q, N\n\n- Fixture: S1 and S2 share label; S1 assumes P, S2 omits P; no relaxation evidence.\n- Expected: Distinct specification IDs; no automatic assumption inheritance or relaxation.\n- Negative case / prohibited behaviour: Infer equivalence or relaxation from name or omission.",
       "executable_cases": [],
       "status": "PARTIAL_CONTRACT",
-      "remaining": "Explicit graph identity and role isolation; formal non-entailment outstanding.",
+      "remaining": "Existing same-label specification and role isolation tests retained; mapped existing D3 formal identity probe, latest CI pending; conditional equivalence remains L.",
       "batch5": {
         "test": "test_cq78_equal_labels_do_not_merge",
         "file": "tests/test_competency_batch5.py",
