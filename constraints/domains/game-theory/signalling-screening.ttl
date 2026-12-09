@@ -165,3 +165,38 @@ e:SignallingRuleApplicationValidation a sh:NodeShape ; sh:targetClass e:Signalli
  sh:sparql [ sh:message "Every assessment must refer to a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ssApplicationModel ?m ; e:ssApplicationRule ?r ; e:ssApplicationAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:ssRulePremise ?p } }""" ] ;
  sh:sparql [ sh:message "Satisfied status requires all registered premises adopted." ; sh:select """SELECT $this WHERE { $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?r ; e:ssApplicationModel ?m . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:ssRulePremise ?p . FILTER NOT EXISTS { $this e:ssApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ssApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] ;
  sh:sparql [ sh:message "Violated status requires an explicitly rejected registered premise." ; sh:select """SELECT $this WHERE { $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?r . FILTER(STR(?status) = "assumptions-violated") FILTER NOT EXISTS { $this e:ssApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:ssRulePremise ?p . FILTER(STR(?d) = "rejected") } }""" ] .
+
+# Phase 3.9: coherent premise-status classification, independent of theorem truth.
+e:Phase39SSConditionalStatus a sh:NodeShape ;
+ sh:targetClass e:SignallingConditionalApplication ;
+ sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
+  sh:select """SELECT $this WHERE { $this e:ssApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:ssRulePremise ?premise } }""" ] ;
+ sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ssApplicationRule ?rule ; e:ssApplicationModel ?m ; e:ssApplicationAssessment ?a, ?b .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
+   ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
+   ?rule e:ssRulePremise ?p . FILTER(?d1 != ?d2)
+  }""" ] ;
+ sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?rule ; e:ssApplicationModel ?m .
+   FILTER(STR(?status) = 'assumptions-violated')
+   FILTER NOT EXISTS { ?rule e:ssRulePremise ?p . $this e:ssApplicationAssessment ?a .
+     ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?rule ; e:ssApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   FILTER NOT EXISTS { ?rule e:ssRulePremise ?p .
+     FILTER NOT EXISTS { $this e:ssApplicationAssessment ?a .
+       ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?rule ; e:ssApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   ?rule e:ssRulePremise ?p . $this e:ssApplicationAssessment ?a .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
+  }""" ] .

@@ -284,3 +284,38 @@ e:GTVerifiedRequiresAssessmentShape a sh:NodeShape ; sh:targetClass e:GameEquili
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Verified-in-model equilibrium needs at least one best-response assessment and a separate completeness protocol." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:gtEquilibriumStatus "verified-in-model"^^xsd:string . FILTER NOT EXISTS { $this e:gtEquilibriumBestResponse ?br } }""" ] .
+
+# Phase 3.9: coherent premise-status classification, independent of theorem truth.
+e:Phase39GTConditionalStatus a sh:NodeShape ;
+ sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
+  sh:select """SELECT $this WHERE { $this e:gtApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:gtRulePremise ?premise } }""" ] ;
+ sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
+  sh:select """SELECT $this WHERE {
+   $this e:gtApplicationRule ?rule ; e:gtApplicationModel ?m ; e:gtApplicationAssessment ?a, ?b .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
+   ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
+   ?rule e:gtRulePremise ?p . FILTER(?d1 != ?d2)
+  }""" ] ;
+ sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
+  sh:select """SELECT $this WHERE {
+   $this e:gtApplicationStatus ?status ; e:gtApplicationRule ?rule ; e:gtApplicationModel ?m .
+   FILTER(STR(?status) = 'assumptions-violated')
+   FILTER NOT EXISTS { ?rule e:gtRulePremise ?p . $this e:gtApplicationAssessment ?a .
+     ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
+  sh:select """SELECT $this WHERE {
+   $this e:gtApplicationStatus ?status ; e:gtApplicationRule ?rule ; e:gtApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   FILTER NOT EXISTS { ?rule e:gtRulePremise ?p .
+     FILTER NOT EXISTS { $this e:gtApplicationAssessment ?a .
+       ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
+  sh:select """SELECT $this WHERE {
+   $this e:gtApplicationStatus ?status ; e:gtApplicationRule ?rule ; e:gtApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   ?rule e:gtRulePremise ?p . $this e:gtApplicationAssessment ?a .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
+  }""" ] .

@@ -109,3 +109,38 @@ e:ApplicationStatusEpistemicgametheory a sh:NodeShape ; sh:targetClass e:Epistem
  $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?r . FILTER(STR(?status) = 'assumptions-violated')
  FILTER NOT EXISTS { $this e:egtApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:egtRulePremise ?p . FILTER(STR(?d) = 'rejected') }
  }""" ] .
+
+# Phase 3.9: coherent premise-status classification, independent of theorem truth.
+e:Phase39EGTConditionalStatus a sh:NodeShape ;
+ sh:targetClass e:EpistemicConditionalApplication ;
+ sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
+  sh:select """SELECT $this WHERE { $this e:egtApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:egtRulePremise ?premise } }""" ] ;
+ sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
+  sh:select """SELECT $this WHERE {
+   $this e:egtApplicationRule ?rule ; e:egtApplicationModel ?m ; e:egtApplicationAssessment ?a, ?b .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
+   ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
+   ?rule e:egtRulePremise ?p . FILTER(?d1 != ?d2)
+  }""" ] ;
+ sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
+  sh:select """SELECT $this WHERE {
+   $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?rule ; e:egtApplicationModel ?m .
+   FILTER(STR(?status) = 'assumptions-violated')
+   FILTER NOT EXISTS { ?rule e:egtRulePremise ?p . $this e:egtApplicationAssessment ?a .
+     ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
+  sh:select """SELECT $this WHERE {
+   $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?rule ; e:egtApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   FILTER NOT EXISTS { ?rule e:egtRulePremise ?p .
+     FILTER NOT EXISTS { $this e:egtApplicationAssessment ?a .
+       ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
+  sh:select """SELECT $this WHERE {
+   $this e:egtApplicationStatus ?status ; e:egtApplicationRule ?rule ; e:egtApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   ?rule e:egtRulePremise ?p . $this e:egtApplicationAssessment ?a .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
+  }""" ] .

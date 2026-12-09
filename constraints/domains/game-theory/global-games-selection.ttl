@@ -131,3 +131,38 @@ e:GlobalGamesConditionalEvaluation a sh:NodeShape ; sh:targetClass e:GlobalGameC
 e:GlobalGamesSelectionRequiresRule a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "A checked selection claim requires an explicit satisfied-premise conditional rule application in the same model." ; sh:select """SELECT $this WHERE { $this e:ggSelectionModel ?m ; e:ggSelectionStatus ?s ; e:ggSelectionClaim ?claim . FILTER(STR(?s) = "checked-in-model") FILTER NOT EXISTS { $this e:ggSelectionApplication ?app . ?app a e:GlobalGameConditionalApplication ; e:ggApplicationModel ?m ; e:ggApplicationRule ?rule ; e:ggApplicationStatus "assumptions-satisfied"^^xsd:string . ?rule e:ggRuleConclusion ?claim } }""" ] .
 
 e:GlobalGamesSelectionApplicationModelAlignment a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "Selection application must belong to the same model." ; sh:select """SELECT $this WHERE { $this e:ggSelectionModel ?m ; e:ggSelectionApplication ?a . FILTER NOT EXISTS { ?a e:ggApplicationModel ?m } }""" ] .
+
+# Phase 3.9: coherent premise-status classification, independent of theorem truth.
+e:Phase39GGConditionalStatus a sh:NodeShape ;
+ sh:targetClass e:GlobalGameConditionalApplication ;
+ sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
+  sh:select """SELECT $this WHERE { $this e:ggApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:ggRulePremise ?premise } }""" ] ;
+ sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ggApplicationRule ?rule ; e:ggApplicationModel ?m ; e:ggApplicationAssessment ?a, ?b .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
+   ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
+   ?rule e:ggRulePremise ?p . FILTER(?d1 != ?d2)
+  }""" ] ;
+ sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ggApplicationStatus ?status ; e:ggApplicationRule ?rule ; e:ggApplicationModel ?m .
+   FILTER(STR(?status) = 'assumptions-violated')
+   FILTER NOT EXISTS { ?rule e:ggRulePremise ?p . $this e:ggApplicationAssessment ?a .
+     ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ggApplicationStatus ?status ; e:ggApplicationRule ?rule ; e:ggApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   FILTER NOT EXISTS { ?rule e:ggRulePremise ?p .
+     FILTER NOT EXISTS { $this e:ggApplicationAssessment ?a .
+       ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ggApplicationStatus ?status ; e:ggApplicationRule ?rule ; e:ggApplicationModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   ?rule e:ggRulePremise ?p . $this e:ggApplicationAssessment ?a .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
+  }""" ] .

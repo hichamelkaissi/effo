@@ -51,7 +51,7 @@ Arrows indicate semantic dependencies, not a requirement to import every domain.
 
 ### Specialised domains — in development
 
-Microeconomics is the first implemented specialised domain. Its OWL modules are grouped in [`ontology/domains/microeconomics/`](ontology/domains/microeconomics/), with corresponding [SHACL shapes](constraints/domains/microeconomics/) and [consumer-theory registry](registry/domains/microeconomics/microeconomics-consumer.json). The modules represent optimisation problems, demand correspondences and conditional mathematical claims without imposing their hypotheses on every economic model. Macroeconomics, econometrics, accounting, banking, game theory, asset pricing, monetary economics, corporate finance, public economics, financial networks and systemic risk remain on the broader roadmap; their implementation should not be inferred from their inclusion here.
+Microeconomics is the first implemented specialised domain. Its OWL modules are grouped in [`ontology/domains/microeconomics/`](ontology/domains/microeconomics/), with corresponding [SHACL shapes](constraints/domains/microeconomics/) and [consumer-theory registry](registry/domains/microeconomics/microeconomics-consumer.json). The modules represent optimisation problems, demand correspondences and conditional mathematical claims without imposing their hypotheses on every economic model. Game theory is also implemented as an alpha subdomain in [`ontology/domains/game-theory/`](ontology/domains/game-theory/), covering strategic games, epistemic game theory, signalling, information structures, equilibrium refinements and conditional global-game selection. Macroeconomics, econometrics, accounting, banking, asset pricing, monetary economics, corporate finance, public economics, financial networks and systemic risk remain on the broader roadmap.
 
 | Increment | Content | Status |
 |---|---|---|
@@ -80,7 +80,7 @@ python -m pytest -q
 
 The [foundation entry point](ontology/effo.ttl) and [integrated core entry point](ontology/core/economic-financial-core.ttl) are Turtle/OWL ontologies. Resolve imports using the repository's local dependency locks rather than assuming that public namespace resolution is operational. See the [integrated core specification](docs/specifications/core/integrated-core.md) and [formal toolchain](docs/validation/formal_toolchain.md).
 
-For individual domain increments, consult the corresponding specifications and run their focused tests before running the complete validation suite.
+For individual domain increments, consult the corresponding specifications and run their focused tests before running the complete validation suite. See the [current specialised-domain implementation catalogue](docs/validation/current-specialised-domains.md) and [Phase 3.9 integration profile](ontology/profiles/effo-cross-domain-integration.ttl) for scope and validation boundaries.
 
 ## Modelling principles
 
@@ -101,7 +101,9 @@ The Phase 2 integrated core milestone recorded **680 vocabulary resources across
 | Foundational ontology | Implemented; bounded Phase 2 validation evidence |
 | Economic and financial core | Implemented; bounded Phase 2 validation evidence |
 | Specialised domain architecture | Phase 3.1 specification; Phase 3.2d subdomain layout implemented |
-| Microeconomic ontology and theory | Phase 3.2a–c alpha modules; bounded validation evidence |
+| Microeconomic ontology and theory | Phases 3.2a–3.6 alpha modules; bounded validation evidence |
+| Game theory and information economics | Phases 3.7–3.8e alpha modules; includes epistemic games and global games |
+| Cross-domain semantic integration | Phase 3.9 additive 30-module profile and conditional-claim validation hardening |
 | Cross-domain epistemic evaluation | Permanent integrated development extension; distinct from historical foundation |
 | Integrated epistemic and consumer-theory profiles | Versioned and locally pinned; release-level certification remains separate |
 | Stable release, public namespace resolution and immutable distribution | Not certified |

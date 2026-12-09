@@ -161,6 +161,7 @@ public final class Validate {
             require(!r.isEntailed(d.getOWLObjectPropertyAssertionAxiom(stance,report,d.getOWLNamedIndividual(iri("Affirmed")))), "CQ-35 reported content not automatically endorsed");
         } finally { r.dispose(); }
         CompetencyChecks.run();
+        SpecialisedProfileChecks.run(root);
         System.out.println("Selected formal checks passed; not a complete release certification.");
     }
 }

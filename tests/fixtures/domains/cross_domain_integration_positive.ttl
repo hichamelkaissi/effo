@@ -1,0 +1,18 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <https://w3id.org/effo/fixture/domains/game-theory/> .
+@prefix t: <https://w3id.org/effo/fixture/domains/epistemic-information/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/global-games/> .
+
+# A model is not automatically assigned an information structure by ontology reasoning.
+# This fixture explicitly states the contextual information structure for each signal.
+t:privateSignal e:gtSignalInformation g:information .
+t:publicSignal e:gtSignalInformation g:information .
+f:game e:gtGameInformation g:information .
+
+# A specialised candidate's strategic profile and solution criterion are explicit;
+# merely naming a candidate must not establish an equilibrium.
+f:integratedProfile a e:GameStrategyProfile ;
+ e:gtProfileModel g:model ; e:gtProfileStrategy f:threshold .
+f:integratedConcept a e:GameSolutionConcept ;
+ e:gtSolutionModel g:model ; e:gtSolutionClaim f:conclusionClaim .
+f:candidate e:gtCandidateProfile f:integratedProfile ; e:gtCandidateConcept f:integratedConcept .
