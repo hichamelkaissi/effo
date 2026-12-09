@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/theory/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:standard a e:MicroeconomicModelSpecification .
+f:relaxed a e:MicroeconomicModelSpecification .
+f:source a e:SourceVersion .
+f:pref a e:PreferenceRelationRecord .
+f:mathSet a e:MathematicalSet .
+f:utilityFn a e:MathematicalFunction .
+f:costFn a e:MathematicalFunction .
+f:statement a e:Proposition .
+f:completeness a e:Proposition .
+f:axiomStandard a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ; e:assessedProposition f:completeness ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:axiomRelaxed a e:AssumptionAssessment ; e:modelAssumptionAssessment f:relaxed ; e:assessedProposition f:completeness ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:profile a e:PreferenceAxiomProfile ; e:axiomProfileModel f:standard ; e:axiomProfileAssessment f:axiomStandard .
+f:utility a e:UtilityRepresentationDescription ; e:utilityRepresentationModel f:standard ; e:utilityRepresentationPreferences f:pref ; e:utilityRepresentationMapping f:utilityFn ; e:utilityRepresentationClaim f:statement .
+f:primal a e:OptimisationProblemDescription ; e:optimisationModel f:standard ; e:optimisationFeasibleSet f:mathSet ; e:optimisationObjective f:utilityFn ; e:optimisationCharacterisation f:statement .
+f:dual a e:OptimisationProblemDescription ; e:optimisationModel f:standard ; e:optimisationFeasibleSet f:mathSet ; e:optimisationObjective f:costFn ; e:optimisationCharacterisation f:statement .
+f:condition a e:OptimalityConditionDescription ; e:optimalityModel f:standard ; e:optimalityProblem f:primal ; e:optimalityClaim f:statement ; e:optimalityConditionStrength "necessary"^^xsd:string .
+f:duality a e:DemandDualityDescription ; e:dualityModel f:standard ; e:dualityPrimal f:primal ; e:dualityDual f:dual ; e:dualityClaim f:statement .
+f:result a e:MicroeconomicResult ; e:resultModel f:standard ; e:resultClaim f:statement ; e:resultSource f:source .
+f:applicability a e:TheoryApplicabilityAssessment ; e:applicabilityModel f:standard ; e:applicabilitySource f:source ; e:theoryApplicabilityStatus "supported"^^xsd:string .
+f:application a e:ConditionalTheoremApplication ; e:theoremApplicationModel f:standard ; e:theoremApplicationResult f:result ; e:theoremApplicationPremise f:axiomStandard ; e:theoremApplicationConclusion f:statement ; e:theoremApplicationApplicability f:applicability .
