@@ -1,0 +1,11 @@
+# Activities, transactions and exchange — alpha 1
+
+Development candidate, not release certified. Depends on agents, resources, rights-obligations and value-money, with a ten-module local closure. All previous ontology bytes remain unchanged.
+
+The module represents actual economic occurrences separately from plans, agreements, output observations and model solutions. Production-output links describe resources; an output observation describes a magnitude associated with production. Explicit revisions retain the same production identity. The first quantity profile uses the existing supported quantity kinds (the fixture uses monetary output); physical count and volume profiles are deferred, not silently represented as ratios. Payment magnitudes must be positive monetary quantities in the bounded profile; no automatic currency conversion, discharge, title transfer, or settlement finality is inferred. A failed outcome describes an actual attempted activity, not a scheduled event. Market membership alone implies no market clearing, efficiency or no-arbitrage assessment. An equilibrium solution is a model-specific candidate record, not a verified mathematical solution.
+
+The OWL schema defines categories and link semantics; Python and SHACL impose bounded explicit record requirements, not universal closed-world completeness. Python additionally checks temporal extents, monetary payment amounts, participant endpoints, and acyclic observation revisions with unchanged production identity. Outcome statuses are explicit records and may be contested; no automatic truth or legal effect is asserted.
+
+Source motivation: Mas-Colell, Whinston and Green (1995), production and market models; Romer (2019), growth and investment; Copeland, Weston and Shastri (2005; 2014 reprint), intertemporal exchange and investment; North (1990), institutional exchange. These are conceptual pointers from the existing source register, not claims of a new exhaustive literature review.
+
+Remaining: typed non-monetary units, transfer of rights, obligation-performance and discharge assessments, market institutions and order lifecycle, scheduled settlement, multi-leg settlement and finality, model-specific equilibrium verification, downstream financial instruments. No new stable publication is authorised.
