@@ -1,5 +1,6 @@
 """Bounded, non-evaluating real/Boolean expression profile. No theorem proving."""
 from decimal import Decimal, InvalidOperation
+import re
 from rdflib import Namespace, URIRef, Literal, RDF, XSD
 E = Namespace('https://w3id.org/effo/')
 R, B = E.RealSort, E.BooleanSort
@@ -15,6 +16,25 @@ def one(g,n,p):
 
 def typed(g,n,t):
     if not isinstance(n,URIRef) or (n,RDF.type,t) not in g: raise ValueError(f'{n}: expected named {t}')
+
+def records(g, cls, *fields):
+    """Discover explicit records even when their type declaration is missing."""
+    nodes = set(g.subjects(RDF.type, cls))
+    for field in fields:
+        nodes.update(g.subjects(field, None))
+    return sorted(nodes, key=str)
+
+def decimal_value(v):
+    if (not isinstance(v, Literal) or v.datatype != XSD.decimal or v.ill_typed
+            or not re.fullmatch(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)", str(v))):
+        raise ValueError("expected finite xsd:decimal lexical form")
+    try:
+        d = Decimal(str(v))
+    except InvalidOperation as exc:
+        raise ValueError("invalid decimal") from exc
+    if not d.is_finite():
+        raise ValueError("nonfinite decimal")
+    return d
 
 def rdf_list(g,n):
     seen=set(); result=[]
@@ -48,10 +68,7 @@ def expression_key(g,record):
         if expected is None or {p for p in FIELDS if (n,p,None) in g}!=expected: raise ValueError('constructor fields mismatch')
         if k==E.NumberNode:
             v=one(g,n,E.mathNumber)
-            if not isinstance(v,Literal) or v.datatype!=XSD.decimal or v.ill_typed: raise ValueError('expected decimal')
-            try: d=Decimal(str(v))
-            except InvalidOperation: raise ValueError('invalid decimal')
-            if not d.is_finite(): raise ValueError('nonfinite decimal')
+            d=decimal_value(v)
             return R,('number',d)
         if k==E.SymbolNode:
             s=one(g,n,E.mathSymbol)
@@ -80,15 +97,17 @@ def expression_key(g,record):
 
 def validate(g):
     errors=[]
-    for r in set(g.subjects(RDF.type,E.MathematicalExpressionRecord))|set(g.subjects(E.mathRoot,None)):
+    for r in records(g,E.MathematicalExpressionRecord,E.mathRoot,E.mathContext,E.mathFreeSymbol,E.mathExpressionRole):
         try: expression_key(g,r)
         except (ValueError,RecursionError) as exc: errors.append(f'{r}: {exc}')
-    for f in g.subjects(RDF.type,E.MathematicalFunction):
+    for f in records(g,E.MathematicalFunction,E.mathDomain,E.mathCodomain):
         try:
+            typed(g,f,E.MathematicalFunction)
             for p in (E.mathDomain,E.mathCodomain):typed(g,one(g,f,p),E.MathematicalSet)
         except ValueError as exc:errors.append(str(exc))
-    for n in g.subjects(RDF.type,E.MathematicalNotation):
+    for n in records(g,E.MathematicalNotation,E.notationFor,E.notationText,E.notationFormat):
         try:
+            typed(g,n,E.MathematicalNotation)
             typed(g,one(g,n,E.notationFor),E.MathematicalExpressionRecord)
             for p in (E.notationText,E.notationFormat):
                 v=one(g,n,p)

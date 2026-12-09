@@ -1,17 +1,11 @@
 """Bounded structural profiles; no optimisation solver or statistical truth claims."""
 from fractions import Fraction
-from decimal import Decimal, InvalidOperation
 from rdflib import RDF, URIRef, Literal, XSD
-from scripts.validate_mathematics import E, one, typed, expression_key, R, B
+from scripts.validate_mathematics import E, one, typed, expression_key, R, B, decimal_value, records
 from scripts.validate_quantities import validate as validate_quantities
 
 def number(g,n,p):
-    v=one(g,n,p)
-    if not isinstance(v,Literal) or v.datatype!=XSD.decimal or v.ill_typed: raise ValueError('expected decimal')
-    try: d=Decimal(str(v))
-    except InvalidOperation: raise ValueError('invalid decimal')
-    if not d.is_finite(): raise ValueError('nonfinite decimal')
-    return Fraction(d)
+    return Fraction(decimal_value(one(g,n,p)))
 
 def masses(g,s):
     typed(g,s,E.FiniteProbabilitySpace)
@@ -70,8 +64,15 @@ def estimate(g,n):
 
 def validate(g):
     errors=[]
-    for cls,fn in [(E.OptimisationProblem,optimisation),(E.FiniteProbabilitySpace,masses),(E.FiniteRandomVariable,values),(E.StatisticalInference,inference),(E.StatisticalEstimate,estimate)]:
-        for n in set(g.subjects(RDF.type,cls)):
+    for cls,fn,fields in [
+        (E.OptimisationProblem,optimisation,(E.objectiveExpression,E.optimisationDirection,E.decisionSymbol,E.constraintExpression)),
+        (E.FiniteProbabilitySpace,masses,(E.sampleOutcome,E.atomicMass)),
+        (E.FiniteRandomVariable,values,(E.outcomeAssignment,)),
+        (E.StatisticalInference,inference,(E.inferenceDataset,E.inferenceTarget,E.inferenceMethod)),
+        (E.StatisticalEstimate,estimate,(E.estimateProcedure,E.estimateQuantity)),
+    ]:
+        # randomSpace is shared by the broader RandomVariable class.
+        for n in records(g,cls,*fields):
             try: fn(g,n)
             except (ValueError,RecursionError) as exc: errors.append(f'{n}: {exc}')
     return errors
