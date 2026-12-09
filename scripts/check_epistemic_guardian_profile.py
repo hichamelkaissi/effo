@@ -7,7 +7,8 @@ def check():
   data=json.loads((ROOT/'docs/validation/epistemic-guardian-profile-lock.json').read_text())
   modules=data['modules']; root=data['root']
   assert len(modules)==34
-  assert len(list((ROOT/'ontology').rglob('*.ttl')))==34
+  # Historical profile verifies its 34 exact locked files; later additive modules are allowed.
+  assert len(list((ROOT/'ontology').rglob('*.ttl')))>=len(modules)
   seen=set(); active=set()
   def visit(x):
     assert x in modules and x not in active

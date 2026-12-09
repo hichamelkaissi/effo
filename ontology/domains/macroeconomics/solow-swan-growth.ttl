@@ -1,0 +1,94 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/solow-swan-growth> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/solow-swan-growth/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/epistemic-guardian> ;
+ rdfs:label "EFFO Phase 4.3a: Solow-Swan growth model and epistemic transfer"@en ;
+ rdfs:comment "A model-indexed Solow growth vocabulary. Theoretical equations, conditional derivations and empirical transfer warrants remain separate; neither publication nor citation count establishes truth."@en .
+
+e:SolowSwanModel a owl:Class ; rdfs:subClassOf e:MacroeconomicModelCase ; rdfs:label "SolowSwanModel"@en ; rdfs:comment "A particular Solow-Swan growth specification; has exogenous saving and technology assumptions and is not an empirical claim about all economies."@en .
+
+e:SolowVariableSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowVariableSpecification"@en ; rdfs:comment "A precisely identified variable in one Solow model, with scale, denominator and interpretation."@en .
+
+e:SolowProductionFunction a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowProductionFunction"@en ; rdfs:comment "A declared production function Y=F(K,AL); constant returns and curvature assumptions remain model-conditional."@en .
+
+e:SolowGrowthParameter a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowGrowthParameter"@en ; rdfs:comment "A model parameter such as saving, depreciation, labour or technology growth with an identified model."@en .
+
+e:SolowDynamicLaw a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowDynamicLaw"@en ; rdfs:comment "A specified differential equation or other law that governs a Solow model under its assumptions."@en .
+
+e:SolowBalancedGrowthCandidate a owl:Class ; rdfs:subClassOf e:MacroEquilibriumCandidate ; rdfs:label "SolowBalancedGrowthCandidate"@en ; rdfs:comment "A candidate balanced-growth solution requiring the model assumptions and a separate derivation assessment."@en .
+
+e:SolowComparativeStaticClaim a owl:Class ; rdfs:subClassOf e:MacroTheoreticalClaim ; rdfs:label "SolowComparativeStaticClaim"@en ; rdfs:comment "A conditional theoretical claim about changes to a parameter or model outcome, not a real-economy observation."@en .
+
+e:SolowEmpiricalTransferAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowEmpiricalTransferAssessment"@en ; rdfs:comment "An explicit assessment of whether a model result is warranted as a claim about a particular empirical economy."@en .
+
+e:SolowCalibration a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowCalibration"@en ; rdfs:comment "A model-specific calibration and its parameter provenance; no calibration implies empirical validation."@en .
+
+e:SolowSensitivityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SolowSensitivityAssessment"@en ; rdfs:comment "An assessment of how a stated model conclusion changes when identified assumptions or parameters change."@en .
+
+e:solowProduction a owl:ObjectProperty ; rdfs:domain e:SolowSwanModel ; rdfs:range e:SolowProductionFunction ; rdfs:label "solowProduction"@en ; rdfs:comment "The exact production function chosen for this model."@en .
+
+e:solowParameter a owl:ObjectProperty ; rdfs:domain e:SolowSwanModel ; rdfs:range e:SolowGrowthParameter ; rdfs:label "solowParameter"@en ; rdfs:comment "The exogenous parameter explicitly adopted by this model."@en .
+
+e:solowVariable a owl:ObjectProperty ; rdfs:domain e:SolowSwanModel ; rdfs:range e:SolowVariableSpecification ; rdfs:label "solowVariable"@en ; rdfs:comment "A variable scoped to this model."@en .
+
+e:solowDynamics a owl:ObjectProperty ; rdfs:domain e:SolowSwanModel ; rdfs:range e:SolowDynamicLaw ; rdfs:label "solowDynamics"@en ; rdfs:comment "The model-specific capital accumulation or intensive-form equation."@en .
+
+e:solowModelOfFunction a owl:ObjectProperty ; rdfs:domain e:SolowProductionFunction ; rdfs:range e:SolowSwanModel ; rdfs:label "solowModelOfFunction"@en ; rdfs:comment "The specific model containing this production function."@en .
+
+e:solowModelOfParameter a owl:ObjectProperty ; rdfs:domain e:SolowGrowthParameter ; rdfs:range e:SolowSwanModel ; rdfs:label "solowModelOfParameter"@en ; rdfs:comment "The particular model to which this parameter applies."@en .
+
+e:solowModelOfVariable a owl:ObjectProperty ; rdfs:domain e:SolowVariableSpecification ; rdfs:range e:SolowSwanModel ; rdfs:label "solowModelOfVariable"@en ; rdfs:comment "The particular model to which this variable applies."@en .
+
+e:solowModelOfDynamics a owl:ObjectProperty ; rdfs:domain e:SolowDynamicLaw ; rdfs:range e:SolowSwanModel ; rdfs:label "solowModelOfDynamics"@en ; rdfs:comment "The particular model whose dynamics are specified."@en .
+
+e:solowModelOfCandidate a owl:ObjectProperty ; rdfs:domain e:SolowBalancedGrowthCandidate ; rdfs:range e:SolowSwanModel ; rdfs:label "solowModelOfCandidate"@en ; rdfs:comment "The model for this candidate balanced growth path."@en .
+
+e:solowCandidate a owl:ObjectProperty ; rdfs:domain e:SolowSwanModel ; rdfs:range e:SolowBalancedGrowthCandidate ; rdfs:label "solowCandidate"@en ; rdfs:comment "A candidate balanced-growth solution; existence is not asserted without derivation."@en .
+
+e:solowClaimCandidate a owl:ObjectProperty ; rdfs:domain e:SolowComparativeStaticClaim ; rdfs:range e:SolowBalancedGrowthCandidate ; rdfs:label "solowClaimCandidate"@en ; rdfs:comment "Candidate equilibrium described by the conditional claim."@en .
+
+e:solowTransferClaim a owl:ObjectProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range e:SolowComparativeStaticClaim ; rdfs:label "solowTransferClaim"@en ; rdfs:comment "The conditional theorem or comparison being transferred to empirical use."@en .
+
+e:solowTransferEvidence a owl:ObjectProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "solowTransferEvidence"@en ; rdfs:comment "Evidence relevant to using the model result in the empirical context."@en .
+
+e:solowTransferWarrant a owl:ObjectProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "solowTransferWarrant"@en ; rdfs:comment "Explicit warrant linking the model proposition to the proposed empirical inference."@en .
+
+e:solowTransferContext a owl:ObjectProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "solowTransferContext"@en ; rdfs:comment "Question, territory, dates and evidence evaluation context."@en .
+
+e:solowCalibrationModel a owl:ObjectProperty ; rdfs:domain e:SolowCalibration ; rdfs:range e:SolowSwanModel ; rdfs:label "solowCalibrationModel"@en ; rdfs:comment "The model whose parameters are calibrated."@en .
+
+e:solowCalibrationSource a owl:ObjectProperty ; rdfs:domain e:SolowCalibration ; rdfs:range e:SourceVersion ; rdfs:label "solowCalibrationSource"@en ; rdfs:comment "Source for the calibration data or parameter estimates."@en .
+
+e:solowSensitivityClaim a owl:ObjectProperty ; rdfs:domain e:SolowSensitivityAssessment ; rdfs:range e:SolowComparativeStaticClaim ; rdfs:label "solowSensitivityClaim"@en ; rdfs:comment "The conditional comparative static being stress-tested."@en .
+
+e:solowSensitivityAssumption a owl:ObjectProperty ; rdfs:domain e:SolowSensitivityAssessment ; rdfs:range e:MacroStructuralAssumption ; rdfs:label "solowSensitivityAssumption"@en ; rdfs:comment "Assumption altered during sensitivity assessment."@en .
+
+e:solowParameterName a owl:DatatypeProperty ; rdfs:domain e:SolowGrowthParameter ; rdfs:range xsd:string ; rdfs:label "solowParameterName"@en ; rdfs:comment "Unambiguous parameter name, e.g. saving_rate or depreciation_rate."@en .
+
+e:solowParameterValue a owl:DatatypeProperty ; rdfs:domain e:SolowGrowthParameter ; rdfs:range xsd:decimal ; rdfs:label "solowParameterValue"@en ; rdfs:comment "Optional numerical value, interpreted only with identified units and model."@en .
+
+e:solowVariableSymbol a owl:DatatypeProperty ; rdfs:domain e:SolowVariableSpecification ; rdfs:range xsd:string ; rdfs:label "solowVariableSymbol"@en ; rdfs:comment "Notation such as k or y and explicit interpretation."@en .
+
+e:solowVariableMeaning a owl:DatatypeProperty ; rdfs:domain e:SolowVariableSpecification ; rdfs:range xsd:string ; rdfs:label "solowVariableMeaning"@en ; rdfs:comment "Interpretation and denominator, distinguishing per capita and per effective labour."@en .
+
+e:solowEquation a owl:DatatypeProperty ; rdfs:domain e:SolowDynamicLaw ; rdfs:range xsd:string ; rdfs:label "solowEquation"@en ; rdfs:comment "Symbolic expression with an explicitly described mathematical convention; text is not an executed proof."@en .
+
+e:solowProductionExpression a owl:DatatypeProperty ; rdfs:domain e:SolowProductionFunction ; rdfs:range xsd:string ; rdfs:label "solowProductionExpression"@en ; rdfs:comment "Symbolic production mapping; not executable source code."@en .
+
+e:solowAssumptionDescription a owl:DatatypeProperty ; rdfs:domain e:SolowProductionFunction ; rdfs:range xsd:string ; rdfs:label "solowAssumptionDescription"@en ; rdfs:comment "Explicit assumptions on returns to scale, effective labour, monotonicity and curvature."@en .
+
+e:solowClaimScope a owl:DatatypeProperty ; rdfs:domain e:SolowComparativeStaticClaim ; rdfs:range xsd:string ; rdfs:label "solowClaimScope"@en ; rdfs:comment "Qualifying conditions of the theoretical result; cannot be interpreted as universal empirical convergence."@en .
+
+e:solowCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:SolowBalancedGrowthCandidate ; rdfs:range xsd:string ; rdfs:label "solowCandidateStatus"@en ; rdfs:comment "candidate, derived or unresolved; not an empirical truth status."@en .
+
+e:solowTransferStatus a owl:DatatypeProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "solowTransferStatus"@en ; rdfs:comment "unresolved, supported, challenged or withdrawn; cannot be inferred from publication prestige."@en .
+
+e:solowTransferLimitations a owl:DatatypeProperty ; rdfs:domain e:SolowEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "solowTransferLimitations"@en ; rdfs:comment "Material caveats concerning model-to-data transport and external validity."@en .
+
+e:solowCalibrationMethod a owl:DatatypeProperty ; rdfs:domain e:SolowCalibration ; rdfs:range xsd:string ; rdfs:label "solowCalibrationMethod"@en ; rdfs:comment "The estimation or calibration method, not independent evidence of validity."@en .
+
+e:solowSensitivityResult a owl:DatatypeProperty ; rdfs:domain e:SolowSensitivityAssessment ; rdfs:range xsd:string ; rdfs:label "solowSensitivityResult"@en ; rdfs:comment "Recorded outcome or unresolved impact of an assumption change."@en .
