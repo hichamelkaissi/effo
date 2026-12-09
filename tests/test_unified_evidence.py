@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==174
+    assert len(result['owl_pass_entries'])==189
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -25,6 +25,8 @@ def test_combined_mapping(tmp_path):
     assert all(r['status']=='partial_or_unavailable' and not r['release_certified'] for r in result['core_instruments_contracts'])
     assert {r['id'] for r in result['core_measurement_contracts']}=={'ECQ-023','ECQ-024','ECQ-025','ECQ-026','ECQ-037','ECQ-038'}
     assert all(r['status']=='partial_or_unavailable' and not r['release_certified'] for r in result['core_measurement_contracts'])
+    assert {r['id'] for r in result['core_decisions_contracts']}=={'ECQ-027','ECQ-028','ECQ-029','ECQ-030','ECQ-035','ECQ-036'}
+    assert all(r['status']=='partial_or_unavailable' and not r['release_certified'] for r in result['core_decisions_contracts'])
     assert not result['release_ready']
     assert not any(r['release_certified'] for r in result['requirements'].values())
 

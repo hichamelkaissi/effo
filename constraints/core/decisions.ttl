@@ -1,0 +1,70 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+e:CoreDecisionSituationShape a sh:NodeShape ; sh:targetClass e:DecisionSituation ; sh:targetSubjectsOf e:decisionMaker, e:decisionScope, e:decisionTime, e:feasibleAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionSituation ;
+ sh:property [ sh:path e:decisionMaker ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:decisionScope ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:decisionTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:feasibleAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionAlternative ; sh:minCount 1 ] .
+e:CorePreferenceRelationRecordShape a sh:NodeShape ; sh:targetClass e:PreferenceRelationRecord ; sh:targetSubjectsOf e:preferenceSituation, e:preferenceComparison ; sh:nodeKind sh:IRI ; sh:class e:PreferenceRelationRecord ;
+ sh:property [ sh:path e:preferenceSituation ; sh:nodeKind sh:IRI ; sh:class e:DecisionSituation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:preferenceComparison ; sh:nodeKind sh:IRI ; sh:class e:PreferenceComparison ; sh:minCount 1 ] .
+e:CorePreferenceComparisonShape a sh:NodeShape ; sh:targetClass e:PreferenceComparison ; sh:targetSubjectsOf e:weaklyPreferredAlternative, e:weaklyDispreferredAlternative ; sh:nodeKind sh:IRI ; sh:class e:PreferenceComparison ;
+ sh:property [ sh:path e:weaklyPreferredAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionAlternative ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:weaklyDispreferredAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionAlternative ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreUtilityRepresentationShape a sh:NodeShape ; sh:targetClass e:UtilityRepresentation ; sh:targetSubjectsOf e:utilityPreference, e:utilityFunction, e:utilityModel ; sh:nodeKind sh:IRI ; sh:class e:UtilityRepresentation ;
+ sh:property [ sh:path e:utilityPreference ; sh:nodeKind sh:IRI ; sh:class e:PreferenceRelationRecord ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:utilityFunction ; sh:nodeKind sh:IRI ; sh:class e:MathematicalFunction ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:utilityModel ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreObservedChoiceRecordShape a sh:NodeShape ; sh:targetClass e:ObservedChoiceRecord ; sh:targetSubjectsOf e:choiceSituation, e:selectedAlternative, e:choiceOccurrence, e:choiceSource ; sh:nodeKind sh:IRI ; sh:class e:ObservedChoiceRecord ;
+ sh:property [ sh:path e:choiceSituation ; sh:nodeKind sh:IRI ; sh:class e:DecisionSituation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:selectedAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionAlternative ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:choiceOccurrence ; sh:nodeKind sh:IRI ; sh:class e:Occurrence ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:choiceSource ; sh:nodeKind sh:IRI ; sh:class e:SourceVersion ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreIncentiveDescriptionShape a sh:NodeShape ; sh:targetClass e:IncentiveDescription ; sh:targetSubjectsOf e:incentiveSituation, e:incentiveAlternative, e:incentiveContent ; sh:nodeKind sh:IRI ; sh:class e:IncentiveDescription ;
+ sh:property [ sh:path e:incentiveSituation ; sh:nodeKind sh:IRI ; sh:class e:DecisionSituation ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:incentiveAlternative ; sh:nodeKind sh:IRI ; sh:class e:DecisionAlternative ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:incentiveContent ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreBeliefRecordShape a sh:NodeShape ; sh:targetClass e:BeliefRecord ; sh:targetSubjectsOf e:beliefHolder, e:beliefContent, e:beliefContext, e:beliefTime ; sh:nodeKind sh:IRI ; sh:class e:BeliefRecord ;
+ sh:property [ sh:path e:beliefHolder ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:beliefContent ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:beliefContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:beliefTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreEconomicExpectationRecordShape a sh:NodeShape ; sh:targetClass e:EconomicExpectationRecord ; sh:targetSubjectsOf e:expectationAgent, e:expectationSubject, e:expectationContext, e:expectationPeriod, e:expectationIssued, e:expectationSource ; sh:nodeKind sh:IRI ; sh:class e:EconomicExpectationRecord ;
+ sh:property [ sh:path e:expectationAgent ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:expectationSubject ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:expectationContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:expectationPeriod ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:expectationIssued ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:expectationSource ; sh:nodeKind sh:IRI ; sh:class e:SourceVersion ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreEconomicForecastRecordShape a sh:NodeShape ; sh:targetClass e:EconomicForecastRecord ; sh:targetSubjectsOf e:forecastInputSource, e:forecastAudience, e:forecastRateFraction ; sh:nodeKind sh:IRI ; sh:class e:EconomicForecastRecord ;
+ sh:property [ sh:path e:forecastInputSource ; sh:nodeKind sh:IRI ; sh:class e:SourceVersion ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:forecastAudience ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:forecastRateFraction ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreRealisedOutcomeRecordShape a sh:NodeShape ; sh:targetClass e:RealisedOutcomeRecord ; sh:targetSubjectsOf e:outcomeSubject, e:outcomeContext, e:outcomePeriod, e:outcomeObserved, e:outcomeSource, e:outcomeRateFraction ; sh:nodeKind sh:IRI ; sh:class e:RealisedOutcomeRecord ;
+ sh:property [ sh:path e:outcomeSubject ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outcomeContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outcomePeriod ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outcomeObserved ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outcomeSource ; sh:nodeKind sh:IRI ; sh:class e:SourceVersion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outcomeRateFraction ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreEconomicMechanismRecordShape a sh:NodeShape ; sh:targetClass e:EconomicMechanismRecord ; sh:targetSubjectsOf e:mechanismSpecification, e:mechanismContext, e:mechanismClaim, e:mechanismAssumption, e:mechanismEvidence, e:mechanismAttribution, e:competingMechanism ; sh:nodeKind sh:IRI ; sh:class e:EconomicMechanismRecord ;
+ sh:property [ sh:path e:mechanismSpecification ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:mechanismContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:mechanismClaim ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:mechanismAssumption ; sh:nodeKind sh:IRI ; sh:class e:ScientificRoleAssignment ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:mechanismEvidence ; sh:nodeKind sh:IRI ; sh:class e:EvidenceItem ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:mechanismAttribution ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:competingMechanism ; sh:nodeKind sh:IRI ; sh:class e:EconomicMechanismRecord ; sh:minCount 0 ] .
+e:CoreBehaviouralAssumptionRecordShape a sh:NodeShape ; sh:targetClass e:BehaviouralAssumptionRecord ; sh:targetSubjectsOf e:behaviouralModel, e:behaviouralAssumption ; sh:nodeKind sh:IRI ; sh:class e:BehaviouralAssumptionRecord ;
+ sh:property [ sh:path e:behaviouralModel ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:behaviouralAssumption ; sh:nodeKind sh:IRI ; sh:class e:ScientificRoleAssignment ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreDecisionBoundary0 a sh:NodeShape ; sh:targetClass e:PreferenceRelationRecord ; sh:not [ sh:class e:UtilityRepresentation ] .
+e:CoreDecisionBoundary1 a sh:NodeShape ; sh:targetClass e:PreferenceRelationRecord ; sh:not [ sh:class e:ObservedChoiceRecord ] .
+e:CoreDecisionBoundary2 a sh:NodeShape ; sh:targetClass e:UtilityRepresentation ; sh:not [ sh:class e:ObservedChoiceRecord ] .
+e:CoreDecisionBoundary3 a sh:NodeShape ; sh:targetClass e:EconomicExpectationRecord ; sh:not [ sh:class e:RealisedOutcomeRecord ] .
+e:CoreDecisionBoundary4 a sh:NodeShape ; sh:targetClass e:AssociationMechanismRecord ; sh:not [ sh:class e:CausalMechanismHypothesis ] .
+e:CoreDecisionBoundary5 a sh:NodeShape ; sh:targetClass e:BehaviouralAssumptionRecord ; sh:not [ sh:class e:ObservedChoiceRecord ] .
