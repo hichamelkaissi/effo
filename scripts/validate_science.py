@@ -1,7 +1,18 @@
 """Explicit scientific record profile; no theorem proving or model equivalence inference."""
-from rdflib import RDF
+from pathlib import Path
+from functools import lru_cache
+from rdflib import RDF, RDFS, Graph
 from validate_provenance import E, one, typed, require, ProvenanceError
 from validate_temporal import _iri
+
+
+@lru_cache(maxsize=1)
+def content_classes():
+    """Use only the shipped schema, never instance-supplied subclass axioms."""
+    schema=Graph()
+    for path in (Path(__file__).resolve().parents[1]/'ontology').rglob('*.ttl'):
+        schema.parse(path, format='turtle')
+    return frozenset(schema.transitive_subjects(RDFS.subClassOf,E.InformationContent))
 
 
 def validate(g):
@@ -14,7 +25,8 @@ def validate(g):
     for n in records(E.ModelSpecification,E.specifiesModel,E.specificationComponent):
         m=link(n,E.specifiesModel,E.ScientificModel)
         require(n!=m and (n,RDF.type,E.ScientificModel) not in g,'Model/specification identity collision')
-        for x in g.objects(n,E.specificationComponent): require(_iri(x),'Component must have named identity')
+        for x in g.objects(n,E.specificationComponent):
+            require(_iri(x) and bool(set(g.objects(x,RDF.type)) & content_classes()),'Component must be named and explicitly typed as information content or a recognised subclass')
     for n in records(E.ScientificModel,E.memberOfFamily):
         for x in g.objects(n,E.memberOfFamily): typed(g,x,E.ModelFamily)
     for n in records(E.ModelApplication,E.usesSpecification): link(n,E.usesSpecification,E.ModelSpecification)
@@ -50,3 +62,17 @@ def validate(g):
         require(_iri(one(g,n,E.contributionAgent)),'Contribution needs named agent')
         link(n,E.contributionModel,E.ScientificModel); link(n,E.contributionSource,E.SourceVersion)
         require(one(g,n,E.contributionKind) in {E.IntroductionContribution,E.ExtensionContribution,E.FormalisationContribution},'Unknown contribution kind')
+
+
+def contextual_roles(g, context, role):
+    """Return explicit (assignment, proposition) pairs, not truth or proof claims.
+
+    Empty means no matching recorded assignments, not absence of assumptions.
+    """
+    validate(g)
+    require(_iri(context) and any((context,RDF.type,c) in g for c in
+        (E.ModelSpecification,E.ScientificResult,E.ScientificInvestigation)), 'Expected named scientific context')
+    require(role in {E.AssumptionRole,E.HypothesisRole,E.DefinitionRole,E.LimitationRole,
+        E.NecessaryConditionRole,E.SufficientConditionRole,E.ObservationRole},'Unknown requested role')
+    return frozenset((n,one(g,n,E.roleContent)) for n in g.subjects(E.roleContext,context)
+        if (n,E.scientificRole,role) in g)

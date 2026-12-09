@@ -69,6 +69,13 @@ def validate(g):
         if d is not None:
             typed(g,d,E.DerivationActivity); method(g,one(g,d,E.activityMethod)); refs(d,E.inputAssertion,E.AssertionRecord,1)
         return list(g.objects(d,E.inputAssertion)) if d is not None else []
+    # Supplied qualifications must be well formed even on provisional content.
+    def applicability(n):
+        typed(g,n,E.ApplicabilityContext)
+        require(one(g,n,E.qualificationState) in (E.Specified,E.Unknown,E.NotApplicable),'Invalid applicability qualification state')
+    for n in g.subjects(RDF.type,E.ApplicabilityContext): applicability(n)
+    for p in set(g.subjects(E.hasApplicability,None)):
+        typed(g,p,E.Proposition); applicability(one(g,p,E.hasApplicability))
     edges={}
     assertions=records(E.AssertionRecord,E.sourceProfile,E.hasProvenance,E.reviewStatus,E.assertsContent,E.stance,E.recordingTime)
     for a in assertions:
@@ -88,8 +95,7 @@ def validate(g):
             require(profile is not None,'Approved assertion requires source profile')
             p=content
             expr=one(g,p,E.hasExpression); require(_iri(expr) and any((expr,RDF.type,k) in g for k in (E.Expression,E.AtomicContent,E.CompoundExpression,E.NotExpression,E.AndExpression,E.OrExpression,E.ImpliesExpression)), 'Missing explicitly typed expression')
-            read_extent(g,one(g,p,E.hasValidity)); scope=typed(g,one(g,p,E.hasApplicability),E.ApplicabilityContext)
-            require(one(g,scope,E.qualificationState) in (E.Specified,E.Unknown,E.NotApplicable),'Invalid applicability qualification state')
+            read_extent(g,one(g,p,E.hasValidity)); applicability(one(g,p,E.hasApplicability))
             require(t.state=='Specified' and t.kind=='Instant' and t.start.mode=='Exact','Approval requires exact recording time')
         ps=refs(a,E.hasProvenance,E.ProvenanceRecord,int(approved)); edges[a]=set()
         for n in ps: edges[a].update(provenance(n,profile,approved))
