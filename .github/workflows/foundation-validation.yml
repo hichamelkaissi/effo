@@ -1,34 +1,25 @@
-
 name: Foundation validation
-
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   python-shacl:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-dev.txt
-
       - name: Install validation dependencies
         run: python -m pip install -r requirements-dev.txt
-
       - name: Run strict regression and SHACL tests
         run: python scripts/run_strict_validation.py
-
       - name: Upload validation evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -36,37 +27,53 @@ jobs:
           name: python-shacl-evidence
           path: validation-results/
           if-no-files-found: error
-
   owl:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
-          cache-dependency-path: tools/owl-validation/pom.xml
-
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
       - name: Check OWL profile and reason over local import closure
         shell: bash
         run: |
           mkdir -p validation-results
           set -o pipefail
-          mvn -B -ntp \
-            -f tools/owl-validation/pom.xml \
-            compile \
-            org.codehaus.mojo:exec-maven-plugin:3.5.0:java \
-            -Dexec.args="$GITHUB_WORKSPACE" \
-            2>&1 | tee validation-results/owl.txt
-
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.args="$GITHUB_WORKSPACE" 2>&1 | tee validation-results/owl.txt
       - name: Upload reasoning evidence
         if: always()
         uses: actions/upload-artifact@v6
         with:
           name: owl-evidence
+          path: validation-results/
+          if-no-files-found: error
+  unified-evidence:
+    needs: [python-shacl, owl]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-shacl-evidence
+          path: evidence/python
+      - uses: actions/download-artifact@v8
+        with:
+          name: owl-evidence
+          path: evidence/owl
+      - name: Combine same-run validation reports
+        run: python -m scripts.unified_evidence evidence/python/pytest.xml evidence/python/requirement-audit.json evidence/owl/owl.txt validation-results/unified-audit.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: unified-evidence
           path: validation-results/
           if-no-files-found: error
