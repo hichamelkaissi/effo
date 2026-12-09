@@ -26,7 +26,8 @@ e:EndowmentProfileSpecificationShape a sh:NodeShape ; sh:targetClass e:Endowment
 
 e:EconomyAgentSpecificationShape a sh:NodeShape ; sh:targetClass e:EconomyAgentSpecification ; sh:nodeKind sh:IRI ;
  sh:property [ sh:path e:geAgentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
- sh:property [ sh:path e:geAgentIdentity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Agent ] ;
+ sh:property [ sh:path e:geAgentIdentity ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:geModelAgentIdentity ; sh:maxCount 1 ; sh:class e:ModelAgentRepresentation ] ;
  sh:property [ sh:path e:geAgentPreferenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
 
 e:PriceSystemSpecificationShape a sh:NodeShape ; sh:targetClass e:PriceSystemSpecification ; sh:nodeKind sh:IRI ;
@@ -206,3 +207,22 @@ e:GEUnresolvedNeedsGapShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibrium
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires at least one unadopted or absent registered premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:geApplicationStatus "unresolved"^^xsd:string ; e:geApplicationRule ?r . FILTER NOT EXISTS { ?r e:geRulePremise ?p . FILTER NOT EXISTS { $this e:geApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+
+# An attribution must identify either an actual participant or a model representation, not both.
+e:EconomyAgentSpecificationAttributionChoiceShape a sh:NodeShape ; sh:targetClass e:EconomyAgentSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Exactly one of actual-agent and model-agent attribution is required." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  BIND(EXISTS { $this e:geAgentIdentity ?actual } AS ?hasActual)
+  BIND(EXISTS { $this e:geModelAgentIdentity ?represented } AS ?hasModelAgent)
+  FILTER (?hasActual = ?hasModelAgent)
+ }""" ] .
+
+# A model agent must be explicitly represented in the same model as the assertion.
+e:EconomyAgentSpecificationModelAgentAlignmentShape a sh:NodeShape ; sh:targetClass e:EconomyAgentSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "A model agent must identify the same model specification as the attribution." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:geAgentModel ?model ; e:geModelAgentIdentity ?agent .
+  FILTER NOT EXISTS { ?agent e:representedInSpecification ?model }
+ }""" ] .

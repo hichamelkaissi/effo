@@ -7,7 +7,8 @@ f:model a e:ModelSpecification .
 f:countermodel a e:ModelSpecification .
 f:commoditySet a e:MathematicalSet .
 f:budgetSet a e:MathematicalSet .
-f:person a e:Agent .
+f:person a e:EconomicAgent .
+f:representativeHousehold a e:RepresentativeHousehold, e:ModelAgentRepresentation ; e:representedInSpecification f:model .
 f:priceMapping a e:MathematicalFunction .
 f:excessMapping a e:MathematicalFunction .
 f:source a e:SourceVersion .
@@ -118,3 +119,9 @@ f:adoptConvexity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model 
 f:adoptLNS a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseLocalNonsatiation ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
 f:rejectConvexity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:countermodel ; e:assessedProposition f:premiseConvexity ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
 f:counterAdoptContinuity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:countermodel ; e:assessedProposition f:premiseContinuity ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+
+# A different participant record for a representative household in the same economy model.
+f:representativeParticipant a e:EconomyAgentSpecification ;
+ e:geAgentModel f:model ;
+ e:geModelAgentIdentity f:representativeHousehold ;
+ e:geAgentPreferenceClaim f:preferenceClaim .

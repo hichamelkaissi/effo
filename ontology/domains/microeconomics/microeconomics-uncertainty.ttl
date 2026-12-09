@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty/0.1.0-alpha.1> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty/0.1.0-alpha.2> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-production> ;
  rdfs:label "EFFO Phase 3.4 choice under uncertainty"@en ;
  rdfs:comment "Model-indexed beliefs, acts, states, uncertainty, risk and conditional decision rules. Subjective belief, objective chance, epistemic justification, theorem applicability and observed outcomes are separate."@en .
@@ -120,8 +120,11 @@ e:uncertaintyConsequencesFunction a owl:ObjectProperty ; rdfs:domain e:Consequen
 e:uncertaintyBeliefModel a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:ModelSpecification ;
  rdfs:label "uncertaintyBeliefModel"@en ; rdfs:comment "Model in which the belief is represented."@en .
 
-e:uncertaintyBeliefAgent a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:Agent ;
- rdfs:label "uncertaintyBeliefAgent"@en ; rdfs:comment "Agent to whom the belief is attributed."@en .
+e:uncertaintyBeliefAgent a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:EconomicAgent ;
+ rdfs:label "uncertaintyBeliefAgent"@en ; rdfs:comment "Actual economic participant to whom an attributed belief is ascribed; this attribution is not by itself evidence that the agent holds the belief."@en .
+
+e:uncertaintyBeliefModelAgent a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:ModelAgentRepresentation ;
+ rdfs:label "uncertaintyBeliefModelAgent"@en ; rdfs:comment "Model-level participant representation assigned a belief within the specified model; not an assertion about an actual participant."@en .
 
 e:uncertaintyBeliefClaim a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:Proposition ;
  rdfs:label "uncertaintyBeliefClaim"@en ; rdfs:comment "Proposition describing the stipulated belief, not asserted as truth."@en .

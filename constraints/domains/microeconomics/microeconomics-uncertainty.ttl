@@ -27,7 +27,8 @@ e:ConsequencesMappingSpecificationShape a sh:NodeShape ; sh:targetClass e:Conseq
 
 e:BeliefRepresentationSpecificationShape a sh:NodeShape ; sh:targetClass e:BeliefRepresentationSpecification ; sh:nodeKind sh:IRI ;
  sh:property [ sh:path e:uncertaintyBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
- sh:property [ sh:path e:uncertaintyBeliefAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Agent ] ;
+ sh:property [ sh:path e:uncertaintyBeliefAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:uncertaintyBeliefModelAgent ; sh:maxCount 1 ; sh:class e:ModelAgentRepresentation ] ;
  sh:property [ sh:path e:uncertaintyBeliefClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
 
 e:ProbabilityMeasureSpecificationShape a sh:NodeShape ; sh:targetClass e:ProbabilityMeasureSpecification ; sh:nodeKind sh:IRI ;
@@ -224,3 +225,22 @@ e:UncertaintyLotteryModel a sh:NodeShape ; sh:targetClass e:LotterySpecification
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE { $this e:uncertaintyLotteryModel ?model ; e:uncertaintyLotteryProbability ?node . ?node e:uncertaintyProbabilityModel ?other . FILTER (?model != ?other) }""" ] .
+
+# An attribution must identify either an actual participant or a model representation, not both.
+e:BeliefRepresentationSpecificationAttributionChoiceShape a sh:NodeShape ; sh:targetClass e:BeliefRepresentationSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Exactly one of actual-agent and model-agent attribution is required." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  BIND(EXISTS { $this e:uncertaintyBeliefAgent ?actual } AS ?hasActual)
+  BIND(EXISTS { $this e:uncertaintyBeliefModelAgent ?represented } AS ?hasModelAgent)
+  FILTER (?hasActual = ?hasModelAgent)
+ }""" ] .
+
+# A model agent must be explicitly represented in the same model as the assertion.
+e:BeliefRepresentationSpecificationModelAgentAlignmentShape a sh:NodeShape ; sh:targetClass e:BeliefRepresentationSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "A model agent must identify the same model specification as the attribution." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:uncertaintyBeliefModel ?model ; e:uncertaintyBeliefModelAgent ?agent .
+  FILTER NOT EXISTS { ?agent e:representedInSpecification ?model }
+ }""" ] .

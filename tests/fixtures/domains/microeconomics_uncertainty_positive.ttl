@@ -6,7 +6,8 @@
 # Entirely synthetic: subjective belief is not objective chance or knowledge.
 f:euModel a e:ModelSpecification .
 f:ambiguousModel a e:ModelSpecification .
-f:agent a e:Agent .
+f:agent a e:EconomicAgent .
+f:representativeHousehold a e:RepresentativeHousehold, e:ModelAgentRepresentation ; e:representedInSpecification f:euModel .
 f:source a e:SourceVersion .
 f:states a e:MathematicalSet .
 f:actions a e:MathematicalSet .
@@ -50,3 +51,9 @@ f:lottery a e:LotterySpecification ; e:uncertaintyLotteryModel f:euModel ; e:unc
 f:ambiguityPriorSet a e:MathematicalSet .
 f:ambiguity a e:AmbiguitySetSpecification ; e:uncertaintyAmbiguityModel f:ambiguousModel ; e:uncertaintyAmbiguitySet f:ambiguityPriorSet .
 f:maxmin a e:MaxMinExpectedUtilitySpecification ; e:uncertaintyMaxminModel f:ambiguousModel ; e:uncertaintyMaxminAmbiguity f:ambiguity .
+
+# Distinct counterparty: a model-level household is not a real household's observed belief.
+f:representativeBeliefs a e:BeliefRepresentationSpecification ;
+ e:uncertaintyBeliefModel f:euModel ;
+ e:uncertaintyBeliefModelAgent f:representativeHousehold ;
+ e:uncertaintyBeliefClaim f:beliefClaim .
