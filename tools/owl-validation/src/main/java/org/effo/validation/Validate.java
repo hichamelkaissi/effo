@@ -50,6 +50,12 @@ public final class Validate {
             if (s.equals(NS + "validation/core/activities")) {
                 return IRI.create(root.resolve("tests/fixtures/core_activities_positive.ttl").toFile());
             }
+            if (s.equals(NS + "ontology/core/financial-instruments")) {
+                return IRI.create(root.resolve("ontology/core/financial-instruments.ttl").toFile());
+            }
+            if (s.equals(NS + "validation/core/instruments")) {
+                return IRI.create(root.resolve("tests/fixtures/core_instruments_positive.ttl").toFile());
+            }
             // OWLAPI uses the mapper when creating named in-memory ontologies too.
             // Give each synthetic fixture a separate local document identity.
             for (String fixture : new String[]{"core/agents", "core/resources", "semantic-boundaries", "d5b", "b1"}) {
@@ -80,6 +86,7 @@ public final class Validate {
         CoreRightsChecks.run(m,root,o);
         CoreValueChecks.run(m,root,o);
         CoreActivitiesChecks.run(m,root,o);
+        CoreInstrumentChecks.run(m,root,o);
         SemanticBoundaries.run(m,o);
         EpistemicBoundaries.run(m,o);
         RoleBoundaries.run(m,o);

@@ -61,12 +61,13 @@ def combine(root, junit, python_audit, owl, collection):
         row['linked_passed_cases'] = sorted(set(row['linked_passed_cases']) | {'OWL::'+x for x in controls} | {e['case'] for qid in row['questions'] for e in result['questions'][qid]['evidence'] if e['outcome']=='passed'})
         if row['profile']=='F' and row['linked_passed_cases']:
             row['status']='partial_execution_evidence'
-    from scripts.core_evidence import agents_evidence, resources_evidence, rights_evidence, value_evidence, activities_evidence
+    from scripts.core_evidence import agents_evidence, resources_evidence, rights_evidence, value_evidence, activities_evidence, instruments_evidence
     result['core_agents_contracts'] = agents_evidence(root, read_junit(junit, strict=True), passes)
     result['core_resources_contracts'] = resources_evidence(root, read_junit(junit, strict=True), passes)
     result['core_rights_contracts'] = rights_evidence(root, read_junit(junit, strict=True), passes)
     result['core_value_contracts'] = value_evidence(root, read_junit(junit, strict=True), passes)
     result['core_activities_contracts'] = activities_evidence(root, read_junit(junit, strict=True), passes)
+    result['core_instruments_contracts'] = instruments_evidence(root, read_junit(junit, strict=True), passes)
     result['collection_sha256'] = digest(Path(collection))
     result['owl_pass_entries'] = passes
     result['owl_report_sha256'] = digest(Path(owl))
