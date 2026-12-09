@@ -9,10 +9,11 @@ def test_reject_bad_owl(tmp_path,body):
     with pytest.raises(ValueError): read_owl(p,['a'])
 
 def fixture(tmp_path):
-    junit=tmp_path/'pytest.xml';junit.write_text('<testsuites><testsuite><testcase classname="tests.test_competency" name="test_retrieval_contract[CQ-05-Q01]"/></testsuite></testsuites>')
+    junit=tmp_path/'pytest.xml';junit.write_text('<testsuites><testsuite tests="1" errors="0" failures="0" skipped="0"><testcase classname="tests.test_competency" name="test_retrieval_contract[CQ-05-Q01]"/></testsuite></testsuites>')
     a=tmp_path/'audit.json';a.write_text(json.dumps(audit(ROOT,junit)))
     owl=tmp_path/'owl.txt';contract=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text());owl.write_text('\n'.join('PASS: '+x for x in contract['expected_pass_entries'])+'\n[INFO] BUILD SUCCESS\n')
-    return junit,a,owl
+    collection=tmp_path/'collection.json';collection.write_text(json.dumps({'nodeids':['tests/test_competency.py::test_retrieval_contract[CQ-05-Q01]']}))
+    return junit,a,owl,collection
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
@@ -24,5 +25,5 @@ def test_combined_mapping(tmp_path):
     assert not any(r['release_certified'] for r in result['requirements'].values())
 
 def test_stale_audit_rejected(tmp_path):
-    junit,a,owl=fixture(tmp_path);d=json.loads(a.read_text());d['report_sha256']='wrong';a.write_text(json.dumps(d))
-    with pytest.raises(ValueError): combine(ROOT,junit,a,owl)
+    junit,a,owl,collection=fixture(tmp_path);d=json.loads(a.read_text());d['report_sha256']='wrong';a.write_text(json.dumps(d))
+    with pytest.raises(ValueError): combine(ROOT,junit,a,owl,collection)

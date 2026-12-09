@@ -31,15 +31,31 @@ def requirement_rows(root):
     return rows
 
 
-def read_junit(path):
+def read_junit(path, *, strict=False):
+    tree = ET.parse(path).getroot()
+    suites = [tree] if tree.tag == 'testsuite' else list(tree) if tree.tag == 'testsuites' else []
+    if not suites or any(s.tag != 'testsuite' for s in suites):
+        raise ValueError('Invalid JUnit suite structure')
     results = {}
-    for c in ET.parse(path).iter('testcase'):
-        key = (c.attrib['classname'], c.attrib['name'])
-        if key in results:
-            raise ValueError('Duplicate JUnit case: ' + repr(key))
-        results[key] = next((s for s in ('error', 'failure', 'skipped') if c.find(s) is not None), 'passed')
-    if not results:
-        raise ValueError('Empty JUnit report')
+    for suite in suites:
+        counts = dict.fromkeys(('passed', 'skipped', 'failure', 'error'), 0)
+        for c in suite.findall('testcase'):
+            key = (c.get('classname'), c.get('name'))
+            if not all(key) or key in results:
+                raise ValueError('Missing or duplicate JUnit case: ' + repr(key))
+            states = [child.tag for child in c if child.tag in ('error', 'failure', 'skipped')]
+            if len(states) > 1:
+                raise ValueError('Conflicting JUnit case outcomes')
+            outcome = states[0] if states else 'passed'
+            results[key] = outcome
+            counts[outcome] += 1
+        expected = {'tests': sum(counts.values()), 'errors': counts['error'],
+                    'failures': counts['failure'], 'skipped': counts['skipped']}
+        for name, count in expected.items():
+            if (strict or name in suite.attrib) and suite.get(name) != str(count):
+                raise ValueError('JUnit summary mismatch: ' + name)
+    if not results or len(results) != len(list(tree.iter('testcase'))):
+        raise ValueError('Empty or invalid nested JUnit report')
     return results
 
 

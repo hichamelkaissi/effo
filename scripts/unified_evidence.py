@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from scripts.requirement_audit import ROOT, audit, digest, load
+from scripts.requirement_audit import ROOT, audit, digest, load, read_junit
 
 
 def read_owl(path, expected):
@@ -16,8 +16,28 @@ def read_owl(path, expected):
     return passes
 
 
-def combine(root, junit, python_audit, owl):
+def check_collection(path, cases):
+    ids = json.loads(Path(path).read_text(encoding='utf-8'))['nodeids']
+    if (not isinstance(ids, list) or not ids or
+            any(not isinstance(i, str) or not i for i in ids) or
+            len(set(ids)) != len(ids) or len(ids) != len(cases)):
+        raise ValueError('Collected and reported test counts differ or inventory invalid')
+    # Match pytest's JUnit identity convention for the current suite's Python nodes.
+    expected = set()
+    for node in ids:
+        head, sep, tail = node.partition('[')
+        parts = head.split('::')
+        if len(parts) < 2 or not parts[0].endswith('.py'):
+            raise ValueError('Unsupported collected node identity')
+        module = parts[0][:-3].replace('/', '.')
+        expected.add(('.'.join([module] + parts[1:-1]), parts[-1] + sep + tail))
+    if expected != set(cases):
+        raise ValueError('Collected and reported test identities differ')
+
+
+def combine(root, junit, python_audit, owl, collection):
     root = Path(root)
+    check_collection(collection, read_junit(junit, strict=True))
     recorded = json.loads(Path(python_audit).read_text(encoding='utf-8'))
     result = audit(root, junit)
     if recorded != result:
@@ -41,6 +61,7 @@ def combine(root, junit, python_audit, owl):
         row['linked_passed_cases'] = sorted(set(row['linked_passed_cases']) | {'OWL::'+x for x in controls} | {e['case'] for qid in row['questions'] for e in result['questions'][qid]['evidence'] if e['outcome']=='passed'})
         if row['profile']=='F' and row['linked_passed_cases']:
             row['status']='partial_execution_evidence'
+    result['collection_sha256'] = digest(Path(collection))
     result['owl_pass_entries'] = passes
     result['owl_report_sha256'] = digest(Path(owl))
     result['python_audit_sha256'] = digest(Path(python_audit))
@@ -51,10 +72,10 @@ def combine(root, junit, python_audit, owl):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ('junit','python_audit','owl','output'):
+    for name in ('junit','python_audit','owl','collection','output'):
         p.add_argument(name,type=Path)
     a=p.parse_args()
-    result=combine(ROOT,a.junit,a.python_audit,a.owl)
+    result=combine(ROOT,a.junit,a.python_audit,a.owl,a.collection)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print('Unified execution evidence verified; release approval remains blocked.')
