@@ -51,16 +51,23 @@ Arrows indicate semantic dependencies, not a requirement to import every domain.
 
 ### Specialised domains — in development
 
-Microeconomics is the first specialised domain. The Phase 3 increments add model-scoped consumer-choice semantics and conditional theoretical structures, while the wider domain roadmap covers macroeconomics, econometrics, accounting, banking, game theory, asset pricing, monetary economics, corporate finance, public economics, financial networks and systemic risk.
+Microeconomics is the first implemented specialised domain. Its OWL modules are grouped in [`ontology/domains/microeconomics/`](ontology/domains/microeconomics/), with corresponding [SHACL shapes](constraints/domains/microeconomics/) and [consumer-theory registry](registry/domains/microeconomics/microeconomics-consumer.json). The modules represent optimisation problems, demand correspondences and conditional mathematical claims without imposing their hypotheses on every economic model. Macroeconomics, econometrics, accounting, banking, game theory, asset pricing, monetary economics, corporate finance, public economics, financial networks and systemic risk remain on the broader roadmap; their implementation should not be inferred from their inclusion here.
 
 | Increment | Content | Status |
 |---|---|---|
-| [Phase 3.1 — Domain architecture](docs/specifications/domains/architecture.md) | Domain boundaries, dependencies and requirements | Specification prepared |
-| [Phase 3.2a — Microeconomics](docs/specifications/domains/microeconomics-phase32a.md) | Choice, demand, production and model-scoped assumptions | Alpha increment; full CI verification outstanding |
-| [Phase 3.2b — Theory semantics](docs/specifications/domains/microeconomics-phase32b.md) | Optimisation, conditional theorems and applicability | Alpha increment; full CI verification outstanding |
-| [Epistemology review](docs/reviews/2026-12-09-philosophy-epistemology-review.md) | Evidential dependence, justification and defeaters | Optional proposal; not part of canonical import chain |
+| [Phase 3.1 — Domain architecture](docs/specifications/domains/architecture.md) | Domain boundaries, dependencies and requirements | Specification |
+| [Phase 3.2a — Microeconomics](docs/specifications/domains/microeconomics-phase32a.md) | Choice, demand, production and model-scoped assumptions | Alpha implementation |
+| [Phase 3.2b — Theory semantics](docs/specifications/domains/microeconomics-phase32b.md) | Optimisation, conditional theorems and applicability | Alpha implementation |
+| [Phase 3.2c — Consumer theory](docs/specifications/domains/microeconomics-phase32c.md) | Utility and expenditure optimisation, Marshallian and Hicksian demand, and conditional Slutsky relationships | Alpha implementation; bounded local tests |
+| [Phase 3.2d — Domain modularisation](docs/architecture/domain-layout-phase32d.md) | Specialised-domain subfolders, cross-cutting extensions and versioned profiles | Repository layout implemented |
 
-*Some links in this table are present only after their corresponding Phase 3 ZIP packages have been applied. The optional epistemology proposal does not change the canonical ontology imports.*
+### Permanent cross-domain epistemology extension
+
+The foundational [epistemology module](ontology/foundations/epistemology.ttl) remains part of EFFO's historical foundation. The distinct [epistemic evaluation extension](ontology/extensions/epistemology/epistemic-evaluation.ttl) is a **permanent component of EFFO's integrated development architecture**, with its own [documentation](ontology/extensions/epistemology/README.md), [SHACL shapes](constraints/extensions/epistemology/epistemic-evaluation.ttl) and [term registry](registry/extensions/epistemology/epistemic-evaluation.json).
+
+The extension records assessment contexts, evidence dependence, defeaters and context-specific method reliability. It supports theories and claims whose applicability depends on explicit model assumptions; evidential support, logical consequence, empirical corroboration, truth and knowledge are not interchangeable. No single philosophical theory of knowledge is imposed on every model or domain.
+
+The versioned [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) imports this extension alongside model-dependent microeconomic theory. It is a canonical **development profile**, not a retroactive addition to the immutable five-module Alpha 11 foundation. See the [profile specification and validation boundaries](docs/validation/integrated-epistemic-profile.md) and the [original philosophy review](docs/reviews/2026-12-09-philosophy-epistemology-review.md).
 
 ## Getting started
 
@@ -93,9 +100,10 @@ The Phase 2 integrated core milestone recorded **680 vocabulary resources across
 |---|---|
 | Foundational ontology | Implemented; bounded Phase 2 validation evidence |
 | Economic and financial core | Implemented; bounded Phase 2 validation evidence |
-| Specialised domain architecture | Phase 3.1 specification |
-| Microeconomic ontology and theory | Phase 3.2a–b alpha increments |
-| Philosophical and epistemic extension | Optional review proposal |
+| Specialised domain architecture | Phase 3.1 specification; Phase 3.2d subdomain layout implemented |
+| Microeconomic ontology and theory | Phase 3.2a–c alpha modules; bounded validation evidence |
+| Cross-domain epistemic evaluation | Permanent integrated development extension; distinct from historical foundation |
+| Integrated epistemic and consumer-theory profiles | Versioned and locally pinned; release-level certification remains separate |
 | Stable release, public namespace resolution and immutable distribution | Not certified |
 
 EFFO remains an **ontology project**, not a populated economic knowledge graph or trained language model.
@@ -103,6 +111,9 @@ EFFO remains an **ontology project**, not a populated economic knowledge graph o
 ## Documentation
 
 - [Core architecture](docs/specifications/core/architecture.md)
+- [Microeconomics domain specification](docs/specifications/domains/microeconomics-phase32c.md)
+- [Epistemology extension documentation](ontology/extensions/epistemology/README.md)
+- [Integrated epistemic profile](docs/validation/integrated-epistemic-profile.md)
 - [Core competency questions](docs/specifications/core/competency_questions.md)
 - [Specifications](docs/specifications/)
 - [Validation evidence](docs/validation/)
