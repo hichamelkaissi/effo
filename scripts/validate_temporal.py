@@ -5,7 +5,10 @@ from datetime import date
 from fractions import Fraction
 import re
 from rdflib import Namespace, RDF, XSD, Literal, URIRef
-from urllib.parse import urlsplit
+if __package__:
+    from .validate_expressions import iri as _iri
+else:
+    from validate_expressions import iri as _iri
 
 E = Namespace('https://w3id.org/effo/')
 DATE, INSTANT = 'CivilDate', 'OffsetInstant'
@@ -132,9 +135,6 @@ def _one(g,node,p,required=True):
     v=list(g.objects(node,p))
     if len(v)>1 or (required and len(v)!=1): raise TemporalError(f'{node}: cardinality of {p}')
     return v[0] if v else None
-
-def _iri(v):
-    return isinstance(v,URIRef) and bool(urlsplit(str(v)).scheme) and not any(c.isspace() or c in '<>"{}|\\^`' for c in str(v))
 
 def _name(v):
     if not isinstance(v,URIRef) or not str(v).startswith(str(E)): raise TemporalError('Expected EFFO designation')

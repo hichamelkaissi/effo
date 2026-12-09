@@ -1,0 +1,94 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix b: <https://w3id.org/effo/fixture/b2/> .
+@prefix f: <https://w3id.org/effo/fixture/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+b:y24Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2024-01-01"^^xsd:date .
+b:y24 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:y24Point .
+b:y25Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-01"^^xsd:date .
+b:y25 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:y25Point .
+b:y26Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01"^^xsd:date .
+b:y26 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:y26Point .
+b:jan2Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-02"^^xsd:date .
+b:jan2 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:jan2Point .
+b:jan3Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-03"^^xsd:date .
+b:jan3 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:jan3Point .
+b:jan5Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-05"^^xsd:date .
+b:jan5 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:jan5Point .
+b:feb1Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-02-01"^^xsd:date .
+b:feb1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:feb1Point .
+b:mar1Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-03-01"^^xsd:date .
+b:mar1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:mar1Point .
+b:apr1Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-04-01"^^xsd:date .
+b:apr1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:apr1Point .
+b:pub2001Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2001-06-01"^^xsd:date .
+b:pub2001 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:pub2001Point .
+b:oldYear a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint b:y24Point ; e:endEndpoint b:y25Point .
+b:newYear a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint b:y25Point ; e:endEndpoint b:y26Point .
+b:bank a e:PersistentEntity .
+b:public a e:Entity .
+b:regulator a e:Entity .
+b:ratingChange a e:Event ; e:observationTime b:y25 .
+b:gdpObservation a e:Event ; e:observationTime b:feb1 ; e:referencePeriod b:oldYear .
+b:na a e:TemporalContext ; e:qualificationState e:NotApplicable .
+b:scope a e:ApplicabilityContext ; e:qualificationState e:NotApplicable .
+b:aaaAtom a e:AtomicContent ; e:subjectResource b:bank ; e:predicateDesignator f:rating ; e:objectResource f:AAA .
+b:aaaProp a e:Proposition ; e:hasExpression b:aaaAtom ; e:hasValidity b:oldYear ; e:hasApplicability b:scope .
+b:aaaWork a e:SourceWork .
+b:aaaSource a e:SourceVersion ; e:sourceWork b:aaaWork ; e:publicationTime b:y24 .
+b:aaaProv a e:ProvenanceRecord ; e:sourceVersion b:aaaSource ; e:sourceLocator "synthetic fixture" .
+b:aaa a e:AssertionRecord ; e:assertsContent b:aaaProp ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:aaaProv ; e:recordingTime b:y24 .
+b:aaAtom a e:AtomicContent ; e:subjectResource b:bank ; e:predicateDesignator f:rating ; e:objectResource f:AA .
+b:aaProp a e:Proposition ; e:hasExpression b:aaAtom ; e:hasValidity b:newYear ; e:hasApplicability b:scope .
+b:aaWork a e:SourceWork .
+b:aaSource a e:SourceVersion ; e:sourceWork b:aaWork ; e:publicationTime b:jan3 .
+b:aaProv a e:ProvenanceRecord ; e:sourceVersion b:aaSource ; e:sourceLocator "synthetic fixture" .
+b:aa a e:AssertionRecord ; e:assertsContent b:aaProp ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:aaProv ; e:recordingTime b:jan5 .
+b:gdp100Atom a e:AtomicContent ; e:subjectResource b:gdpObservation ; e:predicateDesignator b:gdpDesignator ; e:objectLiteral 100 .
+b:gdp100Prop a e:Proposition ; e:hasExpression b:gdp100Atom ; e:hasValidity b:oldYear ; e:hasApplicability b:scope .
+b:gdp100Work a e:SourceWork .
+b:gdp100Source a e:SourceVersion ; e:sourceWork b:gdp100Work ; e:publicationTime b:feb1 .
+b:gdp100Prov a e:ProvenanceRecord ; e:sourceVersion b:gdp100Source ; e:sourceLocator "synthetic fixture" .
+b:gdp100 a e:AssertionRecord ; e:assertsContent b:gdp100Prop ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:gdp100Prov ; e:recordingTime b:feb1 .
+b:gdp102Atom a e:AtomicContent ; e:subjectResource b:gdpObservation ; e:predicateDesignator b:gdpDesignator ; e:objectLiteral 102 .
+b:gdp102Prop a e:Proposition ; e:hasExpression b:gdp102Atom ; e:hasValidity b:oldYear ; e:hasApplicability b:scope .
+b:gdp102Work a e:SourceWork .
+b:gdp102Source a e:SourceVersion ; e:sourceWork b:gdp102Work ; e:publicationTime b:apr1 .
+b:gdp102Prov a e:ProvenanceRecord ; e:sourceVersion b:gdp102Source ; e:sourceLocator "synthetic fixture" .
+b:gdp102 a e:AssertionRecord ; e:assertsContent b:gdp102Prop ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:gdp102Prov ; e:recordingTime b:apr1 .
+b:theoremAtom a e:AtomicContent ; e:subjectResource b:identityExample ; e:predicateDesignator b:identityDesignator ; e:objectLiteral 1 .
+b:theoremProp a e:Proposition ; e:hasExpression b:theoremAtom ; e:hasValidity b:na ; e:hasApplicability b:scope .
+b:theoremWork a e:SourceWork .
+b:theoremSource a e:SourceVersion ; e:sourceWork b:theoremWork ; e:publicationTime b:pub2001 .
+b:theoremProv a e:ProvenanceRecord ; e:sourceVersion b:theoremSource ; e:sourceLocator "synthetic fixture" .
+b:theorem a e:AssertionRecord ; e:assertsContent b:theoremProp ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:theoremProv ; e:recordingTime b:apr1 .
+b:gdp102 e:supersedes b:gdp100 ; e:revisionActivity b:correction .
+b:correction a e:RevisionActivity ; e:revisionEffectiveTime b:mar1 .
+b:aaSource e:hasAvailability b:aapublicAvailability .
+b:aapublicAvailability a e:AvailabilityRecord ; e:audience b:public ; e:availabilityTime b:jan5 ; e:availabilityEvidence b:aapublicAvailabilityEvidence .
+b:aaSource e:hasAvailability b:aaregulatorAvailability .
+b:aaregulatorAvailability a e:AvailabilityRecord ; e:audience b:regulator ; e:availabilityTime b:jan2 ; e:availabilityEvidence b:aaregulatorAvailabilityEvidence .
+b:gdp100Source e:hasAvailability b:gdp100publicAvailability .
+b:gdp100publicAvailability a e:AvailabilityRecord ; e:audience b:public ; e:availabilityTime b:feb1 ; e:availabilityEvidence b:gdp100publicAvailabilityEvidence .
+b:gdp102Source e:hasAvailability b:gdp102publicAvailability .
+b:gdp102publicAvailability a e:AvailabilityRecord ; e:audience b:public ; e:availabilityTime b:apr1 ; e:availabilityEvidence b:gdp102publicAvailabilityEvidence .
+b:unknownEnd a e:TemporalEndpoint ; e:endpointMode e:Unknown .
+b:unboundedEnd a e:TemporalEndpoint ; e:endpointMode e:Unbounded .
+b:partialMonth a e:TemporalEndpoint ; e:endpointMode e:Imprecise ; e:earliestValue "2025-01-01"^^xsd:date ; e:latestValue "2025-01-31"^^xsd:date ; e:temporalGranularity "month" .
+b:unknown a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint b:y25Point ; e:endEndpoint b:unknownEnd .
+b:ongoing a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint b:y25Point ; e:endEndpoint b:unknownEnd .
+b:unbounded a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint b:y25Point ; e:endEndpoint b:unboundedEnd .
+b:ongoing e:ongoingAsOf b:jan3 .
+b:partial a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:partialMonth .
+
+# Independent observation lifecycle for CQ-76 (not a correction family).
+b:mar5Point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-03-05"^^xsd:date .
+b:mar5 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Instant ; e:startEndpoint b:mar5Point .
+b:axisObservation a e:Event ; e:observationTime b:feb1 ; e:referencePeriod b:oldYear .
+b:axisAtom a e:AtomicContent ; e:subjectResource b:axisObservation ; e:predicateDesignator b:gdpDesignator ; e:objectLiteral 100 .
+b:axisProp a e:Proposition ; e:hasExpression b:axisAtom ; e:hasValidity b:oldYear ; e:hasApplicability b:scope .
+b:axisWork a e:SourceWork .
+b:axisSource a e:SourceVersion ; e:sourceWork b:axisWork ; e:publicationTime b:mar1 ; e:hasAvailability b:axisAvailability .
+b:axisAvailability a e:AvailabilityRecord ; e:audience b:public ; e:availabilityTime b:mar5 ; e:availabilityEvidence b:axisEvidence .
+b:axisProv a e:ProvenanceRecord ; e:sourceVersion b:axisSource ; e:sourceLocator "synthetic fixture" .
+b:axisRecord a e:AssertionRecord ; e:assertsContent b:axisProp ; e:stance e:Reported ; e:reviewStatus e:Approved ; e:sourceProfile e:CorpusDerived ; e:hasProvenance b:axisProv ; e:recordingTime b:apr1 .
