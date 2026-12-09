@@ -1,3 +1,13 @@
+# Current implementation — Phase 2 integrated core alpha
+
+The current development baseline is the corrected Phase 2.10a implementation, CI verified on 9 December 2026. Foundation version: `0.1.0-alpha.11`; integrated core version: `0.1.0-alpha.1`. The integrated core imports eight domain-independent economic/financial modules and five foundation files. Its own file adds only ontology metadata and imports.
+
+The [milestone evidence](docs/validation/core/phase-2-milestone.md) records 680 vocabulary resources, 14 ontology files, 867 successful Python/SHACL tests, 200 formal OWL controls, and bounded passing evidence for 40 core competency contracts and 20 core requirements. The JSON-only unified evidence layer is independent of RDFLib. `release_ready` remains false. No public release or maintainer acceptance is inferred. See the [integrated specification](docs/specifications/core/integrated-core.md) for the implementation design at the time it was introduced; its pre-CI wording is historical.
+
+Next: Phase 3.1 specialised domain architecture and requirements, subject to scoped development and dependency review. The following earlier implementation notes are retained verbatim as historical records, not current version or test claims.
+
+---
+
 # Current implementation: Alpha 6 (0.1.0-alpha.6)
 
 Earlier sections are retained as historical implementation notes. See the final Alpha 6 section for current scope and evidence.
