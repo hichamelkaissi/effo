@@ -44,6 +44,7 @@ public final class Validate {
             require(r.isEntailed(d.getOWLSubClassOfAxiom(d.getOWLClass(iri("Event")), d.getOWLClass(iri("Entity")))), "G6 sample: Event subclass of Entity");
             require(!r.isSatisfiable(d.getOWLObjectIntersectionOf(d.getOWLClass(iri("PersistentEntity")), d.getOWLClass(iri("Occurrence")))), "G6 sample: category disjointness");
         } finally { r.dispose(); }
+        SemanticBoundaries.run(m,o);
         // Synthetic ABox deliberately isolated from production ontology files.
         var a = d.getOWLNamedIndividual(iri("validation/atom"));
         var s = d.getOWLNamedIndividual(iri("validation/bank"));

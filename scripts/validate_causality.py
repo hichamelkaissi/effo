@@ -59,8 +59,10 @@ def uncertainty(g,n):
 
 def validate(g):
     errors=[]
-    for t,fn in [(E.CausalGraph,graph_structure),(E.CausalQuery,query),(E.UncertaintyDescription,uncertainty)]:
-        for n in g.subjects(RDF.type,t):
+    for t,fn,fields in [(E.CausalGraph,graph_structure,(E.graphProfile,E.graphVariable,E.graphEdge)),(E.CausalQuery,query,(E.queryGraph,E.queryMode,E.queryOutcome,E.queryObservation,E.queryIntervention)),(E.UncertaintyDescription,uncertainty,(E.uncertaintyTarget,E.uncertaintyKind,E.uncertaintyMethod))]:
+        nodes=set(g.subjects(RDF.type,t))
+        for field in fields: nodes.update(g.subjects(field,None))
+        for n in sorted(nodes,key=str):
             try: fn(g,n)
             except ValueError as exc: errors.append(f'{n}: {exc}')
     return errors
