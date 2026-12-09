@@ -198,3 +198,26 @@ def decisions_evidence(root, cases, owl_passes=()):
         evidence.extend({'case':'OWL::'+c,'outcome':'passed' if c in owl_passes else 'not_reported'} for c in row['owl_controls'])
         out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':'bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable','evidence':evidence,'release_certified':False,'remaining':row['remaining']})
     return out
+
+
+def _require_summary(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+def requirement_summary(root, contracts):
+    """Reconcile exactly 20 original requirements with their 40 child contracts."""
+    manifest=json.loads((Path(root)/'docs/specifications/core/core-manifest.json').read_text())
+    planned={r['id']:r for r in manifest['competency_contracts']}
+    actual={r['id']:r for r in contracts}
+    _require_summary(len(planned)==40 and len(contracts)==len(actual)==40 and set(planned)==set(actual), 'Core competency inventory mismatch')
+    out=[]; covered=[]
+    for row in manifest['requirements']:
+        ids=row['acceptance']; covered.extend(ids)
+        _require_summary(ids and all(planned[i]['requirement']==row['id']==actual[i]['requirement'] for i in ids), 'Core requirement mapping mismatch')
+        _require_summary(all(actual[i]['release_certified'] is False for i in ids), 'Unexpected release certification')
+        _require_summary(all(actual[i]['status'] in ('bounded_controls_passed','partial_or_unavailable') for i in ids), 'Invalid child status')
+        out.append({'id':row['id'],'contracts':ids,'parent_requirements':row['parent_requirements'],
+                    'status':'bounded_controls_passed' if all(actual[i]['status']=='bounded_controls_passed' for i in ids) else 'partial_or_unavailable',
+                    'release_certified':False})
+    _require_summary(len(out)==len({r['id'] for r in out})==20 and len(covered)==len(set(covered))==40 and set(covered)==set(planned),'Incomplete requirement mapping')
+    return out

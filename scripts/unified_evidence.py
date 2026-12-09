@@ -70,7 +70,7 @@ def combine(root, junit, python_audit, owl, collection):
     result['core_instruments_contracts'] = instruments_evidence(root, read_junit(junit, strict=True), passes)
     result['core_measurement_contracts'] = measurement_evidence(root, read_junit(junit, strict=True), passes)
     result['core_decisions_contracts'] = decisions_evidence(root, read_junit(junit, strict=True), passes)
-    from scripts.validate_core_integrated import requirement_summary
+    from scripts.core_evidence import requirement_summary
     contracts = [row for key, rows in result.items() if key.startswith('core_') and key.endswith('_contracts') for row in rows]
     result['core_requirement_summary'] = requirement_summary(root, contracts)
     cases = read_junit(junit, strict=True)

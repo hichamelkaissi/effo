@@ -41,3 +41,19 @@ def test_combined_mapping(tmp_path):
 def test_stale_audit_rejected(tmp_path):
     junit,a,owl,collection=fixture(tmp_path);d=json.loads(a.read_text());d['report_sha256']='wrong';a.write_text(json.dumps(d))
     with pytest.raises(ValueError): combine(ROOT,junit,a,owl,collection)
+
+
+def test_unified_evidence_without_site_packages(tmp_path):
+    import subprocess
+    import sys
+    paths = fixture(tmp_path)
+    code = (
+        "import sys; from pathlib import Path; "
+        "from scripts.unified_evidence import combine; "
+        "r=combine(Path.cwd(), *map(Path, sys.argv[1:])); "
+        "assert r['core_integration']['status']=='partial_or_unavailable'; "
+        "assert len(r['core_requirement_summary'])==20; "
+        "assert not r['release_ready']; assert 'rdflib' not in sys.modules"
+    )
+    subprocess.run([sys.executable, '-S', '-c', code, *map(str, paths)],
+                   cwd=ROOT, check=True, capture_output=True, text=True)
