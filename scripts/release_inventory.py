@@ -9,10 +9,10 @@ from scripts.validate_expressions import parse, iri
 
 
 def foundation_paths(root):
-    """Foundation scope excludes the explicitly separate core and domain trees."""
+    """Foundation scope excludes the separately versioned core, domain, extension and profile trees."""
     base = Path(root) / "ontology"
     return sorted(p for p in base.rglob("*.ttl")
-                  if p.relative_to(base).parts[0] not in {"core", "domains"})
+                  if p.relative_to(base).parts[0] not in {"core", "domains", "extensions", "profiles"})
 
 
 def foundation_inventory(root):

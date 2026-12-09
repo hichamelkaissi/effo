@@ -4,7 +4,7 @@ Status: **alpha / bounded acceptance**, not a certified OWL 2 DL reasoner pass.
 
 ## Engineering contract
 
-This increment extends, and does not replace, Phase 3.2a. Keep `ontology/domains/microeconomics.ttl` and its SHACL file unchanged. New module `microeconomics-theory.ttl` imports the Phase 3.2a module. Ontology terms distinguish theoretical descriptions from observations. A preference record neither entails rationality axioms nor automatically guarantees a utility function. Equations and theorem conclusions are represented as model-indexed *propositions*, not universally asserted RDF facts.
+This increment extends, and does not replace, Phase 3.2a. Keep `ontology/domains/microeconomics/microeconomics.ttl` and its SHACL file unchanged. New module `microeconomics-theory.ttl` imports the Phase 3.2a module. Ontology terms distinguish theoretical descriptions from observations. A preference record neither entails rationality axioms nor automatically guarantees a utility function. Equations and theorem conclusions are represented as model-indexed *propositions*, not universally asserted RDF facts.
 
 ### Primary references used for conceptual alignment
 

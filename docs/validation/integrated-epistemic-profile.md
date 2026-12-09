@@ -4,9 +4,9 @@
 
 This is a **canonical development profile**, not a retroactive change to the immutable Alpha 11 foundation release. Entry point:
 
-`ontology/domains/effo-integrated-epistemic.ttl`
+`ontology/profiles/effo-integrated-epistemic.ttl`
 
-The profile imports both `ontology/domains/microeconomics-theory.ttl` and `ontology/domains/epistemic-evaluation.ttl`, transitively including all eighteen locally pinned ontology modules. Its import closure is recorded in `docs/validation/integrated-epistemic-profile-lock.json`. The thirteen terms introduced by the epistemic module are inventoried in `registry/domains/epistemic-evaluation.json` (distinct from the historically pinned foundation registry).
+The profile imports both `ontology/domains/microeconomics/microeconomics-theory.ttl` and `ontology/extensions/epistemology/epistemic-evaluation.ttl`, transitively including all eighteen locally pinned ontology modules. Its import closure is recorded in `docs/validation/integrated-epistemic-profile-lock.json`. The thirteen terms introduced by the epistemic module are inventoried in `registry/extensions/epistemology/epistemic-evaluation.json` (distinct from the historically pinned foundation registry).
 
 ## Formal interpretation
 

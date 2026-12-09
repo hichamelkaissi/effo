@@ -35,8 +35,8 @@ def test_canonical_profile_imports_both_epistemology_and_microtheory():
       'https://w3id.org/effo/ontology/domains/microeconomics-theory'}
 
 def test_epistemic_terms_are_independently_registered():
-    registry=json.loads((ROOT/'registry/domains/epistemic-evaluation.json').read_text())
-    ontology=Graph().parse(ROOT/'ontology/domains/epistemic-evaluation.ttl')
+    registry=json.loads((ROOT/'registry/extensions/epistemology/epistemic-evaluation.json').read_text())
+    ontology=Graph().parse(ROOT/'ontology/extensions/epistemology/epistemic-evaluation.ttl')
     assert registry['term_count']==len(registry['terms'])==13
     for row in registry['terms']:
         iri=URIRef(row['iri'])
@@ -44,7 +44,7 @@ def test_epistemic_terms_are_independently_registered():
         assert (iri,RDFS.comment,None) in ontology
 
 def test_no_global_truth_or_knowledge_entailments():
-    ontology=Graph().parse(ROOT/'ontology/domains/epistemic-evaluation.ttl')
+    ontology=Graph().parse(ROOT/'ontology/extensions/epistemology/epistemic-evaluation.ttl')
     assert not list(ontology.triples((None,OWL.equivalentClass,None)))
     assert not list(ontology.triples((None,OWL.equivalentProperty,None)))
     assert not list(ontology.triples((E.EvidenceBearingAssessment,RDFS.subClassOf,E.Proposition)))

@@ -19,13 +19,13 @@ from scripts.check_consumer_theory_profile import check
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
 F = Namespace('https://w3id.org/effo/fixture/domains/micro/consumer/')
-ONTOLOGY = ROOT / 'ontology/domains/microeconomics-consumer.ttl'
-SHAPES = ROOT / 'constraints/domains/microeconomics-consumer.ttl'
+ONTOLOGY = ROOT / 'ontology/domains/microeconomics/microeconomics-consumer.ttl'
+SHAPES = ROOT / 'constraints/domains/microeconomics/microeconomics-consumer.ttl'
 POSITIVE = ROOT / 'tests/fixtures/domains/microeconomics_consumer_positive.ttl'
 BASE_SHAPES = [
-    ROOT / 'constraints/domains/microeconomics.ttl',
-    ROOT / 'constraints/domains/microeconomics-theory.ttl',
-    ROOT / 'constraints/domains/epistemic-evaluation.ttl',
+    ROOT / 'constraints/domains/microeconomics/microeconomics.ttl',
+    ROOT / 'constraints/domains/microeconomics/microeconomics-theory.ttl',
+    ROOT / 'constraints/extensions/epistemology/epistemic-evaluation.ttl',
 ]
 HAS_PYSHACL = importlib.util.find_spec('pyshacl') is not None
 
@@ -46,8 +46,8 @@ def bounded_profile(data, shapes):
     # A named predicate's expected classes may be subclass declarations in the
     # fixed published files. Never accept instance-supplied schema amendments.
     ontology = graph(ONTOLOGY)
-    for path in ['ontology/domains/microeconomics-theory.ttl',
-                 'ontology/domains/microeconomics.ttl']:
+    for path in ['ontology/domains/microeconomics/microeconomics-theory.ttl',
+                 'ontology/domains/microeconomics/microeconomics.ttl']:
         ontology += graph(ROOT / path)
     for shape in shapes.subjects(RDF.type, SH.NodeShape):
         target = shapes.value(shape, SH.targetClass)
@@ -295,7 +295,7 @@ def test_boundary_of_numeric_example_is_not_a_universal_constraint():
 
 def test_consumer_term_registry_matches_declared_vocabulary():
     import json
-    registry = json.loads((ROOT/'registry/domains/microeconomics-consumer.json').read_text())
+    registry = json.loads((ROOT/'registry/domains/microeconomics/microeconomics-consumer.json').read_text())
     g = graph(ONTOLOGY)
     terms = set().union(*(set(g.subjects(RDF.type,k)) for k in
                         [OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty]))

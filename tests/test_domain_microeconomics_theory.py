@@ -6,8 +6,8 @@ from rdflib.namespace import SH
 E=Namespace('https://w3id.org/effo/')
 F=Namespace('https://w3id.org/effo/fixture/domains/micro/theory/')
 ROOT=Path(__file__).resolve().parents[1]
-ONTOLOGY=ROOT/'ontology/domains/microeconomics-theory.ttl'
-SHAPES=ROOT/'constraints/domains/microeconomics-theory.ttl'
+ONTOLOGY=ROOT/'ontology/domains/microeconomics/microeconomics-theory.ttl'
+SHAPES=ROOT/'constraints/domains/microeconomics/microeconomics-theory.ttl'
 FIXTURE=ROOT/'tests/fixtures/domains/microeconomics_theory_positive.ttl'
 def load(file):return Graph().parse(file,format='turtle')
 def check(g):
@@ -30,7 +30,7 @@ def check(g):
                     permitted.append(s.value(choices,RDF.first));choices=s.value(choices,RDF.rest)
                 for v in values:
                     if dt is not None and (not isinstance(v,Literal) or v.datatype!=dt):raise ValueError('datatype')
-                    if kind is not None and not any(t==kind or (t,RDFS.subClassOf,kind) in load(ROOT/'ontology/domains/microeconomics-theory.ttl') or (t,RDFS.subClassOf,kind) in load(ROOT/'ontology/domains/microeconomics.ttl') for t in g.objects(v,RDF.type)):raise ValueError('class')
+                    if kind is not None and not any(t==kind or (t,RDFS.subClassOf,kind) in load(ROOT/'ontology/domains/microeconomics/microeconomics-theory.ttl') or (t,RDFS.subClassOf,kind) in load(ROOT/'ontology/domains/microeconomics/microeconomics.ttl') for t in g.objects(v,RDF.type)):raise ValueError('class')
                     if permitted and v not in permitted:raise ValueError('enumeration')
     links=[(E.PreferenceAxiomProfile,E.axiomProfileModel,E.axiomProfileAssessment,E.modelAssumptionAssessment),
            (E.OptimalityConditionDescription,E.optimalityModel,E.optimalityProblem,E.optimisationModel),

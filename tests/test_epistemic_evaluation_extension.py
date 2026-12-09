@@ -13,15 +13,15 @@ def graph(path):
 
 
 def test_valid_turtle_and_import():
-    onto = graph('ontology/domains/epistemic-evaluation.ttl')
-    shapes = graph('constraints/domains/epistemic-evaluation.ttl')
+    onto = graph('ontology/extensions/epistemology/epistemic-evaluation.ttl')
+    shapes = graph('constraints/extensions/epistemology/epistemic-evaluation.ttl')
     assert (E.EvidenceBearingAssessment, RDFS.subClassOf, E.EvidenceAssessment) in onto
     assert (E.MethodReliabilityAssessment, RDFS.subClassOf, E.EvidenceAssessment) in onto
     assert (E.EvidenceBearingAssessmentShape, RDF.type, SH.NodeShape) in shapes
 
 
 def test_no_epistemic_overclaim_axioms():
-    g = graph('ontology/domains/epistemic-evaluation.ttl')
+    g = graph('ontology/extensions/epistemology/epistemic-evaluation.ttl')
     # No ontology assertion may make an epistemic evaluation equivalent to knowledge or truth.
     for _, p, _ in g:
         assert p not in {OWL.equivalentClass, OWL.equivalentProperty}
@@ -46,7 +46,7 @@ def test_two_evaluations_can_disagree_without_entailing_truth():
 
 def test_shapes_when_pyshacl_available():
     pyshacl = pytest.importorskip('pyshacl')
-    s = graph('constraints/domains/epistemic-evaluation.ttl')
+    s = graph('constraints/extensions/epistemology/epistemic-evaluation.ttl')
     for fixture, expected in [('positive.ttl', True), ('negative.ttl', False)]:
         data = graph('tests/fixtures/epistemology/' + fixture)
         conforms, _, _ = pyshacl.validate(data_graph=data, shacl_graph=s, inference='none')

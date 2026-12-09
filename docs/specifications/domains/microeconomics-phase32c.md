@@ -69,9 +69,9 @@ References are used for subject-matter verification and to identify appropriate 
 
 ## Files and validation
 
-- OWL: `ontology/domains/microeconomics-consumer.ttl`.
-- SHACL: `constraints/domains/microeconomics-consumer.ttl` (including SPARQL conditions).
-- Registry: `registry/domains/microeconomics-consumer.json`.
+- OWL: `ontology/domains/microeconomics/microeconomics-consumer.ttl`.
+- SHACL: `constraints/domains/microeconomics/microeconomics-consumer.ttl` (including SPARQL conditions).
+- Registry: `registry/domains/microeconomics/microeconomics-consumer.json`.
 - Positive and adversarial fixtures: `tests/fixtures/domains/microeconomics_consumer_positive.ttl` and `tests/test_domain_microeconomics_consumer.py`.
 - Byte-pinned 19-module closure: `docs/validation/consumer-theory-profile-lock.json` and `scripts/check_consumer_theory_profile.py`.
 

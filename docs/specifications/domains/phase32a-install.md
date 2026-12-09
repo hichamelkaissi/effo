@@ -3,8 +3,8 @@
 Base: user-provided `effo-main (6).zip` (commit 095f5c2d774235ef4e5c45b462fda41eb302578c). Apply this overlay at repository root. Phase 3.1 documentation is included because that baseline predates the standalone Phase 3.1 ZIP. Existing version locks, core ontology, workflows and tests are unchanged.
 
 New files:
-- `ontology/domains/microeconomics.ttl`
-- `constraints/domains/microeconomics.ttl`
+- `ontology/domains/microeconomics/microeconomics.ttl`
+- `constraints/domains/microeconomics/microeconomics.ttl`
 - `tests/fixtures/domains/microeconomics_positive.ttl`
 - `tests/test_domain_microeconomics.py`
 - `docs/specifications/domains/microeconomics-phase32a.md`
@@ -19,9 +19,9 @@ from pyshacl import validate
 from pathlib import Path
 r=Path('.')
 data=Graph().parse(r/'tests/fixtures/domains/microeconomics_positive.ttl')
-shapes=Graph().parse(r/'constraints/domains/microeconomics.ttl')
+shapes=Graph().parse(r/'constraints/domains/microeconomics/microeconomics.ttl')
 ont=Graph()
-for path in [r/'ontology/domains/microeconomics.ttl', *sorted((r/'ontology/core').glob('*.ttl')), *sorted((r/'ontology/foundations').glob('*.ttl'))]:
+for path in [r/'ontology/domains/microeconomics/microeconomics.ttl', *sorted((r/'ontology/core').glob('*.ttl')), *sorted((r/'ontology/foundations').glob('*.ttl'))]:
     ont += Graph().parse(path)
 conforms, report, _ = validate(data, shacl_graph=shapes, ont_graph=ont, inference='rdfs', advanced=True)
 print('conforms:',conforms)

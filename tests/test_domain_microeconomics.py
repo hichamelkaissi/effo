@@ -8,8 +8,8 @@ from rdflib.namespace import SH
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
 F = Namespace('https://w3id.org/effo/fixture/domains/micro/')
-MODULE = ROOT / 'ontology/domains/microeconomics.ttl'
-SHAPES = ROOT / 'constraints/domains/microeconomics.ttl'
+MODULE = ROOT / 'ontology/domains/microeconomics/microeconomics.ttl'
+SHAPES = ROOT / 'constraints/domains/microeconomics/microeconomics.ttl'
 FIXTURE = ROOT / 'tests/fixtures/domains/microeconomics_positive.ttl'
 
 def load(path):
