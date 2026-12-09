@@ -12,6 +12,8 @@ def main():
     out.mkdir(exist_ok=True)
     report = out / 'pytest.xml'
     report.unlink(missing_ok=True)
+    trace = out / 'requirement-audit.json'
+    trace.unlink(missing_ok=True)
     with (out / 'environment.txt').open('w', encoding='utf-8') as f:
         f.write(sys.version + '\n')
         for name in ('rdflib', 'pytest', 'pyshacl'):
@@ -22,6 +24,10 @@ def main():
                 print(f'Required dependency missing: {name}', file=sys.stderr)
                 return 1
     result = subprocess.run([sys.executable, '-m', 'pytest', '-q', '--strict-markers', '-o', 'xfail_strict=true', f'--junitxml={report}'], cwd=ROOT)
+    if report.is_file():
+        audit = subprocess.run([sys.executable, '-m', 'scripts.requirement_audit', str(report), '--output', str(trace)], cwd=ROOT)
+        if audit.returncode:
+            return 1
     if result.returncode or not report.is_file():
         return 1
     tree = ET.parse(report)
