@@ -22,9 +22,12 @@ def validate(g):
         link(n,E.resultContent,E.Proposition); link(n,E.resultSpecification,E.ModelSpecification)
     # Existing legacy assignments are left to the Alpha 4 validator unless using this profile's roles.
     roles={E.AssumptionRole,E.HypothesisRole,E.DefinitionRole,E.LimitationRole,E.NecessaryConditionRole,E.SufficientConditionRole,E.ObservationRole}
-    for n in set(g.subjects(RDF.type,E.ScientificRoleAssignment))|set(g.subjects(E.scientificRole,None)):
-        kinds=set(g.objects(n,E.scientificRole))
-        contexts=set(g.objects(n,E.roleContext))
+    for n in records(E.ScientificRoleAssignment,E.scientificRole,E.roleContent,E.roleContext):
+        link(n,E.roleContent,E.Proposition)
+        role=one(g,n,E.scientificRole); context=one(g,n,E.roleContext)
+        require(_iri(role) and _iri(context),'Invalid role assignment')
+        kinds={role}
+        contexts={context}
         scoped=any((c,RDF.type,k) in g for c in contexts for k in (E.ModelSpecification,E.ScientificInvestigation,E.ScientificResult))
         if not (kinds & roles or scoped): continue
         typed(g,n,E.ScientificRoleAssignment); link(n,E.roleContent,E.Proposition)

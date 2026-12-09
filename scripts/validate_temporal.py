@@ -166,6 +166,19 @@ def validate_temporal_graph(g):
     """Check all explicit temporal contexts and targets of declared temporal links."""
     roles=(E.hasValidity,E.observationTime,E.referencePeriod,E.publicationTime,E.recordingTime,E.availabilityTime,E.revisionEffectiveTime,E.ongoingAsOf)
     nodes=set(g.subjects(RDF.type,E.TemporalContext))
+    for prop in (E.temporalDomain,E.temporalKind,E.startEndpoint,E.endEndpoint,E.ongoingAsOf):
+        nodes.update(g.subjects(prop,None))
+    # Endpoints can be supplied independently of an extent. Validate their
+    # structure and lexical domain without inventing an enclosing interval.
+    endpoints=set(g.subjects(RDF.type,E.TemporalEndpoint))
+    for prop in (E.endpointMode,E.endpointValue,E.earliestValue,E.latestValue,E.temporalGranularity):
+        endpoints.update(g.subjects(prop,None))
+    for n in endpoints:
+        literals=[v for p in (E.endpointValue,E.earliestValue,E.latestValue) for v in g.objects(n,p)]
+        domains={DATE if isinstance(v,Literal) and v.datatype==XSD.date else INSTANT if isinstance(v,Literal) and v.datatype in (XSD.dateTime,XSD.dateTimeStamp) else None for v in literals}
+        if None in domains or len(domains)>1: raise TemporalError('Invalid or mixed endpoint datatypes')
+        domain=next(iter(domains),DATE)
+        read_endpoint(g,n,domain).bounds(domain,'start')
     for role in roles:
         for owner in set(g.subjects(role,None)):
             nodes.add(_one(g,owner,role))
@@ -178,19 +191,34 @@ def validate_temporal_graph(g):
                 raise TemporalError('Invalid ongoing observation')
             if membership(ext,asof.start.lower,asof.domain) in ('DefiniteOutside','Invalid'):
                 raise TemporalError('Ongoing observation contradicts interval')
+    records=set(g.subjects(RDF.type,E.AvailabilityRecord))|set(g.objects(None,E.hasAvailability))
+    for p in (E.audience,E.availabilityTime,E.availabilityEvidence): records.update(g.subjects(p,None))
+    for r in records:
+        _availability_record(g,r,require_evidence=True)
+    for owner in g.subjects(E.hasAvailability,None):
+        if not _iri(owner) or (owner,RDF.type,E.SourceVersion) not in g: raise TemporalError('Invalid availability source')
     return nodes
+
+def _availability_record(g,r,require_evidence=False):
+    if not _iri(r) or (r,RDF.type,E.AvailabilityRecord) not in g: raise TemporalError('Invalid availability record')
+    a=_one(g,r,E.audience)
+    if not _iri(a): raise TemporalError('Invalid audience IRI')
+    evidence=list(g.objects(r,E.availabilityEvidence))
+    if any(not _iri(x) for x in evidence) or (require_evidence and not evidence): raise TemporalError('Invalid availability evidence')
+    ext=read_extent(g,_one(g,r,E.availabilityTime))
+    if ext.state=='Specified' and ext.kind!='Instant': raise TemporalError('Availability requires an instant')
+    return a,ext,bool(evidence)
 
 def availability(g,source,audience,query,domain):
     """Existential evidence for availability by cutoff, never inferred from publication."""
     if not _iri(source) or not _iri(audience): raise TemporalError("Expected source and audience IRIs")
+    value(query,domain)
     statuses=[]
     for r in g.objects(source,E.hasAvailability):
-        if not _iri(r) or (r,RDF.type,E.AvailabilityRecord) not in g: raise TemporalError('Invalid availability record')
-        a=_one(g,r,E.audience)
-        if not _iri(a): raise TemporalError("Invalid audience IRI")
+        a,ext,evidence=_availability_record(g,r)
         if a!=audience: continue
-        if not any(_iri(x) for x in g.objects(r,E.availabilityEvidence)): statuses.append('Indeterminate'); continue
-        statuses.append(cutoff(read_extent(g,_one(g,r,E.availabilityTime)),query,domain))
+        if not evidence: statuses.append('Indeterminate'); continue
+        statuses.append(cutoff(ext,query,domain))
     if 'Invalid' in statuses: return 'Invalid'
     for s in ('DefiniteAvailable','PossibleAvailable','Indeterminate'):
         if s in statuses: return s
