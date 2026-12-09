@@ -17,6 +17,9 @@ def ontology_inventory(root):
         if len(ids) != 1 or not iri(ids[0]) or str(ids[0]) in entries:
             raise ValueError(f'Invalid or duplicate ontology identifier: {path}')
         identifier = ids[0]
+        for predicate in (OWL.versionIRI, OWL.imports):
+            if any(subject != identifier for subject in g.subjects(predicate, None)):
+                raise ValueError(f'Misplaced ontology metadata: {path}')
         versions = list(g.objects(identifier, OWL.versionIRI))
         if len(versions) != 1 or not iri(versions[0]):
             raise ValueError(f'Missing or ambiguous version: {path}')

@@ -13,9 +13,9 @@ ENTRY = 'https://w3id.org/effo/ontology/effo'
 LOCK = 'docs/validation/dependency-lock-alpha10.json'
 
 
-def resolve(entries):
+def resolve(entries, *, entry=ENTRY):
     require_local_imports(entries)
-    if ENTRY not in entries:
+    if entry not in entries:
         raise ValueError('Missing root ontology')
     versions = [v['version'] for v in entries.values()]
     if len(set(versions)) != len(versions) or not all(iri(URIRef(x)) for x in versions):
@@ -33,10 +33,10 @@ def resolve(entries):
             visit(dep)
         visiting.remove(node)
         visited.add(node)
-    visit(ENTRY)
+    visit(entry)
     if visited != set(entries):
         raise ValueError('Unreachable ontology module')
-    return {'profile': 'local-byte-pinned-alpha10', 'root': ENTRY,
+    return {'profile': 'local-byte-pinned-alpha10' if entry == ENTRY else 'local-extension-review', 'root': entry,
             'modules': {key: {**value, 'resolved_imports': [
                 {'ontology': dep, 'version': entries[dep]['version'],
                  'sha256': entries[dep]['sha256']} for dep in value['imports']]}
