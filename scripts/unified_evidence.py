@@ -70,6 +70,22 @@ def combine(root, junit, python_audit, owl, collection):
     result['core_instruments_contracts'] = instruments_evidence(root, read_junit(junit, strict=True), passes)
     result['core_measurement_contracts'] = measurement_evidence(root, read_junit(junit, strict=True), passes)
     result['core_decisions_contracts'] = decisions_evidence(root, read_junit(junit, strict=True), passes)
+    from scripts.validate_core_integrated import requirement_summary
+    contracts = [row for key, rows in result.items() if key.startswith('core_') and key.endswith('_contracts') for row in rows]
+    result['core_requirement_summary'] = requirement_summary(root, contracts)
+    cases = read_junit(junit, strict=True)
+    integration_cases = {name: outcome for (module, name), outcome in cases.items() if module == 'tests.test_core_integrated'}
+    integration_expected = load(root, 'docs/specifications/core/integrated-evidence-contract.json')
+    expected_python = integration_expected['python_cases']
+    expected_owl = integration_expected['owl_controls']
+    if (not expected_python or len(set(expected_python)) != len(expected_python) or
+        not expected_owl or len(set(expected_owl)) != len(expected_owl) or not set(expected_owl) <= set(contract['expected_pass_entries']) or integration_expected['release_ready'] is not False):
+        raise ValueError('Invalid integrated core evidence contract')
+    integrated_passed = (set(integration_cases) == set(expected_python) and all(v == 'passed' for v in integration_cases.values()) and set(expected_owl) <= set(passes) and all(r['status'] == 'bounded_controls_passed' for r in result['core_requirement_summary']))
+    result['core_integration'] = {'status':'bounded_controls_passed' if integrated_passed else 'partial_or_unavailable',
+        'python_cases': {name:integration_cases.get(name,'not_reported') for name in expected_python},
+        'owl_controls':{name:'passed' if name in passes else 'not_reported' for name in expected_owl},
+        'release_certified':False}
     result['collection_sha256'] = digest(Path(collection))
     result['owl_pass_entries'] = passes
     result['owl_report_sha256'] = digest(Path(owl))
@@ -79,6 +95,10 @@ def combine(root, junit, python_audit, owl, collection):
     return result
 
 
+def require_integrated_acceptance(result):
+    if result.get('core_integration', {}).get('status') != 'bounded_controls_passed':
+        raise ValueError('Integrated core bounded execution evidence incomplete')
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('junit','python_audit','owl','collection','output'):
@@ -87,6 +107,7 @@ def main():
     result=combine(ROOT,a.junit,a.python_audit,a.owl,a.collection)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    require_integrated_acceptance(result)
     print('Unified execution evidence verified; release approval remains blocked.')
 
 if __name__=='__main__':

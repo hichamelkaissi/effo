@@ -1,7 +1,7 @@
 import json
 import pytest
 from scripts.requirement_audit import ROOT, audit
-from scripts.unified_evidence import combine, read_owl
+from scripts.unified_evidence import combine, read_owl, require_integrated_acceptance
 
 @pytest.mark.parametrize('body', ['PASS: a\n', 'PASS: a\nPASS: a\n[INFO] BUILD SUCCESS', 'PASS: b\n[INFO] BUILD SUCCESS', 'PASS: a\n[ERROR] failed\n[INFO] BUILD SUCCESS'])
 def test_reject_bad_owl(tmp_path,body):
@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==189
+    assert len(result['owl_pass_entries'])==200
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -27,6 +27,14 @@ def test_combined_mapping(tmp_path):
     assert all(r['status']=='partial_or_unavailable' and not r['release_certified'] for r in result['core_measurement_contracts'])
     assert {r['id'] for r in result['core_decisions_contracts']}=={'ECQ-027','ECQ-028','ECQ-029','ECQ-030','ECQ-035','ECQ-036'}
     assert all(r['status']=='partial_or_unavailable' and not r['release_certified'] for r in result['core_decisions_contracts'])
+    assert len(result['core_requirement_summary'])==20
+    assert all(not row['release_certified'] for row in result['core_requirement_summary'])
+    assert result['core_integration']['status']=='partial_or_unavailable'
+    assert not result['core_integration']['release_certified']
+    with pytest.raises(ValueError,match='Integrated core bounded execution evidence incomplete'):
+        require_integrated_acceptance(result)
+    result['core_integration']['status']='bounded_controls_passed'
+    require_integrated_acceptance(result)
     assert not result['release_ready']
     assert not any(r['release_certified'] for r in result['requirements'].values())
 

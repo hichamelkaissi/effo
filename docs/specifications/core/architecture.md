@@ -40,3 +40,7 @@ Before adding production core classes: confirm identity criteria and category pl
 The 20 requirements are proposed refinements, not replacements for the original 69 requirements. The source ledger distinguishes directly inspected material and reading targets. Detailed legal/accounting compliance, national accounts definitions, money creation, regulatory rule engines, continuous-time asset pricing and model solvers are not certified by this package. EOC-19 and EOC-20 are interface commitments; obtain primary standards before implementing normative semantics. Do not infer legal enforceability or accounting recognition from an economic model. Preserve all later-stage child contracts and unresolved foundation obligations.
 
 Next: Phase 2.2a agents and institutions, with a focused category/identity design and executable acceptance fixtures. Start only after reviewing this draft; development adoption does not authorise stable release.
+
+## Phase 2.10a implementation update
+
+The proposed aggregate entry point is now implemented as a local development candidate. See [integrated core](integrated-core.md) and `integrated-dependency-lock-alpha1.json` for the actual import edges, pinned closure and acceptance gates. The earlier dependency table remains the historical proposal; actual direct edges may be a smaller transitive-equivalent set. No stable release or public resolution is implied.

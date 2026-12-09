@@ -1,0 +1,27 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix f: <https://w3id.org/effo/fixture/core/integrated/> .
+@prefix i: <https://w3id.org/effo/fixture/core/instruments/> .
+@prefix m: <https://w3id.org/effo/fixture/core/measurement/> .
+@prefix d: <https://w3id.org/effo/fixture/core/decisions/> .
+<https://w3id.org/effo/validation/core/integrated> a owl:Ontology ;
+    owl:imports <https://w3id.org/effo/ontology/core/economic-financial-core>,
+        <https://w3id.org/effo/validation/core/rights>,
+        <https://w3id.org/effo/validation/core/value>,
+        <https://w3id.org/effo/validation/core/activities>,
+        <https://w3id.org/effo/validation/core/instruments>,
+        <https://w3id.org/effo/validation/core/measurement>,
+        <https://w3id.org/effo/validation/core/decisions> .
+# Same position, different kinds of financial record; no automatic valuation equality.
+f:stock a owl:NamedIndividual, e:StockMeasurement ; e:measurementSubject i:asset ;
+    e:measurementContext i:context ; e:measurementBasis m:basis ; e:measurementTime i:time ; e:measurementAmount i:q100 .
+f:recognition a owl:NamedIndividual, e:AccountingRecognitionRecord ; e:recognitionSubject i:asset ;
+    e:recognitionFramework m:frameworkA ; e:recognitionContext i:context ; e:recognitionTime i:time ; e:recognitionConclusion m:conclusionA .
+f:alternative a owl:NamedIndividual, e:DecisionAlternative .
+f:otherAlternative a owl:NamedIndividual, e:DecisionAlternative .
+f:situation a owl:NamedIndividual, e:DecisionSituation ; e:decisionMaker i:borrower ;
+    e:decisionScope i:context ; e:decisionTime i:time ; e:feasibleAlternative f:alternative, f:otherAlternative .
+f:choice a owl:NamedIndividual, e:ObservedChoiceRecord ; e:choiceSituation f:situation ;
+    e:selectedAlternative f:alternative ; e:choiceOccurrence i:payment ; e:choiceSource f:paymentSource .
+[] a owl:AllDifferent ; owl:distinctMembers (f:stock f:recognition f:alternative f:otherAlternative f:situation f:choice i:asset i:payment i:scheduled i:valuation i:exposure i:instrument i:claim i:duty) .
+f:paymentSource a owl:NamedIndividual, e:SourceVersion .
