@@ -48,7 +48,9 @@ def recover(data, registry, schema, assertions, *, expected_registry_digest):
     require(all(type(g) is Graph for g in (data, registry, schema)), 'Graph-only recovery profile')
     digest = str(to_isomorphic(registry).graph_digest())
     require(digest == expected_registry_digest, 'Registry graph digest mismatch')
-    roots = tuple(sorted(set(assertions)))
+    supplied = tuple(assertions)
+    require(all(iri(root) for root in supplied), 'Invalid assertion root')
+    roots = tuple(sorted(set(supplied)))
     require(bool(roots), 'No assertion roots')
     validate(registry, data, schema)
     for root in roots:

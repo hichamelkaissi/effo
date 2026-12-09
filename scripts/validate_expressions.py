@@ -90,29 +90,39 @@ def validate(reg, data, schema):
             if k==E.ClassConstraint: require(typed(x,t),'missing explicit class evidence')
             if k==E.RegisteredClass: require((x,RDF.type,OWL.Class) in reg,'unregistered class')
     done=set(); active=set(); cells=set()
-    def walk(n):
-        require(iri(n),'expression requires absolute IRI'); require(n not in active,'expression cycle')
-        if n in done: return
-        active.add(n)
-        kinds=set(data.objects(n,RDF.type)) & KINDS.keys(); require(len(kinds)==1,'expected exactly one constructor')
-        kind=KINDS[next(iter(kinds))]
-        if kind=='atom':
-            none(data,n,E.operands); a=one(data,n,E.subjectResource); d=one(data,n,E.predicateDesignator)
-            require(d in entries,'unknown designator'); require(iri(a),'surface subject must be IRI')
-            rs=list(data.objects(n,E.objectResource)); ls=list(data.objects(n,E.objectLiteral)); require(len(rs)+len(ls)==1,'object XOR')
-            b=(rs+ls)[0]; require(iri(b) if rs else isinstance(b,Literal),'object field kind mismatch')
-            direction,sa,sb=entries[d]
-            if direction==E.Reverse: a,b=b,a
-            check(a,sa); check(b,sb)
-        else:
-            none(data,n,E.subjectResource,E.predicateDesignator,E.objectResource,E.objectLiteral)
-            cell=one(data,n,E.operands); children=[]
-            while cell!=RDF.nil:
-                require(isinstance(cell,(URIRef, BNode)) and cell not in cells,'cyclic or shared list cell'); cells.add(cell)
-                children.append(one(data,cell,RDF.first)); cell=one(data,cell,RDF.rest)
-            require(len(children)==1 if kind=='not' else len(children)==2 if kind=='implies' else len(children)>=2,'wrong arity')
-            for child in children: walk(child)
-        active.remove(n); done.add(n)
+    def walk(root):
+        # Explicit enter/exit traversal preserves cycle detection without Python recursion.
+        stack=[(root,False)]
+        while stack:
+            n,exiting=stack.pop()
+            if exiting:
+                active.remove(n); done.add(n)
+                continue
+            require(iri(n),'expression requires absolute IRI')
+            require(n not in active,'expression cycle')
+            if n in done: continue
+            active.add(n)
+            kinds=set(data.objects(n,RDF.type)) & KINDS.keys(); require(len(kinds)==1,'expected exactly one constructor')
+            kind=KINDS[next(iter(kinds))]
+            children=[]
+            if kind=='atom':
+                none(data,n,E.operands); a=one(data,n,E.subjectResource); d=one(data,n,E.predicateDesignator)
+                require(d in entries,'unknown designator'); require(iri(a),'surface subject must be IRI')
+                rs=list(data.objects(n,E.objectResource)); ls=list(data.objects(n,E.objectLiteral)); require(len(rs)+len(ls)==1,'object XOR')
+                b=(rs+ls)[0]; require(iri(b) if rs else isinstance(b,Literal),'object field kind mismatch')
+                direction,sa,sb=entries[d]
+                if direction==E.Reverse: a,b=b,a
+                check(a,sa); check(b,sb)
+            else:
+                none(data,n,E.subjectResource,E.predicateDesignator,E.objectResource,E.objectLiteral)
+                cell=one(data,n,E.operands)
+                require(not any(data.triples((RDF.nil,RDF.first,None))) and not any(data.triples((RDF.nil,RDF.rest,None))), 'malformed RDF nil terminator')
+                while cell!=RDF.nil:
+                    require(isinstance(cell,(URIRef, BNode)) and cell not in cells,'cyclic or shared list cell'); cells.add(cell)
+                    children.append(one(data,cell,RDF.first)); cell=one(data,cell,RDF.rest)
+                require(len(children)==1 if kind=='not' else len(children)==2 if kind=='implies' else len(children)>=2,'wrong arity')
+            stack.append((n,True))
+            stack.extend((child,False) for child in reversed(children))
     candidates=set().union(*(set(data.subjects(RDF.type,k)) for k in (*KINDS,E.Expression,E.CompoundExpression)),*(set(data.subjects(p,None)) for p in (E.operands,E.subjectResource,E.predicateDesignator,E.objectResource,E.objectLiteral)))
     for n in candidates: walk(n)
     for p in set(data.subjects(RDF.type,E.Proposition)) | set(data.subjects(E.hasExpression,None)):
