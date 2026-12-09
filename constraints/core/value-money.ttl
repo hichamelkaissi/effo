@@ -1,0 +1,50 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:CoreEconomicValueRecordShape a sh:NodeShape ;
+    sh:targetClass e:EconomicValueRecord ;
+    sh:targetSubjectsOf e:valueSubject, e:valueContext, e:valueTime, e:valueBasis ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:EconomicValueRecord ;
+    sh:property [ sh:path e:valueSubject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Entity ] ;
+    sh:property [ sh:path e:valueContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Context ] ;
+    sh:property [ sh:path e:valueTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ] ;
+    sh:property [ sh:path e:valueBasis ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:ValueBasis ] .
+e:CoreModelUtilityRecordShape a sh:NodeShape ;
+    sh:targetClass e:ModelUtilityRecord ;
+    sh:targetSubjectsOf e:utilitySpecification, e:utilityScore ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:ModelUtilityRecord ;
+    sh:property [ sh:path e:utilitySpecification ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ] ;
+    sh:property [ sh:path e:utilityScore ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+e:CoreMonetaryValueRecordShape a sh:NodeShape ;
+    sh:targetClass e:MonetaryValueRecord ;
+    sh:targetSubjectsOf e:monetaryValue ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:MonetaryValueRecord ;
+    sh:property [ sh:path e:monetaryValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:node [ sh:property [ sh:path e:quantityKind ; sh:hasValue e:MonetaryAmount ] ; sh:property [ sh:path e:quantityUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:GBP e:USD) ] ; sh:property [ sh:path e:quantityNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ] ] .
+e:CoreOpportunityCostRecordShape a sh:NodeShape ;
+    sh:targetClass e:OpportunityCostRecord ;
+    sh:targetSubjectsOf e:forgoneAlternative ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:OpportunityCostRecord ;
+    sh:property [ sh:path e:forgoneAlternative ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:InformationContent ] .
+e:CoreTransactionPriceRecordShape a sh:NodeShape ;
+    sh:targetClass e:TransactionPriceRecord ;
+    sh:targetSubjectsOf e:priceExchangeOccurrence ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:TransactionPriceRecord ;
+    sh:property [ sh:path e:priceExchangeOccurrence ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Occurrence ] .
+e:CoreValuationRecordShape a sh:NodeShape ;
+    sh:targetClass e:ValuationRecord ;
+    sh:targetSubjectsOf e:valuationMethod ;
+    sh:nodeKind sh:IRI ;
+    sh:class e:ValuationRecord ;
+    sh:property [ sh:path e:valuationMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:AssessmentMethod ] .
+e:CoreMonetaryValueRecordModelUtilityRecordBoundary a sh:NodeShape ; sh:targetClass e:MonetaryValueRecord ; sh:not [ sh:class e:ModelUtilityRecord ] .
+e:CorePriceRecordCostRecordBoundary a sh:NodeShape ; sh:targetClass e:PriceRecord ; sh:not [ sh:class e:CostRecord ] .
+e:CorePriceRecordValuationRecordBoundary a sh:NodeShape ; sh:targetClass e:PriceRecord ; sh:not [ sh:class e:ValuationRecord ] .
+e:CoreCostRecordValuationRecordBoundary a sh:NodeShape ; sh:targetClass e:CostRecord ; sh:not [ sh:class e:ValuationRecord ] .
+e:CoreQuotedPriceRecordTransactionPriceRecordBoundary a sh:NodeShape ; sh:targetClass e:QuotedPriceRecord ; sh:not [ sh:class e:TransactionPriceRecord ] .
+e:CoreIncurredCostRecordOpportunityCostRecordBoundary a sh:NodeShape ; sh:targetClass e:IncurredCostRecord ; sh:not [ sh:class e:OpportunityCostRecord ] .
+e:CoreEconomicValueRecordQuantityValueBoundary a sh:NodeShape ; sh:targetClass e:EconomicValueRecord ; sh:not [ sh:class e:QuantityValue ] .

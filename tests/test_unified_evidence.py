@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==118
+    assert len(result['owl_pass_entries'])==131
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']

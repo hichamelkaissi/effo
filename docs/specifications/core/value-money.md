@@ -1,0 +1,13 @@
+# Economic value, prices, money and costs — alpha 1
+
+Bounded development increment for CORE-09/10, ECQ-017–020. References: CWS-1 and ING-1 in the Phase 2 source register. Original modelling decisions, not textbook axioms. Imports agents and resources; eight-module locked closure, no rights dependency. No edits to prior ontologies.
+
+## Identity and scope
+
+A value record is information content, not the subject, a quantity value, an underlying economic event, or an assertion of truth. A monetary record references the existing MonetaryAmount quantity kind and GBP/USD units; no new currency identifiers or FX rules. The signed decimal magnitude is not restricted to positive prices. A price basis identifies the lot/scope; structured unit-price denominators and exchange-rate quotes are deferred. Quoted price is distinct from an execution price, which references an occurrence; full exchange typing will be introduced in activities. Cost and valuation records are distinct record categories, not necessarily distinct numerical magnitudes. Opportunity cost is a monetary estimate of a specified forgone alternative; nonmonetary opportunity cost remains outside this profile. Incurred cost is not necessarily a cash payment. A utility score is a decimal under a model specification, not currency or an interpersonal comparison.
+
+Every record in this profile requires a named subject, context, basis and exact reference instant (existing temporal profile); it is not a claim that all historical values are known exactly. Each monetary record needs an existing named quantity value. Valuation additionally requires an identified versioned assessment method. Different valuation records may coexist with different methods and numbers, without overwrite or identity inference. No global unique-name assumption, functional valuation or inferred market price. The synthetic fixture declares distinct record identities explicitly. No approval workflow, truth projection or valuation algorithm is provided. SHACL covers structural links and categories; Python additionally checks exact time, lexical decimals and supported quantity profiles.
+
+## Evidence and residuals
+
+Separate local import lock, registry, adversarial fixture tests, formal controls and unified evidence mappings. Public W3ID resolution and stable release remain blocked. Currency issuance, monetary instruments, actual money balances, exchange-rate conversion, price per unit, valuation approval, discounting, accounting and regulatory treatment remain open. Later modules should link actual transaction occurrences and provenance without asserting execution from quotes or equating utility and money. No copyright source files included.

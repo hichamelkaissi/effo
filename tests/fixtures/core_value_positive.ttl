@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <https://w3id.org/effo/fixture/core/value/> .
+<https://w3id.org/effo/validation/core/value> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/value-money> .
+f:asset a e:ProducedGood . f:context a e:Context . f:basis a e:ValueBasis . f:exchange a e:Occurrence .
+f:time a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:point .
+f:point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00Z"^^xsd:dateTime .
+f:quote a e:QuotedPriceRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q105 .
+f:trade a e:TransactionPriceRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q100 ; e:priceExchangeOccurrence f:exchange .
+f:cost a e:IncurredCostRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q80 .
+f:opportunity a e:OpportunityCostRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q90 ; e:forgoneAlternative f:alternative .
+f:alternative a e:InformationContent .
+f:utility a e:ModelUtilityRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:utilityScore "3.5"^^xsd:decimal ; e:utilitySpecification f:spec .
+f:spec a e:ModelSpecification ; e:specifiesModel f:model . f:model a e:ScientificModel .
+f:v1 a e:ValuationRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q110 ; e:valuationMethod f:method1 .
+f:v2 a e:ValuationRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q95 ; e:valuationMethod f:method2 .
+f:method1 a e:AssessmentMethod ; e:methodVersion "1"^^xsd:string . f:method2 a e:AssessmentMethod ; e:methodVersion "1"^^xsd:string .
+f:q105 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "105.0"^^xsd:decimal .
+f:q100 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.0"^^xsd:decimal .
+f:q80 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "80.0"^^xsd:decimal .
+f:q90 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "90.0"^^xsd:decimal .
+f:q110 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "110.0"^^xsd:decimal .
+f:q95 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "95.0"^^xsd:decimal .
+[] a owl:AllDifferent ; owl:distinctMembers ( f:quote f:trade f:cost f:utility f:v1 f:v2 f:opportunity ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( f:method1 f:method2 ) .

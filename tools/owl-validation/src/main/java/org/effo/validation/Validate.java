@@ -27,6 +27,12 @@ public final class Validate {
             if (s.equals(NS + "ontology/core/resources")) {
                 return IRI.create(root.resolve("ontology/core/resources.ttl").toFile());
             }
+            if (s.equals(NS + "ontology/core/value-money")) {
+                return IRI.create(root.resolve("ontology/core/value-money.ttl").toFile());
+            }
+            if (s.equals(NS + "validation/core/value")) {
+                return IRI.create(root.resolve("tests/fixtures/core_value_positive.ttl").toFile());
+            }
             if (s.equals(NS + "ontology/core/rights-obligations")) {
                 return IRI.create(root.resolve("ontology/core/rights-obligations.ttl").toFile());
             }
@@ -66,6 +72,7 @@ public final class Validate {
         CoreAgentChecks.run(m,root,o);
         CoreResourceChecks.run(m,root,o);
         CoreRightsChecks.run(m,root,o);
+        CoreValueChecks.run(m,root,o);
         SemanticBoundaries.run(m,o);
         EpistemicBoundaries.run(m,o);
         RoleBoundaries.run(m,o);

@@ -1,0 +1,93 @@
+{
+  "release_ready": false,
+  "contracts": [
+    {
+      "id": "ECQ-017",
+      "requirement": "CORE-09",
+      "commitment": "EOC-09",
+      "owner": "value-money",
+      "scenario": "Retrieve quote GBP 105, transaction GBP 100, cost GBP 80 and a model utility score as four records.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve quote GBP 105, transaction GBP 100, cost GBP 80 and a model utility score as four records.",
+      "bounded_scope": "Distinct named quote, execution price, incurred cost and model utility records.",
+      "python_cases": [
+        "tests.test_core_value::test_ecq017"
+      ],
+      "owl_controls": [
+        "CORE value ECQ-017 distinct value records"
+      ],
+      "remaining": "Formal CI and semantic review; money creation, unit-price denominators, valuation approval lifecycle and accounting recognition deferred.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-018",
+      "requirement": "CORE-09",
+      "commitment": "EOC-09",
+      "owner": "value-money",
+      "scenario": "Do not equate utility to money or infer price from cost.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "Do not equate utility to money or infer price from cost.",
+      "bounded_scope": "No monetary utility, cost-to-price or quote-to-execution entailment in this bounded record profile; FX not implicit.",
+      "python_cases": [
+        "tests.test_core_value::test_value_rejects[utility_money]",
+        "tests.test_core_value::test_value_rejects[cost_price]",
+        "tests.test_core_value::test_value_rejects[quote_trade]",
+        "tests.test_core_value::test_currency_boundary"
+      ],
+      "owl_controls": [
+        "CORE value ECQ-018 no monetary utility or price projection"
+      ],
+      "remaining": "Formal CI and semantic review; money creation, unit-price denominators, valuation approval lifecycle and accounting recognition deferred.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-019",
+      "requirement": "CORE-10",
+      "commitment": "EOC-10",
+      "owner": "value-money",
+      "scenario": "Retrieve two valuations of one asset at a common date, with different methods and values.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve two valuations of one asset at a common date, with different methods and values.",
+      "bounded_scope": "Two distinct method-qualified valuations of one subject at a shared exact reference instant.",
+      "python_cases": [
+        "tests.test_core_value::test_ecq019"
+      ],
+      "owl_controls": [
+        "CORE value ECQ-019 competing valuations"
+      ],
+      "remaining": "Formal CI and semantic review; money creation, unit-price denominators, valuation approval lifecycle and accounting recognition deferred.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-020",
+      "requirement": "CORE-10",
+      "commitment": "EOC-10",
+      "owner": "value-money",
+      "scenario": "Reject an approved valuation lacking required currency, basis or valuation date; do not overwrite one with the other.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "Reject an approved valuation lacking required currency, basis or valuation date; do not overwrite one with the other.",
+      "bounded_scope": "All records in this profile require currency, basis, exact reference instant and versioned valuation method; coexistence tested, no workflow approval semantics.",
+      "python_cases": [
+        "tests.test_core_value::test_ecq019",
+        "tests.test_core_value::test_value_rejects[currency]",
+        "tests.test_core_value::test_value_rejects[basis]",
+        "tests.test_core_value::test_value_rejects[date]",
+        "tests.test_core_value::test_value_rejects[unknown_date]",
+        "tests.test_core_value::test_value_rejects[method_version]"
+      ],
+      "owl_controls": [
+        "CORE value ECQ-020 no valuation collapse"
+      ],
+      "remaining": "Formal CI and semantic review; money creation, unit-price denominators, valuation approval lifecycle and accounting recognition deferred.",
+      "release_certified": false
+    }
+  ]
+}
