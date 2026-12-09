@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/equilibrium-refinements/> .
+@prefix g: <https://w3id.org/effo/fixture/domains/game-theory/> .
+@prefix ss: <https://w3id.org/effo/fixture/domains/signalling-screening/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:strategy a e:Proposition .
+f:informationClaim a e:Proposition .
+f:bestResponse a e:Proposition .
+f:consistencyClaim a e:Proposition .
+f:perturbationClaim a e:Proposition .
+f:bayesianClaim a e:Proposition .
+f:definition a e:Proposition .
+f:subgameClaim a e:Proposition .
+f:tremblingClaim a e:Proposition .
+f:properClaim a e:Proposition .
+f:conclusion a e:Proposition .
+f:candidate a e:RefinementCandidate ; e:erCandidateModel g:model ; e:erCandidateGame ss:outcome ; e:erCandidateStrategyClaim f:strategy ; e:erCandidateStatus "proposed"^^xsd:string .
+f:infoOn a e:InformationSetAssessment ; e:erInformationModel g:model ; e:erInformationParticipant g:modelParticipant ; e:erInformationClaim f:informationClaim ; e:erReachability "on-path"^^xsd:string .
+f:infoOff a e:InformationSetAssessment ; e:erInformationModel g:model ; e:erInformationParticipant g:modelParticipant ; e:erInformationClaim f:informationClaim ; e:erReachability "off-path"^^xsd:string .
+f:sequentialOn a e:SequentialRationalityAssessment ; e:erSequentialModel g:model ; e:erSequentialCandidate f:candidate ; e:erSequentialInformation f:infoOn ; e:erSequentialBestResponseClaim f:bestResponse ; e:erSequentialStatus "checked-in-model"^^xsd:string .
+f:sequentialOff a e:SequentialRationalityAssessment ; e:erSequentialModel g:model ; e:erSequentialCandidate f:candidate ; e:erSequentialInformation f:infoOff ; e:erSequentialBestResponseClaim f:bestResponse ; e:erSequentialStatus "checked-in-model"^^xsd:string .
+f:perturb a e:CompletelyMixedPerturbation ; e:erPerturbationModel g:model ; e:erPerturbationClaim f:perturbationClaim .
+f:consistency a e:BeliefConsistencyAssessment ; e:erConsistencyModel g:model ; e:erConsistencyCandidate f:candidate ; e:erConsistencyClaim f:consistencyClaim ; e:erConsistencyPerturbation f:perturb ; e:erConsistencyStatus "checked-in-model"^^xsd:string .
+f:onPath a e:BayesianOnPathAssessment ; e:erOnPathModel g:model ; e:erOnPathCandidate f:candidate ; e:erOnPathInformation f:infoOn ; e:erOnPathClaim f:bayesianClaim .
+f:pbe a e:PerfectBayesianAssessment ; e:erPBEModel g:model ; e:erPBECandidate f:candidate ; e:erPBEDefinition f:definition ; e:erPBESequential f:sequentialOn ; e:erPBEOnPath f:onPath .
+f:seqEq a e:SequentialEquilibriumAssessment ; e:erSEModel g:model ; e:erSECandidate f:candidate ; e:erSESequential f:sequentialOn , f:sequentialOff ; e:erSEConsistency f:consistency ; e:erSEStatus "checked-in-model"^^xsd:string .
+f:subgame a e:SubgamePerfectionAssessment ; e:erSubgameModel g:model ; e:erSubgameCandidate f:candidate ; e:erSubgameClaim f:subgameClaim .
+f:tremble a e:TremblingHandPerfectionAssessment ; e:erTHModel g:model ; e:erTHCandidate f:candidate ; e:erTHPerturbation f:perturb ; e:erTHClaim f:tremblingClaim .
+f:proper a e:ProperEquilibriumAssessment ; e:erProperModel g:model ; e:erProperCandidate f:candidate ; e:erProperClaim f:properClaim .
+f:offPath a e:OffPathInformationAssessment ; e:erOffPathModel g:model ; e:erOffPathInformation f:infoOff ; e:erOffPathBelief <https://w3id.org/effo/fixture/domains/epistemic-information/posterior> ; e:erOffPathRationality f:sequentialOff .
+f:rule a e:RefinementConditionalRule ; e:erRulePremise f:bestResponse ; e:erRuleConclusion f:conclusion ; e:erRuleSource g:source .
+f:application a e:RefinementConditionalApplication ; e:erApplicationModel g:model ; e:erApplicationContext g:context ; e:erApplicationRule f:rule ; e:erApplicationAssessment f:assessment ; e:erApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:assessment a e:AssumptionAssessment ; e:modelAssumptionAssessment g:model ; e:assessedProposition f:bestResponse ; e:assumptionDisposition "adopted"^^xsd:string .
