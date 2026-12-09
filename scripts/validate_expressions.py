@@ -99,7 +99,8 @@ def validate(reg, data, schema):
         active.remove(n); done.add(n)
     candidates=set().union(*(set(data.subjects(RDF.type,k)) for k in (*KINDS,E.Expression,E.CompoundExpression)),*(set(data.subjects(p,None)) for p in (E.operands,E.subjectResource,E.predicateDesignator,E.objectResource,E.objectLiteral)))
     for n in candidates: walk(n)
-    for p in data.subjects(RDF.type,E.Proposition):
+    for p in set(data.subjects(RDF.type,E.Proposition)) | set(data.subjects(E.hasExpression,None)):
+        require((p,RDF.type,E.Proposition) in data,'expected explicit proposition type')
         require(iri(p),'proposition requires IRI'); n=one(data,p,E.hasExpression); walk(n)
     # Alpha 10 uses contentKind for communicative classification, not syntax.
     # Constructor identity is already checked by walk().
