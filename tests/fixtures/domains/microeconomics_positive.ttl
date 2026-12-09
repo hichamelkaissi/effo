@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+f:model a e:MicroeconomicModelSpecification .
+f:modelRelaxed a e:MicroeconomicModelSpecification .
+f:agent a e:EconomicAgent .
+f:scope a e:Context .
+f:time a e:TemporalContext .
+f:option a e:DecisionAlternative .
+f:situation a e:DecisionSituation ; e:decisionMaker f:agent ; e:decisionScope f:scope ; e:decisionTime f:time ; e:feasibleAlternative f:option .
+f:pref a e:PreferenceRelationRecord ; e:preferenceSituation f:situation .
+f:set a e:ConsumptionSetDescription .
+f:budget a e:BudgetFeasibilityDescription .
+f:problem a e:ConsumerChoiceProblem ; e:microModel f:model ; e:microSituation f:situation ; e:consumptionPossibilities f:set ; e:budgetFeasibility f:budget ; e:microPreferences f:pref .
+f:proposition a e:Proposition .
+f:source a e:SourceVersion .
+f:assumption a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:proposition ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:relaxedAssumption a e:AssumptionAssessment ; e:modelAssumptionAssessment f:modelRelaxed ; e:assessedProposition f:proposition ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:demand a e:DemandCorrespondenceDescription ; e:demandProblem f:problem ; e:demandModel f:model ; e:demandClaim f:proposition .
+f:prediction a e:MicroeconomicPrediction ; e:predictionModel f:model ; e:predictionContent f:proposition .
+f:productionSet a e:MathematicalSet .
+f:technology a e:ProductionTechnologyDescription ; e:technologyModel f:model ; e:technologyFeasibleSet f:productionSet .
+f:costFunction a e:MathematicalFunction .
+f:cost a e:CostFunctionDescription ; e:costModel f:model ; e:costTechnology f:technology ; e:costMapping f:costFunction .
+f:equilibrium a e:MarketEquilibriumDescription ; e:equilibriumModel f:model ; e:equilibriumCondition f:proposition .
+f:result a e:MicroeconomicResult ; e:resultModel f:model ; e:resultClaim f:proposition ; e:resultSource f:source .
