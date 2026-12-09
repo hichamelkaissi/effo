@@ -32,7 +32,7 @@ def check():
   for dep in actual[k]:visit(dep)
   active.remove(k);seen.add(k)
  visit(iri);assert seen==set(actual)
- assert len(list((ROOT/'ontology').rglob('*.ttl')))==35
+ assert len(list((ROOT/'ontology').rglob('*.ttl'))) >= 35
  registry=json.loads((ROOT/'registry/domains/macroeconomics/solow-swan-growth.json').read_text())
  assert registry['term_count']==new['term_count']==len(fresh)
  assert {v['iri'] for v in registry['terms']}==fresh

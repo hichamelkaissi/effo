@@ -1,0 +1,176 @@
+@prefix e: <https://w3id.org/effo/> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+
+e:RCKRamseyCassKoopmansModelShape a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ;
+
+ sh:property [ sh:path e:mmSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+
+ sh:property [ sh:path e:mmFamily ; sh:minCount 1 ; sh:class e:MacroeconomicModelFamily ] ;
+
+ sh:property [ sh:path e:mmModelIdentifier ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+ sh:property [ sh:path e:ramseyHousehold ; sh:minCount 1 ; sh:class e:RamseyHouseholdProblem ] ;
+
+ sh:property [ sh:path e:ramseyFirm ; sh:minCount 1 ; sh:class e:RamseyFirmProblem ] ;
+
+ sh:property [ sh:path e:ramseyEuler ; sh:minCount 1 ; sh:class e:RamseyEulerCondition ] ;
+
+ sh:property [ sh:path e:ramseyEquation ; sh:minCount 1 ; sh:class e:RamseyDynamicEquation ] ;
+
+ sh:property [ sh:path e:ramseyBoundary ; sh:minCount 1 ; sh:class e:RamseyTransversalityCondition ] ;
+
+ sh:property [ sh:path e:ramseyFeasibility ; sh:minCount 1 ; sh:class e:RamseyFeasibilityConstraint ] .
+
+
+
+e:RCKRamseyHouseholdProblemShape a sh:NodeShape ; sh:targetClass e:RamseyHouseholdProblem ;
+
+ sh:property [ sh:path e:ramseyModelOfHousehold ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyHouseholdObjective ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+ sh:property [ sh:path e:ramseyPreference ; sh:minCount 1 ; sh:class e:RamseyPreferenceSpecification ] .
+
+
+
+e:RCKRamseyFirmProblemShape a sh:NodeShape ; sh:targetClass e:RamseyFirmProblem ;
+
+ sh:property [ sh:path e:ramseyModelOfFirm ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyFirmObjective ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyPreferenceSpecificationShape a sh:NodeShape ; sh:targetClass e:RamseyPreferenceSpecification ;
+
+ sh:property [ sh:path e:ramseyPreferenceText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyEulerConditionShape a sh:NodeShape ; sh:targetClass e:RamseyEulerCondition ;
+
+ sh:property [ sh:path e:ramseyModelOfEuler ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyEulerText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyDynamicEquationShape a sh:NodeShape ; sh:targetClass e:RamseyDynamicEquation ;
+
+ sh:property [ sh:path e:ramseyModelOfEquation ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyEquationText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyTransversalityConditionShape a sh:NodeShape ; sh:targetClass e:RamseyTransversalityCondition ;
+
+ sh:property [ sh:path e:ramseyModelOfBoundary ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyBoundaryText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyFeasibilityConstraintShape a sh:NodeShape ; sh:targetClass e:RamseyFeasibilityConstraint ;
+
+ sh:property [ sh:path e:ramseyModelOfFeasibility ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyFeasibilityText ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyParameterShape a sh:NodeShape ; sh:targetClass e:RamseyParameter ;
+
+ sh:property [ sh:path e:ramseyModelOfParameter ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyParameterName ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyBalancedGrowthCandidateShape a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ;
+
+ sh:property [ sh:path e:mmCandidateModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+
+ sh:property [ sh:path e:ramseyCandidateModel ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyOptimalityAssessmentShape a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ;
+
+ sh:property [ sh:path e:ramseyOptimalityModel ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyOptimalityEuler ; sh:minCount 1 ; sh:class e:RamseyEulerCondition ] ;
+
+ sh:property [ sh:path e:ramseyOptimalityBoundary ; sh:minCount 1 ; sh:class e:RamseyTransversalityCondition ] ;
+
+ sh:property [ sh:path e:ramseyOptimalityFeasibility ; sh:minCount 1 ; sh:class e:RamseyFeasibilityConstraint ] ;
+
+ sh:property [ sh:path e:ramseyOptimalityStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+ sh:property [ sh:path e:ramseyOptimalityLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:RamseyComparativeStaticClaim ;
+
+ sh:property [ sh:path e:mmClaimModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+
+ sh:property [ sh:path e:mmClaimSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+
+ sh:property [ sh:path e:mmClaimPremise ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
+
+ sh:property [ sh:path e:mmClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+ sh:property [ sh:path e:ramseyClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ;
+
+ sh:property [ sh:path e:ramseyTransferClaim ; sh:minCount 1 ; sh:class e:RamseyComparativeStaticClaim ] ;
+
+ sh:property [ sh:path e:ramseyTransferContext ; sh:minCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+
+ sh:property [ sh:path e:ramseyTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+
+ sh:property [ sh:path e:ramseyTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseySolowComparisonShape a sh:NodeShape ; sh:targetClass e:RamseySolowComparison ;
+
+ sh:property [ sh:path e:ramseyComparisonRamsey ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
+
+ sh:property [ sh:path e:ramseyComparisonSolow ; sh:minCount 1 ; sh:class e:SolowSwanModel ] ;
+
+ sh:property [ sh:path e:ramseyComparisonScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
+
+
+
+e:RCKRamseyOptimalityAssessmentEnum a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:property [ sh:path e:ramseyOptimalityStatus ; sh:in ( "unresolved"^^xsd:string "necessary-conditions-checked"^^xsd:string "fully-reviewed"^^xsd:string ) ] .
+
+e:RCKRamseyEmpiricalTransferAssessmentEnum a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:property [ sh:path e:ramseyTransferStatus ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] .
+
+e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ; sh:property [ sh:path e:ramseyCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
+
+e:RCKModelLinks a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ; sh:sparql [ sh:message "A model component must point back to its own Ramsey specification." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:ramseyHousehold ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfHousehold $this } } UNION { $this e:ramseyFirm ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFirm $this } } UNION { $this e:ramseyEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler $this } } UNION { $this e:ramseyBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary $this } } UNION { $this e:ramseyEquation ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEquation $this } } UNION { $this e:ramseyFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility $this } } }""" ] .
+
+e:RCKClaimModelScope a sh:NodeShape ; sh:targetClass e:RamseyComparativeStaticClaim ; sh:sparql [ sh:message "A theoretical claim must use assumptions belonging to its own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimModel ?m ; e:mmClaimPremise ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel ?m } }""" ] .
+
+e:RCKOptimalityScope a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "Optimality cannot use first-order, feasibility or boundary conditions from a different model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m . { $this e:ramseyOptimalityEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler ?m } } UNION { $this e:ramseyOptimalityBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary ?m } } UNION { $this e:ramseyOptimalityFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility ?m } } }""" ] .
+
+e:RCKNoAutomaticOptimality a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "A fully reviewed optimum needs an independently recorded derivation assessment; Euler conditions alone are insufficient." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyOptimalityStatus "fully-reviewed"^^xsd:string . FILTER NOT EXISTS { $this e:ramseyOptimalityDerivation ?review } }""" ] .
+
+e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "Supported empirical transfer requires evidence and an explicit guardian warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyTransferStatus "supported"^^xsd:string . FILTER (NOT EXISTS { $this e:ramseyTransferEvidence ?ev } || NOT EXISTS { $this e:ramseyTransferWarrant ?w }) }""" ] .
+
+e:RCKWarrantLinks a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "A transfer warrant must explicitly cite the precise Ramsey theoretical claim as a premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyTransferClaim ?claim ; e:ramseyTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
+
+
+e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "An optimality derivation must refer to a theoretical claim scoped to the same Ramsey model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m ; e:ramseyOptimalityDerivation ?d . FILTER NOT EXISTS { ?d e:mmDerivationClaim ?c . ?c e:mmClaimModel ?m } }""" ] .

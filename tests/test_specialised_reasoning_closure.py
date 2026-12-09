@@ -23,9 +23,9 @@ def inventory():
 
 def test_complete_local_owl_import_closure():
     modules,edges=inventory()
-    assert len(modules)==35
+    assert len(modules)==36
     assert all(x in modules for es in edges.values() for x in es)
-    root='https://w3id.org/effo/ontology/domains/solow-swan-growth'
+    root='https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth'
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning']==PROFILE
     leaves=set(modules)-set.union(set(),*edges.values())
     assert leaves=={root}
@@ -54,11 +54,11 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
 
     The original epistemic extension references these three ranges without
     importing their declaration module directly. They are all declared in the
-    complete, checked 35-ontology union, so combined reasoning must not drop
+    complete, checked 36-ontology union, so combined reasoning must not drop
     the context module or replace this check with a profile-violation waiver.
     """
     modules, edges = inventory()
-    root = 'https://w3id.org/effo/ontology/domains/solow-swan-growth'
+    root = 'https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth'
     closure = set()
     todo = [root]
     while todo:
