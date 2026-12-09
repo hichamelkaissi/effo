@@ -1,5 +1,6 @@
 """ADR-04 temporal comparison prototype. No truth assertion or graph mutation."""
 from dataclasses import dataclass
+from collections import deque
 from datetime import date
 from fractions import Fraction
 import re
@@ -118,9 +119,10 @@ def cutoff(extent, query, domain):
     t=value(query,domain)
     try: bounds=extent.bounds()
     except TemporalError: return 'Invalid'
-    if bounds is None or extent.domain!=domain: return 'Indeterminate'
+    if bounds is None: return 'Indeterminate'
     a,b=bounds
     if b is not None: return 'Invalid'
+    if extent.domain!=domain: return 'Indeterminate'
     if a.unknown: return 'Indeterminate'
     if a.hi<=t: return 'DefiniteAvailable'
     if a.lo>t: return 'DefiniteUnavailable'
@@ -197,6 +199,13 @@ def validate_temporal_graph(g):
         _availability_record(g,r,require_evidence=True)
     for owner in g.subjects(E.hasAvailability,None):
         if not _iri(owner) or (owner,RDF.type,E.SourceVersion) not in g: raise TemporalError('Invalid availability source')
+    revision_nodes=set(g.subjects(E.supersedes,None))|set(g.objects(None,E.supersedes))|set(g.subjects(E.revisionActivity,None))
+    _revision_order(g,revision_nodes)
+    activities=set(g.subjects(RDF.type,E.RevisionActivity))|set(g.subjects(E.revisionEffectiveTime,None))|set(g.objects(None,E.revisionActivity))
+    for act in activities:
+        _revision_effective(g,act)
+    for r in g.subjects(E.recordingTime,None):
+        _cutoff_extent(g,_one(g,r,E.recordingTime))
     return nodes
 
 def _availability_record(g,r,require_evidence=False):
@@ -224,40 +233,73 @@ def availability(g,source,audience,query,domain):
         if s in statuses: return s
     return 'DefiniteUnavailable' if statuses else 'Indeterminate'
 
+def _cutoff_extent(g,n):
+    ext=read_extent(g,n)
+    if ext.state=='Specified' and ext.kind!='Instant':
+        raise TemporalError('Cutoff role requires an instant')
+    return ext
+
+
+def _revision_effective(g,act):
+    if not _iri(act) or (act,RDF.type,E.RevisionActivity) not in g:
+        raise TemporalError('Invalid revision activity')
+    eff=_one(g,act,E.revisionEffectiveTime,False)
+    return _cutoff_extent(g,eff) if eff is not None else None
+
+
+def _revision_order(g,records):
+    """Check explicit family closure and produce parent-first order without recursion."""
+    parents={}; children={r:set() for r in records}
+    for r in records:
+        if not _iri(r) or (r,RDF.type,E.AssertionRecord) not in g:
+            raise TemporalError('Not an assertion record')
+        parents[r]=set(g.objects(r,E.supersedes))
+        if not parents[r]<=records: raise TemporalError('Incomplete correction family')
+        act=_one(g,r,E.revisionActivity,False)
+        if act is not None: _revision_effective(g,act)
+        for p in parents[r]: children[p].add(r)
+    pending={r:len(ps) for r,ps in parents.items()}
+    queue=deque(r for r,n in pending.items() if not n); order=[]
+    while queue:
+        r=queue.popleft(); order.append(r)
+        for c in children[r]:
+            pending[c]-=1
+            if not pending[c]: queue.append(c)
+    if len(order)!=len(records): raise TemporalError('Cyclic revisions')
+    return parents,order
+
+
 def local_snapshot(g, records, recorded_cutoff, effective_cutoff, domain, audience=None):
     """Conservative local snapshot; ambiguous corrections retained as uncertain.
     Input is an explicitly selected correction family, not the entire KG.
     """
     # Validate both query values even for an empty family.
     value(recorded_cutoff,domain); value(effective_cutoff,domain)
-    records=set(records); parents={}; status={}; uncertain=set(); eligible=set()
-    for r in records:
-        if not _iri(r) or (r,RDF.type,E.AssertionRecord) not in g: raise TemporalError('Not an assertion record')
-        parents[r]=set(g.objects(r,E.supersedes))
-        if not parents[r]<=records: raise TemporalError('Incomplete correction family')
+    if audience is not None and not _iri(audience): raise TemporalError('Invalid audience IRI')
+    records=set(records); parents,order=_revision_order(g,records)
+    status={}; uncertain=set(); eligible=set()
+    for r in order:
         t=_one(g,r,E.recordingTime,False)
         if audience is None:
-            status[r]=cutoff(read_extent(g,t),recorded_cutoff,domain) if t is not None else 'Indeterminate'
+            status[r]=cutoff(_cutoff_extent(g,t),recorded_cutoff,domain) if t is not None else 'Indeterminate'
         else:
             sources={s for prov in g.objects(r,E.hasProvenance) for s in g.objects(prov,E.sourceVersion)}
             states=[availability(g,s,audience,recorded_cutoff,domain) for s in sources]
             status[r]=next((x for x in ('Invalid','DefiniteAvailable','PossibleAvailable','Indeterminate') if x in states),'DefiniteUnavailable' if states else 'Indeterminate')
         if parents[r]:
             act=_one(g,r,E.revisionActivity,False)
-            if act is not None and (act,RDF.type,E.RevisionActivity) not in g: raise TemporalError('Invalid revision activity')
-            eff=_one(g,act,E.revisionEffectiveTime,False) if act is not None else None
-            s=cutoff(read_extent(g,eff),effective_cutoff,domain) if eff is not None else 'Indeterminate'
+            eff=_revision_effective(g,act) if act is not None else None
+            s=cutoff(eff,effective_cutoff,domain) if eff is not None else 'Indeterminate'
             if 'Invalid' in (s,status[r]): raise TemporalError('Invalid revision cutoff')
             if 'DefiniteUnavailable' in (s,status[r]): status[r]='DefiniteUnavailable'
             elif s!='DefiniteAvailable' or status[r]!='DefiniteAvailable': status[r]='Indeterminate'
         if status[r]=='Invalid': raise TemporalError('Invalid recording cutoff')
-    def ancestors(r,path):
-        if r in path: raise TemporalError('Cyclic revisions')
-        return parents[r].union(*(ancestors(p,path|{r}) for p in parents[r]))
-    lineage={r:ancestors(r,set()) for r in records}
-    for r,s in status.items():
+    lineage={}
+    for r in order:
+        lineage[r]=parents[r].union(*(lineage[p] for p in parents[r]))
+        s=status[r]
         if s=='DefiniteAvailable':
-            if all(status[p]=='DefiniteAvailable' for p in lineage[r]): eligible.add(r)
+            if parents[r]<=eligible: eligible.add(r)
             else: uncertain.add(r)
         elif s!='DefiniteUnavailable': uncertain.add(r)
     removed=set().union(*(lineage[r] for r in eligible))
