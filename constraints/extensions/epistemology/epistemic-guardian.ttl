@@ -101,16 +101,17 @@ e:GuardianCurrentDispositionSupport a sh:NodeShape ; sh:targetClass e:GuardianEp
      $this e:guardianDispositionWarrant ?w .
      ?w e:guardianWarrantConclusion ?claim ; e:guardianWarrantContext ?ctx ;
         e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:guardianWarrantEvidence ?ev .
-     ?ev a e:EvidenceItem .
+     ?ev a e:EvidenceItem ; e:evidenceSource ?evSource .
+     FILTER(isIRI(?evSource) || isBlank(?evSource))
      FILTER(isIRI(?ev) || isBlank(?ev))
    }
  }""" ] .
 
 # A textual placeholder is not an evidence item, even if a supporting status is claimed.
 e:GuardianSupportedWarrantEvidenceType a sh:NodeShape ; sh:targetClass e:GuardianInferenceWarrant ; sh:sparql [
- sh:message "Supporting inferential warrants require an identifiable EvidenceItem node, not a literal placeholder." ;
+ sh:message "Supporting inferential warrants require an identifiable EvidenceItem with source-version provenance, not a literal placeholder." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
    $this e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> .
-   FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?ev . ?ev a e:EvidenceItem . FILTER(isIRI(?ev) || isBlank(?ev)) }
+   FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?ev . ?ev a e:EvidenceItem ; e:evidenceSource ?evSource . FILTER(isIRI(?evSource) || isBlank(?evSource)) FILTER(isIRI(?ev) || isBlank(?ev)) }
  }""" ] .

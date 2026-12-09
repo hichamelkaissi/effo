@@ -8,7 +8,7 @@ e:DiamondModelShape a sh:NodeShape ; sh:targetClass e:DiamondOverlappingGenerati
  sh:property [ sh:path e:diaBudget ; sh:minCount 1 ; sh:class e:DiamondBudgetConstraint ] ;
  sh:property [ sh:path e:diaEuler ; sh:minCount 1 ; sh:class e:DiamondEulerCondition ] ;
  sh:property [ sh:path e:diaCapital ; sh:minCount 1 ; sh:class e:DiamondCapitalLaw ] ;
- sh:sparql [ sh:message "Diamond household equations must reference their own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this ?p ?v . VALUES (?p ?inverse) { (e:diaCohort e:diaCohortModel) (e:diaHousehold e:diaHouseholdModel) (e:diaBudget e:diaBudgetModel) (e:diaEuler e:diaEulerModel) (e:diaCapital e:diaCapitalModel) } FILTER NOT EXISTS { ?v ?inverse $this } }""" ] .
+ sh:sparql [ sh:message "Diamond household equations must reference their own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:diaCohort ?component . FILTER NOT EXISTS { ?component e:diaCohortModel $this } } UNION { $this e:diaHousehold ?component . FILTER NOT EXISTS { ?component e:diaHouseholdModel $this } } UNION { $this e:diaBudget ?component . FILTER NOT EXISTS { ?component e:diaBudgetModel $this } } UNION { $this e:diaEuler ?component . FILTER NOT EXISTS { ?component e:diaEulerModel $this } } UNION { $this e:diaCapital ?component . FILTER NOT EXISTS { ?component e:diaCapitalModel $this } } }""" ] .
 e:DiamondCohortShape a sh:NodeShape ; sh:targetClass e:DiamondCohortSpecification ;
  sh:property [ sh:path e:diaCohortModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
  sh:property [ sh:path e:diaCohortTiming ; sh:minCount 1 ; sh:datatype xsd:string ] .

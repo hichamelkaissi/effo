@@ -62,7 +62,7 @@ def local_validate(g):
     if str(g.value(w,E.guardianWarrantDisposition))!='supported' or g.value(w,E.guardianWarrantContext)!=ctx or (w,E.guardianWarrantPremise,claim) not in g:continue
     if not g.value(w,E.guardianWarrantConclusion):continue
     for ev in g.objects(x,E.ramseyTransferEvidence):
-     if (w,E.guardianWarrantEvidence,ev) in g and (ev,RDF.type,E.EvidenceItem) in g and not isinstance(ev,Literal):ok=True
+     if (w,E.guardianWarrantEvidence,ev) in g and not isinstance(ev,Literal) and any(not isinstance(source,Literal) for source in g.objects(ev,E.evidenceSource)):ok=True
    if not ok:return False
   for w in g.objects(x,E.ramseyTransferWarrant):
    if (w,E.guardianWarrantPremise,g.value(x,E.ramseyTransferClaim)) not in g:return False

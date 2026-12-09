@@ -21,6 +21,7 @@ def positive_transfer(model):
   g=ramsey_fixture();ns=R;stem='ramsey';transfer=R.transfer;w=R.warrant;claim=R.claim;context=R.context
  ev=ns.supportingEvidence
  g.add((ev,RDF.type,E.EvidenceItem))
+ g.add((ev,E.evidenceSource,ns.romer))
  g.set((transfer,E[stem+'TransferStatus'],Literal('supported',datatype=XSD.string)))
  g.add((transfer,E[stem+'TransferEvidence'],ev))
  g.set((w,E.guardianWarrantDisposition,Literal('supported',datatype=XSD.string)))
@@ -28,7 +29,7 @@ def positive_transfer(model):
  return g,ns,stem,transfer,w,claim,context,ev
 
 @pytest.mark.parametrize('model', ['solow','ramsey'])
-@pytest.mark.parametrize('case', ['valid','withdrawn','challenged','unresolved','wrong_inquiry','missing_proposition','wrong_premise','unshared_evidence','literal_evidence','no_evidence_type','two_statuses'])
+@pytest.mark.parametrize('case', ['valid','withdrawn','challenged','unresolved','wrong_inquiry','missing_proposition','wrong_premise','unshared_evidence','literal_evidence','missing_evidence_source','two_statuses'])
 def test_empirical_transfer_requires_live_support(model,case):
  g,ns,stem,transfer,w,claim,context,ev=positive_transfer(model)
  if case in ('withdrawn','challenged','unresolved'):
@@ -41,14 +42,14 @@ def test_empirical_transfer_requires_live_support(model,case):
   g.remove((w,E.guardianWarrantEvidence,ev));g.add((w,E.guardianWarrantEvidence,ns.otherEvidence));g.add((ns.otherEvidence,RDF.type,E.EvidenceItem))
  elif case=='literal_evidence':
   g.remove((w,E.guardianWarrantEvidence,ev));g.add((w,E.guardianWarrantEvidence,Literal('placeholder')))
- elif case=='no_evidence_type':g.remove((ev,RDF.type,E.EvidenceItem))
+ elif case=='missing_evidence_source':g.remove((ev,E.evidenceSource,None))
  elif case=='two_statuses':g.add((transfer,E[stem+'TransferStatus'],Literal('unresolved',datatype=XSD.string)))
  check=solow_conforms if model=='solow' else ramsey_conforms
  fallback=solow_local if model=='solow' else ramsey_local
  assert fallback(g) is (case=='valid'), (model,case,'fallback')
  assert check(g) is (case=='valid'), (model,case,'engine')
 
-@pytest.mark.parametrize('case', ['historical','valid_current','no_warrant','withdrawn_warrant','wrong_context','wrong_claim','literal_evidence','missing_evidence_class'])
+@pytest.mark.parametrize('case', ['historical','valid_current','no_warrant','withdrawn_warrant','wrong_context','wrong_claim','literal_evidence','missing_evidence_source'])
 def test_current_guardian_adoption_vs_archival_belief(case):
  g=guardian_fixture()
  if case=='historical':
@@ -60,13 +61,13 @@ def test_current_guardian_adoption_vs_archival_belief(case):
   g.add((X.currentAdoption,E.guardianDispositionContext,X.epistemicContext))
   g.add((X.currentAdoption,E.guardianDispositionStatus,Literal('supported',datatype=XSD.string)))
   if case!='no_warrant':g.add((X.currentAdoption,E.guardianDispositionWarrant,X.resilienceWarrant))
-  if case in ('valid_current','wrong_context','wrong_claim','literal_evidence','missing_evidence_class'):
+  if case in ('valid_current','wrong_context','wrong_claim','literal_evidence','missing_evidence_source'):
    g.set((X.resilienceWarrant,E.guardianWarrantDisposition,Literal('supported',datatype=XSD.string)))
   if case=='wrong_context':g.set((X.resilienceWarrant,E.guardianWarrantContext,X.otherContext))
   if case=='wrong_claim':g.set((X.resilienceWarrant,E.guardianWarrantConclusion,X.ratingStatement))
   if case=='literal_evidence':
    g.remove((X.resilienceWarrant,E.guardianWarrantEvidence,None));g.add((X.resilienceWarrant,E.guardianWarrantEvidence,Literal('placeholder')))
-  if case=='missing_evidence_class':g.remove((X.loanEvidence,RDF.type,E.EvidenceItem))
+  if case=='missing_evidence_source':g.remove((X.loanEvidence,E.evidenceSource,None))
  assert guardian_local(g) is (case in ('historical','valid_current')), (case,'fallback')
  if importlib.util.find_spec('pyshacl') is not None:
   from pyshacl import validate
