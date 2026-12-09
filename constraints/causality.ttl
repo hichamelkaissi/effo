@@ -4,3 +4,13 @@
 e:CausalGraphShape a sh:NodeShape ; sh:targetClass e:CausalGraph ; sh:nodeKind sh:IRI ; sh:property [ sh:path e:graphVariable ; sh:minCount 1 ; sh:class e:MathematicalSymbol ] ; sh:property [ sh:path e:graphProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:AcyclicGraphProfile e:FeedbackGraphProfile) ] ; sh:property [ sh:path e:graphEdge ; sh:class e:CausalEdge ] .
 e:CausalEdgeShape a sh:NodeShape ; sh:targetClass e:CausalEdge ; sh:property [ sh:path e:edgeCause ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] ; sh:property [ sh:path e:edgeEffect ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] .
 e:CausalQueryShape a sh:NodeShape ; sh:targetClass e:CausalQuery ; sh:property [ sh:path e:queryGraph ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:CausalGraph ] ; sh:property [ sh:path e:queryMode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ObservationalQuery e:InterventionalQuery e:CounterfactualQuery) ] ; sh:property [ sh:path e:queryOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] .
+
+# For the complete causal-record validation profile, not arbitrary fragments.
+e:CausalEdgeShape sh:targetSubjectsOf e:edgeCause, e:edgeEffect ; sh:targetObjectsOf e:graphEdge ; sh:class e:CausalEdge ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path [ sh:inversePath e:graphEdge ] ; sh:minCount 1 ; sh:class e:CausalGraph ] .
+e:AnchoredAssignmentShape a sh:NodeShape ; sh:targetClass e:InterventionAssignment ;
+ sh:targetSubjectsOf e:assignmentVariable, e:assignmentNumber ; sh:targetObjectsOf e:queryObservation, e:queryIntervention ;
+ sh:class e:InterventionAssignment ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:assignmentVariable ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ] ;
+ sh:property [ sh:path e:assignmentNumber ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path [ sh:alternativePath ( [ sh:inversePath e:queryObservation ] [ sh:inversePath e:queryIntervention ] ) ] ; sh:minCount 1 ; sh:class e:CausalQuery ] .

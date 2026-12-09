@@ -20,3 +20,17 @@ e:AssessmentShape a sh:NodeShape ; sh:targetClass e:EvidenceAssessment ; sh:targ
  sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ;
  sh:property [ sh:path e:assessmentKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ExtractionConfidence e:SourceReliability e:StatisticalUncertainty e:ModelUncertainty e:EpistemicEvaluation) ] ;
  sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .
+
+# A provisional record may omit fields, but supplied fields must be valid.
+# Target by properties as well as type to prevent missing-type bypasses.
+e:ExplicitAssertionFieldsShape a sh:NodeShape ;
+ sh:targetClass e:AssertionRecord ;
+ sh:targetSubjectsOf e:assertsContent, e:stance, e:reviewStatus, e:sourceProfile, e:hasProvenance, e:recordingTime ;
+ sh:class e:AssertionRecord ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:assertsContent ; sh:maxCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:stance ; sh:maxCount 1 ; sh:in (e:Affirmed e:Denied e:Reported e:Questioned) ] ;
+ sh:property [ sh:path e:reviewStatus ; sh:maxCount 1 ; sh:in (e:Approved e:Candidate) ] ;
+ sh:property [ sh:path e:sourceProfile ; sh:maxCount 1 ; sh:in (e:CorpusDerived e:Derived e:Direct) ] ;
+ sh:property [ sh:path e:hasProvenance ; sh:class e:ProvenanceRecord ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:recordingTime ; sh:maxCount 1 ; sh:class e:TemporalContext ; sh:nodeKind sh:IRI ] .
+e:AssessmentShape sh:targetSubjectsOf e:assessmentKind, e:assessor, e:assessmentMethod, e:assessmentConclusion, e:hasEvidence, e:assessmentValue, e:assessmentScale ; sh:class e:EvidenceAssessment .

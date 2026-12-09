@@ -36,6 +36,10 @@ def validate(g):
     Legacy candidate/temporal-only fixtures are not a complete assertion profile.
     All Approved assertions are checked; unknown/missing source profile blocks approval.
     """
+    def records(c,*fields):
+        nodes=set(g.subjects(RDF.type,c))
+        for field in fields: nodes.update(g.subjects(field,None))
+        return nodes
     def refs(n,p,c,minimum=0):
         xs=list(g.objects(n,p)); require(len(xs)>=minimum,f'{n}: missing {p}')
         for x in xs: typed(g,x,c)
@@ -66,21 +70,27 @@ def validate(g):
             typed(g,d,E.DerivationActivity); method(g,one(g,d,E.activityMethod)); refs(d,E.inputAssertion,E.AssertionRecord,1)
         return list(g.objects(d,E.inputAssertion)) if d is not None else []
     edges={}
-    assertions=set(g.subjects(RDF.type,E.AssertionRecord))|set(g.subjects(E.sourceProfile,None))|set(g.subjects(E.hasProvenance,None))|set(g.subjects(E.reviewStatus,E.Approved))
+    assertions=records(E.AssertionRecord,E.sourceProfile,E.hasProvenance,E.reviewStatus,E.assertsContent,E.stance,E.recordingTime)
     for a in assertions:
         typed(g,a,E.AssertionRecord)
         status=one(g,a,E.reviewStatus,False); profile=one(g,a,E.sourceProfile,False)
         if status is not None: require(status in (E.Approved,E.Candidate),'Invalid review status')
         if profile is not None: require(profile in (E.CorpusDerived,E.Derived,E.Direct),'Invalid source profile')
         approved=status==E.Approved
+        # Missing fields are allowed on provisional records; malformed supplied fields are not.
+        stance=one(g,a,E.stance,approved)
+        if stance is not None: require(stance in (E.Affirmed,E.Denied,E.Reported,E.Questioned),'Invalid stance')
+        content=one(g,a,E.assertsContent,approved)
+        if content is not None: typed(g,content,E.Proposition)
+        time=one(g,a,E.recordingTime,approved)
+        t=read_extent(g,time) if time is not None else None
         if approved:
             require(profile is not None,'Approved assertion requires source profile')
-            p=typed(g,one(g,a,E.assertsContent),E.Proposition)
+            p=content
             expr=one(g,p,E.hasExpression); require(_iri(expr) and any((expr,RDF.type,k) in g for k in (E.Expression,E.AtomicContent,E.CompoundExpression,E.NotExpression,E.AndExpression,E.OrExpression,E.ImpliesExpression)), 'Missing explicitly typed expression')
             read_extent(g,one(g,p,E.hasValidity)); scope=typed(g,one(g,p,E.hasApplicability),E.ApplicabilityContext)
             require(one(g,scope,E.qualificationState) in (E.Specified,E.Unknown,E.NotApplicable),'Invalid applicability qualification state')
-            require(one(g,a,E.stance) in (E.Affirmed,E.Denied,E.Reported,E.Questioned),'Invalid stance')
-            t=read_extent(g,one(g,a,E.recordingTime)); require(t.state=='Specified' and t.kind=='Instant' and t.start.mode=='Exact','Approval requires exact recording time')
+            require(t.state=='Specified' and t.kind=='Instant' and t.start.mode=='Exact','Approval requires exact recording time')
         ps=refs(a,E.hasProvenance,E.ProvenanceRecord,int(approved)); edges[a]=set()
         for n in ps: edges[a].update(provenance(n,profile,approved))
     # Detect cycles in supplied derivation lineage, not disagreements between claims.
@@ -92,13 +102,29 @@ def validate(g):
         for b in edges.get(a,()): visit(b)
         active.remove(a); done.add(a)
     for a in edges: visit(a)
-    for n in set(g.subjects(RDF.type,E.ProvenanceRecord))|set(g.subjects(E.sourceVersion,None))|set(g.subjects(E.derivationActivity,None))|set(g.subjects(E.extractionActivity,None)):
+    for n in records(E.ProvenanceRecord,E.sourceVersion,E.sourceLocator,E.originalAct,E.derivationActivity,E.extractionActivity):
         provenance(n,None,False)
-    for s in g.subjects(RDF.type,E.SourceVersion): source(s)
-    for r in set(g.subjects(RDF.type,E.ScientificRoleAssignment))|set(g.subjects(E.roleContent,None)):
+    for s in records(E.SourceVersion,E.sourceWork,E.sourceIdentifier,E.hasContributor): source(s)
+    for c in records(E.ContributorAssignment,E.contributor,E.contributorRole):
+        typed(g,c,E.ContributorAssignment)
+        require(_iri(one(g,c,E.contributor)) and _iri(one(g,c,E.contributorRole)), 'Invalid contributor assignment')
+    for a in records(E.AssertionAct,E.assertingAgent):
+        typed(g,a,E.AssertionAct); require(_iri(one(g,a,E.assertingAgent)), 'Missing original asserting agent')
+    for d in records(E.DerivationActivity,E.inputAssertion):
+        typed(g,d,E.DerivationActivity); method(g,one(g,d,E.activityMethod)); refs(d,E.inputAssertion,E.AssertionRecord,1)
+    for x in records(E.ExtractionActivity):
+        typed(g,x,E.ExtractionActivity); method(g,one(g,x,E.activityMethod))
+    for m in records(E.AssessmentMethod,E.methodVersion): method(g,m)
+    for ev in records(E.EvidenceItem,E.evidenceSource):
+        typed(g,ev,E.EvidenceItem); source(one(g,ev,E.evidenceSource))
+    for sc in records(E.AssessmentScale,E.scaleMinimum,E.scaleMaximum,E.scaleUnit):
+        typed(g,sc,E.AssessmentScale)
+        require(number(one(g,sc,E.scaleMinimum))<number(one(g,sc,E.scaleMaximum)),'Invalid scale bounds')
+        require(_iri(one(g,sc,E.scaleUnit)),'Missing scale unit')
+    for r in records(E.ScientificRoleAssignment,E.roleContent,E.scientificRole,E.roleContext):
         typed(g,r,E.ScientificRoleAssignment); typed(g,one(g,r,E.roleContent),E.Proposition)
         require(_iri(one(g,r,E.scientificRole)) and _iri(one(g,r,E.roleContext)),'Invalid role assignment')
-    assessments=set(g.subjects(RDF.type,E.EvidenceAssessment))|set(g.subjects(E.assessmentTarget,None))
+    assessments=records(E.EvidenceAssessment,E.assessmentTarget,E.assessmentKind,E.assessor,E.assessmentMethod,E.assessmentConclusion,E.hasEvidence,E.assessmentValue,E.assessmentScale)
     kinds={E.ExtractionConfidence:E.ExtractionActivity,E.SourceReliability:E.SourceVersion,E.StatisticalUncertainty:E.Proposition,E.ModelUncertainty:E.Proposition,E.EpistemicEvaluation:E.Proposition}
     for a in assessments:
         typed(g,a,E.EvidenceAssessment); k=one(g,a,E.assessmentKind); require(k in kinds,'Unknown assessment kind')

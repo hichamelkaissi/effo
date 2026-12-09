@@ -65,4 +65,19 @@ def validate(g):
         for n in sorted(nodes,key=str):
             try: fn(g,n)
             except ValueError as exc: errors.append(f'{n}: {exc}')
+    # The complete causal-record profile requires edges and assignments to
+    # be anchored in at least one graph or query. Sharing is permitted.
+    for t,fields,owners in [
+        (E.CausalEdge,(E.edgeCause,E.edgeEffect),(E.graphEdge,)),
+        (E.InterventionAssignment,(E.assignmentVariable,E.assignmentNumber),(E.queryObservation,E.queryIntervention))
+    ]:
+        nodes=set(g.subjects(RDF.type,t))
+        for field in fields: nodes.update(g.subjects(field,None))
+        for owner in owners: nodes.update(g.objects(None,owner))
+        for n in sorted(nodes,key=str):
+            try:
+                typed(g,n,t)
+                if not any(list(g.subjects(owner,n)) for owner in owners):
+                    raise ValueError('orphan causal record')
+            except ValueError as exc: errors.append(f'{n}: {exc}')
     return errors
