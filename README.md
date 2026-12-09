@@ -1,4 +1,4 @@
-[![EFFO](https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW-FILE.yml/badge.svg)](https://github.com/OWNER/REPOSITORY/actions/workflows/WORKFLOW-FILE.yml)
+[![Foundation validation](https://github.com/hichamelkaissi/effo/actions/workflows/foundation-validation.yml/badge.svg)](https://github.com/hichamelkaissi/effo/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 <p align="center">
