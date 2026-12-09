@@ -1,0 +1,120 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/ge/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Constructed models only: no empirical facts or theorem proofs.
+f:model a e:ModelSpecification .
+f:countermodel a e:ModelSpecification .
+f:commoditySet a e:MathematicalSet .
+f:budgetSet a e:MathematicalSet .
+f:person a e:Agent .
+f:priceMapping a e:MathematicalFunction .
+f:excessMapping a e:MathematicalFunction .
+f:source a e:SourceVersion .
+f:formula a e:MathematicalNotation ; e:notationText "p dot z(p) = 0"^^xsd:string ; e:notationFormat "latex"^^xsd:string .
+f:economyClaim a e:Proposition .
+f:endowmentClaim a e:Proposition .
+f:preferenceClaim a e:Proposition .
+f:allocationClaim a e:Proposition .
+f:candidateClaim a e:Proposition .
+f:feasibilityClaim a e:Proposition .
+f:conditionClaim a e:Proposition .
+f:existenceClaim a e:Proposition .
+f:efficiencyClaim a e:Proposition .
+f:welfareClaim a e:Proposition .
+f:premiseContinuity a e:Proposition .
+f:premiseConvexity a e:Proposition .
+f:premiseLocalNonsatiation a e:Proposition .
+f:premisePriceTaking a e:Proposition .
+f:premiseNoExternalities a e:Proposition .
+f:coreClaim a e:Proposition .
+f:otherClaim a e:Proposition .
+f:commodities a e:CommoditySpaceSpecification ;
+ e:geCommodityModel f:model ;
+ e:geCommoditySet f:commoditySet .
+f:endowments a e:EndowmentProfileSpecification ;
+ e:geEndowmentModel f:model ;
+ e:geEndowmentClaim f:endowmentClaim .
+f:participant a e:EconomyAgentSpecification ;
+ e:geAgentModel f:model ;
+ e:geAgentIdentity f:person ;
+ e:geAgentPreferenceClaim f:preferenceClaim .
+f:economy a e:ExchangeEconomySpecification ;
+ e:geEconomyModel f:model ;
+ e:geEconomyCommoditySpace f:commodities ;
+ e:geEconomyEndowments f:endowments ;
+ e:geEconomyParticipants f:participant ;
+ e:geEconomyClaim f:economyClaim .
+f:prices a e:PriceSystemSpecification ;
+ e:gePriceModel f:model ;
+ e:gePriceMapping f:priceMapping .
+f:allocation a e:AllocationSpecification ;
+ e:geAllocationModel f:model ;
+ e:geAllocationClaim f:allocationClaim .
+f:feasibility a e:FeasibilityAssessmentSpecification ;
+ e:geFeasibilityModel f:model ;
+ e:geFeasibilityAllocation f:allocation ;
+ e:geFeasibilityClaim f:feasibilityClaim .
+f:budget a e:BudgetSetSpecification ;
+ e:geBudgetModel f:model ;
+ e:geBudgetPrices f:prices ;
+ e:geBudgetSet f:budgetSet .
+f:excessDemand a e:ExcessDemandSpecification ;
+ e:geExcessDemandModel f:model ;
+ e:geExcessDemandMapping f:excessMapping .
+f:candidate a e:WalrasianEquilibriumCandidate ;
+ e:geCandidateModel f:model ;
+ e:geCandidateEconomy f:economy ;
+ e:geCandidatePrices f:prices ;
+ e:geCandidateAllocation f:allocation ;
+ e:geCandidateClaim f:candidateClaim .
+f:condition a e:EquilibriumConditionAssessment ;
+ e:geConditionModel f:model ;
+ e:geConditionCandidate f:candidate ;
+ e:geConditionClaim f:conditionClaim ;
+ e:geConditionSource f:source .
+f:existence a e:EquilibriumExistenceClaim ;
+ e:geExistenceModel f:model ;
+ e:geExistenceClaim f:existenceClaim .
+f:criterion a e:WelfareCriterionSpecification ;
+ e:geCriterionModel f:model ;
+ e:geCriterionClaim f:welfareClaim .
+f:efficiency a e:ParetoEfficiencyAssessment ;
+ e:geEfficiencyModel f:model ;
+ e:geEfficiencyAllocation f:allocation ;
+ e:geEfficiencyCriterion f:criterion ;
+ e:geEfficiencyClaim f:efficiencyClaim .
+f:core a e:CoreAllocationSpecification ;
+ e:geCoreModel f:model ;
+ e:geCoreAllocation f:allocation ;
+ e:geCoreClaim f:coreClaim .
+f:rule a e:GeneralEquilibriumRule ;
+ e:geRulePremise f:premiseContinuity, f:premiseConvexity, f:premiseLocalNonsatiation ;
+ e:geRuleConclusion f:existenceClaim ;
+ e:geRuleSource f:source ;
+ e:geRuleFormula f:formula .
+f:context a e:EpistemicEvaluationContext ;
+ e:evaluationModel f:model ;
+ e:evaluationQuestion "Do the registered existence hypotheses hold?"^^xsd:string .
+f:countercontext a e:EpistemicEvaluationContext ;
+ e:evaluationModel f:countermodel ;
+ e:evaluationQuestion "Are the hypotheses adopted in an alternative economy?"^^xsd:string .
+f:application a e:GeneralEquilibriumRuleApplication ;
+ e:geApplicationModel f:model ;
+ e:geApplicationRule f:rule ;
+ e:geApplicationAssessment f:adoptContinuity, f:adoptConvexity, f:adoptLNS ;
+ e:geApplicationClaim f:existenceClaim ;
+ e:geApplicationEpistemicContext f:context ;
+ e:geApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:counterapplication a e:GeneralEquilibriumRuleApplication ;
+ e:geApplicationModel f:countermodel ;
+ e:geApplicationRule f:rule ;
+ e:geApplicationAssessment f:rejectConvexity ;
+ e:geApplicationClaim f:existenceClaim ;
+ e:geApplicationEpistemicContext f:countercontext ;
+ e:geApplicationStatus "assumptions-violated"^^xsd:string .
+f:adoptContinuity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseContinuity ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptConvexity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseConvexity ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptLNS a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseLocalNonsatiation ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:rejectConvexity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:countermodel ; e:assessedProposition f:premiseConvexity ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:counterAdoptContinuity a e:AssumptionAssessment ; e:modelAssumptionAssessment f:countermodel ; e:assessedProposition f:premiseContinuity ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .

@@ -1,0 +1,160 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty> ;
+ rdfs:label "EFFO Phase 3.5 general equilibrium"@en ;
+ rdfs:comment "Exchange and production economies, price systems, allocation, competitive equilibrium, existence and welfare results with explicit model-indexed premises and epistemic assessment; no universal existence, efficiency, welfare or rationality assertions."@en .
+
+e:ExchangeEconomySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ExchangeEconomySpecification"@en ; rdfs:comment "Model-specific exchange economy with consumers, endowments and commodities; no automatic assertion of market completeness, convexity or equilibrium existence."@en .
+
+e:ProductionEconomySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ProductionEconomySpecification"@en ; rdfs:comment "Model-specific economy containing production as well as exchange; no universal firm objectives or convex technologies are imposed."@en .
+
+e:CommoditySpaceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommoditySpaceSpecification"@en ; rdfs:comment "A model-indexed commodity space, potentially dated, state-contingent or incomplete."@en .
+
+e:EndowmentProfileSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EndowmentProfileSpecification"@en ; rdfs:comment "A stipulated allocation of initial resources to participants within a named economy."@en .
+
+e:EconomyAgentSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomyAgentSpecification"@en ; rdfs:comment "An agent or household role in an economy, whose choice model and preferences must be specified rather than assumed universal."@en .
+
+e:PriceSystemSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PriceSystemSpecification"@en ; rdfs:comment "A candidate vector, price functional or price correspondence; its economic interpretation is model-specific."@en .
+
+e:AllocationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AllocationSpecification"@en ; rdfs:comment "A candidate assignment of commodities or plans across participants in an economy, without implied feasibility or efficiency."@en .
+
+e:FeasibilityAssessmentSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FeasibilityAssessmentSpecification"@en ; rdfs:comment "A conditional model-relative feasibility assessment of a candidate allocation."@en .
+
+e:BudgetSetSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "BudgetSetSpecification"@en ; rdfs:comment "A model-relative budget set or correspondence, indexed by prices, wealth and institutional conditions."@en .
+
+e:ExcessDemandSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ExcessDemandSpecification"@en ; rdfs:comment "An aggregate excess demand function or correspondence within a stated economy and domain."@en .
+
+e:WalrasianEquilibriumCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WalrasianEquilibriumCandidate"@en ; rdfs:comment "A candidate Walrasian equilibrium containing prices and allocation; equilibrium requirements are assessed independently."@en .
+
+e:EquilibriumConditionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EquilibriumConditionAssessment"@en ; rdfs:comment "An explicit evaluation of an equilibrium condition in a specified model and candidate."@en .
+
+e:EquilibriumExistenceClaim a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EquilibriumExistenceClaim"@en ; rdfs:comment "A conditional claim that an equilibrium exists in a designated model class, not an empirical observation."@en .
+
+e:ParetoEfficiencyAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ParetoEfficiencyAssessment"@en ; rdfs:comment "A model-relative claim of Pareto efficiency for a feasible allocation, not a social welfare judgement."@en .
+
+e:WelfareCriterionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareCriterionSpecification"@en ; rdfs:comment "A model-indexed evaluative criterion; economic welfare claims require explicit normative premises."@en .
+
+e:CoreAllocationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CoreAllocationSpecification"@en ; rdfs:comment "A model-relative core allocation or blocking criterion; not assumed equivalent to competitive equilibrium."@en .
+
+e:GeneralEquilibriumRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GeneralEquilibriumRule"@en ; rdfs:comment "A registered conditional general-equilibrium proposition with explicit premises, conclusion and source."@en .
+
+e:GeneralEquilibriumRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GeneralEquilibriumRuleApplication"@en ; rdfs:comment "A model-specific epistemic assessment of the registered premises of an equilibrium result; not a machine proof."@en .
+
+e:geEconomyModel a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geEconomyModel"@en ; rdfs:comment "Model specifying the economy."@en .
+
+e:geEconomyCommoditySpace a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:CommoditySpaceSpecification ; rdfs:label "geEconomyCommoditySpace"@en ; rdfs:comment "Commodity space used by this economy."@en .
+
+e:geEconomyEndowments a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:EndowmentProfileSpecification ; rdfs:label "geEconomyEndowments"@en ; rdfs:comment "Initial endowment profile within the economy."@en .
+
+e:geEconomyParticipants a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:EconomyAgentSpecification ; rdfs:label "geEconomyParticipants"@en ; rdfs:comment "Economic participants named in the economy."@en .
+
+e:geEconomyClaim a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:Proposition ; rdfs:label "geEconomyClaim"@en ; rdfs:comment "Proposition defining the exchange economy."@en .
+
+e:geProductionModel a owl:ObjectProperty ; rdfs:domain e:ProductionEconomySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geProductionModel"@en ; rdfs:comment "Model of an economy with productive possibilities."@en .
+
+e:geProductionExchange a owl:ObjectProperty ; rdfs:domain e:ProductionEconomySpecification ; rdfs:range e:ExchangeEconomySpecification ; rdfs:label "geProductionExchange"@en ; rdfs:comment "Underlying exchange component of the production economy."@en .
+
+e:geProductionTechnology a owl:ObjectProperty ; rdfs:domain e:ProductionEconomySpecification ; rdfs:range e:ProductionTechnologySpecification ; rdfs:label "geProductionTechnology"@en ; rdfs:comment "Model-specific production technology where that prior class is used."@en .
+
+e:geCommodityModel a owl:ObjectProperty ; rdfs:domain e:CommoditySpaceSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geCommodityModel"@en ; rdfs:comment "Model indexing the commodity space."@en .
+
+e:geCommoditySet a owl:ObjectProperty ; rdfs:domain e:CommoditySpaceSpecification ; rdfs:range e:MathematicalSet ; rdfs:label "geCommoditySet"@en ; rdfs:comment "Mathematical commodity set."@en .
+
+e:geEndowmentModel a owl:ObjectProperty ; rdfs:domain e:EndowmentProfileSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geEndowmentModel"@en ; rdfs:comment "Model indexing initial endowments."@en .
+
+e:geEndowmentClaim a owl:ObjectProperty ; rdfs:domain e:EndowmentProfileSpecification ; rdfs:range e:Proposition ; rdfs:label "geEndowmentClaim"@en ; rdfs:comment "Proposition fixing endowments."@en .
+
+e:geAgentModel a owl:ObjectProperty ; rdfs:domain e:EconomyAgentSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geAgentModel"@en ; rdfs:comment "Model indexing an economic participant."@en .
+
+e:geAgentIdentity a owl:ObjectProperty ; rdfs:domain e:EconomyAgentSpecification ; rdfs:range e:Agent ; rdfs:label "geAgentIdentity"@en ; rdfs:comment "Agent to whom the participant role is attributed."@en .
+
+e:geAgentPreferenceClaim a owl:ObjectProperty ; rdfs:domain e:EconomyAgentSpecification ; rdfs:range e:Proposition ; rdfs:label "geAgentPreferenceClaim"@en ; rdfs:comment "Conditional preference description of participant."@en .
+
+e:gePriceModel a owl:ObjectProperty ; rdfs:domain e:PriceSystemSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gePriceModel"@en ; rdfs:comment "Model indexing the prices."@en .
+
+e:gePriceMapping a owl:ObjectProperty ; rdfs:domain e:PriceSystemSpecification ; rdfs:range e:MathematicalFunction ; rdfs:label "gePriceMapping"@en ; rdfs:comment "Mathematical price representation; nonnegative prices are not universal."@en .
+
+e:geAllocationModel a owl:ObjectProperty ; rdfs:domain e:AllocationSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geAllocationModel"@en ; rdfs:comment "Model indexing the candidate allocation."@en .
+
+e:geAllocationClaim a owl:ObjectProperty ; rdfs:domain e:AllocationSpecification ; rdfs:range e:Proposition ; rdfs:label "geAllocationClaim"@en ; rdfs:comment "Proposition stating the candidate allocation."@en .
+
+e:geFeasibilityModel a owl:ObjectProperty ; rdfs:domain e:FeasibilityAssessmentSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geFeasibilityModel"@en ; rdfs:comment "Model in which allocation feasibility is assessed."@en .
+
+e:geFeasibilityAllocation a owl:ObjectProperty ; rdfs:domain e:FeasibilityAssessmentSpecification ; rdfs:range e:AllocationSpecification ; rdfs:label "geFeasibilityAllocation"@en ; rdfs:comment "Allocation under assessment."@en .
+
+e:geFeasibilityClaim a owl:ObjectProperty ; rdfs:domain e:FeasibilityAssessmentSpecification ; rdfs:range e:Proposition ; rdfs:label "geFeasibilityClaim"@en ; rdfs:comment "Model-specific feasibility proposition."@en .
+
+e:geBudgetModel a owl:ObjectProperty ; rdfs:domain e:BudgetSetSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geBudgetModel"@en ; rdfs:comment "Model indexing the budget constraint."@en .
+
+e:geBudgetPrices a owl:ObjectProperty ; rdfs:domain e:BudgetSetSpecification ; rdfs:range e:PriceSystemSpecification ; rdfs:label "geBudgetPrices"@en ; rdfs:comment "Prices conditioning the budget set."@en .
+
+e:geBudgetSet a owl:ObjectProperty ; rdfs:domain e:BudgetSetSpecification ; rdfs:range e:MathematicalSet ; rdfs:label "geBudgetSet"@en ; rdfs:comment "Budget-feasible commodity bundles."@en .
+
+e:geExcessDemandModel a owl:ObjectProperty ; rdfs:domain e:ExcessDemandSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geExcessDemandModel"@en ; rdfs:comment "Model indexing excess demand."@en .
+
+e:geExcessDemandMapping a owl:ObjectProperty ; rdfs:domain e:ExcessDemandSpecification ; rdfs:range e:MathematicalFunction ; rdfs:label "geExcessDemandMapping"@en ; rdfs:comment "Excess demand function or selected representation."@en .
+
+e:geCandidateModel a owl:ObjectProperty ; rdfs:domain e:WalrasianEquilibriumCandidate ; rdfs:range e:ModelSpecification ; rdfs:label "geCandidateModel"@en ; rdfs:comment "Model in which candidate equilibrium is proposed."@en .
+
+e:geCandidateEconomy a owl:ObjectProperty ; rdfs:domain e:WalrasianEquilibriumCandidate ; rdfs:range e:ExchangeEconomySpecification ; rdfs:label "geCandidateEconomy"@en ; rdfs:comment "Economy to which equilibrium pertains."@en .
+
+e:geCandidatePrices a owl:ObjectProperty ; rdfs:domain e:WalrasianEquilibriumCandidate ; rdfs:range e:PriceSystemSpecification ; rdfs:label "geCandidatePrices"@en ; rdfs:comment "Candidate equilibrium prices."@en .
+
+e:geCandidateAllocation a owl:ObjectProperty ; rdfs:domain e:WalrasianEquilibriumCandidate ; rdfs:range e:AllocationSpecification ; rdfs:label "geCandidateAllocation"@en ; rdfs:comment "Candidate equilibrium allocation."@en .
+
+e:geCandidateClaim a owl:ObjectProperty ; rdfs:domain e:WalrasianEquilibriumCandidate ; rdfs:range e:Proposition ; rdfs:label "geCandidateClaim"@en ; rdfs:comment "Proposition that candidate meets model-defined equilibrium conditions."@en .
+
+e:geConditionModel a owl:ObjectProperty ; rdfs:domain e:EquilibriumConditionAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "geConditionModel"@en ; rdfs:comment "Model of the condition assessment."@en .
+
+e:geConditionCandidate a owl:ObjectProperty ; rdfs:domain e:EquilibriumConditionAssessment ; rdfs:range e:WalrasianEquilibriumCandidate ; rdfs:label "geConditionCandidate"@en ; rdfs:comment "Candidate being evaluated."@en .
+
+e:geConditionClaim a owl:ObjectProperty ; rdfs:domain e:EquilibriumConditionAssessment ; rdfs:range e:Proposition ; rdfs:label "geConditionClaim"@en ; rdfs:comment "Condition assessed, e.g. feasibility, price-taking optimality, market clearing."@en .
+
+e:geConditionSource a owl:ObjectProperty ; rdfs:domain e:EquilibriumConditionAssessment ; rdfs:range e:SourceVersion ; rdfs:label "geConditionSource"@en ; rdfs:comment "Source or derivation for the assessment."@en .
+
+e:geExistenceModel a owl:ObjectProperty ; rdfs:domain e:EquilibriumExistenceClaim ; rdfs:range e:ModelSpecification ; rdfs:label "geExistenceModel"@en ; rdfs:comment "Model used for existence proposition."@en .
+
+e:geExistenceClaim a owl:ObjectProperty ; rdfs:domain e:EquilibriumExistenceClaim ; rdfs:range e:Proposition ; rdfs:label "geExistenceClaim"@en ; rdfs:comment "Conditional existence proposition."@en .
+
+e:geEfficiencyModel a owl:ObjectProperty ; rdfs:domain e:ParetoEfficiencyAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "geEfficiencyModel"@en ; rdfs:comment "Model indexing the efficiency judgement."@en .
+
+e:geEfficiencyAllocation a owl:ObjectProperty ; rdfs:domain e:ParetoEfficiencyAssessment ; rdfs:range e:AllocationSpecification ; rdfs:label "geEfficiencyAllocation"@en ; rdfs:comment "Allocation whose Pareto efficiency is assessed."@en .
+
+e:geEfficiencyCriterion a owl:ObjectProperty ; rdfs:domain e:ParetoEfficiencyAssessment ; rdfs:range e:WelfareCriterionSpecification ; rdfs:label "geEfficiencyCriterion"@en ; rdfs:comment "Specified efficiency criterion; normative conclusions require more."@en .
+
+e:geEfficiencyClaim a owl:ObjectProperty ; rdfs:domain e:ParetoEfficiencyAssessment ; rdfs:range e:Proposition ; rdfs:label "geEfficiencyClaim"@en ; rdfs:comment "Conditional Pareto-efficiency proposition."@en .
+
+e:geCriterionModel a owl:ObjectProperty ; rdfs:domain e:WelfareCriterionSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geCriterionModel"@en ; rdfs:comment "Model establishing a welfare criterion."@en .
+
+e:geCriterionClaim a owl:ObjectProperty ; rdfs:domain e:WelfareCriterionSpecification ; rdfs:range e:Proposition ; rdfs:label "geCriterionClaim"@en ; rdfs:comment "Explicit evaluative or normative criterion."@en .
+
+e:geCoreModel a owl:ObjectProperty ; rdfs:domain e:CoreAllocationSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "geCoreModel"@en ; rdfs:comment "Model indexing the core concept."@en .
+
+e:geCoreAllocation a owl:ObjectProperty ; rdfs:domain e:CoreAllocationSpecification ; rdfs:range e:AllocationSpecification ; rdfs:label "geCoreAllocation"@en ; rdfs:comment "Allocation under core assessment."@en .
+
+e:geCoreClaim a owl:ObjectProperty ; rdfs:domain e:CoreAllocationSpecification ; rdfs:range e:Proposition ; rdfs:label "geCoreClaim"@en ; rdfs:comment "Stated blocking or core criterion."@en .
+
+e:geRulePremise a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRule ; rdfs:range e:Proposition ; rdfs:label "geRulePremise"@en ; rdfs:comment "Explicit premise of a conditional equilibrium proposition."@en .
+
+e:geRuleConclusion a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRule ; rdfs:range e:Proposition ; rdfs:label "geRuleConclusion"@en ; rdfs:comment "Conclusion of the conditional proposition, not asserted universally."@en .
+
+e:geRuleSource a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRule ; rdfs:range e:SourceVersion ; rdfs:label "geRuleSource"@en ; rdfs:comment "Literature or derivation source of the conditional result."@en .
+
+e:geRuleFormula a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRule ; rdfs:range e:MathematicalNotation ; rdfs:label "geRuleFormula"@en ; rdfs:comment "Formula documenting the proposed result; not formal proof."@en .
+
+e:geApplicationModel a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:ModelSpecification ; rdfs:label "geApplicationModel"@en ; rdfs:comment "Economic model in which applicability is assessed."@en .
+
+e:geApplicationRule a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:GeneralEquilibriumRule ; rdfs:label "geApplicationRule"@en ; rdfs:comment "Registered conditional equilibrium proposition."@en .
+
+e:geApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "geApplicationAssessment"@en ; rdfs:comment "Assessment of a registered premise under the model."@en .
+
+e:geApplicationClaim a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:Proposition ; rdfs:label "geApplicationClaim"@en ; rdfs:comment "Claim must be the registered rule conclusion."@en .
+
+e:geApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "geApplicationEpistemicContext"@en ; rdfs:comment "Epistemic context indexing the applicability assessment."@en .
+
+e:geApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range xsd:string ; rdfs:label "geApplicationStatus"@en ; rdfs:comment "Registered premise status: assumptions-satisfied, assumptions-violated or unresolved, without establishing a theorem proof or an observation."@en .

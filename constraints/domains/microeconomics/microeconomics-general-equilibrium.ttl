@@ -1,0 +1,208 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Closed-world data quality; neither scientific confirmation nor mathematical proof.
+
+e:ExchangeEconomySpecificationShape a sh:NodeShape ; sh:targetClass e:ExchangeEconomySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geEconomyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geEconomyCommoditySpace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:CommoditySpaceSpecification ] ;
+ sh:property [ sh:path e:geEconomyEndowments ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EndowmentProfileSpecification ] ;
+ sh:property [ sh:path e:geEconomyParticipants ; sh:minCount 1 ; sh:class e:EconomyAgentSpecification ] ;
+ sh:property [ sh:path e:geEconomyClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ProductionEconomySpecificationShape a sh:NodeShape ; sh:targetClass e:ProductionEconomySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geProductionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geProductionExchange ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ExchangeEconomySpecification ] ;
+ sh:property [ sh:path e:geProductionTechnology ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProductionTechnologySpecification ] .
+
+e:CommoditySpaceSpecificationShape a sh:NodeShape ; sh:targetClass e:CommoditySpaceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geCommodityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geCommoditySet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] .
+
+e:EndowmentProfileSpecificationShape a sh:NodeShape ; sh:targetClass e:EndowmentProfileSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geEndowmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geEndowmentClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:EconomyAgentSpecificationShape a sh:NodeShape ; sh:targetClass e:EconomyAgentSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geAgentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geAgentIdentity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Agent ] ;
+ sh:property [ sh:path e:geAgentPreferenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:PriceSystemSpecificationShape a sh:NodeShape ; sh:targetClass e:PriceSystemSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:gePriceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gePriceMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] .
+
+e:AllocationSpecificationShape a sh:NodeShape ; sh:targetClass e:AllocationSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geAllocationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geAllocationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:FeasibilityAssessmentSpecificationShape a sh:NodeShape ; sh:targetClass e:FeasibilityAssessmentSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geFeasibilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geFeasibilityAllocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AllocationSpecification ] ;
+ sh:property [ sh:path e:geFeasibilityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:BudgetSetSpecificationShape a sh:NodeShape ; sh:targetClass e:BudgetSetSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geBudgetModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geBudgetPrices ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PriceSystemSpecification ] ;
+ sh:property [ sh:path e:geBudgetSet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] .
+
+e:ExcessDemandSpecificationShape a sh:NodeShape ; sh:targetClass e:ExcessDemandSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geExcessDemandModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geExcessDemandMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] .
+
+e:WalrasianEquilibriumCandidateShape a sh:NodeShape ; sh:targetClass e:WalrasianEquilibriumCandidate ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geCandidateEconomy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ExchangeEconomySpecification ] ;
+ sh:property [ sh:path e:geCandidatePrices ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PriceSystemSpecification ] ;
+ sh:property [ sh:path e:geCandidateAllocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AllocationSpecification ] ;
+ sh:property [ sh:path e:geCandidateClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:EquilibriumConditionAssessmentShape a sh:NodeShape ; sh:targetClass e:EquilibriumConditionAssessment ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geConditionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geConditionCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:WalrasianEquilibriumCandidate ] ;
+ sh:property [ sh:path e:geConditionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:geConditionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:EquilibriumExistenceClaimShape a sh:NodeShape ; sh:targetClass e:EquilibriumExistenceClaim ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geExistenceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geExistenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ParetoEfficiencyAssessmentShape a sh:NodeShape ; sh:targetClass e:ParetoEfficiencyAssessment ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geEfficiencyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geEfficiencyAllocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AllocationSpecification ] ;
+ sh:property [ sh:path e:geEfficiencyCriterion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:WelfareCriterionSpecification ] ;
+ sh:property [ sh:path e:geEfficiencyClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:WelfareCriterionSpecificationShape a sh:NodeShape ; sh:targetClass e:WelfareCriterionSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geCriterionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geCriterionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:CoreAllocationSpecificationShape a sh:NodeShape ; sh:targetClass e:CoreAllocationSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geCoreModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geCoreAllocation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AllocationSpecification ] ;
+ sh:property [ sh:path e:geCoreClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GeneralEquilibriumRuleShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRule ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geRulePremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:geRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:geRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:geRuleFormula ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalNotation ] .
+
+e:GeneralEquilibriumRuleApplicationShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:geApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:geApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GeneralEquilibriumRule ] ;
+ sh:property [ sh:path e:geApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:geApplicationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:geApplicationEpistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:geApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:GEModelAgreement0Shape a sh:NodeShape ; sh:targetClass e:ExchangeEconomySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geEconomyModel ?m ; e:geEconomyCommoditySpace ?dep . ?dep e:geCommodityModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement1Shape a sh:NodeShape ; sh:targetClass e:ExchangeEconomySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geEconomyModel ?m ; e:geEconomyEndowments ?dep . ?dep e:geEndowmentModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement2Shape a sh:NodeShape ; sh:targetClass e:ExchangeEconomySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geEconomyModel ?m ; e:geEconomyParticipants ?dep . ?dep e:geAgentModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement3Shape a sh:NodeShape ; sh:targetClass e:ProductionEconomySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geProductionModel ?m ; e:geProductionExchange ?dep . ?dep e:geEconomyModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement4Shape a sh:NodeShape ; sh:targetClass e:WalrasianEquilibriumCandidate ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geCandidateModel ?m ; e:geCandidateEconomy ?dep . ?dep e:geEconomyModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement5Shape a sh:NodeShape ; sh:targetClass e:WalrasianEquilibriumCandidate ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geCandidateModel ?m ; e:geCandidatePrices ?dep . ?dep e:gePriceModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement6Shape a sh:NodeShape ; sh:targetClass e:WalrasianEquilibriumCandidate ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geCandidateModel ?m ; e:geCandidateAllocation ?dep . ?dep e:geAllocationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement7Shape a sh:NodeShape ; sh:targetClass e:BudgetSetSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geBudgetModel ?m ; e:geBudgetPrices ?dep . ?dep e:gePriceModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement8Shape a sh:NodeShape ; sh:targetClass e:FeasibilityAssessmentSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geFeasibilityModel ?m ; e:geFeasibilityAllocation ?dep . ?dep e:geAllocationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement9Shape a sh:NodeShape ; sh:targetClass e:EquilibriumConditionAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geConditionModel ?m ; e:geConditionCandidate ?dep . ?dep e:geCandidateModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement10Shape a sh:NodeShape ; sh:targetClass e:ParetoEfficiencyAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geEfficiencyModel ?m ; e:geEfficiencyAllocation ?dep . ?dep e:geAllocationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement11Shape a sh:NodeShape ; sh:targetClass e:ParetoEfficiencyAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geEfficiencyModel ?m ; e:geEfficiencyCriterion ?dep . ?dep e:geCriterionModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement12Shape a sh:NodeShape ; sh:targetClass e:CoreAllocationSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geCoreModel ?m ; e:geCoreAllocation ?dep . ?dep e:geAllocationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement13Shape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationModel ?m ; e:geApplicationEpistemicContext ?dep . ?dep e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEModelAgreement14Shape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related general-equilibrium records must use the same economic model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationModel ?m ; e:geApplicationAssessment ?dep . ?dep e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
+
+e:GEAssessmentRegisteredShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every assessed premise must be registered in this rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationRule ?r ; e:geApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:geRulePremise ?p } }""" ] .
+
+e:GEConclusionMatchesShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Applied conclusion must match rule conclusion." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationRule ?r ; e:geApplicationClaim ?p . ?r e:geRuleConclusion ?q . FILTER(?p != ?q) }""" ] .
+
+e:GESatisfiedRequiresEveryPremiseShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "All registered premises must be explicitly adopted before assuming applicability." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationStatus "assumptions-satisfied"^^xsd:string ; e:geApplicationRule ?r . ?r e:geRulePremise ?p . FILTER NOT EXISTS { $this e:geApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+
+e:GESatisfiedCannotRejectShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied assessment cannot contain rejected or undecided assumptions." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationStatus "assumptions-satisfied"^^xsd:string ; e:geApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+
+e:GEViolatedRequiresRejectedPremiseShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violations must be supported by a rejected registered premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationStatus "assumptions-violated"^^xsd:string ; e:geApplicationRule ?r . FILTER NOT EXISTS { ?r e:geRulePremise ?p . $this e:geApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+
+e:GEUnresolvedCannotConcealRejectionShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved applicability must not hide an explicit rejection." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationStatus "unresolved"^^xsd:string ; e:geApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
+
+e:GEUnresolvedNeedsGapShape a sh:NodeShape ; sh:targetClass e:GeneralEquilibriumRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires at least one unadopted or absent registered premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:geApplicationStatus "unresolved"^^xsd:string ; e:geApplicationRule ?r . FILTER NOT EXISTS { ?r e:geRulePremise ?p . FILTER NOT EXISTS { $this e:geApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
