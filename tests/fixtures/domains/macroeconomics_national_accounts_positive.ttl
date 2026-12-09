@@ -1,0 +1,22 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix t: <https://w3id.org/effo/fixture/macroeconomics-national-accounts/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:sna2025 a e:SNA2025Framework ; e:naFrameworkEdition "SNA 2025"^^xsd:string ; e:naFrameworkJurisdiction "international methodological recommendations"^^xsd:string .
+t:uk2026 a e:UKBlueBook2026Framework ; e:naFrameworkEdition "UK Blue Book 2026, ESA 2010"^^xsd:string ; e:naFrameworkJurisdiction "United Kingdom"^^xsd:string .
+t:period a e:StatisticalReferencePeriod ; e:naPeriodLabel "2026 calendar year, synthetic example"^^xsd:string .
+t:instant a e:StatisticalReferenceInstant ; e:naInstantLabel "2026-12-31"^^xsd:string .
+t:uk a e:StatisticalTerritory .
+t:households a e:InstitutionalAccountingSector ; e:naSectorFramework t:uk2026 ; e:naSectorTerritory t:uk ; e:naSectorCode "S.14"^^xsd:string .
+t:household a e:InstitutionalAccountingUnit ; e:naUnitFramework t:uk2026 ; e:naUnitSector t:households .
+t:productAccount a e:ProductionAccount ; e:naFramework t:uk2026 ; e:naSector t:households ; e:naPeriod t:period .
+t:gdp a e:GrossDomesticProduct ; e:naAggregateFramework t:uk2026 ; e:naAggregatePeriod t:period ; e:naAggregateTerritory t:uk ; e:naAggregateMeasure t:nominalOutput .
+t:nominalOutput a e:CurrentPriceMeasure ; e:naMeasureFramework t:uk2026 ; e:naMeasurePeriod t:period ; e:naMeasureValue "100"^^xsd:decimal ; e:naMeasureUnit "GBP million"^^xsd:string ; e:naMeasurementStatus "synthetic"^^xsd:string .
+t:assets a e:NationalAccountingStock ; e:naStockFramework t:uk2026 ; e:naStockInstant t:instant ; e:naStockHolder t:households ; e:naStockMeasure t:assetsMeasure .
+t:assetsMeasure a e:StatisticalMeasure ; e:naMeasureFramework t:uk2026 ; e:naMeasureInstant t:instant ; e:naMeasureValue "200"^^xsd:decimal ; e:naMeasureUnit "GBP million"^^xsd:string ; e:naMeasurementStatus "synthetic"^^xsd:string .
+t:source a e:SourceVersion .
+t:proposition a e:Proposition .
+t:identity a e:AccountingIdentitySpecification ; e:naIdentityFramework t:uk2026 ; e:naIdentityClaim t:proposition ; e:naIdentitySource t:source .
+t:assessment a e:AccountingIdentityAssessment ; e:naAssessmentFramework t:uk2026 ; e:naAssessmentIdentity t:identity ; e:naAssessmentMeasure t:nominalOutput ; e:naAssessmentStatus "proposed"^^xsd:string .
+t:correspondence a e:AccountingStandardCorrespondence ; e:naCorrespondenceSource t:sna2025 ; e:naCorrespondenceTarget t:uk2026 ; e:naCorrespondenceClaim t:proposition .
+t:boundary a e:ProductionBoundarySpecification ; e:naBoundaryFramework t:uk2026 ; e:naBoundaryClaim t:proposition .

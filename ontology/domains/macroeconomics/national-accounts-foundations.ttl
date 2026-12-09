@@ -1,0 +1,201 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/profiles/effo-cross-domain-integration> ;
+ rdfs:label "EFFO Phase 4.1 macroeconomic foundations: national accounts"@en ;
+ rdfs:comment "Statistical accounting ontology distinguishing SNA 2025 methodological recommendations from the UK's 2026 ESA 2010 compilation, statistical estimates from identities, and actual statistical units from macro model representations. No behavioural macroeconomic claim is asserted as universally true."@en .
+
+
+e:NationalAccountingFramework a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "NationalAccountingFramework"@en ; rdfs:comment "An edition-bound statistical accounting framework; never synonymous with a substantive macroeconomic theory."@en .
+
+e:SNA2025Framework a owl:Class ; rdfs:subClassOf e:NationalAccountingFramework ; rdfs:label "SNA2025Framework"@en ; rdfs:comment "The 2025 System of National Accounts methodological edition, not an assertion that any country has implemented it."@en .
+
+e:UKBlueBook2026Framework a owl:Class ; rdfs:subClassOf e:NationalAccountingFramework ; rdfs:label "UKBlueBook2026Framework"@en ; rdfs:comment "A UK national-accounts compilation context reported in Blue Book 2026 using ESA 2010 conventions; not a 2025 SNA implementation."@en .
+
+e:StatisticalReferencePeriod a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalReferencePeriod"@en ; rdfs:comment "A stated interval for which flows and income are measured, distinct from a stock observation instant."@en .
+
+e:StatisticalReferenceInstant a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalReferenceInstant"@en ; rdfs:comment "An observation time for asset or liability positions; not a reporting-period flow."@en .
+
+e:StatisticalTerritory a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalTerritory"@en ; rdfs:comment "Territory and economic residence coverage defined for a national accounting framework."@en .
+
+e:InstitutionalAccountingSector a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "InstitutionalAccountingSector"@en ; rdfs:comment "A group of actual or notional institutional units under one standard/version and residence convention, not a representative model agent."@en .
+
+e:InstitutionalAccountingUnit a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "InstitutionalAccountingUnit"@en ; rdfs:comment "A statistical institutional unit capable of owning assets or incurring liabilities under its classification framework."@en .
+
+e:AccountingSequence a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "AccountingSequence"@en ; rdfs:comment "A sequence of integrated flow accounts and positions from production to balance sheets."@en .
+
+e:NationalAccount a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "NationalAccount"@en ; rdfs:comment "A statistical statement of uses, resources, stocks or changes, under a specific accounting framework and period."@en .
+
+e:GoodsServicesAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "GoodsServicesAccount"@en ; rdfs:comment "An account relating supply of products and imports to use, including consumption, formation of capital and exports."@en .
+
+e:ProductionAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "ProductionAccount"@en ; rdfs:comment "An account recording production, intermediate consumption and a value-added balancing item."@en .
+
+e:IncomeDistributionAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "IncomeDistributionAccount"@en ; rdfs:comment "An account tracing primary and secondary distribution of income under a specified framework."@en .
+
+e:UseOfIncomeAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "UseOfIncomeAccount"@en ; rdfs:comment "An account tracing disposable income, final consumption and saving."@en .
+
+e:CapitalAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "CapitalAccount"@en ; rdfs:comment "An accumulation account recording transactions in non-financial assets and net lending or borrowing."@en .
+
+e:FinancialAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "FinancialAccount"@en ; rdfs:comment "An accumulation account recording acquisition of financial assets and incurrence of liabilities."@en .
+
+e:OtherChangesAccount a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "OtherChangesAccount"@en ; rdfs:comment "An account for changes in asset and liability positions other than transactions; includes revaluations and volume changes."@en .
+
+e:SectorBalanceSheet a owl:Class ; rdfs:subClassOf e:NationalAccount ; rdfs:label "SectorBalanceSheet"@en ; rdfs:comment "Positions of assets, liabilities and net worth for an entity or sector at a reference instant."@en .
+
+e:NationalAccountingFlow a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "NationalAccountingFlow"@en ; rdfs:comment "An economic flow recorded over a reference period; not a stock, ratio or theoretical parameter."@en .
+
+e:NationalAccountingStock a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "NationalAccountingStock"@en ; rdfs:comment "A position measured at a reference instant, not the period flow resulting in that position."@en .
+
+e:AccountingTransaction a owl:Class ; rdfs:subClassOf e:NationalAccountingFlow ; rdfs:label "AccountingTransaction"@en ; rdfs:comment "An economic transaction classified under a specified statistical framework."@en .
+
+e:RevaluationFlow a owl:Class ; rdfs:subClassOf e:NationalAccountingFlow ; rdfs:label "RevaluationFlow"@en ; rdfs:comment "A change in an asset or liability position resulting from valuation, distinct from transactions."@en .
+
+e:OtherVolumeChangeFlow a owl:Class ; rdfs:subClassOf e:NationalAccountingFlow ; rdfs:label "OtherVolumeChangeFlow"@en ; rdfs:comment "A change in asset volume not recorded as a transaction or holding gain."@en .
+
+e:AccountingBalancingItem a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "AccountingBalancingItem"@en ; rdfs:comment "A derived balance between uses and resources or receipts and payments, with defined conventions."@en .
+
+e:MacroeconomicAggregate a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "MacroeconomicAggregate"@en ; rdfs:comment "A statistical aggregate with edition, territory, period and price/volume basis, not a universal behavioural equation."@en .
+
+e:GrossDomesticProduct a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "GrossDomesticProduct"@en ; rdfs:comment "A domestic-production aggregate valued according to its declared price and recording basis."@en .
+
+e:GrossValueAdded a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "GrossValueAdded"@en ; rdfs:comment "Gross output net of intermediate consumption, according to the stated valuation convention."@en .
+
+e:GrossNationalIncome a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "GrossNationalIncome"@en ; rdfs:comment "GDP plus net primary income from the rest of the world, under compatible framework and measurement conventions."@en .
+
+e:NationalDisposableIncome a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "NationalDisposableIncome"@en ; rdfs:comment "Income after current transfers with the rest of the world; not identical to GDP or GNI."@en .
+
+e:NetDomesticProduct a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "NetDomesticProduct"@en ; rdfs:comment "Domestic product net of depreciation (consumption of fixed capital terminology in older standards)."@en .
+
+e:NationalSaving a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "NationalSaving"@en ; rdfs:comment "A use-of-income balancing item, not by itself an assumption about individual saving behaviour."@en .
+
+e:NetLendingBorrowing a owl:Class ; rdfs:subClassOf e:AccountingBalancingItem ; rdfs:label "NetLendingBorrowing"@en ; rdfs:comment "The net financing balance in the capital or financial account; measured figures may differ statistically."@en .
+
+e:GrossCapitalFormation a owl:Class ; rdfs:subClassOf e:MacroeconomicAggregate ; rdfs:label "GrossCapitalFormation"@en ; rdfs:comment "Acquisitions of produced non-financial assets in a period according to the framework."@en .
+
+e:StatisticalMeasure a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalMeasure"@en ; rdfs:comment "An observed, estimated or imputed quantity with stated basis and methodological provenance."@en .
+
+e:CurrentPriceMeasure a owl:Class ; rdfs:subClassOf e:StatisticalMeasure ; rdfs:label "CurrentPriceMeasure"@en ; rdfs:comment "A monetary measure at current-period prices, not necessarily a real or volume series."@en .
+
+e:ChainVolumeMeasure a owl:Class ; rdfs:subClassOf e:StatisticalMeasure ; rdfs:label "ChainVolumeMeasure"@en ; rdfs:comment "A volume measure constructed using chaining conventions; components need not be additive outside reference years."@en .
+
+e:PriceIndexMeasure a owl:Class ; rdfs:subClassOf e:StatisticalMeasure ; rdfs:label "PriceIndexMeasure"@en ; rdfs:comment "A ratio/index based on an explicit basket, weights, base and compilation method."@en .
+
+e:ValuationBasis a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "ValuationBasis"@en ; rdfs:comment "A statistical valuation convention, such as basic, producers or purchasers prices, not an assertion that bases coincide."@en .
+
+e:StatisticalDiscrepancy a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalDiscrepancy"@en ; rdfs:comment "An explicitly identified statistical adjustment, not evidence that accounting identities are mathematically false."@en .
+
+e:AccountingIdentitySpecification a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "AccountingIdentitySpecification"@en ; rdfs:comment "A source-scoped identity whose terms must be measured with compatible price, coverage, units and periods."@en .
+
+e:AccountingIdentityAssessment a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "AccountingIdentityAssessment"@en ; rdfs:comment "An assessment that specified measures satisfy a named accounting identity within an explicit statistical context."@en .
+
+e:AccountingStandardCorrespondence a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "AccountingStandardCorrespondence"@en ; rdfs:comment "An explicit mapping between versions or national implementations; not owl:equivalentClass or implicit exact equivalence."@en .
+
+e:ProductionBoundarySpecification a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "ProductionBoundarySpecification"@en ; rdfs:comment "A versioned rule on the set of activities in statistical production, not all economically meaningful activity."@en .
+
+e:StatisticalCompilationMethod a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalCompilationMethod"@en ; rdfs:comment "An edition-bound method, estimate, revision, or imputation procedure for an observable."@en .
+
+e:StatisticalRevision a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalRevision"@en ; rdfs:comment "A versioned change to reported statistics or methodology without automatically falsifying earlier results."@en .
+
+e:naFramework a owl:ObjectProperty ; rdfs:domain e:NationalAccount ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naFramework"@en ; rdfs:comment "Accounting convention and edition governing the account."@en .
+
+e:naSector a owl:ObjectProperty ; rdfs:domain e:NationalAccount ; rdfs:range e:InstitutionalAccountingSector ; rdfs:label "naSector"@en ; rdfs:comment "Statistical sector covered by this account."@en .
+
+e:naPeriod a owl:ObjectProperty ; rdfs:domain e:NationalAccount ; rdfs:range e:StatisticalReferencePeriod ; rdfs:label "naPeriod"@en ; rdfs:comment "Period for this account; stock positions additionally use an instant."@en .
+
+e:naBalanceInstant a owl:ObjectProperty ; rdfs:domain e:SectorBalanceSheet ; rdfs:range e:StatisticalReferenceInstant ; rdfs:label "naBalanceInstant"@en ; rdfs:comment "Instant at which a reported balance-sheet position is observed."@en .
+
+e:naAccountEntry a owl:ObjectProperty ; rdfs:domain e:NationalAccount ; rdfs:range e:StatisticalMeasure ; rdfs:label "naAccountEntry"@en ; rdfs:comment "A reported numerical observation or compiled value in this account."@en .
+
+e:naAggregateFramework a owl:ObjectProperty ; rdfs:domain e:MacroeconomicAggregate ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naAggregateFramework"@en ; rdfs:comment "Edition-specific framework defining the aggregate."@en .
+
+e:naAggregatePeriod a owl:ObjectProperty ; rdfs:domain e:MacroeconomicAggregate ; rdfs:range e:StatisticalReferencePeriod ; rdfs:label "naAggregatePeriod"@en ; rdfs:comment "Period to which an aggregate pertains."@en .
+
+e:naAggregateTerritory a owl:ObjectProperty ; rdfs:domain e:MacroeconomicAggregate ; rdfs:range e:StatisticalTerritory ; rdfs:label "naAggregateTerritory"@en ; rdfs:comment "Territory and residence scope of the aggregate."@en .
+
+e:naAggregateMeasure a owl:ObjectProperty ; rdfs:domain e:MacroeconomicAggregate ; rdfs:range e:StatisticalMeasure ; rdfs:label "naAggregateMeasure"@en ; rdfs:comment "Source and basis of an aggregate statistical estimate."@en .
+
+e:naUnitFramework a owl:ObjectProperty ; rdfs:domain e:InstitutionalAccountingUnit ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naUnitFramework"@en ; rdfs:comment "Edition defining the units sector classification."@en .
+
+e:naUnitSector a owl:ObjectProperty ; rdfs:domain e:InstitutionalAccountingUnit ; rdfs:range e:InstitutionalAccountingSector ; rdfs:label "naUnitSector"@en ; rdfs:comment "Statistical sector of unit under the specified framework."@en .
+
+e:naSectorFramework a owl:ObjectProperty ; rdfs:domain e:InstitutionalAccountingSector ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naSectorFramework"@en ; rdfs:comment "Accounting edition of sector definition."@en .
+
+e:naSectorTerritory a owl:ObjectProperty ; rdfs:domain e:InstitutionalAccountingSector ; rdfs:range e:StatisticalTerritory ; rdfs:label "naSectorTerritory"@en ; rdfs:comment "Territory and residence conventions for this sector."@en .
+
+e:naFlowFramework a owl:ObjectProperty ; rdfs:domain e:NationalAccountingFlow ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naFlowFramework"@en ; rdfs:comment "Accounting edition used to classify the flow."@en .
+
+e:naFlowPeriod a owl:ObjectProperty ; rdfs:domain e:NationalAccountingFlow ; rdfs:range e:StatisticalReferencePeriod ; rdfs:label "naFlowPeriod"@en ; rdfs:comment "Period over which the flow accrues."@en .
+
+e:naFlowFrom a owl:ObjectProperty ; rdfs:domain e:NationalAccountingFlow ; rdfs:range e:InstitutionalAccountingSector ; rdfs:label "naFlowFrom"@en ; rdfs:comment "Sector supplying or paying in a from-whom-to-whom record."@en .
+
+e:naFlowTo a owl:ObjectProperty ; rdfs:domain e:NationalAccountingFlow ; rdfs:range e:InstitutionalAccountingSector ; rdfs:label "naFlowTo"@en ; rdfs:comment "Sector receiving in a from-whom-to-whom record."@en .
+
+e:naStockFramework a owl:ObjectProperty ; rdfs:domain e:NationalAccountingStock ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naStockFramework"@en ; rdfs:comment "Accounting framework governing the stock classification."@en .
+
+e:naStockInstant a owl:ObjectProperty ; rdfs:domain e:NationalAccountingStock ; rdfs:range e:StatisticalReferenceInstant ; rdfs:label "naStockInstant"@en ; rdfs:comment "Instant of the stock position."@en .
+
+e:naStockHolder a owl:ObjectProperty ; rdfs:domain e:NationalAccountingStock ; rdfs:range e:InstitutionalAccountingSector ; rdfs:label "naStockHolder"@en ; rdfs:comment "Sector whose stock is recorded."@en .
+
+e:naStockMeasure a owl:ObjectProperty ; rdfs:domain e:NationalAccountingStock ; rdfs:range e:StatisticalMeasure ; rdfs:label "naStockMeasure"@en ; rdfs:comment "Measurement of stock with stated valuation."@en .
+
+e:naMeasureFramework a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naMeasureFramework"@en ; rdfs:comment "Framework and edition in which this measured figure is defined."@en .
+
+e:naMeasurePeriod a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:StatisticalReferencePeriod ; rdfs:label "naMeasurePeriod"@en ; rdfs:comment "Reference period for a flow-based measurement."@en .
+
+e:naMeasureInstant a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:StatisticalReferenceInstant ; rdfs:label "naMeasureInstant"@en ; rdfs:comment "Reference instant for a stock-based measurement."@en .
+
+e:naMeasureValuation a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:ValuationBasis ; rdfs:label "naMeasureValuation"@en ; rdfs:comment "Basic, producer, purchaser, or other explicit price basis."@en .
+
+e:naMeasureMethod a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:StatisticalCompilationMethod ; rdfs:label "naMeasureMethod"@en ; rdfs:comment "Compilation method and possible modelled/imputed status."@en .
+
+e:naMeasureRevision a owl:ObjectProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range e:StatisticalRevision ; rdfs:label "naMeasureRevision"@en ; rdfs:comment "Revision/provenance record for this version of the estimate."@en .
+
+e:naIdentityFramework a owl:ObjectProperty ; rdfs:domain e:AccountingIdentitySpecification ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naIdentityFramework"@en ; rdfs:comment "Framework under which the identity is defined."@en .
+
+e:naIdentityClaim a owl:ObjectProperty ; rdfs:domain e:AccountingIdentitySpecification ; rdfs:range e:Proposition ; rdfs:label "naIdentityClaim"@en ; rdfs:comment "Formal expression with sign and inclusion conventions."@en .
+
+e:naIdentitySource a owl:ObjectProperty ; rdfs:domain e:AccountingIdentitySpecification ; rdfs:range e:SourceVersion ; rdfs:label "naIdentitySource"@en ; rdfs:comment "Source of the identity and statistical convention."@en .
+
+e:naAssessmentIdentity a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityAssessment ; rdfs:range e:AccountingIdentitySpecification ; rdfs:label "naAssessmentIdentity"@en ; rdfs:comment "Identity being checked, not an inference of economic causality."@en .
+
+e:naAssessmentFramework a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityAssessment ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naAssessmentFramework"@en ; rdfs:comment "Edition governing this arithmetic assessment."@en .
+
+e:naAssessmentMeasure a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityAssessment ; rdfs:range e:StatisticalMeasure ; rdfs:label "naAssessmentMeasure"@en ; rdfs:comment "Compatible inputs participating in the arithmetic assessment."@en .
+
+e:naCorrespondenceSource a owl:ObjectProperty ; rdfs:domain e:AccountingStandardCorrespondence ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naCorrespondenceSource"@en ; rdfs:comment "Framework from which a non-identical mapping starts."@en .
+
+e:naCorrespondenceTarget a owl:ObjectProperty ; rdfs:domain e:AccountingStandardCorrespondence ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naCorrespondenceTarget"@en ; rdfs:comment "Target framework; never assumed identical by default."@en .
+
+e:naCorrespondenceClaim a owl:ObjectProperty ; rdfs:domain e:AccountingStandardCorrespondence ; rdfs:range e:Proposition ; rdfs:label "naCorrespondenceClaim"@en ; rdfs:comment "Specific harmonisation mapping and its qualification."@en .
+
+e:naBoundaryFramework a owl:ObjectProperty ; rdfs:domain e:ProductionBoundarySpecification ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naBoundaryFramework"@en ; rdfs:comment "Accounting edition to which the boundary applies."@en .
+
+e:naBoundaryClaim a owl:ObjectProperty ; rdfs:domain e:ProductionBoundarySpecification ; rdfs:range e:Proposition ; rdfs:label "naBoundaryClaim"@en ; rdfs:comment "Explicit inclusion or exclusion convention, with source."@en .
+
+e:naRevisionFramework a owl:ObjectProperty ; rdfs:domain e:StatisticalRevision ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naRevisionFramework"@en ; rdfs:comment "Statistical framework under which revision has been made."@en .
+
+e:naRevisionClaim a owl:ObjectProperty ; rdfs:domain e:StatisticalRevision ; rdfs:range e:Proposition ; rdfs:label "naRevisionClaim"@en ; rdfs:comment "Revision description and affected estimates."@en .
+
+e:naMethodFramework a owl:ObjectProperty ; rdfs:domain e:StatisticalCompilationMethod ; rdfs:range e:NationalAccountingFramework ; rdfs:label "naMethodFramework"@en ; rdfs:comment "Framework defining the estimation/imputation method."@en .
+
+e:naPeriodLabel a owl:DatatypeProperty ; rdfs:domain e:StatisticalReferencePeriod ; rdfs:range xsd:string ; rdfs:label "naPeriodLabel"@en ; rdfs:comment "Period label with frequencies and boundaries stated in documentation."@en .
+
+e:naInstantLabel a owl:DatatypeProperty ; rdfs:domain e:StatisticalReferenceInstant ; rdfs:range xsd:string ; rdfs:label "naInstantLabel"@en ; rdfs:comment "Time instant label or timestamp representation."@en .
+
+e:naSectorCode a owl:DatatypeProperty ; rdfs:domain e:InstitutionalAccountingSector ; rdfs:range xsd:string ; rdfs:label "naSectorCode"@en ; rdfs:comment "Version-specific sector code; never a universal sector equivalence."@en .
+
+e:naMeasureValue a owl:DatatypeProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range xsd:decimal ; rdfs:label "naMeasureValue"@en ; rdfs:comment "Numeric observation for the statistical measure, not automatically a published estimate."@en .
+
+e:naMeasureUnit a owl:DatatypeProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range xsd:string ; rdfs:label "naMeasureUnit"@en ; rdfs:comment "Explicit numerical unit including currency and scale."@en .
+
+e:naMeasurementStatus a owl:DatatypeProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range xsd:string ; rdfs:label "naMeasurementStatus"@en ; rdfs:comment "Observed, estimated, imputed or synthetic; status must not be inferred from the value."@en .
+
+e:naAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:AccountingIdentityAssessment ; rdfs:range xsd:string ; rdfs:label "naAssessmentStatus"@en ; rdfs:comment "Checked-arithmetically, discrepancy-present, proposed or unresolved; does not prove source correctness."@en .
+
+e:naFrameworkEdition a owl:DatatypeProperty ; rdfs:domain e:NationalAccountingFramework ; rdfs:range xsd:string ; rdfs:label "naFrameworkEdition"@en ; rdfs:comment "Edition and standard identifier, for example SNA 2025 or UK ESA 2010 Blue Book 2026."@en .
+
+e:naFrameworkJurisdiction a owl:DatatypeProperty ; rdfs:domain e:NationalAccountingFramework ; rdfs:range xsd:string ; rdfs:label "naFrameworkJurisdiction"@en ; rdfs:comment "Applicability jurisdiction or international statistical guidance scope."@en .
