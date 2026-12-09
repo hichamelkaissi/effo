@@ -1,0 +1,29 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/signalling-screening/> .
+@prefix t: <https://w3id.org/effo/fixture/domains/epistemic-information/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix g: <https://w3id.org/effo/fixture/domains/game-theory/> .
+
+f:typeA a e:PrivateTypeSpecification ; e:ssTypeModel g:model ; e:ssTypeHolder g:modelParticipant ; e:ssTypeContent f:typeClaim .
+f:typeClaim a e:Proposition .
+f:signalClaim a e:Proposition .
+f:costClaim a e:Proposition .
+f:responseClaim a e:Proposition .
+f:contractClaim a e:Proposition .
+f:icClaim a e:Proposition .
+f:participationClaim a e:Proposition .
+f:resultClaim a e:Proposition .
+f:sender a e:SenderRoleAttribution ; e:ssSenderModel g:model ; e:ssSenderParticipant g:modelParticipant .
+f:receiver a e:ReceiverRoleAttribution ; e:ssReceiverModel g:model ; e:ssReceiverParticipant g:modelParticipant .
+f:signal a e:SignalChoice ; e:ssSignalModel g:model ; e:ssSignalContent f:signalClaim .
+f:cost a e:SignalCostSpecification ; e:ssCostModel g:model ; e:ssCostType f:typeA ; e:ssCostSignal f:signal ; e:ssCostClaim f:costClaim .
+f:senderStrategy a e:SenderTypeContingentStrategy ; e:ssStrategyModel g:model ; e:ssStrategySender f:sender ; e:ssStrategyType f:typeA ; e:ssStrategySignal f:signal .
+f:receiverResponse a e:ReceiverResponseRule ; e:ssResponseModel g:model ; e:ssResponseReceiver f:receiver ; e:ssResponseSignal f:signal ; e:ssResponseClaim f:responseClaim .
+f:contract a e:ScreeningContract ; e:ssContractModel g:model ; e:ssContractClaim f:contractClaim .
+f:menu a e:ScreeningMenu ; e:ssMenuModel g:model ; e:ssMenuContract f:contract .
+f:ic a e:IncentiveCompatibilityCondition ; e:ssICModel g:model ; e:ssICType f:typeA ; e:ssICClaim f:icClaim .
+f:participation a e:ParticipationCondition ; e:ssParticipationModel g:model ; e:ssParticipationType f:typeA ; e:ssParticipationClaim f:participationClaim .
+f:outcome a e:SignallingCandidateOutcome ; e:ssOutcomeModel g:model ; e:ssOutcomeSenderStrategy f:senderStrategy ; e:ssOutcomeReceiverResponse f:receiverResponse ; e:ssOutcomeBelief t:posterior ; e:ssOutcomeStatus "proposed"^^xsd:string .
+f:rule a e:SignallingConditionalRule ; e:ssRulePremise f:icClaim ; e:ssRuleConclusion f:resultClaim ; e:ssRuleSource g:source .
+f:application a e:SignallingConditionalApplication ; e:ssApplicationModel g:model ; e:ssApplicationRule f:rule ; e:ssApplicationAssessment f:assessment ; e:ssApplicationContext g:context ; e:ssApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:assessment a e:AssumptionAssessment ; e:modelAssumptionAssessment g:model ; e:assessedProposition f:icClaim ; e:assumptionDisposition "adopted"^^xsd:string .

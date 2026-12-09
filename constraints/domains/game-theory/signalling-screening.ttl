@@ -1,0 +1,167 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:PrivateTypeSpecificationPhase38cShape a sh:NodeShape ; sh:targetClass e:PrivateTypeSpecification ;
+ sh:property [ sh:path e:ssTypeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssTypeHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:ssTypeContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SenderRoleAttributionPhase38cShape a sh:NodeShape ; sh:targetClass e:SenderRoleAttribution ;
+ sh:property [ sh:path e:ssSenderModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssSenderParticipant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:ReceiverRoleAttributionPhase38cShape a sh:NodeShape ; sh:targetClass e:ReceiverRoleAttribution ;
+ sh:property [ sh:path e:ssReceiverModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssReceiverParticipant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:SignalChoicePhase38cShape a sh:NodeShape ; sh:targetClass e:SignalChoice ;
+ sh:property [ sh:path e:ssSignalModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssSignalContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SignalCostSpecificationPhase38cShape a sh:NodeShape ; sh:targetClass e:SignalCostSpecification ;
+ sh:property [ sh:path e:ssCostModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssCostType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PrivateTypeSpecification ] ;
+ sh:property [ sh:path e:ssCostSignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignalChoice ] ;
+ sh:property [ sh:path e:ssCostClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SenderTypeContingentStrategyPhase38cShape a sh:NodeShape ; sh:targetClass e:SenderTypeContingentStrategy ;
+ sh:property [ sh:path e:ssStrategyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssStrategySender ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SenderRoleAttribution ] ;
+ sh:property [ sh:path e:ssStrategyType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PrivateTypeSpecification ] ;
+ sh:property [ sh:path e:ssStrategySignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignalChoice ] .
+
+e:ReceiverResponseRulePhase38cShape a sh:NodeShape ; sh:targetClass e:ReceiverResponseRule ;
+ sh:property [ sh:path e:ssResponseModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssResponseReceiver ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ReceiverRoleAttribution ] ;
+ sh:property [ sh:path e:ssResponseSignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignalChoice ] ;
+ sh:property [ sh:path e:ssResponseClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ScreeningContractPhase38cShape a sh:NodeShape ; sh:targetClass e:ScreeningContract ;
+ sh:property [ sh:path e:ssContractModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssContractClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ScreeningMenuPhase38cShape a sh:NodeShape ; sh:targetClass e:ScreeningMenu ;
+ sh:property [ sh:path e:ssMenuModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssMenuContract ; sh:minCount 1 ; sh:class e:ScreeningContract ] .
+
+e:IncentiveCompatibilityConditionPhase38cShape a sh:NodeShape ; sh:targetClass e:IncentiveCompatibilityCondition ;
+ sh:property [ sh:path e:ssICModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssICType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PrivateTypeSpecification ] ;
+ sh:property [ sh:path e:ssICClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ParticipationConditionPhase38cShape a sh:NodeShape ; sh:targetClass e:ParticipationCondition ;
+ sh:property [ sh:path e:ssParticipationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssParticipationType ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:PrivateTypeSpecification ] ;
+ sh:property [ sh:path e:ssParticipationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:OffPathBeliefSpecificationPhase38cShape a sh:NodeShape ; sh:targetClass e:OffPathBeliefSpecification ;
+ sh:property [ sh:path e:ssOffPathModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssOffPathReceiver ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ReceiverRoleAttribution ] ;
+ sh:property [ sh:path e:ssOffPathSignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignalChoice ] ;
+ sh:property [ sh:path e:ssOffPathBelief ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GamePosteriorBelief ] .
+
+e:SignallingCandidateOutcomePhase38cShape a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ;
+ sh:property [ sh:path e:ssOutcomeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssOutcomeSenderStrategy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SenderTypeContingentStrategy ] ;
+ sh:property [ sh:path e:ssOutcomeReceiverResponse ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ReceiverResponseRule ] ;
+ sh:property [ sh:path e:ssOutcomeBelief ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GamePosteriorBelief ] .
+
+e:SignallingConditionalRulePhase38cShape a sh:NodeShape ; sh:targetClass e:SignallingConditionalRule ;
+ sh:property [ sh:path e:ssRulePremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:ssRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:ssRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:SignallingConditionalApplicationPhase38cShape a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ;
+ sh:property [ sh:path e:ssApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ssApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignallingConditionalRule ] ;
+ sh:property [ sh:path e:ssApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ssApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
+
+e:SignallingCandidateOutcomePhase38cStatus a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ; sh:property [ sh:path e:ssOutcomeStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("proposed"^^xsd:string "checked-in-model"^^xsd:string "unresolved"^^xsd:string) ] .
+e:SignallingConditionalApplicationPhase38cStatus a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ; sh:property [ sh:path e:ssApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:SignallingAlignment0 a sh:NodeShape ; sh:targetClass e:PrivateTypeSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssTypeModel ?m ; e:ssTypeHolder ?v . FILTER NOT EXISTS { ?v e:gtParticipantModel ?m } }""" ] .
+
+e:SignallingAlignment1 a sh:NodeShape ; sh:targetClass e:SenderRoleAttribution ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssSenderModel ?m ; e:ssSenderParticipant ?v . FILTER NOT EXISTS { ?v e:gtParticipantModel ?m } }""" ] .
+
+e:SignallingAlignment2 a sh:NodeShape ; sh:targetClass e:ReceiverRoleAttribution ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssReceiverModel ?m ; e:ssReceiverParticipant ?v . FILTER NOT EXISTS { ?v e:gtParticipantModel ?m } }""" ] .
+
+e:SignallingAlignment3 a sh:NodeShape ; sh:targetClass e:SignalCostSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssCostModel ?m ; e:ssCostType ?v . FILTER NOT EXISTS { ?v e:ssTypeModel ?m } }""" ] .
+
+e:SignallingAlignment4 a sh:NodeShape ; sh:targetClass e:SignalCostSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssCostModel ?m ; e:ssCostSignal ?v . FILTER NOT EXISTS { ?v e:ssSignalModel ?m } }""" ] .
+
+e:SignallingAlignment5 a sh:NodeShape ; sh:targetClass e:SenderTypeContingentStrategy ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssStrategyModel ?m ; e:ssStrategySender ?v . FILTER NOT EXISTS { ?v e:ssSenderModel ?m } }""" ] .
+
+e:SignallingAlignment6 a sh:NodeShape ; sh:targetClass e:SenderTypeContingentStrategy ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssStrategyModel ?m ; e:ssStrategyType ?v . FILTER NOT EXISTS { ?v e:ssTypeModel ?m } }""" ] .
+
+e:SignallingAlignment7 a sh:NodeShape ; sh:targetClass e:SenderTypeContingentStrategy ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssStrategyModel ?m ; e:ssStrategySignal ?v . FILTER NOT EXISTS { ?v e:ssSignalModel ?m } }""" ] .
+
+e:SignallingAlignment8 a sh:NodeShape ; sh:targetClass e:ReceiverResponseRule ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssResponseModel ?m ; e:ssResponseReceiver ?v . FILTER NOT EXISTS { ?v e:ssReceiverModel ?m } }""" ] .
+
+e:SignallingAlignment9 a sh:NodeShape ; sh:targetClass e:ReceiverResponseRule ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssResponseModel ?m ; e:ssResponseSignal ?v . FILTER NOT EXISTS { ?v e:ssSignalModel ?m } }""" ] .
+
+e:SignallingAlignment10 a sh:NodeShape ; sh:targetClass e:ScreeningMenu ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssMenuModel ?m ; e:ssMenuContract ?v . FILTER NOT EXISTS { ?v e:ssContractModel ?m } }""" ] .
+
+e:SignallingAlignment11 a sh:NodeShape ; sh:targetClass e:IncentiveCompatibilityCondition ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssICModel ?m ; e:ssICType ?v . FILTER NOT EXISTS { ?v e:ssTypeModel ?m } }""" ] .
+
+e:SignallingAlignment12 a sh:NodeShape ; sh:targetClass e:ParticipationCondition ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssParticipationModel ?m ; e:ssParticipationType ?v . FILTER NOT EXISTS { ?v e:ssTypeModel ?m } }""" ] .
+
+e:SignallingAlignment13 a sh:NodeShape ; sh:targetClass e:OffPathBeliefSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOffPathModel ?m ; e:ssOffPathReceiver ?v . FILTER NOT EXISTS { ?v e:ssReceiverModel ?m } }""" ] .
+
+e:SignallingAlignment14 a sh:NodeShape ; sh:targetClass e:OffPathBeliefSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOffPathModel ?m ; e:ssOffPathSignal ?v . FILTER NOT EXISTS { ?v e:ssSignalModel ?m } }""" ] .
+
+e:SignallingAlignment15 a sh:NodeShape ; sh:targetClass e:OffPathBeliefSpecification ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOffPathModel ?m ; e:ssOffPathBelief ?v . FILTER NOT EXISTS { ?v e:gisPosteriorModel ?m } }""" ] .
+
+e:SignallingAlignment16 a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOutcomeModel ?m ; e:ssOutcomeSenderStrategy ?v . FILTER NOT EXISTS { ?v e:ssStrategyModel ?m } }""" ] .
+
+e:SignallingAlignment17 a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOutcomeModel ?m ; e:ssOutcomeReceiverResponse ?v . FILTER NOT EXISTS { ?v e:ssResponseModel ?m } }""" ] .
+
+e:SignallingAlignment18 a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssOutcomeModel ?m ; e:ssOutcomeBelief ?v . FILTER NOT EXISTS { ?v e:gisPosteriorModel ?m } }""" ] .
+
+e:SignallingAlignment19 a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ; sh:sparql [
+ sh:message "Cross-model signalling attribution is not permitted." ;
+ sh:select """SELECT $this WHERE { $this e:ssApplicationModel ?m ; e:ssApplicationContext ?v . FILTER NOT EXISTS { ?v e:evaluationModel ?m } }""" ] .
+
+e:SignallingRuleApplicationValidation a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ;
+ sh:sparql [ sh:message "Every assessment must refer to a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ssApplicationModel ?m ; e:ssApplicationRule ?r ; e:ssApplicationAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:ssRulePremise ?p } }""" ] ;
+ sh:sparql [ sh:message "Satisfied status requires all registered premises adopted." ; sh:select """SELECT $this WHERE { $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?r ; e:ssApplicationModel ?m . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:ssRulePremise ?p . FILTER NOT EXISTS { $this e:ssApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ssApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] ;
+ sh:sparql [ sh:message "Violated status requires an explicitly rejected registered premise." ; sh:select """SELECT $this WHERE { $this e:ssApplicationStatus ?status ; e:ssApplicationRule ?r . FILTER(STR(?status) = "assumptions-violated") FILTER NOT EXISTS { $this e:ssApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:ssRulePremise ?p . FILTER(STR(?d) = "rejected") } }""" ] .
