@@ -32,6 +32,13 @@ public final class Validate {
                     return IRI.create(root.resolve(module.equals("effo") ? "ontology/effo.ttl" : "ontology/foundations/" + module + ".ttl").toFile());
                 }
             }
+            // OWLAPI uses the mapper when creating named in-memory ontologies too.
+            // Give each synthetic fixture a separate local document identity.
+            for (String fixture : new String[]{"core/agents", "core/resources", "semantic-boundaries", "d5b", "b1"}) {
+                if (s.equals(NS + "validation/" + fixture)) {
+                    return IRI.create(root.resolve("tools/owl-validation/target/in-memory-fixtures/" + fixture + ".owl").toFile());
+                }
+            }
             // No remote fallback: unknown imports must fail locally.
             return IRI.create(root.resolve("tools/owl-validation/UNRESOLVED-IMPORT").toFile());
         });
