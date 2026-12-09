@@ -47,3 +47,52 @@ def test_no_new_semantic_assertions_in_aggregation_profile():
     assert len(list(graph.subjects(RDF.type,OWL.Class)))==0
     assert len(list(graph.subjects(RDF.type,OWL.ObjectProperty)))==0
     assert len(list(graph.subjects(RDF.type,OWL.DatatypeProperty)))==0
+
+
+def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_extension():
+    """The combined OWL profile supplies declarations across independent imports.
+
+    The original epistemic extension references these three ranges without
+    importing their declaration module directly. They are all declared in the
+    complete, checked 33-ontology union, so combined reasoning must not drop
+    the context module or replace this check with a profile-violation waiver.
+    """
+    modules, edges = inventory()
+    root = 'https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'
+    closure = set()
+    todo = [root]
+    while todo:
+        current = todo.pop()
+        if current in closure:
+            continue
+        closure.add(current)
+        todo.extend(edges[current])
+    assert closure == set(modules)
+
+    union = Graph()
+    for iri in closure:
+        union.parse(modules[iri], format='turtle')
+
+    ns = 'https://w3id.org/effo/'
+    context = 'https://w3id.org/effo/ontology/context'
+    assert context in closure
+    extension = Graph().parse(
+        ROOT/'ontology/extensions/epistemology/epistemic-evaluation.ttl',
+        format='turtle'
+    )
+    from rdflib import RDFS
+    for term in ['EvidenceItem', 'ModelSpecification', 'SourceVersion']:
+        uri = URIRef(ns + term)
+        assert (None, RDFS.range, uri) in extension
+        assert (uri, RDF.type, OWL.Class) in union
+
+
+def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
+    """Keep the full OWL 2 DL gate, rather than ignoring undeclared classes."""
+    source = (ROOT/'tools/owl-validation/src/main/java/org/effo/validation/'
+              'SpecialisedProfileChecks.java').read_text()
+    assert 'm.addAxioms(combined, item.getAxioms())' in source
+    assert 'new OWL2DLProfile().checkOntology(combined)' in source
+    assert 'require(violations.isInProfile(), "S2: specialised OWL 2 DL profile")' in source
+    assert 'reasoner.isConsistent()' in source
+    assert 'getUnsatisfiableClasses()' in source

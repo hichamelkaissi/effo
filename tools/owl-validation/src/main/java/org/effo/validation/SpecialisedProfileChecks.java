@@ -71,7 +71,21 @@ public final class SpecialisedProfileChecks {
         }
         require(closure.size() == documents.size() && closure.containsAll(documents.keySet()),
             "S1: complete " + documents.size() + "-module specialised import closure");
-        var violations = new OWL2DLProfile().checkOntology(ontology);
+        // OWLAPI visits imported ontologies separately during profile checking.
+        // In the archived epistemic-evaluation module, three class ranges are
+        // declared in the independently imported foundation/context ontology.
+        // Checking that older module in isolation reports those classes as
+        // undeclared, even though the *complete* 33-document reasoning profile
+        // contains their declarations.  Validate the union of all imported
+        // axioms as one ontology: this is the axiom set actually being reasoned
+        // over, and it preserves the historical byte-pinned modules unchanged.
+        // This is not a waiver: the OWL 2 DL rules still apply to every axiom,
+        // and the full import closure is checked above before merging.
+        OWLOntology combined = m.createOntology();
+        for (OWLOntology item : ontology.getImportsClosure()) {
+            m.addAxioms(combined, item.getAxioms());
+        }
+        var violations = new OWL2DLProfile().checkOntology(combined);
         violations.getViolations().forEach(System.out::println);
         require(violations.isInProfile(), "S2: specialised OWL 2 DL profile");
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
