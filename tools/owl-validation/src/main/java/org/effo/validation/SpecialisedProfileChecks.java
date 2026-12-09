@@ -27,6 +27,7 @@ import org.semanticweb.HermiT.ReasonerFactory;
  */
 public final class SpecialisedProfileChecks {
     private static final String NS = "https://w3id.org/effo/";
+    private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
 
@@ -38,6 +39,7 @@ public final class SpecialisedProfileChecks {
     public static void run(Path root) throws Exception {
         Path directory = root.resolve("ontology");
         Map<IRI, IRI> documents = new HashMap<>();
+        Set<IRI> imported = new HashSet<>();
         try (Stream<Path> paths = Files.walk(directory)) {
             for (Path p : paths.filter(f -> f.toString().endsWith(".ttl")).toList()) {
                 String data = Files.readString(p);
@@ -46,6 +48,8 @@ public final class SpecialisedProfileChecks {
                 IRI id = IRI.create(match.group(1));
                 if (!id.toString().startsWith(NS + "ontology/"))
                     throw new IOException("Unexpected ontology IRI: " + id);
+                Matcher imports = IMPORT_DECL.matcher(data);
+                while (imports.find()) imported.add(IRI.create(imports.group(1)));
                 if (documents.put(id, IRI.create(p.toFile())) != null)
                     throw new IOException("Duplicate ontology IRI: " + id);
             }
@@ -53,14 +57,20 @@ public final class SpecialisedProfileChecks {
         OWLOntologyManager m = OWLManager.createOWLOntologyManager();
         m.getIRIMappers().add(id -> documents.getOrDefault(id,
             IRI.create(root.resolve("tools/owl-validation/UNRESOLVED-SPECIALISED-IMPORT").toFile())));
-        Path entry = root.resolve("ontology/profiles/effo-cross-domain-integration.ttl");
+        // Select the unique import-chain head. New specialised domains extend the
+        // closure without changing this Java validator or its historical checks.
+        Set<IRI> heads = new HashSet<>(documents.keySet());
+        heads.removeAll(imported);
+        require(heads.size() == 1, "S0: exactly one specialised import-chain head");
+        IRI entryId = heads.iterator().next();
+        Path entry = Path.of(documents.get(entryId).toURI());
         OWLOntology ontology = m.loadOntologyFromOntologyDocument(entry.toFile());
         Set<IRI> closure = new HashSet<>();
         for (OWLOntology item : ontology.getImportsClosure()) {
             closure.add(item.getOntologyID().getOntologyIRI().orElseThrow());
         }
-        require(closure.size() == 30 && closure.containsAll(documents.keySet()),
-            "S1: complete 30-module specialised import closure");
+        require(closure.size() == documents.size() && closure.containsAll(documents.keySet()),
+            "S1: complete " + documents.size() + "-module specialised import closure");
         var violations = new OWL2DLProfile().checkOntology(ontology);
         violations.getViolations().forEach(System.out::println);
         require(violations.isInProfile(), "S2: specialised OWL 2 DL profile");

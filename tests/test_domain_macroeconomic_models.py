@@ -11,6 +11,10 @@ ONTO=ROOT/'ontology/domains/macroeconomics/macroeconomic-models.ttl'
 SHAPES=ROOT/'constraints/domains/macroeconomics/macroeconomic-models.ttl'
 FIXTURE=ROOT/'tests/fixtures/domains/macroeconomic_models_positive.ttl'
 def fixture():return Graph().parse(FIXTURE,format='turtle')
+def macro_ontology():
+    ontology=Graph().parse(ONTO,format='turtle')
+    ontology.parse(ROOT/'ontology/domains/macroeconomics/national-accounts-foundations.ttl',format='turtle')
+    return ontology
 def local_validate(g):
     """Conservative fallback for authored SHACL checks; not a pySHACL substitute."""
     ontology=Graph().parse(ONTO,format='turtle');ontology.parse(ROOT/'ontology/domains/macroeconomics/national-accounts-foundations.ttl',format='turtle');s=Graph().parse(SHAPES,format='turtle')
@@ -64,7 +68,7 @@ def local_validate(g):
 def conforms(g):
     try:from pyshacl import validate
     except ImportError:return local_validate(g)
-    ok,_,report=validate(g,shacl_graph=Graph().parse(SHAPES,format='turtle'),advanced=True,inference='rdfs')
+    ok,_,report=validate(g,shacl_graph=Graph().parse(SHAPES,format='turtle'),ont_graph=macro_ontology(),advanced=True,inference='rdfs')
     return bool(ok)
 def test_lock():assert check()[0]==32
 def test_positive():assert conforms(fixture())
@@ -106,5 +110,5 @@ def test_independent_sources_are_not_truth():
 def test_pyshacl_sparql_constraints():
     from pyshacl import validate
     bad=fixture();bad.set((T.decision,E.mmDecisionClaim,T.claimRBC))
-    ok,_,_=validate(bad,shacl_graph=Graph().parse(SHAPES,format='turtle'),advanced=True,inference='rdfs')
+    ok,_,_=validate(bad,shacl_graph=Graph().parse(SHAPES,format='turtle'),ont_graph=macro_ontology(),advanced=True,inference='rdfs')
     assert not ok

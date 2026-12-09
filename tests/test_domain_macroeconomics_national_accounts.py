@@ -77,7 +77,7 @@ def basic_check(g):
 def conforms(g):
     try:from pyshacl import validate
     except ImportError:return basic_check(g)
-    result,_,_=validate(g,shacl_graph=shapes(),advanced=True,inference='rdfs',abort_on_first=False)
+    result,_,_=validate(g,shacl_graph=shapes(),ont_graph=Graph().parse(ONTO,format='turtle'),advanced=True,inference='rdfs',abort_on_first=False)
     return bool(result)
 
 def test_profile():assert check()==(31, len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.Class))) + len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.ObjectProperty))) + len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.DatatypeProperty))))
@@ -128,5 +128,6 @@ def test_owl_metadata_no_missing_term_definitions():
 @pytest.mark.skipif(__import__('importlib').util.find_spec('pyshacl') is None, reason='pySHACL not installed locally')
 def test_actual_pyshacl():
     from pyshacl import validate
-    passed,_,_=validate(fixture(),shacl_graph=shapes(),advanced=True,inference='rdfs')
+    passed,_,report=validate(fixture(),shacl_graph=shapes(),ont_graph=Graph().parse(ONTO,format='turtle'),advanced=True,inference='rdfs')
+    assert passed, report
     assert passed
