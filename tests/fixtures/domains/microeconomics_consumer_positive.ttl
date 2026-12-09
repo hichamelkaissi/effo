@@ -1,0 +1,105 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/consumer/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Synthetic textbook-style illustration, not an empirical household observation.
+f:standard a e:MicroeconomicModelSpecification, e:ModelSpecification .
+f:relaxed a e:MicroeconomicModelSpecification, e:ModelSpecification .
+f:source a e:SourceVersion .
+f:decision a e:DecisionSituation .
+f:preferences a e:PreferenceRelationRecord .
+f:alternatives a e:ConsumptionSetDescription .
+f:feasibility a e:BudgetFeasibilityDescription .
+f:utilitySet a e:MathematicalSet .
+f:expenditureSet a e:MathematicalSet .
+f:utilityFunction a e:MathematicalFunction .
+f:priceExpenditure a e:MathematicalFunction .
+f:indirectUtilityFunction a e:MathematicalFunction .
+f:minimalExpenditureFunction a e:MathematicalFunction .
+f:notationSlutsky a e:MathematicalNotation ;
+ e:notationText "\\frac{\\partial x_i(p,m)}{\\partial p_j} = \\frac{\\partial h_i(p,u)}{\\partial p_j}\\big|_{u=v(p,m)} - x_j(p,m)\\frac{\\partial x_i(p,m)}{\\partial m}"^^xsd:string ;
+ e:notationFormat "latex"^^xsd:string .
+f:notationRestrictions a e:MathematicalNotation ; e:notationText "p_1>0, p_2>0, m>0, 0<a<1"^^xsd:string ; e:notationFormat "latex"^^xsd:string .
+f:statement a e:Proposition .
+f:uncompensatedClaim a e:Proposition .
+f:compensatedClaim a e:Proposition .
+f:indirectClaim a e:Proposition .
+f:expenditureClaim a e:Proposition .
+f:slutskyIdentity a e:Proposition .
+f:strictPrices a e:Proposition ; rdfs:comment "Strictly positive prices in the illustrative two-good budget model"^^xsd:string .
+f:regularDemand a e:Proposition ; rdfs:comment "Relevant local derivatives of Hicksian and Marshallian demand exist"^^xsd:string .
+f:matchingTargets a e:Proposition ; rdfs:comment "Compensation holds utility at v(p,m) for the same model"^^xsd:string .
+f:wellDefinedRepresentation a e:Proposition ; rdfs:comment "Utility represents the specified preference ordering on the relevant domain"^^xsd:string .
+f:primalAttainment a e:Proposition ; rdfs:comment "Utility maximisation attains a finite solution in the specified local domain"^^xsd:string .
+f:compensatedAttainment a e:Proposition ; rdfs:comment "The expenditure-minimisation problem is feasible and attains its local target"^^xsd:string .
+
+f:choice a e:ConsumerChoiceProblem ;
+ e:microModel f:standard ; e:microSituation f:decision ; e:consumptionPossibilities f:alternatives ;
+ e:budgetFeasibility f:feasibility ; e:microPreferences f:preferences .
+f:utilityMax a e:ConsumerUtilityMaximisation, e:OptimisationProblemDescription ;
+ e:optimisationModel f:standard ; e:optimisationFeasibleSet f:utilitySet ;
+ e:optimisationObjective f:utilityFunction ; e:optimisationCharacterisation f:statement ;
+ e:consumerOptimisationChoice f:choice .
+f:expenditureMin a e:ConsumerExpenditureMinimisation, e:OptimisationProblemDescription ;
+ e:optimisationModel f:standard ; e:optimisationFeasibleSet f:expenditureSet ;
+ e:optimisationObjective f:priceExpenditure ; e:optimisationCharacterisation f:statement ;
+ e:consumerOptimisationChoice f:choice .
+f:marshallian a e:MarshallianDemandSpecification, e:DemandCorrespondenceDescription ;
+ e:demandModel f:standard ; e:demandProblem f:choice ; e:demandClaim f:uncompensatedClaim ;
+ e:marshallianOptimisation f:utilityMax .
+f:hicksian a e:HicksianDemandSpecification, e:DemandCorrespondenceDescription ;
+ e:demandModel f:standard ; e:demandProblem f:choice ; e:demandClaim f:compensatedClaim ;
+ e:hicksianOptimisation f:expenditureMin .
+f:indirect a e:IndirectUtilitySpecification ; e:indirectUtilityModel f:standard ;
+ e:indirectUtilityOptimisation f:utilityMax ; e:indirectUtilityMapping f:indirectUtilityFunction ;
+ e:indirectUtilityClaim f:indirectClaim .
+f:expenditure a e:ExpenditureFunctionSpecification ; e:expenditureFunctionModel f:standard ;
+ e:expenditureFunctionOptimisation f:expenditureMin ; e:expenditureFunctionMapping f:minimalExpenditureFunction ;
+ e:expenditureFunctionClaim f:expenditureClaim .
+f:slutsky a e:SlutskyDecompositionSpecification ;
+ e:slutskyModel f:standard ; e:slutskyMarshallian f:marshallian ;
+ e:slutskyHicksian f:hicksian ; e:slutskyClaim f:slutskyIdentity ; e:slutskyNotation f:notationSlutsky .
+f:parameters a e:ConsumerParameterSpecification ; e:consumerParameterModel f:standard ;
+ e:consumerParameterRestriction f:strictPrices ; e:consumerParameterNotation f:notationRestrictions .
+
+# All three necessary premises are explicitly identified by the rule, so a cited
+# subset of adopted assumptions cannot be treated as complete.
+f:rule a e:ConsumerTheoryRule ;
+ e:consumerRuleRequires f:strictPrices, f:regularDemand, f:matchingTargets,
+                        f:wellDefinedRepresentation, f:primalAttainment, f:compensatedAttainment ;
+ e:consumerRuleConclusion f:slutskyIdentity ; e:consumerRuleSource f:source ;
+ e:consumerRuleFormula f:notationSlutsky .
+f:standardContext a e:EpistemicEvaluationContext ; e:evaluationModel f:standard ;
+ e:evaluationQuestion "Under which stated modelling assumptions is the Slutsky decomposition applicable?"^^xsd:string .
+f:relaxedContext a e:EpistemicEvaluationContext ; e:evaluationModel f:relaxed ;
+ e:evaluationQuestion "Is the differentiability premise satisfied in a relaxed demand model?"^^xsd:string .
+
+f:assumePrices a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:strictPrices ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assumeRegular a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:regularDemand ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assumeMatching a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:matchingTargets ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assumeRepresentation a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:wellDefinedRepresentation ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assumePrimalAttainment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:primalAttainment ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assumeCompensatedAttainment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:standard ;
+ e:assessedProposition f:compensatedAttainment ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:rejectRegular a e:AssumptionAssessment ; e:modelAssumptionAssessment f:relaxed ;
+ e:assessedProposition f:regularDemand ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:relaxedPrices a e:AssumptionAssessment ; e:modelAssumptionAssessment f:relaxed ;
+ e:assessedProposition f:strictPrices ; e:assessmentSource f:source ; e:assumptionDisposition "undecided"^^xsd:string .
+
+f:standardApplication a e:ConsumerRuleApplication ;
+ e:consumerApplicationModel f:standard ; e:consumerApplicationRule f:rule ;
+ e:consumerApplicationAssessment f:assumePrices, f:assumeRegular, f:assumeMatching,
+                                 f:assumeRepresentation, f:assumePrimalAttainment, f:assumeCompensatedAttainment ;
+ e:consumerApplicationClaim f:slutskyIdentity ; e:consumerApplicationEpistemicContext f:standardContext ;
+ e:consumerApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:relaxedApplication a e:ConsumerRuleApplication ;
+ e:consumerApplicationModel f:relaxed ; e:consumerApplicationRule f:rule ;
+ e:consumerApplicationAssessment f:rejectRegular, f:relaxedPrices ;
+ e:consumerApplicationClaim f:slutskyIdentity ; e:consumerApplicationEpistemicContext f:relaxedContext ;
+ e:consumerApplicationStatus "assumptions-violated"^^xsd:string .
