@@ -1,0 +1,286 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:GTGameSpecificationShape a sh:NodeShape ; sh:targetClass e:GameSpecification ;
+ sh:property [ sh:path e:gtGameModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtGameParticipant ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtGameClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameParticipantAttributionShape a sh:NodeShape ; sh:targetClass e:GameParticipantAttribution ;
+ sh:property [ sh:path e:gtParticipantModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] .
+
+e:GTGameStrategySpecificationShape a sh:NodeShape ; sh:targetClass e:GameStrategySpecification ;
+ sh:property [ sh:path e:gtStrategyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtStrategyAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtStrategyClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameStrategyProfileShape a sh:NodeShape ; sh:targetClass e:GameStrategyProfile ;
+ sh:property [ sh:path e:gtProfileModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtProfileStrategy ; sh:minCount 1 ; sh:class e:GameStrategySpecification ] .
+
+e:GTGamePayoffSpecificationShape a sh:NodeShape ; sh:targetClass e:GamePayoffSpecification ;
+ sh:property [ sh:path e:gtPayoffModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtPayoffAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtPayoffClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameFeasibleCorrespondenceShape a sh:NodeShape ; sh:targetClass e:GameFeasibleCorrespondence ;
+ sh:property [ sh:path e:gtFeasibleModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtFeasibleAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtFeasibleClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameInformationStructureShape a sh:NodeShape ; sh:targetClass e:GameInformationStructure ;
+ sh:property [ sh:path e:gtInformationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtInformationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameBeliefAttributionShape a sh:NodeShape ; sh:targetClass e:GameBeliefAttribution ;
+ sh:property [ sh:path e:gtBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtBeliefAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtBeliefClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtBeliefSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:GTHigherOrderBeliefSpecificationShape a sh:NodeShape ; sh:targetClass e:HigherOrderBeliefSpecification ;
+ sh:property [ sh:path e:gtHigherBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtHigherBeliefAbout ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameBeliefAttribution ] ;
+ sh:property [ sh:path e:gtHigherBeliefHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtHigherBeliefClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtBeliefOrder ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:positiveInteger ] .
+
+e:GTCommonKnowledgeConditionShape a sh:NodeShape ; sh:targetClass e:CommonKnowledgeCondition ;
+ sh:property [ sh:path e:gtCommonKnowledgeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtCommonKnowledgeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameTypeSpecificationShape a sh:NodeShape ; sh:targetClass e:GameTypeSpecification ;
+ sh:property [ sh:path e:gtTypeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtTypeAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtTypeBelief ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameBeliefAttribution ] .
+
+e:GTGameSignalSpecificationShape a sh:NodeShape ; sh:targetClass e:GameSignalSpecification ;
+ sh:property [ sh:path e:gtSignalModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtSignalInformation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameInformationStructure ] ;
+ sh:property [ sh:path e:gtSignalClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameEquilibriumCandidateShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumCandidate ;
+ sh:property [ sh:path e:gtCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtCandidateProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameStrategyProfile ] ;
+ sh:property [ sh:path e:gtCandidateConcept ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameSolutionConcept ] .
+
+e:GTGameSolutionConceptShape a sh:NodeShape ; sh:targetClass e:GameSolutionConcept ;
+ sh:property [ sh:path e:gtSolutionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtSolutionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameBestResponseAssessmentShape a sh:NodeShape ; sh:targetClass e:GameBestResponseAssessment ;
+ sh:property [ sh:path e:gtBestResponseModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtBestResponseCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameEquilibriumCandidate ] ;
+ sh:property [ sh:path e:gtBestResponseAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtBestResponseFeasible ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameFeasibleCorrespondence ] ;
+ sh:property [ sh:path e:gtBestResponseClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameDeviationAssessmentShape a sh:NodeShape ; sh:targetClass e:GameDeviationAssessment ;
+ sh:property [ sh:path e:gtDeviationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtDeviationCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameEquilibriumCandidate ] ;
+ sh:property [ sh:path e:gtDeviationAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gtDeviationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameEquilibriumAssessmentShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:property [ sh:path e:gtEquilibriumModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtEquilibriumCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameEquilibriumCandidate ] ;
+ sh:property [ sh:path e:gtEquilibriumContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:gtEquilibriumStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:GTGameConditionalRuleShape a sh:NodeShape ; sh:targetClass e:GameConditionalRule ;
+ sh:property [ sh:path e:gtRulePremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:GTGameConditionalApplicationShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:property [ sh:path e:gtApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameConditionalRule ] ;
+ sh:property [ sh:path e:gtApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:gtApplicationConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:gtApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:GTGameStrategicComplementaritySpecificationShape a sh:NodeShape ; sh:targetClass e:GameStrategicComplementaritySpecification ;
+ sh:property [ sh:path e:gtComplementarityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtComplementarityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameFinancialInteractionSpecificationShape a sh:NodeShape ; sh:targetClass e:GameFinancialInteractionSpecification ;
+ sh:property [ sh:path e:gtFinancialModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtFinancialGame ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameSpecification ] ;
+ sh:property [ sh:path e:gtFinancialClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameClearingBenchmarkShape a sh:NodeShape ; sh:targetClass e:GameClearingBenchmark ;
+ sh:property [ sh:path e:gtBenchmarkModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtBenchmarkClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameFinancialCoordinationOutcomeShape a sh:NodeShape ; sh:targetClass e:GameFinancialCoordinationOutcome ;
+ sh:property [ sh:path e:gtOutcomeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtOutcomeGame ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameFinancialInteractionSpecification ] ;
+ sh:property [ sh:path e:gtOutcomeCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameEquilibriumCandidate ] ;
+ sh:property [ sh:path e:gtOutcomeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GTGameSourceAssessmentShape a sh:NodeShape ; sh:targetClass e:GameSourceAssessment ;
+ sh:property [ sh:path e:gtSourceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gtSourceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gtSourceReference ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:GTExclusiveAgentShape a sh:NodeShape ; sh:targetClass e:GameParticipantAttribution ;
+ sh:property [ sh:path e:gtActualAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:gtModelAgent ; sh:maxCount 1 ; sh:class e:ModelAgentRepresentation ] ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Exactly one actual or theoretical agent must be identified." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { BIND(EXISTS {$this e:gtActualAgent ?a} AS ?actual) BIND(EXISTS {$this e:gtModelAgent ?b} AS ?model) FILTER(?actual = ?model) }""" ] .
+
+e:GTModelAgentAlignmentShape a sh:NodeShape ; sh:targetClass e:GameParticipantAttribution ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Model agent must be represented in attributed model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtParticipantModel ?m ; e:gtModelAgent ?agent . FILTER NOT EXISTS { ?agent e:representedInSpecification ?m } }""" ] .
+e:GTAlignment0Shape a sh:NodeShape ; sh:targetClass e:GameSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtGameModel ?m ; e:gtGameParticipant ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment1Shape a sh:NodeShape ; sh:targetClass e:GameSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtGameModel ?m ; e:gtGameInformation ?x . ?x e:gtInformationModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment2Shape a sh:NodeShape ; sh:targetClass e:GameSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtGameModel ?m ; e:gtGamePayoff ?x . ?x e:gtPayoffModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment3Shape a sh:NodeShape ; sh:targetClass e:GameStrategySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtStrategyModel ?m ; e:gtStrategyAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment4Shape a sh:NodeShape ; sh:targetClass e:GameStrategyProfile ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtProfileModel ?m ; e:gtProfileStrategy ?x . ?x e:gtStrategyModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment5Shape a sh:NodeShape ; sh:targetClass e:GamePayoffSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtPayoffModel ?m ; e:gtPayoffAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment6Shape a sh:NodeShape ; sh:targetClass e:GameFeasibleCorrespondence ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtFeasibleModel ?m ; e:gtFeasibleAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment7Shape a sh:NodeShape ; sh:targetClass e:GameBeliefAttribution ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtBeliefModel ?m ; e:gtBeliefAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment8Shape a sh:NodeShape ; sh:targetClass e:HigherOrderBeliefSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtHigherBeliefModel ?m ; e:gtHigherBeliefAbout ?x . ?x e:gtBeliefModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment9Shape a sh:NodeShape ; sh:targetClass e:HigherOrderBeliefSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtHigherBeliefModel ?m ; e:gtHigherBeliefHolder ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment10Shape a sh:NodeShape ; sh:targetClass e:GameTypeSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtTypeModel ?m ; e:gtTypeAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment11Shape a sh:NodeShape ; sh:targetClass e:GameTypeSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtTypeModel ?m ; e:gtTypeBelief ?x . ?x e:gtBeliefModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment12Shape a sh:NodeShape ; sh:targetClass e:GameSignalSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtSignalModel ?m ; e:gtSignalInformation ?x . ?x e:gtInformationModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment13Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumCandidate ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtCandidateModel ?m ; e:gtCandidateProfile ?x . ?x e:gtProfileModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment14Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumCandidate ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtCandidateModel ?m ; e:gtCandidateConcept ?x . ?x e:gtSolutionModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment15Shape a sh:NodeShape ; sh:targetClass e:GameBestResponseAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtBestResponseModel ?m ; e:gtBestResponseCandidate ?x . ?x e:gtCandidateModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment16Shape a sh:NodeShape ; sh:targetClass e:GameBestResponseAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtBestResponseModel ?m ; e:gtBestResponseAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment17Shape a sh:NodeShape ; sh:targetClass e:GameBestResponseAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtBestResponseModel ?m ; e:gtBestResponseFeasible ?x . ?x e:gtFeasibleModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment18Shape a sh:NodeShape ; sh:targetClass e:GameDeviationAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtDeviationModel ?m ; e:gtDeviationCandidate ?x . ?x e:gtCandidateModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment19Shape a sh:NodeShape ; sh:targetClass e:GameDeviationAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtDeviationModel ?m ; e:gtDeviationAgent ?x . ?x e:gtParticipantModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment20Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtEquilibriumModel ?m ; e:gtEquilibriumCandidate ?x . ?x e:gtCandidateModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment21Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtEquilibriumModel ?m ; e:gtEquilibriumContext ?x . ?x e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment22Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtEquilibriumModel ?m ; e:gtEquilibriumBestResponse ?x . ?x e:gtBestResponseModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment23Shape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtApplicationModel ?m ; e:gtApplicationAssessment ?x . ?x e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment24Shape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtApplicationModel ?m ; e:gtApplicationContext ?x . ?x e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment25Shape a sh:NodeShape ; sh:targetClass e:GameFinancialInteractionSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtFinancialModel ?m ; e:gtFinancialGame ?x . ?x e:gtGameModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment26Shape a sh:NodeShape ; sh:targetClass e:GameFinancialCoordinationOutcome ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtOutcomeModel ?m ; e:gtOutcomeGame ?x . ?x e:gtFinancialModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTAlignment27Shape a sh:NodeShape ; sh:targetClass e:GameFinancialCoordinationOutcome ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:gtOutcomeModel ?m ; e:gtOutcomeCandidate ?x . ?x e:gtCandidateModel ?other . FILTER(?m != ?other) }""" ] .
+e:GTApplicationStatusShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:property [ sh:path e:gtApplicationStatus ; sh:in ( "assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string ) ] .
+e:GTEquilibriumStatusShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:property [ sh:path e:gtEquilibriumStatus ; sh:in ( "verified-in-model"^^xsd:string "refuted-in-model"^^xsd:string "unresolved"^^xsd:string ) ] .
+e:GTUnregisteredPremiseShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every assessed premise must be registered by the applied rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {  $this e:gtApplicationRule ?r ; e:gtApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:gtRulePremise ?p } }""" ] .
+e:GTIncorrectConclusionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion must coincide with registered result." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationRule ?r ; e:gtApplicationConclusion ?c . ?r e:gtRuleConclusion ?expected . FILTER(?c != ?expected) }""" ] .
+e:GTMissingSatisfiedPremiseShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "A satisfied rule application requires an adopted assessment for every premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationStatus "assumptions-satisfied"^^xsd:string ; e:gtApplicationRule ?r . ?r e:gtRulePremise ?p . FILTER NOT EXISTS { $this e:gtApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+e:GTSatisfiedButNotAdoptedShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied rule application cannot contain rejected or unresolved premises." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationStatus "assumptions-satisfied"^^xsd:string ; e:gtApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+e:GTViolatedWithoutRejectionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violated status requires a rejected registered premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationStatus "assumptions-violated"^^xsd:string ; e:gtApplicationRule ?r . FILTER NOT EXISTS { ?r e:gtRulePremise ?p . $this e:gtApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+e:GTUnresolvedWithRejectionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status must not conceal an explicitly rejected premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationStatus "unresolved"^^xsd:string ; e:gtApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
+e:GTUnresolvedAllAdoptedShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status needs a missing or non-adopted registered premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtApplicationStatus "unresolved"^^xsd:string ; e:gtApplicationRule ?r . FILTER NOT EXISTS { ?r e:gtRulePremise ?p . FILTER NOT EXISTS { $this e:gtApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+e:GTVerifiedRequiresAssessmentShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Verified-in-model equilibrium needs at least one best-response assessment and a separate completeness protocol." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:gtEquilibriumStatus "verified-in-model"^^xsd:string . FILTER NOT EXISTS { $this e:gtEquilibriumBestResponse ?br } }""" ] .
