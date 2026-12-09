@@ -1,0 +1,110 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+e:MM42MacroeconomicModelCaseShape a sh:NodeShape ; sh:targetClass e:MacroeconomicModelCase ;
+ sh:property [ sh:path e:mmFamily ; sh:minCount 1 ; sh:maxCount 2 ; sh:class e:MacroeconomicModelFamily ] ;
+ sh:property [ sh:path e:mmSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:mmModelIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroModelledParticipantShape a sh:NodeShape ; sh:targetClass e:MacroModelledParticipant ;
+ sh:property [ sh:path e:mmModelForParticipant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] .
+
+e:MM42MacroStructuralAssumptionShape a sh:NodeShape ; sh:targetClass e:MacroStructuralAssumption ;
+ sh:property [ sh:path e:mmAssumptionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] .
+
+e:MM42MacroExpectationSpecificationShape a sh:NodeShape ; sh:targetClass e:MacroExpectationSpecification ;
+ sh:property [ sh:path e:mmExpectationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] .
+
+e:MM42MacroShockSpecificationShape a sh:NodeShape ; sh:targetClass e:MacroShockSpecification ;
+ sh:property [ sh:path e:mmShockModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] .
+
+e:MM42MacroEquilibriumCandidateShape a sh:NodeShape ; sh:targetClass e:MacroEquilibriumCandidate ;
+ sh:property [ sh:path e:mmCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] .
+
+e:MM42MacroTheoreticalClaimShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ;
+ sh:property [ sh:path e:mmClaimModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:mmClaimSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:mmClaimPremise ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
+ sh:property [ sh:path e:mmClaimKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroModelDerivationAssessmentShape a sh:NodeShape ; sh:targetClass e:MacroModelDerivationAssessment ;
+ sh:property [ sh:path e:mmDerivationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroTheoreticalClaim ] ;
+ sh:property [ sh:path e:mmDerivationMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path e:mmDerivationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:mmDerivationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroEvidenceChallengeShape a sh:NodeShape ; sh:targetClass e:MacroEvidenceChallenge ;
+ sh:property [ sh:path e:mmChallengeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroTheoreticalClaim ] ;
+ sh:property [ sh:path e:mmChallengeEvidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EvidenceItem ] ;
+ sh:property [ sh:path e:mmChallengeContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:mmEvidenceStance ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroSourceAppraisalShape a sh:NodeShape ; sh:targetClass e:MacroSourceAppraisal ;
+ sh:property [ sh:path e:mmAppraisalSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:mmAppraisalMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path e:mmAppraisalNotes ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroClaimSynthesisShape a sh:NodeShape ; sh:targetClass e:MacroClaimSynthesis ;
+ sh:property [ sh:path e:mmSynthesisClaim ; sh:minCount 1 ; sh:class e:MacroTheoreticalClaim ] ;
+ sh:property [ sh:path e:mmSynthesisEvidence ; sh:minCount 1 ; sh:class e:MacroEvidenceChallenge ] ;
+ sh:property [ sh:path e:mmSynthesisContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:mmSynthesisStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:mmSynthesisLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroEpistemicDecisionShape a sh:NodeShape ; sh:targetClass e:MacroEpistemicDecision ;
+ sh:property [ sh:path e:mmDecisionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroTheoreticalClaim ] ;
+ sh:property [ sh:path e:mmDecisionSynthesis ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroClaimSynthesis ] ;
+ sh:property [ sh:path e:mmDecisionContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:mmDecisionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:mmDecisionRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroAccountingBridgeShape a sh:NodeShape ; sh:targetClass e:MacroAccountingBridge ;
+ sh:property [ sh:path e:mmBridgeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:mmBridgeAggregate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicAggregate ] ;
+ sh:property [ sh:path e:mmBridgeFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:mmBridgeQualification ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:MM42MacroPolicyImplicationShape a sh:NodeShape ; sh:targetClass e:MacroPolicyImplication ;
+ sh:property [ sh:path e:mmPolicyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:mmPolicySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:MM42MacroEmpiricalHypothesisShape a sh:NodeShape ; sh:targetClass e:MacroEmpiricalHypothesis ;
+ sh:property [ sh:path e:mmHypothesisModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:mmHypothesisSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:MM42MacroTheoreticalClaimEnumShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ; sh:property [ sh:path e:mmClaimKind ; sh:in ( "model-theorem"^^xsd:string "comparative-static"^^xsd:string "model-prediction"^^xsd:string "interpretation"^^xsd:string ) ] .
+
+e:MM42MacroModelDerivationAssessmentEnumShape a sh:NodeShape ; sh:targetClass e:MacroModelDerivationAssessment ; sh:property [ sh:path e:mmDerivationStatus ; sh:in ( "not-checked"^^xsd:string "checked-with-method"^^xsd:string "failed-check"^^xsd:string "unresolved"^^xsd:string ) ] .
+
+e:MM42MacroEvidenceChallengeEnumShape a sh:NodeShape ; sh:targetClass e:MacroEvidenceChallenge ; sh:property [ sh:path e:mmEvidenceStance ; sh:in ( "supporting"^^xsd:string "challenging"^^xsd:string "inconclusive"^^xsd:string "context-mismatch"^^xsd:string ) ] .
+
+e:MM42MacroClaimSynthesisEnumShape a sh:NodeShape ; sh:targetClass e:MacroClaimSynthesis ; sh:property [ sh:path e:mmSynthesisStatus ; sh:in ( "supported-with-caveats"^^xsd:string "contested"^^xsd:string "insufficient-evidence"^^xsd:string "unresolved"^^xsd:string ) ] .
+
+e:MM42MacroEpistemicDecisionEnumShape a sh:NodeShape ; sh:targetClass e:MacroEpistemicDecision ; sh:property [ sh:path e:mmDecisionStatus ; sh:in ( "supported-with-caveats"^^xsd:string "contested"^^xsd:string "insufficient-evidence"^^xsd:string "unresolved"^^xsd:string ) ] .
+
+e:MM42ClaimPremiseModelShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ; sh:sparql [
+ sh:message "Every required premise must belong to the exact model of its claim." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimModel ?m ; e:mmClaimPremise ?p . FILTER NOT EXISTS { ?p e:mmAssumptionModel ?m } }""" ] .
+e:MM42ModelAssumptionShape a sh:NodeShape ; sh:targetClass e:MacroeconomicModelCase ; sh:sparql [
+ sh:message "Each listed assumption must explicitly belong to this model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmAssumption ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel $this } }""" ] .
+e:MM42ModelParticipantShape a sh:NodeShape ; sh:targetClass e:MacroeconomicModelCase ; sh:sparql [
+ sh:message "Each model participant must be attributed to the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmAgent ?p . FILTER NOT EXISTS { ?p e:mmModelForParticipant $this } }""" ] .
+e:MM42ModelExpectationShape a sh:NodeShape ; sh:targetClass e:MacroeconomicModelCase ; sh:sparql [
+ sh:message "Expectation assumption must use the model that attributes it." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmExpectations ?p . FILTER NOT EXISTS { ?p e:mmExpectationModel $this } }""" ] .
+e:MM42EvidenceClaimModelShape a sh:NodeShape ; sh:targetClass e:MacroEvidenceChallenge ; sh:sparql [
+ sh:message "Evidence challenge context's model must match the target claim's model, where an evaluation model is stipulated." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmChallengeClaim ?c ; e:mmChallengeContext ?ctx . ?ctx e:evaluationModel ?m . FILTER NOT EXISTS { ?c e:mmClaimModel ?m } }""" ] .
+e:MM42DecisionSynthesisShape a sh:NodeShape ; sh:targetClass e:MacroEpistemicDecision ; sh:sparql [
+ sh:message "Decision must target a claim actually present in its own synthesis and use the synthesis's epistemic context." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmDecisionSynthesis ?s ; e:mmDecisionClaim ?c ; e:mmDecisionContext ?ctx . FILTER NOT EXISTS { ?s e:mmSynthesisClaim ?c ; e:mmSynthesisContext ?ctx } }""" ] .
+e:MM42SynthesisEvidenceShape a sh:NodeShape ; sh:targetClass e:MacroClaimSynthesis ; sh:sparql [
+ sh:message "Synthesis must not use evidence challenges of unlisted claims or foreign contexts." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmSynthesisEvidence ?challenge ; e:mmSynthesisContext ?ctx . FILTER NOT EXISTS { ?challenge e:mmChallengeClaim ?c ; e:mmChallengeContext ?ctx . $this e:mmSynthesisClaim ?c } }""" ] .
+e:MM42BridgeFrameworkShape a sh:NodeShape ; sh:targetClass e:MacroAccountingBridge ; sh:sparql [
+ sh:message "Statistical aggregate in bridge must belong to explicitly named national accounting framework." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmBridgeAggregate ?a ; e:mmBridgeFramework ?f . FILTER NOT EXISTS { ?a e:naAggregateFramework ?f } }""" ] .
