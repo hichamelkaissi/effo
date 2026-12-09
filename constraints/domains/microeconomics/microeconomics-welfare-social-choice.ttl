@@ -1,0 +1,212 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Data-quality constraints. No normative or mathematical conclusion is inferred.
+
+e:WelfareEvaluationSpecificationShape a sh:NodeShape ; sh:targetClass e:WelfareEvaluationSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfEvaluationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfEvaluationAlternative ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialAlternativeSpecification ] ;
+ sh:property [ sh:path e:wfEvaluationCriterion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NormativePrincipleSpecification ] ;
+ sh:property [ sh:path e:wfEvaluationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialAlternativeSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialAlternativeSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfAlternativeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfAlternativeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialChoiceProblemSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialChoiceProblemSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfProblemModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfProblemAlternative ; sh:minCount 1 ;  sh:class e:SocialAlternativeSpecification ] ;
+ sh:property [ sh:path e:wfProblemParticipant ; sh:minCount 1 ;  sh:class e:SocialChoiceAgentAttribution ] .
+
+e:SocialPreferenceProfileSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialPreferenceProfileSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfProfileModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfProfileProblem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialChoiceProblemSpecification ] ;
+ sh:property [ sh:path e:wfProfileClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialWelfareOrderingSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialWelfareOrderingSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfOrderingModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfOrderingProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialPreferenceProfileSpecification ] ;
+ sh:property [ sh:path e:wfOrderingClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialChoiceCorrespondenceSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialChoiceCorrespondenceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfChoiceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfChoiceProblem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialChoiceProblemSpecification ] ;
+ sh:property [ sh:path e:wfChoiceRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialAggregationRuleSpecification ] ;
+ sh:property [ sh:path e:wfChoiceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialWelfareFunctionalSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialWelfareFunctionalSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfFunctionalModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfFunctionalMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] ;
+ sh:property [ sh:path e:wfFunctionalNormativePrinciple ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NormativePrincipleSpecification ] .
+
+e:SocialAggregationRuleSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialAggregationRuleSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfAggregationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfAggregationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialChoiceAgentAttributionShape a sh:NodeShape ; sh:targetClass e:SocialChoiceAgentAttribution ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfAgentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfAgentPreferenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:NormativePrincipleSpecificationShape a sh:NodeShape ; sh:targetClass e:NormativePrincipleSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfNormativeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfNormativeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:DistributiveJusticeAssessmentShape a sh:NodeShape ; sh:targetClass e:DistributiveJusticeAssessment ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfJusticeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfJusticeAlternative ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SocialAlternativeSpecification ] ;
+ sh:property [ sh:path e:wfJusticePrinciple ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NormativePrincipleSpecification ] ;
+ sh:property [ sh:path e:wfJusticeClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:InterpersonalComparisonSpecificationShape a sh:NodeShape ; sh:targetClass e:InterpersonalComparisonSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfComparisonModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfComparisonClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:RightsConstraintSpecificationShape a sh:NodeShape ; sh:targetClass e:RightsConstraintSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfRightsModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfRightsClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SocialChoiceAxiomSpecificationShape a sh:NodeShape ; sh:targetClass e:SocialChoiceAxiomSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfAxiomModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfAxiomClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfAxiomSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:SocialChoiceImpossibilityClaimShape a sh:NodeShape ; sh:targetClass e:SocialChoiceImpossibilityClaim ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfImpossibilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfImpossibilityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfImpossibilityAxiom ; sh:minCount 1 ;  sh:class e:SocialChoiceAxiomSpecification ] .
+
+e:WelfareRuleSpecificationShape a sh:NodeShape ; sh:targetClass e:WelfareRuleSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfRulePremise ; sh:minCount 1 ;  sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:WelfareRuleApplicationShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:WelfareRuleSpecification ] ;
+ sh:property [ sh:path e:wfApplicationAssessment ; sh:minCount 1 ;  sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:wfApplicationConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:wfApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:SocialChoiceEvidenceAssessmentShape a sh:NodeShape ; sh:targetClass e:SocialChoiceEvidenceAssessment ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:wfEvidenceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:wfEvidenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:wfEvidenceSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:WFAgentIdentityChoiceShape a sh:NodeShape ; sh:targetClass e:SocialChoiceAgentAttribution ;
+ sh:property [ sh:path e:wfActualAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:wfModelAgent ; sh:maxCount 1 ; sh:class e:ModelAgentRepresentation ] ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Exactly one actual or model agent identity required." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { BIND(EXISTS { $this e:wfActualAgent ?a } AS ?real) BIND(EXISTS { $this e:wfModelAgent ?b } AS ?model) FILTER(?real = ?model) }""" ] .
+
+e:WFAgentModelAlignmentShape a sh:NodeShape ; sh:targetClass e:SocialChoiceAgentAttribution ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Model agent must be represented in the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfAgentModel ?m ; e:wfModelAgent ?a . FILTER NOT EXISTS { ?a e:representedInSpecification ?m } }""" ] .
+
+e:WFModelAlignment0Shape a sh:NodeShape ; sh:targetClass e:WelfareEvaluationSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfEvaluationModel ?model ; e:wfEvaluationAlternative ?other . ?other e:wfAlternativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment1Shape a sh:NodeShape ; sh:targetClass e:WelfareEvaluationSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfEvaluationModel ?model ; e:wfEvaluationCriterion ?other . ?other e:wfNormativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment2Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfProblemModel ?model ; e:wfProblemAlternative ?other . ?other e:wfAlternativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment3Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfProblemModel ?model ; e:wfProblemParticipant ?other . ?other e:wfAgentModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment4Shape a sh:NodeShape ; sh:targetClass e:SocialPreferenceProfileSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfProfileModel ?model ; e:wfProfileProblem ?other . ?other e:wfProblemModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment5Shape a sh:NodeShape ; sh:targetClass e:SocialWelfareOrderingSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfOrderingModel ?model ; e:wfOrderingProfile ?other . ?other e:wfProfileModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment6Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceCorrespondenceSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfChoiceModel ?model ; e:wfChoiceProblem ?other . ?other e:wfProblemModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment7Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceCorrespondenceSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfChoiceModel ?model ; e:wfChoiceRule ?other . ?other e:wfAggregationModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment8Shape a sh:NodeShape ; sh:targetClass e:SocialWelfareFunctionalSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfFunctionalModel ?model ; e:wfFunctionalNormativePrinciple ?other . ?other e:wfNormativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment9Shape a sh:NodeShape ; sh:targetClass e:DistributiveJusticeAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfJusticeModel ?model ; e:wfJusticeAlternative ?other . ?other e:wfAlternativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment10Shape a sh:NodeShape ; sh:targetClass e:DistributiveJusticeAssessment ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfJusticeModel ?model ; e:wfJusticePrinciple ?other . ?other e:wfNormativeModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment11Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceImpossibilityClaim ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfImpossibilityModel ?model ; e:wfImpossibilityAxiom ?other . ?other e:wfAxiomModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment12Shape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfApplicationModel ?model ; e:wfApplicationContext ?other . ?other e:evaluationModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFModelAlignment13Shape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:wfApplicationModel ?model ; e:wfApplicationAssessment ?other . ?other e:modelAssumptionAssessment ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+
+e:WFUnregisteredAssessmentShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every assessed premise must be registered by its rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationRule ?r ; e:wfApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:wfRulePremise ?p } }""" ] .
+
+e:WFWrongConclusionShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion must equal registered conclusion." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationRule ?r ; e:wfApplicationConclusion ?p . ?r e:wfRuleConclusion ?q . FILTER(?q != ?p) }""" ] .
+
+e:WFMissingAdoptedPremiseShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied requires every premise to have an adopted assessment." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationStatus "assumptions-satisfied"^^xsd:string ; e:wfApplicationRule ?r . ?r e:wfRulePremise ?p . FILTER NOT EXISTS { $this e:wfApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+
+e:WFSatisfiedRejectShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied applications may not contain rejected or unsettled assessments." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationStatus "assumptions-satisfied"^^xsd:string ; e:wfApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+
+e:WFViolatedNeedsRejectionShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violation requires explicitly rejected registered premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationStatus "assumptions-violated"^^xsd:string ; e:wfApplicationRule ?r . FILTER NOT EXISTS { ?r e:wfRulePremise ?p . $this e:wfApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+
+e:WFUnresolvedCannotRejectShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved cannot conceal a rejected premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationStatus "unresolved"^^xsd:string ; e:wfApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string . }""" ] .
+
+e:WFUnresolvedRequiresGapShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires a missing or unadopted premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:wfApplicationStatus "unresolved"^^xsd:string ; e:wfApplicationRule ?r . FILTER NOT EXISTS { ?r e:wfRulePremise ?p . FILTER NOT EXISTS { $this e:wfApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
