@@ -27,6 +27,12 @@ public final class Validate {
             if (s.equals(NS + "ontology/core/resources")) {
                 return IRI.create(root.resolve("ontology/core/resources.ttl").toFile());
             }
+            if (s.equals(NS + "ontology/core/rights-obligations")) {
+                return IRI.create(root.resolve("ontology/core/rights-obligations.ttl").toFile());
+            }
+            if (s.equals(NS + "validation/core/rights")) {
+                return IRI.create(root.resolve("tests/fixtures/core_rights_positive.ttl").toFile());
+            }
             for (String module : new String[]{"entity", "relation", "epistemology", "context", "effo"}) {
                 if (s.equals(NS + "ontology/" + module)) {
                     return IRI.create(root.resolve(module.equals("effo") ? "ontology/effo.ttl" : "ontology/foundations/" + module + ".ttl").toFile());
@@ -59,6 +65,7 @@ public final class Validate {
         } finally { r.dispose(); }
         CoreAgentChecks.run(m,root,o);
         CoreResourceChecks.run(m,root,o);
+        CoreRightsChecks.run(m,root,o);
         SemanticBoundaries.run(m,o);
         EpistemicBoundaries.run(m,o);
         RoleBoundaries.run(m,o);

@@ -1,0 +1,59 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+e:CoreRightsEconomicRightShape a sh:NodeShape ; sh:targetClass e:EconomicRight ; sh:targetSubjectsOf e:rightHolder, e:rightContext, e:rightValidity, e:rightTerms ; sh:nodeKind sh:IRI ; sh:class e:EconomicRight ;
+ sh:property [ sh:path e:rightHolder ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:rightContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:Context ] ;
+ sh:property [ sh:path e:rightValidity ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:rightTerms ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:InformationContent ] .
+
+e:CoreRightsDirectedClaimShape a sh:NodeShape ; sh:targetClass e:DirectedClaim ; sh:targetSubjectsOf e:claimCounterparty, e:correspondingObligation ; sh:nodeKind sh:IRI ; sh:class e:DirectedClaim ;
+ sh:property [ sh:path e:claimCounterparty ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:correspondingObligation ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:EconomicObligation ] .
+
+e:CoreRightsEconomicObligationShape a sh:NodeShape ; sh:targetClass e:EconomicObligation ; sh:targetSubjectsOf e:obligor, e:obligationContext, e:obligationValidity, e:obligationTerms ; sh:nodeKind sh:IRI ; sh:class e:EconomicObligation ;
+ sh:property [ sh:path e:obligor ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:obligationContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:Context ] ;
+ sh:property [ sh:path e:obligationValidity ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:obligationTerms ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class e:InformationContent ] .
+
+e:CoreRightsEconomicAgreementShape a sh:NodeShape ; sh:targetClass e:EconomicAgreement ; sh:targetSubjectsOf e:agreementParty, e:agreementClaim, e:agreementObligation, e:agreementDocument, e:agreementTerms ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgreement ;
+ sh:property [ sh:path e:agreementParty ; sh:minCount 2 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:agreementClaim ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:DirectedClaim ] ;
+ sh:property [ sh:path e:agreementObligation ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:EconomicObligation ] ;
+ sh:property [ sh:path e:agreementDocument ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:AgreementDocument ] ;
+ sh:property [ sh:path e:agreementTerms ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:InformationContent ] .
+
+e:CoreRightsResourceHoldingRecordShape a sh:NodeShape ; sh:targetClass e:ResourceHoldingRecord ; sh:targetSubjectsOf e:holdingAgent, e:holdingResource, e:holdingKind, e:holdingContext, e:holdingValidity ; sh:nodeKind sh:IRI ; sh:class e:ResourceHoldingRecord ;
+ sh:property [ sh:path e:holdingAgent ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:holdingResource ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:EconomicResource ] ;
+ sh:property [ sh:path e:holdingKind ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:in (e:ControlHolding e:CustodyHolding e:PossessionHolding) ] ;
+ sh:property [ sh:path e:holdingContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:Context ] ;
+ sh:property [ sh:path e:holdingValidity ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:TemporalContext ] .
+
+e:CoreRightsLegalApplicabilityRecordShape a sh:NodeShape ; sh:targetClass e:LegalApplicabilityRecord ; sh:targetSubjectsOf e:applicableLegalRule, e:applicableJurisdiction, e:legalApplicabilityValidity, e:legalExceptionStatus ; sh:nodeKind sh:IRI ; sh:class e:LegalApplicabilityRecord ;
+ sh:property [ sh:path e:applicableLegalRule ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:LegalRule ] ;
+ sh:property [ sh:path e:applicableJurisdiction ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:Jurisdiction ] ;
+ sh:property [ sh:path e:legalApplicabilityValidity ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:legalExceptionStatus ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:in (e:ExceptionApplies e:ExceptionDoesNotApply e:ExceptionUnknown) ] .
+
+e:CoreRightsLegalRuleShape a sh:NodeShape ; sh:targetClass e:LegalRule ; sh:targetSubjectsOf e:legalRuleText ; sh:nodeKind sh:IRI ; sh:class e:LegalRule ;
+ sh:property [ sh:path e:legalRuleText ; sh:minCount 0 ; sh:nodeKind sh:IRI ; sh:class e:LegalRuleText ] .
+
+e:CoreRightsLegalEnforceabilityAssessmentShape a sh:NodeShape ; sh:targetClass e:LegalEnforceabilityAssessment ; sh:targetSubjectsOf e:assessedAgreement, e:assessmentJurisdiction, e:enforceabilityValidity, e:enforceabilityStatus ; sh:nodeKind sh:IRI ; sh:class e:LegalEnforceabilityAssessment ;
+ sh:property [ sh:path e:assessedAgreement ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:EconomicAgreement ] ;
+ sh:property [ sh:path e:assessmentJurisdiction ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:Jurisdiction ] ;
+ sh:property [ sh:path e:enforceabilityValidity ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:enforceabilityStatus ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:maxCount 1 ; sh:in (e:EnforceabilityUndetermined e:RecordedEnforceable e:RecordedNotEnforceable) ] .
+e:CoreRightsOwnershipRightResourceShape a sh:NodeShape ; sh:targetClass e:OwnershipRight ; sh:property [ sh:path e:entitlementResource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicResource ; sh:nodeKind sh:IRI ] .
+e:CoreRightsBeneficialInterestResourceShape a sh:NodeShape ; sh:targetClass e:BeneficialInterest ; sh:property [ sh:path e:entitlementResource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicResource ; sh:nodeKind sh:IRI ] .
+e:CoreRightsBoundaryEconomicRightEconomicObligation a sh:NodeShape ; sh:targetClass e:EconomicRight ; sh:not [ sh:class e:EconomicObligation ] .
+e:CoreRightsBoundaryEconomicRightAgreementDocument a sh:NodeShape ; sh:targetClass e:EconomicRight ; sh:not [ sh:class e:AgreementDocument ] .
+e:CoreRightsBoundaryEconomicRightResourceHoldingRecord a sh:NodeShape ; sh:targetClass e:EconomicRight ; sh:not [ sh:class e:ResourceHoldingRecord ] .
+e:CoreRightsBoundaryEconomicAgreementAgreementDocument a sh:NodeShape ; sh:targetClass e:EconomicAgreement ; sh:not [ sh:class e:AgreementDocument ] .
+e:CoreRightsBoundaryEconomicAgreementEconomicRight a sh:NodeShape ; sh:targetClass e:EconomicAgreement ; sh:not [ sh:class e:EconomicRight ] .
+e:CoreRightsBoundaryEconomicAgreementEconomicObligation a sh:NodeShape ; sh:targetClass e:EconomicAgreement ; sh:not [ sh:class e:EconomicObligation ] .
+e:CoreRightsBoundaryLegalRuleTextLegalRule a sh:NodeShape ; sh:targetClass e:LegalRuleText ; sh:not [ sh:class e:LegalRule ] .
+e:CoreRightsBoundaryLegalEnforceabilityAssessmentEconomicAgreement a sh:NodeShape ; sh:targetClass e:LegalEnforceabilityAssessment ; sh:not [ sh:class e:EconomicAgreement ] .
+e:CoreRightsBoundaryLegalEnforceabilityAssessmentAgreementDocument a sh:NodeShape ; sh:targetClass e:LegalEnforceabilityAssessment ; sh:not [ sh:class e:AgreementDocument ] .
+e:CoreRightsBoundaryLegalEnforceabilityAssessmentLegalApplicabilityRecord a sh:NodeShape ; sh:targetClass e:LegalEnforceabilityAssessment ; sh:not [ sh:class e:LegalApplicabilityRecord ] .

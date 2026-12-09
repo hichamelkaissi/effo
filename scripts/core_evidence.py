@@ -48,7 +48,32 @@ def resources_evidence(root, cases, owl_passes=()):
         evidence=[]
         for identity in row['python_cases']:
             module,sep,name=identity.partition('::')
-            if not sep or module!='tests.test_core_resources' or not name:raise ValueError('Invalid resources case identity')
+            allowed = {'tests.test_core_resources'} | ({'tests.test_core_rights'} if row['id']=='ECQ-010' else set())
+            if not sep or module not in allowed or not name:raise ValueError('Invalid resources case identity')
+            evidence.append({'case':identity,'outcome':cases.get((module,name),'not_reported')})
+        evidence.extend({'case':'OWL::'+c,'outcome':'passed' if c in owl_passes else 'not_reported'} for c in row['owl_controls'])
+        out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':'bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable','evidence':evidence,'release_certified':False,'remaining':row['remaining']})
+    return out
+
+
+def rights_evidence(root, cases, owl_passes=()):
+    root=Path(root)
+    planned={r['id']:r for r in json.loads((root/'docs/specifications/core/core-manifest.json').read_text())['competency_contracts'] if r['owner']=='rights-obligations'}
+    manifest=json.loads((root/'docs/specifications/core/rights-obligations-evidence-contract.json').read_text())
+    rows=manifest['contracts']
+    if manifest['release_ready'] is not False or len(rows)!=len(planned) or {r['id'] for r in rows}!=set(planned):
+        raise ValueError('Core rights scope mismatch')
+    expected=set(json.loads((root/'docs/validation/owl-pass-contract.json').read_text())['expected_pass_entries'])
+    out=[]
+    for row in rows:
+        if any(row[k]!=planned[row['id']][k] for k in ('requirement','commitment','owner','scenario','kind','verification','expected_outcome')):
+            raise ValueError('Core rights contract changes original scenario')
+        if row['release_certified'] is not False or not row['bounded_scope'] or not row['python_cases'] or not row['owl_controls'] or not set(row['owl_controls'])<=expected:
+            raise ValueError('Invalid rights evidence')
+        evidence=[]
+        for identity in row['python_cases']:
+            module,sep,name=identity.partition('::')
+            if not sep or module!='tests.test_core_rights' or not name:raise ValueError('Invalid rights case identity')
             evidence.append({'case':identity,'outcome':cases.get((module,name),'not_reported')})
         evidence.extend({'case':'OWL::'+c,'outcome':'passed' if c in owl_passes else 'not_reported'} for c in row['owl_controls'])
         out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':'bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable','evidence':evidence,'release_certified':False,'remaining':row['remaining']})

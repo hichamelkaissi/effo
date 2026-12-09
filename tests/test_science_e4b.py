@@ -24,7 +24,7 @@ def test_component_invalid_type(kind):
     g.add((B.forgedClass,RDFS.subClassOf,E.InformationContent))
     with pytest.raises(ProvenanceError): validate(g)
 
-@pytest.mark.parametrize('component',[Literal('component'),BNode()])
+@pytest.mark.parametrize('component',[Literal('component'),BNode()],ids=['literal','blank-node'])
 def test_component_named_identity(component):
     g=graph(); g.add((component,RDF.type,E.InformationContent)); g.add((F.spec1,E.specificationComponent,component))
     with pytest.raises(ProvenanceError): validate(g)
