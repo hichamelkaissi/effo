@@ -87,3 +87,30 @@ e:GuardianInferenceWarrantShape sh:sparql [
    FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?evidence }
  }"""
 ] .
+
+# A historical supported disposition may remain in the audit trail even after
+# revision. A currently un-superseded supported disposition must be justified.
+e:GuardianCurrentDispositionSupport a sh:NodeShape ; sh:targetClass e:GuardianEpistemicDisposition ; sh:sparql [
+ sh:message "A currently supported disposition needs a same-proposition, same-context supporting warrant with identifiable evidence; superseded historical beliefs remain archivally valid." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:guardianDispositionStatus "supported" ;
+         e:guardianDispositionProposition ?claim ; e:guardianDispositionContext ?ctx .
+   FILTER NOT EXISTS { ?revision a e:GuardianBeliefRevision ; e:guardianRevisionEarlier $this ; e:guardianRevisionLater ?next . }
+   FILTER NOT EXISTS {
+     $this e:guardianDispositionWarrant ?w .
+     ?w e:guardianWarrantConclusion ?claim ; e:guardianWarrantContext ?ctx ;
+        e:guardianWarrantDisposition "supported" ; e:guardianWarrantEvidence ?ev .
+     ?ev a e:EvidenceItem .
+     FILTER(isIRI(?ev) || isBlank(?ev))
+   }
+ }""" ] .
+
+# A textual placeholder is not an evidence item, even if a supporting status is claimed.
+e:GuardianSupportedWarrantEvidenceType a sh:NodeShape ; sh:targetClass e:GuardianInferenceWarrant ; sh:sparql [
+ sh:message "Supporting inferential warrants require an identifiable EvidenceItem node, not a literal placeholder." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:guardianWarrantDisposition "supported" .
+   FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?ev . ?ev a e:EvidenceItem . FILTER(isIRI(?ev) || isBlank(?ev)) }
+ }""" ] .

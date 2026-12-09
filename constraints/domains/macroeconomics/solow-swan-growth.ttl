@@ -43,7 +43,7 @@ e:SOL43SolowComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:SolowC
 e:SOL43SolowEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ;
  sh:property [ sh:path e:solowTransferClaim ; sh:minCount 1 ; sh:class e:SolowComparativeStaticClaim ] ;
  sh:property [ sh:path e:solowTransferContext ; sh:minCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
- sh:property [ sh:path e:solowTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:solowTransferStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path e:solowTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 e:SOL43SolowCalibrationShape a sh:NodeShape ; sh:targetClass e:SolowCalibration ;
@@ -56,7 +56,9 @@ e:SOL43SolowSensitivityAssessmentShape a sh:NodeShape ; sh:targetClass e:SolowSe
  sh:property [ sh:path e:solowSensitivityAssumption ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
  sh:property [ sh:path e:solowSensitivityResult ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
-e:SOL43ParameterNameShape a sh:NodeShape ; sh:targetClass e:SolowGrowthParameter ; sh:property [ sh:path e:solowParameterName ; sh:in ( "saving_rate"^^xsd:string "labour_growth"^^xsd:string "technology_growth"^^xsd:string "depreciation_rate"^^xsd:string "capital_share"^^xsd:string ) ] .
+# The canonical five Solow parameter identifiers are benchmark example data, not a closed vocabulary.
+# A model may introduce independently defined, sourced parameters without changing EFFO.
+
 e:SOL43CandidateEnum a sh:NodeShape ; sh:targetClass e:SolowBalancedGrowthCandidate ; sh:property [ sh:path e:solowCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
 e:SOL43TransferEnum a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:property [ sh:path e:solowTransferStatus ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
 e:SOL43ClaimEnum a sh:NodeShape ; sh:targetClass e:SolowComparativeStaticClaim ; sh:property [ sh:path e:mmClaimKind ; sh:in ( "comparative-static"^^xsd:string ) ] .
@@ -64,3 +66,21 @@ e:SOL43WarrantForSupport a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransfe
 e:SOL43ClaimScopeShape a sh:NodeShape ; sh:targetClass e:SolowComparativeStaticClaim ; sh:sparql [ sh:message "Comparative static claims must use assumptions attached to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimModel ?m ; e:mmClaimPremise ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel ?m } }""" ] .
 e:SOL43ModelAssociationShape a sh:NodeShape ; sh:targetClass e:SolowSwanModel ; sh:sparql [ sh:message "Production, dynamics and parameter model pointers must match the parent Solow model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:solowProduction ?x . FILTER NOT EXISTS { ?x e:solowModelOfFunction $this } } UNION { $this e:solowDynamics ?x . FILTER NOT EXISTS { ?x e:solowModelOfDynamics $this } } UNION { $this e:solowParameter ?x . FILTER NOT EXISTS { ?x e:solowModelOfParameter $this } } }""" ] .
 e:SOL43TransferWarrantConclusionShape a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [ sh:message "Empirical warrant must cite the transfer's precise theoretical claim as a premise, not automatically establish the empirical conclusion." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:solowTransferClaim ?claim ; e:solowTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
+
+# Adoption of empirical support requires an extant, model-scope-aware supporting
+# warrant for a concrete conclusion, not merely a link to any historical warrant.
+e:SOL43CurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [
+ sh:message "A supported empirical transfer needs a currently supporting warrant, with the same inquiry context, its precise theory premise and inspectable evidence." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:solowTransferStatus "supported" ; e:solowTransferClaim ?claim ; e:solowTransferContext ?ctx .
+   FILTER NOT EXISTS {
+      $this e:solowTransferWarrant ?w ; e:solowTransferEvidence ?ev .
+      ?w e:guardianWarrantPremise ?claim ; e:guardianWarrantConclusion ?conclusion ;
+         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported" ;
+         e:guardianWarrantEvidence ?ev .
+      ?ev a e:EvidenceItem .
+      FILTER(isIRI(?ev) || isBlank(?ev))
+      FILTER(isIRI(?conclusion) || isBlank(?conclusion))
+   }
+ }""" ] .

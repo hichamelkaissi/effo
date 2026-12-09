@@ -45,11 +45,17 @@ def fallback_validate(g):
  for node in g.subjects(RDF.type,E.GuardianInferenceWarrant):
   status=str(g.value(node,E.guardianWarrantDisposition))
   if status not in {'supported','challenged','unresolved','withdrawn'}:return False
-  if status=='supported' and not g.value(node,E.guardianWarrantEvidence):return False
+  if status=='supported' and not any((ev,RDF.type,E.EvidenceItem) in g and not isinstance(ev,Literal) for ev in g.objects(node,E.guardianWarrantEvidence)):return False
  for node in g.subjects(RDF.type,E.GuardianInferenceChallenge):
   if not (g.value(node,E.guardianChallengeEvidence) or g.value(node,E.guardianChallengeDefeater)):return False
  for node in g.subjects(RDF.type,E.GuardianEpistemicDisposition):
   if str(g.value(node,E.guardianDispositionStatus)) not in {'supported','challenged','unresolved','withdrawn'}:return False
+  if str(g.value(node,E.guardianDispositionStatus))=='supported':
+   historical=any((r,E.guardianRevisionEarlier,node) in g and g.value(r,E.guardianRevisionLater) for r in g.subjects(RDF.type,E.GuardianBeliefRevision))
+   if not historical:
+    claim=g.value(node,E.guardianDispositionProposition);ctx=g.value(node,E.guardianDispositionContext)
+    acceptable=any(g.value(w,E.guardianWarrantConclusion)==claim and g.value(w,E.guardianWarrantContext)==ctx and str(g.value(w,E.guardianWarrantDisposition))=='supported' and any((ev,RDF.type,E.EvidenceItem) in g and not isinstance(ev,Literal) for ev in g.objects(w,E.guardianWarrantEvidence)) for w in g.objects(node,E.guardianDispositionWarrant))
+    if not acceptable:return False
  for node in g.subjects(RDF.type,E.GuardianBeliefRevision):
   old=g.value(node,E.guardianRevisionEarlier);new=g.value(node,E.guardianRevisionLater)
   if not old or not new:return False

@@ -138,7 +138,7 @@ e:RCKRamseyEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:targetClass e:Ra
 
  sh:property [ sh:path e:ramseyTransferContext ; sh:minCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
 
- sh:property [ sh:path e:ramseyTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:ramseyTransferStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
 
  sh:property [ sh:path e:ramseyTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
@@ -174,3 +174,20 @@ e:RCKWarrantLinks a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAsses
 
 
 e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "An optimality derivation must refer to a theoretical claim scoped to the same Ramsey model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m ; e:ramseyOptimalityDerivation ?d . FILTER NOT EXISTS { ?d e:mmDerivationClaim ?c . ?c e:mmClaimModel ?m } }""" ] .
+
+# Recorded warrant existence alone does not justify empirical adoption.
+e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [
+ sh:message "A supported Ramsey empirical transfer needs a currently supporting, same-context warrant for the theory premise and inspectable evidence." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:ramseyTransferStatus "supported" ; e:ramseyTransferClaim ?claim ; e:ramseyTransferContext ?ctx .
+   FILTER NOT EXISTS {
+      $this e:ramseyTransferWarrant ?w ; e:ramseyTransferEvidence ?ev .
+      ?w e:guardianWarrantPremise ?claim ; e:guardianWarrantConclusion ?conclusion ;
+         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported" ;
+         e:guardianWarrantEvidence ?ev .
+      ?ev a e:EvidenceItem .
+      FILTER(isIRI(?ev) || isBlank(?ev))
+      FILTER(isIRI(?conclusion) || isBlank(?conclusion))
+   }
+ }""" ] .

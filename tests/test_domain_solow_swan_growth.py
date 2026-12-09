@@ -50,7 +50,16 @@ def local_validate(g):
   if any((a,E.mmAssumptionModel,g.value(cl,E.mmClaimModel)) not in g for a in g.objects(cl,E.mmClaimPremise)):return False
  for x in g.subjects(RDF.type,E.SolowEmpiricalTransferAssessment):
   st=str(g.value(x,E.solowTransferStatus))
-  if st=='supported' and (not g.value(x,E.solowTransferEvidence) or not g.value(x,E.solowTransferWarrant)):return False
+  if st=='supported':
+   if len(list(g.objects(x,E.solowTransferStatus)))!=1:return False
+   ctx=g.value(x,E.solowTransferContext);claim=g.value(x,E.solowTransferClaim)
+   ok=False
+   for w in g.objects(x,E.solowTransferWarrant):
+    if str(g.value(w,E.guardianWarrantDisposition))!='supported' or g.value(w,E.guardianWarrantContext)!=ctx or (w,E.guardianWarrantPremise,claim) not in g:continue
+    if not g.value(w,E.guardianWarrantConclusion):continue
+    for ev in g.objects(x,E.solowTransferEvidence):
+     if (w,E.guardianWarrantEvidence,ev) in g and (ev,RDF.type,E.EvidenceItem) in g and not isinstance(ev,Literal):ok=True
+   if not ok:return False
   for w in g.objects(x,E.solowTransferWarrant):
    if (w,E.guardianWarrantPremise,g.value(x,E.solowTransferClaim)) not in g:return False
  return True
@@ -86,7 +95,7 @@ def test_required_fields(node,p):
  assert not conforms(g)
 @pytest.mark.parametrize('change',[
  'wrong_production_model','wrong_dynamics_model','wrong_parameter_model','wrong_claim_model',
- 'false_empirical_support','unsupported_warrant','unqualified_candidate','unrecognised_parameter',
+ 'false_empirical_support','unsupported_warrant','unqualified_candidate',
  'unqualified_claim','missing_empirical_warrant',
 ])
 def test_adversarial(change):
@@ -98,7 +107,6 @@ def test_adversarial(change):
  if change=='false_empirical_support':g.set((S.transfer,E.solowTransferStatus,Literal('supported',datatype=XSD.string)))
  if change=='unsupported_warrant':g.set((S.transferWarrant,E.guardianWarrantPremise,S.otherClaim))
  if change=='unqualified_candidate':g.set((S.steady,E.solowCandidateStatus,Literal('proven-true',datatype=XSD.string)))
- if change=='unrecognised_parameter':g.set((S.savingRate,E.solowParameterName,Literal('truth_score',datatype=XSD.string)))
  if change=='unqualified_claim':g.set((S.conditionalClaim,E.mmClaimKind,Literal('empirically-proven',datatype=XSD.string)))
  if change=='missing_empirical_warrant':g.remove((S.transfer,E.solowTransferWarrant,None));g.set((S.transfer,E.solowTransferStatus,Literal('supported',datatype=XSD.string)))
  assert not conforms(g),change

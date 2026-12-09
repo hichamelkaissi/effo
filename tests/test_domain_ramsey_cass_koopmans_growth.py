@@ -54,7 +54,16 @@ def local_validate(g):
   m=g.value(x,E.mmClaimModel)
   if any((a,E.mmAssumptionModel,m) not in g for a in g.objects(x,E.mmClaimPremise)):return False
  for x in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
-  if str(g.value(x,E.ramseyTransferStatus))=='supported' and (not g.value(x,E.ramseyTransferEvidence) or not g.value(x,E.ramseyTransferWarrant)):return False
+  if str(g.value(x,E.ramseyTransferStatus))=='supported':
+   if len(list(g.objects(x,E.ramseyTransferStatus)))!=1:return False
+   ctx=g.value(x,E.ramseyTransferContext);claim=g.value(x,E.ramseyTransferClaim)
+   ok=False
+   for w in g.objects(x,E.ramseyTransferWarrant):
+    if str(g.value(w,E.guardianWarrantDisposition))!='supported' or g.value(w,E.guardianWarrantContext)!=ctx or (w,E.guardianWarrantPremise,claim) not in g:continue
+    if not g.value(w,E.guardianWarrantConclusion):continue
+    for ev in g.objects(x,E.ramseyTransferEvidence):
+     if (w,E.guardianWarrantEvidence,ev) in g and (ev,RDF.type,E.EvidenceItem) in g and not isinstance(ev,Literal):ok=True
+   if not ok:return False
   for w in g.objects(x,E.ramseyTransferWarrant):
    if (w,E.guardianWarrantPremise,g.value(x,E.ramseyTransferClaim)) not in g:return False
  return True
