@@ -13,7 +13,7 @@ e:GuardianRecordAuthenticationShape a sh:NodeShape ; sh:targetClass e:GuardianRe
  sh:property [ sh:path e:guardianAuthScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianAuthorityScope ] ;
  sh:property [ sh:path e:guardianAuthMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
  sh:property [ sh:path e:guardianAuthStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
- sh:property [ sh:path e:guardianAuthStatus ; sh:in ( "verified" "contested" "unverified" ) ] .
+ sh:property [ sh:path e:guardianAuthStatus ; sh:in ( "verified"^^xsd:string "contested"^^xsd:string "unverified"^^xsd:string ) ] .
 
 e:GuardianInferenceWarrantShape a sh:NodeShape ; sh:targetClass e:GuardianInferenceWarrant ;
  sh:property [ sh:path e:guardianWarrantConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
@@ -21,7 +21,7 @@ e:GuardianInferenceWarrantShape a sh:NodeShape ; sh:targetClass e:GuardianInfere
  sh:property [ sh:path e:guardianWarrantContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:guardianWarrantDisposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path e:guardianWarrantLimitation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
- sh:property [ sh:path e:guardianWarrantDisposition ; sh:in ( "supported" "challenged" "unresolved" "withdrawn" ) ] .
+ sh:property [ sh:path e:guardianWarrantDisposition ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
 
 e:GuardianInferenceChallengeShape a sh:NodeShape ; sh:targetClass e:GuardianInferenceChallenge ;
  sh:property [ sh:path e:guardianChallengeWarrant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianInferenceWarrant ] ;
@@ -36,7 +36,7 @@ e:GuardianEpistemicDispositionShape a sh:NodeShape ; sh:targetClass e:GuardianEp
  sh:property [ sh:path e:guardianDispositionProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
  sh:property [ sh:path e:guardianDispositionContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:guardianDispositionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
- sh:property [ sh:path e:guardianDispositionStatus ; sh:in ( "supported" "challenged" "unresolved" "withdrawn" ) ] .
+ sh:property [ sh:path e:guardianDispositionStatus ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
 
 e:GuardianBeliefRevisionShape a sh:NodeShape ; sh:targetClass e:GuardianBeliefRevision ;
  sh:property [ sh:path e:guardianRevisionEarlier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianEpistemicDisposition ] ;
@@ -83,7 +83,7 @@ e:GuardianInferenceWarrantShape sh:sparql [
  sh:message "A supported inference requires a cited evidence item." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-   $this e:guardianWarrantDisposition "supported" .
+   $this e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> .
    FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?evidence }
  }"""
 ] .
@@ -94,13 +94,13 @@ e:GuardianCurrentDispositionSupport a sh:NodeShape ; sh:targetClass e:GuardianEp
  sh:message "A currently supported disposition needs a same-proposition, same-context supporting warrant with identifiable evidence; superseded historical beliefs remain archivally valid." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-   $this e:guardianDispositionStatus "supported" ;
+   $this e:guardianDispositionStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> ;
          e:guardianDispositionProposition ?claim ; e:guardianDispositionContext ?ctx .
    FILTER NOT EXISTS { ?revision a e:GuardianBeliefRevision ; e:guardianRevisionEarlier $this ; e:guardianRevisionLater ?next . }
    FILTER NOT EXISTS {
      $this e:guardianDispositionWarrant ?w .
      ?w e:guardianWarrantConclusion ?claim ; e:guardianWarrantContext ?ctx ;
-        e:guardianWarrantDisposition "supported" ; e:guardianWarrantEvidence ?ev .
+        e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:guardianWarrantEvidence ?ev .
      ?ev a e:EvidenceItem .
      FILTER(isIRI(?ev) || isBlank(?ev))
    }
@@ -111,6 +111,6 @@ e:GuardianSupportedWarrantEvidenceType a sh:NodeShape ; sh:targetClass e:Guardia
  sh:message "Supporting inferential warrants require an identifiable EvidenceItem node, not a literal placeholder." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-   $this e:guardianWarrantDisposition "supported" .
+   $this e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> .
    FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?ev . ?ev a e:EvidenceItem . FILTER(isIRI(?ev) || isBlank(?ev)) }
  }""" ] .

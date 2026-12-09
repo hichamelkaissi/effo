@@ -90,7 +90,19 @@ def conforms(g):
 def test_locks():
  assert check('macroeconomic-model-evolution')==(37,32)
  assert check()==(38,45)
-def test_fixture():assert conforms(fixture())
+def assert_positive_conforms(g):
+ """Include real SHACL failure details in JUnit evidence, not only captured stderr."""
+ if importlib.util.find_spec('pyshacl') is None:
+  assert conforms(g)
+  return
+ from pyshacl import validate
+ shapes=Graph()
+ for item in SHAPES:shapes+=load(item)
+ valid,_,report=validate(data_graph=g,shacl_graph=shapes,ont_graph=vocabulary(),inference='rdfs',advanced=True)
+ assert bool(valid), str(report)
+
+def test_fixture():
+ assert_positive_conforms(fixture())
 def test_open_world_family_membership():
  g=fixture();assert len(list(g.objects(D.novelModel,E.mmFamily)))==3
  assert (D.unclassifiedModel,RDF.type,E.ModelSpecification) in g
@@ -128,9 +140,9 @@ def test_adversarial(case):
  if case=='missing_model_family':g.remove((D.novelModel,E.mmFamily,None))
  if case=='reintroduce_family_limit':
   # Four memberships must remain valid: the old two-family ceiling is invalid.
-  g.add((D.novelModel,E.mmFamily,D.familyFour));g.add((D.familyFour,RDF.type,E.MacroeconomicModelFamily));assert conforms(g);return
+  g.add((D.novelModel,E.mmFamily,D.familyFour));g.add((D.familyFour,RDF.type,E.MacroeconomicModelFamily));assert_positive_conforms(g);return
  if case=='unlinked_revision':g.remove((D.revision,E.emrAssumptionChange,None))
  assert not conforms(g),case
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pySHACL unavailable locally')
 def test_real_pyshacl():
- assert conforms(fixture());g=fixture();g.set((D.euler,E.diaEulerModel,D.novelModel));assert not conforms(g)
+ assert_positive_conforms(fixture());g=fixture();g.set((D.euler,E.diaEulerModel,D.novelModel));assert not conforms(g)

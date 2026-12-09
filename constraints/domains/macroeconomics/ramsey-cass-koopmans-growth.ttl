@@ -168,7 +168,7 @@ e:RCKOptimalityScope a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessmen
 
 e:RCKNoAutomaticOptimality a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "A fully reviewed optimum needs an independently recorded derivation assessment; Euler conditions alone are insufficient." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyOptimalityStatus "fully-reviewed"^^xsd:string . FILTER NOT EXISTS { $this e:ramseyOptimalityDerivation ?review } }""" ] .
 
-e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "Supported empirical transfer requires evidence and an explicit guardian warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyTransferStatus "supported"^^xsd:string . FILTER (NOT EXISTS { $this e:ramseyTransferEvidence ?ev } || NOT EXISTS { $this e:ramseyTransferWarrant ?w }) }""" ] .
+e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "Supported empirical transfer requires evidence and an explicit guardian warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string>^^xsd:string . FILTER (NOT EXISTS { $this e:ramseyTransferEvidence ?ev } || NOT EXISTS { $this e:ramseyTransferWarrant ?w }) }""" ] .
 
 e:RCKWarrantLinks a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "A transfer warrant must explicitly cite the precise Ramsey theoretical claim as a premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyTransferClaim ?claim ; e:ramseyTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
 
@@ -180,11 +180,11 @@ e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTran
  sh:message "A supported Ramsey empirical transfer needs a currently supporting, same-context warrant for the theory premise and inspectable evidence." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-   $this e:ramseyTransferStatus "supported" ; e:ramseyTransferClaim ?claim ; e:ramseyTransferContext ?ctx .
+   $this e:ramseyTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:ramseyTransferClaim ?claim ; e:ramseyTransferContext ?ctx .
    FILTER NOT EXISTS {
       $this e:ramseyTransferWarrant ?w ; e:ramseyTransferEvidence ?ev .
       ?w e:guardianWarrantPremise ?claim ; e:guardianWarrantConclusion ?conclusion ;
-         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported" ;
+         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> ;
          e:guardianWarrantEvidence ?ev .
       ?ev a e:EvidenceItem .
       FILTER(isIRI(?ev) || isBlank(?ev))
