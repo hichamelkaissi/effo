@@ -1,0 +1,20 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix b: <https://w3id.org/effo/fixture/b3/> .
+@prefix f: <https://w3id.org/effo/fixture/> .
+@prefix p: <https://w3id.org/effo/fixture/provenance/> .
+@prefix t: <https://w3id.org/effo/fixture/temporal/> .
+b:theory a e:ScientificTheory .
+b:family a e:ModelFamily .
+b:model a e:ScientificModel ; e:memberOfFamily b:family .
+b:spec1 a e:ModelSpecification ; e:specifiesModel b:model ; e:specificationComponent f:prop, p:method .
+b:spec2 a e:ModelSpecification ; e:specifiesModel b:model .
+b:application a e:ModelApplication ; e:usesSpecification b:spec2 .
+b:study a e:ScientificInvestigation .
+b:assumption a e:ScientificRoleAssignment ; e:roleContent f:prop ; e:roleContext b:spec1 ; e:scientificRole e:AssumptionRole .
+b:hypothesis a e:ScientificRoleAssignment ; e:roleContent f:prop ; e:roleContext b:study ; e:scientificRole e:HypothesisRole .
+b:method2 a e:AssessmentMethod ; e:methodVersion "2" .
+p:s1 e:sourceIdentifier "synthetic-v1" ; e:publicationTime t:tFeb1 .
+p:s2 e:sourceIdentifier "synthetic-v2" ; e:publicationTime t:tApr1 .
+b:scale100 a e:AssessmentScale ; e:scaleMinimum 0.0 ; e:scaleMaximum 100.0 ; e:scaleUnit b:points .
+b:reliability a e:EvidenceAssessment ; e:assessmentTarget p:s1 ; e:assessmentKind e:SourceReliability ; e:assessor p:reviewer2 ; e:assessmentMethod b:method2 ; e:assessmentConclusion e:Inconclusive ; e:hasEvidence p:ev2 ; e:assessmentValue 80.0 ; e:assessmentScale b:scale100 .
+b:uncertainty a e:EvidenceAssessment ; e:assessmentTarget f:prop ; e:assessmentKind e:StatisticalUncertainty ; e:assessor p:reviewer2 ; e:assessmentMethod b:method2 ; e:assessmentConclusion e:Inconclusive ; e:hasEvidence p:ev2 ; e:assessmentValue 0.2 ; e:assessmentScale p:scale .

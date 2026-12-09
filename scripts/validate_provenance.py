@@ -1,5 +1,6 @@
 """Alpha 4 explicit-record checks; not a truth, trust or entailment engine."""
 from decimal import Decimal
+from collections import deque, defaultdict
 import re
 from rdflib import RDF, XSD, Literal
 if __package__:
@@ -100,14 +101,20 @@ def validate(g):
         ps=refs(a,E.hasProvenance,E.ProvenanceRecord,int(approved)); edges[a]=set()
         for n in ps: edges[a].update(provenance(n,profile,approved))
     # Detect cycles in supplied derivation lineage, not disagreements between claims.
-    done=set(); active=set()
-    def visit(a):
-        require(a not in active,'Cyclic derivation lineage')
-        if a in done: return
-        active.add(a)
-        for b in edges.get(a,()): visit(b)
-        active.remove(a); done.add(a)
-    for a in edges: visit(a)
+    # Parent-first traversal avoids recursion limits on long valid derivations.
+    pending={a:len(parents) for a,parents in edges.items()}
+    children=defaultdict(set)
+    for a,parents in edges.items():
+        for parent in parents:
+            children[parent].add(a)
+    ready=deque(a for a,count in pending.items() if count==0)
+    visited=0
+    while ready:
+        parent=ready.popleft(); visited+=1
+        for child in children[parent]:
+            pending[child]-=1
+            if pending[child]==0: ready.append(child)
+    require(visited==len(edges),'Cyclic derivation lineage')
     for n in records(E.ProvenanceRecord,E.sourceVersion,E.sourceLocator,E.originalAct,E.derivationActivity,E.extractionActivity):
         provenance(n,None,False)
     for s in records(E.SourceVersion,E.sourceWork,E.sourceIdentifier,E.hasContributor): source(s)

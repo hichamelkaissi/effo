@@ -2,8 +2,12 @@
 from pathlib import Path
 from functools import lru_cache
 from rdflib import RDF, RDFS, Graph
-from validate_provenance import E, one, typed, require, ProvenanceError
-from validate_temporal import _iri
+if __package__:
+    from .validate_provenance import E, one, typed, require, ProvenanceError
+    from .validate_temporal import _iri
+else:
+    from validate_provenance import E, one, typed, require, ProvenanceError
+    from validate_temporal import _iri
 
 
 @lru_cache(maxsize=1)
