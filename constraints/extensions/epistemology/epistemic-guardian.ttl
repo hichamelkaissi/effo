@@ -1,0 +1,89 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:GuardianAuthorityScopeShape a sh:NodeShape ; sh:targetClass e:GuardianAuthorityScope ;
+ sh:property [ sh:path e:guardianScopeSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:guardianScopeProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:guardianScopeDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:GuardianRecordAuthenticationShape a sh:NodeShape ; sh:targetClass e:GuardianRecordAuthentication ;
+ sh:property [ sh:path e:guardianAuthAssertion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssertionRecord ] ;
+ sh:property [ sh:path e:guardianAuthSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:guardianAuthScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianAuthorityScope ] ;
+ sh:property [ sh:path e:guardianAuthMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path e:guardianAuthStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:guardianAuthStatus ; sh:in ( "verified" "contested" "unverified" ) ] .
+
+e:GuardianInferenceWarrantShape a sh:NodeShape ; sh:targetClass e:GuardianInferenceWarrant ;
+ sh:property [ sh:path e:guardianWarrantConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:guardianWarrantPremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:guardianWarrantContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:guardianWarrantDisposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:guardianWarrantLimitation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:guardianWarrantDisposition ; sh:in ( "supported" "challenged" "unresolved" "withdrawn" ) ] .
+
+e:GuardianInferenceChallengeShape a sh:NodeShape ; sh:targetClass e:GuardianInferenceChallenge ;
+ sh:property [ sh:path e:guardianChallengeWarrant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianInferenceWarrant ] ;
+ sh:or ( [ sh:property [ sh:path e:guardianChallengeEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] ] [ sh:property [ sh:path e:guardianChallengeDefeater ; sh:minCount 1 ; sh:class e:DefeaterAssessment ] ] ) .
+
+e:GuardianRelianceRecordShape a sh:NodeShape ; sh:targetClass e:GuardianRelianceRecord ;
+ sh:property [ sh:path e:guardianReliantAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:guardianReliedProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:guardianRelianceDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:GuardianEpistemicDispositionShape a sh:NodeShape ; sh:targetClass e:GuardianEpistemicDisposition ;
+ sh:property [ sh:path e:guardianDispositionProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:guardianDispositionContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:guardianDispositionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:guardianDispositionStatus ; sh:in ( "supported" "challenged" "unresolved" "withdrawn" ) ] .
+
+e:GuardianBeliefRevisionShape a sh:NodeShape ; sh:targetClass e:GuardianBeliefRevision ;
+ sh:property [ sh:path e:guardianRevisionEarlier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianEpistemicDisposition ] ;
+ sh:property [ sh:path e:guardianRevisionLater ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianEpistemicDisposition ] ;
+ sh:property [ sh:path e:guardianRevisionEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] ;
+ sh:property [ sh:path e:guardianRevisionExplanation ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+# Cross-check actual attribution against the attributed assertion source and scope.
+e:GuardianRecordAuthenticationShape sh:sparql [
+ sh:message "An authenticated record must cite the same source and proposition as its scope and assertion provenance." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:guardianAuthAssertion ?assert ; e:guardianAuthSource ?source ; e:guardianAuthScope ?scope .
+   ?scope e:guardianScopeSource ?scopeSource ; e:guardianScopeProposition ?scopeProposition .
+   ?assert e:assertsContent ?recordProposition ; e:hasProvenance ?provenance .
+   ?provenance e:sourceVersion ?recordSource .
+   FILTER(?source != ?scopeSource || ?source != ?recordSource || ?recordProposition != ?scopeProposition)
+ }"""
+] .
+# A revision must refer to the same proposition and context, but a changed disposition.
+e:GuardianBeliefRevisionShape sh:sparql [
+ sh:message "A belief revision must preserve proposition and inquiry context and change the recorded disposition." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:guardianRevisionEarlier ?old ; e:guardianRevisionLater ?new .
+  ?old e:guardianDispositionProposition ?p1 ; e:guardianDispositionContext ?c1 ; e:guardianDispositionStatus ?s1 .
+  ?new e:guardianDispositionProposition ?p2 ; e:guardianDispositionContext ?c2 ; e:guardianDispositionStatus ?s2 .
+  FILTER (?old = ?new || ?p1 != ?p2 || ?c1 != ?c2 || ?s1 = ?s2)
+ }"""
+] .
+
+# Ensure an authentication has an actual cited assertion and its provenance,
+# rather than silently allowing the SPARQL reconciliation to see no bindings.
+e:GuardianRecordAuthenticationShape sh:property [
+ sh:path e:guardianAuthAssertion ; sh:node [
+  sh:property [ sh:path e:assertsContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+  sh:property [ sh:path e:hasProvenance ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProvenanceRecord ;
+    sh:node [ sh:property [ sh:path e:sourceVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ] ]
+ ]
+] .
+# Supported evaluations need at least one explicit evidence item, while
+# unresolved assessments need not invent supporting observations.
+e:GuardianInferenceWarrantShape sh:sparql [
+ sh:message "A supported inference requires a cited evidence item." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:guardianWarrantDisposition "supported" .
+   FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?evidence }
+ }"""
+] .

@@ -23,10 +23,10 @@ def inventory():
 
 def test_complete_local_owl_import_closure():
     modules,edges=inventory()
-    assert len(modules)==33
+    assert len(modules)==34
     assert all(x in modules for es in edges.values() for x in es)
-    root='https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'
-    assert modules[root]==PROFILE
+    root='https://w3id.org/effo/ontology/epistemic-guardian'
+    assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning']==PROFILE
     leaves=set(modules)-set.union(set(),*edges.values())
     assert leaves=={root}
     reached=set(); todo=[root]
@@ -36,7 +36,7 @@ def test_complete_local_owl_import_closure():
         reached.add(key);todo.extend(edges[key])
     assert reached==set(modules)
     graph=Graph().parse(PROFILE,format='turtle')
-    assert len(list(graph.objects(URIRef(root), OWL.imports)))==5
+    assert len(list(graph.objects(URIRef('https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'), OWL.imports)))==5
 
 def test_old_macroeconomic_profile_still_locked():
     from scripts.check_macroeconomic_models_profile import check
@@ -58,7 +58,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     the context module or replace this check with a profile-violation waiver.
     """
     modules, edges = inventory()
-    root = 'https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'
+    root = 'https://w3id.org/effo/ontology/epistemic-guardian'
     closure = set()
     todo = [root]
     while todo:

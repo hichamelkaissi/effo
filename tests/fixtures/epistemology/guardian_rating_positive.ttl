@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:guardian-example:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+x:ratingStatement a e:Proposition .
+x:resilienceClaim a e:Proposition .
+x:confidencePremise a e:Proposition .
+x:agencyReport a e:SourceVersion .
+x:publicationProof a e:AssessmentMethod .
+x:agency a e:CollectiveAgent .
+x:bank a e:CollectiveAgent .
+x:loanEvidence a e:EvidenceItem .
+x:commonModelEvidence a e:EvidenceItem .
+x:epistemicContext a e:EpistemicEvaluationContext ; e:evaluationQuestion "Does the assigned rating establish system-wide resilience?"^^xsd:string .
+x:reportProvenance a e:ProvenanceRecord ; e:sourceVersion x:agencyReport .
+x:ratingAssertion a e:AssertionRecord ; e:assertsContent x:ratingStatement ; e:hasProvenance x:reportProvenance .
+x:ratingScope a e:GuardianAuthorityScope ; e:guardianScopeSource x:agencyReport ; e:guardianScopeProposition x:ratingStatement ; e:guardianScopeDescription "Attribution of the rating assignment, not a guarantee of safety."^^xsd:string .
+x:recordAuthentication a e:GuardianRecordAuthentication ; e:guardianAuthAssertion x:ratingAssertion ; e:guardianAuthSource x:agencyReport ; e:guardianAuthScope x:ratingScope ; e:guardianAuthMethod x:publicationProof ; e:guardianAuthStatus "verified"^^xsd:string .
+x:resilienceWarrant a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion x:resilienceClaim ; e:guardianWarrantPremise x:ratingStatement, x:confidencePremise ; e:guardianWarrantContext x:epistemicContext ; e:guardianWarrantEvidence x:loanEvidence ; e:guardianWarrantDisposition "unresolved"^^xsd:string ; e:guardianWarrantLimitation "High individual security ratings alone do not demonstrate aggregate system resilience."^^xsd:string .
+x:reliance a e:GuardianRelianceRecord ; e:guardianReliantAgent x:bank ; e:guardianReliedProposition x:ratingStatement ; e:guardianReliedAssertion x:ratingAssertion ; e:guardianRelianceDescription "Bank invested partly in reliance on the published rating; exposure magnitude remains unestablished."^^xsd:string .
+x:challenge a e:GuardianInferenceChallenge ; e:guardianChallengeWarrant x:resilienceWarrant ; e:guardianChallengeEvidence x:commonModelEvidence .
+x:priorDisposition a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:resilienceClaim ; e:guardianDispositionContext x:epistemicContext ; e:guardianDispositionStatus "supported"^^xsd:string ; e:guardianDispositionWarrant x:resilienceWarrant .
+x:revisedDisposition a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:resilienceClaim ; e:guardianDispositionContext x:epistemicContext ; e:guardianDispositionStatus "unresolved"^^xsd:string ; e:guardianDispositionWarrant x:resilienceWarrant .
+x:revision a e:GuardianBeliefRevision ; e:guardianRevisionEarlier x:priorDisposition ; e:guardianRevisionLater x:revisedDisposition ; e:guardianRevisionEvidence x:commonModelEvidence ; e:guardianRevisionExplanation "A common-model dependency challenges the inference, without rewriting the original rating record."^^xsd:string .
+
+x:sharedEvidence a e:EvidenceDependenceRecord ; e:evidenceDependenceMember x:loanEvidence, x:commonModelEvidence ; e:dependenceBasis x:agencyReport ; e:dependenceComment "The two reports share underlying inputs and cannot count as independent confirmation without further assessment."^^xsd:string .
