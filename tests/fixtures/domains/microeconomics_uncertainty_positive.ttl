@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/uncertainty/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Entirely synthetic: subjective belief is not objective chance or knowledge.
+f:euModel a e:ModelSpecification .
+f:ambiguousModel a e:ModelSpecification .
+f:agent a e:Agent .
+f:source a e:SourceVersion .
+f:states a e:MathematicalSet .
+f:actions a e:MathematicalSet .
+f:outcomeFunction a e:MathematicalFunction .
+f:probFunction a e:MathematicalFunction .
+f:utilityFunction a e:MathematicalFunction .
+f:beliefClaim a e:Proposition .
+f:choiceClaim a e:Proposition .
+f:preferenceClaim a e:Proposition .
+f:euClaim a e:Proposition .
+f:independence a e:Proposition ; rdfs:comment "Independence in an expected-utility representation theorem, not an empirical universal." .
+f:completeness a e:Proposition ; rdfs:comment "Completeness applies only if the relevant model adopts it." .
+f:representation a e:Proposition ; rdfs:comment "Representation premise of this specific conditional rule." .
+f:ambiguityClaim a e:Proposition .
+f:notation a e:MathematicalNotation ; e:notationText "EU(a)=\\sum_s p(s)u(c(a,s))"^^xsd:string ; e:notationFormat "latex"^^xsd:string .
+
+f:stateSpace a e:StateSpaceSpecification ; e:uncertaintyStatesModel f:euModel ; e:uncertaintyStatesSet f:states .
+f:actionSpace a e:ActionSpaceSpecification ; e:uncertaintyActionsModel f:euModel ; e:uncertaintyActionsSet f:actions .
+f:consequences a e:ConsequencesMappingSpecification ; e:uncertaintyConsequencesModel f:euModel ; e:uncertaintyConsequencesFunction f:outcomeFunction .
+f:beliefs a e:BeliefRepresentationSpecification ; e:uncertaintyBeliefModel f:euModel ; e:uncertaintyBeliefAgent f:agent ; e:uncertaintyBeliefClaim f:beliefClaim .
+f:probability a e:ProbabilityMeasureSpecification ; e:uncertaintyProbabilityModel f:euModel ; e:uncertaintyProbabilitySpace f:stateSpace ; e:uncertaintyProbabilityMapping f:probFunction .
+f:preferences a e:UncertaintyPreferenceSpecification ; e:uncertaintyPreferenceModel f:euModel ; e:uncertaintyPreferenceClaim f:preferenceClaim .
+f:problem a e:UncertaintyDecisionProblemSpecification ; e:uncertaintyDecisionModel f:euModel ; e:uncertaintyDecisionStates f:stateSpace ; e:uncertaintyDecisionActions f:actionSpace ; e:uncertaintyDecisionConsequences f:consequences ; e:uncertaintyDecisionBeliefs f:beliefs ; e:uncertaintyDecisionPreferences f:preferences ; e:uncertaintyDecisionClaim f:choiceClaim .
+f:eu a e:ExpectedUtilitySpecification ; e:uncertaintyExpectedUtilityModel f:euModel ; e:uncertaintyExpectedUtilityPreference f:preferences ; e:uncertaintyExpectedUtilityProbability f:probability ; e:uncertaintyExpectedUtilityMapping f:utilityFunction ; e:uncertaintyExpectedUtilityClaim f:euClaim .
+f:rule a e:UncertaintyTheoryRule ; e:uncertaintyRuleRequires f:independence, f:completeness, f:representation ; e:uncertaintyRuleConclusion f:euClaim ; e:uncertaintyRuleSource f:source ; e:uncertaintyRuleFormula f:notation .
+f:ctxEU a e:EpistemicEvaluationContext ; e:evaluationModel f:euModel ; e:evaluationQuestion "Does this representation-theorem schema meet its registered premises?"^^xsd:string .
+f:ctxAmbiguous a e:EpistemicEvaluationContext ; e:evaluationModel f:ambiguousModel ; e:evaluationQuestion "Are the EU premises satisfied in this alternative?"^^xsd:string .
+f:adoptIndependence a e:AssumptionAssessment ; e:modelAssumptionAssessment f:euModel ; e:assessedProposition f:independence ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptCompleteness a e:AssumptionAssessment ; e:modelAssumptionAssessment f:euModel ; e:assessedProposition f:completeness ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:adoptRepresentation a e:AssumptionAssessment ; e:modelAssumptionAssessment f:euModel ; e:assessedProposition f:representation ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
+f:rejectIndependence a e:AssumptionAssessment ; e:modelAssumptionAssessment f:ambiguousModel ; e:assessedProposition f:independence ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
+f:unknownCompleteness a e:AssumptionAssessment ; e:modelAssumptionAssessment f:ambiguousModel ; e:assessedProposition f:completeness ; e:assessmentSource f:source ; e:assumptionDisposition "undecided"^^xsd:string .
+f:validApplication a e:UncertaintyRuleApplication ; e:uncertaintyApplicationModel f:euModel ; e:uncertaintyApplicationRule f:rule ; e:uncertaintyApplicationAssessment f:adoptIndependence, f:adoptCompleteness, f:adoptRepresentation ; e:uncertaintyApplicationClaim f:euClaim ; e:uncertaintyApplicationEpistemicContext f:ctxEU ; e:uncertaintyApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:alternativeApplication a e:UncertaintyRuleApplication ; e:uncertaintyApplicationModel f:ambiguousModel ; e:uncertaintyApplicationRule f:rule ; e:uncertaintyApplicationAssessment f:rejectIndependence, f:unknownCompleteness ; e:uncertaintyApplicationClaim f:euClaim ; e:uncertaintyApplicationEpistemicContext f:ctxAmbiguous ; e:uncertaintyApplicationStatus "assumptions-violated"^^xsd:string .
+f:alternativePreferences a e:NonExpectedUtilitySpecification ; e:uncertaintyNonEUModel f:ambiguousModel ; e:uncertaintyNonEUClaim f:ambiguityClaim .
+
+# Additional cross-model examples: subjective belief, ambiguity, and lottery.
+f:subjectiveProbability a e:SubjectiveProbabilitySpecification, e:ProbabilityMeasureSpecification ; e:uncertaintyProbabilityModel f:euModel ; e:uncertaintyProbabilitySpace f:stateSpace ; e:uncertaintyProbabilityMapping f:probFunction ; e:uncertaintySubjectiveBelief f:beliefs .
+f:subjectiveEU a e:SubjectiveExpectedUtilitySpecification, e:ExpectedUtilitySpecification ; e:uncertaintyExpectedUtilityModel f:euModel ; e:uncertaintyExpectedUtilityPreference f:preferences ; e:uncertaintyExpectedUtilityProbability f:subjectiveProbability ; e:uncertaintyExpectedUtilityMapping f:utilityFunction ; e:uncertaintyExpectedUtilityClaim f:euClaim ; e:uncertaintySEUModel f:euModel ; e:uncertaintySEUBelief f:subjectiveProbability .
+f:lottery a e:LotterySpecification ; e:uncertaintyLotteryModel f:euModel ; e:uncertaintyLotteryProbability f:probability .
+f:ambiguityPriorSet a e:MathematicalSet .
+f:ambiguity a e:AmbiguitySetSpecification ; e:uncertaintyAmbiguityModel f:ambiguousModel ; e:uncertaintyAmbiguitySet f:ambiguityPriorSet .
+f:maxmin a e:MaxMinExpectedUtilitySpecification ; e:uncertaintyMaxminModel f:ambiguousModel ; e:uncertaintyMaxminAmbiguity f:ambiguity .

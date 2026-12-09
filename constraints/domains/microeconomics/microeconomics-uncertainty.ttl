@@ -1,0 +1,226 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Closed-world entry data checks; no assertions of scientific truth.
+
+e:UncertaintyDecisionProblemSpecificationShape a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyDecisionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionStates ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StateSpaceSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionActions ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ActionSpaceSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionConsequences ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ConsequencesMappingSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionBeliefs ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:BeliefRepresentationSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionPreferences ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:UncertaintyPreferenceSpecification ] ;
+ sh:property [ sh:path e:uncertaintyDecisionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:StateSpaceSpecificationShape a sh:NodeShape ; sh:targetClass e:StateSpaceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyStatesModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyStatesSet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] .
+
+e:ActionSpaceSpecificationShape a sh:NodeShape ; sh:targetClass e:ActionSpaceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyActionsModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyActionsSet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] .
+
+e:ConsequencesMappingSpecificationShape a sh:NodeShape ; sh:targetClass e:ConsequencesMappingSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyConsequencesModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyConsequencesFunction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] .
+
+e:BeliefRepresentationSpecificationShape a sh:NodeShape ; sh:targetClass e:BeliefRepresentationSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyBeliefAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Agent ] ;
+ sh:property [ sh:path e:uncertaintyBeliefClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ProbabilityMeasureSpecificationShape a sh:NodeShape ; sh:targetClass e:ProbabilityMeasureSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyProbabilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyProbabilitySpace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StateSpaceSpecification ] ;
+ sh:property [ sh:path e:uncertaintyProbabilityMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] .
+
+e:SubjectiveProbabilitySpecificationShape a sh:NodeShape ; sh:targetClass e:SubjectiveProbabilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintySubjectiveBelief ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:BeliefRepresentationSpecification ] .
+
+e:ObjectiveChanceSpecificationShape a sh:NodeShape ; sh:targetClass e:ObjectiveChanceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyChanceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyChanceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:AmbiguitySetSpecificationShape a sh:NodeShape ; sh:targetClass e:AmbiguitySetSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyAmbiguityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyAmbiguitySet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] .
+
+e:UncertaintyPreferenceSpecificationShape a sh:NodeShape ; sh:targetClass e:UncertaintyPreferenceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyPreferenceModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyPreferenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:LotterySpecificationShape a sh:NodeShape ; sh:targetClass e:LotterySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyLotteryModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyLotteryProbability ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProbabilityMeasureSpecification ] .
+
+e:ExpectedUtilitySpecificationShape a sh:NodeShape ; sh:targetClass e:ExpectedUtilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyExpectedUtilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyExpectedUtilityPreference ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:UncertaintyPreferenceSpecification ] ;
+ sh:property [ sh:path e:uncertaintyExpectedUtilityProbability ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProbabilityMeasureSpecification ] ;
+ sh:property [ sh:path e:uncertaintyExpectedUtilityMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] ;
+ sh:property [ sh:path e:uncertaintyExpectedUtilityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:SubjectiveExpectedUtilitySpecificationShape a sh:NodeShape ; sh:targetClass e:SubjectiveExpectedUtilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintySEUModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintySEUBelief ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SubjectiveProbabilitySpecification ] .
+
+e:NonExpectedUtilitySpecificationShape a sh:NodeShape ; sh:targetClass e:NonExpectedUtilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyNonEUModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyNonEUClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:MaxMinExpectedUtilitySpecificationShape a sh:NodeShape ; sh:targetClass e:MaxMinExpectedUtilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyMaxminModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyMaxminAmbiguity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AmbiguitySetSpecification ] .
+
+e:RiskPreferenceSpecificationShape a sh:NodeShape ; sh:targetClass e:RiskPreferenceSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyRiskModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyRiskClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:RiskMeasureSpecificationShape a sh:NodeShape ; sh:targetClass e:RiskMeasureSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyRiskMeasureModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyRiskMeasureMapping ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] .
+
+e:InformationStructureSpecificationShape a sh:NodeShape ; sh:targetClass e:InformationStructureSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyInformationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyInformationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:BayesianUpdatingSpecificationShape a sh:NodeShape ; sh:targetClass e:BayesianUpdatingSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyBayesModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyBayesPrior ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProbabilityMeasureSpecification ] ;
+ sh:property [ sh:path e:uncertaintyBayesPosterior ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ProbabilityMeasureSpecification ] ;
+ sh:property [ sh:path e:uncertaintyBayesClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:UncertaintyTheoryRuleShape a sh:NodeShape ; sh:targetClass e:UncertaintyTheoryRule ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyRuleRequires ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:uncertaintyRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:uncertaintyRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:uncertaintyRuleFormula ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalNotation ] .
+
+e:UncertaintyRuleApplicationShape a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:uncertaintyApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:uncertaintyApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:UncertaintyTheoryRule ] ;
+ sh:property [ sh:path e:uncertaintyApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:uncertaintyApplicationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:uncertaintyApplicationEpistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:uncertaintyApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:UncertaintyModelConsistency0 a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyDecisionModel ?m ; e:uncertaintyDecisionStates ?dep . ?dep e:uncertaintyStatesModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency1 a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyDecisionModel ?m ; e:uncertaintyDecisionActions ?dep . ?dep e:uncertaintyActionsModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency2 a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyDecisionModel ?m ; e:uncertaintyDecisionConsequences ?dep . ?dep e:uncertaintyConsequencesModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency3 a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyDecisionModel ?m ; e:uncertaintyDecisionBeliefs ?dep . ?dep e:uncertaintyBeliefModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency4 a sh:NodeShape ; sh:targetClass e:UncertaintyDecisionProblemSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyDecisionModel ?m ; e:uncertaintyDecisionPreferences ?dep . ?dep e:uncertaintyPreferenceModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency5 a sh:NodeShape ; sh:targetClass e:ProbabilityMeasureSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyProbabilityModel ?m ; e:uncertaintyProbabilitySpace ?dep . ?dep e:uncertaintyStatesModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency6 a sh:NodeShape ; sh:targetClass e:ExpectedUtilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyExpectedUtilityModel ?m ; e:uncertaintyExpectedUtilityPreference ?dep . ?dep e:uncertaintyPreferenceModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency7 a sh:NodeShape ; sh:targetClass e:ExpectedUtilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyExpectedUtilityModel ?m ; e:uncertaintyExpectedUtilityProbability ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency8 a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationModel ?m ; e:uncertaintyApplicationEpistemicContext ?dep . ?dep e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency9 a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationModel ?m ; e:uncertaintyApplicationAssessment ?dep . ?dep e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency10 a sh:NodeShape ; sh:targetClass e:BayesianUpdatingSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyBayesModel ?m ; e:uncertaintyBayesPrior ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency11 a sh:NodeShape ; sh:targetClass e:BayesianUpdatingSpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyBayesModel ?m ; e:uncertaintyBayesPosterior ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyModelConsistency12 a sh:NodeShape ; sh:targetClass e:SubjectiveExpectedUtilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintySEUModel ?m ; e:uncertaintySEUBelief ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
+
+e:UncertaintyAssessmentRelevance a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Premise assessment not registered for the rule." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationRule ?r ; e:uncertaintyApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?p } }""" ] .
+
+e:UncertaintyConclusionConsistency a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion differs from rule conclusion." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationRule ?r ; e:uncertaintyApplicationClaim ?c . ?r e:uncertaintyRuleConclusion ?other . FILTER(?c != ?other) }""" ] .
+
+e:UncertaintySatisfiedAllPremises a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every registered premise must be adopted in this model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationStatus "assumptions-satisfied"^^xsd:string ; e:uncertaintyApplicationRule ?r . ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:uncertaintyApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+
+e:UncertaintySatisfiedNoContradiction a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Adopted applicability cannot contain rejected or undecided registered assessments." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationStatus "assumptions-satisfied"^^xsd:string ; e:uncertaintyApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+
+e:UncertaintyViolatedNeedsRejection a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violations require explicitly rejected registered premises." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationStatus "assumptions-violated"^^xsd:string ; e:uncertaintyApplicationRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . $this e:uncertaintyApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+
+e:UncertaintyUnresolvedNoRejection a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status cannot conceal a rejected premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationStatus "unresolved"^^xsd:string ; e:uncertaintyApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
+
+e:UncertaintyUnresolvedNeedsGap a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires a missing or undecided premise." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE { $this e:uncertaintyApplicationStatus "unresolved"^^xsd:string ; e:uncertaintyApplicationRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:uncertaintyApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+
+e:UncertaintySubjectiveBeliefModel a sh:NodeShape ; sh:targetClass e:SubjectiveProbabilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:uncertaintyProbabilityModel ?model ; e:uncertaintySubjectiveBelief ?node . ?node e:uncertaintyBeliefModel ?other . FILTER (?model != ?other) }""" ] .
+
+e:UncertaintyAmbiguityModel a sh:NodeShape ; sh:targetClass e:MaxMinExpectedUtilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:uncertaintyMaxminModel ?model ; e:uncertaintyMaxminAmbiguity ?node . ?node e:uncertaintyAmbiguityModel ?other . FILTER (?model != ?other) }""" ] .
+
+e:UncertaintySEUBeliefModel a sh:NodeShape ; sh:targetClass e:SubjectiveExpectedUtilitySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:uncertaintySEUModel ?model ; e:uncertaintySEUBelief ?node . ?node e:uncertaintyProbabilityModel ?other . FILTER (?model != ?other) }""" ] .
+
+e:UncertaintyLotteryModel a sh:NodeShape ; sh:targetClass e:LotterySpecification ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:uncertaintyLotteryModel ?model ; e:uncertaintyLotteryProbability ?node . ?node e:uncertaintyProbabilityModel ?other . FILTER (?model != ?other) }""" ] .

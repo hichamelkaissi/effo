@@ -1,0 +1,256 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/microeconomics-uncertainty> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-production> ;
+ rdfs:label "EFFO Phase 3.4 choice under uncertainty"@en ;
+ rdfs:comment "Model-indexed beliefs, acts, states, uncertainty, risk and conditional decision rules. Subjective belief, objective chance, epistemic justification, theorem applicability and observed outcomes are separate."@en .
+
+# No universal expected utility, completeness, probabilistic belief,
+# Bayesian conditioning, risk aversion or objective chance is imposed.
+
+e:UncertaintyDecisionProblemSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "UncertaintyDecisionProblemSpecification"@en ; rdfs:comment "A model-specific representation of feasible actions, states, outcome mapping and evaluation context; not a claim that uncertainty is probabilistically measurable."@en .
+
+e:StateSpaceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "StateSpaceSpecification"@en ; rdfs:comment "A model-indexed set of possible states, without presuming exhaustive mutually exclusive objectively observable states."@en .
+
+e:ActionSpaceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "ActionSpaceSpecification"@en ; rdfs:comment "A model-indexed set of available acts or policies, without assuming non-emptiness or compactness."@en .
+
+e:ConsequencesMappingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "ConsequencesMappingSpecification"@en ; rdfs:comment "A proposed act-state-to-consequence relationship; its empirical reliability is assessed separately."@en .
+
+e:BeliefRepresentationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "BeliefRepresentationSpecification"@en ; rdfs:comment "An agent- and model-indexed representation of beliefs, not automatically a probability measure, true proposition or justified knowledge."@en .
+
+e:ProbabilityMeasureSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "ProbabilityMeasureSpecification"@en ; rdfs:comment "A mathematical probability measure subject to its own formal assumptions; not automatically an objective frequency or subjective degree of belief."@en .
+
+e:SubjectiveProbabilitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "SubjectiveProbabilitySpecification"@en ; rdfs:comment "A belief-based probability representation requiring declared probability-related assumptions where used."@en .
+
+e:ObjectiveChanceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "ObjectiveChanceSpecification"@en ; rdfs:comment "An objective-chance claim attributed to a physical or data-generating model; not identical to subjective belief."@en .
+
+e:AmbiguitySetSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "AmbiguitySetSpecification"@en ; rdfs:comment "A set of admissible priors, probability measures or other belief representations in a named model."@en .
+
+e:UncertaintyPreferenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "UncertaintyPreferenceSpecification"@en ; rdfs:comment "A model-dependent preference or evaluation representation over prospects, lotteries or acts; completeness and independence are not presumed."@en .
+
+e:LotterySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "LotterySpecification"@en ; rdfs:comment "A probability-weighted prospect defined within a specific state/outcome representation."@en .
+
+e:ExpectedUtilitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "ExpectedUtilitySpecification"@en ; rdfs:comment "A conditional expected-utility representation associated with explicitly declared axioms, probabilities and utility mapping."@en .
+
+e:SubjectiveExpectedUtilitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "SubjectiveExpectedUtilitySpecification"@en ; rdfs:comment "A model-scoped subjective expected-utility representation, contingent on relevant representation-theorem hypotheses."@en .
+
+e:NonExpectedUtilitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "NonExpectedUtilitySpecification"@en ; rdfs:comment "A preference model not constrained to expected-utility independence; can accommodate rank-dependent or other alternatives."@en .
+
+e:MaxMinExpectedUtilitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "MaxMinExpectedUtilitySpecification"@en ; rdfs:comment "A model-indexed maxmin evaluation using a stated ambiguity set; no global ambiguity aversion is asserted."@en .
+
+e:RiskPreferenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "RiskPreferenceSpecification"@en ; rdfs:comment "A scoped risk-preference or risk-aversion classification that requires specified domain, wealth representation and relevant curvature assumptions."@en .
+
+e:RiskMeasureSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "RiskMeasureSpecification"@en ; rdfs:comment "A model-dependent assessment of risk, not necessarily coherent, law-invariant, or empirically calibrated."@en .
+
+e:InformationStructureSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "InformationStructureSpecification"@en ; rdfs:comment "A model-relative information partition, signal or filtration specification, not a guarantee of truthful or complete information."@en .
+
+e:BayesianUpdatingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "BayesianUpdatingSpecification"@en ; rdfs:comment "A conditional belief-updating representation, with explicitly declared prior, likelihood, conditioning domain and nonzero-evidence assumptions."@en .
+
+e:UncertaintyTheoryRule a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "UncertaintyTheoryRule"@en ; rdfs:comment "A conditional rule or representation theorem whose premises and conclusion are explicitly registered, without implying theorem proof."@en .
+
+e:UncertaintyRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "UncertaintyRuleApplication"@en ; rdfs:comment "An epistemically contextualised model-specific assessment of a conditional uncertainty-theory rule."@en .
+
+e:SubjectiveProbabilitySpecification rdfs:subClassOf e:ProbabilityMeasureSpecification .
+e:SubjectiveExpectedUtilitySpecification rdfs:subClassOf e:ExpectedUtilitySpecification .
+
+e:uncertaintyDecisionModel a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyDecisionModel"@en ; rdfs:comment "The model specifying the uncertain decision problem."@en .
+
+e:uncertaintyDecisionStates a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:StateSpaceSpecification ;
+ rdfs:label "uncertaintyDecisionStates"@en ; rdfs:comment "The possible states in this decision model."@en .
+
+e:uncertaintyDecisionActions a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:ActionSpaceSpecification ;
+ rdfs:label "uncertaintyDecisionActions"@en ; rdfs:comment "The feasible acts in this decision model."@en .
+
+e:uncertaintyDecisionConsequences a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:ConsequencesMappingSpecification ;
+ rdfs:label "uncertaintyDecisionConsequences"@en ; rdfs:comment "The stipulated mapping from actions and states to consequences."@en .
+
+e:uncertaintyDecisionBeliefs a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:BeliefRepresentationSpecification ;
+ rdfs:label "uncertaintyDecisionBeliefs"@en ; rdfs:comment "Belief representation associated with this decision problem."@en .
+
+e:uncertaintyDecisionPreferences a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:UncertaintyPreferenceSpecification ;
+ rdfs:label "uncertaintyDecisionPreferences"@en ; rdfs:comment "Preferences invoked in the model."@en .
+
+e:uncertaintyDecisionClaim a owl:ObjectProperty ; rdfs:domain e:UncertaintyDecisionProblemSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyDecisionClaim"@en ; rdfs:comment "Conditional proposition about an uncertain decision."@en .
+
+e:uncertaintyStatesModel a owl:ObjectProperty ; rdfs:domain e:StateSpaceSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyStatesModel"@en ; rdfs:comment "Model fixing the state-space interpretation."@en .
+
+e:uncertaintyStatesSet a owl:ObjectProperty ; rdfs:domain e:StateSpaceSpecification ; rdfs:range e:MathematicalSet ;
+ rdfs:label "uncertaintyStatesSet"@en ; rdfs:comment "Set interpreted as the state space."@en .
+
+e:uncertaintyActionsModel a owl:ObjectProperty ; rdfs:domain e:ActionSpaceSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyActionsModel"@en ; rdfs:comment "Model fixing which actions are feasible."@en .
+
+e:uncertaintyActionsSet a owl:ObjectProperty ; rdfs:domain e:ActionSpaceSpecification ; rdfs:range e:MathematicalSet ;
+ rdfs:label "uncertaintyActionsSet"@en ; rdfs:comment "Mathematical set of feasible actions."@en .
+
+e:uncertaintyConsequencesModel a owl:ObjectProperty ; rdfs:domain e:ConsequencesMappingSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyConsequencesModel"@en ; rdfs:comment "Model indexing the consequences mapping."@en .
+
+e:uncertaintyConsequencesFunction a owl:ObjectProperty ; rdfs:domain e:ConsequencesMappingSpecification ; rdfs:range e:MathematicalFunction ;
+ rdfs:label "uncertaintyConsequencesFunction"@en ; rdfs:comment "Mathematical function mapping act-state pairs to consequences."@en .
+
+e:uncertaintyBeliefModel a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyBeliefModel"@en ; rdfs:comment "Model in which the belief is represented."@en .
+
+e:uncertaintyBeliefAgent a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:Agent ;
+ rdfs:label "uncertaintyBeliefAgent"@en ; rdfs:comment "Agent to whom the belief is attributed."@en .
+
+e:uncertaintyBeliefClaim a owl:ObjectProperty ; rdfs:domain e:BeliefRepresentationSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyBeliefClaim"@en ; rdfs:comment "Proposition describing the stipulated belief, not asserted as truth."@en .
+
+e:uncertaintyProbabilityModel a owl:ObjectProperty ; rdfs:domain e:ProbabilityMeasureSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyProbabilityModel"@en ; rdfs:comment "Model in which the probability measure is defined."@en .
+
+e:uncertaintyProbabilitySpace a owl:ObjectProperty ; rdfs:domain e:ProbabilityMeasureSpecification ; rdfs:range e:StateSpaceSpecification ;
+ rdfs:label "uncertaintyProbabilitySpace"@en ; rdfs:comment "State space on which the probability is defined."@en .
+
+e:uncertaintyProbabilityMapping a owl:ObjectProperty ; rdfs:domain e:ProbabilityMeasureSpecification ; rdfs:range e:MathematicalFunction ;
+ rdfs:label "uncertaintyProbabilityMapping"@en ; rdfs:comment "Measure mapping events to their probabilities."@en .
+
+e:uncertaintySubjectiveBelief a owl:ObjectProperty ; rdfs:domain e:SubjectiveProbabilitySpecification ; rdfs:range e:BeliefRepresentationSpecification ;
+ rdfs:label "uncertaintySubjectiveBelief"@en ; rdfs:comment "Belief underlying subjective probabilities."@en .
+
+e:uncertaintyChanceModel a owl:ObjectProperty ; rdfs:domain e:ObjectiveChanceSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyChanceModel"@en ; rdfs:comment "Model attributing objective chance."@en .
+
+e:uncertaintyChanceClaim a owl:ObjectProperty ; rdfs:domain e:ObjectiveChanceSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyChanceClaim"@en ; rdfs:comment "Claim of objective chance requiring independent epistemic assessment."@en .
+
+e:uncertaintyAmbiguityModel a owl:ObjectProperty ; rdfs:domain e:AmbiguitySetSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyAmbiguityModel"@en ; rdfs:comment "Model indexing alternative priors."@en .
+
+e:uncertaintyAmbiguitySet a owl:ObjectProperty ; rdfs:domain e:AmbiguitySetSpecification ; rdfs:range e:MathematicalSet ;
+ rdfs:label "uncertaintyAmbiguitySet"@en ; rdfs:comment "Set of eligible probabilistic representations."@en .
+
+e:uncertaintyPreferenceModel a owl:ObjectProperty ; rdfs:domain e:UncertaintyPreferenceSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyPreferenceModel"@en ; rdfs:comment "Model indexing preferences under uncertainty."@en .
+
+e:uncertaintyPreferenceClaim a owl:ObjectProperty ; rdfs:domain e:UncertaintyPreferenceSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyPreferenceClaim"@en ; rdfs:comment "Stated preference proposition for this model."@en .
+
+e:uncertaintyLotteryModel a owl:ObjectProperty ; rdfs:domain e:LotterySpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyLotteryModel"@en ; rdfs:comment "Model in which the lottery is defined."@en .
+
+e:uncertaintyLotteryProbability a owl:ObjectProperty ; rdfs:domain e:LotterySpecification ; rdfs:range e:ProbabilityMeasureSpecification ;
+ rdfs:label "uncertaintyLotteryProbability"@en ; rdfs:comment "Probability measure defining the lottery."@en .
+
+e:uncertaintyExpectedUtilityModel a owl:ObjectProperty ; rdfs:domain e:ExpectedUtilitySpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyExpectedUtilityModel"@en ; rdfs:comment "Model in which expected utility is represented."@en .
+
+e:uncertaintyExpectedUtilityPreference a owl:ObjectProperty ; rdfs:domain e:ExpectedUtilitySpecification ; rdfs:range e:UncertaintyPreferenceSpecification ;
+ rdfs:label "uncertaintyExpectedUtilityPreference"@en ; rdfs:comment "Preference represented by the expected-utility functional."@en .
+
+e:uncertaintyExpectedUtilityProbability a owl:ObjectProperty ; rdfs:domain e:ExpectedUtilitySpecification ; rdfs:range e:ProbabilityMeasureSpecification ;
+ rdfs:label "uncertaintyExpectedUtilityProbability"@en ; rdfs:comment "Probability measure used by expected utility."@en .
+
+e:uncertaintyExpectedUtilityMapping a owl:ObjectProperty ; rdfs:domain e:ExpectedUtilitySpecification ; rdfs:range e:MathematicalFunction ;
+ rdfs:label "uncertaintyExpectedUtilityMapping"@en ; rdfs:comment "Functional representation of expected utility."@en .
+
+e:uncertaintyExpectedUtilityClaim a owl:ObjectProperty ; rdfs:domain e:ExpectedUtilitySpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyExpectedUtilityClaim"@en ; rdfs:comment "Conditional expected-utility representation claim."@en .
+
+e:uncertaintySEUModel a owl:ObjectProperty ; rdfs:domain e:SubjectiveExpectedUtilitySpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintySEUModel"@en ; rdfs:comment "Model of subjective expected utility."@en .
+
+e:uncertaintySEUBelief a owl:ObjectProperty ; rdfs:domain e:SubjectiveExpectedUtilitySpecification ; rdfs:range e:SubjectiveProbabilitySpecification ;
+ rdfs:label "uncertaintySEUBelief"@en ; rdfs:comment "Underlying subjective beliefs in probabilistic form."@en .
+
+e:uncertaintyNonEUModel a owl:ObjectProperty ; rdfs:domain e:NonExpectedUtilitySpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyNonEUModel"@en ; rdfs:comment "Model accommodating a non-expected-utility preference representation."@en .
+
+e:uncertaintyNonEUClaim a owl:ObjectProperty ; rdfs:domain e:NonExpectedUtilitySpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyNonEUClaim"@en ; rdfs:comment "Statement specifying an alternative to EU representation."@en .
+
+e:uncertaintyMaxminModel a owl:ObjectProperty ; rdfs:domain e:MaxMinExpectedUtilitySpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyMaxminModel"@en ; rdfs:comment "Model containing maxmin expected utility."@en .
+
+e:uncertaintyMaxminAmbiguity a owl:ObjectProperty ; rdfs:domain e:MaxMinExpectedUtilitySpecification ; rdfs:range e:AmbiguitySetSpecification ;
+ rdfs:label "uncertaintyMaxminAmbiguity"@en ; rdfs:comment "Ambiguity set used by a maxmin rule."@en .
+
+e:uncertaintyRiskModel a owl:ObjectProperty ; rdfs:domain e:RiskPreferenceSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyRiskModel"@en ; rdfs:comment "Model in which risk preference is characterised."@en .
+
+e:uncertaintyRiskClaim a owl:ObjectProperty ; rdfs:domain e:RiskPreferenceSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyRiskClaim"@en ; rdfs:comment "Claim about risk attitude under declared conditions."@en .
+
+e:uncertaintyRiskMeasureModel a owl:ObjectProperty ; rdfs:domain e:RiskMeasureSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyRiskMeasureModel"@en ; rdfs:comment "Model indexing the assessed risk measure."@en .
+
+e:uncertaintyRiskMeasureMapping a owl:ObjectProperty ; rdfs:domain e:RiskMeasureSpecification ; rdfs:range e:MathematicalFunction ;
+ rdfs:label "uncertaintyRiskMeasureMapping"@en ; rdfs:comment "Function measuring risk under the model."@en .
+
+e:uncertaintyInformationModel a owl:ObjectProperty ; rdfs:domain e:InformationStructureSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyInformationModel"@en ; rdfs:comment "Model containing the information structure."@en .
+
+e:uncertaintyInformationClaim a owl:ObjectProperty ; rdfs:domain e:InformationStructureSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyInformationClaim"@en ; rdfs:comment "Conditional claim about information or signals."@en .
+
+e:uncertaintyBayesModel a owl:ObjectProperty ; rdfs:domain e:BayesianUpdatingSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyBayesModel"@en ; rdfs:comment "Model governing a Bayesian update."@en .
+
+e:uncertaintyBayesPrior a owl:ObjectProperty ; rdfs:domain e:BayesianUpdatingSpecification ; rdfs:range e:ProbabilityMeasureSpecification ;
+ rdfs:label "uncertaintyBayesPrior"@en ; rdfs:comment "Prior belief measure used in updating."@en .
+
+e:uncertaintyBayesPosterior a owl:ObjectProperty ; rdfs:domain e:BayesianUpdatingSpecification ; rdfs:range e:ProbabilityMeasureSpecification ;
+ rdfs:label "uncertaintyBayesPosterior"@en ; rdfs:comment "Posterior belief measure resulting from a stipulated update."@en .
+
+e:uncertaintyBayesClaim a owl:ObjectProperty ; rdfs:domain e:BayesianUpdatingSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyBayesClaim"@en ; rdfs:comment "Conditional statement concerning Bayesian updating."@en .
+
+e:uncertaintyRuleRequires a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRule ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyRuleRequires"@en ; rdfs:comment "Explicit registered premise of a conditional rule."@en .
+
+e:uncertaintyRuleConclusion a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRule ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyRuleConclusion"@en ; rdfs:comment "Registered conditional conclusion, not an unconditional asserted fact."@en .
+
+e:uncertaintyRuleSource a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRule ; rdfs:range e:SourceVersion ;
+ rdfs:label "uncertaintyRuleSource"@en ; rdfs:comment "Source version supporting this formulation."@en .
+
+e:uncertaintyRuleFormula a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRule ; rdfs:range e:MathematicalNotation ;
+ rdfs:label "uncertaintyRuleFormula"@en ; rdfs:comment "Written mathematical relation, not a machine-checked proof."@en .
+
+e:uncertaintyApplicationModel a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:ModelSpecification ;
+ rdfs:label "uncertaintyApplicationModel"@en ; rdfs:comment "Model for this rule application."@en .
+
+e:uncertaintyApplicationRule a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:UncertaintyTheoryRule ;
+ rdfs:label "uncertaintyApplicationRule"@en ; rdfs:comment "Registered conditional rule being assessed."@en .
+
+e:uncertaintyApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:AssumptionAssessment ;
+ rdfs:label "uncertaintyApplicationAssessment"@en ; rdfs:comment "Assessment of one explicitly registered premise."@en .
+
+e:uncertaintyApplicationClaim a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:Proposition ;
+ rdfs:label "uncertaintyApplicationClaim"@en ; rdfs:comment "Conclusion proposition of the registered rule."@en .
+
+e:uncertaintyApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
+ rdfs:label "uncertaintyApplicationEpistemicContext"@en ; rdfs:comment "Context for evaluating premises and the claim."@en .
+
+e:uncertaintyApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range xsd:string ;
+ rdfs:label "uncertaintyApplicationStatus"@en ; rdfs:comment "Permitted states assumptions-satisfied, assumptions-violated and unresolved, not a proof or empirical verdict."@en .
