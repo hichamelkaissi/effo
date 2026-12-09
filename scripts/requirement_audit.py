@@ -59,6 +59,40 @@ def read_junit(path, *, strict=False):
     return results
 
 
+
+def mixed_child_evidence(root, scope, results):
+    """Resolve bounded child contracts against exact execution identities.
+
+    Missing execution evidence remains visible; it is never a passing result.
+    The original planned child inventory and scope decision are not overwritten.
+    """
+    contract=load(root, 'docs/specifications/mixed-child-contracts.json')
+    rows=contract['children']; plans=scope['mixed_question_child_plans']
+    identity=lambda r:(r['id'],r['parent'],r['profile'],r['requirements'])
+    if (contract['scope_status']!=scope['status'] or
+            len({r['id'] for r in rows})!=len(rows) or
+            list(map(identity,rows))!=list(map(identity,plans))):
+        raise ValueError('Mixed child contract scope mismatch')
+    out=[]; used=set(); deferrals={d['requirement']:d for d in scope['deferrals']}
+    for row in rows:
+        if row.get('release_certified') is not False or not row.get('residual'):
+            raise ValueError('Mixed child contract cannot certify release or omit residuals')
+        if row['profile']=='F':
+            if row.get('contract_status')!='executable_bounded_partial' or not all(row.get(k) for k in ('test_case','fixture','expected','comparison','entailment_regime')):
+                raise ValueError('Missing bounded child contract fields')
+            case=row['test_case']; module, sep, name=case.partition('::')
+            if (not sep or not name or case in used or not module.startswith('tests.') or
+                    not (Path(root)/(module.replace('.','/')+'.py')).is_file()):
+                raise ValueError('Invalid or duplicate child execution reference')
+            used.add(case)
+            out.append({**row,'execution_outcome':results.get((module,name),'not_reported')})
+        else:
+            if row.get('contract_status')!='later_stage_draft' or row.get('deferral_rationales')!=[d for d in scope['deferrals'] if d['requirement'] in row['requirements']]:
+                raise ValueError('Invalid later-stage child deferral')
+            out.append({**row,'execution_outcome':'not_applicable_to_foundation'})
+    return out
+
+
 def audit(root, report):
     root = Path(root)
     scope = load(root, 'docs/specifications/scope_decisions.json')
@@ -128,7 +162,7 @@ def audit(root, report):
         row['release_certified'] = False
         if rid in deferred:
             row['deferral'] = deferred[rid]
-    return {'scope_status': scope['status'], 'input_fingerprints': {str(p.relative_to(root)): digest(p) for folder in ('ontology','constraints','registry','scripts','tests','tools/owl-validation','docs/specifications') for p in sorted((root / folder).rglob('*')) if p.is_file() and '__pycache__' not in p.parts and 'target' not in p.parts and p.suffix != '.pyc'} | {f: digest(root/f) for f in ('docs/validation/competency-ledger.json','docs/validation/owl-pass-contract.json','requirements-dev.txt','.github/workflows/foundation-validation.yml')}, 'report_sha256': digest(Path(report)), 'outcomes': {s: list(results.values()).count(s) for s in ('passed','skipped','failure','error')}, 'requirements': rows, 'questions': questions, 'reverse_test_question_links': reverse, 'unmapped_cases': sorted(k[0]+'::'+k[1] for k in results if k[0]+'::'+k[1] not in reverse), 'mixed_child_plans': scope['mixed_question_child_plans'], 'release_ready': False, 'blockers': ['Scope approval pending', 'Requirement-level acceptance not certified', 'Latest complete SHACL and OWL evidence not established by local JUnit', 'Mixed-scope child contracts require explicit acceptance review']}
+    return {'scope_status': scope['status'], 'input_fingerprints': {str(p.relative_to(root)): digest(p) for folder in ('ontology','constraints','registry','scripts','tests','tools/owl-validation','docs/specifications') for p in sorted((root / folder).rglob('*')) if p.is_file() and '__pycache__' not in p.parts and 'target' not in p.parts and p.suffix != '.pyc'} | {f: digest(root/f) for f in ('docs/validation/competency-ledger.json','docs/validation/owl-pass-contract.json','requirements-dev.txt','.github/workflows/foundation-validation.yml')}, 'report_sha256': digest(Path(report)), 'outcomes': {s: list(results.values()).count(s) for s in ('passed','skipped','failure','error')}, 'requirements': rows, 'questions': questions, 'reverse_test_question_links': reverse, 'unmapped_cases': sorted(k[0]+'::'+k[1] for k in results if k[0]+'::'+k[1] not in reverse), 'mixed_child_plans': scope['mixed_question_child_plans'], 'mixed_child_contracts': mixed_child_evidence(root, scope, results), 'release_ready': False, 'blockers': ['Scope approval pending', 'Requirement-level acceptance not certified', 'Latest complete SHACL and OWL evidence not established by local JUnit', 'Mixed-scope child contracts require explicit acceptance review']}
 
 
 def main():
