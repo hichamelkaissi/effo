@@ -1,5 +1,6 @@
 """Offline validation of the bounded ground expression profile (ADR-03/06)."""
 from urllib.parse import urlsplit
+import re
 from hashlib import sha256
 from rdflib import Graph, Namespace, URIRef, Literal, BNode, RDF, RDFS, OWL, XSD
 E = Namespace('https://w3id.org/effo/')
@@ -10,7 +11,22 @@ def require(ok, message):
     if not ok: raise Invalid(message)
 
 def iri(x):
-    return isinstance(x, URIRef) and bool(urlsplit(str(x)).scheme) and not any(c.isspace() or c in '<>"{}|\\^`' for c in str(x))
+    """Bounded absolute IRI syntax check; not a resolver or identity policy."""
+    if not isinstance(x, URIRef):
+        return False
+    value = str(x)
+    if not re.match(r'^[A-Za-z][A-Za-z0-9+.-]*:', value):
+        return False
+    if any(c.isspace() or c in '<>"{}|\\^`' or ord(c) < 32 or
+           0x7f <= ord(c) <= 0x9f or 0xd800 <= ord(c) <= 0xdfff
+           for c in value):
+        return False
+    if re.search(r'%(?![0-9A-Fa-f]{2})', value):
+        return False
+    try:
+        return bool(urlsplit(value).scheme)
+    except ValueError:
+        return False
 
 def one(g, s, p):
     v = list(g.objects(s,p)); require(len(v)==1, f'{s}: expected one {p}'); return v[0]

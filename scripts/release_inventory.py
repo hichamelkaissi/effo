@@ -5,7 +5,7 @@ An inventory entry is not independent evidence of licence or semantic approval.
 from hashlib import sha256
 from pathlib import Path
 from rdflib import RDF, OWL
-from scripts.validate_expressions import parse
+from scripts.validate_expressions import parse, iri
 
 
 def ontology_inventory(root):
@@ -14,15 +14,18 @@ def ontology_inventory(root):
     for path in sorted((root / 'ontology').rglob('*.ttl')):
         g = parse(path)
         ids = list(g.subjects(RDF.type, OWL.Ontology))
-        if len(ids) != 1 or str(ids[0]) in entries:
+        if len(ids) != 1 or not iri(ids[0]) or str(ids[0]) in entries:
             raise ValueError(f'Invalid or duplicate ontology identifier: {path}')
         identifier = ids[0]
         versions = list(g.objects(identifier, OWL.versionIRI))
-        if len(versions) != 1:
+        if len(versions) != 1 or not iri(versions[0]):
             raise ValueError(f'Missing or ambiguous version: {path}')
+        imports = list(g.objects(identifier, OWL.imports))
+        if not all(iri(x) for x in imports):
+            raise ValueError(f'Invalid import identifier: {path}')
         entries[str(identifier)] = {'path': path.relative_to(root).as_posix(),
             'version': str(versions[0]), 'sha256': sha256(path.read_bytes()).hexdigest(),
-            'imports': sorted(str(x) for x in g.objects(identifier, OWL.imports))}
+            'imports': sorted(str(x) for x in imports)}
     if not entries:
         raise ValueError('Empty ontology inventory')
     return entries
