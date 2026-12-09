@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/epistemic-evaluation> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-evaluation/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/epistemology> ;
+  rdfs:comment "Optional epistemic evaluation extension; a supporting assessment does not entail truth or knowledge."@en .
+
+e:EpistemicEvaluationContext a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:comment "An explicit question-, inquiry-, or model-specific standard for evaluating a proposition; not a universal philosophical theory of knowledge."@en .
+e:EvidenceBearingAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:comment "An assessment recording how identified evidence bears on a target in a specified evaluation context; no inference to truth."@en .
+e:MethodReliabilityAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:comment "Assessment of a specified method in a given task or environment, not intrinsic reliability in every setting."@en .
+e:EvidenceDependenceRecord a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:comment "Records possible evidential dependence or common sourcing; a second report is not automatically independent confirmation."@en .
+e:DefeaterAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:comment "Assessment of information that may undercut a justification or rebut a claim within an identified context."@en .
+
+e:epistemicContext a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:EpistemicEvaluationContext ;
+  rdfs:comment "Evaluation standards and scope for this assessment, distinct from the economic model's assumptions."@en .
+e:evaluationModel a owl:ObjectProperty ; rdfs:domain e:EpistemicEvaluationContext ; rdfs:range e:ModelSpecification ;
+  rdfs:comment "Optional model specification whose claims are being evaluated; does not make the evaluation model universally valid."@en .
+e:evaluationQuestion a owl:DatatypeProperty ; rdfs:domain e:EpistemicEvaluationContext ; rdfs:range xsd:string .
+e:evidenceDependenceMember a owl:ObjectProperty ; rdfs:domain e:EvidenceDependenceRecord ; rdfs:range e:EvidenceItem .
+e:dependenceBasis a owl:ObjectProperty ; rdfs:domain e:EvidenceDependenceRecord ; rdfs:range e:SourceVersion ;
+  rdfs:comment "Documented shared source; do not infer dependence merely from shared wording."@en .
+e:dependenceComment a owl:DatatypeProperty ; rdfs:domain e:EvidenceDependenceRecord ; rdfs:range xsd:string .
+e:defeaterTargetAssessment a owl:ObjectProperty ; rdfs:domain e:DefeaterAssessment ; rdfs:range e:EvidenceAssessment .
+e:assessmentCaveat a owl:DatatypeProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range xsd:string ;
+  rdfs:comment "A limitation of the evaluation (for example sampling, auxiliary hypotheses, source dependence or untested assumptions)."@en .

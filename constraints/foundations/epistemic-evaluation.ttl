@@ -1,0 +1,17 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Bounded data-entry validation, not a theory of knowledge.
+e:EpistemicEvaluationContextShape a sh:NodeShape ; sh:targetClass e:EpistemicEvaluationContext ;
+ sh:property [ sh:path e:evaluationQuestion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+e:EvidenceBearingAssessmentShape a sh:NodeShape ; sh:targetClass e:EvidenceBearingAssessment ;
+ sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .
+e:EvidenceDependenceRecordShape a sh:NodeShape ; sh:targetClass e:EvidenceDependenceRecord ;
+ sh:property [ sh:path e:evidenceDependenceMember ; sh:minCount 2 ; sh:class e:EvidenceItem ] ;
+ sh:property [ sh:path e:dependenceComment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+e:DefeaterAssessmentShape a sh:NodeShape ; sh:targetClass e:DefeaterAssessment ;
+ sh:property [ sh:path e:defeaterTargetAssessment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EvidenceAssessment ] ;
+ sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
