@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 from rdflib import Graph, Literal, OWL, RDF, RDFS, URIRef
 from rdflib.compare import isomorphic
-from scripts.dependency_lock import verify, resolve
+from scripts.dependency_lock import verify, resolve, HISTORICAL_LOCK
 from scripts.release_inventory import ontology_inventory, require_same_version_bytes
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ def stage(root, destination):
     root=Path(root).resolve(); destination=Path(destination).resolve()
     if destination==root or root in destination.parents or destination.exists():
         raise ValueError('Candidate destination must be a new directory outside the repository')
-    lock=verify(root)
+    lock=verify(root, lock_path=HISTORICAL_LOCK)
     data=json.loads((root/'registry/controlled-individuals-candidate.json').read_text())
     if data['status']!='proposed_pending_maintainer_approval' or data['source_version']!=SOURCE or data['candidate_version']!=CANDIDATE:
         raise ValueError('Unexpected candidate status or version')
@@ -72,5 +72,5 @@ def stage(root, destination):
     return manifest
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__); p.add_argument('destination',type=Path); a=p.parse_args()
-    print(json.dumps(stage(ROOT,a.destination),indent=2))
+    p=argparse.ArgumentParser(description=__doc__); p.add_argument('destination',type=Path); p.add_argument('--source-root',type=Path,default=ROOT); a=p.parse_args()
+    print(json.dumps(stage(a.source_root,a.destination),indent=2))

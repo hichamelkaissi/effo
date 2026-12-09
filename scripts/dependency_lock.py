@@ -1,4 +1,4 @@
-"""Resolve and verify the reviewed local Alpha 10 import closure.
+"""Resolve and verify the reviewed local versioned import closure.
 
 This is a byte-level local lock, not a public version-IRI resolver or a
 third-party licence/semantic approval mechanism.
@@ -10,7 +10,8 @@ from scripts.validate_expressions import iri
 from rdflib import URIRef
 
 ENTRY = 'https://w3id.org/effo/ontology/effo'
-LOCK = 'docs/validation/dependency-lock-alpha10.json'
+LOCK = 'docs/validation/dependency-lock-alpha11.json'
+HISTORICAL_LOCK = 'docs/validation/dependency-lock-alpha10.json'
 
 
 def resolve(entries, *, entry=ENTRY):
@@ -36,7 +37,7 @@ def resolve(entries, *, entry=ENTRY):
     visit(entry)
     if visited != set(entries):
         raise ValueError('Unreachable ontology module')
-    return {'profile': 'local-byte-pinned-alpha10' if entry == ENTRY else 'local-extension-review', 'root': entry,
+    return {'profile': 'local-byte-pinned-' + entries[entry]['version'].rsplit('/', 1)[-1].replace('0.1.0-alpha.', 'alpha') if entry == ENTRY else 'local-extension-review', 'root': entry,
             'modules': {key: {**value, 'resolved_imports': [
                 {'ontology': dep, 'version': entries[dep]['version'],
                  'sha256': entries[dep]['sha256']} for dep in value['imports']]}
@@ -44,9 +45,9 @@ def resolve(entries, *, entry=ENTRY):
             'external_imports': []}
 
 
-def verify(root):
+def verify(root, *, lock_path=LOCK):
     root = Path(root)
-    expected = json.loads((root / LOCK).read_text(encoding='utf-8'))
+    expected = json.loads((root / lock_path).read_text(encoding='utf-8'))
     actual = resolve(ontology_inventory(root))
     if actual != expected:
         raise ValueError('Dependency lock mismatch; review version and bytes')

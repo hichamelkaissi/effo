@@ -35,8 +35,10 @@ def test_b6_registry_ownership_and_annotations():
         assert row['definition'].strip() and row['decision'].strip()
 
 
-def test_b6_controlled_individual_draft_complete():
-    graphs = {p.stem: Graph().parse(p) for p in (ROOT/'ontology').rglob('*.ttl')}
+def test_b6_controlled_individual_draft_complete(tmp_path):
+    from alpha10_fixture import historical_root
+    source = historical_root(ROOT,tmp_path/'source')
+    graphs = {p.stem: Graph().parse(p) for p in (source/'ontology').rglob('*.ttl')}
     actual = {}
     for name,g in graphs.items():
         for s,t in g.subject_objects(RDF.type):
@@ -105,7 +107,7 @@ def test_b6_extension_rejects_undeclared_dependency(tmp_path):
 
 
 def test_b6_distribution_inventory():
-    doc=load('docs/specifications/foundation-distribution-draft.json')
+    doc=load('docs/specifications/foundation-distribution-alpha11.json')
     lock=verify(ROOT)
     assert doc['modules']==lock['modules'] and doc['ontology_root']==lock['root']
     assert doc['external_ontology_imports']==lock['external_imports']==[]

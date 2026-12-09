@@ -37,7 +37,7 @@ def test_cq60_dependency_inventory():
     assert set(graphs)==set(ids)
     for i,iri in enumerate(ids):
         assert set(graphs[iri].objects(iri,OWL.imports))==({ids[i+1]} if i<4 else set())
-    assert {str(graphs[i].value(i,OWL.versionIRI)).rsplit('/',1)[1] for i in ids}=={'0.1.0-alpha.10'}
+    assert {str(graphs[i].value(i,OWL.versionIRI)).rsplit('/',1)[1] for i in ids}=={'0.1.0-alpha.11'}
 
 
 def test_cq60_unknown_import_rejected():

@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/relation> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/relation/0.1.0-alpha.10> ; owl:imports <https://w3id.org/effo/ontology/entity> .
+<https://w3id.org/effo/ontology/relation> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/relation/0.1.0-alpha.11> ; owl:imports <https://w3id.org/effo/ontology/entity> .
 e:RoleType a owl:Class ; rdfs:label "RoleType"@en ; rdfs:comment "Controlled designation of a contextual role."@en ; rdfs:subClassOf e:Entity .
 e:RoleAssignment a owl:Class ; rdfs:label "RoleAssignment"@en ; rdfs:comment "Record of a bearer occupying a designated role in context."@en ; rdfs:subClassOf e:Entity .
 e:RelationOccurrence a owl:Class ; rdfs:label "RelationOccurrence"@en ; rdfs:comment "Identified relationship involving participants."@en ; rdfs:subClassOf e:Entity .
@@ -23,3 +23,35 @@ e:objectSignature a owl:ObjectProperty ; rdfs:label "objectSignature"@en ; rdfs:
 e:signatureKind a owl:ObjectProperty ; rdfs:label "signatureKind"@en ; rdfs:comment "Kind of argument constraint."@en ; rdfs:domain e:ArgumentSignature .
 e:signatureTargetIRI a owl:DatatypeProperty ; rdfs:label "signatureTargetIRI"@en ; rdfs:comment "Class or datatype IRI constrained by the signature."@en ; rdfs:domain e:ArgumentSignature ; rdfs:range xsd:anyURI .
 e:registryIdentifier a owl:DatatypeProperty ; rdfs:label "registryIdentifier"@en ; rdfs:comment "Version identifier of the declaration artefact."@en ; rdfs:domain e:RegistryVersion ; rdfs:range xsd:string .
+
+# Proposed controlled-vocabulary annotations; pending review.
+<https://w3id.org/effo/AnyLiteral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/AnyLiteral> <http://www.w3.org/2000/01/rdf-schema#label> "AnyLiteral"@en .
+<https://w3id.org/effo/AnyLiteral> <http://www.w3.org/2000/01/rdf-schema#comment> "Argument signature kind permitting a literal in the supported RDF lexical validation profile without imposing a particular datatype."@en .
+<https://w3id.org/effo/AnyResource> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/AnyResource> <http://www.w3.org/2000/01/rdf-schema#label> "AnyResource"@en .
+<https://w3id.org/effo/AnyResource> <http://www.w3.org/2000/01/rdf-schema#comment> "Argument signature kind permitting an absolute resource IRI without an additional class constraint."@en .
+<https://w3id.org/effo/ClassConstraint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/ClassConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "ClassConstraint"@en .
+<https://w3id.org/effo/ClassConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "Argument signature kind requiring an absolute resource IRI and explicit membership evidence for the declared class."@en .
+<https://w3id.org/effo/ClassMembershipMode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/ClassMembershipMode> <http://www.w3.org/2000/01/rdf-schema#label> "ClassMembershipMode"@en .
+<https://w3id.org/effo/ClassMembershipMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Predicate mode denoting rdf:type with an object that is a registered class; not an automatic class assertion."@en .
+<https://w3id.org/effo/DataMode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/DataMode> <http://www.w3.org/2000/01/rdf-schema#label> "DataMode"@en .
+<https://w3id.org/effo/DataMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Predicate mode denoting an OWL datatype property with a literal object and forward direction."@en .
+<https://w3id.org/effo/DatatypeConstraint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/DatatypeConstraint> <http://www.w3.org/2000/01/rdf-schema#label> "DatatypeConstraint"@en .
+<https://w3id.org/effo/DatatypeConstraint> <http://www.w3.org/2000/01/rdf-schema#comment> "Argument signature kind requiring a supported well-formed literal with the declared datatype."@en .
+<https://w3id.org/effo/Forward> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/Forward> <http://www.w3.org/2000/01/rdf-schema#label> "Forward"@en .
+<https://w3id.org/effo/Forward> <http://www.w3.org/2000/01/rdf-schema#comment> "Predicate direction retaining the recorded subject and object order in the denotation."@en .
+<https://w3id.org/effo/ObjectMode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/ObjectMode> <http://www.w3.org/2000/01/rdf-schema#label> "ObjectMode"@en .
+<https://w3id.org/effo/ObjectMode> <http://www.w3.org/2000/01/rdf-schema#comment> "Predicate mode denoting an OWL object property with resource arguments."@en .
+<https://w3id.org/effo/RegisteredClass> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/RegisteredClass> <http://www.w3.org/2000/01/rdf-schema#label> "RegisteredClass"@en .
+<https://w3id.org/effo/RegisteredClass> <http://www.w3.org/2000/01/rdf-schema#comment> "Argument signature kind requiring an absolute class IRI explicitly declared as an OWL class in the predicate registry."@en .
+<https://w3id.org/effo/Reverse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/effo/Reverse> <http://www.w3.org/2000/01/rdf-schema#label> "Reverse"@en .
+<https://w3id.org/effo/Reverse> <http://www.w3.org/2000/01/rdf-schema#comment> "Predicate direction reversing the recorded argument order for an object-property denotation only."@en .

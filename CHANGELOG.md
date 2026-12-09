@@ -7,7 +7,14 @@ This changelog distinguishes ontology version identifiers from development chang
 - B1–B4: role validation, temporal reconstruction, scientific provenance, contextual grammar and linked recovery acceptance controls.
 - B5: exact test collection identity and direct dependency version checks.
 - B6: module metadata validation, synthetic extension fixtures, controlled-individual annotation draft, distribution inventory and release policy.
-- Production ontology remains `0.1.0-alpha.10`. Validation changes may reject records that previously escaped checks; consult migration guidance in `docs/specifications/release_policy.md`.
+- B7: bounded mixed-scope child contracts, complete assertion checks and draft maintainer decisions. Validation changes may reject records that previously escaped checks; consult migration guidance in `docs/specifications/release_policy.md`.
+
+## 0.1.0-alpha.11 — development candidate (approval pending)
+
+- Added 109 controlled vocabulary definitions, 59 labels and ten named-individual declarations; updated all five version IRIs.
+- Preserved canonical term identifiers, import relationships and all existing logical axioms.
+- Refreshed local inventories and dependency locks; retained the exact historical Alpha 10 staging inputs for regression.
+- Candidate is not a stable release, immutable public publication or maintainer approval. Full strict CI and residual acceptance review remain outstanding.
 
 ## 0.1.0-alpha.10 — ontology development baseline
 

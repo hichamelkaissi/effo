@@ -4,7 +4,8 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Literal, OWL, RDF, RDFS, URIRef, XSD
 from rdflib.compare import isomorphic
-from scripts.dependency_lock import verify
+from scripts.dependency_lock import verify, HISTORICAL_LOCK
+from alpha10_fixture import historical_root
 from scripts.stage_annotation_candidate import stage
 from scripts.validate_expressions import E, Invalid, validate as expressions
 from scripts.validate_provenance import validate as provenance, ProvenanceError
@@ -33,13 +34,13 @@ def test_b7_mixed_child_inventory():
 
 
 def test_b7_annotation_candidate(tmp_path):
-    old=verify(ROOT); out=tmp_path/'candidate'; result=stage(ROOT,out)
-    assert verify(ROOT)==old and not result['release_ready']
+    source_root=historical_root(ROOT,tmp_path/'source'); old=verify(source_root,lock_path=HISTORICAL_LOCK); out=tmp_path/'candidate'; result=stage(source_root,out)
+    assert verify(source_root,lock_path=HISTORICAL_LOCK)==old and not result['release_ready']
     assert result['controlled_individual_count']==109
     assert len(result['closure']['modules'])==5
     assert result['added_triples_excluding_version_replacement']==178
     for identifier,entry in old['modules'].items():
-        original=Graph().parse(ROOT/entry['path']); candidate=Graph().parse(out/entry['path'])
+        original=Graph().parse(source_root/entry['path']); candidate=Graph().parse(out/entry['path'])
         new=result['closure']['modules'][identifier]
         assert new['version'].endswith('0.1.0-alpha.11') and new['sha256']!=entry['sha256']
         assert new['imports']==entry['imports']
