@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """Integrated scientific, provenance and epistemic acceptance, explicit RDF only."""
 from pathlib import Path
 import pytest
@@ -20,7 +21,7 @@ def graph():
 
 def test_b3_integrated():
     g=graph(); before=set(g); schema=Graph()
-    for p in (ROOT/'ontology').rglob('*.ttl'): schema+=parse(p)
+    for p in foundation_paths(ROOT): schema+=parse(p)
     expressions(parse(ROOT/'tests/fixtures/predicate_registry.ttl'),g,schema)
     validate_temporal_graph(g); science(g); provenance(g)
     assert set(g)==before

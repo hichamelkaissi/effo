@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF
@@ -22,6 +23,6 @@ def test_no_world_causal_triples():
 @pytest.mark.parametrize('negative',[False,True])
 def test_shacl(negative):
     pyshacl=pytest.importorskip('pyshacl'); g=fixture()
-    for p in (ROOT/'ontology').rglob('*.ttl'): g.parse(p)
+    for p in foundation_paths(ROOT): g.parse(p)
     if negative:g.remove((F.g,E.graphProfile,None))
     conforms,_,_=pyshacl.validate(g,shacl_graph=Graph().parse(ROOT/'constraints/causality.ttl'),inference='rdfs'); assert conforms is not negative

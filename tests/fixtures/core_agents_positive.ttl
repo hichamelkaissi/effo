@@ -1,0 +1,40 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/core/agents/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+f:household a e:Household ; rdfs:label "Household A" .
+f:representative a e:RepresentativeHousehold ; rdfs:label "Household A" ; e:representedInSpecification f:specification .
+f:firm a e:Firm .
+f:person a e:Person .
+f:population a e:EconomicPopulation .
+f:bank a e:Organisation .
+f:model a e:ScientificModel .
+f:specification a e:ModelSpecification ; e:specifiesModel f:model .
+f:choicePattern a e:ChoicePatternRecord ; e:choicePatternAgent f:person ; e:choicePatternProposition f:cycleProp .
+f:cycleProp a e:Proposition ; e:hasExpression f:cycle ; e:hasValidity f:unknown ; e:hasApplicability f:scope .
+f:cycle a e:AndExpression ; e:operands (f:ab f:bc f:ca) .
+f:ab a e:AtomicContent ; e:subjectResource f:alternativeA ; e:predicateDesignator f:choiceOver ; e:objectResource f:alternativeB .
+f:bc a e:AtomicContent ; e:subjectResource f:alternativeB ; e:predicateDesignator f:choiceOver ; e:objectResource f:alternativeC .
+f:ca a e:AtomicContent ; e:subjectResource f:alternativeC ; e:predicateDesignator f:choiceOver ; e:objectResource f:alternativeA .
+f:assumption a e:ScientificRoleAssignment ; e:scientificRole e:AssumptionRole ; e:roleContext f:specification ; e:roleContent f:rationalityProp .
+f:rationalityProp a e:Proposition ; e:hasExpression f:rationalityAtom ; e:hasValidity f:atemporal ; e:hasApplicability f:scope .
+f:rationalityAtom a e:AtomicContent ; e:subjectResource f:representative ; e:predicateDesignator f:hasAssumedBehaviour ; e:objectResource f:completeTransitivePreferences .
+f:scope a e:ApplicabilityContext ; e:qualificationState e:Unknown .
+f:unknown a e:TemporalContext ; e:qualificationState e:Unknown .
+f:atemporal a e:TemporalContext ; e:qualificationState e:NotApplicable .
+f:jan25 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-01"^^xsd:date .
+f:jan26 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01"^^xsd:date .
+f:jan27 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2027-01-01"^^xsd:date .
+f:year25 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint f:jan25 ; e:endEndpoint f:jan26 .
+f:year26 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:CivilDate ; e:temporalKind e:Interval ; e:startEndpoint f:jan26 ; e:endEndpoint f:jan27 .
+f:arrangementX a e:RelationOccurrence .
+f:arrangementY a e:RelationOccurrence .
+f:borrow a e:RoleAssignment, e:EconomicRoleAssignment ; e:roleBearer f:bank ; e:roleType e:BorrowerRole ; e:assignmentContext f:arrangementX ; e:economicRoleValidity f:year25 .
+f:lend a e:RoleAssignment, e:EconomicRoleAssignment ; e:roleBearer f:bank ; e:roleType e:LenderRole ; e:assignmentContext f:arrangementY ; e:economicRoleValidity f:year26 .
+f:ruleOld a e:FormalInstitutionalRule .
+f:ruleNew a e:FormalInstitutionalRule .
+f:convention a e:InformalInstitutionalRule .
+f:applicationOld a e:InstitutionalApplicability ; e:institutionalParticipant f:bank ; e:applicableInstitutionalRule f:ruleOld ; e:institutionalValidity f:year25 .
+f:applicationNew a e:InstitutionalApplicability ; e:institutionalParticipant f:bank ; e:applicableInstitutionalRule f:ruleNew ; e:institutionalValidity f:year26 .
+f:applicationConvention a e:InstitutionalApplicability ; e:institutionalParticipant f:bank ; e:applicableInstitutionalRule f:convention ; e:institutionalValidity f:unknown .

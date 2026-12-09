@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """Bounded CQ contracts; no claim of formal non-entailment."""
 from pathlib import Path
 import json
@@ -92,7 +93,7 @@ def test_cq79_approval_anchor():
 
 def test_cq23_annotation_inventory():
     g=Graph()
-    for path in (ROOT/'ontology').rglob('*.ttl'): g+=parse(path)
+    for path in foundation_paths(ROOT): g+=parse(path)
     rows=json.loads((ROOT/'registry/terms.json').read_text())
     def annotated(u): return all(any(str(v).strip() for v in g.objects(u,p)) for p in (RDFS.label,RDFS.comment))
     assert all(annotated(URIRef(r['iri'])) for r in rows)

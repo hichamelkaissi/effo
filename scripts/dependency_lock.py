@@ -5,7 +5,7 @@ third-party licence/semantic approval mechanism.
 """
 import json
 from pathlib import Path
-from scripts.release_inventory import ontology_inventory, require_local_imports
+from scripts.release_inventory import foundation_inventory, require_local_imports
 from scripts.validate_expressions import iri
 from rdflib import URIRef
 
@@ -48,7 +48,7 @@ def resolve(entries, *, entry=ENTRY):
 def verify(root, *, lock_path=LOCK):
     root = Path(root)
     expected = json.loads((root / lock_path).read_text(encoding='utf-8'))
-    actual = resolve(ontology_inventory(root))
+    actual = resolve(foundation_inventory(root))
     if actual != expected:
         raise ValueError('Dependency lock mismatch; review version and bytes')
     return actual

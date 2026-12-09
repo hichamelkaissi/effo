@@ -8,10 +8,21 @@ from rdflib import RDF, OWL
 from scripts.validate_expressions import parse, iri
 
 
-def ontology_inventory(root):
+def foundation_paths(root):
+    """Foundation scope excludes the explicitly separate core and domain trees."""
+    base = Path(root) / "ontology"
+    return sorted(p for p in base.rglob("*.ttl")
+                  if p.relative_to(base).parts[0] not in {"core", "domains"})
+
+
+def foundation_inventory(root):
+    return ontology_inventory(root, paths=foundation_paths(root))
+
+
+def ontology_inventory(root, *, paths=None):
     root = Path(root)
     entries = {}
-    for path in sorted((root / 'ontology').rglob('*.ttl')):
+    for path in sorted((root / 'ontology').rglob('*.ttl') if paths is None else paths):
         g = parse(path)
         ids = list(g.subjects(RDF.type, OWL.Ontology))
         if len(ids) != 1 or not iri(ids[0]) or str(ids[0]) in entries:

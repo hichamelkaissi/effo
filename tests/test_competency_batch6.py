@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_inventory
 """Partial contracts: explicit graph semantics, not formal non-entailment."""
 import json
 from pathlib import Path
@@ -105,14 +106,14 @@ def test_cq83_atomic_control():
 
 def test_cq63_no_unreviewed_external_import():
     from scripts.release_inventory import ontology_inventory, require_local_imports
-    inventory=ontology_inventory(ROOT); require_local_imports(inventory)
+    inventory=foundation_inventory(ROOT); require_local_imports(inventory)
     bad=deepcopy(inventory); next(iter(bad.values()))['imports'].append('https://example.org/unreviewed')
     with pytest.raises(ValueError,match='Unreviewed external import'): require_local_imports(bad)
 
 
 def test_cq69_version_byte_identity():
     from scripts.release_inventory import ontology_inventory, require_same_version_bytes
-    previous=json.loads((ROOT/'docs/validation/ontology-inventory-alpha9.json').read_text()); current=ontology_inventory(ROOT)
+    previous=json.loads((ROOT/'docs/validation/ontology-inventory-alpha9.json').read_text()); current=foundation_inventory(ROOT)
     assert set(previous)==set(current)  # Alpha 9 baseline only
     require_same_version_bytes(previous,current)
     require_same_version_bytes(json.loads((ROOT/'docs/validation/ontology-inventory-alpha10.json').read_text()),current)

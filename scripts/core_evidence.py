@@ -1,0 +1,31 @@
+"""Resolve core competency evidence without upgrading a bounded test to acceptance."""
+import json
+from pathlib import Path
+
+
+def agents_evidence(root, cases, owl_passes=()):
+    root=Path(root)
+    source=json.loads((root/'docs/specifications/core/core-manifest.json').read_text())
+    manifest=json.loads((root/'docs/specifications/core/agents-evidence-contract.json').read_text())
+    planned={r['id']:r for r in source['competency_contracts'] if r['owner']=='agents'}
+    rows=manifest['contracts']
+    if manifest['release_ready'] is not False or len(rows)!=len(planned) or {r['id'] for r in rows}!=set(planned):
+        raise ValueError('Core agents scope mismatch')
+    expected_owl=set(json.loads((root/'docs/validation/owl-pass-contract.json').read_text())['expected_pass_entries'])
+    out=[]
+    for row in rows:
+        original=planned[row['id']]
+        if any(row[k]!=original[k] for k in ('requirement','commitment','owner','scenario','kind','verification','expected_outcome')):
+            raise ValueError('Core contract changes original scenario')
+        if row['release_certified'] is not False or not row['bounded_scope'] or not row['python_cases'] or not set(row['owl_controls'])<=expected_owl:
+            raise ValueError('Invalid core contract evidence')
+        evidence=[]
+        for identity in row['python_cases']:
+            module,sep,name=identity.partition('::')
+            if not sep or module!='tests.test_core_agents' or not name: raise ValueError('Invalid core Python identity')
+            evidence.append({'case':identity,'outcome':cases.get((module,name),'not_reported')})
+        for control in row['owl_controls']:
+            evidence.append({'case':'OWL::'+control,'outcome':'passed' if control in owl_passes else 'not_reported'})
+        result='bounded_controls_passed' if all(e['outcome']=='passed' for e in evidence) else 'partial_or_unavailable'
+        out.append({'id':row['id'],'requirement':row['requirement'],'bounded_scope':row['bounded_scope'],'status':result,'evidence':evidence,'release_certified':False})
+    return out

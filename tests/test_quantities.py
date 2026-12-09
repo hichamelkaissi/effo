@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 from pathlib import Path
 from fractions import Fraction
 import pytest
@@ -25,6 +26,6 @@ def test_wrong_unit():
 @pytest.mark.parametrize('negative',[False,True])
 def test_shacl(negative):
     pyshacl=pytest.importorskip('pyshacl'); g=fixture()
-    for path in (ROOT/'ontology').rglob('*.ttl'): g.parse(path)
+    for path in foundation_paths(ROOT): g.parse(path)
     if negative: g.remove((F.gbp,E.quantityNumber,None))
     conforms,_,_=pyshacl.validate(g,shacl_graph=Graph().parse(ROOT/'constraints/quantities.ttl'),inference='rdfs'); assert conforms is not negative

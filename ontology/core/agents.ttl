@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/core/agents> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/core/agents/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/effo> .
+
+e:EconomicAgent a owl:Class ; rdfs:subClassOf e:PersistentEntity ; rdfs:label "EconomicAgent"@en ; rdfs:comment "Actual participant capable of economic action in an identified context; no rationality assumption follows."@en .
+e:IndividualAgent a owl:Class ; rdfs:subClassOf e:EconomicAgent ; rdfs:label "IndividualAgent"@en ; rdfs:comment "Actual economic participant whose agency is individual rather than collective."@en .
+e:CollectiveAgent a owl:Class ; rdfs:subClassOf e:EconomicAgent ; rdfs:label "CollectiveAgent"@en ; rdfs:comment "Actual group with capacity for coordinated economic action; not an arbitrary statistical aggregation."@en .
+e:Person a owl:Class ; rdfs:subClassOf e:IndividualAgent ; rdfs:label "Person"@en ; rdfs:comment "Individual human participant in the economic scope of this module."@en .
+e:Organisation a owl:Class ; rdfs:subClassOf e:CollectiveAgent ; rdfs:label "Organisation"@en ; rdfs:comment "Organised collective participant with an identifiable continuity of organisation."@en .
+e:Household a owl:Class ; rdfs:subClassOf e:EconomicAgent ; rdfs:label "Household"@en ; rdfs:comment "Economic unit of one or more persons participating in household-level activity; not necessarily a single person or a collective decision maker."@en .
+e:Firm a owl:Class ; rdfs:subClassOf e:Organisation ; rdfs:label "Firm"@en ; rdfs:comment "Organisation participating in economic production or provision of goods or services; not necessarily a profit maximiser."@en .
+e:EconomicPopulation a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "EconomicPopulation"@en ; rdfs:comment "Identified statistical grouping of economic units, distinct from an agent acting on behalf of the group."@en .
+e:ModelAgentRepresentation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelAgentRepresentation"@en ; rdfs:comment "Identifiable representation of a participant within a model specification, not itself an actual participant."@en .
+e:RepresentativeHousehold a owl:Class ; rdfs:subClassOf e:ModelAgentRepresentation ; rdfs:label "RepresentativeHousehold"@en ; rdfs:comment "Model-level representation of household behaviour; not a claim of an actual or observed household."@en .
+e:InstitutionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "InstitutionalRule"@en ; rdfs:comment "Identified normative constraint or rule shaping economic interaction; distinct from organisations, physical carriers and enforcement acts."@en .
+e:FormalInstitutionalRule a owl:Class ; rdfs:subClassOf e:InstitutionalRule ; rdfs:label "FormalInstitutionalRule"@en ; rdfs:comment "Institutional rule specified through a recognised formal procedure or system."@en .
+e:InformalInstitutionalRule a owl:Class ; rdfs:subClassOf e:InstitutionalRule ; rdfs:label "InformalInstitutionalRule"@en ; rdfs:comment "Institutional rule arising through conventions or social practices rather than requiring formal enactment."@en .
+e:LegalRule a owl:Class ; rdfs:subClassOf e:FormalInstitutionalRule ; rdfs:label "LegalRule"@en ; rdfs:comment "Institutional rule explicitly identified as legal under an applicable legal framework; no universal enforceability inferred."@en .
+e:InstitutionalApplicability a owl:Class ; rdfs:subClassOf e:RelationOccurrence ; rdfs:label "InstitutionalApplicability"@en ; rdfs:comment "Identified record linking a rule to a participant and a qualified period; not a determination of legal compliance."@en .
+e:EconomicRoleAssignment a owl:Class ; rdfs:subClassOf e:RoleAssignment ; rdfs:label "EconomicRoleAssignment"@en ; rdfs:comment "Explicit assignment of an economic role to a bearer in a particular context with independently qualified validity."@en .
+e:EconomicRoleType a owl:Class ; rdfs:subClassOf e:RoleType ; rdfs:label "EconomicRoleType"@en ; rdfs:comment "Controlled designation of an economic participation role."@en .
+e:ChoicePatternRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ChoicePatternRecord"@en ; rdfs:comment "Recorded description of an agent-associated choice pattern, independently identifiable from the agent and from a model assumption."@en .
+e:representedInSpecification a owl:ObjectProperty ; rdfs:domain e:ModelAgentRepresentation ; rdfs:range e:ModelSpecification ; rdfs:label "representedInSpecification"@en ; rdfs:comment "Model specification containing the participant representation."@en .
+e:representsActualAgent a owl:ObjectProperty ; rdfs:domain e:ModelAgentRepresentation ; rdfs:range e:EconomicAgent ; rdfs:label "representsActualAgent"@en ; rdfs:comment "Explicit association to an actual participant where such a correspondence is established; not identity."@en .
+e:economicRoleValidity a owl:ObjectProperty ; rdfs:domain e:EconomicRoleAssignment ; rdfs:range e:TemporalContext ; rdfs:label "economicRoleValidity"@en ; rdfs:comment "Validity qualification of an economic role assignment, not the validity of a proposition."@en .
+e:institutionalParticipant a owl:ObjectProperty ; rdfs:domain e:InstitutionalApplicability ; rdfs:range e:EconomicAgent ; rdfs:label "institutionalParticipant"@en ; rdfs:comment "Participant to which the recorded rule applicability relates."@en .
+e:applicableInstitutionalRule a owl:ObjectProperty ; rdfs:domain e:InstitutionalApplicability ; rdfs:range e:InstitutionalRule ; rdfs:label "applicableInstitutionalRule"@en ; rdfs:comment "Rule identified in the applicability record."@en .
+e:institutionalValidity a owl:ObjectProperty ; rdfs:domain e:InstitutionalApplicability ; rdfs:range e:TemporalContext ; rdfs:label "institutionalValidity"@en ; rdfs:comment "Qualified period of recorded institutional applicability."@en .
+e:choicePatternAgent a owl:ObjectProperty ; rdfs:domain e:ChoicePatternRecord ; rdfs:range e:EconomicAgent ; rdfs:label "choicePatternAgent"@en ; rdfs:comment "Actual participant whose choices are described by the record."@en .
+e:choicePatternProposition a owl:ObjectProperty ; rdfs:domain e:ChoicePatternRecord ; rdfs:range e:Proposition ; rdfs:label "choicePatternProposition"@en ; rdfs:comment "Proposition expressing the recorded pattern, not an automatically established fact."@en .
+e:ConsumerRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "ConsumerRole"@en ; rdfs:comment "Role of using goods or services for consumption in a context."@en .
+e:ProducerRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "ProducerRole"@en ; rdfs:comment "Role of producing goods or services in a context."@en .
+e:BuyerRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "BuyerRole"@en ; rdfs:comment "Role of acquiring through purchase in a context."@en .
+e:SellerRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "SellerRole"@en ; rdfs:comment "Role of supplying through sale in a context."@en .
+e:BorrowerRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "BorrowerRole"@en ; rdfs:comment "Role of receiving funding subject to a borrowing arrangement."@en .
+e:LenderRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "LenderRole"@en ; rdfs:comment "Role of providing funding under a lending arrangement."@en .
+e:CreditorRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "CreditorRole"@en ; rdfs:comment "Role associated with a claim against another participant."@en .
+e:DebtorRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "DebtorRole"@en ; rdfs:comment "Role associated with an obligation to another participant."@en .
+e:InvestorRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "InvestorRole"@en ; rdfs:comment "Role of committing resources to an investment context."@en .
+e:IntermediaryRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ; rdfs:label "IntermediaryRole"@en ; rdfs:comment "Role of facilitating economic interaction between other participants."@en .
+
+# Scoped category exclusions; no covering partition or unique-name assumption.
+e:EconomicAgent owl:disjointWith e:ModelAgentRepresentation, e:InstitutionalRule, e:EconomicPopulation .
+e:IndividualAgent owl:disjointWith e:CollectiveAgent .

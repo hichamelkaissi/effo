@@ -1,0 +1,28 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+# Explicit record constraints; validate with the reviewed schema and no inference.
+e:CoreModelAgentShape a sh:NodeShape ;
+    sh:targetClass e:ModelAgentRepresentation ; sh:targetSubjectsOf e:representedInSpecification, e:representsActualAgent ;
+    sh:nodeKind sh:IRI ; sh:class e:ModelAgentRepresentation ;
+    sh:property [ sh:path e:representedInSpecification ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ] ;
+    sh:property [ sh:path e:representsActualAgent ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] .
+e:CoreEconomicRoleShape a sh:NodeShape ;
+    sh:targetClass e:EconomicRoleAssignment ; sh:targetSubjectsOf e:economicRoleValidity ;
+    sh:nodeKind sh:IRI ; sh:class e:EconomicRoleAssignment ;
+    sh:property [ sh:path rdf:type ; sh:hasValue e:RoleAssignment ] ;
+    sh:property [ sh:path e:roleBearer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+    sh:property [ sh:path e:roleType ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in (e:ConsumerRole e:ProducerRole e:BuyerRole e:SellerRole e:BorrowerRole e:LenderRole e:CreditorRole e:DebtorRole e:InvestorRole e:IntermediaryRole) ] ;
+    sh:property [ sh:path e:assignmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path e:economicRoleValidity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ] .
+e:CoreInstitutionalApplicabilityShape a sh:NodeShape ;
+    sh:targetClass e:InstitutionalApplicability ; sh:targetSubjectsOf e:institutionalParticipant, e:applicableInstitutionalRule, e:institutionalValidity ;
+    sh:nodeKind sh:IRI ; sh:class e:InstitutionalApplicability ;
+    sh:property [ sh:path e:institutionalParticipant ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+    sh:property [ sh:path e:applicableInstitutionalRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:InstitutionalRule ] ;
+    sh:property [ sh:path e:institutionalValidity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ] .
+e:CoreChoicePatternShape a sh:NodeShape ;
+    sh:targetClass e:ChoicePatternRecord ; sh:targetSubjectsOf e:choicePatternAgent, e:choicePatternProposition ;
+    sh:nodeKind sh:IRI ; sh:class e:ChoicePatternRecord ;
+    sh:property [ sh:path e:choicePatternAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ] ;
+    sh:property [ sh:path e:choicePatternProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class e:Proposition ] .

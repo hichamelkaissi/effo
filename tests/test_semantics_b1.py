@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """B1 acceptance probes: explicit records, independent identities and retrieval.
 
 Formal entailment/non-entailment probes are executed separately by HermiT.
@@ -25,7 +26,7 @@ def graph():
 
 def schema():
     g = Graph()
-    for p in (ROOT/'ontology').rglob('*.ttl'):
+    for p in foundation_paths(ROOT):
         g += parse(p)
     return g
 

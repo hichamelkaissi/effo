@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """Bounded modularity and explicit-record validation contracts."""
 from pathlib import Path
 import json
@@ -11,7 +12,7 @@ C=Namespace(str(E)+'validation/cq/')
 
 def modules():
     out={}
-    for path in (ROOT/'ontology').rglob('*.ttl'):
+    for path in foundation_paths(ROOT):
         g=Graph().parse(path,format='turtle')
         ids=list(g.subjects(RDF.type,OWL.Ontology))
         assert len(ids)==1 and ids[0] not in out

@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """Integrated TMP-01--05 acceptance fixtures; no assertion-to-fact projection."""
 from pathlib import Path
 import pytest
@@ -23,7 +24,7 @@ def registry():
 
 def schema():
     g=Graph()
-    for p in (ROOT/'ontology').rglob('*.ttl'): g+=parse(p)
+    for p in foundation_paths(ROOT): g+=parse(p)
     return g
 
 def test_b2_integrated_profile():

@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 """Active development candidate integrity, not release authorisation."""
 import json
 from hashlib import sha256
@@ -24,7 +25,7 @@ def test_alpha11_exact_staged_bytes(tmp_path):
 
 
 def test_alpha11_controlled_individual_annotation_ownership():
-    graphs = {p.stem: Graph().parse(p) for p in (ROOT/'ontology').rglob('*.ttl')}
+    graphs = {p.stem: Graph().parse(p) for p in foundation_paths(ROOT)}
     registry = json.loads((ROOT/'registry/controlled-individuals-candidate.json').read_text())
     rows = registry['individuals']
     actual = {s: name for name,g in graphs.items() for s,t in g.subject_objects(RDF.type)

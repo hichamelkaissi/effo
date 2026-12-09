@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_inventory
 from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -51,7 +52,7 @@ def test_dependency_lock_matches_actual_closure():
 
 @pytest.mark.parametrize('defect',['external','cycle','unreachable','duplicate_version'])
 def test_invalid_dependency_closure(defect):
-    entries=ontology_inventory(ROOT)
+    entries=foundation_inventory(ROOT)
     if defect=='external': entries[ENTRY]['imports']=['urn:unreviewed']
     elif defect=='cycle': entries[ENTRY]['imports'].append(ENTRY)
     elif defect=='unreachable': entries[ENTRY]['imports']=[]

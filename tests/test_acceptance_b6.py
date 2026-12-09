@@ -1,3 +1,5 @@
+from scripts.release_inventory import foundation_inventory
+from scripts.release_inventory import foundation_paths
 """B6: explicit modularity and release inventory controls, not release approval."""
 from copy import deepcopy
 from hashlib import sha256
@@ -22,7 +24,7 @@ def load(path):
 
 
 def test_b6_registry_ownership_and_annotations():
-    graphs = {p.stem: Graph().parse(p) for p in (ROOT/'ontology').rglob('*.ttl')}
+    graphs = {p.stem: Graph().parse(p) for p in foundation_paths(ROOT)}
     kinds = {OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty}
     rows = load('registry/terms.json')
     for row in rows:
@@ -70,7 +72,8 @@ def test_b6_misplaced_ontology_metadata(tmp_path,predicate):
 
 
 def extension(tmp_path):
-    shutil.copytree(ROOT/'ontology',tmp_path/'ontology')
+    for path in foundation_paths(ROOT):
+        target=tmp_path/path.relative_to(ROOT); target.parent.mkdir(parents=True,exist_ok=True); shutil.copyfile(path,target)
     def module(name,imports,classification=None):
         ident=X[name]; g=Graph(); g.add((ident,RDF.type,OWL.Ontology));g.add((ident,OWL.versionIRI,X[name+'/v1']))
         for dep in imports: g.add((ident,OWL.imports,dep))
@@ -94,7 +97,7 @@ def test_b6_synthetic_extension_imports_and_identity(tmp_path):
     closure=resolve(entries,entry=str(X.bridge))
     assert len(closure['modules'])==8 and closure['profile']=='local-extension-review'
     assert {i['ontology'] for i in closure['modules'][str(X.bridge)]['resolved_imports']}=={str(X.banking),str(X.accounting)}
-    prior=ontology_inventory(ROOT)
+    prior=foundation_inventory(ROOT)
     assert {k:entries[k] for k in prior}==prior
     require_same_version_bytes(prior,entries)
 

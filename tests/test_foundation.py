@@ -1,3 +1,4 @@
+from scripts.release_inventory import foundation_paths
 from pathlib import Path
 import json
 import pytest
@@ -6,7 +7,7 @@ from rdflib.compare import isomorphic
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 F=Namespace('https://w3id.org/effo/fixture/')
-FILES=list((ROOT/'ontology').rglob('*.ttl'))
+FILES=list(foundation_paths(ROOT))
 def ontology():
     g=Graph()
     for f in FILES: g.parse(f,format='turtle')

@@ -21,6 +21,9 @@ public final class Validate {
         OWLOntologyManager m = OWLManager.createOWLOntologyManager();
         m.getIRIMappers().add(id -> {
             String s = id.toString();
+            if (s.equals(NS + "ontology/core/agents")) {
+                return IRI.create(root.resolve("ontology/core/agents.ttl").toFile());
+            }
             for (String module : new String[]{"entity", "relation", "epistemology", "context", "effo"}) {
                 if (s.equals(NS + "ontology/" + module)) {
                     return IRI.create(root.resolve(module.equals("effo") ? "ontology/effo.ttl" : "ontology/foundations/" + module + ".ttl").toFile());
@@ -44,6 +47,7 @@ public final class Validate {
             require(r.isEntailed(d.getOWLSubClassOfAxiom(d.getOWLClass(iri("Event")), d.getOWLClass(iri("Entity")))), "G6 sample: Event subclass of Entity");
             require(!r.isSatisfiable(d.getOWLObjectIntersectionOf(d.getOWLClass(iri("PersistentEntity")), d.getOWLClass(iri("Occurrence")))), "G6 sample: category disjointness");
         } finally { r.dispose(); }
+        CoreAgentChecks.run(m,root,o);
         SemanticBoundaries.run(m,o);
         EpistemicBoundaries.run(m,o);
         RoleBoundaries.run(m,o);
