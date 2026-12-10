@@ -21,9 +21,9 @@ import org.semanticweb.owlapi.reasoner.OWLReasoner;
 import org.semanticweb.HermiT.ReasonerFactory;
 
 /**
- * Check two deliberately independent local import roots.
+ * Check the historical specialised root and independent accounting/network roots.
  * The historical 55-document specialised chain stays intact; an additive,
- * import-only accounting distribution must resolve to accounting + core +
+ * import-only accounting and network distributions must resolve to core +
  * foundations without importing unrelated specialist economics.
  * Every imported IRI is mapped to a local document; no network fallback.
  */
@@ -31,6 +31,8 @@ public final class SpecialisedProfileChecks {
     private static final String NS = "https://w3id.org/effo/";
     private static final String ACCOUNTING = NS + "ontology/profiles/effo-accounting";
     private static final String HISTORICAL = NS + "ontology/profiles/effo-accounting-phase9-closure";
+    private static final String NETWORK = NS + "ontology/profiles/effo-financial-networks";
+    private static final String NETWORK_DOMAIN = NS + "ontology/domains/financial-network-foundations";
     private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
@@ -68,13 +70,17 @@ public final class SpecialisedProfileChecks {
         }
         IRI accountingIRI = IRI.create(ACCOUNTING);
         IRI historicalIRI = IRI.create(HISTORICAL);
+        IRI networkIRI = IRI.create(NETWORK);
+        IRI networkDomainIRI = IRI.create(NETWORK_DOMAIN);
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
         historicalHeads.remove(accountingIRI);
-        require(documents.containsKey(accountingIRI) && heads.size() == 2 &&
+        historicalHeads.remove(networkIRI);
+        require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
+                documents.containsKey(networkDomainIRI) && heads.size() == 3 &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -85,10 +91,14 @@ public final class SpecialisedProfileChecks {
             Path.of(documents.get(historicalIRI).toURI()).toFile());
         OWLOntology standalone = m.loadOntologyFromOntologyDocument(
             Path.of(documents.get(accountingIRI).toURI()).toFile());
+        OWLOntology network = m.loadOntologyFromOntologyDocument(
+            Path.of(documents.get(networkIRI).toURI()).toFile());
         Set<IRI> historicClosure = importClosure(ontology);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
         historicalDocuments.remove(accountingIRI);
-        require(documents.size() == 56 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(networkIRI);
+        historicalDocuments.remove(networkDomainIRI);
+        require(documents.size() == 58 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -110,6 +120,27 @@ public final class SpecialisedProfileChecks {
             throw new IllegalStateException("Standalone accounting import closure differs from independent 23-document scope");
         }
 
+        // Independently check the new consumer scope without importing accounting,
+        // specialist game theory, the Guardian or legacy historical profiles.
+        Set<String> networkExpectedPaths = Set.of(
+            "effo.ttl", "foundations/entity.ttl", "foundations/relation.ttl",
+            "foundations/epistemology.ttl", "foundations/context.ttl",
+            "core/agents.ttl", "core/resources.ttl", "core/rights-obligations.ttl",
+            "core/value-money.ttl", "core/activities.ttl", "core/financial-instruments.ttl",
+            "domains/financial-networks/financial-network-foundations.ttl",
+            "profiles/effo-financial-networks.ttl");
+        Set<IRI> networkExpected = new HashSet<>();
+        for (Map.Entry<IRI, IRI> item : documents.entrySet()) {
+            String rel = directory.relativize(Path.of(item.getValue().toURI()))
+                                  .toString().replace('\\', '/');
+            if (networkExpectedPaths.contains(rel)) networkExpected.add(item.getKey());
+        }
+        Set<IRI> networkActual = importClosure(network);
+        if (networkExpected.size() != 13 || !networkActual.equals(networkExpected) ||
+            networkActual.contains(accountingIRI) || networkActual.contains(historicalIRI)) {
+            throw new IllegalStateException("Independent network import closure violates 13-document scope");
+        }
+
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
         OWLOntology combined = m.createOntology();
@@ -120,11 +151,18 @@ public final class SpecialisedProfileChecks {
         for (OWLOntology item : standalone.getImportsClosure()) {
             m.addAxioms(accountingCombined, item.getAxioms());
         }
+        OWLOntology networkCombined = m.createOntology();
+        for (OWLOntology item : network.getImportsClosure()) {
+            m.addAxioms(networkCombined, item.getAxioms());
+        }
         var violations = new OWL2DLProfile().checkOntology(combined);
         var accountingViolations = new OWL2DLProfile().checkOntology(accountingCombined);
+        var networkViolations = new OWL2DLProfile().checkOntology(networkCombined);
         violations.getViolations().forEach(System.out::println);
         accountingViolations.getViolations().forEach(System.out::println);
-        require(violations.isInProfile() && accountingViolations.isInProfile(),
+        networkViolations.getViolations().forEach(System.out::println);
+        require(violations.isInProfile() && accountingViolations.isInProfile() &&
+                networkViolations.isInProfile(),
                 "S2: specialised OWL 2 DL profile");
 
         // Both independent roots must be coherent. Neither constitutes an
@@ -139,11 +177,21 @@ public final class SpecialisedProfileChecks {
         } finally {
             accountingReasoner.dispose();
         }
+        OWLReasoner networkReasoner = new ReasonerFactory().createReasoner(network);
+        boolean networkConsistent;
+        boolean networkSatisfiable;
+        try {
+            networkConsistent = networkReasoner.isConsistent();
+            networkSatisfiable = networkConsistent &&
+                networkReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty();
+        } finally {
+            networkReasoner.dispose();
+        }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
-            require(accountingConsistent && reasoner.isConsistent(),
+            require(accountingConsistent && networkConsistent && reasoner.isConsistent(),
                     "S3: specialised ontology consistency");
-            require(accountingSatisfiable &&
+            require(accountingSatisfiable && networkSatisfiable &&
                     reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
                     "S4: specialised named-class satisfiability");
             OWLDataFactory d = m.getOWLDataFactory();
