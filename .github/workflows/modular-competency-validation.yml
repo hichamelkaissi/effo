@@ -1,0 +1,46 @@
+name: Modular competency validation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  modular-owl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
+      - name: Resolve selected ontology closures and check vocabulary contracts
+        shell: bash
+        run: |
+          mkdir -p validation-results
+          set -o pipefail
+          python -m pip install -r requirements-dev.txt
+          python -m scripts.plan_modular_competencies --output "$RUNNER_TEMP/effo-phase9-cases" 2>&1 | tee validation-results/modular-plans.txt
+      - name: Compile and run independent HermiT competency checks
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile="$RUNNER_TEMP/effo-phase9-classpath.txt"
+          java -cp "tools/owl-validation/target/classes:$(cat "$RUNNER_TEMP/effo-phase9-classpath.txt")" org.effo.validation.ModularCompetencyChecks "$GITHUB_WORKSPACE" "$RUNNER_TEMP/effo-phase9-cases" 2>&1 | tee validation-results/modular-owl.txt
+      - name: Upload modular competency evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: modular-competency-evidence
+          path: validation-results/
+          if-no-files-found: error
