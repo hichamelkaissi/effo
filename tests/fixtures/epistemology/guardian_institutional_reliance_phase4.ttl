@@ -1,0 +1,107 @@
+# Synthetic systemic-risk illustration: all source records can be genuine while
+# the substantive safety claim remains unresolved. This is not historical data.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:guardian-adversarial-phase4:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# The following are CLAIMS, not authoritative facts about loan quality.
+x:loanPolicyClaim a e:Proposition ;
+ rdfs:label "An authority announces an eligibility policy for low-documentation loans"@en .
+x:loanBookClaim a e:Proposition ;
+ rdfs:label "A bank reports that it originated the eligible loan pool"@en .
+x:ratingClaim a e:Proposition ;
+ rdfs:label "A rating agency published a favourable credit rating"@en .
+x:systemResilienceClaim a e:Proposition ;
+ rdfs:label "The financial system is resilient to a correlated loan shock"@en .
+x:inferencePremise a e:Proposition ;
+ rdfs:label "A favourable published rating is taken as evidence of safety"@en .
+
+# Distinct genuine versions and records of different institutional acts.
+x:policyPublication a e:SourceVersion .
+x:bankOriginationPublication a e:SourceVersion .
+x:ratingPublication a e:SourceVersion .
+x:sharedUnderwritingModelVersion a e:SourceVersion .
+x:documentAuthenticationMethod a e:AssessmentMethod .
+x:originatingBank a e:EconomicAgent .
+
+x:policyProvenance a e:ProvenanceRecord ; e:sourceVersion x:policyPublication .
+x:bankProvenance a e:ProvenanceRecord ; e:sourceVersion x:bankOriginationPublication .
+x:ratingProvenance a e:ProvenanceRecord ; e:sourceVersion x:ratingPublication .
+
+x:policyAssertion a e:AssertionRecord ; e:assertsContent x:loanPolicyClaim ; e:hasProvenance x:policyProvenance .
+x:bankAssertion a e:AssertionRecord ; e:assertsContent x:loanBookClaim ; e:hasProvenance x:bankProvenance .
+x:ratingAssertion a e:AssertionRecord ; e:assertsContent x:ratingClaim ; e:hasProvenance x:ratingProvenance .
+
+# Each authority is scoped ONLY to its own attributable act.
+x:policyAuthority a e:GuardianAuthorityScope ;
+ e:guardianScopeSource x:policyPublication ;
+ e:guardianScopeProposition x:loanPolicyClaim ;
+ e:guardianScopeDescription "Authenticates publication of policy, not loan soundness."^^xsd:string .
+x:bankAuthority a e:GuardianAuthorityScope ;
+ e:guardianScopeSource x:bankOriginationPublication ;
+ e:guardianScopeProposition x:loanBookClaim ;
+ e:guardianScopeDescription "Authenticates a bank reporting act, not the underlying portfolio performance."^^xsd:string .
+x:ratingAuthority a e:GuardianAuthorityScope ;
+ e:guardianScopeSource x:ratingPublication ;
+ e:guardianScopeProposition x:ratingClaim ;
+ e:guardianScopeDescription "Authenticates issuance of a rating, not its predictive accuracy."^^xsd:string .
+
+x:policyAuthentication a e:GuardianRecordAuthentication ;
+ e:guardianAuthAssertion x:policyAssertion ; e:guardianAuthSource x:policyPublication ;
+ e:guardianAuthScope x:policyAuthority ; e:guardianAuthMethod x:documentAuthenticationMethod ;
+ e:guardianAuthStatus "verified"^^xsd:string .
+x:bankAuthentication a e:GuardianRecordAuthentication ;
+ e:guardianAuthAssertion x:bankAssertion ; e:guardianAuthSource x:bankOriginationPublication ;
+ e:guardianAuthScope x:bankAuthority ; e:guardianAuthMethod x:documentAuthenticationMethod ;
+ e:guardianAuthStatus "verified"^^xsd:string .
+x:ratingAuthentication a e:GuardianRecordAuthentication ;
+ e:guardianAuthAssertion x:ratingAssertion ; e:guardianAuthSource x:ratingPublication ;
+ e:guardianAuthScope x:ratingAuthority ; e:guardianAuthMethod x:documentAuthenticationMethod ;
+ e:guardianAuthStatus "verified"^^xsd:string .
+
+# Citing evidence is not proof that the evidence is independent or adequate.
+x:bankBookEvidence a e:EvidenceItem ; e:evidenceSource x:bankOriginationPublication .
+x:ratingsModelEvidence a e:EvidenceItem ; e:evidenceSource x:ratingPublication .
+x:commonFactorEvidence a e:EvidenceItem ; e:evidenceSource x:sharedUnderwritingModelVersion .
+x:sharedAssumptions a e:EvidenceDependenceRecord ;
+ e:evidenceDependenceMember x:bankBookEvidence, x:ratingsModelEvidence ;
+ e:dependenceBasis x:sharedUnderwritingModelVersion ;
+ e:dependenceComment "The bank and the rating report share underwriting/model assumptions."^^xsd:string .
+
+x:systemicInquiry a e:EpistemicEvaluationContext ;
+ e:evaluationQuestion "Does documentary authenticity establish resilience under correlated default?"^^xsd:string .
+x:resilienceInference a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion x:systemResilienceClaim ;
+ e:guardianWarrantPremise x:loanPolicyClaim, x:ratingClaim, x:inferencePremise ;
+ e:guardianWarrantContext x:systemicInquiry ;
+ e:guardianWarrantEvidence x:bankBookEvidence, x:ratingsModelEvidence ;
+ e:guardianWarrantDisposition "unresolved"^^xsd:string ;
+ e:guardianWarrantLimitation "Authentication and correlated favourable ratings cannot establish aggregate safety."^^xsd:string .
+
+# Document actual reliance, without inferring repayment, safety or solvency.
+x:bankReliance a e:GuardianRelianceRecord ;
+ e:guardianReliantAgent x:originatingBank ;
+ e:guardianReliedProposition x:ratingClaim ;
+ e:guardianReliedAssertion x:ratingAssertion ;
+ e:guardianRelianceDescription "The bank relied on the published rating when allocating funding; consequences are unverified."^^xsd:string .
+
+x:methodChallenge a e:GuardianInferenceChallenge ;
+ e:guardianChallengeWarrant x:resilienceInference ;
+ e:guardianChallengeEvidence x:commonFactorEvidence .
+
+# A previously supported assessment can be archived without deleting its history.
+x:earlierDisposition a e:GuardianEpistemicDisposition ;
+ e:guardianDispositionProposition x:systemResilienceClaim ;
+ e:guardianDispositionContext x:systemicInquiry ;
+ e:guardianDispositionStatus "supported"^^xsd:string ;
+ e:guardianDispositionWarrant x:resilienceInference .
+x:currentDisposition a e:GuardianEpistemicDisposition ;
+ e:guardianDispositionProposition x:systemResilienceClaim ;
+ e:guardianDispositionContext x:systemicInquiry ;
+ e:guardianDispositionStatus "unresolved"^^xsd:string ;
+ e:guardianDispositionWarrant x:resilienceInference .
+x:beliefRevision a e:GuardianBeliefRevision ;
+ e:guardianRevisionEarlier x:earlierDisposition ; e:guardianRevisionLater x:currentDisposition ;
+ e:guardianRevisionEvidence x:commonFactorEvidence ;
+ e:guardianRevisionExplanation "Shared-model dependence challenges the earlier assessment; authenticity remains verified."^^xsd:string .
