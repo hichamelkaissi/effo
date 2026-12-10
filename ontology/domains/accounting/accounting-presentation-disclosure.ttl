@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/accounting-recognition-presentation> ;
+ rdfs:label "Accounting presentation and disclosures"@en ;
+ rdfs:comment "Source- and framework-qualified accounting presentation, without globally fixed reporting layouts or claims of economic truth."@en .
+
+e:AccountingDisclosureRecord a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "AccountingDisclosureRecord"@en ; rdfs:comment "Versioned, identifiable disclosure included in or associated with a reported financial statement. This record is not proof of the accuracy of the content or of compliance with a reporting standard."@en .
+
+e:AccountingPresentationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "AccountingPresentationAssessment"@en ; rdfs:comment "Framework-qualified assessment of how a financial statement is organised or presented, independently of the economic truth of its reported claims."@en .
+
+e:accDisclosureStatement a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:AccountingFinancialStatement ;
+ rdfs:label "accDisclosureStatement"@en ; rdfs:comment "Financial statement to which this disclosed information belongs."@en .
+
+e:accDisclosureSource a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:SourceVersion ;
+ rdfs:label "accDisclosureSource"@en ; rdfs:comment "Versioned provenance of the disclosed information, not a truth warrant."@en .
+
+e:accDisclosureLine a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:AccountingStatementLine ;
+ rdfs:label "accDisclosureLine"@en ; rdfs:comment "Optional reported line to which this disclosure is attributed."@en .
+
+e:accPresentationStatement a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:AccountingFinancialStatement ;
+ rdfs:label "accPresentationStatement"@en ; rdfs:comment "Statement whose presentation is being assessed."@en .
+
+e:accPresentationFramework a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:AccountingFramework ;
+ rdfs:label "accPresentationFramework"@en ; rdfs:comment "Applicable accounting/reporting framework for this assessment."@en .
+
+e:accPresentationSource a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "accPresentationSource"@en ; rdfs:comment "Versioned record documenting the presentation assessment."@en .
+
+e:accPresentationPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:TemporalContext ;
+ rdfs:label "accPresentationPeriod"@en ; rdfs:comment "Time context in which this assessment applies."@en .
+
+e:accDisclosureTopic a owl:DatatypeProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range xsd:string ;
+ rdfs:label "accDisclosureTopic"@en ; rdfs:comment "Open-ended descriptor of the disclosure subject, not a closed taxonomy."@en .
+
+e:accDisclosureText a owl:DatatypeProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range xsd:string ;
+ rdfs:label "accDisclosureText"@en ; rdfs:comment "Optional descriptive disclosure text. Does not imply independent corroboration."@en .
+
+e:accPresentationRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range xsd:string ;
+ rdfs:label "accPresentationRationale"@en ; rdfs:comment "Explanation for the chosen presentation and interpretation."@en .
+
+e:accPresentationConvention a owl:DatatypeProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range xsd:string ;
+ rdfs:label "accPresentationConvention"@en ; rdfs:comment "Named or versioned reporting convention when the framework alone is insufficient; not a hardcoded IFRS version."@en .

@@ -1,0 +1,32 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# General presentation and disclosure checks apply to provided assertions, not
+# the completeness of any particular reporting standard or financial statement.
+e:AccountingDisclosureRecordShape a sh:NodeShape ; sh:targetClass e:AccountingDisclosureRecord ;
+ sh:property [ sh:path e:accDisclosureStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accDisclosureSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accDisclosureLine ; sh:class e:AccountingStatementLine ] ;
+ sh:property [ sh:path e:accDisclosureTopic ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accDisclosureText ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "A referenced disclosure line must occur within the named statement." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+  SELECT $this WHERE {
+   $this e:accDisclosureStatement ?statement ; e:accDisclosureLine ?line .
+   FILTER NOT EXISTS { ?statement e:accStatementLine ?line . }
+  }""" ] .
+
+e:AccountingPresentationAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingPresentationAssessment ;
+ sh:property [ sh:path e:accPresentationStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accPresentationFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accPresentationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accPresentationPeriod ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accPresentationRationale ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accPresentationConvention ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Presentation assessment framework must match its identified statement framework." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+  SELECT $this WHERE {
+   $this e:accPresentationFramework ?framework ; e:accPresentationStatement ?statement .
+   ?statement e:accStatementFramework ?other . FILTER (?other != ?framework)
+  }""" ] .
