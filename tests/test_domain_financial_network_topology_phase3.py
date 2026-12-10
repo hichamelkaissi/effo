@@ -1,0 +1,132 @@
+"""Focused opt-in Phase 3 ontology and SHACL structural/regression tests."""
+from pathlib import Path
+
+import pytest
+from rdflib import Graph, Literal, Namespace
+from rdflib.namespace import RDF, OWL, RDFS, SH, XSD
+
+ROOT = Path(__file__).resolve().parents[1]
+E = Namespace("https://w3id.org/effo/")
+X = Namespace("urn:effo:financial-network:phase3:test:")
+ONTO = ROOT / "ontology/domains/financial-networks/financial-network-topology.ttl"
+SHAPES = ROOT / "constraints/domains/financial-networks/financial-network-topology.ttl"
+
+
+def graph(path):
+    return Graph().parse(path, format="turtle")
+
+
+def example():
+    g = Graph()
+    for resource, cls in [
+        (X.model, E.ModelSpecification), (X.source, E.SourceVersion),
+        (X.a, E.EconomicAgent), (X.b, E.EconomicAgent),
+        (X.snapshot, E.FinancialNetworkSnapshot),
+        (X.liability, E.FinancialNetworkLiabilityEntry),
+        (X.layer, E.FinancialNetworkLayer),
+        (X.estimate, E.FinancialNetworkExposureEstimate),
+        (X.metric, E.FinancialNetworkTopologyMeasure),
+        (X.netting, E.FinancialNetworkNettingAssessment),
+    ]:
+        g.add((resource, RDF.type, cls))
+    def put(s, p, o):
+        g.add((s, p, o))
+    def dec(v):
+        return Literal(v, datatype=XSD.decimal)
+    put(X.snapshot, E.fnSnapshotAsOf, Literal("2026-12-10", datatype=XSD.date))
+    for member in (X.a, X.b):
+        put(X.snapshot, E.fnSnapshotMember, member)
+    put(X.snapshot, E.fnSnapshotEntry, X.liability)
+    put(X.layer, E.fnLayerSnapshot, X.snapshot)
+    put(X.layer, E.fnLayerSource, X.source)
+    put(X.layer, E.fnLayerEntry, X.liability)
+    put(X.layer, E.fnLayerChannel, Literal("interbank-credit"))
+    put(X.layer, E.fnLayerAsOf, Literal("2026-12-10", datatype=XSD.date))
+    for predicate, obj in [
+        (E.fnEstimateLayer, X.layer), (E.fnEstimateDebtor, X.a),
+        (E.fnEstimateCreditor, X.b), (E.fnEstimateSource, X.source),
+        (E.fnEstimateAmount, dec("50")), (E.fnEstimateLowerBound, dec("40")),
+        (E.fnEstimateUpperBound, dec("60")),
+        (E.fnEstimateUnit, Literal("GBP-million")),
+        (E.fnEstimateMethod, Literal("illustrative synthetic reconstruction")),
+        (E.fnEstimateStatus, Literal("reconstructed")),
+    ]:
+        put(X.estimate, predicate, obj)
+    for predicate, obj in [
+        (E.fnTopologyLayer, X.layer), (E.fnTopologyModel, X.model),
+        (E.fnTopologyMetric, Literal("directed-edge-count")),
+        (E.fnTopologyValue, dec("1")),
+        (E.fnTopologyConvention, Literal("directed, unweighted, two vertices")),
+    ]:
+        put(X.metric, predicate, obj)
+    for predicate, obj in [
+        (E.fnNettingLayer, X.layer), (E.fnNettingSource, X.source),
+        (E.fnNettingSetIdentifier, Literal("hypothetical-set")),
+        (E.fnNettingGrossAmount, dec("100")), (E.fnNettingNetAmount, dec("50")),
+        (E.fnNettingUnit, Literal("GBP-million")),
+        (E.fnNettingAssumptions, Literal("hypothetical enforceable bilateral netting")),
+    ]:
+        put(X.netting, predicate, obj)
+    return g
+
+
+def validate(g):
+    from pyshacl import validate as shacl_validate
+    conforms, _, report = shacl_validate(
+        data_graph=g, shacl_graph=graph(SHAPES), inference="none",
+        advanced=True, allow_infos=False, allow_warnings=False)
+    return bool(conforms), str(report)
+
+
+def test_opt_in_extension_is_non_generative_and_source_qualified():
+    ontology, shapes = graph(ONTO), graph(SHAPES)
+    for term in ("FinancialNetworkLayer", "FinancialNetworkExposureEstimate",
+                 "FinancialNetworkTopologyMeasure", "FinancialNetworkNettingAssessment"):
+        assert (E[term], RDF.type, OWL.Class) in ontology
+        assert (E[term], RDFS.subClassOf, E.InformationContent) in ontology
+    assert len(list(shapes.subjects(RDF.type, SH.NodeShape))) == 4
+    for predicate in (OWL.sameAs, OWL.equivalentClass, OWL.propertyChainAxiom,
+                      SH.rule, SH.construct):
+        assert not list(ontology.triples((None, predicate, None)))
+        assert not list(shapes.triples((None, predicate, None)))
+
+
+def test_synthetic_positive_case_passes_real_pyshacl():
+    g = example()
+    before = set(g)
+    valid, report = validate(g)
+    assert valid, report
+    assert set(g) == before
+    assert not list(g.subjects(RDF.type, E.PaymentActivity))
+
+
+@pytest.mark.parametrize("mutation", [
+    "different_date", "missing_member", "unlinked_entry",
+    "negative_exposure", "out_of_bounds", "reversed_bounds",
+    "same_endpoints", "unapproved_status", "net_above_gross",
+    "missing_convention",
+])
+def test_adversarial_record_is_rejected(mutation):
+    g = example()
+    if mutation == "different_date":
+        g.set((X.layer, E.fnLayerAsOf, Literal("2026-12-09", datatype=XSD.date)))
+    elif mutation == "missing_member":
+        g.remove((X.snapshot, E.fnSnapshotMember, X.b))
+    elif mutation == "unlinked_entry":
+        g.remove((X.snapshot, E.fnSnapshotEntry, X.liability))
+    elif mutation == "negative_exposure":
+        g.set((X.estimate, E.fnEstimateAmount, Literal("-1", datatype=XSD.decimal)))
+    elif mutation == "out_of_bounds":
+        g.set((X.estimate, E.fnEstimateAmount, Literal("61", datatype=XSD.decimal)))
+    elif mutation == "reversed_bounds":
+        g.set((X.estimate, E.fnEstimateLowerBound, Literal("70", datatype=XSD.decimal)))
+    elif mutation == "same_endpoints":
+        g.set((X.estimate, E.fnEstimateCreditor, X.a))
+    elif mutation == "unapproved_status":
+        g.set((X.estimate, E.fnEstimateStatus, Literal("verified-truth")))
+    elif mutation == "net_above_gross":
+        g.set((X.netting, E.fnNettingNetAmount, Literal("101", datatype=XSD.decimal)))
+    elif mutation == "missing_convention":
+        g.remove((X.metric, E.fnTopologyConvention, None))
+    valid, report = validate(g)
+    assert not valid, (mutation, report)
