@@ -1,0 +1,179 @@
+# EFFO Phase 6: opt-in accountability for evidence reassessment.
+# Shapes validate declared, contextual review records; they never assert truths,
+# independently certify evidence, or execute belief-revision operations.
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a:ReassessmentShape a sh:NodeShape ;
+  sh:targetClass a:ReassessmentRecord ;
+  sh:property [ sh:path a:priorReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:EvidenceReview ] ;
+  sh:property [ sh:path a:resultingReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:EvidenceReview ] ;
+  sh:property [ sh:path a:reviewer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path a:reviewerAppointmentSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path a:reviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path a:reviewedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path a:reassessmentRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path a:accountabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "incomplete"^^xsd:string "documented-for-human-review"^^xsd:string ) ] ;
+  sh:property [ sh:path a:previousDisposition ; sh:maxCount 1 ; sh:class e:GuardianEpistemicDisposition ] ;
+  sh:property [ sh:path a:revisedDisposition ; sh:maxCount 1 ; sh:class e:GuardianEpistemicDisposition ] ;
+  sh:property [ sh:path a:revisionRecord ; sh:maxCount 1 ; sh:class e:GuardianBeliefRevision ] ;
+  sh:property [ sh:path a:reviewedObjection ; sh:class a:ObjectionRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path a:dependencyInvestigation ; sh:class a:DependencyInvestigation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [
+    sh:message "A documented reassessment needs a distinct earlier and resulting review, not an overwritten review node." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string ;
+        a:priorReview ?prior ; a:resultingReview ?result .
+  FILTER(?prior = ?result)
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "A reassessment cannot put its resulting review before the explicitly recorded earlier review date." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:priorReview ?prior ; a:resultingReview ?result .
+  ?prior p:asOf ?oldDate . ?result p:asOf ?newDate .
+  FILTER(datatype(?oldDate) = xsd:date && datatype(?newDate) = xsd:date && ?newDate < ?oldDate)
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Documented reassessment requires an explicit Guardian revision connecting two dispositions of the same proposition and context." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this a:previousDisposition ?previous ; a:revisedDisposition ?revised ; a:revisionRecord ?revision .
+    FILTER(?previous != ?revised)
+    ?revision a e:GuardianBeliefRevision ; e:guardianRevisionEarlier ?previous ; e:guardianRevisionLater ?revised .
+    ?previous e:guardianDispositionProposition ?claim ; e:guardianDispositionContext ?context ; e:guardianDispositionStatus ?oldStatus .
+    ?revised e:guardianDispositionProposition ?claim ; e:guardianDispositionContext ?context ; e:guardianDispositionStatus ?newStatus .
+    FILTER(?oldStatus != ?newStatus)
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Earlier and resulting reviews must concern the same explicitly identified inference warrant." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string ;
+        a:priorReview ?prior ; a:resultingReview ?result .
+  FILTER NOT EXISTS { ?prior p:reviewWarrant ?warrant . ?result p:reviewWarrant ?warrant . }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Documented reassessment may only point to a Phase 5 result explicitly ready for human review, not a held review." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string ; a:resultingReview ?result .
+  FILTER NOT EXISTS { ?result p:reviewOutcome "ready-for-human-review"^^xsd:string }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Unresolved objections prevent a documented-for-human-review accountability status." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string ; a:reviewedObjection ?objection .
+  ?objection a:objectionStatus "open"^^xsd:string .
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Reviewed objections must concern the specific proposition undergoing reassessment." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string ;
+        a:revisedDisposition ?disposition ; a:reviewedObjection ?objection .
+  ?disposition e:guardianDispositionProposition ?claim .
+  ?objection a:objectionProposition ?other .
+  FILTER(?claim != ?other)
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Every declared dependence between evidence reviewed in either stage needs a specifically linked, examined, source-attributed investigation." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:accountabilityStatus "documented-for-human-review"^^xsd:string .
+  { $this a:priorReview ?review . } UNION { $this a:resultingReview ?review . }
+  ?review p:reviewEvidence ?left, ?right .
+  ?dependence a e:EvidenceDependenceRecord ; e:evidenceDependenceMember ?left, ?right .
+  FILTER(?left != ?right)
+  FILTER NOT EXISTS {
+    $this a:dependencyInvestigation ?investigation .
+    ?investigation a:investigatedDependence ?dependence ;
+                   a:investigationStatus "examined"^^xsd:string ;
+                   a:investigationEvidence ?proof .
+    ?proof a e:EvidenceItem ; e:evidenceSource ?source .
+    ?source a e:SourceVersion .
+  }
+}"""
+  ] .
+
+a:ObjectionShape a sh:NodeShape ;
+  sh:targetClass a:ObjectionRecord ;
+  sh:property [ sh:path a:objectionProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+  sh:property [ sh:path a:objectionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path a:objectionRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path a:objectionStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "open"^^xsd:string "addressed"^^xsd:string "withdrawn"^^xsd:string ) ] ;
+  sh:property [ sh:path a:responseRationale ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path a:responseSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path a:responseEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [
+    sh:message "An objection described as addressed requires an attributable response rationale and an evidence item with source provenance." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:objectionStatus "addressed"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this a:responseRationale ?reason ; a:responseSource ?responseSource ; a:responseEvidence ?proof .
+    ?responseSource a e:SourceVersion .
+    ?proof a e:EvidenceItem ; e:evidenceSource ?evidenceSource .
+    ?evidenceSource a e:SourceVersion .
+    FILTER(datatype(?reason) = xsd:string && STRLEN(STR(?reason)) > 0)
+  }
+}"""
+  ] .
+
+a:DependencyInvestigationShape a sh:NodeShape ;
+  sh:targetClass a:DependencyInvestigation ;
+  sh:property [ sh:path a:investigatedDependence ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EvidenceDependenceRecord ] ;
+  sh:property [ sh:path a:investigationSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path a:investigationMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+  sh:property [ sh:path a:investigationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "unresolved"^^xsd:string "examined"^^xsd:string ) ] ;
+  sh:property [ sh:path a:investigationFinding ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path a:investigationEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [
+    sh:message "An examined dependence requires a specifically cited EvidenceItem whose SourceVersion is explicit." ;
+    sh:select """PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this a:investigationStatus "examined"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this a:investigationEvidence ?proof .
+    ?proof a e:EvidenceItem ; e:evidenceSource ?src .
+    ?src a e:SourceVersion .
+  }
+}"""
+  ] .
