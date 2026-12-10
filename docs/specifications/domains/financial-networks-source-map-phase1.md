@@ -1,0 +1,20 @@
+# EFFO Financial Networks — Phase 1 source map
+
+**Basis:** six user-supplied PDFs inspected for architectural and example relevance. The books and research manuscripts are interpretative **sources**, not assertions that EFFO should mark true. This map paraphrases rather than reproduces copyrighted text. No PDF is included in the patch, and no independent empirical verification of model calibrations is claimed.
+
+| Source supplied | Material used in Phase 1 or earmarked for later | Scope caution |
+|---|---|---|
+| T. R. Hurd, *Contagion! Systemic Risk in Financial Networks* (2016), Chapter 1–2, particularly default cascades, liquidity cascades and fire sales | Distinguishes default clearing, liquidity effects and asset-sale channels; motivates separate mechanism records and a subsequent clearing profile | A model of one channel does not establish another or real-world contagion |
+| Mark Newman, *Networks: An Introduction* (2010), Chapter 6 (directed/weighted graphs), Chapters 7–8 (metrics), 12–13 (random graphs) and 16–18 (processes) | Graph foundations, directed links, weighted matrices, network metrics and stochastic/process modelling | Network-theoretic directed edge is not automatically an economic obligation |
+| Prasanna Gai, *Systemic Risk: The Dynamics of Modern Financial Systems* (2013), Chapters 2–4 and 6–7 | Distinguishes solvency/default contagion from liquidity hoarding, feedback, dynamic credit relations and system stress; future systemic mechanism modules | Modelled risk under scenarios does not validate observed bank distress |
+| Filippo Menczer, Santo Fortunato and Clayton A. Davis, *A First Course on Network Science — Exercise Solutions* (2019), Chapters 1–3 | Directed and weighted graph sanity checks, degree, paths, components and edge representations | **Solutions manual**, not a replacement for a primary network-science exposition or scientific evidence |
+| H. El Kaissi, *Strategic Repayment and Latent Fragility in Financial Networks: Why Banks Delay Payments They Can Make* (November 2026), Section II.A, Section IV four-bank illustration and Table 1 | GBP 100/20/80 mechanical feasibility and GBP 255/22/233 strategic deferral example; canonical separation of promised, feasible, chosen, paid and defaulted amounts | Theoretical model and stylised calibration, not a claim that real banks executed the fictional transactions |
+| H. El Kaissi, *Liquidity Commitments and Strategic Settlement in Financial Networks* (2026 manuscript supplied), Introduction and Section 5.3 | GBP 17m standing capacity with 0.4bp usage price; canonical versus affine contract comparison; commitment is distinct from usage | Theorem-conditional equilibrium claim, not an observed facility or verified policy recommendation |
+
+## Literature needed later (not a Phase 1 blocker)
+
+For **clearing and default modelling**, obtain the original Eisenberg–Noe (2001) and, for bankruptcy costs/recovery distinctions, Rogers–Veraart (2013). For **contagion and liquidity shocks**, the original Gai–Kapadia (2010) and later liquidity propagation / network-resolution papers can supply precise assumptions. For **strategic payment coordination and settlement dynamics**, Bech–Garratt (2003), Afonso–Shin (2011) and appropriate central-bank settlement studies would sharpen the behavioural layer. These are *suggested primary references*, not newly reviewed PDFs or mandatory additional books. For graphon integration, research on graphon estimation and reconstruction should be mapped only when those algorithms are being modelled in the ontology.
+
+## Example provenance and reusability
+
+The fictional bank labels (`bankA`, `bankB`, `bankC`) do not identify any observed financial institutions. The `SourceVersion` named `strategicPaper` refers to the user-supplied theoretical manuscript as a documented origin for the *example*. The `SourceVersion` named `liquidityPaper` likewise records origin for the commitment example. No source record carries an automatic authority or truth predicate. Changes to model interpretation require new review evidence; they should not be silently merged into the canonical ontology.
