@@ -34,11 +34,14 @@ s:EstimateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkExposureEstima
 SELECT $this WHERE { $this e:fnEstimateDebtor ?debtor ; e:fnEstimateCreditor ?debtor . }""" ] ;
  sh:sparql [ sh:message "Exposure estimate bounds must contain the estimated value when provided." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:fnEstimateAmount ?v .
- { $this e:fnEstimateLowerBound ?lo . FILTER (?v < ?lo) }
- UNION { $this e:fnEstimateUpperBound ?hi . FILTER (?v > ?hi) }
- UNION { $this e:fnEstimateLowerBound ?lo ; e:fnEstimateUpperBound ?hi . FILTER (?lo > ?hi) }
- }""" ] ;
+SELECT $this WHERE {
+ $this e:fnEstimateAmount ?v .
+ OPTIONAL { $this e:fnEstimateLowerBound ?lo . }
+ OPTIONAL { $this e:fnEstimateUpperBound ?hi . }
+ FILTER ((BOUND(?lo) && ?v < ?lo) ||
+         (BOUND(?hi) && ?v > ?hi) ||
+         (BOUND(?lo) && BOUND(?hi) && ?lo > ?hi))
+}""" ] ;
  sh:sparql [ sh:message "Estimated endpoints must be members of the same declared snapshot." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
 SELECT $this WHERE { $this e:fnEstimateLayer ?layer ; e:fnEstimateDebtor ?debtor ; e:fnEstimateCreditor ?creditor .

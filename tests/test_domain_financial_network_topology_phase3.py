@@ -102,7 +102,7 @@ def test_synthetic_positive_case_passes_real_pyshacl():
 
 @pytest.mark.parametrize("mutation", [
     "different_date", "missing_member", "unlinked_entry",
-    "negative_exposure", "out_of_bounds", "reversed_bounds",
+    "negative_exposure", "out_of_bounds", "below_lower_bound", "reversed_bounds",
     "same_endpoints", "unapproved_status", "net_above_gross",
     "missing_convention",
 ])
@@ -118,6 +118,8 @@ def test_adversarial_record_is_rejected(mutation):
         g.set((X.estimate, E.fnEstimateAmount, Literal("-1", datatype=XSD.decimal)))
     elif mutation == "out_of_bounds":
         g.set((X.estimate, E.fnEstimateAmount, Literal("61", datatype=XSD.decimal)))
+    elif mutation == "below_lower_bound":
+        g.set((X.estimate, E.fnEstimateAmount, Literal("39", datatype=XSD.decimal)))
     elif mutation == "reversed_bounds":
         g.set((X.estimate, E.fnEstimateLowerBound, Literal("70", datatype=XSD.decimal)))
     elif mutation == "same_endpoints":
@@ -130,3 +132,36 @@ def test_adversarial_record_is_rejected(mutation):
         g.remove((X.metric, E.fnTopologyConvention, None))
     valid, report = validate(g)
     assert not valid, (mutation, report)
+
+
+def test_bounds_sparql_query_rejects_both_sides_without_pyshacl_inference():
+    """Test the SELECT itself, rather than merely the presence of a SHACL property."""
+    shapes = graph(SHAPES)
+    controls = [str(shapes.value(node, SH.select))
+                for node in shapes.subjects(SH.message,
+                    Literal("Exposure estimate bounds must contain the estimated value when provided."))]
+    assert len(controls) == 1
+    for amount, lower, upper, violates in [
+        ("50", "40", "60", False),
+        ("61", "40", "60", True),
+        ("39", "40", "60", True),
+        ("50", "70", "60", True),
+        ("50", "50", "50", False),
+        ("61", None, "60", True),
+        ("61", "40", None, False),
+        ("39", "40", None, True),
+        ("39", None, "60", False),
+        ("50", None, None, False),
+    ]:
+        data = example()
+        data.set((X.estimate, E.fnEstimateAmount, Literal(amount, datatype=XSD.decimal)))
+        if lower is None:
+            data.remove((X.estimate, E.fnEstimateLowerBound, None))
+        else:
+            data.set((X.estimate, E.fnEstimateLowerBound, Literal(lower, datatype=XSD.decimal)))
+        if upper is None:
+            data.remove((X.estimate, E.fnEstimateUpperBound, None))
+        else:
+            data.set((X.estimate, E.fnEstimateUpperBound, Literal(upper, datatype=XSD.decimal)))
+        got = bool(list(data.query(controls[0], initBindings={"this": X.estimate})))
+        assert got == violates, (amount, lower, upper, got)

@@ -59,7 +59,7 @@ def check(root=ROOT):
     require(lock['consumer'] in entries and lock['module'] in entries, 'missing ontology declaration')
     require(entries[lock['module']]['path'] == CANONICAL and
             entries[lock['consumer']]['path'] == CONSUMER, 'moved ontology module')
-    require(entries[lock['module']]['version'] == lock['module']+'/0.1.0-alpha.1' and
+    require(entries[lock['module']]['version'] == lock['module']+'/'+lock['version'] and
             entries[lock['consumer']]['version'] == lock['consumer']+'/0.1.0-alpha.1',
             'ontology version identity changed')
     require(entries[lock['module']]['imports'] == lock['direct_imports']['module'] and
