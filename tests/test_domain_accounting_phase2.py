@@ -98,10 +98,12 @@ def test_historical_40_document_profile_remains_unchanged():
  from scripts.check_accounting_ledger_profile import check as old_check
  assert old_check()==(40,24)
 
-def test_owl_pass_contract_tracks_newest_release():
+def test_historical_phase2_lock_and_current_release_evidence_are_separate():
  import json
- from scripts.check_accounting_phase2_profile import check as new_check
- count,_=new_check()
+ from scripts.check_accounting_phase2_profile import check as historical_check
+ from scripts.check_accounting_phase3_profile import check as current_check
+ assert historical_check()==(42,16)
+ count,_=current_check()
  contract=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
  assert f'S1: complete {count}-module specialised import closure' in contract['expected_pass_entries']
  assert sum(x.startswith('S1: complete') for x in contract['expected_pass_entries'])==1
