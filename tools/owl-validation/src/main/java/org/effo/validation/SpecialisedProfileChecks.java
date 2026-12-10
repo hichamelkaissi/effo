@@ -89,7 +89,8 @@ public final class SpecialisedProfileChecks {
         historicalHeads.remove(strategicIRI);
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
-                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && heads.size() == 4 &&
+                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) &&
+                heads.equals(Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI)) &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -178,14 +179,16 @@ public final class SpecialisedProfileChecks {
             throw new IllegalStateException("Independent clearing import closure violates 14-document scope");
         }
 
-        // Phase 5 is independent and opt-in, importing only Phase 4 clearing.
-        // It must not alter any historical or previously accepted consumer closure.
+        // Phase 5 alpha.2 imports the common topology only: strategic repayment is
+        // NOT a logical subtheory of classical Eisenberg-Noe clearing. Both
+        // independent theory closures must be complete and must remain distinct.
         Set<IRI> strategicActual = importClosure(strategic);
-        Set<IRI> strategicExpected = new HashSet<>(clearingActual);
+        Set<IRI> strategicExpected = new HashSet<>(topologyActual);
         strategicExpected.add(strategicIRI);
-        if (strategicExpected.size() != 15 || !strategicActual.equals(strategicExpected) ||
-            strategicActual.contains(accountingIRI) || strategicActual.contains(historicalIRI)) {
-            throw new IllegalStateException("Independent strategic import closure violates 15-document scope");
+        if (strategicExpected.size() != 14 || !strategicActual.equals(strategicExpected) ||
+            strategicActual.contains(clearingIRI) || strategicActual.contains(accountingIRI) ||
+            strategicActual.contains(historicalIRI)) {
+            throw new IllegalStateException("Independent strategic import closure violates 14-document scope");
         }
 
         // Check the union of the *historical* import closure, preserving the

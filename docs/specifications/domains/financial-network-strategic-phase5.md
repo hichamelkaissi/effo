@@ -1,12 +1,12 @@
 # EFFO Financial Networks — Phase 5: Strategic Repayment, Reserve Choice and Latent Fragility
 
-**Status:** alpha ontology development; conditional theory only. **Not a knowledge graph of banks, payment execution record, empirically calibrated equilibrium, or release certification.**
+**Status:** alpha.2 independent strategic theory ontology; conditional theory only. **Not a knowledge graph of banks, payment execution record, empirically calibrated equilibrium, or release certification.**
 
-**Required baseline:** Phase 4 Eisenberg-Noe mechanical clearing at commit `bd614decbb2044f89acf7154497dcd347a053c7f`, plus the separate correction for its failed Python/SHACL run #151. That repair must pass all three CI jobs before Phase 5 is uploaded. The Phase 5 module does not modify previously versioned ontology source bytes or the historical specialised ontology.
+**Required baseline:** the successful Phase 5 CI repair commit `773ef4a9325331d08d472c32807ab15864ba05a4` (run #154). The current refactor updates only the strategic theory module to alpha.2; its alpha.1 source is archived intact. Historical OWL modules and the earlier Phase 2–4 ontology versions remain unchanged.
 
 ## 1. Ontology boundary
 
-The new module `ontology/domains/financial-networks/financial-network-strategic-repayment.ttl` imports exactly the pre-existing `financial-network-clearing` ontology. It adds seven OWL 2 DL classes:
+The alpha.2 module `ontology/domains/financial-networks/financial-network-strategic-repayment.ttl` imports exactly the common `financial-network-topology` ontology; **it does not import mechanical Eisenberg–Noe clearing**. The earlier alpha.1 version has been archived byte-for-byte in the versioned source archive. It adds seven OWL 2 DL classes:
 
 | Class | Formal role |
 |---|---|
@@ -81,10 +81,32 @@ After the Phase 4 corrective patch has passed:
 | Original financial-network consumer | 13 (unchanged) |
 | Phase 3 topology/settlement ontology | 13 (unchanged) |
 | Phase 4 EN clearing ontology | 14 (unchanged) |
-| **New Phase 5 strategic repayment ontology** | **15** |
+| **Phase 5 strategic repayment ontology alpha.2** | **14** |
 
-Exactly **61 ontology documents** with **four independent import heads** are expected: historical specialised, accounting consumer, financial-network consumer and strategic repayment. Phase 4 clearing remains independently *importable* but ceases to be a graph head because Phase 5 imports it. Earlier canonical OWL files, Phase 2/3/4 version IRIs and historical SHA-256 governance locks are not overwritten. The necessary live specialised validator and its Python regression tests are extended to validate the Phase 5 import closure without manufacturing a fifth graph head. Their original Phase 4 source bytes are copied intact to `docs/validation/archive/financial-networks-phase4/` so the prior Phase 4 SHA contract remains independently auditable; the original lock itself is unchanged except for the **separate** Phase 4 pySHACL repair package.
+Exactly **61 ontology documents** with **five independent import heads** are expected: historical specialised, accounting consumer, financial-network consumer, mechanical EN clearing and strategic repayment. Both theory modules are sibling imports of topology. Earlier canonical OWL files, Phase 2/3/4 version IRIs and their historical SHA-256 governance locks are not overwritten. The live specialised validator and Python regression tests check both independent theory closures rather than conflating them; original Phase 4 test and validator snapshots remain independently auditable in `docs/validation/archive/financial-networks-phase4/`. The previous Phase 5 alpha.1 source and manifest are archived as immutable text while alpha.2 is the active source.
 
 ## Next phase
 
 Financial Networks Phase 6 will formalise **liquidity commitment contracts and their effect on strategic early settlement**, keeping facility entitlements, capacity, contingent drawdown and actual payment distinct. The user-supplied *Liquidity Commitments and Strategic Settlement* paper will be the primary theoretical source; current Phase 5 does not implement that contract mechanism.
+
+
+## Independent mechanism architecture (alpha.2)
+
+- Mechanical Eisenberg–Noe (`financial-network-clearing`) and strategic repayment
+  (`financial-network-strategic-repayment`) are **sibling modules**, each importing
+  `financial-network-topology`. Neither requires the other's assumptions or axioms.
+- `FinancialNetworkStrategicCandidate` remains disjoint with `PaymentActivity`,
+  but its former unconditional disjointness with `FinancialNetworkENCandidate`
+  was removed: a generic comparison should not make two descriptions of one
+  hypothetical payment profile logically inconsistent by default. A future
+  explicit comparison ontology may introduce reviewed alignment axioms.
+- The separately opt-in `financial-network-strategic-structural.ttl` SHACL profile
+  is for *incomplete or alternative-theory representations*. It accepts an
+  unsupported shock law as an attributed string and does not infer proof of its
+  validity. The existing `financial-network-strategic-repayment.ttl` SHACL
+  profile remains the **complete, theory-specific numerical competency**. The
+  exact-arithmetic checker continues to reject unsupported shock laws when
+  mathematical verification is actually requested.
+- Existing Phase 4 ontology, Phase 3 topology and historical root files are
+  byte-for-byte unchanged. The original Phase 5 ontology and Phase 5 lock
+  are retained as immutable text snapshots in `docs/validation/archive/`.

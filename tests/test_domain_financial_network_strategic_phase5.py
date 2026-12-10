@@ -209,14 +209,14 @@ def test_versioned_ontology_and_no_semantic_promotion():
     g=load(ONT)
     root=E['ontology/domains/financial-network-strategic-repayment']
     assert (root,RDF.type,OWL.Ontology) in g
-    assert (root,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.1']) in g
-    assert set(g.objects(root,OWL.imports))=={E['ontology/domains/financial-network-clearing']}
+    assert (root,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.2']) in g
+    assert set(g.objects(root,OWL.imports))=={E['ontology/domains/financial-network-topology']}
     assert len(set(g.subjects(RDF.type,OWL.Class)))==7
     for name in CLASSES:assert (E[name],RDF.type,OWL.Class) in g
     assert (E.FinancialNetworkStrategicRepaymentModel,RDFS.subClassOf,E.ModelSpecification) in g
     for name in ('FinancialNetworkStrategicNodeDecision','FinancialNetworkStrategicCandidate'):
         assert (E[name],OWL.disjointWith,E.PaymentActivity) in g
-    assert (E.FinancialNetworkStrategicCandidate,OWL.disjointWith,E.FinancialNetworkENCandidate) in g
+    assert (E.FinancialNetworkStrategicCandidate,OWL.disjointWith,E.FinancialNetworkENCandidate) not in g
     for forbidden in (OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,OWL.propertyChainAxiom):
         assert not list(g.triples((None,forbidden,None)))
     assert (E.fnSRDecisionCandidate,RDFS.range,E.PaymentActivity) not in g
@@ -336,12 +336,15 @@ def test_phase5_import_and_archived_phase4_governance_contract():
     assert lock['opt_in'] is True and lock['release_certified'] is False
     assert lock['historical_ontologies_modified'] is False
     assert lock['expected_total_owl_documents']==61
-    assert lock['new_independent_head_count']==4
-    assert lock['strategic_import_closure_count']==15
+    assert lock['new_independent_head_count']==5
+    assert lock['strategic_import_closure_count']==14
     for path,sha in lock['preserved_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
     for path,sha in lock['new_sources_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
+    assert lock['version'] == '0.1.0-alpha.2'
+    for path,expected_hash in lock['previous_phase5_artifacts_sha256'].items():
+        assert sha256((ROOT/path).read_bytes()).hexdigest()==expected_hash,path
     old=json.loads((ROOT/'docs/validation/financial-networks-clearing-phase4-lock.json').read_text())
     for path in lock['phase4_archived_sources']:
         copy=ROOT/'docs/validation/archive/financial-networks-phase4'/path
