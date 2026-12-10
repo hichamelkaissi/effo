@@ -6,7 +6,7 @@ plain-literal versus xsd:string mismatch even in offline environments.
 import json
 from rdflib import Graph, SH, RDF, XSD, Literal
 from rdflib.collection import Collection
-from scripts.check_accounting_phase4_profile import check
+from scripts.check_accounting_phase5_profile import check
 from scripts.check_diamond_olg_profile import check as historical_diamond_check
 from tests.test_epistemic_model_adoption_contract import positive_transfer, E
 from tests.test_epistemic_guardian import fixture as guardian_fixture, X

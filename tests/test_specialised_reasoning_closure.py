@@ -23,9 +23,9 @@ def inventory():
 
 def test_complete_local_owl_import_closure():
     modules,edges=inventory()
-    assert len(modules)==46
+    assert len(modules)==48
     assert all(x in modules for es in edges.values() for x in es)
-    root='https://w3id.org/effo/ontology/profiles/effo-accounting-phase4-closure'
+    root='https://w3id.org/effo/ontology/profiles/effo-accounting-phase5-closure'
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning']==PROFILE
     leaves=set(modules)-set.union(set(),*edges.values())
     assert leaves=={root}
@@ -58,7 +58,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     the context module or replace this check with a profile-violation waiver.
     """
     modules, edges = inventory()
-    root = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase4-closure'
+    root = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase5-closure'
     closure = set()
     todo = [root]
     while todo:

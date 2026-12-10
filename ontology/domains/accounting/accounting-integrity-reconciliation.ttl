@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://w3id.org/effo/ontology/domains/accounting-integrity-reconciliation> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-integrity-reconciliation/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure> ;
+ rdfs:label "Accounting integrity and reconciliation"@en ;
+ rdfs:comment "General record of accounting reconciliation distinct from optional double-entry and numerical equality checks."@en .
+
+e:AccountingReconciliationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingReconciliationAssessment"@en ; rdfs:comment "A documented comparison between two accounting quantities, scoped to a framework, source and period; not proof of reporting accuracy."@en .
+
+e:accReconciliationStatement a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:AccountingFinancialStatement ; rdfs:label "accReconciliationStatement"@en ; rdfs:comment "Reported statement within the scope of this comparison."@en .
+
+e:accReconciliationFramework a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:AccountingFramework ; rdfs:label "accReconciliationFramework"@en ; rdfs:comment "Accounting rules under which the comparison is interpreted."@en .
+
+e:accReconciliationPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:TemporalContext ; rdfs:label "accReconciliationPeriod"@en ; rdfs:comment "Temporal scope of the reconciliation."@en .
+
+e:accReconciliationSource a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:SourceVersion ; rdfs:label "accReconciliationSource"@en ; rdfs:comment "Identifiable source version documenting the assessment."@en .
+
+e:accReconciliationReported a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accReconciliationReported"@en ; rdfs:comment "Reported accounting quantity being compared."@en .
+
+e:accReconciliationCalculated a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accReconciliationCalculated"@en ; rdfs:comment "Independently calculated or ledger-derived comparison quantity."@en .
+
+e:accReconciliationAccount a owl:ObjectProperty ; rdfs:domain e:AccountingReconciliationAssessment ; rdfs:range e:AccountingLedgerAccount ; rdfs:label "accReconciliationAccount"@en ; rdfs:comment "Optional ledger account scoped by the comparison."@en .

@@ -1,0 +1,17 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:accounting-phase5-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+x:framework a e:AccountingFramework .
+x:period a e:TemporalContext .
+x:source a e:SourceVersion .
+x:ledger a e:AccountingLedger .
+x:cashAccount a e:AccountingLedgerAccount ; e:accAccountLedger x:ledger ; e:accAccountIdentifier "unfamiliar_cash"^^xsd:string .
+x:revenueAccount a e:AccountingLedgerAccount ; e:accAccountLedger x:ledger ; e:accAccountIdentifier "novel_revenue"^^xsd:string .
+x:dAmount a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "125.00"^^xsd:decimal .
+x:cAmount a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "125.00"^^xsd:decimal .
+x:postDebit a e:AccountingPosting ; e:accPostingAccount x:cashAccount ; e:accPostingAmount x:dAmount ; e:accPostingDirection "debit"^^xsd:string .
+x:postCredit a e:AccountingPosting ; e:accPostingAccount x:revenueAccount ; e:accPostingAmount x:cAmount ; e:accPostingDirection "credit"^^xsd:string .
+x:entry a e:AccountingJournalEntry ; e:accEntryFramework x:framework ; e:accEntrySource x:source ; e:accEntryPeriod x:period ; e:accEntryPosting x:postDebit, x:postCredit .
+x:line a e:AccountingStatementLine ; e:accLineCaption "Unfamiliar reporting line"^^xsd:string .
+x:statement a e:AccountingFinancialStatement ; e:accStatementFramework x:framework ; e:accStatementPeriod x:period ; e:accStatementSource x:source ; e:accStatementLine x:line .
+x:assessment a e:AccountingReconciliationAssessment ; e:accReconciliationFramework x:framework ; e:accReconciliationPeriod x:period ; e:accReconciliationSource x:source ; e:accReconciliationStatement x:statement ; e:accReconciliationReported x:dAmount ; e:accReconciliationCalculated x:cAmount .
