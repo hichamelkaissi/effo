@@ -1,0 +1,58 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/accounting-ledger-reporting> ;
+ rdfs:label "Accounting period allocation and measurement assessment"@en ;
+ rdfs:comment "Reusable record semantics for accrual timing and accounting measurement judgement, not a complete IFRS standard, chart of accounts or reporting knowledge graph."@en .
+
+e:AccountingPeriodAllocation a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "AccountingPeriodAllocation"@en ; rdfs:comment "Framework-qualified record attributing an accounting recognition or entry to a period, separately from any cash receipt or payment period. Does not establish that the underlying economic occurrence happened."@en .
+
+e:AccountingMeasurementAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "AccountingMeasurementAssessment"@en ; rdfs:comment "Provenance-qualified assessment of a reported monetary measurement under an accounting framework, distinct from the measurement itself and from the economic value of the subject."@en .
+
+e:accAllocationFramework a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:AccountingFramework ;
+ rdfs:label "accAllocationFramework"@en ; rdfs:comment "Accounting framework under which the period allocation is interpreted."@en .
+
+e:accAllocationSource a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:SourceVersion ;
+ rdfs:label "accAllocationSource"@en ; rdfs:comment "Identified source version supporting the reported allocation, not evidence that the allocation is correct."@en .
+
+e:accAllocationRecognisedPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:TemporalContext ;
+ rdfs:label "accAllocationRecognisedPeriod"@en ; rdfs:comment "Period to which the accounting recognition or reporting treatment is attributed."@en .
+
+e:accAllocationCashPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:TemporalContext ;
+ rdfs:label "accAllocationCashPeriod"@en ; rdfs:comment "Optional time of related cash receipt or payment; absence does not imply no cash flow ever occurs."@en .
+
+e:accAllocationEntry a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:AccountingJournalEntry ;
+ rdfs:label "accAllocationEntry"@en ; rdfs:comment "Optional journal entry affected by the period allocation."@en .
+
+e:accAllocationRecognition a owl:ObjectProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range e:AccountingRecognitionRecord ;
+ rdfs:label "accAllocationRecognition"@en ; rdfs:comment "Optional existing recognition decision affected by the allocation."@en .
+
+e:accAssessmentFramework a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:AccountingFramework ;
+ rdfs:label "accAssessmentFramework"@en ; rdfs:comment "Reporting framework scoped to the measurement assessment."@en .
+
+e:accAssessmentSource a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "accAssessmentSource"@en ; rdfs:comment "Source version documenting the measurement assessment."@en .
+
+e:accAssessmentPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:TemporalContext ;
+ rdfs:label "accAssessmentPeriod"@en ; rdfs:comment "Period for which the assessment is reported; not necessarily the valuation date."@en .
+
+e:accAssessmentMeasurement a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:MonetaryMeasurement ;
+ rdfs:label "accAssessmentMeasurement"@en ; rdfs:comment "Measured monetary figure under assessment; measurement basis and unit remain defined by existing EFFO concepts."@en .
+
+e:accAssessmentRecognition a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:AccountingRecognitionRecord ;
+ rdfs:label "accAssessmentRecognition"@en ; rdfs:comment "Optional recognition decision with which the measurement is associated."@en .
+
+e:accAllocationRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range xsd:string ;
+ rdfs:label "accAllocationRationale"@en ; rdfs:comment "Explanation of the period allocation, qualified by its source and framework."@en .
+
+e:accAssessmentRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range xsd:string ;
+ rdfs:label "accAssessmentRationale"@en ; rdfs:comment "Description of the measurement decision, its scope and limitations."@en .
+
+e:accAssessmentUncertainty a owl:DatatypeProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range xsd:string ;
+ rdfs:label "accAssessmentUncertainty"@en ; rdfs:comment "Optional description of measurement uncertainty; not a probability or certification of correctness."@en .
