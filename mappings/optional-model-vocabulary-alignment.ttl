@@ -1,0 +1,22 @@
+# EFFO Phase 2: opt-in, conservative RDFS reuse bridge.
+# This file is deliberately outside ontology/ and outside the version-locked
+# imports closure. It introduces NO new EFFO terms, equivalences or claims.
+# Load explicitly alongside the historical ontology to request these
+# inferences; never infer model truth or empirical support from alignment.
+@prefix e: <https://w3id.org/effo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# The generic family concept subsumes the macroeconomic family concept.
+e:MacroeconomicModelFamily rdfs:subClassOf e:ModelFamily .
+
+# The legacy named comparison is a particular model comparison. Its Ramsey
+# and Solow endpoints remain unlabeled as baseline/target: that direction
+# is NOT entailed by their names or by this bridge.
+e:RamseySolowComparison rdfs:subClassOf e:ModelComparison .
+
+# A model-scoped microeconomic theoretical result can use the foundation's
+# general result interface without replacing its old IRIs. These two
+# subproperties have matching value kinds and the subclass is compatible.
+e:MicroeconomicResult rdfs:subClassOf e:ScientificResult .
+e:resultModel rdfs:subPropertyOf e:resultSpecification .
+e:resultClaim rdfs:subPropertyOf e:resultContent .

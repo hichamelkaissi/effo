@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed reuse mappings for foundation, microeconomics, macroeconomics, game theory and epistemology. This is not an exhaustive claim of semantic equivalence.",
+  "bridge_file": "mappings/optional-model-vocabulary-alignment.ttl",
+  "safe_alignments": [
+    {
+      "source": "MacroeconomicModelFamily",
+      "relation": "rdfs:subClassOf",
+      "target": "ModelFamily",
+      "question": "Which general scientific-model family includes a macroeconomic family?",
+      "rationale": "A family of macroeconomic model formulations is a kind of model family; this does not make a model specification a ScientificModel."
+    },
+    {
+      "source": "RamseySolowComparison",
+      "relation": "rdfs:subClassOf",
+      "target": "ModelComparison",
+      "question": "Can a legacy Ramsey-versus-Solow comparison be retrieved as a general model comparison?",
+      "rationale": "The source description explicitly defines a comparison of two specifications; it does not assert equivalence or a directional baseline."
+    },
+    {
+      "source": "MicroeconomicResult",
+      "relation": "rdfs:subClassOf",
+      "target": "ScientificResult",
+      "question": "Can a microeconomic theoretical result be queried alongside scientific results from other economic domains?",
+      "rationale": "It is a conditional result with a proposition, model and provenance. Alignment does not constitute empirical corroboration or proof."
+    },
+    {
+      "source": "resultModel",
+      "relation": "rdfs:subPropertyOf",
+      "target": "resultSpecification",
+      "question": "Which model specification indexes a legacy microeconomic result?",
+      "rationale": "Both relations point to a ModelSpecification, and their domains align through the reviewed MicroeconomicResult subclass mapping."
+    },
+    {
+      "source": "resultClaim",
+      "relation": "rdfs:subPropertyOf",
+      "target": "resultContent",
+      "question": "Which proposition is the content of a legacy microeconomic result?",
+      "rationale": "Both relations point to Proposition, and their domains align through the reviewed MicroeconomicResult subclass mapping."
+    }
+  ],
+  "prohibited_alignments": [
+    {
+      "source": "mmFamily",
+      "relation": "rdfs:subPropertyOf",
+      "target": "memberOfFamily",
+      "reason": "mmFamily attaches a family to a ModelSpecification; memberOfFamily has domain ScientificModel. ScientificModel is disjoint with ModelSpecification. The naive bridge would make a macro model specification inconsistent."
+    },
+    {
+      "source": "ramseyComparisonRamsey",
+      "relation": "rdfs:subPropertyOf",
+      "target": "comparisonBaseline",
+      "reason": "Ramsey being the first named endpoint does not prove it is the conceptual baseline."
+    },
+    {
+      "source": "ramseyComparisonSolow",
+      "relation": "rdfs:subPropertyOf",
+      "target": "comparisonTarget",
+      "reason": "A named Solow endpoint does not establish the direction of the analytical comparison."
+    },
+    {
+      "source": "GameEquilibriumCandidate",
+      "relation": "rdfs:subClassOf",
+      "target": "ModelEquilibriumSolution",
+      "reason": "An equilibrium candidate is not automatically a solved or verified equilibrium."
+    },
+    {
+      "source": "GuardianInferenceWarrant",
+      "relation": "rdfs:subClassOf",
+      "target": "AssertionRecord",
+      "reason": "A proposed inferential warrant is distinct from a source-authenticated assertion."
+    }
+  ],
+  "review_candidates": [
+    {
+      "term": "SolowGrowthParameter",
+      "suggested_reuse": "specificationComponent",
+      "disposition": "retain-legacy-avoid-new-specialisations",
+      "question": "Which identified parameter or parameter role is included in this specific model?",
+      "reason": "A source-scoped component can describe a previously unseen parameter without a new Solow-specific class. The generic property does not by itself supply a new parameter class or numerical semantics."
+    },
+    {
+      "term": "RamseyParameter",
+      "suggested_reuse": "specificationComponent",
+      "disposition": "retain-legacy-avoid-new-specialisations",
+      "question": "Can a Ramsey revision introduce a different discounting or heterogeneity parameter?",
+      "reason": "Parameter names and meanings belong to the specified model; do not equate a Ramsey parameter class with a Solow parameter class."
+    },
+    {
+      "term": "ConsumerParameterSpecification",
+      "suggested_reuse": "specificationComponent",
+      "disposition": "retain-distinct-domain-semantics",
+      "question": "Can a consumer model describe parameters without assuming that they are growth-model parameters?",
+      "reason": "Specific consumer restrictions and notation are not interchangeable with macroeconomic parameter values."
+    },
+    {
+      "term": "EconomicModelRevision",
+      "suggested_reuse": "ModelComparison",
+      "disposition": "retain-distinct-record",
+      "question": "What historical change occurred, and what propositions may require renewed proof?",
+      "reason": "The revision record captures source and before/after changes; ModelComparison expresses a comparison, not the same activity. The revision ontology is currently physically located under macroeconomics but its declared subjects are cross-domain."
+    },
+    {
+      "term": "EconomicModelEquivalenceAssessment",
+      "suggested_reuse": "ModelComparison",
+      "disposition": "review-without-equivalence",
+      "question": "Was equivalence actually assessed under shared conditions?",
+      "reason": "The assessment is a proposition about possible equivalence, not an owl:equivalentClass axiom and not the same as a baseline-target comparison."
+    },
+    {
+      "term": "MacroEquilibriumCandidate",
+      "suggested_reuse": "ModelEquilibriumSolution",
+      "disposition": "retain-epistemic-distinction",
+      "question": "Is this an equilibrium candidate or a solution established under specified assumptions?",
+      "reason": "A candidate and a verified solution have different epistemic commitments."
+    },
+    {
+      "term": "GameEquilibriumCandidate",
+      "suggested_reuse": "ModelEquilibriumSolution",
+      "disposition": "retain-epistemic-distinction",
+      "question": "Has a candidate strategic profile actually satisfied an equilibrium concept?",
+      "reason": "Identification of a candidate is not certification of a solution."
+    },
+    {
+      "term": "GuardianInferenceWarrant",
+      "suggested_reuse": "Proposition",
+      "disposition": "retain-epistemic-distinction",
+      "question": "Which identifiable evidence and inference justify a proposition in this inquiry?",
+      "reason": "A warrant is a separate justification record, not an asserted conclusion or truth certificate."
+    },
+    {
+      "term": "MacroeconomicModelCase",
+      "suggested_reuse": "ModelSpecification",
+      "disposition": "already-subclassed",
+      "question": "Can a macroeconomic specification participate in domain-neutral model queries?",
+      "reason": "The historical ontology already declares the correct subclass. No duplicate bridging axiom is necessary."
+    },
+    {
+      "term": "MicroeconomicModelSpecification",
+      "suggested_reuse": "ModelSpecification",
+      "disposition": "already-subclassed",
+      "question": "Can a microeconomic specification participate in domain-neutral model queries?",
+      "reason": "The historical ontology already declares the correct subclass. No duplicate bridging axiom is necessary."
+    }
+  ]
+}
