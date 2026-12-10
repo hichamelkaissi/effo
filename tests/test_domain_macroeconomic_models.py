@@ -42,6 +42,7 @@ def local_validate(g):
                 allowed=s.value(prop_shape,SH['in'])
                 if allowed is not None and any(v not in Collection(s,allowed) for v in vals):return False
     for c in g.subjects(RDF.type,E.MacroTheoreticalClaim):
+        if any(str(v).lower()=="universally-true" for v in g.objects(c,E.mmClaimKind)):return False
         m=g.value(c,E.mmClaimModel)
         for a in g.objects(c,E.mmClaimPremise):
             if (a,E.mmAssumptionModel,m) not in g:return False
@@ -77,7 +78,7 @@ def test_classes_separate():
     assert (E.MacroModelledParticipant,RDFS.subClassOf,E.ModelAgentRepresentation) in o
     assert (E.MacroTheoreticalClaim,RDFS.subClassOf,E.Proposition) in o
     assert (E.MacroeconomicModelCase,RDFS.subClassOf,E.ModelSpecification) in o
-@pytest.mark.parametrize('node,prop',[('nk','mmSource'),('nk','mmFamily'),('claimNK','mmClaimSource'),('claimNK','mmClaimPremise'),('synthesis','mmSynthesisLimitations'),('decision','mmDecisionRationale'),('appraisal','mmAppraisalNotes'),('bridge','mmBridgeQualification'),('evidence','mmChallengeEvidence')])
+@pytest.mark.parametrize('node,prop',[('nk','mmSource'),('claimNK','mmClaimSource'),('claimNK','mmClaimPremise'),('synthesis','mmSynthesisLimitations'),('decision','mmDecisionRationale'),('appraisal','mmAppraisalNotes'),('bridge','mmBridgeQualification'),('evidence','mmChallengeEvidence')])
 def test_mandatory_provenance(node,prop):
     g=fixture();g.remove((T[node],E[prop],None));assert not conforms(g)
 def test_wrong_claim_model():

@@ -4,7 +4,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 e:MM42MacroeconomicModelCaseShape a sh:NodeShape ; sh:targetClass e:MacroeconomicModelCase ;
- sh:property [ sh:path e:mmFamily ; sh:minCount 1 ; sh:class e:MacroeconomicModelFamily ] ;
+ sh:property [ sh:path e:mmFamily ; sh:class e:MacroeconomicModelFamily ] ;
  sh:property [ sh:path e:mmSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
  sh:property [ sh:path e:mmModelIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
@@ -74,7 +74,12 @@ e:MM42MacroEmpiricalHypothesisShape a sh:NodeShape ; sh:targetClass e:MacroEmpir
  sh:property [ sh:path e:mmHypothesisModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MacroeconomicModelCase ] ;
  sh:property [ sh:path e:mmHypothesisSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
-e:MM42MacroTheoreticalClaimEnumShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ; sh:property [ sh:path e:mmClaimKind ; sh:in ( "model-theorem"^^xsd:string "comparative-static"^^xsd:string "model-prediction"^^xsd:string "interpretation"^^xsd:string ) ] .
+e:MM42MacroTheoreticalClaimEnumShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ; sh:property [ sh:path e:mmClaimKind ; sh:datatype xsd:string ] .
+# Preserve the epistemic guard against an assertion of automatic universal truth,
+# without pretending to enumerate the kinds of claims future research can introduce.
+e:MM42UnsupportedAbsoluteClaimKindShape a sh:NodeShape ; sh:targetClass e:MacroTheoreticalClaim ;
+ sh:sparql [ sh:message "A model-level claim kind is not an automatic universal-truth certificate." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimKind ?kind . FILTER (LCASE(STR(?kind)) = "universally-true") }""" ] .
 
 e:MM42MacroModelDerivationAssessmentEnumShape a sh:NodeShape ; sh:targetClass e:MacroModelDerivationAssessment ; sh:property [ sh:path e:mmDerivationStatus ; sh:in ( "not-checked"^^xsd:string "checked-with-method"^^xsd:string "failed-check"^^xsd:string "unresolved"^^xsd:string ) ] .
 

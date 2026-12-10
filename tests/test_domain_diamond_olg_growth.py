@@ -11,7 +11,7 @@ D=Namespace('urn:effo:diamond-demo/')
 FIX='tests/fixtures/domains/diamond_olg_positive.ttl'
 MODEL='ontology/domains/macroeconomics/diamond-overlapping-generations-growth.ttl'
 EVOL='ontology/domains/macroeconomics/macroeconomic-model-evolution.ttl'
-SHAPES=['constraints/domains/macroeconomics/macroeconomic-models.ttl','constraints/domains/macroeconomics/macroeconomic-model-evolution.ttl','constraints/domains/macroeconomics/diamond-overlapping-generations-growth.ttl']
+SHAPES=['constraints/domains/macroeconomics/macroeconomic-models.ttl','constraints/domains/macroeconomics/macroeconomic-model-evolution.ttl','constraints/domains/macroeconomics/diamond-overlapping-generations-growth.ttl','constraints/benchmarks/macroeconomics/diamond-olg-benchmark.ttl']
 def load(rel):return Graph().parse(ROOT/rel,format='turtle')
 def fixture():return load(FIX)
 def vocabulary():
@@ -137,7 +137,10 @@ def test_adversarial(case):
  if case=='self_parent_revision':g.set((D.revision,E.emrParentModel,D.novelModel))
  if case=='unsupported_equivalence':
   g.add((D.same,RDF.type,E.EconomicModelEquivalenceAssessment));g.add((D.same,E.emrEquivalenceStatus,Literal('proved',datatype=XSD.string)))
- if case=='missing_model_family':g.remove((D.novelModel,E.mmFamily,None))
+ if case=='missing_model_family':
+  g.remove((D.novelModel,E.mmFamily,None))
+  assert_positive_conforms(g)
+  return
  if case=='reintroduce_family_limit':
   # Four memberships must remain valid: the old two-family ceiling is invalid.
   g.add((D.novelModel,E.mmFamily,D.familyFour));g.add((D.familyFour,RDF.type,E.MacroeconomicModelFamily));assert_positive_conforms(g);return

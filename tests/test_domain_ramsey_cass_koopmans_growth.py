@@ -9,6 +9,8 @@ E=Namespace('https://w3id.org/effo/')
 S=Namespace('urn:effo:ramsey-case/')
 ONTO='ontology/domains/macroeconomics/ramsey-cass-koopmans-growth.ttl'
 SHAPES='constraints/domains/macroeconomics/ramsey-cass-koopmans-growth.ttl'
+BENCHMARK_SHAPES='constraints/benchmarks/macroeconomics/ramsey-cass-koopmans-benchmark.ttl'
+def benchmark_shapes():return load(SHAPES)+load(BENCHMARK_SHAPES)
 FIXTURE='tests/fixtures/domains/ramsey_cass_koopmans_positive.ttl'
 def load(p):return Graph().parse(ROOT/p,format='turtle')
 def fixture():return load(FIXTURE)
@@ -18,7 +20,7 @@ def ontology():
   g+=load(p)
  return g
 def local_validate(g):
- sh=load(SHAPES); on=ontology()
+ sh=benchmark_shapes(); on=ontology()
  def isa(n,c):
   todo=list(g.objects(n,RDF.type));seen=set()
   while todo:
@@ -70,7 +72,7 @@ def local_validate(g):
 def conforms(g):
  try:from pyshacl import validate
  except ImportError:return local_validate(g)
- valid,_,report=validate(data_graph=g,shacl_graph=load(SHAPES),ont_graph=ontology(),inference='rdfs',advanced=True)
+ valid,_,report=validate(data_graph=g,shacl_graph=benchmark_shapes(),ont_graph=ontology(),inference='rdfs',advanced=True)
  return bool(valid)
 def test_lock():assert check()==(36,57)
 def test_positive():assert conforms(fixture())

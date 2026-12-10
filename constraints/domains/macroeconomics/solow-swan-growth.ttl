@@ -3,11 +3,11 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 e:SOL43SolowSwanModelShape a sh:NodeShape ; sh:targetClass e:SolowSwanModel ;
- sh:property [ sh:path e:solowProduction ; sh:minCount 1 ; sh:class e:SolowProductionFunction ] ;
- sh:property [ sh:path e:solowDynamics ; sh:minCount 1 ; sh:class e:SolowDynamicLaw ] ;
- sh:property [ sh:path e:solowParameter ; sh:minCount 1 ; sh:class e:SolowGrowthParameter ] ;
+ sh:property [ sh:path e:solowProduction ; sh:class e:SolowProductionFunction ] ;
+ sh:property [ sh:path e:solowDynamics ; sh:class e:SolowDynamicLaw ] ;
+ sh:property [ sh:path e:solowParameter ; sh:class e:SolowGrowthParameter ] ;
  sh:property [ sh:path e:mmSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
- sh:property [ sh:path e:mmFamily ; sh:minCount 1 ; sh:class e:MacroeconomicModelFamily ] ;
+ sh:property [ sh:path e:mmFamily ; sh:class e:MacroeconomicModelFamily ] ;
  sh:property [ sh:path e:mmModelIdentifier ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 e:SOL43SolowProductionFunctionShape a sh:NodeShape ; sh:targetClass e:SolowProductionFunction ;
@@ -61,7 +61,6 @@ e:SOL43SolowSensitivityAssessmentShape a sh:NodeShape ; sh:targetClass e:SolowSe
 
 e:SOL43CandidateEnum a sh:NodeShape ; sh:targetClass e:SolowBalancedGrowthCandidate ; sh:property [ sh:path e:solowCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
 e:SOL43TransferEnum a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:property [ sh:path e:solowTransferStatus ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
-e:SOL43ClaimEnum a sh:NodeShape ; sh:targetClass e:SolowComparativeStaticClaim ; sh:property [ sh:path e:mmClaimKind ; sh:in ( "comparative-static"^^xsd:string ) ] .
 e:SOL43WarrantForSupport a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [ sh:message "An empirical transfer marked supported requires both explicit evidence and a guardian inferential warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:solowTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> . FILTER (NOT EXISTS { $this e:solowTransferEvidence ?v } || NOT EXISTS { $this e:solowTransferWarrant ?w }) }""" ] .
 e:SOL43ClaimScopeShape a sh:NodeShape ; sh:targetClass e:SolowComparativeStaticClaim ; sh:sparql [ sh:message "Comparative static claims must use assumptions attached to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimModel ?m ; e:mmClaimPremise ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel ?m } }""" ] .
 e:SOL43ModelAssociationShape a sh:NodeShape ; sh:targetClass e:SolowSwanModel ; sh:sparql [ sh:message "Production, dynamics and parameter model pointers must match the parent Solow model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:solowProduction ?x . FILTER NOT EXISTS { ?x e:solowModelOfFunction $this } } UNION { $this e:solowDynamics ?x . FILTER NOT EXISTS { ?x e:solowModelOfDynamics $this } } UNION { $this e:solowParameter ?x . FILTER NOT EXISTS { ?x e:solowModelOfParameter $this } } }""" ] .

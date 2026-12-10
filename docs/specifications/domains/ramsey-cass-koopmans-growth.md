@@ -24,3 +24,7 @@ The model is deliberately distinct from Solow’s exogenous saving rule. A model
 ## Validation
 
 The 36-ontology profile lock preserves all prior 35 documents, checks their bytes, import closure and unique declarations; SHACL checks required source attribution, model ownership, epistemic statuses, and explicit empirical warrant. Synthetic adversarial tests challenge missing and cross-model evidence. Full `pySHACL` and Java/HermiT verification belongs to GitHub Actions.
+
+## Validation profile selection after architectural consolidation
+
+The default domain SHACL document validates model-scoped provenance, coherence of supplied components, claim premises and relevant epistemic safeguards. It does **not** require every research variation to contain all equations and components of the canonical textbook example. To validate a faithful reference implementation, combine the default domain constraints with the **opt-in** `constraints/benchmarks/macroeconomics/ramsey-cass-koopmans-benchmark.ttl` file. Existing reference tests explicitly select that profile and retain strict missing-component checks. New models, relaxed-assumption variants and hybrid theories need no changes to the OWL vocabulary merely to alter their mathematical specification. The published OWL module and its hash-locked version have not been changed.

@@ -1,0 +1,21 @@
+# Synthetic contract cases, not new ontology vocabulary or published research.
+@prefix e: <https://w3id.org/effo/> .
+@prefix v: <urn:effo:model-architecture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+v:source a e:SourceVersion ; e:sourceIdentifier "Synthetic evolving-model contract fixture"^^xsd:string .
+# Unknown macro family; all named benchmark parts are OPTIONAL in the generic profile.
+v:solowVariant a e:SolowSwanModel ; e:mmSource v:source ; e:mmModelIdentifier "solow-inspired-variant"^^xsd:string .
+v:ramseyVariant a e:RamseyCassKoopmansModel ; e:mmSource v:source ; e:mmModelIdentifier "ramsey-with-revised-optimality"^^xsd:string .
+v:diamondVariant a e:DiamondOverlappingGenerationsModel ; e:mmSource v:source ; e:mmModelIdentifier "olg-with-variable-lifetime"^^xsd:string .
+v:newMacro a e:MacroeconomicModelCase ; e:mmSource v:source ; e:mmModelIdentifier "unclassified-macro-paper"^^xsd:string .
+v:newFinancialTheory a e:ModelSpecification .
+v:unrelatedModel a e:ModelSpecification .
+v:unrelatedRegistration a e:EconomicNovelModelRegistration ; e:emrNovelModel v:unrelatedModel ; e:emrNovelSource v:source ; e:emrNovelIdentifier "new-independent-financial-model"^^xsd:string .
+v:novelRegistration a e:EconomicNovelModelRegistration ; e:emrNovelModel v:newFinancialTheory ; e:emrNovelSource v:source ; e:emrNovelIdentifier "entirely-new-financial-model"^^xsd:string .
+v:premise a e:MacroStructuralAssumption ; e:mmAssumptionModel v:newMacro .
+v:claim a e:MacroTheoreticalClaim ; e:mmClaimModel v:newMacro ; e:mmClaimSource v:source ; e:mmClaimKind "new-conditional-theorem"^^xsd:string ; e:mmClaimPremise v:premise .
+v:change a e:EconomicAssumptionChange ; e:emrChangeOperation "relax"^^xsd:string ; e:emrChangeRationale "Allow heterogeneous observation and information structures"^^xsd:string ; e:emrAssumptionBefore v:oldAssumption ; e:emrAssumptionAfter v:newAssumption .
+v:oldAssumption a e:InformationContent .
+v:newAssumption a e:InformationContent .
+v:impact a e:EconomicModelChangeImpact ; e:emrImpactClaim v:claim ; e:emrImpactStatus "unresolved"^^xsd:string ; e:emrImpactLimitations "No inherited theorem validity from changed assumptions"^^xsd:string .
+v:revision a e:EconomicModelRevision ; e:emrChildModel v:newFinancialTheory ; e:emrParentModel v:unrelatedModel ; e:emrSource v:source ; e:emrRevisionKind "relaxation"^^xsd:string ; e:emrAssumptionChange v:change ; e:emrChangeImpact v:impact .

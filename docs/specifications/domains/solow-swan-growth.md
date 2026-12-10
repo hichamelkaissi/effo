@@ -35,3 +35,7 @@ The synthetic positive example leaves convergence between observed countries **u
 ## Validation and limits
 
 The version-locked import profile adds one new OWL document to the 34-document Epistemic Guardian closure. `scripts/check_solow_swan_growth_profile.py` verifies immutable earlier modules, unique declarations, a closed import graph and the registry. SHACL requires provenance and cross-model consistency and blocks unsupported status escalation. Python regression tests include positive and adversarial synthetic cases. The full OWL 2 DL/HermiT and `pySHACL` checks must still be confirmed through GitHub Actions.
+
+## Validation profile selection after architectural consolidation
+
+The default domain SHACL document validates model-scoped provenance, coherence of supplied components, claim premises and relevant epistemic safeguards. It does **not** require every research variation to contain all equations and components of the canonical textbook example. To validate a faithful reference implementation, combine the default domain constraints with the **opt-in** `constraints/benchmarks/macroeconomics/solow-swan-benchmark.ttl` file. Existing reference tests explicitly select that profile and retain strict missing-component checks. New models, relaxed-assumption variants and hybrid theories need no changes to the OWL vocabulary merely to alter their mathematical specification. The published OWL module and its hash-locked version have not been changed.
