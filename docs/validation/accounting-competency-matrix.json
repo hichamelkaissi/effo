@@ -1,0 +1,184 @@
+{
+  "domain": "accounting",
+  "phase": 9,
+  "status": "proposed_test_coverage_not_certification",
+  "evidence_semantics": "A referenced regression test is evidence of test design, not proof that all financial statements or IFRS requirements are correct. CI pass is required before accepting coverage.",
+  "competencies": [
+    {
+      "id": "ACQ-001",
+      "description": "Journal entry is not underlying economic occurrence",
+      "origin_phase": 1,
+      "test_file": "tests/test_domain_accounting_ledger_reporting.py",
+      "test_function": "test_open_ended_account_names_and_framework_scoping",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-002",
+      "description": "Reporting lines may be narrative and unmeasured",
+      "origin_phase": 1,
+      "test_file": "tests/test_domain_accounting_ledger_reporting.py",
+      "test_function": "test_qualitative_statement_line_needs_no_monetary_measurement",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-003",
+      "description": "Accrual attribution and cash-period separation",
+      "origin_phase": 2,
+      "test_file": "tests/test_domain_accounting_phase2.py",
+      "test_function": "test_no_cash_period_and_no_recognition_link_are_permitted",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-004",
+      "description": "Recognition framework disagreement is detected",
+      "origin_phase": 2,
+      "test_file": "tests/test_domain_accounting_phase2.py",
+      "test_function": "test_cross_framework_link_rejected",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-005",
+      "description": "Derecognition preserves historical assessment",
+      "origin_phase": 3,
+      "test_file": "tests/test_domain_accounting_phase3.py",
+      "test_function": "test_derecognition_without_replacement_and_initial_without_predecessor",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-006",
+      "description": "Statement lines may have nonnumeric groupings",
+      "origin_phase": 3,
+      "test_file": "tests/test_domain_accounting_phase3.py",
+      "test_function": "test_narrative_line_allowed_without_numeric_measurement",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-007",
+      "description": "Disclosure assessment is framework-qualified",
+      "origin_phase": 4,
+      "test_file": "tests/test_domain_accounting_phase4.py",
+      "test_function": "test_sparql_rules_execute",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-008",
+      "description": "IFRS 18 metadata checks remain optional",
+      "origin_phase": 4,
+      "test_file": "tests/test_domain_accounting_phase4.py",
+      "test_function": "test_optional_profile_rejects_only_when_selected",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-009",
+      "description": "Journal balance checks are opt-in only",
+      "origin_phase": 5,
+      "test_file": "tests/test_domain_accounting_phase5.py",
+      "test_function": "test_optional_double_entry_detects_specific_failure",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-010",
+      "description": "Reported vs calculated equality is opt-in only",
+      "origin_phase": 5,
+      "test_file": "tests/test_domain_accounting_phase5.py",
+      "test_function": "test_reconciliation_difference_and_currency_mismatch_only_in_optional_profile",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-011",
+      "description": "Cash-flow identity arithmetic is opt-in",
+      "origin_phase": 6,
+      "test_file": "tests/test_domain_accounting_phase6.py",
+      "test_function": "test_optional_profiles_reject_bad_numbers_without_affecting_generic",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-012",
+      "description": "Wrong identity or period context is detected",
+      "origin_phase": 6,
+      "test_file": "tests/test_domain_accounting_phase6.py",
+      "test_function": "test_general_profile_rejects_wrong_context",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-013",
+      "description": "Advanced accounting arithmetic checks are optional",
+      "origin_phase": 7,
+      "test_file": "tests/test_domain_accounting_phase7.py",
+      "test_function": "test_opt_in_rejects_invalid_but_generic_does_not",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-014",
+      "description": "Advanced accounting context mismatch is detected",
+      "origin_phase": 7,
+      "test_file": "tests/test_domain_accounting_phase7.py",
+      "test_function": "test_generic_rejects_incompatible_statement_context",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-015",
+      "description": "Taxonomy mapping does not imply semantic equivalence",
+      "origin_phase": 8,
+      "test_file": "tests/test_domain_accounting_phase8.py",
+      "test_function": "test_taxonomy_mapping_cannot_entail_truth_or_equivalence",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-016",
+      "description": "Digital tagged fact must match mapping period",
+      "origin_phase": 8,
+      "test_file": "tests/test_domain_accounting_phase8.py",
+      "test_function": "test_wrong_mapping_period_rejected",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-017",
+      "description": "Unknown taxonomy version is not globally forbidden",
+      "origin_phase": 8,
+      "test_file": "tests/test_domain_accounting_phase8.py",
+      "test_function": "test_unknown_taxonomy_identifier_allowed_in_generic_model",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-018",
+      "description": "Accounting Phase 9 import closure retains locked previous versions",
+      "origin_phase": 9,
+      "test_file": "tests/test_domain_accounting_phase9.py",
+      "test_function": "test_phase9_closure_and_historical_immutability",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-019",
+      "description": "Cross-phase vocabulary remains free of truth-by-report equivalence",
+      "origin_phase": 9,
+      "test_file": "tests/test_domain_accounting_phase9.py",
+      "test_function": "test_no_implicit_truth_projection_across_accounting_modules",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-020",
+      "description": "Accounting evidence matrix is linked to executable test cases",
+      "origin_phase": 9,
+      "test_file": "tests/test_domain_accounting_phase9.py",
+      "test_function": "test_competency_matrix_references_real_tests",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-021",
+      "description": "Independent synthetic cross-phase records coexist",
+      "origin_phase": 9,
+      "test_file": "tests/test_domain_accounting_phase9.py",
+      "test_function": "test_cross_phase_records_can_coexist_without_identity_collapse",
+      "coverage": "bounded_test"
+    },
+    {
+      "id": "ACQ-022",
+      "description": "Multiple conflicting financial reports are representable",
+      "origin_phase": 9,
+      "test_file": "tests/test_domain_accounting_phase9.py",
+      "test_function": "test_disputed_source_reports_remain_distinct",
+      "coverage": "bounded_test"
+    }
+  ]
+}
