@@ -1,0 +1,57 @@
+# EFFO Financial Networks Phase 3: additive, opt-in topology and exposure interpretation.
+# Do not equate a network observation, estimate or model assumption with a real exposure.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-network-topology> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-topology/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/financial-network-foundations> ;
+  rdfs:label "EFFO financial network topology and exposure interpretation"@en ;
+  rdfs:comment "Additive opt-in layer; no inference of observed links, contagion, payment or truth from a modelled network."@en .
+
+e:FinancialNetworkLayer a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkLayer"@en ;
+ rdfs:comment "Source-qualified view of a named relationship channel within one network snapshot; multiple layers may coexist."@en .
+e:FinancialNetworkExposureEstimate a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkExposureEstimate"@en ;
+ rdfs:comment "Attributed numerical estimate or reconstruction, not an actual enforceable claim or independently established amount."@en .
+e:FinancialNetworkTopologyMeasure a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkTopologyMeasure"@en ;
+ rdfs:comment "Model- and layer-scoped topology statistic; interpretation depends on edge direction and inclusion rules."@en .
+e:FinancialNetworkNettingAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkNettingAssessment"@en ;
+ rdfs:comment "Conditional calculation under explicitly named netting assumptions; not a legal enforceability conclusion."@en .
+
+e:fnLayerSnapshot a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLayer ; rdfs:range e:FinancialNetworkSnapshot .
+e:fnLayerEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLayer ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnLayerSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLayer ; rdfs:range e:SourceVersion .
+e:fnEstimateLayer a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range e:FinancialNetworkLayer .
+e:fnEstimateDebtor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range e:EconomicAgent .
+e:fnEstimateCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range e:EconomicAgent .
+e:fnEstimateSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range e:SourceVersion .
+e:fnTopologyLayer a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkTopologyMeasure ; rdfs:range e:FinancialNetworkLayer .
+e:fnTopologyModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkTopologyMeasure ; rdfs:range e:ModelSpecification .
+e:fnNettingLayer a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range e:FinancialNetworkLayer .
+e:fnNettingSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range e:SourceVersion .
+
+e:fnLayerChannel a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLayer ; rdfs:range xsd:string ;
+ rdfs:comment "A declared channel such as interbank-credit, funding or collateral; never silently merge channels."@en .
+e:fnLayerAsOf a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLayer ; rdfs:range xsd:date .
+e:fnEstimateAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:decimal .
+e:fnEstimateUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:string .
+e:fnEstimateMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:string .
+e:fnEstimateStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:string ;
+ rdfs:comment "One of observed-reported, model-assumed, reconstructed or disputed; none guarantees truth."@en .
+e:fnEstimateLowerBound a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:decimal .
+e:fnEstimateUpperBound a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkExposureEstimate ; rdfs:range xsd:decimal .
+e:fnTopologyMetric a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkTopologyMeasure ; rdfs:range xsd:string .
+e:fnTopologyValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkTopologyMeasure ; rdfs:range xsd:decimal .
+e:fnTopologyConvention a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkTopologyMeasure ; rdfs:range xsd:string ;
+ rdfs:comment "Specifies direction, weighting, projection, node set and any handling of isolated vertices."@en .
+e:fnNettingSetIdentifier a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:string .
+e:fnNettingGrossAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:decimal .
+e:fnNettingNetAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:decimal .
+e:fnNettingUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:string .
+e:fnNettingAssumptions a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:string .
