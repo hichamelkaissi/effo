@@ -1,4 +1,9 @@
-"""Run regression tests with no silent skip/xfail allowance."""
+"""Execute the complete regression suite in parallel with strict inventory evidence.
+
+The serial collection phase creates an independent manifest.  The parallel
+execution phase must produce exactly the same JUnit test identities, with no
+skips, xfails, missing cases, duplicates, or weakened SHACL constraints.
+"""
 import importlib.metadata as md
 from pathlib import Path
 import subprocess
@@ -8,6 +13,27 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.requirement_audit import read_junit
 from scripts.unified_evidence import check_collection
+
+WORKERS = 2  # Conservative bound for ubuntu-24.04 GitHub-hosted runners.
+
+
+def pytest_collection_command(collection):
+    return [
+        sys.executable, '-m', 'pytest', '--collect-only', '-q',
+        '-p', 'scripts.validation_collection',
+        f'--effo-collection-report={collection}',
+        '--strict-markers', '-o', 'xfail_strict=true',
+    ]
+
+
+def pytest_execution_command(report):
+    return [
+        sys.executable, '-m', 'pytest', '-q',
+        '-n', str(WORKERS), '--dist', 'loadfile',
+        '--strict-markers', '-o', 'xfail_strict=true',
+        '--durations=15', f'--junitxml={report}',
+    ]
+
 
 def main():
     out = ROOT / 'validation-results'
@@ -35,7 +61,21 @@ def main():
                 invalid = True
         if invalid:
             return 1
-    result = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'scripts.validation_collection', f'--effo-collection-report={collection}', '--strict-markers', '-o', 'xfail_strict=true', f'--junitxml={report}'], cwd=ROOT)
+
+    # xdist's controller does not expose a conventional session.items list.
+    # Collect independently with the original strict collection plugin, then
+    # audit every executed case against that inventory after the parallel run.
+    discovery = subprocess.run(
+        pytest_collection_command(collection), cwd=ROOT,
+        capture_output=True, text=True,
+    )
+    if discovery.returncode or not collection.is_file():
+        print('Strict test collection failed:', file=sys.stderr)
+        print(discovery.stdout[-5000:], file=sys.stderr)
+        print(discovery.stderr[-5000:], file=sys.stderr)
+        return 1
+
+    result = subprocess.run(pytest_execution_command(report), cwd=ROOT)
     if report.is_file():
         audit = subprocess.run([sys.executable, '-m', 'scripts.requirement_audit', str(report), '--output', str(trace)], cwd=ROOT)
         if audit.returncode:
@@ -49,10 +89,11 @@ def main():
         print(f'Strict validation failed: {exc}', file=sys.stderr)
         return 1
     if any(status != 'passed' for status in cases.values()):
-        print('Strict validation failed: skip, xfail or failure.')
+        print('Strict validation failed: skip, xfail or failure.', file=sys.stderr)
         return 1
-    print(f'Strict validation passed: {len(cases)} executed test cases.')
+    print(f'Strict validation passed: {len(cases)} executed test cases across {WORKERS} workers.')
     return 0
+
 
 if __name__ == '__main__':
     raise SystemExit(main())
