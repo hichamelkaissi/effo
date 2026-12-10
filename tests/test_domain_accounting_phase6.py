@@ -41,7 +41,7 @@ def test_ontology_terms_documented_and_no_arithmetic_axioms():
 
 def test_opt_in_queries_parse_and_synthetic_positive():
     data = graph(FIX)
-    for file, shape, subject in [(BASE,'AccountingIdentityAssessmentShape',X.identity),
+    for file, shape, subject in [(BASE,'AccountingStatementIdentityAssessmentShape',X.identity),
                                  (BASE,'AccountingStockFlowBridgeShape',X.bridge),
                                  (OPTIONAL,'ExactMonetaryIdentityExampleShape',X.identity),
                                  (OPTIONAL,'ExactCashFlowBridgeExampleShape',X.bridge)]:
@@ -61,13 +61,13 @@ def test_optional_profiles_reject_bad_numbers_without_affecting_generic(change,s
     if change=='wrong-bridge': data.set((X.closing,E.quantityNumber,Literal('86.00',datatype=XSD.decimal)))
     if change=='wrong-currency': data.set((X.closing,E.quantityUnit,E.USD))
     assert any(failures(data,OPTIONAL,shape,subject))
-    generic='AccountingIdentityAssessmentShape' if subject==X.identity else 'AccountingStockFlowBridgeShape'
+    generic='AccountingStatementIdentityAssessmentShape' if subject==X.identity else 'AccountingStockFlowBridgeShape'
     assert not any(failures(data,BASE,generic,subject))
 
 def test_general_profile_rejects_wrong_context():
     data=graph(FIX)
     data.set((X.identity,E.accIdentityPeriod,X.anotherPeriod))
-    assert any(failures(data,BASE,'AccountingIdentityAssessmentShape',X.identity))
+    assert any(failures(data,BASE,'AccountingStatementIdentityAssessmentShape',X.identity))
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pySHACL required')
 def test_pyshacl_positive_and_negative():

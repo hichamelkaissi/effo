@@ -2,7 +2,7 @@
 
 ## Scope
 
-This module adds `AccountingIdentityAssessment`, `AccountingIdentityTerm`, and
+This module adds `AccountingStatementIdentityAssessment`, `AccountingIdentityTerm`, and
 `AccountingStockFlowBridge`, three **information-record classes** that reuse the
 Phase 1-5 vocabulary. They are not physical transactions, universal accounting
 truths, an IFRS-compliance engine or a completed financial report. No existing
