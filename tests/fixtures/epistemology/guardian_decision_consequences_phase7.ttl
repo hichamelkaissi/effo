@@ -1,0 +1,89 @@
+# Entirely synthetic illustration: no real-world institution or loan is identified.
+# Loaded together with Phase 5 and Phase 6 fixtures; dates are fixed and explicit.
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix x: <urn:effo:guardian-review-phase5-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:lendingBank a e:EconomicAgent .
+x:ratingAssertion a e:AssertionRecord ;
+    e:assertsContent x:ratingClaim ; e:hasProvenance x:ratingProvenance .
+x:ratingProvenance a e:ProvenanceRecord ; e:sourceVersion x:ratingPublication .
+x:ratingReliance a e:GuardianRelianceRecord ;
+    e:guardianReliantAgent x:lendingBank ;
+    e:guardianReliedProposition x:ratingClaim ;
+    e:guardianReliedAssertion x:ratingAssertion ;
+    e:guardianRelianceDescription "The bank used the published rating when deciding to increase its exposure; neither the rating nor the description proves prudence."^^xsd:string .
+
+x:loanInvestmentSituation a e:DecisionSituation ; e:decisionMaker x:lendingBank .
+x:purchaseAlternative a e:DecisionAlternative .
+x:transactionRecord a e:SourceVersion .
+x:observedPurchase a e:ObservedChoiceRecord ;
+    e:choiceSituation x:loanInvestmentSituation ;
+    e:selectedAlternative x:purchaseAlternative ;
+    e:choiceSource x:transactionRecord .
+
+x:portfolio a e:Entity .
+x:portfolioObservation a e:RealisedOutcomeRecord ;
+    e:outcomeSubject x:portfolio ; e:outcomeSource x:independentAudit ;
+    e:outcomeRateFraction "0.035"^^xsd:decimal .
+
+x:associationClaim a e:Proposition .
+x:proposedCausalClaim a e:Proposition .
+x:competingCausalClaim a e:Proposition .
+x:associationRecord a e:AssociationMechanismRecord ;
+    e:mechanismClaim x:associationClaim ;
+    e:mechanismAttribution x:independentAudit ;
+    e:mechanismEvidence x:auditedEvidence .
+x:proposedCausalMechanism a e:CausalMechanismHypothesis ;
+    e:mechanismClaim x:proposedCausalClaim ;
+    e:mechanismAttribution x:independentAudit ;
+    e:mechanismEvidence x:auditedEvidence .
+x:competingCausalMechanism a e:CausalMechanismHypothesis ;
+    e:mechanismClaim x:competingCausalClaim ;
+    e:mechanismAttribution x:independentStressTest ;
+    e:mechanismEvidence x:stressEvidence .
+
+# The outcome is an observation record, not a caused-by relationship.
+# This candidate hypothesis does not convert the rating or agency authority
+# into ground truth, nor resolve unreported confounding or shared sources.
+x:causalCase a c:DecisionConsequenceReview ;
+    c:relianceRecord x:ratingReliance ; c:observedChoice x:observedPurchase ;
+    c:observedOutcome x:portfolioObservation ;
+    c:accountabilityRecord x:completedReassessment ;
+    c:reviewedProposition x:systemResilienceClaim ;
+    c:reviewSource x:independentAudit ; c:reviewMethod x:reviewProcedure ;
+    c:decisionRecordedOn "2026-11-01"^^xsd:date ;
+    c:outcomeRecordedOn "2026-12-07"^^xsd:date ;
+    c:asOf "2026-12-10"^^xsd:date ;
+    c:reviewRationale "An earlier rating influenced the bank, and later outcomes were recorded, but their causal connection is a hypothesis with competing explanations."^^xsd:string ;
+    c:assessmentStatus "causal-hypothesis-under-review"^^xsd:string ;
+    c:causalHypothesis x:proposedCausalMechanism ;
+    c:competingHypothesis x:competingCausalMechanism .
+
+x:associationCase a c:DecisionConsequenceReview ;
+    c:relianceRecord x:ratingReliance ; c:observedChoice x:observedPurchase ;
+    c:observedOutcome x:portfolioObservation ;
+    c:accountabilityRecord x:incompleteReassessment ;
+    c:reviewedProposition x:systemResilienceClaim ;
+    c:reviewSource x:independentAudit ; c:reviewMethod x:reviewProcedure ;
+    c:decisionRecordedOn "2026-11-01"^^xsd:date ;
+    c:outcomeRecordedOn "2026-12-07"^^xsd:date ;
+    c:asOf "2026-12-10"^^xsd:date ;
+    c:reviewRationale "An association is reported while Phase 6 objections remain open."^^xsd:string ;
+    c:assessmentStatus "reported-association"^^xsd:string ;
+    c:associationRecord x:associationRecord .
+
+x:unassessedCase a c:DecisionConsequenceReview ;
+    c:relianceRecord x:ratingReliance ; c:observedChoice x:observedPurchase ;
+    c:observedOutcome x:portfolioObservation ;
+    c:accountabilityRecord x:incompleteReassessment ;
+    c:reviewedProposition x:systemResilienceClaim ;
+    c:reviewSource x:independentAudit ; c:reviewMethod x:reviewProcedure ;
+    c:decisionRecordedOn "2026-11-01"^^xsd:date ;
+    c:outcomeRecordedOn "2026-12-07"^^xsd:date ;
+    c:asOf "2026-12-10"^^xsd:date ;
+    c:reviewRationale "Only an attributed reliance and an independently sourced outcome are recorded; no association or causal explanation is asserted."^^xsd:string ;
+    c:assessmentStatus "not-assessed"^^xsd:string .
