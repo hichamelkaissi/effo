@@ -5,7 +5,8 @@ An inventory entry is not independent evidence of licence or semantic approval.
 from hashlib import sha256
 from pathlib import Path
 from rdflib import RDF, OWL
-from scripts.validate_expressions import parse, iri
+from scripts.rdf_graph_cache import parse_turtle
+from scripts.validate_expressions import iri
 
 
 def foundation_paths(root):
@@ -23,7 +24,7 @@ def ontology_inventory(root, *, paths=None):
     root = Path(root)
     entries = {}
     for path in sorted((root / 'ontology').rglob('*.ttl') if paths is None else paths):
-        g = parse(path)
+        g = parse_turtle(path)
         ids = list(g.subjects(RDF.type, OWL.Ontology))
         if len(ids) != 1 or not iri(ids[0]) or str(ids[0]) in entries:
             raise ValueError(f'Invalid or duplicate ontology identifier: {path}')

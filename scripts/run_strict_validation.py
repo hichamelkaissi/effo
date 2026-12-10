@@ -45,6 +45,11 @@ def main():
     collection = out / 'collection.json'
     collection.unlink(missing_ok=True)
     pinned = dict(line.split('==') for line in (ROOT / 'requirements-dev.txt').read_text().splitlines() if line.strip())
+    ci_dependencies = (ROOT / 'requirements-ci.txt').read_text(encoding='utf-8').splitlines()
+    if ci_dependencies != ['-r requirements-dev.txt', 'pytest-xdist==3.8.0']:
+        print('Unexpected CI-only validation dependency contract', file=sys.stderr)
+        return 1
+    pinned['pytest-xdist'] = '3.8.0'
     with (out / 'environment.txt').open('w', encoding='utf-8') as f:
         f.write(sys.version + '\n')
         invalid = False
