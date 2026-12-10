@@ -1,0 +1,31 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The base profile checks supplied records, not compliance with a particular accounting standard.
+e:AccountingJournalEntryShape a sh:NodeShape ; sh:targetClass e:AccountingJournalEntry ;
+  sh:property [ sh:path e:accEntryFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+  sh:property [ sh:path e:accEntrySource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:accEntryPosting ; sh:minCount 1 ; sh:class e:AccountingPosting ] ;
+  sh:property [ sh:path e:accEntryPeriod ; sh:class e:TemporalContext ] .
+
+e:AccountingPostingShape a sh:NodeShape ; sh:targetClass e:AccountingPosting ;
+  sh:property [ sh:path e:accPostingAccount ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingLedgerAccount ] ;
+  sh:property [ sh:path e:accPostingAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+  sh:property [ sh:path e:accPostingDirection ; sh:datatype xsd:string ] .
+
+e:AccountingLedgerAccountShape a sh:NodeShape ; sh:targetClass e:AccountingLedgerAccount ;
+  sh:property [ sh:path e:accAccountLedger ; sh:class e:AccountingLedger ] ;
+  sh:property [ sh:path e:accAccountIdentifier ; sh:datatype xsd:string ] .
+
+e:AccountingStatementShape a sh:NodeShape ; sh:targetClass e:AccountingFinancialStatement ;
+  sh:property [ sh:path e:accStatementFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+  sh:property [ sh:path e:accStatementPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+  sh:property [ sh:path e:accStatementSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:accStatementLine ; sh:minCount 1 ; sh:class e:AccountingStatementLine ] .
+
+e:AccountingStatementLineShape a sh:NodeShape ; sh:targetClass e:AccountingStatementLine ;
+  sh:property [ sh:path e:accLineCaption ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:accLineMeasurement ; sh:class e:MonetaryMeasurement ] ;
+  sh:property [ sh:path e:accLineRecognition ; sh:class e:AccountingRecognitionRecord ] ;
+  sh:property [ sh:path e:accLineAccount ; sh:class e:AccountingLedgerAccount ] .

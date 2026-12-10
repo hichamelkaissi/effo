@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:accounting-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# An entirely synthetic example: these are accounting records, not factual claims about a real company.
+a:framework a e:AccountingFramework .
+a:ledger a e:AccountingLedger .
+a:cashAccount a e:AccountingLedgerAccount ; e:accAccountLedger a:ledger ; e:accAccountIdentifier "custom.cash"^^xsd:string .
+a:incomeAccount a e:AccountingLedgerAccount ; e:accAccountLedger a:ledger ; e:accAccountIdentifier "new-research-income-category"^^xsd:string .
+a:period a e:TemporalContext ; e:qualificationState e:Unknown .
+a:source a e:SourceVersion ; e:sourceIdentifier "synthetic-accounting-example-v1"^^xsd:string .
+a:quantity a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.00"^^xsd:decimal .
+a:measurementContext a e:Context .
+a:basis a e:MeasurementBasis .
+a:measuredSubject a e:Entity .
+a:amount a e:MonetaryMeasurement ; e:measurementSubject a:measuredSubject ; e:measurementContext a:measurementContext ; e:measurementBasis a:basis ; e:measurementTime a:period ; e:measurementAmount a:quantity .
+a:postingA a e:AccountingPosting ; e:accPostingAccount a:cashAccount ; e:accPostingAmount a:quantity ; e:accPostingDirection "debit"^^xsd:string .
+a:postingB a e:AccountingPosting ; e:accPostingAccount a:incomeAccount ; e:accPostingAmount a:quantity ; e:accPostingDirection "credit"^^xsd:string .
+a:entry a e:AccountingJournalEntry ; e:accEntryFramework a:framework ; e:accEntrySource a:source ; e:accEntryPeriod a:period ; e:accEntryPosting a:postingA,a:postingB .
+a:line a e:AccountingStatementLine ; e:accLineCaption "Unclassified presentation line under framework"^^xsd:string ; e:accLineMeasurement a:amount .
+a:statement a e:AccountingFinancialStatement ; e:accStatementFramework a:framework ; e:accStatementPeriod a:period ; e:accStatementSource a:source ; e:accStatementLine a:line .

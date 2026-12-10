@@ -6,7 +6,8 @@ plain-literal versus xsd:string mismatch even in offline environments.
 import json
 from rdflib import Graph, SH, RDF, XSD, Literal
 from rdflib.collection import Collection
-from scripts.check_diamond_olg_profile import check
+from scripts.check_accounting_ledger_profile import check
+from scripts.check_diamond_olg_profile import check as historical_diamond_check
 from tests.test_epistemic_model_adoption_contract import positive_transfer, E
 from tests.test_epistemic_guardian import fixture as guardian_fixture, X
 from pathlib import Path
@@ -56,6 +57,7 @@ def test_current_transfer_rule_matches_typed_status_and_rejects_withdrawn_warran
   assert list(g.query(query,initBindings={'this':transfer})),kind
 
 def test_owl_evidence_contract_matches_current_locked_closure():
+ assert historical_diamond_check()[0] == 38
  count,_=check()
  contract=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
  expected=contract['expected_pass_entries']
