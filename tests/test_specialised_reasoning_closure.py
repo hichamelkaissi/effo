@@ -1,7 +1,7 @@
-"""Preserve historical specialised reasoning while validating separate consumer roots.
+"""Preserve historical reasoning while validating independently scoped consumer roots.
 
-The historical 55-document closure must remain exact. A new, import-only
-accounting and financial-network distributions are two independent opt-in roots.
+The historical 55-document closure stays exact. Accounting, contractual financial
+networks, mechanical clearing and strategic repayment remain separate opt-in roots.
 """
 from pathlib import Path
 from rdflib import Graph, RDF, OWL, URIRef
@@ -13,6 +13,7 @@ NETWORK = 'https://w3id.org/effo/ontology/profiles/effo-financial-networks'
 NETWORK_DOMAIN = 'https://w3id.org/effo/ontology/domains/financial-network-foundations'
 TOPOLOGY = 'https://w3id.org/effo/ontology/domains/financial-network-topology'
 CLEARING = 'https://w3id.org/effo/ontology/domains/financial-network-clearing'
+STRATEGIC = 'https://w3id.org/effo/ontology/domains/financial-network-strategic-repayment'
 PREFIX = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase'
 EXPECTED = {5:48, 6:50, 7:52, 8:54, 9:55}
 
@@ -61,15 +62,15 @@ def closure(root, edges):
 def test_complete_local_owl_import_closure():
     modules, edges = inventory()
     phase, root = current_accounting_root(modules)
-    assert len(modules) == EXPECTED[phase] + 5
+    assert len(modules) == EXPECTED[phase] + 6
     assert ACCOUNTING in modules
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, CLEARING}, ('Unexpected roots', heads)
+    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC}, ('Unexpected roots', heads)
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
-    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING}
+    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC}
     accounting = closure(ACCOUNTING, edges)
     assert len(accounting) == 23
     network = closure(NETWORK, edges)
@@ -81,7 +82,10 @@ def test_complete_local_owl_import_closure():
     clearing = closure(CLEARING, edges)
     assert len(clearing) == 14
     assert clearing == topology | {CLEARING}
-    assert historic | accounting | network | topology | clearing == set(modules)
+    strategic = closure(STRATEGIC, edges)
+    assert len(strategic) == 15
+    assert strategic == clearing | {STRATEGIC}
+    assert historic | accounting | network | topology | clearing | strategic == set(modules)
     assert closure(NETWORK_DOMAIN, edges) == network - {NETWORK}
     assert accounting - historic == {ACCOUNTING}
     assert not any('/macroeconomics' in iri or '/microeconomics' in iri or
@@ -118,7 +122,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     modules, edges = inventory()
     _, root = current_accounting_root(modules)
     historical = closure(root, edges)
-    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING}
+    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC}
     union = Graph()
     for iri in historical:
         union.parse(modules[iri], format='turtle')
@@ -140,15 +144,17 @@ def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
     assert 'new OWL2DLProfile().checkOntology(networkCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(topologyCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(clearingCombined)' in source
+    assert 'new OWL2DLProfile().checkOntology(strategicCombined)' in source
     assert 'require(violations.isInProfile() && accountingViolations.isInProfile() &&' in source
     assert 'networkViolations.isInProfile() && topologyViolations.isInProfile() &&' in source
-    assert 'clearingViolations.isInProfile()' in source
+    assert 'clearingViolations.isInProfile() && strategicViolations.isInProfile()' in source
     assert '"S2: specialised OWL 2 DL profile"' in source
     assert 'reasoner.isConsistent()' in source
     assert 'accountingReasoner.isConsistent()' in source
     assert 'networkReasoner.isConsistent()' in source
     assert 'topologyReasoner.isConsistent()' in source
     assert 'clearingReasoner.isConsistent()' in source
+    assert 'strategicReasoner.isConsistent()' in source
     assert 'getUnsatisfiableClasses()' in source
 
 

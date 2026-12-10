@@ -236,8 +236,18 @@ def test_release_manifest_source_bytes_and_historical_imports():
     assert lock['base_commit']=='45a78e9329d0025841d9a78b3f1f1e2fdb500b7c'
     assert lock['opt_in'] and not lock['release_certified']
     assert lock['historical_ontologies_modified'] is False
+    original_phase4_sources = {
+        'tests/test_specialised_reasoning_closure.py',
+        'tests/test_domain_financial_network_clearing_phase4.py',
+        'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java',
+    }
     for path,digest in lock['new_sources_sha256'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==digest,path
+        # The Phase 4 accepted source-byte contract is *not* rewritten when
+        # Phase 5 extends the live Java and Python validator. Instead, verify
+        # archived immutable Phase 4 source copies against the original lock.
+        source = (ROOT / 'docs/validation/archive/financial-networks-phase4' / path
+                  if path in original_phase4_sources else ROOT / path)
+        assert sha256(source.read_bytes()).hexdigest() == digest, path
     assert lock['expected_total_owl_files']==60
     assert lock['clearing_closure_documents']==14
     assert lock['historical_closure_documents']==55

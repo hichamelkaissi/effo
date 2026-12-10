@@ -1,0 +1,329 @@
+# Entirely fictional teaching/competency fixture, not an empirical knowledge graph.
+@prefix e: <https://w3id.org/effo/> .
+@prefix s: <urn:effo:strategic-repayment:phase5:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+s:fragility a e:FinancialNetworkLatentFragilityAssessment ;
+    e:fnSRFragilityFullCandidate s:full ;
+    e:fnSRFragilityGammaZero -0.6 ;
+    e:fnSRFragilityLimitations "Synthetic 2-active-debtor ring with pure creditor and model-local h, nu; no observed institutional liquidity or realised freeze."^^xsd:string ;
+    e:fnSRFragilityModel s:model ;
+    e:fnSRFragilitySource s:paper ;
+    e:fnSRFragilityStatus "conditional-coexistence-claimed"^^xsd:string ;
+    e:fnSRFragilityZeroCandidate s:zero .
+
+s:review a e:FinancialNetworkStrategicComputationReview ;
+    e:fnSRReviewCandidate s:full ;
+    e:fnSRReviewLimitations "Checks consistency under constructed inputs; does not certify a real equilibrium, source or actual payment."^^xsd:string ;
+    e:fnSRReviewMethod "synthetic exact rational arithmetic"^^xsd:string ;
+    e:fnSRReviewSource s:paper ;
+    e:fnSRReviewStatus "numerically-checked"^^xsd:string .
+
+s:assumption_0 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "complete-information"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_1 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "simultaneous-early-choice"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_2 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "scale-family-finite-mean"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_3 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "proportional-liabilities"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_4 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "interim-reserve-before-final-settlement"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_5 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "separately-pledged-late-interest"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:assumption_6 a e:FinancialNetworkStrategicAssumption ;
+    e:fnSRAssumptionKind "nonrecycling-terminal-principal"^^xsd:string ;
+    e:fnSRAssumptionScope "Conditional theorem setup, not institutional fact."^^xsd:string ;
+    e:fnSRAssumptionSource s:paper .
+
+s:claim_ab a e:DirectedClaim ;
+    e:claimCounterparty s:a ;
+    e:correspondingObligation s:obligation_ab ;
+    e:rightHolder s:b .
+
+s:claim_ac a e:DirectedClaim ;
+    e:claimCounterparty s:a ;
+    e:correspondingObligation s:obligation_ac ;
+    e:rightHolder s:c .
+
+s:claim_ba a e:DirectedClaim ;
+    e:claimCounterparty s:b ;
+    e:correspondingObligation s:obligation_ba ;
+    e:rightHolder s:a .
+
+s:claim_bc a e:DirectedClaim ;
+    e:claimCounterparty s:b ;
+    e:correspondingObligation s:obligation_bc ;
+    e:rightHolder s:c .
+
+s:decision_full_a a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:a ;
+    e:fnSRDecisionAvailable 11.0 ;
+    e:fnSRDecisionCandidate s:full ;
+    e:fnSRDecisionEarlyPayment 10.0 ;
+    e:fnSRDecisionFeasibleMaximum 10.0 ;
+    e:fnSRDecisionFraction 1.0 ;
+    e:fnSRDecisionIncoming 8.0 ;
+    e:fnSRDecisionParameters s:param_a ;
+    e:fnSRDecisionRetainedCash 1.0 ;
+    e:fnSRDecisionTargetReserve 1.0 ;
+    e:fnSRDecisionWithholding 0.0 .
+
+s:decision_full_b a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:b ;
+    e:fnSRDecisionAvailable 11.0 ;
+    e:fnSRDecisionCandidate s:full ;
+    e:fnSRDecisionEarlyPayment 10.0 ;
+    e:fnSRDecisionFeasibleMaximum 10.0 ;
+    e:fnSRDecisionFraction 1.0 ;
+    e:fnSRDecisionIncoming 8.0 ;
+    e:fnSRDecisionParameters s:param_b ;
+    e:fnSRDecisionRetainedCash 1.0 ;
+    e:fnSRDecisionTargetReserve 1.0 ;
+    e:fnSRDecisionWithholding 0.0 .
+
+s:decision_partial_a a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:a ;
+    e:fnSRDecisionAvailable 7.0 ;
+    e:fnSRDecisionCandidate s:partial ;
+    e:fnSRDecisionEarlyPayment 5.0 ;
+    e:fnSRDecisionFeasibleMaximum 7.0 ;
+    e:fnSRDecisionFraction 0.5 ;
+    e:fnSRDecisionIncoming 4.0 ;
+    e:fnSRDecisionParameters s:param_a ;
+    e:fnSRDecisionRetainedCash 2.0 ;
+    e:fnSRDecisionTargetReserve 5.0 ;
+    e:fnSRDecisionWithholding 2.0 .
+
+s:decision_partial_b a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:b ;
+    e:fnSRDecisionAvailable 7.0 ;
+    e:fnSRDecisionCandidate s:partial ;
+    e:fnSRDecisionEarlyPayment 5.0 ;
+    e:fnSRDecisionFeasibleMaximum 7.0 ;
+    e:fnSRDecisionFraction 0.5 ;
+    e:fnSRDecisionIncoming 4.0 ;
+    e:fnSRDecisionParameters s:param_b ;
+    e:fnSRDecisionRetainedCash 2.0 ;
+    e:fnSRDecisionTargetReserve 5.0 ;
+    e:fnSRDecisionWithholding 2.0 .
+
+s:decision_zero_a a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:a ;
+    e:fnSRDecisionAvailable 3.0 ;
+    e:fnSRDecisionCandidate s:zero ;
+    e:fnSRDecisionEarlyPayment 0.0 ;
+    e:fnSRDecisionFeasibleMaximum 3.0 ;
+    e:fnSRDecisionFraction 0.0 ;
+    e:fnSRDecisionIncoming 0.0 ;
+    e:fnSRDecisionParameters s:param_a ;
+    e:fnSRDecisionRetainedCash 3.0 ;
+    e:fnSRDecisionTargetReserve 9.0 ;
+    e:fnSRDecisionWithholding 3.0 .
+
+s:decision_zero_b a e:FinancialNetworkStrategicNodeDecision ;
+    e:fnSRDecisionAgent s:b ;
+    e:fnSRDecisionAvailable 3.0 ;
+    e:fnSRDecisionCandidate s:zero ;
+    e:fnSRDecisionEarlyPayment 0.0 ;
+    e:fnSRDecisionFeasibleMaximum 3.0 ;
+    e:fnSRDecisionFraction 0.0 ;
+    e:fnSRDecisionIncoming 0.0 ;
+    e:fnSRDecisionParameters s:param_b ;
+    e:fnSRDecisionRetainedCash 3.0 ;
+    e:fnSRDecisionTargetReserve 9.0 ;
+    e:fnSRDecisionWithholding 3.0 .
+
+s:entry_ab a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryClaim s:claim_ab ;
+    e:fnEntryCreditor s:b ;
+    e:fnEntryCurrency "GBP-millions"^^xsd:string ;
+    e:fnEntryDebtor s:a ;
+    e:fnEntryNominalAmount 8.0 ;
+    e:fnEntryObligation s:obligation_ab ;
+    e:fnEntryScheduledFlow s:flow_ab ;
+    e:fnEntrySource s:paper ;
+    e:fnEntryStatus "model-assumed"^^xsd:string ;
+    e:fnEntryWindow s:window .
+
+s:entry_ac a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryClaim s:claim_ac ;
+    e:fnEntryCreditor s:c ;
+    e:fnEntryCurrency "GBP-millions"^^xsd:string ;
+    e:fnEntryDebtor s:a ;
+    e:fnEntryNominalAmount 2.0 ;
+    e:fnEntryObligation s:obligation_ac ;
+    e:fnEntryScheduledFlow s:flow_ac ;
+    e:fnEntrySource s:paper ;
+    e:fnEntryStatus "model-assumed"^^xsd:string ;
+    e:fnEntryWindow s:window .
+
+s:entry_ba a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryClaim s:claim_ba ;
+    e:fnEntryCreditor s:a ;
+    e:fnEntryCurrency "GBP-millions"^^xsd:string ;
+    e:fnEntryDebtor s:b ;
+    e:fnEntryNominalAmount 8.0 ;
+    e:fnEntryObligation s:obligation_ba ;
+    e:fnEntryScheduledFlow s:flow_ba ;
+    e:fnEntrySource s:paper ;
+    e:fnEntryStatus "model-assumed"^^xsd:string ;
+    e:fnEntryWindow s:window .
+
+s:entry_bc a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryClaim s:claim_bc ;
+    e:fnEntryCreditor s:c ;
+    e:fnEntryCurrency "GBP-millions"^^xsd:string ;
+    e:fnEntryDebtor s:b ;
+    e:fnEntryNominalAmount 2.0 ;
+    e:fnEntryObligation s:obligation_bc ;
+    e:fnEntryScheduledFlow s:flow_bc ;
+    e:fnEntrySource s:paper ;
+    e:fnEntryStatus "model-assumed"^^xsd:string ;
+    e:fnEntryWindow s:window .
+
+s:flow_ab a e:ScheduledCashFlow ;
+    e:cashFlowPayee s:b ;
+    e:cashFlowPayer s:a .
+
+s:flow_ac a e:ScheduledCashFlow ;
+    e:cashFlowPayee s:c ;
+    e:cashFlowPayer s:a .
+
+s:flow_ba a e:ScheduledCashFlow ;
+    e:cashFlowPayee s:a ;
+    e:cashFlowPayer s:b .
+
+s:flow_bc a e:ScheduledCashFlow ;
+    e:cashFlowPayee s:c ;
+    e:cashFlowPayer s:b .
+
+s:snapshot a e:FinancialNetworkSnapshot ;
+    e:fnSnapshotAsOf "2026-12-10"^^xsd:date ;
+    e:fnSnapshotEntry s:entry_ab,
+        s:entry_ac,
+        s:entry_ba,
+        s:entry_bc ;
+    e:fnSnapshotLimitations "Constructed directed three-bank model: bilateral exposures and payments are fictitious."^^xsd:string ;
+    e:fnSnapshotMember s:a,
+        s:b,
+        s:c ;
+    e:fnSnapshotModel s:model ;
+    e:fnSnapshotSource s:paper ;
+    e:fnSnapshotUnit "GBP-millions"^^xsd:string .
+
+s:obligation_ab a e:FinancialDebtObligation ;
+    e:obligor s:a .
+
+s:obligation_ac a e:FinancialDebtObligation ;
+    e:obligor s:a .
+
+s:obligation_ba a e:FinancialDebtObligation ;
+    e:obligor s:b .
+
+s:obligation_bc a e:FinancialDebtObligation ;
+    e:obligor s:b .
+
+s:partial a e:FinancialNetworkStrategicCandidate ;
+    e:fnSRCandidateDecision s:decision_partial_a,
+        s:decision_partial_b ;
+    e:fnSRCandidateModel s:model ;
+    e:fnSRCandidateSelection "unselected"^^xsd:string ;
+    e:fnSRCandidateSource s:paper ;
+    e:fnSRCandidateStatus "hypothetical-feasible"^^xsd:string .
+
+s:zero a e:FinancialNetworkStrategicCandidate ;
+    e:fnSRCandidateDecision s:decision_zero_a,
+        s:decision_zero_b ;
+    e:fnSRCandidateModel s:model ;
+    e:fnSRCandidateSelection "zero-profile"^^xsd:string ;
+    e:fnSRCandidateSource s:paper ;
+    e:fnSRCandidateStatus "assessed-model-best-response"^^xsd:string .
+
+s:full a e:FinancialNetworkStrategicCandidate ;
+    e:fnSRCandidateDecision s:decision_full_a,
+        s:decision_full_b ;
+    e:fnSRCandidateModel s:model ;
+    e:fnSRCandidateSelection "full-profile"^^xsd:string ;
+    e:fnSRCandidateSource s:paper ;
+    e:fnSRCandidateStatus "assessed-model-best-response"^^xsd:string .
+
+s:param_a a e:FinancialNetworkStrategicBankParameters ;
+    e:fnSRParamAgent s:a ;
+    e:fnSRParamBaselineReserve 1.0 ;
+    e:fnSRParamChi 27.0 ;
+    e:fnSRParamConfidenceResponse 1.0 ;
+    e:fnSRParamCriticalQuantile 1.0 ;
+    e:fnSRParamDelta 8.0 ;
+    e:fnSRParamIncomingClaims 8.0 ;
+    e:fnSRParamOmega 1.0 ;
+    e:fnSRParamOutgoingTotal 10.0 ;
+    e:fnSRParamOutsideCash 3.0 ;
+    e:fnSRParamPsi 1.0 ;
+    e:fnSRParamShockLaw "lomax-shape3-scale2"^^xsd:string ;
+    e:fnSRParamSource s:paper .
+
+s:param_b a e:FinancialNetworkStrategicBankParameters ;
+    e:fnSRParamAgent s:b ;
+    e:fnSRParamBaselineReserve 1.0 ;
+    e:fnSRParamChi 27.0 ;
+    e:fnSRParamConfidenceResponse 1.0 ;
+    e:fnSRParamCriticalQuantile 1.0 ;
+    e:fnSRParamDelta 8.0 ;
+    e:fnSRParamIncomingClaims 8.0 ;
+    e:fnSRParamOmega 1.0 ;
+    e:fnSRParamOutgoingTotal 10.0 ;
+    e:fnSRParamOutsideCash 3.0 ;
+    e:fnSRParamPsi 1.0 ;
+    e:fnSRParamShockLaw "lomax-shape3-scale2"^^xsd:string ;
+    e:fnSRParamSource s:paper .
+
+s:model a e:FinancialNetworkStrategicRepaymentModel ;
+    e:fnSRModelAssumption s:assumption_0,
+        s:assumption_1,
+        s:assumption_2,
+        s:assumption_3,
+        s:assumption_4,
+        s:assumption_5,
+        s:assumption_6 ;
+    e:fnSRModelLimitations "Theoretical Assumption 2; no observed exposures, empirical calibration, implemented settlement or independent equilibrium proof."^^xsd:string ;
+    e:fnSRModelMechanism "scale-affine-precautionary-repayment"^^xsd:string ;
+    e:fnSRModelParameters s:param_a,
+        s:param_b ;
+    e:fnSRModelSnapshot s:snapshot ;
+    e:fnSRModelSource s:paper ;
+    e:fnSRModelUnit "GBP-millions"^^xsd:string ;
+    e:fnSRModelWindow s:window .
+
+s:window a e:FinancialNetworkSettlementWindow ;
+    e:fnWindowEarlyCutoff "2026-12-10T10:00:00+00:00"^^xsd:dateTime ;
+    e:fnWindowFinalCutoff "2026-12-11T10:00:00+00:00"^^xsd:dateTime ;
+    e:fnWindowOpen "2026-12-10T08:00:00+00:00"^^xsd:dateTime ;
+    e:fnWindowSource s:paper .
+
+s:c a e:EconomicAgent .
+
+s:a a e:EconomicAgent .
+
+s:b a e:EconomicAgent .
+
+s:paper a e:SourceVersion .
+
