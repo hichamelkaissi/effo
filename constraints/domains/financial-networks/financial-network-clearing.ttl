@@ -25,8 +25,8 @@ SELECT $this WHERE { $this e:fnENModelSnapshot ?s ; e:fnENModelUnit ?u ; e:fnENM
  FILTER(?w != ?ew || ?u != ?eu) }""" ] ;
  sh:sparql [ sh:message "EN model must explicitly declare each of its four required assumptions." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { VALUES ?required { "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" }
- FILTER NOT EXISTS { $this e:fnENModelAssumption ?a . ?a e:fnENAssumptionKind ?required . } }""" ] .
+SELECT $this WHERE { $this e:fnENModelAssumption ?a . ?a e:fnENAssumptionKind ?kind . }
+ GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 4)""" ] .
 
 s:ENAssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENAssumption ;
  sh:property [ sh:path e:fnENAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" ) ] ;
