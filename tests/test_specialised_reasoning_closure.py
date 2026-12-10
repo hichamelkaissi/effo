@@ -12,6 +12,7 @@ ACCOUNTING = 'https://w3id.org/effo/ontology/profiles/effo-accounting'
 NETWORK = 'https://w3id.org/effo/ontology/profiles/effo-financial-networks'
 NETWORK_DOMAIN = 'https://w3id.org/effo/ontology/domains/financial-network-foundations'
 TOPOLOGY = 'https://w3id.org/effo/ontology/domains/financial-network-topology'
+CLEARING = 'https://w3id.org/effo/ontology/domains/financial-network-clearing'
 PREFIX = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase'
 EXPECTED = {5:48, 6:50, 7:52, 8:54, 9:55}
 
@@ -60,15 +61,15 @@ def closure(root, edges):
 def test_complete_local_owl_import_closure():
     modules, edges = inventory()
     phase, root = current_accounting_root(modules)
-    assert len(modules) == EXPECTED[phase] + 4
+    assert len(modules) == EXPECTED[phase] + 5
     assert ACCOUNTING in modules
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, TOPOLOGY}, ('Unexpected roots', heads)
+    assert heads == {root, ACCOUNTING, NETWORK, CLEARING}, ('Unexpected roots', heads)
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
-    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY}
+    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING}
     accounting = closure(ACCOUNTING, edges)
     assert len(accounting) == 23
     network = closure(NETWORK, edges)
@@ -77,7 +78,10 @@ def test_complete_local_owl_import_closure():
     topology = closure(TOPOLOGY, edges)
     assert len(topology) == 13
     assert topology == (network - {NETWORK}) | {TOPOLOGY}
-    assert historic | accounting | network | topology == set(modules)
+    clearing = closure(CLEARING, edges)
+    assert len(clearing) == 14
+    assert clearing == topology | {CLEARING}
+    assert historic | accounting | network | topology | clearing == set(modules)
     assert closure(NETWORK_DOMAIN, edges) == network - {NETWORK}
     assert accounting - historic == {ACCOUNTING}
     assert not any('/macroeconomics' in iri or '/microeconomics' in iri or
@@ -114,7 +118,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     modules, edges = inventory()
     _, root = current_accounting_root(modules)
     historical = closure(root, edges)
-    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY}
+    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING}
     union = Graph()
     for iri in historical:
         union.parse(modules[iri], format='turtle')
@@ -135,13 +139,16 @@ def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
     assert 'new OWL2DLProfile().checkOntology(accountingCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(networkCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(topologyCombined)' in source
+    assert 'new OWL2DLProfile().checkOntology(clearingCombined)' in source
     assert 'require(violations.isInProfile() && accountingViolations.isInProfile() &&' in source
-    assert 'networkViolations.isInProfile() && topologyViolations.isInProfile()' in source
+    assert 'networkViolations.isInProfile() && topologyViolations.isInProfile() &&' in source
+    assert 'clearingViolations.isInProfile()' in source
     assert '"S2: specialised OWL 2 DL profile"' in source
     assert 'reasoner.isConsistent()' in source
     assert 'accountingReasoner.isConsistent()' in source
     assert 'networkReasoner.isConsistent()' in source
     assert 'topologyReasoner.isConsistent()' in source
+    assert 'clearingReasoner.isConsistent()' in source
     assert 'getUnsatisfiableClasses()' in source
 
 

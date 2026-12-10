@@ -1,0 +1,69 @@
+# Artificial, fully disclosed model input for ontology competency testing.
+# Not a bank dataset, an actual transaction, a verified equilibrium or a default event.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:financial-network-phase1-fixture:> .
+@prefix c: <urn:effo:financial-network-clearing-phase4-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:limitedLiability a e:FinancialNetworkENAssumption ;
+ e:fnENAssumptionKind "limited-liability" ; e:fnENAssumptionScope "Payment bounded by nominal obligations and contemporaneous cash."^^xsd:string ;
+ e:fnENAssumptionSource x:strategicPaper .
+c:proportional a e:FinancialNetworkENAssumption ;
+ e:fnENAssumptionKind "proportional-repayment" ; e:fnENAssumptionScope "Creditors of each debtor receive proportional shares of that debtor's total clearing payment."^^xsd:string ;
+ e:fnENAssumptionSource x:strategicPaper .
+c:nonnegative a e:FinancialNetworkENAssumption ;
+ e:fnENAssumptionKind "nonnegative-external-assets" ; e:fnENAssumptionScope "Classical EN only: external unrestricted cash is non-negative; signed-resource strategic models require a distinct operator."^^xsd:string ;
+ e:fnENAssumptionSource x:strategicPaper .
+c:simultaneous a e:FinancialNetworkENAssumption ;
+ e:fnENAssumptionKind "simultaneous-clearing" ; e:fnENAssumptionScope "A single model time slice solves a simultaneous fixed point; no early-strategic reserve choice."^^xsd:string ;
+ e:fnENAssumptionSource x:strategicPaper .
+
+c:enFullModel a e:FinancialNetworkENModel ;
+ e:fnENModelSnapshot x:canonicalNetworkSnapshot ;
+ e:fnENModelWindow x:networkWindow ;
+ e:fnENModelSource x:strategicPaper ;
+ e:fnENModelUnit "GBP-millions"^^xsd:string ;
+ e:fnENMechanism "eisenberg-noe-proportional" ;
+ e:fnENModelAssumption c:limitedLiability, c:proportional, c:nonnegative, c:simultaneous ;
+ e:fnENModelLimitations "One synthetic two-edge model with cash A=80, B=20, C=0; fixed prices and nominal claims; computation does not establish payment execution, legal validity or a Nash equilibrium."^^xsd:string .
+
+c:fullCandidate a e:FinancialNetworkENCandidate ;
+ e:fnENCandidateModel c:enFullModel ; e:fnENCandidateSource x:strategicPaper ;
+ e:fnENCandidateStatus "computed-model-only" ;
+ e:fnENCandidatePosition c:nodeA, c:nodeB, c:nodeC .
+
+# L_AB=80; L_BC=100. All amounts are hypothetical GBP millions.
+c:nodeA a e:FinancialNetworkENNodePayment ;
+ e:fnENPositionCandidate c:fullCandidate ; e:fnENPositionAgent x:bankA ;
+ e:fnENPositionOutsideCash "80"^^xsd:decimal ;
+ e:fnENPositionOutgoingTotal "80"^^xsd:decimal ;
+ e:fnENPositionIncomingComputed "0"^^xsd:decimal ;
+ e:fnENPositionProposedPayment "80"^^xsd:decimal .
+c:nodeB a e:FinancialNetworkENNodePayment ;
+ e:fnENPositionCandidate c:fullCandidate ; e:fnENPositionAgent x:bankB ;
+ e:fnENPositionOutsideCash "20"^^xsd:decimal ;
+ e:fnENPositionOutgoingTotal "100"^^xsd:decimal ;
+ e:fnENPositionIncomingComputed "80"^^xsd:decimal ;
+ e:fnENPositionProposedPayment "100"^^xsd:decimal .
+c:nodeC a e:FinancialNetworkENNodePayment ;
+ e:fnENPositionCandidate c:fullCandidate ; e:fnENPositionAgent x:bankC ;
+ e:fnENPositionOutsideCash "0"^^xsd:decimal ;
+ e:fnENPositionOutgoingTotal "0"^^xsd:decimal ;
+ e:fnENPositionIncomingComputed "100"^^xsd:decimal ;
+ e:fnENPositionProposedPayment "0"^^xsd:decimal .
+
+c:weightAB a e:FinancialNetworkENRelativeWeight ;
+ e:fnENWeightModel c:enFullModel ; e:fnENWeightEntry x:networkEntryAB ;
+ e:fnENWeightDebtor x:bankA ; e:fnENWeightCreditor x:bankB ;
+ e:fnENWeightValue "1"^^xsd:decimal .
+c:weightBC a e:FinancialNetworkENRelativeWeight ;
+ e:fnENWeightModel c:enFullModel ; e:fnENWeightEntry x:networkEntryBC ;
+ e:fnENWeightDebtor x:bankB ; e:fnENWeightCreditor x:bankC ;
+ e:fnENWeightValue "1"^^xsd:decimal .
+
+c:review a e:FinancialNetworkENComputationReview ;
+ e:fnENReviewCandidate c:fullCandidate ; e:fnENReviewSource x:strategicPaper ;
+ e:fnENReviewMethod "Exact Decimal recomputation from stated synthetic L and e"^^xsd:string ;
+ e:fnENReviewStatus "numerically-consistent-in-model" ;
+ e:fnENReviewTolerance "0"^^xsd:decimal ;
+ e:fnENReviewLimitations "Checks a disclosed model-local candidate only; does not establish uniqueness, empirical truth, payment, default or terminal settlement."^^xsd:string .

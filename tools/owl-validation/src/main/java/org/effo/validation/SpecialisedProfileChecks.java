@@ -34,6 +34,7 @@ public final class SpecialisedProfileChecks {
     private static final String NETWORK = NS + "ontology/profiles/effo-financial-networks";
     private static final String NETWORK_DOMAIN = NS + "ontology/domains/financial-network-foundations";
     private static final String TOPOLOGY = NS + "ontology/domains/financial-network-topology";
+    private static final String CLEARING = NS + "ontology/domains/financial-network-clearing";
     private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
@@ -74,6 +75,7 @@ public final class SpecialisedProfileChecks {
         IRI networkIRI = IRI.create(NETWORK);
         IRI networkDomainIRI = IRI.create(NETWORK_DOMAIN);
         IRI topologyIRI = IRI.create(TOPOLOGY);
+        IRI clearingIRI = IRI.create(CLEARING);
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // S0 continues to describe the *historical specialised chain*;
@@ -81,10 +83,10 @@ public final class SpecialisedProfileChecks {
         Set<IRI> historicalHeads = new HashSet<>(heads);
         historicalHeads.remove(accountingIRI);
         historicalHeads.remove(networkIRI);
-        historicalHeads.remove(topologyIRI);
+        historicalHeads.remove(clearingIRI);
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
-                heads.size() == 4 &&
+                documents.containsKey(clearingIRI) && heads.size() == 4 &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -99,13 +101,16 @@ public final class SpecialisedProfileChecks {
             Path.of(documents.get(networkIRI).toURI()).toFile());
         OWLOntology topology = m.loadOntologyFromOntologyDocument(
             Path.of(documents.get(topologyIRI).toURI()).toFile());
+        OWLOntology clearing = m.loadOntologyFromOntologyDocument(
+            Path.of(documents.get(clearingIRI).toURI()).toFile());
         Set<IRI> historicClosure = importClosure(ontology);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
         historicalDocuments.remove(accountingIRI);
         historicalDocuments.remove(networkIRI);
         historicalDocuments.remove(networkDomainIRI);
         historicalDocuments.remove(topologyIRI);
-        require(documents.size() == 59 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(clearingIRI);
+        require(documents.size() == 60 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -157,6 +162,15 @@ public final class SpecialisedProfileChecks {
             topologyActual.contains(accountingIRI) || topologyActual.contains(historicalIRI)) {
             throw new IllegalStateException("Independent topology import closure violates 13-document scope");
         }
+        // The new clearing root imports exactly the preceding Phase 3 ontology;
+        // previous standalone consumer closures are unchanged, not relocked.
+        Set<IRI> clearingActual = importClosure(clearing);
+        Set<IRI> clearingExpected = new HashSet<>(topologyActual);
+        clearingExpected.add(clearingIRI);
+        if (clearingExpected.size() != 14 || !clearingActual.equals(clearingExpected) ||
+            clearingActual.contains(accountingIRI) || clearingActual.contains(historicalIRI)) {
+            throw new IllegalStateException("Independent clearing import closure violates 14-document scope");
+        }
 
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
@@ -176,16 +190,23 @@ public final class SpecialisedProfileChecks {
         for (OWLOntology item : topology.getImportsClosure()) {
             m.addAxioms(topologyCombined, item.getAxioms());
         }
+        OWLOntology clearingCombined = m.createOntology();
+        for (OWLOntology item : clearing.getImportsClosure()) {
+            m.addAxioms(clearingCombined, item.getAxioms());
+        }
         var violations = new OWL2DLProfile().checkOntology(combined);
         var accountingViolations = new OWL2DLProfile().checkOntology(accountingCombined);
         var networkViolations = new OWL2DLProfile().checkOntology(networkCombined);
         var topologyViolations = new OWL2DLProfile().checkOntology(topologyCombined);
+        var clearingViolations = new OWL2DLProfile().checkOntology(clearingCombined);
         violations.getViolations().forEach(System.out::println);
         accountingViolations.getViolations().forEach(System.out::println);
         networkViolations.getViolations().forEach(System.out::println);
         topologyViolations.getViolations().forEach(System.out::println);
+        clearingViolations.getViolations().forEach(System.out::println);
         require(violations.isInProfile() && accountingViolations.isInProfile() &&
-                networkViolations.isInProfile() && topologyViolations.isInProfile(),
+                networkViolations.isInProfile() && topologyViolations.isInProfile() &&
+                clearingViolations.isInProfile(),
                 "S2: specialised OWL 2 DL profile");
 
         // Both independent roots must be coherent. Neither constitutes an
@@ -220,12 +241,22 @@ public final class SpecialisedProfileChecks {
         } finally {
             topologyReasoner.dispose();
         }
+        OWLReasoner clearingReasoner = new ReasonerFactory().createReasoner(clearing);
+        boolean clearingConsistent;
+        boolean clearingSatisfiable;
+        try {
+            clearingConsistent = clearingReasoner.isConsistent();
+            clearingSatisfiable = clearingConsistent &&
+                clearingReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty();
+        } finally {
+            clearingReasoner.dispose();
+        }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
-            require(accountingConsistent && networkConsistent && topologyConsistent &&
+            require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent &&
                     reasoner.isConsistent(),
                     "S3: specialised ontology consistency");
-            require(accountingSatisfiable && networkSatisfiable && topologySatisfiable &&
+            require(accountingSatisfiable && networkSatisfiable && topologySatisfiable && clearingSatisfiable &&
                     reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
                     "S4: specialised named-class satisfiability");
             OWLDataFactory d = m.getOWLDataFactory();

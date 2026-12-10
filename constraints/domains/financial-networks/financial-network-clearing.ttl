@@ -1,0 +1,111 @@
+# Opt-in SHACL-SPARQL structural controls; strictly non-generative.
+# A conforming graph is not a validated fixed point or economic fact.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix s: <urn:effo:financial-network:phase4:> .
+
+s:ENModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENModel ;
+ sh:property [ sh:path e:fnENModelSnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ] ;
+ sh:property [ sh:path e:fnENModelWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:fnENModelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnENModelAssumption ; sh:minCount 4 ; sh:class e:FinancialNetworkENAssumption ] ;
+ sh:property [ sh:path e:fnENMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "eisenberg-noe-proportional" ) ] ;
+ sh:property [ sh:path e:fnENModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnENModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:sparql [ sh:message "EN model denomination must equal its snapshot unit." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENModelSnapshot ?s ; e:fnENModelUnit ?u .
+ ?s e:fnSnapshotUnit ?other . FILTER(?u != ?other) }""" ] ;
+ sh:sparql [ sh:message "EN model must keep liabilities inside its nominated settlement window and denomination." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENModelSnapshot ?s ; e:fnENModelUnit ?u ; e:fnENModelWindow ?w .
+ ?s e:fnSnapshotEntry ?entry . ?entry e:fnEntryWindow ?ew ; e:fnEntryCurrency ?eu .
+ FILTER(?w != ?ew || ?u != ?eu) }""" ] ;
+ sh:sparql [ sh:message "EN model must explicitly declare each of its four required assumptions." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { VALUES ?required { "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" }
+ FILTER NOT EXISTS { $this e:fnENModelAssumption ?a . ?a e:fnENAssumptionKind ?required . } }""" ] .
+
+s:ENAssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENAssumption ;
+ sh:property [ sh:path e:fnENAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" ) ] ;
+ sh:property [ sh:path e:fnENAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnENAssumptionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+s:ENCandidateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENCandidate ;
+ sh:property [ sh:path e:fnENCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENModel ] ;
+ sh:property [ sh:path e:fnENCandidateSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnENCandidatePosition ; sh:minCount 1 ; sh:class e:FinancialNetworkENNodePayment ] ;
+ sh:property [ sh:path e:fnENCandidateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "hypothetical" "computed-model-only" ) ] ;
+ sh:sparql [ sh:message "Every snapshot member, including pure creditors, needs a candidate node position." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENCandidateModel ?model . ?model e:fnENModelSnapshot ?snapshot .
+ ?snapshot e:fnSnapshotMember ?bank . FILTER NOT EXISTS { $this e:fnENCandidatePosition ?p .
+ ?p e:fnENPositionAgent ?bank . } }""" ] ;
+ sh:sparql [ sh:message "Candidate positions cannot introduce banks outside the declared snapshot." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENCandidateModel ?m ; e:fnENCandidatePosition ?p .
+ ?m e:fnENModelSnapshot ?snapshot . ?p e:fnENPositionAgent ?bank .
+ FILTER NOT EXISTS { ?snapshot e:fnSnapshotMember ?bank } }""" ] ;
+ sh:sparql [ sh:message "Candidate must not provide two node positions for the same bank." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENCandidatePosition ?a, ?b . FILTER(?a != ?b)
+ ?a e:fnENPositionAgent ?bank . ?b e:fnENPositionAgent ?bank . }""" ] ;
+ sh:sparql [ sh:message "Candidate and position must link each other in the same candidate vector." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENCandidatePosition ?p .
+ FILTER NOT EXISTS { ?p e:fnENPositionCandidate $this } }""" ] ;
+ sh:sparql [ sh:message "An EN candidate information record must not be identified with a payment or loss event." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+ { $this a e:PaymentActivity } UNION { $this a e:FinancialLossEvent }
+ UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
+
+s:ENNodeShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENNodePayment ;
+ sh:property [ sh:path e:fnENPositionCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENCandidate ] ;
+ sh:property [ sh:path e:fnENPositionAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnENPositionOutsideCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnENPositionOutgoingTotal ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnENPositionIncomingComputed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnENPositionProposedPayment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:sparql [ sh:message "EN candidate payments cannot exceed due amounts or stated available resources." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENPositionOutsideCash ?e ; e:fnENPositionIncomingComputed ?incoming ;
+ e:fnENPositionOutgoingTotal ?due ; e:fnENPositionProposedPayment ?paid .
+ FILTER(?paid > ?due || ?paid > (?e + ?incoming)) }""" ] ;
+ sh:sparql [ sh:message "For a computed-model-only vector, the node payment must equal the conditional mechanical minimum." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENPositionCandidate ?c ; e:fnENPositionOutsideCash ?e ;
+ e:fnENPositionIncomingComputed ?incoming ; e:fnENPositionOutgoingTotal ?due ;
+ e:fnENPositionProposedPayment ?paid . ?c e:fnENCandidateStatus "computed-model-only" .
+ BIND(IF(?due < (?e + ?incoming), ?due, (?e + ?incoming)) AS ?limit)
+ FILTER(?paid != ?limit) }""" ] ;
+ sh:sparql [ sh:message "An EN node-payment record cannot be a real payment or an OWL-identified occurrence." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this owl:sameAs ?any }
+ UNION { ?any owl:sameAs $this } }""" ] .
+
+s:ENWeightShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENRelativeWeight ;
+ sh:property [ sh:path e:fnENWeightModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENModel ] ;
+ sh:property [ sh:path e:fnENWeightEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:fnENWeightDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnENWeightCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnENWeightValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+ sh:sparql [ sh:message "Relative weight must follow the declared liability direction and an entry in the model snapshot." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnENWeightModel ?model ; e:fnENWeightEntry ?entry ;
+ e:fnENWeightDebtor ?debtor ; e:fnENWeightCreditor ?creditor .
+ ?model e:fnENModelSnapshot ?snapshot .
+ FILTER(?debtor = ?creditor || NOT EXISTS {
+ ?snapshot e:fnSnapshotEntry ?entry . ?entry e:fnEntryDebtor ?debtor ; e:fnEntryCreditor ?creditor . }) }""" ] .
+
+s:ENReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENComputationReview ;
+ sh:property [ sh:path e:fnENReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENCandidate ] ;
+ sh:property [ sh:path e:fnENReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnENReviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnENReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "not-reviewed" "numerically-consistent-in-model" "rejected-in-model" ) ] ;
+ sh:property [ sh:path e:fnENReviewTolerance ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnENReviewLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
