@@ -1,0 +1,179 @@
+# EFFO Phase 9: opt-in, non-generative network transmission review.
+# A path of records is not an observed default cascade, proof of contagion,
+# or an automatic endorsement of the reliability of bank or rating disclosures.
+@prefix t: <urn:effo:guardian-transmission:phase9:> .
+@prefix i: <urn:effo:guardian-identification:phase8:> .
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:NetworkTransmissionReviewShape a sh:NodeShape ;
+ sh:targetClass t:NetworkTransmissionReview ;
+ sh:property [ sh:path t:identificationReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:class i:CausalIdentificationReview ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:consequenceReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:class c:DecisionConsequenceReview ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:seedInstitution ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:affectedInstitution ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:link ; sh:minCount 1 ; sh:class t:NetworkExposureLink ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:reviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:property [ sh:path t:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path t:assessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+  sh:in ( "network-description-only"^^xsd:string "hypothesised-path-under-review"^^xsd:string "simulation-conditional"^^xsd:string ) ] ;
+ sh:property [ sh:path t:mechanism ; sh:maxCount 1 ; sh:class e:CausalMechanismHypothesis ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:shockScenario ; sh:maxCount 1 ; sh:class t:NetworkShockScenario ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:disputedLinkTreatment ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:sparql [
+  sh:message "Transmission and causal-identification reviews must link the identical predecessor consequence review." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+SELECT $this WHERE {
+  $this t:identificationReview ?identification ; t:consequenceReview ?consequence .
+  FILTER NOT EXISTS { ?identification i:consequenceReview ?consequence }
+}""" ] ;
+ sh:sparql [
+  sh:message "Transmission review cannot predate its underlying identification review." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+SELECT $this WHERE {
+  $this t:identificationReview ?identification ; t:asOf ?now .
+  ?identification i:asOf ?then . FILTER(?now < ?then)
+}""" ] ;
+ sh:sparql [
+  sh:message "Seed and affected institutions must be distinct: a network transmission cannot be inferred from one institution alone." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+SELECT $this WHERE { $this t:seedInstitution ?institution ; t:affectedInstitution ?institution }
+""" ] ;
+ sh:sparql [
+  sh:message "Every included exposure link must have distinct typed endpoints and attributed evidence; even then its economics remain disputed." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this t:link ?link .
+  FILTER NOT EXISTS {
+    ?link a t:NetworkExposureLink ; t:fromInstitution ?origin ; t:toInstitution ?destination ;
+          t:exposureRecord ?exposure ; t:linkEvidence ?evidence ; t:linkSource ?source .
+    ?origin a e:EconomicAgent . ?destination a e:EconomicAgent .
+    ?exposure a e:FinancialExposureRecord .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?source .
+    ?source a e:SourceVersion .
+    FILTER(?origin != ?destination)
+  }
+}""" ] ;
+ sh:sparql [
+  sh:message "A proposed transmission path must connect the seed to the affected institution through one or two explicitly included directed links." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus ?status ; t:seedInstitution ?seed ; t:affectedInstitution ?target .
+  FILTER(?status IN ("hypothesised-path-under-review"^^xsd:string, "simulation-conditional"^^xsd:string))
+  FILTER NOT EXISTS {
+    $this t:link ?first . ?first t:fromInstitution ?seed ; t:toInstitution ?middle .
+    FILTER(?middle = ?target || EXISTS {
+      $this t:link ?second . ?second t:fromInstitution ?middle ; t:toInstitution ?target .
+      FILTER(?first != ?second)
+    })
+  }
+}""" ] ;
+ sh:sparql [
+  sh:message "Description-only review cannot silently include a causal mechanism or simulation scenario." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus "network-description-only"^^xsd:string .
+  { $this t:mechanism ?m } UNION { $this t:shockScenario ?s }
+}""" ] ;
+ sh:sparql [
+  sh:message "A hypothesised or simulated transmission requires an attributed model-local mechanism with identifiable evidence." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus ?status .
+  FILTER(?status IN ("hypothesised-path-under-review"^^xsd:string, "simulation-conditional"^^xsd:string))
+  FILTER NOT EXISTS {
+    $this t:mechanism ?mechanism .
+    ?mechanism a e:CausalMechanismHypothesis ; e:mechanismClaim ?claim ;
+          e:mechanismAttribution ?source ; e:mechanismEvidence ?evidence .
+    ?claim a e:Proposition . ?source a e:SourceVersion .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?evidenceSource .
+    ?evidenceSource a e:SourceVersion .
+  }
+}""" ] ;
+ sh:sparql [
+  sh:message "Only simulation-conditional status may link a scenario, and a simulation-conditional record must have one." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus ?status .
+  FILTER(
+    (?status = "simulation-conditional"^^xsd:string && NOT EXISTS { $this t:shockScenario ?scenario }) ||
+    (?status != "simulation-conditional"^^xsd:string && EXISTS { $this t:shockScenario ?scenario })
+  )
+}""" ] ;
+ sh:sparql [
+  sh:message "A conditional shock scenario must identify the same seed and target, an attributed model, a source, an assumption and evidence." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus "simulation-conditional"^^xsd:string ;
+        t:shockScenario ?scenario ; t:seedInstitution ?seed ; t:affectedInstitution ?target .
+  FILTER NOT EXISTS {
+    ?scenario a t:NetworkShockScenario ; t:scenarioSeed ?seed ; t:scenarioTarget ?target ;
+      t:scenarioModel ?model ; t:scenarioSource ?source ;
+      t:scenarioAssumption ?assumption ; t:scenarioEvidence ?evidence ;
+      t:scenarioStatus "model-only"^^xsd:string .
+    ?model a e:ModelSpecification . ?source a e:SourceVersion .
+    ?assumption a e:Proposition .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?evidenceSource .
+    ?evidenceSource a e:SourceVersion .
+  }
+}""" ] ;
+ sh:sparql [
+  sh:message "A disputed link in a conditional simulation requires explicit treatment of the evidential dispute." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this t:assessmentStatus "simulation-conditional"^^xsd:string ; t:link ?edge .
+  ?edge t:linkStatus "disputed"^^xsd:string .
+  FILTER NOT EXISTS { $this t:disputedLinkTreatment ?note . FILTER(STRLEN(STR(?note)) > 0) }
+}""" ] ;
+ sh:sparql [
+  sh:message "A model-only shock scenario cannot be equated with an observed financial loss, realised outcome or asserted causes relation." ;
+  sh:select """PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+  $this t:shockScenario ?scenario .
+  { ?scenario owl:sameAs ?actual }
+  UNION { ?actual owl:sameAs ?scenario }
+  UNION { ?scenario a e:RealisedOutcomeRecord }
+  UNION { ?scenario a e:FinancialLossEvent }
+  UNION { ?scenario e:causes ?actual }
+  UNION { ?actual e:causes ?scenario }
+}""" ] .
+
+t:NetworkExposureLinkShape a sh:NodeShape ; sh:targetClass t:NetworkExposureLink ;
+ sh:property [ sh:path t:fromInstitution ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:toInstitution ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:exposureRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialExposureRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:linkEvidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:linkSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:linkChannel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+  sh:in ( "credit"^^xsd:string "funding"^^xsd:string "collateral"^^xsd:string "market-price"^^xsd:string "information"^^xsd:string "other"^^xsd:string ) ] ;
+ sh:property [ sh:path t:linkStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+  sh:in ( "reported"^^xsd:string "disputed"^^xsd:string "model-assumed"^^xsd:string ) ] .
+
+t:NetworkShockScenarioShape a sh:NodeShape ; sh:targetClass t:NetworkShockScenario ;
+ sh:property [ sh:path t:scenarioSeed ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioAssumption ; sh:minCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path t:scenarioStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+  sh:in ( "model-only"^^xsd:string ) ] ;
+ sh:property [ sh:path t:scenarioLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
