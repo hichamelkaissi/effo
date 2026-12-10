@@ -340,8 +340,18 @@ def test_phase5_import_and_archived_phase4_governance_contract():
     assert lock['strategic_import_closure_count']==14
     for path,sha in lock['preserved_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
+    # Phase 6 archives the accepted Phase 5 alpha.2 live validator sources,
+    # as Phase 5 already archived accepted Phase 4 versions. Never relock the past.
+    phase6_archived_sources = {
+        'tests/test_specialised_reasoning_closure.py',
+        'tests/test_financial_network_theory_modularity_alpha2.py',
+        'tests/test_domain_financial_network_strategic_phase5.py',
+        'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java',
+    }
     for path,sha in lock['new_sources_sha256'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
+        source=(ROOT/'docs/validation/archive/contingent-financial-support-phase6/phase5-alpha2'/(path+'.txt')
+                if path in phase6_archived_sources else ROOT/path)
+        assert sha256(source.read_bytes()).hexdigest()==sha,path
     assert lock['version'] == '0.1.0-alpha.2'
     for path,expected_hash in lock['previous_phase5_artifacts_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==expected_hash,path

@@ -36,6 +36,7 @@ public final class SpecialisedProfileChecks {
     private static final String TOPOLOGY = NS + "ontology/domains/financial-network-topology";
     private static final String CLEARING = NS + "ontology/domains/financial-network-clearing";
     private static final String STRATEGIC = NS + "ontology/domains/financial-network-strategic-repayment";
+    private static final String SUPPORT = NS + "ontology/domains/contingent-financial-support";
     private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
@@ -78,6 +79,7 @@ public final class SpecialisedProfileChecks {
         IRI topologyIRI = IRI.create(TOPOLOGY);
         IRI clearingIRI = IRI.create(CLEARING);
         IRI strategicIRI = IRI.create(STRATEGIC);
+        IRI supportIRI = IRI.create(SUPPORT);
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // S0 continues to describe the *historical specialised chain*;
@@ -87,10 +89,11 @@ public final class SpecialisedProfileChecks {
         historicalHeads.remove(networkIRI);
         historicalHeads.remove(clearingIRI);
         historicalHeads.remove(strategicIRI);
+        historicalHeads.remove(supportIRI);
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
-                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) &&
-                heads.equals(Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI)) &&
+                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && documents.containsKey(supportIRI) &&
+                heads.equals(Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI)) &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -109,6 +112,8 @@ public final class SpecialisedProfileChecks {
             Path.of(documents.get(clearingIRI).toURI()).toFile());
         OWLOntology strategic = m.loadOntologyFromOntologyDocument(
             Path.of(documents.get(strategicIRI).toURI()).toFile());
+        OWLOntology support = m.loadOntologyFromOntologyDocument(
+            Path.of(documents.get(supportIRI).toURI()).toFile());
         Set<IRI> historicClosure = importClosure(ontology);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
         historicalDocuments.remove(accountingIRI);
@@ -117,7 +122,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(topologyIRI);
         historicalDocuments.remove(clearingIRI);
         historicalDocuments.remove(strategicIRI);
-        require(documents.size() == 61 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(supportIRI);
+        require(documents.size() == 62 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -191,6 +197,20 @@ public final class SpecialisedProfileChecks {
             throw new IllegalStateException("Independent strategic import closure violates 14-document scope");
         }
 
+        // Theory-neutral Phase 6 root extends shared financial instruments only.
+        // It does not import strategic repayment, clearing, accounting or network
+        // topology; the 55 historical and previous consumer closures stay intact.
+        Set<IRI> supportActual = importClosure(support);
+        Set<IRI> supportExpected = new HashSet<>(networkActual);
+        supportExpected.remove(networkIRI);
+        supportExpected.remove(networkDomainIRI);
+        supportExpected.add(supportIRI);
+        if (supportExpected.size() != 12 || !supportActual.equals(supportExpected) ||
+            supportActual.contains(clearingIRI) || supportActual.contains(strategicIRI) ||
+            supportActual.contains(topologyIRI) || supportActual.contains(accountingIRI)) {
+            throw new IllegalStateException("Independent contingent support closure violates 12-document scope");
+        }
+
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
         OWLOntology combined = m.createOntology();
@@ -217,21 +237,28 @@ public final class SpecialisedProfileChecks {
         for (OWLOntology item : strategic.getImportsClosure()) {
             m.addAxioms(strategicCombined, item.getAxioms());
         }
+        OWLOntology supportCombined = m.createOntology();
+        for (OWLOntology item : support.getImportsClosure()) {
+            m.addAxioms(supportCombined, item.getAxioms());
+        }
         var violations = new OWL2DLProfile().checkOntology(combined);
         var accountingViolations = new OWL2DLProfile().checkOntology(accountingCombined);
         var networkViolations = new OWL2DLProfile().checkOntology(networkCombined);
         var topologyViolations = new OWL2DLProfile().checkOntology(topologyCombined);
         var clearingViolations = new OWL2DLProfile().checkOntology(clearingCombined);
         var strategicViolations = new OWL2DLProfile().checkOntology(strategicCombined);
+        var supportViolations = new OWL2DLProfile().checkOntology(supportCombined);
         violations.getViolations().forEach(System.out::println);
         accountingViolations.getViolations().forEach(System.out::println);
         networkViolations.getViolations().forEach(System.out::println);
         topologyViolations.getViolations().forEach(System.out::println);
         clearingViolations.getViolations().forEach(System.out::println);
         strategicViolations.getViolations().forEach(System.out::println);
+        supportViolations.getViolations().forEach(System.out::println);
         require(violations.isInProfile() && accountingViolations.isInProfile() &&
                 networkViolations.isInProfile() && topologyViolations.isInProfile() &&
-                clearingViolations.isInProfile() && strategicViolations.isInProfile(),
+                clearingViolations.isInProfile() && strategicViolations.isInProfile() &&
+                supportViolations.isInProfile(),
                 "S2: specialised OWL 2 DL profile");
 
         // Both independent roots must be coherent. Neither constitutes an
@@ -286,12 +313,22 @@ public final class SpecialisedProfileChecks {
         } finally {
             strategicReasoner.dispose();
         }
+        OWLReasoner supportReasoner = new ReasonerFactory().createReasoner(support);
+        boolean supportConsistent;
+        boolean supportSatisfiable;
+        try {
+            supportConsistent = supportReasoner.isConsistent();
+            supportSatisfiable = supportConsistent &&
+                supportReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty();
+        } finally {
+            supportReasoner.dispose();
+        }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
-            require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent &&
+            require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
                     reasoner.isConsistent(),
                     "S3: specialised ontology consistency");
-            require(accountingSatisfiable && networkSatisfiable && topologySatisfiable && clearingSatisfiable && strategicSatisfiable &&
+            require(accountingSatisfiable && networkSatisfiable && topologySatisfiable && clearingSatisfiable && strategicSatisfiable && supportSatisfiable &&
                     reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
                     "S4: specialised named-class satisfiability");
             OWLDataFactory d = m.getOWLDataFactory();

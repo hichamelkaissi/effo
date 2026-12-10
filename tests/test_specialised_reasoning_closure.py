@@ -14,6 +14,7 @@ NETWORK_DOMAIN = 'https://w3id.org/effo/ontology/domains/financial-network-found
 TOPOLOGY = 'https://w3id.org/effo/ontology/domains/financial-network-topology'
 CLEARING = 'https://w3id.org/effo/ontology/domains/financial-network-clearing'
 STRATEGIC = 'https://w3id.org/effo/ontology/domains/financial-network-strategic-repayment'
+SUPPORT = 'https://w3id.org/effo/ontology/domains/contingent-financial-support'
 PREFIX = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase'
 EXPECTED = {5:48, 6:50, 7:52, 8:54, 9:55}
 
@@ -62,15 +63,15 @@ def closure(root, edges):
 def test_complete_local_owl_import_closure():
     modules, edges = inventory()
     phase, root = current_accounting_root(modules)
-    assert len(modules) == EXPECTED[phase] + 6
+    assert len(modules) == EXPECTED[phase] + 7
     assert ACCOUNTING in modules
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC}, ('Unexpected roots', heads)
+    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT}, ('Unexpected roots', heads)
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
-    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC}
+    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT}
     accounting = closure(ACCOUNTING, edges)
     assert len(accounting) == 23
     network = closure(NETWORK, edges)
@@ -87,7 +88,12 @@ def test_complete_local_owl_import_closure():
     assert strategic == topology | {STRATEGIC}
     assert CLEARING not in strategic
     assert STRATEGIC not in clearing
-    assert historic | accounting | network | topology | clearing | strategic == set(modules)
+    support = closure(SUPPORT, edges)
+    expected_support = (network - {NETWORK, NETWORK_DOMAIN}) | {SUPPORT}
+    assert support == expected_support
+    assert len(support) == 12
+    assert not {STRATEGIC, CLEARING, TOPOLOGY, NETWORK_DOMAIN, ACCOUNTING} & support
+    assert historic | accounting | network | topology | clearing | strategic | support == set(modules)
     assert closure(NETWORK_DOMAIN, edges) == network - {NETWORK}
     assert accounting - historic == {ACCOUNTING}
     assert not any('/macroeconomics' in iri or '/microeconomics' in iri or
@@ -124,7 +130,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     modules, edges = inventory()
     _, root = current_accounting_root(modules)
     historical = closure(root, edges)
-    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC}
+    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT}
     union = Graph()
     for iri in historical:
         union.parse(modules[iri], format='turtle')
@@ -147,6 +153,7 @@ def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
     assert 'new OWL2DLProfile().checkOntology(topologyCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(clearingCombined)' in source
     assert 'new OWL2DLProfile().checkOntology(strategicCombined)' in source
+    assert 'new OWL2DLProfile().checkOntology(supportCombined)' in source
     assert 'require(violations.isInProfile() && accountingViolations.isInProfile() &&' in source
     assert 'networkViolations.isInProfile() && topologyViolations.isInProfile() &&' in source
     assert 'clearingViolations.isInProfile() && strategicViolations.isInProfile()' in source
@@ -157,6 +164,7 @@ def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
     assert 'topologyReasoner.isConsistent()' in source
     assert 'clearingReasoner.isConsistent()' in source
     assert 'strategicReasoner.isConsistent()' in source
+    assert 'supportReasoner.isConsistent()' in source
     assert 'getUnsatisfiableClasses()' in source
 
 
