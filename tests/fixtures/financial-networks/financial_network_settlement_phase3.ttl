@@ -1,0 +1,60 @@
+# Phase 3B: solely synthetic case records extending the original Phase 1/2 fixtures.
+# This is NOT a knowledge graph of banks and does NOT assert real payments.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:financial-network-phase1-fixture:> .
+@prefix s: <urn:effo:financial-network-settlement-phase3-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Instructions are messages, not transfers. Existing debt links A->B and B->C.
+s:instructionAB a e:FinancialNetworkPaymentInstruction ;
+ e:fnInstructionEntry x:networkEntryAB ; e:fnInstructionPayer x:bankA ; e:fnInstructionPayee x:bankB ;
+ e:fnInstructionWindow x:networkWindow ; e:fnInstructionSource x:strategicPaper ;
+ e:fnInstructionSubmittedAt "2026-11-01T07:30:00Z"^^xsd:dateTime ;
+ e:fnInstructionAmount "80"^^xsd:decimal ; e:fnInstructionUnit "GBP-millions"^^xsd:string ;
+ e:fnInstructionReference "synthetic-AB-001"^^xsd:string .
+
+s:instructionBC a e:FinancialNetworkPaymentInstruction ;
+ e:fnInstructionEntry x:networkEntryBC ; e:fnInstructionPayer x:bankB ; e:fnInstructionPayee x:bankC ;
+ e:fnInstructionWindow x:networkWindow ; e:fnInstructionSource x:strategicPaper ;
+ e:fnInstructionSubmittedAt "2026-11-01T08:00:00Z"^^xsd:dateTime ;
+ e:fnInstructionAmount "100"^^xsd:decimal ; e:fnInstructionUnit "GBP-millions"^^xsd:string ;
+ e:fnInstructionReference "synthetic-BC-001"^^xsd:string .
+
+s:queueBC a e:FinancialNetworkInstructionStatusRecord ;
+ e:fnInstructionStatusInstruction s:instructionBC ; e:fnInstructionStatusSource x:strategicPaper ;
+ e:fnInstructionStatusAt "2026-11-01T08:03:00Z"^^xsd:dateTime ;
+ e:fnInstructionStatusCode "queued" .
+
+# A reported/modelled 20m movement is NOT the underlying PaymentActivity.
+s:reportedSettlementBC a e:FinancialNetworkSettlementEventRecord ;
+ e:fnEventRecordInstruction s:instructionBC ; e:fnEventRecordEntry x:networkEntryBC ;
+ e:fnEventRecordWindow x:networkWindow ; e:fnEventRecordSource x:strategicPaper ;
+ e:fnEventRecordAt "2026-11-01T09:00:00Z"^^xsd:dateTime ;
+ e:fnEventRecordAmount "20"^^xsd:decimal ; e:fnEventRecordUnit "GBP-millions"^^xsd:string ;
+ e:fnEventRecordStatus "model-assumed" .
+
+s:priorityBC a e:FinancialNetworkPriorityRule ;
+ e:fnPriorityInstruction s:instructionBC ; e:fnPrioritySource x:strategicPaper ;
+ e:fnPriorityRank "1"^^xsd:integer ;
+ e:fnPriorityRegime "synthetic local queue rank, without legal seniority"^^xsd:string .
+
+# Hypothetical multilateral netting across two debts, NOT effective legal netting.
+s:nettingSet a e:FinancialNetworkNettingSet ;
+ e:fnNetSetWindow x:networkWindow ; e:fnNetSetMember x:networkEntryAB, x:networkEntryBC ;
+ e:fnNetSetSource x:strategicPaper ;
+ e:fnNetSetMethod "hypothetical multilateral set, no balance calculation asserted"^^xsd:string ;
+ e:fnNetSetUnit "GBP-millions"^^xsd:string ;
+ e:fnNetSetLegalStatus "model-assumed" .
+
+s:liquidityB a e:FinancialNetworkLiquidityState ;
+ e:fnLiquidityAgent x:bankB ; e:fnLiquidityWindow x:networkWindow ;
+ e:fnLiquiditySource x:strategicPaper ;
+ e:fnLiquidityAt "2026-11-01T08:05:00Z"^^xsd:dateTime ;
+ e:fnLiquidityUnrestricted "20"^^xsd:decimal ; e:fnLiquidityUnit "GBP-millions"^^xsd:string ;
+ e:fnLiquidityStatus "model-assumed" .
+
+s:dischargeUnassessed a e:FinancialNetworkDischargeAssessment ;
+ e:fnDischargeEntry x:networkEntryBC ; e:fnDischargeEventRecord s:reportedSettlementBC ;
+ e:fnDischargeSource x:strategicPaper ;
+ e:fnDischargeAt "2026-11-02T10:00:00Z"^^xsd:dateTime ;
+ e:fnDischargeAmount "0"^^xsd:decimal ; e:fnDischargeStatus "unassessed" .

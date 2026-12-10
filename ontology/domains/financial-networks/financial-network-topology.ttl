@@ -1,4 +1,4 @@
-# EFFO Financial Networks Phase 3: additive, opt-in topology and exposure interpretation.
+# EFFO Financial Networks Phase 3: additive, opt-in topology, exposures and settlement semantics.
 # Do not equate a network observation, estimate or model assumption with a real exposure.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -6,9 +6,9 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-network-topology> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-topology/0.1.0-alpha.1> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-topology/0.1.0-alpha.2> ;
   owl:imports <https://w3id.org/effo/ontology/domains/financial-network-foundations> ;
-  rdfs:label "EFFO financial network topology and exposure interpretation"@en ;
+  rdfs:label "EFFO financial network topology, exposure and settlement interpretation"@en ;
   rdfs:comment "Additive opt-in layer; no inference of observed links, contagion, payment or truth from a modelled network."@en .
 
 e:FinancialNetworkLayer a owl:Class ; rdfs:subClassOf e:InformationContent ;
@@ -55,3 +55,95 @@ e:fnNettingGrossAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNe
 e:fnNettingNetAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:decimal .
 e:fnNettingUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:string .
 e:fnNettingAssumptions a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range xsd:string .
+
+# Phase 3B: settlement architecture and qualified descriptions, NOT real events.
+# Retain one independently importable Phase 3 root: no additional OWL import head.
+# A document, message, reported instruction or ledger record is NOT a transfer.
+
+e:FinancialNetworkPaymentInstruction a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "FinancialNetworkPaymentInstruction"@en ;
+ rdfs:comment "Attributed instruction requesting settlement, not an accepted instruction, an executed payment or a discharged obligation."@en .
+
+e:FinancialNetworkInstructionStatusRecord a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkInstructionStatusRecord"@en ;
+ rdfs:comment "Time-indexed assertion of an instruction's lifecycle state. Even 'executed-reported' is not proof of execution."@en .
+
+e:FinancialNetworkSettlementEventRecord a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "FinancialNetworkSettlementEventRecord"@en ;
+ rdfs:comment "Source-qualified report or model statement about an alleged settlement at a time; not a payment occurrence."@en .
+
+e:FinancialNetworkPriorityRule a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkPriorityRule"@en ;
+ rdfs:comment "Described payment-order or seniority rule in a specified system and settlement window; neither legal priority nor implementation is inferred."@en .
+
+e:FinancialNetworkNettingSet a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkNettingSet"@en ;
+ rdfs:comment "Scoped, source-attributed membership and assumptions for possible netting; no legal enforceability or cash settlement inferred."@en .
+
+e:FinancialNetworkLiquidityState a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkLiquidityState"@en ;
+ rdfs:comment "Attributed or model-local liquidity position at a declared instant, not independently observed bank cash."@en .
+
+e:FinancialNetworkDischargeAssessment a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkDischargeAssessment"@en ;
+ rdfs:comment "An assertion, dispute or unassessed state concerning discharge, not a legally effective discharge event."@en .
+
+# Relationships preserve the Phase 2 liability orientation i (debtor) -> j (creditor).
+e:fnInstructionEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnInstructionPayer a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range e:EconomicAgent .
+e:fnInstructionPayee a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range e:EconomicAgent .
+e:fnInstructionWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnInstructionSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range e:SourceVersion .
+e:fnInstructionStatusInstruction a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range e:FinancialNetworkPaymentInstruction .
+e:fnInstructionStatusSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range e:SourceVersion .
+e:fnEventRecordInstruction a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range e:FinancialNetworkPaymentInstruction .
+e:fnEventRecordEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnEventRecordWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnEventRecordSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range e:SourceVersion .
+e:fnEventRecordPayment a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range e:Entity ;
+ rdfs:comment "Optional separately established occurrence reference; broad range deliberately avoids OWL inference that a reported URI is a PaymentActivity."@en .
+e:fnPriorityInstruction a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range e:FinancialNetworkPaymentInstruction .
+e:fnPrioritySource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range e:SourceVersion .
+e:fnNetSetWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnNetSetMember a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnNetSetSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range e:SourceVersion .
+e:fnNettingAssessmentSet a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkNettingAssessment ; rdfs:range e:FinancialNetworkNettingSet .
+e:fnLiquidityAgent a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range e:EconomicAgent .
+e:fnLiquidityWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnLiquiditySource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range e:SourceVersion .
+e:fnDischargeEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnDischargeEventRecord a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range e:FinancialNetworkSettlementEventRecord .
+e:fnDischargeSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range e:SourceVersion .
+
+# xsd:dateTime is supported by OWL 2 DL. xsd:date constraints remain in SHACL.
+e:fnInstructionSubmittedAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:dateTime .
+e:fnInstructionAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:decimal .
+e:fnInstructionUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:string .
+e:fnInstructionReference a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:string .
+e:fnInstructionStatusAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range xsd:dateTime .
+e:fnInstructionStatusCode a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range xsd:string .
+e:fnEventRecordAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:dateTime .
+e:fnEventRecordAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:decimal .
+e:fnEventRecordUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:string .
+e:fnEventRecordStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:string .
+e:fnPriorityRank a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range xsd:integer .
+e:fnPriorityRegime a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range xsd:string .
+e:fnNetSetMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range xsd:string .
+e:fnNetSetUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range xsd:string .
+e:fnNetSetLegalStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range xsd:string .
+e:fnLiquidityAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:dateTime .
+e:fnLiquidityUnrestricted a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:decimal .
+e:fnLiquidityUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:string .
+e:fnLiquidityStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:string .
+e:fnDischargeAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:dateTime .
+e:fnDischargeAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:decimal .
+e:fnDischargeStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:string .

@@ -1,0 +1,133 @@
+# Phase 3B opt-in SHACL, no triple generation or truth endorsement.
+# Shapes validate explicit attributed data only: they do not verify bank behaviour.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix v: <urn:effo:financial-network:settlement-phase3:> .
+
+v:PaymentInstructionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkPaymentInstruction ;
+ sh:property [ sh:path e:fnInstructionEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:fnInstructionPayer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnInstructionPayee ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnInstructionWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:fnInstructionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnInstructionSubmittedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path e:fnInstructionAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path e:fnInstructionUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnInstructionReference ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:sparql [ sh:message "Instruction roles, window and unit must match its stated liability entry." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnInstructionEntry ?entry ; e:fnInstructionPayer ?payer ;
+ e:fnInstructionPayee ?payee ; e:fnInstructionWindow ?window ; e:fnInstructionUnit ?unit .
+ FILTER NOT EXISTS { ?entry e:fnEntryDebtor ?payer ; e:fnEntryCreditor ?payee ;
+ e:fnEntryWindow ?window ; e:fnEntryCurrency ?unit . } }""" ] ;
+ sh:sparql [ sh:message "Instruction amount must not exceed its attributed single-liability nominal amount." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnInstructionEntry ?entry ; e:fnInstructionAmount ?amount .
+ ?entry e:fnEntryNominalAmount ?due . FILTER (?amount > ?due) }""" ] ;
+ sh:sparql [ sh:message "Instruction submitted after the final cut-off is outside this window." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnInstructionWindow ?window ; e:fnInstructionSubmittedAt ?at .
+ ?window e:fnWindowFinalCutoff ?end . FILTER (?at > ?end) }""" ] ;
+ sh:sparql [ sh:message "An instruction information record must not also be asserted as an actual payment or obligation." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this a e:FinancialDebtObligation }
+ UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
+
+v:InstructionStatusShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkInstructionStatusRecord ;
+ sh:property [ sh:path e:fnInstructionStatusInstruction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkPaymentInstruction ] ;
+ sh:property [ sh:path e:fnInstructionStatusSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnInstructionStatusAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path e:fnInstructionStatusCode ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:in ("submitted" "accepted" "queued" "rejected" "cancelled" "executed-reported" "partially-executed-reported") ] ;
+ sh:sparql [ sh:message "Instruction status timestamp must not precede its submission timestamp." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnInstructionStatusInstruction ?instruction ; e:fnInstructionStatusAt ?time .
+ ?instruction e:fnInstructionSubmittedAt ?submitted . FILTER (?time < ?submitted) }""" ] .
+
+v:SettlementEventRecordShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkSettlementEventRecord ;
+ sh:property [ sh:path e:fnEventRecordInstruction ; sh:maxCount 1 ; sh:class e:FinancialNetworkPaymentInstruction ] ;
+ sh:property [ sh:path e:fnEventRecordEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:fnEventRecordWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:fnEventRecordSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnEventRecordPayment ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:fnEventRecordAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path e:fnEventRecordAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnEventRecordUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnEventRecordStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("model-assumed" "source-reported" "disputed") ] ;
+ sh:sparql [ sh:message "Settlement-event report must refer to the liability's window and unit." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnEventRecordEntry ?entry ; e:fnEventRecordWindow ?window ; e:fnEventRecordUnit ?unit .
+ FILTER NOT EXISTS { ?entry e:fnEntryWindow ?window ; e:fnEntryCurrency ?unit } }""" ] ;
+ sh:sparql [ sh:message "Reported event timestamp must fall within the stated settlement window." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnEventRecordWindow ?window ; e:fnEventRecordAt ?at .
+ ?window e:fnWindowOpen ?start ; e:fnWindowFinalCutoff ?end . FILTER (?at < ?start || ?at > ?end) }""" ] ;
+ sh:sparql [ sh:message "An event attributed to an instruction must match that instruction and cannot exceed its amount." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnEventRecordInstruction ?instruction ; e:fnEventRecordEntry ?entry ;
+ e:fnEventRecordWindow ?window ; e:fnEventRecordUnit ?unit ; e:fnEventRecordAmount ?paid ; e:fnEventRecordAt ?at .
+ FILTER NOT EXISTS { ?instruction e:fnInstructionEntry ?entry ; e:fnInstructionWindow ?window ;
+ e:fnInstructionUnit ?unit ; e:fnInstructionSubmittedAt ?submitted ; e:fnInstructionAmount ?amount .
+ FILTER (?at >= ?submitted && ?paid <= ?amount) } }""" ] ;
+ sh:sparql [ sh:message "A linked payment must be separately explicitly typed and have the matching direction." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnEventRecordPayment ?payment ; e:fnEventRecordEntry ?entry .
+ FILTER NOT EXISTS { ?payment a e:PaymentActivity ; e:paymentFrom ?payer ; e:paymentTo ?payee .
+ ?entry e:fnEntryDebtor ?payer ; e:fnEntryCreditor ?payee . } }""" ] ;
+ sh:sparql [ sh:message "A settlement-event report must never be directly promoted into a payment or loss occurrence." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this a e:FinancialLossEvent }
+ UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
+
+v:PriorityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkPriorityRule ;
+ sh:property [ sh:path e:fnPriorityInstruction ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkPaymentInstruction ] ;
+ sh:property [ sh:path e:fnPrioritySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnPriorityRank ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ;
+ sh:property [ sh:path e:fnPriorityRegime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+v:NettingSetShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkNettingSet ;
+ sh:property [ sh:path e:fnNetSetWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:fnNetSetMember ; sh:minCount 2 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:fnNetSetSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnNetSetMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnNetSetUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnNetSetLegalStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:in ("model-assumed" "source-asserted" "disputed" "unassessed") ] ;
+ sh:sparql [ sh:message "Netting member obligations must be stated in the same window and monetary unit." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnNetSetMember ?entry ; e:fnNetSetWindow ?window ; e:fnNetSetUnit ?unit .
+ FILTER NOT EXISTS { ?entry e:fnEntryWindow ?window ; e:fnEntryCurrency ?unit } }""" ] .
+
+v:LiquidityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLiquidityState ;
+ sh:property [ sh:path e:fnLiquidityAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:fnLiquidityWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:fnLiquiditySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnLiquidityAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path e:fnLiquidityUnrestricted ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path e:fnLiquidityUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:fnLiquidityStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:in ("model-assumed" "source-reported" "disputed") ] ;
+ sh:sparql [ sh:message "Liquidity-state timestamp must fall within the declared settlement window." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnLiquidityWindow ?window ; e:fnLiquidityAt ?at .
+ ?window e:fnWindowOpen ?start ; e:fnWindowFinalCutoff ?end . FILTER (?at < ?start || ?at > ?end) }""" ] .
+
+v:DischargeShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkDischargeAssessment ;
+ sh:property [ sh:path e:fnDischargeEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:fnDischargeEventRecord ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementEventRecord ] ;
+ sh:property [ sh:path e:fnDischargeSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:fnDischargeAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path e:fnDischargeAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:fnDischargeStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("unassessed" "source-asserted" "disputed") ] ;
+ sh:sparql [ sh:message "Claimed discharge cannot exceed the stated obligation amount." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnDischargeEntry ?entry ; e:fnDischargeAmount ?amount .
+ ?entry e:fnEntryNominalAmount ?due . FILTER (?amount > ?due) }""" ] ;
+ sh:sparql [ sh:message "A discharge assessment's linked settlement record must concern the same entry." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:fnDischargeEventRecord ?event ; e:fnDischargeEntry ?entry .
+ FILTER NOT EXISTS { ?event e:fnEventRecordEntry ?entry } }""" ] .
