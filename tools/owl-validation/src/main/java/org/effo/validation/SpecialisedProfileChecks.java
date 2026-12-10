@@ -89,7 +89,7 @@ public final class SpecialisedProfileChecks {
         historicalHeads.remove(strategicIRI);
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
-                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && heads.size() == 5 &&
+                documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && heads.size() == 4 &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 

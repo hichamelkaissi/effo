@@ -83,7 +83,7 @@ After the Phase 4 corrective patch has passed:
 | Phase 4 EN clearing ontology | 14 (unchanged) |
 | **New Phase 5 strategic repayment ontology** | **15** |
 
-Exactly **61 ontology documents** with **five independent heads** are expected. Earlier canonical OWL files, Phase 2/3/4 version IRIs and historical SHA-256 governance locks are not overwritten. The necessary live specialised validator and its Python regression tests are extended to add the fifth root. Their original Phase 4 source bytes are copied intact to `docs/validation/archive/financial-networks-phase4/` so the prior Phase 4 SHA contract remains independently auditable; the original lock itself is unchanged except for the **separate** Phase 4 pySHACL repair package.
+Exactly **61 ontology documents** with **four independent import heads** are expected: historical specialised, accounting consumer, financial-network consumer and strategic repayment. Phase 4 clearing remains independently *importable* but ceases to be a graph head because Phase 5 imports it. Earlier canonical OWL files, Phase 2/3/4 version IRIs and historical SHA-256 governance locks are not overwritten. The necessary live specialised validator and its Python regression tests are extended to validate the Phase 5 import closure without manufacturing a fifth graph head. Their original Phase 4 source bytes are copied intact to `docs/validation/archive/financial-networks-phase4/` so the prior Phase 4 SHA contract remains independently auditable; the original lock itself is unchanged except for the **separate** Phase 4 pySHACL repair package.
 
 ## Next phase
 

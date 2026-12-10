@@ -336,7 +336,7 @@ def test_phase5_import_and_archived_phase4_governance_contract():
     assert lock['opt_in'] is True and lock['release_certified'] is False
     assert lock['historical_ontologies_modified'] is False
     assert lock['expected_total_owl_documents']==61
-    assert lock['new_independent_head_count']==5
+    assert lock['new_independent_head_count']==4
     assert lock['strategic_import_closure_count']==15
     for path,sha in lock['preserved_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path

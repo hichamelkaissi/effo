@@ -67,7 +67,7 @@ def test_complete_local_owl_import_closure():
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC}, ('Unexpected roots', heads)
+    assert heads == {root, ACCOUNTING, NETWORK, STRATEGIC}, ('Unexpected roots', heads)
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
     assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC}
