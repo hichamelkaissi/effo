@@ -1,0 +1,97 @@
+# Fixed-date, wholly synthetic records. These are model assumptions and reviewed
+# claims, never validation of the true effect of relying on a credit rating.
+# Parse together with Phase 5, Phase 6 and Phase 7 fixtures.
+@prefix i: <urn:effo:guardian-identification:phase8:> .
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:guardian-review-phase5-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:ratingRelianceVariable a e:MathematicalSymbol .
+x:portfolioLossVariable a e:MathematicalSymbol .
+x:loanSelectionVariable a e:MathematicalSymbol .
+x:assumedCausalGraph a e:CausalGraph ;
+  e:graphVariable x:ratingRelianceVariable, x:portfolioLossVariable, x:loanSelectionVariable .
+x:effectQuery a e:CausalQuery ;
+  e:queryGraph x:assumedCausalGraph ;
+  e:queryOutcome x:portfolioLossVariable ;
+  e:queryMode e:ObservationalQuery .
+
+x:identificationAssumption a e:Proposition .
+x:counterfactualAssumption a e:Proposition .
+x:identificationEvidence a e:EvidenceItem ; e:evidenceSource x:independentAudit .
+x:alternativeEvidence a e:EvidenceItem ; e:evidenceSource x:independentStressTest .
+x:selectionReviewEvidence a e:EvidenceItem ; e:evidenceSource x:independentAudit .
+x:counterfactualEvidence a e:EvidenceItem ; e:evidenceSource x:independentAudit .
+
+x:addressedSelectionBias a i:ConfounderReview ;
+  i:confounderVariable x:loanSelectionVariable ;
+  i:confounderStatus "addressed"^^xsd:string ;
+  i:confounderRationale "A reviewer reports an adjustment for selection into the loan portfolio, conditional on measurement and exchangeability assumptions."^^xsd:string ;
+  i:confounderEvidence x:selectionReviewEvidence .
+x:unresolvedSelectionBias a i:ConfounderReview ;
+  i:confounderVariable x:loanSelectionVariable ;
+  i:confounderStatus "unresolved"^^xsd:string ;
+  i:confounderRationale "Selection into the loan portfolio is not identified by the recorded credit-rating disclosures."^^xsd:string .
+
+x:examinedAlternative a i:AlternativeMechanismReview ;
+  i:reviewedMechanism x:competingCausalMechanism ;
+  i:alternativeStatus "examined"^^xsd:string ;
+  i:alternativeRationale "A separately sourced stress analysis discusses an alternative explanation; its adequacy is not certified."^^xsd:string ;
+  i:alternativeEvidence x:alternativeEvidence .
+
+x:observedLoanSelection a e:InterventionAssignment ;
+  e:assignmentVariable x:ratingRelianceVariable ; e:assignmentNumber "1"^^xsd:decimal .
+x:hypotheticalNoReliance a e:InterventionAssignment ;
+  e:assignmentVariable x:ratingRelianceVariable ; e:assignmentNumber "0"^^xsd:decimal .
+x:counterfactualQuery a e:CausalQuery ;
+  e:queryGraph x:assumedCausalGraph ;
+  e:queryOutcome x:portfolioLossVariable ;
+  e:queryMode e:CounterfactualQuery ;
+  e:queryObservation x:observedLoanSelection ;
+  e:queryIntervention x:hypotheticalNoReliance .
+
+x:conditionalCounterfactual a i:CounterfactualScenario ;
+  i:scenarioQuery x:counterfactualQuery ;
+  i:scenarioIntervention x:hypotheticalNoReliance ;
+  i:scenarioAssumption x:counterfactualAssumption ;
+  i:scenarioSource x:independentAudit ;
+  i:scenarioStatus "model-estimate-under-review"^^xsd:string ;
+  i:scenarioEstimateEvidence x:counterfactualEvidence ;
+  i:scenarioLimitations "A hypothetical effect conditional on the graph, identification strategy and unverified modelling assumptions; not an observed no-reliance outcome."^^xsd:string .
+x:hypotheticalCounterfactual a i:CounterfactualScenario ;
+  i:scenarioQuery x:counterfactualQuery ;
+  i:scenarioIntervention x:hypotheticalNoReliance ;
+  i:scenarioAssumption x:counterfactualAssumption ;
+  i:scenarioSource x:independentAudit ;
+  i:scenarioStatus "hypothetical-not-estimated"^^xsd:string ;
+  i:scenarioLimitations "No causal effect is identified or estimated for this alternative."^^xsd:string .
+
+# The conditionally-identified record is an attribution of a strategy and its
+# checked input documentation, not an algorithmic proof that the effect is identifiable.
+x:conditionalIdentification a i:CausalIdentificationReview ;
+  i:consequenceReview x:causalCase ;
+  i:query x:effectQuery ; i:causalGraph x:assumedCausalGraph ;
+  i:exposureVariable x:ratingRelianceVariable ;
+  i:outcomeVariable x:portfolioLossVariable ;
+  i:reviewMethod x:reviewProcedure ; i:reviewSource x:independentAudit ;
+  i:asOf "2026-12-10"^^xsd:date ;
+  i:limitations "Conditional identification is a reported methodological claim; no independence, numerical causal effect or real-world causal link is certified."^^xsd:string ;
+  i:identificationStatus "conditionally-identified"^^xsd:string ;
+  i:identificationStrategy "backdoor"^^xsd:string ;
+  i:assumption x:identificationAssumption ; i:assumptionEvidence x:identificationEvidence ;
+  i:confounderReview x:addressedSelectionBias ;
+  i:alternativeReview x:examinedAlternative ;
+  i:counterfactualScenario x:conditionalCounterfactual .
+
+x:unidentifiedReview a i:CausalIdentificationReview ;
+  i:consequenceReview x:unassessedCase ;
+  i:query x:effectQuery ; i:causalGraph x:assumedCausalGraph ;
+  i:exposureVariable x:ratingRelianceVariable ;
+  i:outcomeVariable x:portfolioLossVariable ;
+  i:reviewMethod x:reviewProcedure ; i:reviewSource x:bankDisclosure ;
+  i:asOf "2026-12-10"^^xsd:date ;
+  i:limitations "The effect cannot be identified from the cited information; unresolved confounding and model dependence remain."^^xsd:string ;
+  i:identificationStatus "not-identified"^^xsd:string ;
+  i:confounderReview x:unresolvedSelectionBias ;
+  i:counterfactualScenario x:hypotheticalCounterfactual .

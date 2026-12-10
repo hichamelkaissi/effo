@@ -1,0 +1,196 @@
+# EFFO Phase 8: opt-in causal-identification and counterfactual review policy.
+# SHACL validation never establishes a world-level cause, causal effect or true counterfactual.
+@prefix i: <urn:effo:guardian-identification:phase8:> .
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The policy is deliberately opt-in: only explicitly typed records are targets.
+i:CausalIdentificationReviewShape a sh:NodeShape ;
+ sh:targetClass i:CausalIdentificationReview ;
+ sh:property [ sh:path i:consequenceReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class c:DecisionConsequenceReview ] ;
+ sh:property [ sh:path i:query ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:CausalQuery ] ;
+ sh:property [ sh:path i:causalGraph ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:CausalGraph ] ;
+ sh:property [ sh:path i:exposureVariable ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:MathematicalSymbol ] ;
+ sh:property [ sh:path i:outcomeVariable ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:MathematicalSymbol ] ;
+ sh:property [ sh:path i:reviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path i:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path i:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:property [ sh:path i:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path i:identificationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+               sh:in ( "not-identified"^^xsd:string "conditionally-identified"^^xsd:string ) ] ;
+ sh:property [ sh:path i:identificationStrategy ; sh:maxCount 1 ; sh:datatype xsd:string ;
+               sh:in ( "backdoor"^^xsd:string "frontdoor"^^xsd:string "instrumental-variable"^^xsd:string "randomised-design"^^xsd:string ) ] ;
+ sh:property [ sh:path i:assumption ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:assumptionEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:confounderReview ; sh:minCount 1 ; sh:class i:ConfounderReview ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:alternativeReview ; sh:class i:AlternativeMechanismReview ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:counterfactualScenario ; sh:class i:CounterfactualScenario ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:sparql [
+  sh:message "The causal query must use this graph and its distinct treatment and outcome variables; these are assumptions, not world facts." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this i:query ?q ; i:causalGraph ?g ; i:exposureVariable ?t ; i:outcomeVariable ?y .
+ FILTER NOT EXISTS {
+  ?q a e:CausalQuery ; e:queryGraph ?g ; e:queryOutcome ?y ; e:queryMode ?mode .
+  ?g a e:CausalGraph ; e:graphVariable ?t, ?y .
+  FILTER (?t != ?y && ?mode IN (e:ObservationalQuery, e:InterventionalQuery, e:CounterfactualQuery))
+ }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "The identification review may not predate the earlier decision/consequence review." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+SELECT $this WHERE {
+ $this i:consequenceReview ?previous ; i:asOf ?now .
+ ?previous c:asOf ?then . FILTER(?now < ?then)
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "Conditional identification requires a previously reviewed causal hypothesis, an explicit strategy, sourced assumptions, and documented limitations." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:identificationStatus "conditionally-identified"^^xsd:string .
+ FILTER NOT EXISTS {
+  $this i:consequenceReview ?case ; i:identificationStrategy ?strategy ;
+        i:assumption ?assumption ; i:assumptionEvidence ?evidence ; i:limitations ?limit .
+  ?case c:assessmentStatus "causal-hypothesis-under-review"^^xsd:string ; c:causalHypothesis ?hypothesis .
+  ?hypothesis a e:CausalMechanismHypothesis .
+  ?assumption a e:Proposition . ?evidence a e:EvidenceItem ; e:evidenceSource ?source .
+  ?source a e:SourceVersion .
+  FILTER(STRLEN(STR(?limit)) > 0 && ?strategy IN (
+    "backdoor"^^xsd:string, "frontdoor"^^xsd:string,
+    "instrumental-variable"^^xsd:string, "randomised-design"^^xsd:string))
+ }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "An unidentified review cannot carry an identification strategy or a model-estimated counterfactual." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:identificationStatus "not-identified"^^xsd:string .
+ { $this i:identificationStrategy ?strategy }
+ UNION { $this i:counterfactualScenario ?scenario . ?scenario i:scenarioStatus "model-estimate-under-review"^^xsd:string }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "An unresolved declared confounder blocks conditional identification." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:identificationStatus "conditionally-identified"^^xsd:string ; i:confounderReview ?review .
+ ?review i:confounderStatus "unresolved"^^xsd:string .
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "A confounder marked addressed must cite an identifiable source-version evidence item." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:confounderReview ?review . ?review i:confounderStatus "addressed"^^xsd:string .
+ FILTER NOT EXISTS { ?review i:confounderEvidence ?evidence .
+  ?evidence a e:EvidenceItem ; e:evidenceSource ?source . ?source a e:SourceVersion . }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "Conditional identification must examine each competing mechanism declared by the predecessor, with sourced evidence." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:identificationStatus "conditionally-identified"^^xsd:string ; i:consequenceReview ?previous .
+ ?previous c:competingHypothesis ?competitor .
+ FILTER NOT EXISTS {
+  $this i:alternativeReview ?review .
+  ?review i:reviewedMechanism ?competitor ; i:alternativeStatus "examined"^^xsd:string ;
+          i:alternativeEvidence ?evidence .
+  ?evidence a e:EvidenceItem ; e:evidenceSource ?src . ?src a e:SourceVersion .
+ }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "Conditional identification cannot leave an explicitly reviewed alternative unresolved." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:identificationStatus "conditionally-identified"^^xsd:string ; i:alternativeReview ?review .
+ ?review i:alternativeStatus "unresolved"^^xsd:string .
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "Counterfactual scenarios require an attributed model-local query, observation and intervention in the same graph." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this i:counterfactualScenario ?scenario ; i:causalGraph ?graph ; i:exposureVariable ?t .
+ FILTER NOT EXISTS {
+  ?scenario a i:CounterfactualScenario ; i:scenarioQuery ?q ; i:scenarioIntervention ?inter ;
+            i:scenarioAssumption ?assumption ; i:scenarioSource ?source .
+  ?q a e:CausalQuery ; e:queryMode e:CounterfactualQuery ; e:queryGraph ?graph ;
+        e:queryIntervention ?inter ; e:queryObservation ?observation .
+  ?inter a e:InterventionAssignment ; e:assignmentVariable ?t .
+  ?observation a e:InterventionAssignment .
+  ?assumption a e:Proposition . ?source a e:SourceVersion .
+ }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "A model-estimated counterfactual must retain sourced estimation evidence and remains model-conditional, never observed fact." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this i:counterfactualScenario ?scenario .
+ ?scenario i:scenarioStatus "model-estimate-under-review"^^xsd:string .
+ FILTER NOT EXISTS {
+  ?scenario i:scenarioEstimateEvidence ?evidence .
+  ?evidence a e:EvidenceItem ; e:evidenceSource ?source . ?source a e:SourceVersion .
+ }
+}"""
+ ] ;
+ sh:sparql [
+  sh:message "Counterfactual nodes cannot be directly equated with observed outcomes or asserted as actual economic events." ;
+  sh:select """PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+ $this i:counterfactualScenario ?scenario .
+ { ?scenario owl:sameAs ?actual }
+ UNION { ?actual owl:sameAs ?scenario }
+ UNION { ?scenario a e:RealisedOutcomeRecord }
+ UNION { ?scenario a e:FinancialLossEvent }
+}"""
+ ] .
+
+i:ConfounderReviewShape a sh:NodeShape ; sh:targetClass i:ConfounderReview ;
+ sh:property [ sh:path i:confounderVariable ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSymbol ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:confounderStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+               sh:in ( "unresolved"^^xsd:string "addressed"^^xsd:string "not-applicable"^^xsd:string ) ] ;
+ sh:property [ sh:path i:confounderRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path i:confounderEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+i:AlternativeMechanismReviewShape a sh:NodeShape ; sh:targetClass i:AlternativeMechanismReview ;
+ sh:property [ sh:path i:reviewedMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:CausalMechanismHypothesis ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:alternativeStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+               sh:in ( "unresolved"^^xsd:string "examined"^^xsd:string ) ] ;
+ sh:property [ sh:path i:alternativeRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path i:alternativeEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] .
+
+i:CounterfactualScenarioShape a sh:NodeShape ; sh:targetClass i:CounterfactualScenario ;
+ sh:property [ sh:path i:scenarioQuery ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:CausalQuery ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:scenarioIntervention ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:InterventionAssignment ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:scenarioAssumption ; sh:minCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:scenarioSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path i:scenarioStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+               sh:in ( "hypothetical-not-estimated"^^xsd:string "model-estimate-under-review"^^xsd:string ) ] ;
+ sh:property [ sh:path i:scenarioLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path i:scenarioEstimateEvidence ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ] .
