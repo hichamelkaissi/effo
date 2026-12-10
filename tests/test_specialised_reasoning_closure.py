@@ -4,28 +4,33 @@ The historical 55-document closure must remain exact. A new, import-only
 accounting distribution is additive and forms a second intentional root.
 """
 from pathlib import Path
-import re
 from rdflib import Graph, RDF, OWL, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / 'ontology/profiles/effo-full-specialised-reasoning.ttl'
 ACCOUNTING = 'https://w3id.org/effo/ontology/profiles/effo-accounting'
-DECL = re.compile(r'<([^>]+)>\s+a\s+owl:Ontology\s*;')
-IMPORT = re.compile(r'owl:imports\s+<([^>]+)>')
 PREFIX = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase'
 EXPECTED = {5:48, 6:50, 7:52, 8:54, 9:55}
 
 
-def inventory():
+def inventory(root=ROOT):
+    """Parse each OWL import as RDF, including comma-separated Turtle objects.
+
+    A text regex silently omitted some core imports and made the standalone
+    accounting closure appear to have 17 rather than its actual 23 documents.
+    Never infer the import graph from the surface syntax of a Turtle file.
+    """
     modules, edges = {}, {}
-    for path in (ROOT / 'ontology').rglob('*.ttl'):
-        content = path.read_text()
-        match = DECL.search(content)
-        assert match, path
-        iri = match.group(1)
+    for path in sorted((Path(root) / 'ontology').rglob('*.ttl')):
+        graph = Graph().parse(path, format='turtle')
+        ontologies = set(graph.subjects(RDF.type, OWL.Ontology))
+        assert len(ontologies) == 1, ('Expected exactly one ontology IRI', path)
+        identifier = next(iter(ontologies))
+        assert isinstance(identifier, URIRef), ('Ontology IRI must be a URI', path)
+        iri = str(identifier)
         assert iri not in modules, ('Duplicate ontology IRI', iri)
         modules[iri] = path
-        edges[iri] = set(IMPORT.findall(content))
+        edges[iri] = {str(item) for item in graph.objects(identifier, OWL.imports)}
     return modules, edges
 
 
@@ -116,3 +121,51 @@ def test_specialised_profile_checks_combined_axioms_without_waiving_owl2dl():
     assert 'reasoner.isConsistent()' in source
     assert 'accountingReasoner.isConsistent()' in source
     assert 'getUnsatisfiableClasses()' in source
+
+
+def test_import_inventory_parses_comma_and_semicolon_turtle_lists(tmp_path):
+    """Prevent the parser regression behind the 17-versus-23 failure."""
+    ontology_dir = tmp_path / 'ontology'
+    ontology_dir.mkdir()
+    base = 'urn:effo:import-regression:'
+    for part in ('a', 'b', 'c'):
+        (ontology_dir / (part + '.ttl')).write_text(
+            '@prefix owl: <http://www.w3.org/2002/07/owl#> .\n'
+            f'<{base}{part}> a owl:Ontology ; '
+            f'owl:versionIRI <{base}{part}/v1> .\n', encoding='utf-8')
+    (ontology_dir / 'root.ttl').write_text(
+        '@prefix owl: <http://www.w3.org/2002/07/owl#> .\n'
+        f'<{base}root> a owl:Ontology ; '
+        f'owl:versionIRI <{base}root/v1> ; '
+        f'owl:imports <{base}a>, <{base}b> ; '
+        f'owl:imports <{base}c> .\n', encoding='utf-8')
+    modules, edges = inventory(tmp_path)
+    assert len(modules) == 4
+    assert edges[base+'root'] == {base+'a', base+'b', base+'c'}
+    assert closure(base+'root', edges) == set(modules)
+
+
+def test_import_inventory_rejects_ambiguous_ontology_declarations(tmp_path):
+    ontology_dir = tmp_path / 'ontology'
+    ontology_dir.mkdir()
+    (ontology_dir / 'bad.ttl').write_text(
+        '@prefix owl: <http://www.w3.org/2002/07/owl#> .\n'
+        '<urn:effo:one> a owl:Ontology .\n'
+        '<urn:effo:two> a owl:Ontology .\n', encoding='utf-8')
+    import pytest
+    with pytest.raises(AssertionError, match='Expected exactly one ontology IRI'):
+        inventory(tmp_path)
+
+
+def test_turtle_import_inventory_agrees_with_accounting_distribution_lock():
+    """Cross-check independent RDF parsing against the reviewed 23-file lock."""
+    import json
+    from scripts.check_accounting_distribution_profile import LOCK, check
+
+    modules, edges = inventory()
+    contract = json.loads((ROOT / LOCK).read_text(encoding='utf-8'))
+    actual = {modules[iri].relative_to(ROOT).as_posix()
+              for iri in closure(ACCOUNTING, edges)}
+    assert actual == set(contract['expected_local_import_closure_paths'])
+    assert len(actual) == 23
+    assert check()['closure_documents'] == len(actual)
