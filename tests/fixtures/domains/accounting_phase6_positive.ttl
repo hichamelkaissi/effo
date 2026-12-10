@@ -1,0 +1,18 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:accounting-phase6-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+x:framework a e:AccountingFramework .
+x:period a e:TemporalContext .
+x:source a e:SourceVersion .
+x:statement a e:AccountingFinancialStatement ; e:accStatementFramework x:framework ; e:accStatementPeriod x:period ; e:accStatementSource x:source .
+x:assets a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "150.00"^^xsd:decimal .
+x:liabilities a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.00"^^xsd:decimal .
+x:equity a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "50.00"^^xsd:decimal .
+x:tLiabilities a e:AccountingIdentityTerm ; e:accIdentityCoefficient "1.0"^^xsd:decimal ; e:accIdentityTermQuantity x:liabilities .
+x:tEquity a e:AccountingIdentityTerm ; e:accIdentityCoefficient "1.0"^^xsd:decimal ; e:accIdentityTermQuantity x:equity .
+x:identity a e:AccountingIdentityAssessment ; e:accIdentityStatement x:statement ; e:accIdentityFramework x:framework ; e:accIdentityPeriod x:period ; e:accIdentitySource x:source ; e:accIdentityReportedTotal x:assets ; e:accIdentityTerm x:tLiabilities, x:tEquity ; e:accIdentityKind "assets = liabilities + equity"^^xsd:string .
+x:opening a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "70.00"^^xsd:decimal .
+x:closing a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "85.00"^^xsd:decimal .
+x:netFlow a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "20.00"^^xsd:decimal .
+x:fxAdjustment a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "-5.00"^^xsd:decimal .
+x:bridge a e:AccountingStockFlowBridge ; e:accBridgeStatement x:statement ; e:accBridgeFramework x:framework ; e:accBridgePeriod x:period ; e:accBridgeSource x:source ; e:accBridgeOpening x:opening ; e:accBridgeClosing x:closing ; e:accBridgeNetFlow x:netFlow ; e:accBridgeAdjustment x:fxAdjustment ; e:accBridgeKind "cash and cash-equivalent movement"^^xsd:string .

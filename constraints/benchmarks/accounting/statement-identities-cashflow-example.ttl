@@ -1,0 +1,62 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# This illustrative profile is NOT part of general EFFO validation.
+# Numeric decimal amounts, one currency, exact equality, and sign conventions
+# must be explicitly selected by the calling application.
+e:ExactMonetaryIdentityExampleShape a sh:NodeShape ; sh:targetClass e:AccountingIdentityAssessment ;
+ sh:sparql [ sh:message "Identity terms must have decimal quantities, one unit, and coefficients +1 or -1." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accIdentityReportedTotal ?total ; e:accIdentityTerm ?term .
+  FILTER NOT EXISTS {
+    ?total e:quantityNumber ?n ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    ?term e:accIdentityCoefficient ?coefficient ; e:accIdentityTermQuantity ?q .
+    ?q e:quantityNumber ?v ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    FILTER(DATATYPE(?n) = xsd:decimal && DATATYPE(?v) = xsd:decimal &&
+           DATATYPE(?coefficient) = xsd:decimal && (?coefficient = 1 || ?coefficient = -1))
+  }
+ }""" ] ;
+ sh:sparql [ sh:message "All signed components must total the reported amount under the exact-equality convention." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accIdentityReportedTotal/e:quantityNumber ?reported ; e:accIdentityTerm ?term .
+  ?term e:accIdentityCoefficient ?coef ; e:accIdentityTermQuantity/e:quantityNumber ?amount .
+  FILTER(DATATYPE(?reported) = xsd:decimal && DATATYPE(?coef) = xsd:decimal && DATATYPE(?amount) = xsd:decimal)
+ }
+ GROUP BY $this ?reported
+ HAVING (SUM(?coef * ?amount) != ?reported)""" ] .
+
+e:ExactCashFlowBridgeExampleShape a sh:NodeShape ; sh:targetClass e:AccountingStockFlowBridge ;
+ sh:sparql [ sh:message "Bridge monetary quantities require comparable units and decimal numeric values." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accBridgeOpening ?opening ; e:accBridgeClosing ?closing ; e:accBridgeNetFlow ?flow .
+  FILTER NOT EXISTS {
+    ?opening e:quantityNumber ?o ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    ?closing e:quantityNumber ?c ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    ?flow e:quantityNumber ?f ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    FILTER(DATATYPE(?o) = xsd:decimal && DATATYPE(?c) = xsd:decimal && DATATYPE(?f) = xsd:decimal)
+    FILTER NOT EXISTS {
+      $this e:accBridgeAdjustment ?adjustment .
+      FILTER NOT EXISTS {
+        ?adjustment e:quantityNumber ?a ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+        FILTER(DATATYPE(?a) = xsd:decimal)
+      }
+    }
+  }
+ }""" ] ;
+ sh:sparql [ sh:message "Closing stock must equal opening stock plus net flow and explicitly supplied adjustments." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accBridgeOpening/e:quantityNumber ?o ; e:accBridgeClosing/e:quantityNumber ?c ; e:accBridgeNetFlow/e:quantityNumber ?f .
+  OPTIONAL { $this e:accBridgeAdjustment ?adj . ?adj e:quantityNumber ?a . }
+  FILTER(DATATYPE(?o) = xsd:decimal && DATATYPE(?c) = xsd:decimal && DATATYPE(?f) = xsd:decimal)
+ }
+ GROUP BY $this ?o ?c ?f
+ HAVING ((?o + ?f + SUM(COALESCE(?a, 0))) != ?c)""" ] .

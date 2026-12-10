@@ -1,0 +1,37 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+e:AccountingIdentityAssessmentShape a sh:NodeShape ;
+ sh:targetClass e:AccountingIdentityAssessment ;
+ sh:property [ sh:path e:accIdentityStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accIdentityFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accIdentityPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accIdentitySource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accIdentityReportedTotal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accIdentityTerm ; sh:minCount 1 ; sh:class e:AccountingIdentityTerm ] ;
+ sh:sparql [ sh:message "Identity framework and period must match the reporting statement." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accIdentityStatement ?statement ; e:accIdentityFramework ?framework ; e:accIdentityPeriod ?period .
+  FILTER NOT EXISTS { ?statement e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingIdentityTermShape a sh:NodeShape ; sh:targetClass e:AccountingIdentityTerm ;
+ sh:property [ sh:path e:accIdentityTermQuantity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] .
+
+e:AccountingStockFlowBridgeShape a sh:NodeShape ;
+ sh:targetClass e:AccountingStockFlowBridge ;
+ sh:property [ sh:path e:accBridgeStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accBridgeFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accBridgePeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accBridgeSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accBridgeOpening ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accBridgeClosing ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accBridgeNetFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accBridgeAdjustment ; sh:class e:QuantityValue ] ;
+ sh:sparql [ sh:message "Bridge framework and period must match the associated reported statement." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accBridgeStatement ?statement ; e:accBridgeFramework ?framework ; e:accBridgePeriod ?period .
+  FILTER NOT EXISTS { ?statement e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
