@@ -21,12 +21,16 @@ import org.semanticweb.owlapi.reasoner.OWLReasoner;
 import org.semanticweb.HermiT.ReasonerFactory;
 
 /**
- * Reason over the independent, byte-pinned specialised research profile.
- * Foundation/core acceptance checks are deliberately unchanged.
- * No network IRI fallback is permitted: every import must map to a local file.
+ * Check two deliberately independent local import roots.
+ * The historical 55-document specialised chain stays intact; an additive,
+ * import-only accounting distribution must resolve to accounting + core +
+ * foundations without importing unrelated specialist economics.
+ * Every imported IRI is mapped to a local document; no network fallback.
  */
 public final class SpecialisedProfileChecks {
     private static final String NS = "https://w3id.org/effo/";
+    private static final String ACCOUNTING = NS + "ontology/profiles/effo-accounting";
+    private static final String HISTORICAL = NS + "ontology/profiles/effo-accounting-phase9-closure";
     private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
@@ -34,6 +38,14 @@ public final class SpecialisedProfileChecks {
     private static void require(boolean condition, String name) {
         if (!condition) throw new IllegalStateException("Specialised profile: " + name);
         System.out.println("PASS: " + name);
+    }
+
+    private static Set<IRI> importClosure(OWLOntology ontology) {
+        Set<IRI> result = new HashSet<>();
+        for (OWLOntology item : ontology.getImportsClosure()) {
+            result.add(item.getOntologyID().getOntologyIRI().orElseThrow());
+        }
+        return result;
     }
 
     public static void run(Path root) throws Exception {
@@ -54,45 +66,86 @@ public final class SpecialisedProfileChecks {
                     throw new IOException("Duplicate ontology IRI: " + id);
             }
         }
+        IRI accountingIRI = IRI.create(ACCOUNTING);
+        IRI historicalIRI = IRI.create(HISTORICAL);
+        Set<IRI> heads = new HashSet<>(documents.keySet());
+        heads.removeAll(imported);
+        // S0 continues to describe the *historical specialised chain*;
+        // the standalone accounting root is deliberately not part of it.
+        Set<IRI> historicalHeads = new HashSet<>(heads);
+        historicalHeads.remove(accountingIRI);
+        require(documents.containsKey(accountingIRI) && heads.size() == 2 &&
+                historicalHeads.equals(Set.of(historicalIRI)),
+                "S0: exactly one specialised import-chain head");
+
         OWLOntologyManager m = OWLManager.createOWLOntologyManager();
         m.getIRIMappers().add(id -> documents.getOrDefault(id,
             IRI.create(root.resolve("tools/owl-validation/UNRESOLVED-SPECIALISED-IMPORT").toFile())));
-        // Select the unique import-chain head. New specialised domains extend the
-        // closure without changing this Java validator or its historical checks.
-        Set<IRI> heads = new HashSet<>(documents.keySet());
-        heads.removeAll(imported);
-        require(heads.size() == 1, "S0: exactly one specialised import-chain head");
-        IRI entryId = heads.iterator().next();
-        Path entry = Path.of(documents.get(entryId).toURI());
-        OWLOntology ontology = m.loadOntologyFromOntologyDocument(entry.toFile());
-        Set<IRI> closure = new HashSet<>();
-        for (OWLOntology item : ontology.getImportsClosure()) {
-            closure.add(item.getOntologyID().getOntologyIRI().orElseThrow());
+        OWLOntology ontology = m.loadOntologyFromOntologyDocument(
+            Path.of(documents.get(historicalIRI).toURI()).toFile());
+        OWLOntology standalone = m.loadOntologyFromOntologyDocument(
+            Path.of(documents.get(accountingIRI).toURI()).toFile());
+        Set<IRI> historicClosure = importClosure(ontology);
+        Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
+        historicalDocuments.remove(accountingIRI);
+        require(documents.size() == 56 && historicClosure.size() == 55 &&
+                historicClosure.equals(historicalDocuments),
+                "S1: complete 55-module specialised import closure");
+
+        // Check the independent accounting closure by exact local document
+        // membership, not merely by its module count or by its human label.
+        Set<IRI> accountingExpected = new HashSet<>();
+        for (Map.Entry<IRI, IRI> item : documents.entrySet()) {
+            String rel = directory.relativize(Path.of(item.getValue().toURI()))
+                                  .toString().replace('\\', '/');
+            if (rel.equals("profiles/effo-accounting.ttl") || rel.equals("effo.ttl") ||
+                rel.startsWith("foundations/") || rel.startsWith("core/") ||
+                rel.startsWith("domains/accounting/")) {
+                accountingExpected.add(item.getKey());
+            }
         }
-        require(closure.size() == documents.size() && closure.containsAll(documents.keySet()),
-            "S1: complete " + documents.size() + "-module specialised import closure");
-        // OWLAPI visits imported ontologies separately during profile checking.
-        // In the archived epistemic-evaluation module, three class ranges are
-        // declared in the independently imported foundation/context ontology.
-        // Checking that older module in isolation reports those classes as
-        // undeclared, even though the *complete* 33-document reasoning profile
-        // contains their declarations.  Validate the union of all imported
-        // axioms as one ontology: this is the axiom set actually being reasoned
-        // over, and it preserves the historical byte-pinned modules unchanged.
-        // This is not a waiver: the OWL 2 DL rules still apply to every axiom,
-        // and the full import closure is checked above before merging.
+        Set<IRI> accountingActual = importClosure(standalone);
+        if (accountingExpected.size() != 23 || !accountingActual.equals(accountingExpected) ||
+            accountingActual.contains(historicalIRI)) {
+            throw new IllegalStateException("Standalone accounting import closure differs from independent 23-document scope");
+        }
+
+        // Check the union of the *historical* import closure, preserving the
+        // original semantics and the archived OWL 2 DL declaration policy.
         OWLOntology combined = m.createOntology();
         for (OWLOntology item : ontology.getImportsClosure()) {
             m.addAxioms(combined, item.getAxioms());
         }
+        OWLOntology accountingCombined = m.createOntology();
+        for (OWLOntology item : standalone.getImportsClosure()) {
+            m.addAxioms(accountingCombined, item.getAxioms());
+        }
         var violations = new OWL2DLProfile().checkOntology(combined);
+        var accountingViolations = new OWL2DLProfile().checkOntology(accountingCombined);
         violations.getViolations().forEach(System.out::println);
-        require(violations.isInProfile(), "S2: specialised OWL 2 DL profile");
+        accountingViolations.getViolations().forEach(System.out::println);
+        require(violations.isInProfile() && accountingViolations.isInProfile(),
+                "S2: specialised OWL 2 DL profile");
+
+        // Both independent roots must be coherent. Neither constitutes an
+        // endorsement of source assertions, IFRS compliance or economic truth.
+        OWLReasoner accountingReasoner = new ReasonerFactory().createReasoner(standalone);
+        boolean accountingConsistent;
+        boolean accountingSatisfiable;
+        try {
+            accountingConsistent = accountingReasoner.isConsistent();
+            accountingSatisfiable = accountingConsistent &&
+                accountingReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty();
+        } finally {
+            accountingReasoner.dispose();
+        }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
-            require(reasoner.isConsistent(), "S3: specialised ontology consistency");
-            require(reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
-                "S4: specialised named-class satisfiability");
+            require(accountingConsistent && reasoner.isConsistent(),
+                    "S3: specialised ontology consistency");
+            require(accountingSatisfiable &&
+                    reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "S4: specialised named-class satisfiability");
             OWLDataFactory d = m.getOWLDataFactory();
             require(reasoner.isEntailed(d.getOWLSubClassOfAxiom(
                 d.getOWLClass(IRI.create(NS + "GlobalGameSpecification")),
