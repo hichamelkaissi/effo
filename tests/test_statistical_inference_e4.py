@@ -87,7 +87,7 @@ def test_archived_e3_sources_are_exact():
 
 
 def test_existing_competencies_retained_and_new_cases_optional():
-    from scripts.plan_modular_competencies import CASES,E3_CASES,STAT_INFERENCE,STAT_ESTIMATION,EPISTEMIC
+    from scripts.plan_modular_competencies import E4_CASES as CASES,E3_CASES,STAT_INFERENCE,STAT_ESTIMATION,EPISTEMIC
     assert len(E3_CASES)==16 and len(CASES)==19
     assert len({c.name for c in CASES})==19
     for old,new in zip(E3_CASES,CASES):

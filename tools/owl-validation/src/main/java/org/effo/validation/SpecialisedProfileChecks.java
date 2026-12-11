@@ -83,6 +83,7 @@ public final class SpecialisedProfileChecks {
         IRI dataIRI = IRI.create(NS + "ontology/domains/statistical-data");
         IRI estimationIRI = IRI.create(NS + "ontology/domains/statistical-estimation");
         IRI inferenceIRI = IRI.create(NS + "ontology/domains/statistical-inference");
+        IRI identificationIRI = IRI.create(NS + "ontology/domains/causal-identification");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -92,6 +93,7 @@ public final class SpecialisedProfileChecks {
                 "E3: statistical estimation head and data dependency");
         require(documents.containsKey(inferenceIRI) && heads.remove(inferenceIRI),
                 "E4: independent statistical inference head");
+        require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -147,6 +149,11 @@ public final class SpecialisedProfileChecks {
                 inference.getImportsDeclarations().size() == 1 &&
                 inference.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")),
                 "E4: independent six-document inference closure");
+        OWLOntology identification = m.loadOntologyFromOntologyDocument(Path.of(documents.get(identificationIRI).toURI()).toFile());
+        Set<IRI> identificationExpected = new HashSet<>(inferenceExpected);
+        identificationExpected.remove(inferenceIRI);
+        identificationExpected.add(identificationIRI);
+        require(importClosure(identification).equals(identificationExpected) && identification.getImportsDeclarations().size() == 1 && identification.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")), "E5: independent six-document identification closure");
         Set<IRI> historicClosure = importClosure(ontology);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
         historicalDocuments.remove(accountingIRI);
@@ -159,7 +166,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(dataIRI);
         historicalDocuments.remove(estimationIRI);
         historicalDocuments.remove(inferenceIRI);
-        require(documents.size() == 65 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(identificationIRI);
+        require(documents.size() == 66 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -289,6 +297,10 @@ public final class SpecialisedProfileChecks {
         for (OWLOntology item : inference.getImportsClosure()) {
             m.addAxioms(inferenceCombined, item.getAxioms());
         }
+        OWLOntology identificationCombined = m.createOntology();
+        for (OWLOntology item : identification.getImportsClosure()) m.addAxioms(identificationCombined, item.getAxioms());
+        var identificationViolations = new OWL2DLProfile().checkOntology(identificationCombined);
+        require(identificationViolations.isInProfile(), "E5: causal identification OWL 2 DL profile");
         var inferenceViolations = new OWL2DLProfile().checkOntology(inferenceCombined);
         inferenceViolations.getViolations().forEach(System.out::println);
         require(inferenceViolations.isInProfile(), "E4: statistical inference OWL 2 DL profile");
@@ -397,6 +409,11 @@ public final class SpecialisedProfileChecks {
         } finally {
             inferenceReasoner.dispose();
         }
+        OWLReasoner identificationReasoner = new ReasonerFactory().createReasoner(identification);
+        try {
+            require(identificationReasoner.isConsistent(), "E5: causal identification consistency");
+            require(identificationReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "E5: causal identification named-class satisfiability");
+        } finally { identificationReasoner.dispose(); }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&

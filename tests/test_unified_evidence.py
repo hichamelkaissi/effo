@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==217
+    assert len(result['owl_pass_entries'])==222
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -70,10 +70,11 @@ def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_p
     assert old['requirement_controls']==new['requirement_controls']
     entries=new['expected_pass_entries'];legacy=old['expected_pass_entries']
     assert len(legacy)==206 and entries[:206]==legacy
-    added=entries[206:]
-    assert len(added)==11 and len(set(entries))==217
+    added=entries[206:217]
+    assert len(added)==11 and len(set(entries))==222
     assert sum(x.startswith('E3: ') for x in added)==6
     assert sum(x.startswith('E4: ') for x in added)==5
+    assert entries[217:]==['E5: independent causal identification head', 'E5: independent six-document identification closure', 'E5: causal identification OWL 2 DL profile', 'E5: causal identification consistency', 'E5: causal identification named-class satisfiability']
     report=tmp_path/'owl.txt'
     def emit(items): report.write_text('\n'.join('PASS: '+x for x in items)+'\n[INFO] BUILD SUCCESS\n')
     emit(entries)

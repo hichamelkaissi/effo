@@ -155,12 +155,25 @@ DEFEATER = Link('defeater', 'defeaterTargetAssessment', 'assessment', 'DefeaterA
                 'EvidenceAssessment', 'EvidenceAssessment', 'Proposition')
 INFERENCE_LINKS = (RESULT, RESULT_SOURCE, RESULT_ASSERTION, RESULT_REPRESENTATION,
                    RESULT_APPLICATION, HYPOTHESIS, UNCERTAINTY, UNCERTAINTY_TARGET, UNCERTAINTY_SOURCE, ASSERTION_CONTENT, ASSESSMENT)
-CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_INFERENCE,), c.links) for c in E3_CASES) + (
+E4_CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_INFERENCE,), c.links) for c in E3_CASES) + (
     Case('statistical-inference', (STAT_INFERENCE,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC, STAT_DATA, STAT_ESTIMATION), INFERENCE_LINKS),
     Case('inference-estimation', (STAT_INFERENCE, STAT_ESTIMATION), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC), INFERENCE_LINKS + STATS),
     Case('inference-epistemic-evaluation', (STAT_INFERENCE, EPISTEMIC), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, STAT_DATA, STAT_ESTIMATION), INFERENCE_LINKS + (DEFEATER,)),
 )
 
+STAT_IDENTIFICATION = D + 'causal-identification'
+IDENTIFICATION_LINKS = (
+    Link('argument','identificationTarget','target','CausalIdentificationArgument','InformationContent','InformationContent','Occurrence',True),
+    Link('argument','identificationAssumption','assumption','CausalIdentificationArgument','Proposition','InformationContent','Proposition'),
+    Link('argument','identificationConclusion','assertion','CausalIdentificationArgument','AssertionRecord','InformationContent','AssertionRecord'),
+    Link('argument','identificationMethod','novel-method','CausalIdentificationArgument','AssessmentMethod','InformationContent','CausalEdge'),
+    Link('argument','identificationSource','source','CausalIdentificationArgument','SourceVersion','InformationContent','EvidenceAssessment'),
+)
+CASES = tuple(Case(c.name,c.roots,c.excluded+(STAT_IDENTIFICATION,),c.links) for c in E4_CASES) + (
+    Case('causal-identification',(STAT_IDENTIFICATION,),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE),IDENTIFICATION_LINKS),
+    Case('identification-inference',(STAT_IDENTIFICATION,STAT_INFERENCE),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION),IDENTIFICATION_LINKS+INFERENCE_LINKS),
+    Case('identification-epistemic',(STAT_IDENTIFICATION,EPISTEMIC),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE),IDENTIFICATION_LINKS+(ASSESSMENT,DEFEATER)),
+)
 
 def selected_plan(modules, case):
     entries = plan(modules, case.roots)
