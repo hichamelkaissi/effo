@@ -85,6 +85,7 @@ public final class SpecialisedProfileChecks {
         IRI inferenceIRI = IRI.create(NS + "ontology/domains/statistical-inference");
         IRI identificationIRI = IRI.create(NS + "ontology/domains/causal-identification");
         IRI evaluationIRI = IRI.create(NS + "ontology/domains/statistical-evaluation");
+        IRI payoffIRI = IRI.create(NS + "ontology/domains/asset-pricing-payoffs");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -96,6 +97,7 @@ public final class SpecialisedProfileChecks {
                 "E4: independent statistical inference head");
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
         require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
+        require(documents.containsKey(payoffIRI) && heads.remove(payoffIRI), "AP2: independent payoff ontology head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -177,7 +179,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(inferenceIRI);
         historicalDocuments.remove(identificationIRI);
         historicalDocuments.remove(evaluationIRI);
-        require(documents.size() == 67 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(payoffIRI);
+        require(documents.size() == 68 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -264,6 +267,15 @@ public final class SpecialisedProfileChecks {
             supportActual.contains(topologyIRI) || supportActual.contains(accountingIRI)) {
             throw new IllegalStateException("Independent contingent support closure violates 12-document scope");
         }
+
+        OWLOntology payoff = m.loadOntologyFromOntologyDocument(Path.of(documents.get(payoffIRI).toURI()).toFile());
+        Set<IRI> payoffExpected = new HashSet<>(supportExpected);
+        payoffExpected.remove(supportIRI);
+        payoffExpected.add(payoffIRI);
+        require(payoffExpected.size() == 12 && importClosure(payoff).equals(payoffExpected) &&
+                payoff.getImportsDeclarations().size() == 1 &&
+                payoff.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/financial-instruments")),
+                "AP2: independent twelve-document payoff closure");
 
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
@@ -434,6 +446,7 @@ public final class SpecialisedProfileChecks {
             require(evaluationReasoner.isConsistent(), "E6: statistical evaluation consistency");
             require(evaluationReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "E6: statistical evaluation named-class satisfiability");
         } finally { evaluationReasoner.dispose(); }
+        checkPayoffSemantics(m, payoff);
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
@@ -454,5 +467,90 @@ public final class SpecialisedProfileChecks {
             reasoner.dispose();
         }
     }
+    private static void checkPayoffSemantics(OWLOntologyManager m, OWLOntology payoff) throws Exception {
+        OWLOntology combined = m.createOntology();
+        for (OWLOntology item : payoff.getImportsClosure()) m.addAxioms(combined, item.getAxioms());
+        var profile = new OWL2DLProfile().checkOntology(combined);
+        profile.getViolations().forEach(System.out::println);
+        require(profile.isInProfile(), "AP2: payoff OWL 2 DL profile");
+        OWLReasoner schema = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(schema.isConsistent() && schema.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP2: payoff consistency and named-class satisfiability");
+        } finally { schema.dispose(); }
+        OWLDataFactory d = m.getOWLDataFactory();
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLClass> cls =
+                name -> d.getOWLClass(IRI.create(NS + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLNamedIndividual> ind =
+                name -> d.getOWLNamedIndividual(IRI.create("urn:effo:ap2:formal:" + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLObjectProperty> prop =
+                name -> d.getOWLObjectProperty(IRI.create(NS + name));
+        java.util.function.BiConsumer<String, String> type = (name, kind) ->
+                m.addAxiom(combined, d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+        String[][] links = {
+            {"payoff-a", "payoffSubject", "resource"},
+            {"payoff-a", "payoffRepresentation", "symbol-a"},
+            {"payoff-a", "payoffCondition", "condition"},
+            {"payoff-b", "payoffSubject", "resource"},
+            {"payoff-c", "payoffSubject", "equipment"},
+            {"payoff-c", "payoffRepresentation", "performance-description"},
+            {"valuation-a", "valuationPayoff", "payoff-a"},
+            {"valuation-b", "valuationPayoff", "payoff-b"},
+            {"valuation-a", "valuationSpecification", "model-a"},
+            {"valuation-b", "valuationSpecification", "model-b"},
+            {"model-a", "specificationComponent", "payoff-a"},
+            {"model-b", "specificationComponent", "payoff-b"},
+            {"valuation-a", "valueSubject", "resource"},
+            {"valuation-b", "valueSubject", "resource"},
+            {"quote", "valueSubject", "resource"},
+            {"payoff-b", "payoffContractualFlow", "flow"},
+            {"flow", "cashFlowCondition", "condition"}
+        };
+        for (String[] link : links) {
+            m.addAxiom(combined, d.getOWLObjectPropertyAssertionAxiom(prop.apply(link[1]), ind.apply(link[0]), ind.apply(link[2])));
+        }
+        type.accept("resource", "EconomicResource");
+        type.accept("quote", "QuotedPriceRecord");
+        type.accept("symbol-a", "MathematicalSymbol");
+        type.accept("incomplete", "PayoffSpecification");
+        // An application-local subclass is not a new EFFO vocabulary term.
+        var novel = d.getOWLClass(IRI.create("urn:effo:ap2:formal:NovelPayoff"));
+        m.addAxiom(combined, d.getOWLDeclarationAxiom(novel));
+        m.addAxiom(combined, d.getOWLSubClassOfAxiom(novel, cls.apply("PayoffSpecification")));
+        m.addAxiom(combined, d.getOWLClassAssertionAxiom(novel, ind.apply("payoff-b")));
+        OWLReasoner fixture = new ReasonerFactory().createReasoner(combined);
+        try {
+            if (!fixture.isConsistent()) throw new IllegalStateException("AP2: inconsistent synthetic payoff fixture");
+            java.util.function.BiPredicate<String, String> entails = (name, kind) ->
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+            require(entails.test("payoff-a", "PayoffSpecification") && entails.test("payoff-a", "InformationContent") &&
+                    entails.test("valuation-a", "ValuationRecord") && entails.test("valuation-a", "MonetaryValueRecord") &&
+                    entails.test("model-a", "ModelSpecification") && entails.test("condition", "Proposition") &&
+                    entails.test("flow", "ContractualCashFlow") && entails.test("payoff-b", "PayoffSpecification") &&
+                    entails.test("payoff-c", "PayoffSpecification") && entails.test("performance-description", "InformationContent"),
+                    "AP2: payoff and valuation positive typing");
+            require(!entails.test("payoff-a", "PaymentActivity") && !entails.test("payoff-a", "ContractualCashFlow") &&
+                    !entails.test("payoff-b", "ContractualCashFlow") && !entails.test("payoff-b", "DirectedClaim") &&
+                    !entails.test("flow", "PaymentActivity") && !entails.test("valuation-a", "PriceRecord") &&
+                    !entails.test("quote", "ValuationRecord") && !entails.test("quote", "TransactionPriceRecord") &&
+                    !entails.test("resource", "FinancialInstrument") && !entails.test("equipment", "FinancialInstrument") &&
+                    !entails.test("payoff-c", "ValuationRecord") && !entails.test("payoff-c", "ContractualCashFlow") &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("valuation-a"), ind.apply("valuation-b"))) &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("payoff-b"), ind.apply("flow"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("valuationPayoff"), ind.apply("valuation-a"), ind.apply("payoff-b"))),
+                    "AP2: payoff and valuation epistemic non-entailments");
+        } finally { fixture.dispose(); }
+        // A later assertion can extend an incomplete record without forcing a model,
+        // contractual flow, price, probability distribution or occurrence.
+        m.addAxiom(combined, d.getOWLObjectPropertyAssertionAxiom(prop.apply("payoffSubject"), ind.apply("incomplete"), ind.apply("resource")));
+        OWLReasoner extended = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(extended.isConsistent() &&
+                    extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PayoffSpecification"), ind.apply("incomplete"))) &&
+                    !extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("ContractualCashFlow"), ind.apply("incomplete"))),
+                    "AP2: incomplete and extended payoff descriptions consistent");
+        } finally { extended.dispose(); }
+    }
+
     private SpecialisedProfileChecks() { }
 }

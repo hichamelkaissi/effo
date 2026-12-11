@@ -1,0 +1,15 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:ap2:shape:> .
+
+# Opt-in validation of present links only; no closed-world completeness policy.
+s:Payoff a sh:NodeShape ; sh:targetClass e:PayoffSpecification ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:payoffSubject ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Entity ] ;
+  sh:property [ sh:path e:payoffRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:payoffCondition ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Proposition ] ;
+  sh:property [ sh:path e:payoffContractualFlow ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ContractualCashFlow ] .
+
+s:Valuation a sh:NodeShape ; sh:targetClass e:ValuationRecord ;
+  sh:property [ sh:path e:valuationSpecification ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelSpecification ] ;
+  sh:property [ sh:path e:valuationPayoff ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:PayoffSpecification ] .

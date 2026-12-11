@@ -1,0 +1,39 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/asset-pricing-payoffs> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/asset-pricing-payoffs/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+  rdfs:label "EFFO payoff and valuation semantics"@en ;
+  rdfs:comment "Optional model-neutral payoff descriptions and valuation links. No universal pricing equation or market assumption."@en .
+
+e:PayoffSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "Payoff specification"@en ;
+  rdfs:comment "Information content describing one or more possible outcomes or payoff mappings for an economic or decision problem. May be hypothetical, deterministic, uncertain, monetary or non-monetary, contractual or non-contractual, and incomplete. Distinct from an actual occurrence; does not establish a legal claim, a realised payment or a market price."@en .
+
+e:payoffSubject a owl:ObjectProperty ;
+  rdfs:domain e:PayoffSpecification ; rdfs:range e:Entity ;
+  rdfs:label "payoffSubject"@en ; rdfs:comment "Subject of the specified payoff, such as an instrument, resource, position, project or model alternative; no implication of tradeability or ownership."@en .
+
+e:payoffRepresentation a owl:ObjectProperty ;
+  rdfs:domain e:PayoffSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "payoffRepresentation"@en ; rdfs:comment "Representation of a possible payoff, including a scoped symbol, expression, scenario description or recorded magnitude; not a realised outcome."@en .
+
+e:payoffCondition a owl:ObjectProperty ;
+  rdfs:domain e:PayoffSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "payoffCondition"@en ; rdfs:comment "Condition relevant to the payoff specification; its presence neither establishes its truth nor imposes a logical connective on multiple conditions."@en .
+
+e:payoffContractualFlow a owl:ObjectProperty ;
+  rdfs:domain e:PayoffSpecification ; rdfs:range e:ContractualCashFlow ;
+  rdfs:label "payoffContractualFlow"@en ; rdfs:comment "Optional reference to a contractual flow represented or considered by the payoff specification; neither identity with the flow nor its execution is implied."@en .
+
+e:valuationSpecification a owl:ObjectProperty ;
+  rdfs:domain e:ValuationRecord ; rdfs:range e:ModelSpecification ;
+  rdfs:label "valuationSpecification"@en ; rdfs:comment "Model specification used for this valuation; no implication that its assumptions are true or that the result is uniquely correct."@en .
+
+e:valuationPayoff a owl:ObjectProperty ;
+  rdfs:domain e:ValuationRecord ; rdfs:range e:PayoffSpecification ;
+  rdfs:label "valuationPayoff"@en ; rdfs:comment "Payoff specification considered in this valuation; no prescribed pricing functional, additivity, sign, probability measure or execution."@en .
