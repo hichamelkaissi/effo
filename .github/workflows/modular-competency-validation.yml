@@ -42,6 +42,18 @@ jobs:
             -Dexec.executable=java -Dexec.classpathScope=runtime \
             "-Dexec.args=-classpath %classpath org.effo.validation.ModularCompetencyChecks \"$GITHUB_WORKSPACE\" \"$RUNNER_TEMP/effo-phase9-cases\"" \
             2>&1 | tee validation-results/modular-owl.txt
+      - name: Run E7 cross-module competencies with cached Maven dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m scripts.statistical_e7_competencies --output "$RUNNER_TEMP/effo-e7-cases" 2>&1 | tee validation-results/e7-plans.txt
+          # The preceding step compiled the Java sources and resolved the same plugin.
+          # Offline mode is fail-closed if a dependency is not cached.
+          mvn -o -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            org.codehaus.mojo:exec-maven-plugin:3.5.0:exec \
+            -Dexec.executable=java -Dexec.classpathScope=runtime \
+            "-Dexec.args=-classpath %classpath org.effo.validation.StatisticalE7Checks \"$GITHUB_WORKSPACE\" \"$RUNNER_TEMP/effo-e7-cases\"" \
+            2>&1 | tee validation-results/e7-owl.txt
       - name: Upload modular competency evidence
         if: always()
         uses: actions/upload-artifact@v6
