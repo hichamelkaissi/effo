@@ -97,7 +97,7 @@ def test_live_archive_preserves_accepted_validation_sources():
 
 
 def test_new_formal_competencies_keep_legacy_selections_independent():
-    from scripts.plan_modular_competencies import CASES, LEGACY_CASES, STAT_DATA, STAT_ESTIMATION
+    from scripts.plan_modular_competencies import E3_CASES as CASES, LEGACY_CASES, STAT_DATA, STAT_ESTIMATION
     assert len(LEGACY_CASES) == 12
     assert len(CASES) == 16
     assert len({c.name for c in CASES}) == len(CASES)

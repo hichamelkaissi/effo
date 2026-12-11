@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==206
+    assert len(result['owl_pass_entries'])==217
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -57,3 +57,35 @@ def test_unified_evidence_without_site_packages(tmp_path):
     )
     subprocess.run([sys.executable, '-S', '-c', code, *map(str, paths)],
                    cwd=ROOT, check=True, capture_output=True, text=True)
+
+
+def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_path):
+    from hashlib import sha1
+    path=ROOT/'docs/validation/owl-pass-contract.json'
+    archived=ROOT/'docs/validation/archive/statistics-e4/pre-integration/docs/validation/owl-pass-contract.json.txt'
+    raw=archived.read_bytes()
+    assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()=='32455ed4fda2d230c06e2356a17d7d406ede5c5b'
+    old=json.loads(raw);new=json.loads(path.read_text())
+    assert old['question_controls']==new['question_controls']
+    assert old['requirement_controls']==new['requirement_controls']
+    entries=new['expected_pass_entries'];legacy=old['expected_pass_entries']
+    assert len(legacy)==206 and entries[:206]==legacy
+    added=entries[206:]
+    assert len(added)==11 and len(set(entries))==217
+    assert sum(x.startswith('E3: ') for x in added)==6
+    assert sum(x.startswith('E4: ') for x in added)==5
+    report=tmp_path/'owl.txt'
+    def emit(items): report.write_text('\n'.join('PASS: '+x for x in items)+'\n[INFO] BUILD SUCCESS\n')
+    emit(entries)
+    assert read_owl(report,entries)==entries
+    # Reproduce E3's extra-pass failure against the stale 206-entry contract.
+    emit(legacy+added[:6])
+    with pytest.raises(ValueError): read_owl(report,legacy)
+    assert read_owl(report,legacy+added[:6])==legacy+added[:6]
+    for missing in added:
+        emit([x for x in entries if x!=missing])
+        with pytest.raises(ValueError): read_owl(report,entries)
+    emit(entries+[added[-1]])
+    with pytest.raises(ValueError): read_owl(report,entries)
+    emit(entries+['unreviewed new control'])
+    with pytest.raises(ValueError): read_owl(report,entries)

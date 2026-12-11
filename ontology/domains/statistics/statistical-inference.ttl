@@ -1,0 +1,40 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/statistical-inference> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/statistical-inference/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/effo> ;
+  rdfs:comment "Optional domain-neutral vocabulary for reported inferential outputs and method-qualified uncertainty. No empirical truth, probability interpretation or particular method is asserted."@en .
+
+e:StatisticalInferenceResult a owl:Class ;
+  rdfs:subClassOf e:InformationContent ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Statistical inference result"@en ;
+  rdfs:comment "Identified recorded output of an inferential procedure, including a reported or hypothetical result; not the execution, underlying phenomenon, or certification of the proposition it concerns."@en .
+
+e:statInferenceHypothesis a owl:ObjectProperty ; rdfs:domain e:StatisticalInference ; rdfs:range e:Proposition ;
+  rdfs:label "statInferenceHypothesis"@en ; rdfs:comment "Proposition explicitly under investigation; no assumption that it is true, false, or a mandatory null hypothesis."@en .
+
+e:statResultProcedure a owl:ObjectProperty ; rdfs:domain e:StatisticalInferenceResult ; rdfs:range e:StatisticalInference ;
+  rdfs:label "statResultProcedure"@en ; rdfs:comment "Specified inferential procedure associated with this reported result; does not establish that the procedure was executed correctly."@en .
+
+e:statResultApplication a owl:ObjectProperty ; rdfs:domain e:StatisticalInferenceResult ; rdfs:range e:ModelApplication ;
+  rdfs:label "statResultApplication"@en ; rdfs:comment "Explicitly identified application associated with the result, if known; no application is inferred from a specification alone."@en .
+
+e:statResultAssertion a owl:ObjectProperty ; rdfs:domain e:StatisticalInferenceResult ; rdfs:range e:AssertionRecord ;
+  rdfs:label "statResultAssertion"@en ; rdfs:comment "Attributed assertion reporting or interpreting the result; neither the assertion nor its proposition is thereby verified."@en .
+
+e:statResultRepresentation a owl:ObjectProperty ; rdfs:domain e:StatisticalInferenceResult ; rdfs:range e:InformationContent ;
+  rdfs:label "statResultRepresentation"@en ; rdfs:comment "Recorded output, including estimates, intervals, distributions, test statistics, decisions or other structured content; no fixed output type is required."@en .
+
+e:statResultSource a owl:ObjectProperty ; rdfs:domain e:StatisticalInferenceResult ; rdfs:range e:SourceVersion ;
+  rdfs:label "statResultSource"@en ; rdfs:comment "Source version reporting the result; authenticity does not establish correctness or independent confirmation."@en .
+
+e:statUncertaintyProcedure a owl:ObjectProperty ; rdfs:domain e:UncertaintyDescription ; rdfs:range e:StatisticalInference ;
+  rdfs:label "statUncertaintyProcedure"@en ; rdfs:comment "Specified statistical procedure underlying the uncertainty description, when applicable; not a universal interpretation of probability."@en .
+
+e:statUncertaintyRepresentation a owl:ObjectProperty ; rdfs:domain e:UncertaintyDescription ; rdfs:range e:InformationContent ;
+  rdfs:label "statUncertaintyRepresentation"@en ; rdfs:comment "Representation of uncertainty, numerical or qualitative, such as an interval, distribution, set, bound or sensitivity description; no generic truth score."@en .
+
+e:statUncertaintySource a owl:ObjectProperty ; rdfs:domain e:UncertaintyDescription ; rdfs:range e:SourceVersion ;
+  rdfs:label "statUncertaintySource"@en ; rdfs:comment "Source version reporting the uncertainty description; not an endorsement of its calibration or applicability."@en .

@@ -18,6 +18,7 @@ SUPPORT = 'https://w3id.org/effo/ontology/domains/contingent-financial-support'
 PREFIX = 'https://w3id.org/effo/ontology/profiles/effo-accounting-phase'
 DATA = 'https://w3id.org/effo/ontology/domains/statistical-data'
 ESTIMATION = 'https://w3id.org/effo/ontology/domains/statistical-estimation'
+INFERENCE = 'https://w3id.org/effo/ontology/domains/statistical-inference'
 EXPECTED = {5:48, 6:50, 7:52, 8:54, 9:55}
 
 
@@ -65,15 +66,15 @@ def closure(root, edges):
 def test_complete_local_owl_import_closure():
     modules, edges = inventory()
     phase, root = current_accounting_root(modules)
-    assert len(modules) == EXPECTED[phase] + 9
+    assert len(modules) == EXPECTED[phase] + 10
     assert ACCOUNTING in modules
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT, ESTIMATION}, ('Unexpected roots', heads)
+    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT, ESTIMATION, INFERENCE}, ('Unexpected roots', heads)
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
-    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION}
+    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION, INFERENCE}
     accounting = closure(ACCOUNTING, edges)
     assert len(accounting) == 23
     network = closure(NETWORK, edges)
@@ -103,7 +104,11 @@ def test_complete_local_owl_import_closure():
     assert len(data) == 6
     assert estimation == data | {ESTIMATION}
     assert len(estimation) == 7
-    assert historic | accounting | network | topology | clearing | strategic | support | estimation == set(modules)
+    inference = closure(INFERENCE, edges)
+    assert edges[INFERENCE] == {'https://w3id.org/effo/ontology/effo'}
+    assert inference == closure('https://w3id.org/effo/ontology/effo', edges) | {INFERENCE}
+    assert len(inference) == 6
+    assert historic | accounting | network | topology | clearing | strategic | support | estimation | inference == set(modules)
     assert closure(NETWORK_DOMAIN, edges) == network - {NETWORK}
     assert accounting - historic == {ACCOUNTING}
     assert not any('/macroeconomics' in iri or '/microeconomics' in iri or
@@ -140,7 +145,7 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     modules, edges = inventory()
     _, root = current_accounting_root(modules)
     historical = closure(root, edges)
-    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION}
+    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION, INFERENCE}
     union = Graph()
     for iri in historical:
         union.parse(modules[iri], format='turtle')

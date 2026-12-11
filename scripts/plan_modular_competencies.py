@@ -117,12 +117,48 @@ PROCEDURE_NOT_RUN = Link('procedure', 'statInferenceEstimator', 'estimator', 'St
                          'StatisticalEstimator', 'InformationContent', 'ModelApplication')
 STATS = (DATUM, SAMPLE, STAT_MODEL, ESTIMAND, ESTIMATOR, ESTIMATE, ESTIMATE_RUN, PROCEDURE,
          ESTIMATE_NOT_TARGET, ESTIMATE_SOURCE, PROCEDURE_NOT_RUN)
-CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_DATA, STAT_ESTIMATION), c.links)
+E3_CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_DATA, STAT_ESTIMATION), c.links)
               for c in LEGACY_CASES) + (
     Case('statistical-data', (STAT_DATA,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC, STAT_ESTIMATION), (DATUM, SAMPLE)),
     Case('statistical-estimation', (STAT_ESTIMATION,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC), STATS),
     Case('estimation-financial-networks', (STAT_ESTIMATION, NETWORK), (CLEARING, STRATEGIC, SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC, EPISTEMIC), STATS + (DEBTOR,)),
     Case('estimation-epistemic-evaluation', (STAT_ESTIMATION, EPISTEMIC), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC), STATS),
+)
+
+
+# E4: method-neutral inference. The existing HermiT harness checks both
+# positive typing and absence of inappropriate type entailments.
+STAT_INFERENCE = D + 'statistical-inference'
+RESULT = Link('result', 'statResultProcedure', 'procedure', 'StatisticalInferenceResult',
+              'StatisticalInference', 'InformationContent', 'Occurrence', True)
+RESULT_SOURCE = Link('result', 'statResultSource', 'source', 'StatisticalInferenceResult',
+                     'SourceVersion', 'InformationContent', 'Proposition')
+RESULT_ASSERTION = Link('result', 'statResultAssertion', 'assertion', 'StatisticalInferenceResult',
+                        'AssertionRecord', 'InformationContent', 'AssertionRecord')
+RESULT_REPRESENTATION = Link('result', 'statResultRepresentation', 'estimate', 'StatisticalInferenceResult',
+                             'InformationContent', 'InformationContent', 'EvidenceAssessment')
+RESULT_APPLICATION = Link('result', 'statResultApplication', 'run', 'StatisticalInferenceResult',
+                          'ModelApplication', 'InformationContent', 'ModelApplication')
+UNCERTAINTY_SOURCE = Link('uncertainty', 'statUncertaintySource', 'source', 'UncertaintyDescription',
+                          'SourceVersion', 'InformationContent', 'AssertionRecord')
+HYPOTHESIS = Link('procedure', 'statInferenceHypothesis', 'hypothesis', 'StatisticalInference',
+                  'Proposition', 'InformationContent', 'ModelApplication')
+UNCERTAINTY = Link('uncertainty', 'statUncertaintyProcedure', 'procedure', 'UncertaintyDescription',
+                   'StatisticalInference', 'InformationContent', 'EvidenceAssessment')
+UNCERTAINTY_TARGET = Link('uncertainty', 'statUncertaintyRepresentation', 'uncertainty-output',
+                          'UncertaintyDescription', 'InformationContent', 'InformationContent', 'Proposition')
+ASSERTION_CONTENT = Link('assertion', 'assertsContent', 'hypothesis', 'AssertionRecord',
+                         'Proposition', 'InformationContent', 'Occurrence')
+ASSESSMENT = Link('assessment', 'assessmentTarget', 'result', 'EvidenceAssessment',
+                  'Entity', 'Entity', 'Proposition')
+DEFEATER = Link('defeater', 'defeaterTargetAssessment', 'assessment', 'DefeaterAssessment',
+                'EvidenceAssessment', 'EvidenceAssessment', 'Proposition')
+INFERENCE_LINKS = (RESULT, RESULT_SOURCE, RESULT_ASSERTION, RESULT_REPRESENTATION,
+                   RESULT_APPLICATION, HYPOTHESIS, UNCERTAINTY, UNCERTAINTY_TARGET, UNCERTAINTY_SOURCE, ASSERTION_CONTENT, ASSESSMENT)
+CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_INFERENCE,), c.links) for c in E3_CASES) + (
+    Case('statistical-inference', (STAT_INFERENCE,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC, STAT_DATA, STAT_ESTIMATION), INFERENCE_LINKS),
+    Case('inference-estimation', (STAT_INFERENCE, STAT_ESTIMATION), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC), INFERENCE_LINKS + STATS),
+    Case('inference-epistemic-evaluation', (STAT_INFERENCE, EPISTEMIC), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, STAT_DATA, STAT_ESTIMATION), INFERENCE_LINKS + (DEFEATER,)),
 )
 
 
