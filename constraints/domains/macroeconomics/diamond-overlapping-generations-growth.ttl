@@ -53,4 +53,29 @@ e:DiamondTransferShape a sh:NodeShape ; sh:targetClass e:DiamondEmpiricalTransfe
  sh:property [ sh:path e:diaTransferClaim ; sh:minCount 1 ; sh:class e:DiamondConditionalClaim ] ;
  sh:property [ sh:path e:diaTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
  sh:property [ sh:path e:diaTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] ;
- sh:sparql [ sh:message "Supported transfer needs independent empirical evidence and a warrant with the exact theoretical premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diaTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:diaTransferClaim ?c . FILTER (NOT EXISTS { $this e:diaTransferEvidence ?v } || NOT EXISTS { $this e:diaTransferWarrant ?w . ?w e:guardianWarrantPremise ?c }) }""" ] .
+ sh:sparql [ sh:message "Supported transfer needs independent empirical evidence and a warrant with the exact theoretical premise." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX adopt: <urn:effo:empirical-adoption:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this e:diaTransferStatus "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this adopt:targetProposition ?target ; adopt:inquiry ?ctx ;
+          e:diaTransferClaim ?premise ; e:diaTransferWarrant ?w ;
+          e:diaTransferEvidence ?ev .
+    ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
+       e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
+       e:guardianWarrantDisposition "supported"^^xsd:string .
+    ?ev a e:EvidenceItem ; e:evidenceSource ?source .
+    FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
+    FILTER NOT EXISTS { $this adopt:targetProposition ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { $this adopt:inquiry ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS { $this e:diaTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS {
+      $this e:diaTransferClaim ?required .
+      FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?required }
+    }
+  }
+}""" ] .

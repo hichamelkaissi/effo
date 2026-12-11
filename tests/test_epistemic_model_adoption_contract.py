@@ -19,6 +19,8 @@ def positive_transfer(model):
   g=solow_fixture();ns=S;stem='solow';transfer=S.transfer;w=S.transferWarrant;claim=S.conditionalClaim;context=S.context
  else:
   g=ramsey_fixture();ns=R;stem='ramsey';transfer=R.transfer;w=R.warrant;claim=R.claim;context=R.context
+ target = S.empiricalConclusion if model == 'solow' else R.empiricalClaim
+ g.add((transfer,Namespace('urn:effo:empirical-adoption:').targetProposition,target))
  ev=ns.supportingEvidence
  g.add((ev,RDF.type,E.EvidenceItem))
  g.add((ev,E.evidenceSource,ns.romer))

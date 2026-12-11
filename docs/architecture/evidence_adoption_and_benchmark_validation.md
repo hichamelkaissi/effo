@@ -36,20 +36,13 @@ graph, not independent empirical verification of its contents.
 
 ## Growth-model empirical transfers
 
-A supported Solow or Ramsey empirical transfer must have at least one warrant
-that is currently labelled supported, belongs to the same inquiry, explicitly
-uses the cited theoretical claim as a premise, has a concrete conclusion, and
-shares an identifiable evidence item with the transfer. Multiple statuses on
-one transfer are prohibited; different assessors or revision times need
-separate assessment records.
+A supported empirical transfer in Solow, Ramsey or Diamond identifies its empirical proposition using `<urn:effo:empirical-adoption:targetProposition>`. Record the intended target independently when posing the question. Solow and Ramsey retain their existing transfer-context properties. Diamond uses `<urn:effo:empirical-adoption:inquiry>`. These two predicates belong to the validation profile. The target and inquiry each identify one resource.
 
-This is an *existential* warrant test: additional challenged or withdrawn
-warrants are retained for dissent and provenance. It does not certify a
-mathematical proof or independent support. The current growth-transfer schema
-still lacks a direct `empirical target proposition` link, so exact proposition
-alignment between multiple warrants remains a documented future extension;
-we should address that via a reusable, cross-domain assessment abstraction,
-not more one-off model-specific properties.
+At least one supported warrant must conclude that proposition in that inquiry, use the stated theoretical premises and share a sourced evidence item with the transfer. Additional dissenting warrants may be recorded. For a legacy supported transfer, recover its intended proposition and inquiry from the original assessment before revalidating. If either is unknown, preserve the original as an attributed record and leave the new adoption unresolved.
+
+A model-revision impact can record an author's judgement. An agent adopting that judgement should create a Guardian disposition with its own matching warrant. A mathematical claim requires grounds appropriate to its derivation. An application to observed economies also needs empirical support.
+
+The design draws on Jennifer Nagel’s discussion of testimony and the grounds for knowledge in *Knowledge: A Very Short Introduction*, and Peter Godfrey-Smith’s treatment of confirmation and corroboration in *Theory and Reality*, second edition. Validation checks whether the recorded grounds address the claim. Their substantive adequacy remains open to challenge and revision.
 
 ## Adversarial test obligations
 

@@ -1,4 +1,5 @@
 """Phase 4.3a: conditional Solow predictions, not empirical truth from authority."""
+from scripts.empirical_transfer import supported_transfer_conforms
 from pathlib import Path
 import pytest
 from rdflib import Graph,Namespace,RDF,RDFS,OWL,SH,XSD,Literal
@@ -50,20 +51,10 @@ def local_validate(g):
    if any((x,back,m) not in g for x in g.objects(m,pred)):return False
  for cl in g.subjects(RDF.type,E.SolowComparativeStaticClaim):
   if any((a,E.mmAssumptionModel,g.value(cl,E.mmClaimModel)) not in g for a in g.objects(cl,E.mmClaimPremise)):return False
- for x in g.subjects(RDF.type,E.SolowEmpiricalTransferAssessment):
-  st=str(g.value(x,E.solowTransferStatus))
-  if st=='supported':
-   if len(list(g.objects(x,E.solowTransferStatus)))!=1:return False
-   ctx=g.value(x,E.solowTransferContext);claim=g.value(x,E.solowTransferClaim)
-   ok=False
-   for w in g.objects(x,E.solowTransferWarrant):
-    if str(g.value(w,E.guardianWarrantDisposition))!='supported' or g.value(w,E.guardianWarrantContext)!=ctx or (w,E.guardianWarrantPremise,claim) not in g:continue
-    if not g.value(w,E.guardianWarrantConclusion):continue
-    for ev in g.objects(x,E.solowTransferEvidence):
-     if (w,E.guardianWarrantEvidence,ev) in g and not isinstance(ev,Literal) and any(not isinstance(source,Literal) for source in g.objects(ev,E.evidenceSource)):ok=True
-   if not ok:return False
-  for w in g.objects(x,E.solowTransferWarrant):
-   if (w,E.guardianWarrantPremise,g.value(x,E.solowTransferClaim)) not in g:return False
+ for transfer in g.subjects(RDF.type,E.SolowEmpiricalTransferAssessment):
+  if not supported_transfer_conforms(g,transfer,'solow'):return False
+  for warrant in g.objects(transfer,E.solowTransferWarrant):
+   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.solowTransferClaim)) not in g:return False
  return True
 def conforms(g):
  try:from pyshacl import validate

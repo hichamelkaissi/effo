@@ -1,4 +1,5 @@
 """Phase 4.3b: model-indexed Ramsey growth without automatic empirical truth."""
+from scripts.empirical_transfer import supported_transfer_conforms
 from pathlib import Path
 import pytest
 from rdflib import Graph,Namespace,RDF,RDFS,OWL,SH,Literal,XSD
@@ -55,19 +56,10 @@ def local_validate(g):
  for x in g.subjects(RDF.type,E.RamseyComparativeStaticClaim):
   m=g.value(x,E.mmClaimModel)
   if any((a,E.mmAssumptionModel,m) not in g for a in g.objects(x,E.mmClaimPremise)):return False
- for x in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
-  if str(g.value(x,E.ramseyTransferStatus))=='supported':
-   if len(list(g.objects(x,E.ramseyTransferStatus)))!=1:return False
-   ctx=g.value(x,E.ramseyTransferContext);claim=g.value(x,E.ramseyTransferClaim)
-   ok=False
-   for w in g.objects(x,E.ramseyTransferWarrant):
-    if str(g.value(w,E.guardianWarrantDisposition))!='supported' or g.value(w,E.guardianWarrantContext)!=ctx or (w,E.guardianWarrantPremise,claim) not in g:continue
-    if not g.value(w,E.guardianWarrantConclusion):continue
-    for ev in g.objects(x,E.ramseyTransferEvidence):
-     if (w,E.guardianWarrantEvidence,ev) in g and not isinstance(ev,Literal) and any(not isinstance(source,Literal) for source in g.objects(ev,E.evidenceSource)):ok=True
-   if not ok:return False
-  for w in g.objects(x,E.ramseyTransferWarrant):
-   if (w,E.guardianWarrantPremise,g.value(x,E.ramseyTransferClaim)) not in g:return False
+ for transfer in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
+  if not supported_transfer_conforms(g,transfer,'ramsey'):return False
+  for warrant in g.objects(transfer,E.ramseyTransferWarrant):
+   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.ramseyTransferClaim)) not in g:return False
  return True
 def conforms(g):
  try:from pyshacl import validate

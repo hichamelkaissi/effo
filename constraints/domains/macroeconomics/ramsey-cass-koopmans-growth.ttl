@@ -179,16 +179,28 @@ e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAss
 e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [
  sh:message "A supported Ramsey empirical transfer needs a currently supporting, same-context warrant for the theory premise and inspectable evidence." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE {
-   $this e:ramseyTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:ramseyTransferClaim ?claim ; e:ramseyTransferContext ?ctx .
-   FILTER NOT EXISTS {
-      $this e:ramseyTransferWarrant ?w ; e:ramseyTransferEvidence ?ev .
-      ?w e:guardianWarrantPremise ?claim ; e:guardianWarrantConclusion ?conclusion ;
-         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> ;
-         e:guardianWarrantEvidence ?ev .
-      ?ev a e:EvidenceItem ; e:evidenceSource ?evSource .
-      FILTER(isIRI(?evSource) || isBlank(?evSource))
-      FILTER(isIRI(?ev) || isBlank(?ev))
-      FILTER(isIRI(?conclusion) || isBlank(?conclusion))
-   }
- }""" ] .
+PREFIX adopt: <urn:effo:empirical-adoption:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this e:ramseyTransferStatus "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this adopt:targetProposition ?target ; e:ramseyTransferContext ?ctx ;
+          e:ramseyTransferClaim ?premise ; e:ramseyTransferWarrant ?w ;
+          e:ramseyTransferEvidence ?ev .
+    ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
+       e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
+       e:guardianWarrantDisposition "supported"^^xsd:string .
+    ?ev a e:EvidenceItem ; e:evidenceSource ?source .
+    FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
+    FILTER NOT EXISTS { $this adopt:targetProposition ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { $this e:ramseyTransferContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS { $this e:ramseyTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS {
+      $this e:ramseyTransferClaim ?required .
+      FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?required }
+    }
+  }
+}""" ] .

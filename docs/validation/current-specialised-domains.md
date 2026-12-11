@@ -8,7 +8,11 @@ This is an implementation inventory, not a claim of stable release or mathematic
 | Game theory | Strategic interaction, epistemic games, information structures, signalling and screening, equilibrium refinements, global games | Alpha implementations |
 | Epistemological evaluation | Cross-cutting model-relative assessment of conditional claims | Permanent development extension |
 | Cross-domain integration | Versioned semantic alignment of compatible game-theory concepts | Phase 3.9 validation profile |
-| Macroeconomics, econometrics, accounting, banking and other specialised disciplines | Domain specifications only | Planned |
+| Macroeconomics | National accounts, model revision, Solow, Ramsey and Diamond growth | Alpha implementations |
+| Accounting | Ledger, recognition, reporting, reconciliation and digital interoperability | Alpha implementations |
+| Statistics and econometrics | Data, estimation, inference, causal identification and empirical evaluation | Alpha implementations |
+| Asset pricing | Payoffs, portfolios, mechanisms and intertemporal valuation | Alpha implementations |
+| Financial networks and support | Topology, clearing, strategic repayment and contingent support | Alpha implementations |
 
 **Verification boundaries.** The byte-pinned specialised profile is additive and does not retroactively modify the historical Alpha 11 foundation. The new Java reasoner gate separately checks the specialised closure using OWL 2 DL and HermiT. SHACL tests classify premise metadata but do not establish theorem truth, empirical validity, actual agent knowledge or a proof of an equilibrium.
 

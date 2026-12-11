@@ -71,16 +71,28 @@ e:SOL43TransferWarrantConclusionShape a sh:NodeShape ; sh:targetClass e:SolowEmp
 e:SOL43CurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [
  sh:message "A supported empirical transfer needs a currently supporting warrant, with the same inquiry context, its precise theory premise and inspectable evidence." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE {
-   $this e:solowTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> ; e:solowTransferClaim ?claim ; e:solowTransferContext ?ctx .
-   FILTER NOT EXISTS {
-      $this e:solowTransferWarrant ?w ; e:solowTransferEvidence ?ev .
-      ?w e:guardianWarrantPremise ?claim ; e:guardianWarrantConclusion ?conclusion ;
-         e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> ;
-         e:guardianWarrantEvidence ?ev .
-      ?ev a e:EvidenceItem ; e:evidenceSource ?evSource .
-      FILTER(isIRI(?evSource) || isBlank(?evSource))
-      FILTER(isIRI(?ev) || isBlank(?ev))
-      FILTER(isIRI(?conclusion) || isBlank(?conclusion))
-   }
- }""" ] .
+PREFIX adopt: <urn:effo:empirical-adoption:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this e:solowTransferStatus "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this adopt:targetProposition ?target ; e:solowTransferContext ?ctx ;
+          e:solowTransferClaim ?premise ; e:solowTransferWarrant ?w ;
+          e:solowTransferEvidence ?ev .
+    ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
+       e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
+       e:guardianWarrantDisposition "supported"^^xsd:string .
+    ?ev a e:EvidenceItem ; e:evidenceSource ?source .
+    FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
+    FILTER NOT EXISTS { $this adopt:targetProposition ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { $this e:solowTransferContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS { $this e:solowTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS {
+      $this e:solowTransferClaim ?required .
+      FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?required }
+    }
+  }
+}""" ] .

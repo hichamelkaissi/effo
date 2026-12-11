@@ -1,4 +1,5 @@
 """Diamond OLG and open-ended economic-model lineage regression tests."""
+from scripts.empirical_transfer import supported_transfer_conforms
 from pathlib import Path
 import importlib.util
 import pytest
@@ -71,11 +72,8 @@ def local_conforms(g):
   m=g.value(c,E.diaClaimModel)
   if g.value(c,E.mmClaimModel)!=m:return False
   if any((a,E.mmAssumptionModel,m) not in g for a in g.objects(c,E.diaClaimAssumption)):return False
- for x in g.subjects(RDF.type,E.DiamondEmpiricalTransfer):
-  if str(g.value(x,E.diaTransferStatus))=='supported':
-   c=g.value(x,E.diaTransferClaim)
-   if not g.value(x,E.diaTransferEvidence):return False
-   if not any((w,E.guardianWarrantPremise,c) in g for w in g.objects(x,E.diaTransferWarrant)):return False
+ for transfer in g.subjects(RDF.type,E.DiamondEmpiricalTransfer):
+  if not supported_transfer_conforms(g,transfer,'diamond'):return False
  return True
 def conforms(g):
  try:from pyshacl import validate
