@@ -1,0 +1,46 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:cf2:unseen:> .
+@prefix p: <urn:effo:cf2:review:> .
+
+# Synthetic unfamiliar context: allocation under emergency supply constraints.
+x:regionalConsortium a e:Organisation .
+x:waterCapacity a e:NaturalResource .
+x:volunteerTime a e:HumanCapitalCapability .
+x:unclassifiedResource a e:Entity .
+x:clinicPlan a e:ActivityPlan .
+x:labPlan a e:ActivityPlan .
+x:emergencyContext a e:Context .
+x:originalStudyContext a e:ApplicabilityContext .
+x:targetSetting a e:ApplicabilityContext .
+x:unclassifiedModel a e:ModelSpecification .
+x:requireCleanWater a e:Proposition ; e:hasApplicability x:originalStudyContext .
+x:climatePressure a e:Proposition ; e:hasApplicability x:targetSetting .
+x:priorityChoice a e:DecisionSituation ;
+   e:decisionMaker x:regionalConsortium ; e:decisionScope x:emergencyContext ;
+   e:feasibleAlternative x:carePriority, x:researchPriority, x:sharedPriority .
+x:carePriority a e:DecisionAlternative .
+x:researchPriority a e:DecisionAlternative .
+x:sharedPriority a e:DecisionAlternative .
+x:careProposal a e:ResourceAllocationSpecification ;
+   e:allocationSource x:waterCapacity, x:volunteerTime ;
+   e:allocationUse x:clinicPlan ;
+   e:allocationDecision x:priorityChoice ; e:allocationAlternative x:carePriority ;
+   e:allocationContext x:emergencyContext ; e:allocationCondition x:climatePressure .
+x:researchProposal a e:ResourceAllocationSpecification ;
+   e:allocationSource x:waterCapacity, x:unclassifiedResource ;
+   e:allocationUse x:labPlan ;
+   e:allocationDecision x:priorityChoice ; e:allocationAlternative x:researchPriority ;
+   e:allocationContext x:emergencyContext .
+x:unresolvedProposal a e:ResourceAllocationSpecification ;
+   e:allocationUse x:clinicPlan .
+x:laterPaper a e:SourceVersion .
+x:originalClaim a e:AssertionRecord ;
+   e:assertsContent x:requireCleanWater ; e:hasProvenance x:originalProvenance .
+x:originalProvenance a e:ProvenanceRecord ; e:sourceVersion x:laterPaper .
+x:targetAssessment a e:EvidenceAssessment ;
+   e:assessmentTarget x:climatePressure ;
+   e:assessmentConclusion e:Inconclusive .
+
+x:readyUnseenReview a p:ReadyForDecisionReview ;
+   p:reviewAllocation x:careProposal ; p:reviewDecision x:priorityChoice ;
+   p:reviewAlternative x:carePriority .

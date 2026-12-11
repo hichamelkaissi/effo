@@ -1,0 +1,50 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/corporate-finance-allocation> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/corporate-finance-allocation/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+    rdfs:label "EFFO resource allocation and financing decision semantics"@en ;
+    rdfs:comment "Optional, domain-neutral specification of possible resource allocations. Financing, investment, payout and non-financial allocations reuse the same structure. No optimality, availability, execution, causal effect, objective or theorem is asserted by recording a specification."@en .
+
+e:ResourceAllocationSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Resource allocation specification"@en ;
+    rdfs:comment "A context-dependent description of one or more possible, proposed or reported resource-source-to-use relationships. May involve money, rights, capacity, labour, instruments, projects, obligations or other entities. Not a resource transfer, actual investment, payment, observed allocation, complete budget or claim of feasibility. The described relationship may be incomplete, conditional or contested."@en .
+
+e:allocationSource a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:Entity ;
+    rdfs:label "allocation source"@en ;
+    rdfs:comment "An identified source or proposed funding basis considered in the specification. It need not be available, owned, realised, a financial instrument or a monetary resource."@en .
+
+e:allocationUse a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:Entity ;
+    rdfs:label "allocation use"@en ;
+    rdfs:comment "An intended, considered or reported destination or use, including a project plan, service, obligation or other subject. This assertion does not show that resources reached the destination."@en .
+
+e:allocationDecision a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:DecisionSituation ;
+    rdfs:label "allocation decision"@en ;
+    rdfs:comment "An identified decision problem in which the allocation is considered; not an assertion that the decision was made."@en .
+
+e:allocationAlternative a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:DecisionAlternative ;
+    rdfs:label "allocation alternative"@en ;
+    rdfs:comment "An alternative described by this specification. Does not entail selection or feasible membership in a separate decision record."@en .
+
+e:allocationContext a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:Context ;
+    rdfs:label "allocation context"@en ;
+    rdfs:comment "Setting for interpreting the allocation, which can differ across populations, times, mechanisms or institutions."@en .
+
+e:allocationCondition a owl:ObjectProperty ;
+    rdfs:domain e:ResourceAllocationSpecification ;
+    rdfs:range e:Proposition ;
+    rdfs:label "allocation condition"@en ;
+    rdfs:comment "A recorded premise or contingency relevant to the allocation. Its presence does not establish that it holds, that it is sufficient, or how multiple conditions combine."@en .

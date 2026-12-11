@@ -1,0 +1,108 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:cf2:firm:> .
+@prefix p: <urn:effo:cf2:review:> .
+
+# C2 synthetic knowledge-graph instances; no actual enterprise, data or result.
+x:firm a e:Firm .
+x:owner a e:EconomicAgent .
+x:lender a e:EconomicAgent .
+x:allocationContextA a e:Context .
+x:allocationContextB a e:Context .
+x:futurePeriod a e:TemporalContext .
+x:today a e:TemporalContext .
+x:boardRecord a e:SourceVersion .
+x:cashflowProjection a e:SourceVersion .
+x:cashReserve a e:EconomicResource .
+x:equipmentPlan a e:ActivityPlan .
+x:employeeTrainingPlan a e:ActivityPlan .
+x:communityPlan a e:ActivityPlan .
+x:debtInstrument a e:LoanInstrument .
+x:equityInstrument a e:EquityInstrument .
+x:variableIncomeInstrument a e:FinancialInstrument .
+
+x:fundingChoice a e:DecisionSituation ;
+    e:decisionMaker x:firm ; e:decisionScope x:allocationContextA ;
+    e:feasibleAlternative x:borrow, x:useReserves, x:issueEquity, x:hybrid .
+x:borrow a e:DecisionAlternative .
+x:useReserves a e:DecisionAlternative .
+x:issueEquity a e:DecisionAlternative .
+x:hybrid a e:DecisionAlternative .
+
+# Unlike the loan, this allocation describes a candidate, not an issued loan.
+x:debtFunding a e:ResourceAllocationSpecification ;
+    e:allocationSource x:debtInstrument ; e:allocationUse x:equipmentPlan ;
+    e:allocationDecision x:fundingChoice ; e:allocationAlternative x:borrow ;
+    e:allocationContext x:allocationContextA ; e:allocationCondition x:borrowingTermsHold .
+x:retainedFunding a e:ResourceAllocationSpecification ;
+    e:allocationSource x:cashReserve ; e:allocationUse x:equipmentPlan ;
+    e:allocationDecision x:fundingChoice ; e:allocationAlternative x:useReserves ;
+    e:allocationContext x:allocationContextA .
+x:equityFunding a e:ResourceAllocationSpecification ;
+    e:allocationSource x:equityInstrument ; e:allocationUse x:equipmentPlan ;
+    e:allocationDecision x:fundingChoice ; e:allocationAlternative x:issueEquity ;
+    e:allocationContext x:allocationContextA .
+x:hybridFunding a e:ResourceAllocationSpecification ;
+    e:allocationSource x:cashReserve, x:variableIncomeInstrument ;
+    e:allocationUse x:equipmentPlan, x:employeeTrainingPlan ;
+    e:allocationDecision x:fundingChoice ; e:allocationAlternative x:hybrid ;
+    e:allocationContext x:allocationContextA ;
+    e:allocationCondition x:operatingForecastApplicable, x:stakeholderAgreement .
+
+# A recorded choice is not an issuance or resource transfer.
+x:boardSelection a e:ObservedChoiceRecord ;
+    e:choiceSituation x:fundingChoice ; e:selectedAlternative x:hybrid ;
+    e:choiceSource x:boardRecord .
+x:borrowingTermsHold a e:Proposition .
+x:operatingForecastApplicable a e:Proposition .
+x:stakeholderAgreement a e:Proposition .
+
+# A payout decision competes for uses of the same reserve: no physical
+# conservation, cash adequacy, or optimality follows from these descriptions.
+x:payoutChoice a e:DecisionSituation ; e:decisionMaker x:firm ;
+    e:feasibleAlternative x:distribution, x:communityReinvest .
+x:distribution a e:DecisionAlternative .
+x:communityReinvest a e:DecisionAlternative .
+x:dividendPlan a e:ActivityPlan .
+x:payoutAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource x:cashReserve ; e:allocationUse x:dividendPlan ;
+    e:allocationDecision x:payoutChoice ; e:allocationAlternative x:distribution ;
+    e:allocationContext x:allocationContextA .
+x:reinvestmentAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource x:cashReserve ; e:allocationUse x:communityPlan ;
+    e:allocationDecision x:payoutChoice ; e:allocationAlternative x:communityReinvest ;
+    e:allocationContext x:allocationContextA .
+
+# Two independent appraisal claims; the existence of a valuation does not
+# settle objective choice, feasibility or scientific truth.
+x:project a e:EconomicResource .
+x:methodA a e:AssessmentMethod .
+x:methodB a e:AssessmentMethod .
+x:basisA a e:ValueBasis .
+x:basisB a e:ValueBasis .
+x:valuationA a e:ValuationRecord ;
+    e:valueSubject x:project ; e:valueBasis x:basisA ;
+    e:valueContext x:allocationContextA ; e:valuationMethod x:methodA .
+x:valuationB a e:ValuationRecord ;
+    e:valueSubject x:project ; e:valueBasis x:basisB ;
+    e:valueContext x:allocationContextB ; e:valuationMethod x:methodB .
+x:shareholderObjective a e:Proposition .
+x:communityObjective a e:Proposition .
+x:recommendationForOwners a e:Proposition ;
+    e:conditionalObjective x:shareholderObjective .
+x:recommendationForCommunity a e:Proposition ;
+    e:conditionalObjective x:communityObjective .
+x:projection a e:EconomicForecastRecord ;
+    e:expectationSubject x:project ; e:expectationPeriod x:futurePeriod ;
+    e:expectationIssued x:today ; e:expectationSource x:cashflowProjection .
+x:evidenceA a e:EvidenceItem ; e:evidenceSource x:cashflowProjection .
+x:appraisalA a e:EvidenceAssessment ; e:assessmentTarget x:recommendationForOwners ;
+    e:assessmentMethod x:methodA ; e:hasEvidence x:evidenceA ;
+    e:assessmentConclusion e:Supports .
+x:appraisalB a e:EvidenceAssessment ; e:assessmentTarget x:recommendationForCommunity ;
+    e:assessmentMethod x:methodB ; e:hasEvidence x:evidenceA ;
+    e:assessmentConclusion e:Inconclusive .
+
+# The optional review policy checks this particular decision/alternative link.
+x:readyReview a p:ReadyForDecisionReview ;
+    p:reviewAllocation x:debtFunding ; p:reviewDecision x:fundingChoice ;
+    p:reviewAlternative x:borrow .
