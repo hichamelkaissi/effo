@@ -1,0 +1,69 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/statistical-data> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/statistical-data/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/effo> ;
+  rdfs:comment "Domain-neutral statistical data semantics. No empirical truth or sampling assumptions are asserted."@en .
+
+
+e:StatisticalPopulation a owl:Class ; rdfs:subClassOf e:Entity ;
+  rdfs:label "StatisticalPopulation"@en ; rdfs:comment "Collection or conceptual population of units or outcomes specified for a statistical question; not necessarily finite or enumerated."@en .
+
+e:StatisticalSample a owl:Class ; rdfs:subClassOf e:Entity ;
+  rdfs:label "StatisticalSample"@en ; rdfs:comment "Identified collection or sequence of selected units or draws; selection does not establish independence or representativeness."@en .
+
+e:SamplingDesign a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "SamplingDesign"@en ; rdfs:comment "Specification of how units or draws are selected, including observational or non-probability designs where applicable; not evidence of execution."@en .
+
+e:StatisticalVariable a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "StatisticalVariable"@en ; rdfs:comment "Definition of a characteristic, measurement or derived attribute used in a statistical investigation; not its value or mathematical symbol."@en .
+
+e:StatisticalDatum a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "StatisticalDatum"@en ; rdfs:comment "Identified record of a value or missing-value information for a statistical variable; may be measured, reported, simulated, imputed or transformed; not a world-level fact."@en .
+
+e:statSamplePopulation a owl:ObjectProperty ; rdfs:domain e:StatisticalSample ; rdfs:range e:StatisticalPopulation ;
+  rdfs:label "statSamplePopulation"@en ; rdfs:comment "Population from which the sample is described as selected; does not establish coverage or representativeness."@en .
+
+e:statSampleDesign a owl:ObjectProperty ; rdfs:domain e:StatisticalSample ; rdfs:range e:SamplingDesign ;
+  rdfs:label "statSampleDesign"@en ; rdfs:comment "Design associated with selection of the sample; does not establish adherence."@en .
+
+e:statDatasetSample a owl:ObjectProperty ; rdfs:domain e:StatisticalDataset ; rdfs:range e:StatisticalSample ;
+  rdfs:label "statDatasetSample"@en ; rdfs:comment "Sample represented in or associated with the dataset; multiple samples and no known sample are permitted."@en .
+
+e:statDatasetPopulation a owl:ObjectProperty ; rdfs:domain e:StatisticalDataset ; rdfs:range e:StatisticalPopulation ;
+  rdfs:label "statDatasetPopulation"@en ; rdfs:comment "Population to which the dataset is explicitly related; not a guarantee of coverage."@en .
+
+e:statDatasetDatum a owl:ObjectProperty ; rdfs:domain e:StatisticalDataset ; rdfs:range e:StatisticalDatum ;
+  rdfs:label "statDatasetDatum"@en ; rdfs:comment "Identified datum included in the dataset; not a requirement to enumerate every datum."@en .
+
+e:statDatasetSource a owl:ObjectProperty ; rdfs:domain e:StatisticalDataset ; rdfs:range e:SourceVersion ;
+  rdfs:label "statDatasetSource"@en ; rdfs:comment "Source version supplying or describing the dataset; no implication of accuracy."@en .
+
+e:statDatasetDerivedFrom a owl:ObjectProperty ; rdfs:domain e:StatisticalDataset ; rdfs:range e:StatisticalDataset ;
+  rdfs:label "statDatasetDerivedFrom"@en ; rdfs:comment "Explicit input dataset used to derive this dataset; no automatic independence or equivalence."@en .
+
+e:statDatumVariable a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:StatisticalVariable ;
+  rdfs:label "statDatumVariable"@en ; rdfs:comment "Variable whose value or missingness is recorded."@en .
+
+e:statDatumUnit a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:Entity ;
+  rdfs:label "statDatumUnit"@en ; rdfs:comment "Unit or subject to which the datum refers; can be a person, institution, event, interval, dyad or abstract unit."@en .
+
+e:statDatumValue a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:Entity ;
+  rdfs:label "statDatumValue"@en ; rdfs:comment "Resource-valued representation of the recorded value, including a qualified QuantityValue or category."@en .
+
+e:statDatumContext a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:Context ;
+  rdfs:label "statDatumContext"@en ; rdfs:comment "Explicit context qualifying the record, including measurement or simulation conditions."@en .
+
+e:statDatumTime a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:TemporalContext ;
+  rdfs:label "statDatumTime"@en ; rdfs:comment "Time to which the recorded value refers, not necessarily recording or publication time."@en .
+
+e:statDatumGeneration a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:Occurrence ;
+  rdfs:label "statDatumGeneration"@en ; rdfs:comment "Identified activity producing the datum, for example measurement, simulation, imputation or transformation."@en .
+
+e:statDatumSource a owl:ObjectProperty ; rdfs:domain e:StatisticalDatum ; rdfs:range e:SourceVersion ;
+  rdfs:label "statDatumSource"@en ; rdfs:comment "Source version reporting or supplying the datum; not a guarantee of correctness."@en .
+
+e:statDatumLiteral a owl:DatatypeProperty ; rdfs:domain e:StatisticalDatum ;
+  rdfs:label "statDatumLiteral"@en ; rdfs:comment "Literal-valued recorded representation; absence of a value does not imply zero, falsehood or a particular missingness mechanism."@en .
