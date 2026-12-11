@@ -71,7 +71,7 @@ FACILITY_SOURCE = Link('facility', 'cfSupportSource', 'source',
 # The older economics chain has declared prerequisites (e.g. game imports
 # welfare). Do not falsely require its legacy imports to be independent.
 NEW_FINANCE = (NETWORK, CLEARING, STRATEGIC, SUPPORT)
-CASES = (
+LEGACY_CASES = (
     Case('microeconomics', (MICRO,), NEW_FINANCE + (ACCOUNTING, HISTORIC, GAME, MACRO), (WELFARE,)),
     Case('game-theory', (GAME,), NEW_FINANCE + (ACCOUNTING, HISTORIC, MACRO), (PLAYER,)),
     Case('macroeconomics', (MACRO,), NEW_FINANCE + (ACCOUNTING, HISTORIC), (MACRO_MODEL,)),
@@ -84,6 +84,45 @@ CASES = (
     Case('strategic-support-game', (STRATEGIC, SUPPORT, GAME), (CLEARING, ACCOUNTING, MACRO, HISTORIC), (SR, DECISION, FACILITY, PLAYER)),
     Case('accounting-network-support', (ACCOUNTING, NETWORK, SUPPORT), (CLEARING, STRATEGIC, GAME, MACRO, HISTORIC), (ACCOUNT, DEBTOR, NETWORK_SOURCE, FACILITY, FACILITY_SOURCE)),
     Case('macro-accounting', (MACRO, ACCOUNTING), NEW_FINANCE + (HISTORIC,), (MACRO_MODEL, ACCOUNT)),
+)
+
+
+# E2 and E3 extend only the statistical branch. Existing cases must not
+# accidentally acquire either new module. E3 can be selected independently
+# of every economic domain, and combined explicitly with other modules.
+STAT_DATA = D + 'statistical-data'
+STAT_ESTIMATION = D + 'statistical-estimation'
+EPISTEMIC = NS + 'ontology/epistemic-evaluation'
+DATUM = Link('datum', 'statDatumVariable', 'variable', 'StatisticalDatum',
+             'StatisticalVariable', 'InformationContent', 'Occurrence')
+SAMPLE = Link('sample', 'statSamplePopulation', 'population', 'StatisticalSample',
+              'StatisticalPopulation', 'Entity', 'StatisticalDataset')
+STAT_MODEL = Link('model', 'statModelVariable', 'variable', 'StatisticalModelSpecification',
+                  'StatisticalVariable', 'ModelSpecification', 'Occurrence', True)
+ESTIMAND = Link('target', 'statEstimandPopulation', 'population', 'StatisticalEstimand',
+                'StatisticalPopulation', 'InformationContent', 'Occurrence', True)
+ESTIMATOR = Link('estimator', 'statEstimatorRule', 'rule', 'StatisticalEstimator',
+                 'MathematicalFunction', 'InformationContent', 'Occurrence', True)
+ESTIMATE = Link('estimate', 'statEstimateEstimand', 'target', 'StatisticalEstimate',
+                'StatisticalEstimand', 'InformationContent', 'Occurrence')
+ESTIMATE_RUN = Link('estimate', 'statEstimateApplication', 'run', 'StatisticalEstimate',
+                    'ModelApplication', 'InformationContent', 'Occurrence')
+PROCEDURE = Link('procedure', 'statInferenceEstimator', 'estimator', 'StatisticalInference',
+                 'StatisticalEstimator', 'InformationContent', 'Occurrence')
+ESTIMATE_NOT_TARGET = Link('estimate', 'statEstimateEstimand', 'target', 'StatisticalEstimate',
+                           'StatisticalEstimand', 'InformationContent', 'StatisticalEstimand')
+ESTIMATE_SOURCE = Link('estimate', 'statEstimateSource', 'source', 'StatisticalEstimate',
+                       'SourceVersion', 'InformationContent', 'AssertionRecord')
+PROCEDURE_NOT_RUN = Link('procedure', 'statInferenceEstimator', 'estimator', 'StatisticalInference',
+                         'StatisticalEstimator', 'InformationContent', 'ModelApplication')
+STATS = (DATUM, SAMPLE, STAT_MODEL, ESTIMAND, ESTIMATOR, ESTIMATE, ESTIMATE_RUN, PROCEDURE,
+         ESTIMATE_NOT_TARGET, ESTIMATE_SOURCE, PROCEDURE_NOT_RUN)
+CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_DATA, STAT_ESTIMATION), c.links)
+              for c in LEGACY_CASES) + (
+    Case('statistical-data', (STAT_DATA,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC, STAT_ESTIMATION), (DATUM, SAMPLE)),
+    Case('statistical-estimation', (STAT_ESTIMATION,), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC, EPISTEMIC), STATS),
+    Case('estimation-financial-networks', (STAT_ESTIMATION, NETWORK), (CLEARING, STRATEGIC, SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC, EPISTEMIC), STATS + (DEBTOR,)),
+    Case('estimation-epistemic-evaluation', (STAT_ESTIMATION, EPISTEMIC), NEW_FINANCE + (ACCOUNTING, GAME, MICRO, MACRO, HISTORIC), STATS),
 )
 
 

@@ -1,0 +1,59 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/statistical-estimation> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/statistical-estimation/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/statistical-data> ;
+  rdfs:comment "Optional domain-neutral statistical estimation vocabulary. No method, execution, identification, or truth is implied by a specification."@en .
+
+e:StatisticalModelSpecification a owl:Class ; rdfs:subClassOf e:ModelSpecification ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "StatisticalModelSpecification"@en ; rdfs:comment "Specification of a statistical model relating data, quantities or probability structures under stated conditions; not the data-generating reality."@en .
+
+e:StatisticalEstimand a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "StatisticalEstimand"@en ; rdfs:comment "Specified target of statistical estimation, such as a parameter, functional, distribution or prediction target; not an estimate or an assertion that the target is identified."@en .
+
+e:StatisticalEstimator a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "StatisticalEstimator"@en ; rdfs:comment "Specification of an estimation rule or procedure that can produce an estimate from inputs; not its execution, output or a guarantee of statistical validity."@en .
+
+e:statModelVariable a owl:ObjectProperty ; rdfs:domain e:StatisticalModelSpecification ; rdfs:range e:StatisticalVariable ;
+  rdfs:label "statModelVariable"@en ; rdfs:comment "Variable explicitly used in a statistical specification; its role may be qualified using existing scientific roles."@en .
+
+e:statEstimandDefinition a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimand ; rdfs:range e:InformationContent ;
+  rdfs:label "statEstimandDefinition"@en ; rdfs:comment "Content defining the target, such as a scoped symbol, expression record or proposition; no implication of identification."@en .
+
+e:statEstimandPopulation a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimand ; rdfs:range e:StatisticalPopulation ;
+  rdfs:label "statEstimandPopulation"@en ; rdfs:comment "Population relevant to the target, if specified; does not establish sample representativeness."@en .
+
+e:statEstimandSpecification a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimand ; rdfs:range e:ModelSpecification ;
+  rdfs:label "statEstimandSpecification"@en ; rdfs:comment "Model specification qualifying the target, where applicable; model-free targets need not have this link."@en .
+
+e:statEstimatorRule a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimator ; rdfs:range e:MathematicalFunction ;
+  rdfs:label "statEstimatorRule"@en ; rdfs:comment "Optional mathematical mapping specifying the estimation rule, if represented explicitly."@en .
+
+e:statInferenceEstimand a owl:ObjectProperty ; rdfs:domain e:StatisticalInference ; rdfs:range e:StatisticalEstimand ;
+  rdfs:label "statInferenceEstimand"@en ; rdfs:comment "Target of the specified inferential procedure, distinct from its mathematical notation."@en .
+
+e:statInferenceEstimator a owl:ObjectProperty ; rdfs:domain e:StatisticalInference ; rdfs:range e:StatisticalEstimator ;
+  rdfs:label "statInferenceEstimator"@en ; rdfs:comment "Estimation rule selected for the specified procedure; does not imply execution or suitability."@en .
+
+e:statInferenceSpecification a owl:ObjectProperty ; rdfs:domain e:StatisticalInference ; rdfs:range e:ModelSpecification ;
+  rdfs:label "statInferenceSpecification"@en ; rdfs:comment "Model specification under which the procedure is described; no mandatory parametric model."@en .
+
+e:statApplicationInference a owl:ObjectProperty ; rdfs:domain e:ModelApplication ; rdfs:range e:StatisticalInference ;
+  rdfs:label "statApplicationInference"@en ; rdfs:comment "Explicitly represented application occurrence using the specified inferential procedure; do not infer a run merely from a specification."@en .
+
+e:statEstimateApplication a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:ModelApplication ;
+  rdfs:label "statEstimateApplication"@en ; rdfs:comment "Explicitly identified application associated with a recorded estimate, if known."@en .
+
+e:statEstimateEstimand a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:StatisticalEstimand ;
+  rdfs:label "statEstimateEstimand"@en ; rdfs:comment "Target to which the recorded estimate is attributed; not identity with the target."@en .
+
+e:statEstimateRepresentation a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:InformationContent ;
+  rdfs:label "statEstimateRepresentation"@en ; rdfs:comment "Recorded representation of an estimate, including structured or non-scalar results; scalar quantities may use estimateQuantity."@en .
+
+e:statEstimateSource a owl:ObjectProperty ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:SourceVersion ;
+  rdfs:label "statEstimateSource"@en ; rdfs:comment "Source version reporting the estimate; does not establish correctness, reliability or truth."@en .

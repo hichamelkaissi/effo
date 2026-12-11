@@ -1,0 +1,32 @@
+# Optional structural profile. No numerical, completeness or truth validation.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:statistics:e3:shape:> .
+
+s:ModelApplicationShape a sh:NodeShape ; sh:targetClass e:ModelApplication ;
+  sh:property [ sh:path e:statApplicationInference ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalInference ] .
+
+s:StatisticalEstimandShape a sh:NodeShape ; sh:targetClass e:StatisticalEstimand ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:statEstimandDefinition ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:statEstimandPopulation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalPopulation ] ;
+  sh:property [ sh:path e:statEstimandSpecification ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelSpecification ] .
+
+s:StatisticalEstimateShape a sh:NodeShape ; sh:targetClass e:StatisticalEstimate ;
+  sh:property [ sh:path e:statEstimateApplication ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelApplication ] ;
+  sh:property [ sh:path e:statEstimateEstimand ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalEstimand ] ;
+  sh:property [ sh:path e:statEstimateRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:statEstimateSource ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] .
+
+s:StatisticalEstimatorShape a sh:NodeShape ; sh:targetClass e:StatisticalEstimator ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:statEstimatorRule ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:MathematicalFunction ] .
+
+s:StatisticalInferenceShape a sh:NodeShape ; sh:targetClass e:StatisticalInference ;
+  sh:property [ sh:path e:statInferenceEstimand ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalEstimand ] ;
+  sh:property [ sh:path e:statInferenceEstimator ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalEstimator ] ;
+  sh:property [ sh:path e:statInferenceSpecification ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelSpecification ] .
+
+s:StatisticalModelSpecificationShape a sh:NodeShape ; sh:targetClass e:StatisticalModelSpecification ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:statModelVariable ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalVariable ] .
