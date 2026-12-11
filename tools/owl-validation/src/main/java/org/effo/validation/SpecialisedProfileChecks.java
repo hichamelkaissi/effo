@@ -87,6 +87,7 @@ public final class SpecialisedProfileChecks {
         IRI evaluationIRI = IRI.create(NS + "ontology/domains/statistical-evaluation");
         IRI payoffIRI = IRI.create(NS + "ontology/domains/asset-pricing-payoffs");
         IRI portfolioIRI = IRI.create(NS + "ontology/domains/asset-pricing-portfolio");
+        IRI pricingIRI = IRI.create(NS + "ontology/domains/asset-pricing-mechanisms");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -100,6 +101,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
         require(documents.containsKey(payoffIRI) && heads.remove(payoffIRI), "AP2: independent payoff ontology head");
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
+        require(documents.containsKey(pricingIRI) && heads.remove(pricingIRI), "AP4: independent pricing mechanism ontology head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -183,7 +185,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(evaluationIRI);
         historicalDocuments.remove(payoffIRI);
         historicalDocuments.remove(portfolioIRI);
-        require(documents.size() == 69 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(pricingIRI);
+        require(documents.size() == 70 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -290,6 +293,15 @@ public final class SpecialisedProfileChecks {
                 portfolio.getImportsDeclarations().size() == 1 &&
                 portfolio.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/decisions")),
                 "AP3: independent fourteen-document portfolio closure");
+
+        OWLOntology pricing = m.loadOntologyFromOntologyDocument(Path.of(documents.get(pricingIRI).toURI()).toFile());
+        Set<IRI> pricingExpected = new HashSet<>(portfolioExpected);
+        pricingExpected.remove(portfolioIRI);
+        pricingExpected.add(pricingIRI);
+        require(pricingExpected.size() == 14 && importClosure(pricing).equals(pricingExpected) &&
+                pricing.getImportsDeclarations().size() == 1 &&
+                pricing.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/decisions")),
+                "AP4: independent fourteen-document pricing mechanism closure");
 
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
@@ -462,6 +474,7 @@ public final class SpecialisedProfileChecks {
         } finally { evaluationReasoner.dispose(); }
         checkPayoffSemantics(m, payoff);
         checkPortfolioSemantics(m, portfolio, payoff);
+        checkPricingSemantics(m, pricing, portfolio, payoff);
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
@@ -667,6 +680,118 @@ public final class SpecialisedProfileChecks {
         try {
             require(unionProfile.isInProfile() && joint.isConsistent() && joint.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
                     "AP3: optional payoff and portfolio union consistent and satisfiable in OWL 2 DL");
+        } finally { joint.dispose(); }
+    }
+
+    private static void checkPricingSemantics(OWLOntologyManager m, OWLOntology pricing,
+            OWLOntology portfolio, OWLOntology payoff) throws Exception {
+        OWLOntology combined = m.createOntology();
+        for (OWLOntology item : pricing.getImportsClosure()) m.addAxioms(combined, item.getAxioms());
+        var profile = new OWL2DLProfile().checkOntology(combined);
+        profile.getViolations().forEach(System.out::println);
+        require(profile.isInProfile(), "AP4: pricing mechanism OWL 2 DL profile");
+        OWLReasoner schema = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(schema.isConsistent() && schema.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP4: pricing mechanism consistency and named-class satisfiability");
+        } finally { schema.dispose(); }
+        OWLDataFactory d = m.getOWLDataFactory();
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLClass> cls =
+                name -> d.getOWLClass(IRI.create(NS + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLNamedIndividual> ind =
+                name -> d.getOWLNamedIndividual(IRI.create("urn:effo:ap4:formal:" + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLObjectProperty> prop =
+                name -> d.getOWLObjectProperty(IRI.create(NS + name));
+        java.util.function.BiConsumer<String, String> type = (name, kind) ->
+                m.addAxiom(combined, d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+        java.util.function.Consumer<String[]> link = a -> m.addAxiom(combined,
+                d.getOWLObjectPropertyAssertionAxiom(prop.apply(a[1]), ind.apply(a[0]), ind.apply(a[2])));
+        String[][] links = {
+            {"account-a", "pricingMarket", "market"},
+            {"account-b", "pricingMarket", "market"},
+            {"account-a", "mechanismSpecification", "model-a"},
+            {"account-b", "mechanismSpecification", "model-b"},
+            {"account-a", "mechanismAssumption", "assumption-a"},
+            {"assumption-a", "roleContext", "model-a"},
+            {"assumption-a", "roleContent", "no-arbitrage"},
+            {"account-a", "pricingRepresentation", "symbol-a"},
+            {"symbol-a", "symbolScope", "model-a"},
+            {"account-b", "pricingRepresentation", "novel-rule"},
+            {"account-a", "pricingResult", "result-a"},
+            {"result-a", "resultSpecification", "model-a"},
+            {"result-a", "resultContent", "conclusion"},
+            {"account-a", "pricingEquilibriumCandidate", "candidate"},
+            {"candidate", "equilibriumSpecification", "model-a"},
+            {"account-a", "pricingAssessment", "assessment-a"},
+            {"account-a", "pricingAssessment", "assessment-b"},
+            {"assessment-a", "assessmentTarget", "conclusion"},
+            {"assessment-b", "assessmentTarget", "conclusion"},
+            {"report-a", "assertsContent", "conclusion"},
+            {"report-b", "assertsContent", "conclusion"},
+            {"report-a", "hasProvenance", "provenance-a"},
+            {"report-b", "hasProvenance", "provenance-b"},
+            {"provenance-a", "sourceVersion", "source-a"},
+            {"provenance-b", "sourceVersion", "source-b"},
+            {"account-a", "competingMechanism", "account-b"}
+        };
+        for (String[] a : links) link.accept(a);
+        for (String[] a : new String[][]{{"assumption-a", "scientificRole", "AssumptionRole"},
+                {"report-a", "stance", "Affirmed"}, {"report-b", "stance", "Denied"},
+                {"assessment-a", "assessmentConclusion", "Supports"}, {"assessment-b", "assessmentConclusion", "Challenges"}}) {
+            m.addAxiom(combined, d.getOWLObjectPropertyAssertionAxiom(prop.apply(a[1]), ind.apply(a[0]),
+                    d.getOWLNamedIndividual(IRI.create(NS + a[2]))));
+        }
+        type.accept("symbol-a", "MathematicalSymbol");
+        type.accept("incomplete", "PricingMechanismRecord");
+        var novel = d.getOWLClass(IRI.create("urn:effo:ap4:formal:NovelPricingAccount"));
+        m.addAxiom(combined, d.getOWLDeclarationAxiom(novel));
+        m.addAxiom(combined, d.getOWLSubClassOfAxiom(novel, cls.apply("PricingMechanismRecord")));
+        m.addAxiom(combined, d.getOWLClassAssertionAxiom(novel, ind.apply("account-b")));
+        m.addAxiom(combined, d.getOWLClassAssertionAxiom(novel, ind.apply("novel-only")));
+        OWLReasoner fixture = new ReasonerFactory().createReasoner(combined);
+        try {
+            if (!fixture.isConsistent()) throw new IllegalStateException("AP4: inconsistent synthetic pricing fixture");
+            java.util.function.BiPredicate<String, String> entails = (name, kind) ->
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+            require(entails.test("account-a", "PricingMechanismRecord") &&
+                    entails.test("account-a", "EconomicMechanismRecord") && entails.test("account-a", "InformationContent") &&
+                    entails.test("account-b", "PricingMechanismRecord") && entails.test("novel-only", "PricingMechanismRecord") && entails.test("market", "Market") &&
+                    entails.test("novel-rule", "InformationContent") && entails.test("model-a", "ModelSpecification") &&
+                    entails.test("result-a", "ScientificResult") && entails.test("candidate", "ModelEquilibriumSolution") &&
+                    entails.test("no-arbitrage", "Proposition") && entails.test("assessment-a", "EvidenceAssessment") &&
+                    entails.test("report-b", "AssertionRecord") &&
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(d.getOWLObjectComplementOf(cls.apply("Occurrence")), ind.apply("account-a"))),
+                    "AP4: pricing mechanism and conditional result positive typing");
+            require(!entails.test("account-a", "CausalMechanismHypothesis") && !entails.test("account-a", "MarketTransaction") &&
+                    !entails.test("account-a", "ValuationRecord") && !entails.test("candidate", "Market") &&
+                    !entails.test("result-a", "Occurrence") && !entails.test("novel-rule", "RandomVariable") &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("model-a"), ind.apply("model-b"))) &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("report-a"), ind.apply("report-b"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("marketNoArbitrageAssessment"), ind.apply("market"), ind.apply("no-arbitrage"))) &&
+                    !fixture.isEntailed(d.getOWLNegativeObjectPropertyAssertionAxiom(prop.apply("marketNoArbitrageAssessment"), ind.apply("market"), ind.apply("no-arbitrage"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("marketClearingAssessment"), ind.apply("market"), ind.apply("conclusion"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("marketEfficiencyAssessment"), ind.apply("market"), ind.apply("conclusion"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("mechanismAssumption"), ind.apply("account-b"), ind.apply("assumption-a"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("resultSpecification"), ind.apply("result-a"), ind.apply("model-b"))),
+                    "AP4: pricing mechanism epistemic non-entailments");
+        } finally { fixture.dispose(); }
+        link.accept(new String[]{"incomplete", "pricingRepresentation", "novel-rule"});
+        OWLReasoner extended = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(extended.isConsistent() && extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PricingMechanismRecord"), ind.apply("incomplete"))) &&
+                    !extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("Market"), ind.apply("incomplete"))),
+                    "AP4: incomplete and extended pricing accounts consistent");
+        } finally { extended.dispose(); }
+        OWLOntology union = m.createOntology();
+        for (OWLOntology root : java.util.List.of(pricing, portfolio, payoff)) {
+            for (OWLOntology item : root.getImportsClosure()) m.addAxioms(union, item.getAxioms());
+        }
+        var unionProfile = new OWL2DLProfile().checkOntology(union);
+        unionProfile.getViolations().forEach(System.out::println);
+        OWLReasoner joint = new ReasonerFactory().createReasoner(union);
+        try {
+            require(unionProfile.isInProfile() && joint.isConsistent() && joint.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP4: optional pricing payoff and portfolio union consistent and satisfiable in OWL 2 DL");
         } finally { joint.dispose(); }
     }
 

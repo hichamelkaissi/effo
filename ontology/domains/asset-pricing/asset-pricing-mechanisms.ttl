@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/asset-pricing-mechanisms> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/asset-pricing-mechanisms/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+  rdfs:label "EFFO pricing mechanism semantics"@en ;
+  rdfs:comment "Optional, model-neutral pricing accounts and conditional results. No universal market law or numerical pricing algorithm."@en .
+
+e:PricingMechanismRecord a owl:Class ;
+  rdfs:subClassOf e:EconomicMechanismRecord ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Pricing mechanism record"@en ;
+  rdfs:comment "Attributed or model-local account of a way prices or valuations are determined, proposed, or explained. May be mathematical, institutional, behavioural, computational, or incomplete. Neither a pricing event nor a claim of universal validity, causality, or equilibrium."@en .
+
+e:pricingRepresentation a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismRecord ; rdfs:range e:InformationContent ;
+  rdfs:label "pricingRepresentation"@en ; rdfs:comment "Scoped symbol, expression, procedure description or other representation of the pricing mechanism; neither a compulsory pricing functional nor a proof of validity."@en .
+
+e:pricingMarket a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismRecord ; rdfs:range e:Market ;
+  rdfs:label "pricingMarket"@en ; rdfs:comment "Market considered in the account, when identified; does not assert equilibrium, efficiency, completeness, feasibility or absence of arbitrage."@en .
+
+e:pricingResult a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismRecord ; rdfs:range e:ScientificResult ;
+  rdfs:label "pricingResult"@en ; rdfs:comment "Model-local result considered in the account; no implication that its premises hold, that a theorem is proved, or that its conclusion holds in the world."@en .
+
+e:pricingAssessment a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismRecord ; rdfs:range e:EvidenceAssessment ;
+  rdfs:label "pricingAssessment"@en ; rdfs:comment "Evaluation relevant to the mechanism or its applicability, including supporting, challenging or inconclusive assessments; does not confer truth or knowledge."@en .
+
+e:pricingEquilibriumCandidate a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismRecord ; rdfs:range e:ModelEquilibriumSolution ;
+  rdfs:label "pricingEquilibriumCandidate"@en ; rdfs:comment "Candidate solution considered in this account; does not assert that it satisfies equilibrium conditions, is unique, or is realised in a market."@en .
