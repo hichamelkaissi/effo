@@ -1,0 +1,79 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf4:corporate:> .
+@prefix p: <urn:effo:cf4:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:firm a e:Firm ; rdfs:label "Hypothetical corporate issuer" .
+ex:originalContext a e:Context .
+ex:stressContext a e:Context .
+ex:sourceOne a e:SourceVersion .
+ex:sourceTwo a e:SourceVersion .
+ex:originalAssumption a e:Proposition ; rdfs:label "Stable operating cash-flow assumptions" .
+ex:stressAssumption a e:Proposition ; rdfs:label "Default and restructuring stress assumptions" .
+ex:lossProposition a e:Proposition ; rdfs:label "A future credit loss may occur" .
+ex:discountModel a e:ModelSpecification .
+ex:stressModel a e:ModelSpecification .
+ex:originalMethod a e:AssessmentMethod .
+ex:stressMethod a e:AssessmentMethod .
+ex:marketBasedMethod a e:AssessmentMethod .
+ex:originalBasis a e:ValueBasis .
+ex:stressBasis a e:ValueBasis .
+ex:alternativeBasis a e:ValueBasis .
+
+ex:originalPayoff a e:PayoffSpecification ;
+    e:payoffSubject ex:firm ; e:payoffCondition ex:originalAssumption .
+ex:stressPayoff a e:PayoffSpecification ;
+    e:payoffSubject ex:firm ; e:payoffCondition ex:stressAssumption .
+
+ex:originalValue a e:ValuationRecord ;
+    e:valueSubject ex:firm ; e:valueContext ex:originalContext ;
+    e:valueBasis ex:originalBasis ; e:valuationMethod ex:originalMethod ;
+    e:valuationSpecification ex:discountModel ; e:valuationPayoff ex:originalPayoff .
+ex:stressValue a e:ValuationRecord ;
+    e:valueSubject ex:firm ; e:valueContext ex:stressContext ;
+    e:valueBasis ex:stressBasis ; e:valuationMethod ex:stressMethod ;
+    e:valuationSpecification ex:stressModel ; e:valuationPayoff ex:stressPayoff .
+ex:independentStressValue a e:ValuationRecord ;
+    e:valueSubject ex:firm ; e:valueContext ex:stressContext ;
+    e:valueBasis ex:alternativeBasis ; e:valuationMethod ex:marketBasedMethod .
+
+ex:stressRisk a e:FinancialRiskEstimate ; e:riskOutcome ex:lossProposition .
+ex:potentialLoss a e:PotentialLossEstimate .
+ex:stressEvidence a e:EvidenceItem ; e:evidenceSource ex:sourceTwo .
+ex:evidenceMethod a e:AssessmentMethod .
+ex:stressEvaluation a e:EvidenceAssessment ;
+    e:assessmentTarget ex:stressValue ; e:assessmentMethod ex:evidenceMethod ;
+    e:hasEvidence ex:stressEvidence ; e:assessmentConclusion e:Inconclusive .
+
+ex:financePlan a e:ResourceAllocationSpecification ;
+    e:allocationSource ex:hybridInstrument ; e:allocationUse ex:refinanceAlternative ;
+    e:allocationContext ex:stressContext .
+ex:hybridInstrument a e:FinancialInstrument .
+ex:refinanceAlternative a e:DecisionAlternative .
+ex:debtClaim a e:DirectedClaim .
+ex:equityInterest a e:BeneficialInterest .
+ex:priorityClaim a e:Proposition ; rdfs:label "Claim ranking depends on applicable arrangement" .
+ex:claimSpec a e:ClaimRelationSpecification ;
+    e:claimRelationFirst ex:debtClaim ; e:claimRelationSecond ex:equityInterest ;
+    e:claimRelationContent ex:priorityClaim ; e:claimRelationContext ex:stressContext .
+
+ex:originalScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject ex:firm ; e:scenarioContext ex:originalContext ;
+    e:scenarioCondition ex:originalAssumption ; e:scenarioValuation ex:originalValue ;
+    e:scenarioPayoff ex:originalPayoff ; e:scenarioSource ex:sourceOne .
+ex:stressScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject ex:firm ; e:scenarioContext ex:stressContext ;
+    e:scenarioCondition ex:stressAssumption ; e:scenarioValuation ex:stressValue,
+            ex:independentStressValue ;
+    e:scenarioPayoff ex:stressPayoff ; e:scenarioAssessment ex:stressRisk,
+            ex:potentialLoss, ex:stressEvaluation ;
+    e:scenarioFinancing ex:financePlan ; e:scenarioSource ex:sourceTwo .
+
+ex:reviewOriginal a p:ReadyForValuationReview ;
+    p:reviewScenario ex:originalScenario ; p:reviewValuation ex:originalValue ;
+    p:reviewSubject ex:firm ; p:reviewContext ex:originalContext ;
+    p:reviewSource ex:sourceOne .
+ex:reviewStress a p:ReadyForValuationReview ;
+    p:reviewScenario ex:stressScenario ; p:reviewValuation ex:stressValue ;
+    p:reviewSubject ex:firm ; p:reviewContext ex:stressContext ;
+    p:reviewSource ex:sourceTwo .

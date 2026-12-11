@@ -1,0 +1,36 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:cf4:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Explicitly opt-in traceability check only. It has no sh:targetClass for
+# ValuationScenarioSpecification and does not constrain ordinary ontology/KG use.
+# Conformance is not a judgement of truth, model adequacy, price, probability or return.
+p:ReadyForValuationReviewShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForValuationReview ;
+    sh:property [ sh:path p:reviewScenario ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ValuationScenarioSpecification ] ;
+    sh:property [ sh:path p:reviewValuation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ValuationRecord ] ;
+    sh:property [ sh:path p:reviewSubject ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:reviewContext ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Context ] ;
+    sh:property [ sh:path p:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] ;
+    sh:sparql [
+        sh:message "An opt-in valuation review needs the SAME scenario valuation, subject, context and source; a cited valuation must explicitly identify the subject and context it assesses." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf4:review:>
+SELECT $this WHERE {
+  $this p:reviewScenario ?scenario ; p:reviewValuation ?valuation ;
+        p:reviewSubject ?subject ; p:reviewContext ?context ; p:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?scenario e:scenarioValuation ?valuation ;
+              e:scenarioSubject ?subject ;
+              e:scenarioContext ?context ;
+              e:scenarioSource ?source .
+    ?valuation e:valueSubject ?subject ; e:valueContext ?context .
+    FILTER(!isLiteral(?subject) && !isLiteral(?context) && !isLiteral(?source))
+  }
+}"""
+    ] .

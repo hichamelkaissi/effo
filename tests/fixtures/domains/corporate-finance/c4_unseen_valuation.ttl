@@ -1,0 +1,50 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf4:unseen:> .
+@prefix p: <urn:effo:cf4:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Deliberately not a firm, an instrument, a portfolio or a corporate security.
+# Illustrates hypothetical municipal flood adaptation without debt/equity assumptions.
+ex:community a e:Organisation .
+ex:floodBarrier a e:MaterialResource .
+ex:ordinarySeason a e:Context .
+ex:severeStorm a e:Context .
+ex:weatherSource a e:SourceVersion .
+ex:researchSource a e:SourceVersion .
+ex:ordinaryCondition a e:Proposition .
+ex:extremeCondition a e:Proposition .
+ex:adverseOutcome a e:Proposition .
+ex:method a e:AssessmentMethod .
+ex:ordinaryBasis a e:ValueBasis .
+ex:stormBasis a e:ValueBasis .
+ex:uncertaintyEvidence a e:EvidenceItem ; e:evidenceSource ex:researchSource .
+ex:assessmentMethod a e:AssessmentMethod .
+ex:uncertaintyReview a e:EvidenceAssessment ;
+    e:assessmentTarget ex:stormValue ; e:assessmentMethod ex:assessmentMethod ;
+    e:hasEvidence ex:uncertaintyEvidence ; e:assessmentConclusion e:Inconclusive .
+
+ex:ordinaryPayoff a e:PayoffSpecification ;
+    e:payoffSubject ex:floodBarrier ; e:payoffCondition ex:ordinaryCondition .
+ex:stormPayoff a e:PayoffSpecification ;
+    e:payoffSubject ex:floodBarrier ; e:payoffCondition ex:extremeCondition .
+ex:ordinaryValue a e:ValuationRecord ;
+    e:valueSubject ex:floodBarrier ; e:valueContext ex:ordinarySeason ;
+    e:valueBasis ex:ordinaryBasis ; e:valuationMethod ex:method .
+ex:stormValue a e:ValuationRecord ;
+    e:valueSubject ex:floodBarrier ; e:valueContext ex:severeStorm ;
+    e:valueBasis ex:stormBasis ; e:valuationMethod ex:method .
+ex:stormRisk a e:FinancialRiskEstimate ; e:riskOutcome ex:adverseOutcome .
+
+ex:ordinaryScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject ex:floodBarrier ; e:scenarioContext ex:ordinarySeason ;
+    e:scenarioValuation ex:ordinaryValue ; e:scenarioPayoff ex:ordinaryPayoff ;
+    e:scenarioCondition ex:ordinaryCondition ; e:scenarioSource ex:weatherSource .
+ex:stormScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject ex:floodBarrier ; e:scenarioContext ex:severeStorm ;
+    e:scenarioValuation ex:stormValue ; e:scenarioPayoff ex:stormPayoff ;
+    e:scenarioCondition ex:extremeCondition ; e:scenarioAssessment ex:stormRisk,
+            ex:uncertaintyReview ; e:scenarioSource ex:researchSource .
+ex:reviewStorm a p:ReadyForValuationReview ;
+    p:reviewScenario ex:stormScenario ; p:reviewValuation ex:stormValue ;
+    p:reviewSubject ex:floodBarrier ; p:reviewContext ex:severeStorm ;
+    p:reviewSource ex:researchSource .

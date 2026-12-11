@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/corporate-finance-valuation-scenarios> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/corporate-finance-valuation-scenarios/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/corporate-finance-claims>,
+                <https://w3id.org/effo/ontology/domains/asset-pricing-payoffs> ;
+    rdfs:label "EFFO contextual valuation scenario semantics"@en ;
+    rdfs:comment "Optional domain-neutral grouping of valuations, possible payoffs, risk or evidential assessments, and hypothetical financing choices under identified conditions. Scenarios may concern organisations, projects, resources, non-tradeable benefits or unseen cross-domain problems. No universal valuation method, probability calculus, objective, capital-structure theory, risk ranking, empirical validity or actual future outcome is imposed."@en .
+
+e:ValuationScenarioSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Valuation scenario specification"@en ;
+    rdfs:comment "A scoped, possibly incomplete or disputed description tying together one or more alternative valuations, possible outcomes, assumptions and assessments. A scenario does not realise its payoffs, verify its estimates, establish causal effects or determine a market-clearing price. It may describe any economic or non-economic subject that is assessed monetarily."@en .
+
+e:scenarioSubject a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Scenario subject"@en ;
+    rdfs:comment "Identified subject of analysis, not necessarily a firm, traded instrument or legally owned asset."@en .
+
+e:scenarioContext a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:Context ;
+    rdfs:label "Scenario context"@en ;
+    rdfs:comment "Relevant temporal, institutional, decision, model or application setting. Different contexts are not automatically equivalent or incompatible."@en .
+
+e:scenarioCondition a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Scenario condition"@en ;
+    rdfs:comment "An assumption, contingency or relevant condition, not an assertion that the condition holds or is necessary, sufficient or exhaustive. Multiple conditions have no imposed logical connective."@en .
+
+e:scenarioValuation a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:ValuationRecord ;
+    rdfs:label "Scenario valuation record"@en ;
+    rdfs:comment "An attributed or model-specific valuation considered in the scenario. Does not make the valuation correct, unique, observed or equal to a market price."@en .
+
+e:scenarioPayoff a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:PayoffSpecification ;
+    rdfs:label "Scenario payoff specification"@en ;
+    rdfs:comment "Possible or modelled payoff considered in the scenario, not a realised payment or legally enforceable claim."@en .
+
+e:scenarioAssessment a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Scenario assessment"@en ;
+    rdfs:comment "Optional context-relevant risk, loss, evidence, method or other assessment. An assessment is not the event assessed, nor an independently established fact. Its kind remains extensible for unfamiliar disciplines."@en .
+
+e:scenarioFinancing a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:ResourceAllocationSpecification ;
+    rdfs:label "Scenario financing or allocation specification"@en ;
+    rdfs:comment "Optional comparison of resource or financing allocations (C2). Does not imply borrowing, an issue, a transfer or any model-specific effect on value."@en .
+
+e:scenarioSource a owl:ObjectProperty ;
+    rdfs:domain e:ValuationScenarioSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Scenario source version"@en ;
+    rdfs:comment "The version of a cited source presenting this scenario. Source attribution is not scientific verification, evidential sufficiency or truth."@en .
