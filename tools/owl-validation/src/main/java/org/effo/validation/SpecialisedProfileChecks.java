@@ -84,6 +84,7 @@ public final class SpecialisedProfileChecks {
         IRI estimationIRI = IRI.create(NS + "ontology/domains/statistical-estimation");
         IRI inferenceIRI = IRI.create(NS + "ontology/domains/statistical-inference");
         IRI identificationIRI = IRI.create(NS + "ontology/domains/causal-identification");
+        IRI evaluationIRI = IRI.create(NS + "ontology/domains/statistical-evaluation");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -94,6 +95,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(inferenceIRI) && heads.remove(inferenceIRI),
                 "E4: independent statistical inference head");
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
+        require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -154,6 +156,13 @@ public final class SpecialisedProfileChecks {
         identificationExpected.remove(inferenceIRI);
         identificationExpected.add(identificationIRI);
         require(importClosure(identification).equals(identificationExpected) && identification.getImportsDeclarations().size() == 1 && identification.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")), "E5: independent six-document identification closure");
+        OWLOntology evaluation = m.loadOntologyFromOntologyDocument(Path.of(documents.get(evaluationIRI).toURI()).toFile());
+        Set<IRI> evaluationExpected = new HashSet<>(inferenceExpected);
+        evaluationExpected.remove(inferenceIRI);
+        evaluationExpected.add(evaluationIRI);
+        require(importClosure(evaluation).equals(evaluationExpected) && evaluation.getImportsDeclarations().size() == 1 &&
+                evaluation.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")),
+                "E6: independent six-document evaluation closure");
         Set<IRI> historicClosure = importClosure(ontology);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
         historicalDocuments.remove(accountingIRI);
@@ -167,7 +176,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(estimationIRI);
         historicalDocuments.remove(inferenceIRI);
         historicalDocuments.remove(identificationIRI);
-        require(documents.size() == 66 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(evaluationIRI);
+        require(documents.size() == 67 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -301,6 +311,11 @@ public final class SpecialisedProfileChecks {
         for (OWLOntology item : identification.getImportsClosure()) m.addAxioms(identificationCombined, item.getAxioms());
         var identificationViolations = new OWL2DLProfile().checkOntology(identificationCombined);
         require(identificationViolations.isInProfile(), "E5: causal identification OWL 2 DL profile");
+        OWLOntology evaluationCombined = m.createOntology();
+        for (OWLOntology item : evaluation.getImportsClosure()) m.addAxioms(evaluationCombined, item.getAxioms());
+        var evaluationViolations = new OWL2DLProfile().checkOntology(evaluationCombined);
+        evaluationViolations.getViolations().forEach(System.out::println);
+        require(evaluationViolations.isInProfile(), "E6: statistical evaluation OWL 2 DL profile");
         var inferenceViolations = new OWL2DLProfile().checkOntology(inferenceCombined);
         inferenceViolations.getViolations().forEach(System.out::println);
         require(inferenceViolations.isInProfile(), "E4: statistical inference OWL 2 DL profile");
@@ -414,6 +429,11 @@ public final class SpecialisedProfileChecks {
             require(identificationReasoner.isConsistent(), "E5: causal identification consistency");
             require(identificationReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "E5: causal identification named-class satisfiability");
         } finally { identificationReasoner.dispose(); }
+        OWLReasoner evaluationReasoner = new ReasonerFactory().createReasoner(evaluation);
+        try {
+            require(evaluationReasoner.isConsistent(), "E6: statistical evaluation consistency");
+            require(evaluationReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "E6: statistical evaluation named-class satisfiability");
+        } finally { evaluationReasoner.dispose(); }
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&

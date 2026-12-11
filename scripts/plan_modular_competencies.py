@@ -169,10 +169,28 @@ IDENTIFICATION_LINKS = (
     Link('argument','identificationMethod','novel-method','CausalIdentificationArgument','AssessmentMethod','InformationContent','CausalEdge'),
     Link('argument','identificationSource','source','CausalIdentificationArgument','SourceVersion','InformationContent','EvidenceAssessment'),
 )
-CASES = tuple(Case(c.name,c.roots,c.excluded+(STAT_IDENTIFICATION,),c.links) for c in E4_CASES) + (
+E5_CASES = tuple(Case(c.name,c.roots,c.excluded+(STAT_IDENTIFICATION,),c.links) for c in E4_CASES) + (
     Case('causal-identification',(STAT_IDENTIFICATION,),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE),IDENTIFICATION_LINKS),
     Case('identification-inference',(STAT_IDENTIFICATION,STAT_INFERENCE),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION),IDENTIFICATION_LINKS+INFERENCE_LINKS),
     Case('identification-epistemic',(STAT_IDENTIFICATION,EPISTEMIC),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE),IDENTIFICATION_LINKS+(ASSESSMENT,DEFEATER)),
+)
+
+STAT_EVALUATION = D + 'statistical-evaluation'
+EVAL_LINKS = (
+    Link('assessment','statEvaluationCriterion','criterion','StatisticalEvaluation','InformationContent','EvidenceAssessment','Occurrence',True),
+    Link('assessment','statEvaluationDataset','dataset','StatisticalEvaluation','StatisticalDataset','InformationContent','Proposition'),
+    Link('assessment','statEvaluationCondition','condition','StatisticalEvaluation','Proposition','EvidenceAssessment','Proposition'),
+    Link('assessment','statEvaluationReference','benchmark','StatisticalEvaluation','Entity','EvidenceAssessment','ModelSpecification'),
+    Link('assessment','statEvaluationConclusionRecord','evaluation-assertion','StatisticalEvaluation','AssertionRecord','InformationContent','AssertionRecord'),
+    Link('assessment','assessmentMethod','evaluation-method','EvidenceAssessment','AssessmentMethod','Entity','Proposition'),
+    Link('assessment','hasEvidence','evidence','EvidenceAssessment','EvidenceItem','Entity','Proposition'),
+    Link('evaluation-assertion','assertsContent','evaluation-proposition','AssertionRecord','Proposition','InformationContent','Occurrence'),
+)
+EVAL_TARGET = Link('assessment','assessmentTarget','unseen-method','EvidenceAssessment','Entity','Entity','Proposition')
+CASES = tuple(Case(c.name,c.roots,c.excluded+(STAT_EVALUATION,),c.links) for c in E5_CASES) + (
+    Case('statistical-evaluation',(STAT_EVALUATION,),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE,STAT_IDENTIFICATION),EVAL_LINKS+(EVAL_TARGET,)),
+    Case('evaluation-epistemic',(STAT_EVALUATION,EPISTEMIC),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,STAT_DATA,STAT_ESTIMATION,STAT_INFERENCE,STAT_IDENTIFICATION),EVAL_LINKS+(EVAL_TARGET,DEFEATER)),
+    Case('evaluation-inference',(STAT_EVALUATION,STAT_INFERENCE),NEW_FINANCE+(ACCOUNTING,GAME,MICRO,MACRO,HISTORIC,EPISTEMIC,STAT_DATA,STAT_ESTIMATION,STAT_IDENTIFICATION),EVAL_LINKS+INFERENCE_LINKS),
 )
 
 def selected_plan(modules, case):

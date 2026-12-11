@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==222
+    assert len(result['owl_pass_entries'])==227
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -71,10 +71,11 @@ def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_p
     entries=new['expected_pass_entries'];legacy=old['expected_pass_entries']
     assert len(legacy)==206 and entries[:206]==legacy
     added=entries[206:217]
-    assert len(added)==11 and len(set(entries))==222
+    assert len(added)==11 and len(set(entries))==227
     assert sum(x.startswith('E3: ') for x in added)==6
     assert sum(x.startswith('E4: ') for x in added)==5
-    assert entries[217:]==['E5: independent causal identification head', 'E5: independent six-document identification closure', 'E5: causal identification OWL 2 DL profile', 'E5: causal identification consistency', 'E5: causal identification named-class satisfiability']
+    assert entries[217:222]==['E5: independent causal identification head', 'E5: independent six-document identification closure', 'E5: causal identification OWL 2 DL profile', 'E5: causal identification consistency', 'E5: causal identification named-class satisfiability']
+    assert entries[222:]==['E6: independent statistical evaluation head', 'E6: independent six-document evaluation closure', 'E6: statistical evaluation OWL 2 DL profile', 'E6: statistical evaluation consistency', 'E6: statistical evaluation named-class satisfiability']
     report=tmp_path/'owl.txt'
     def emit(items): report.write_text('\n'.join('PASS: '+x for x in items)+'\n[INFO] BUILD SUCCESS\n')
     emit(entries)
@@ -83,7 +84,7 @@ def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_p
     emit(legacy+added[:6])
     with pytest.raises(ValueError): read_owl(report,legacy)
     assert read_owl(report,legacy+added[:6])==legacy+added[:6]
-    for missing in added:
+    for missing in entries[206:]:
         emit([x for x in entries if x!=missing])
         with pytest.raises(ValueError): read_owl(report,entries)
     emit(entries+[added[-1]])

@@ -49,7 +49,7 @@ def test_pyshacl(case):
  if case=='literal-target':g.set((n.a,E.identificationTarget,Literal('not a target resource')))
  ok,_,report=validate(g,shacl_graph=Graph().parse(S),inference='none');assert bool(ok)==(case in ('complete','partial')),str(report)
 def test_planner_preserves_cases():
- from scripts.plan_modular_competencies import CASES,E4_CASES,STAT_IDENTIFICATION
+ from scripts.plan_modular_competencies import E5_CASES as CASES,E4_CASES,STAT_IDENTIFICATION
  assert len(CASES)==22 and len(E4_CASES)==19
  for a,b in zip(E4_CASES,CASES):
   assert (a.name,a.roots,a.links)==(b.name,b.roots,b.links)
