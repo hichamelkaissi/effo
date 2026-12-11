@@ -111,7 +111,9 @@ final class AssetPricingAP6Checks {
         f.add(f.d.getOWLDeclarationAxiom(novel));
         f.add(f.d.getOWLSubClassOfAxiom(novel, f.cls("AssessmentMethod")));
         f.add(f.d.getOWLClassAssertionAxiom(novel, f.ind("method")));
-        f.quote("quoted-claim", "quoted-report", "atom", "designator", "result", "statResultApplication", "reported-run");
+        f.quote("quoted-claim", "atom", "designator", "result", "statResultApplication", "reported-run");
+        f.add(f.link("quoted-report", "assertsContent", "quoted-claim"));
+        f.stance("quoted-report", "Denied");
         if (finance) {
             f.declare("pricing-a", "pricing-b", "market", "market-atom", "market-designator", "pricing-expression", "market-claim", "market-report");
             f.links(new String[][]{{"pricing-a","pricingRepresentation","pricing-expression"},
@@ -154,6 +156,8 @@ final class AssetPricingAP6Checks {
             }
             check(r, f.link("role-a","roleContext","model-b"), false);
             check(r, f.link("role-b","roleContext","model-b"), false);
+            check(r, f.link("quoted-report","assertsContent","quoted-claim"), true);
+            check(r, f.d.getOWLObjectPropertyAssertionAxiom(f.prop("stance"), f.ind("quoted-report"), f.named("Denied")), true);
             check(r, f.link("result","statResultApplication","reported-run"), false);
             check(r, f.neg("result","statResultApplication","reported-run"), false);
             check(r, f.type("reported-run","ModelApplication"), false);

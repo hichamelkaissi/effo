@@ -17,7 +17,7 @@ def fixture(tmp_path):
 
 def test_combined_mapping(tmp_path):
     result=combine(ROOT,*fixture(tmp_path))
-    assert len(result['owl_pass_entries'])==262
+    assert len(result['owl_pass_entries'])==266
     assert result['requirements']['QA-01']['linked_passed_cases']
     assert result['requirements']['QA-02']['linked_passed_cases']
     assert result['questions']['CQ-24']['evidence']
@@ -71,7 +71,7 @@ def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_p
     entries=new['expected_pass_entries'];legacy=old['expected_pass_entries']
     assert len(legacy)==206 and entries[:206]==legacy
     added=entries[206:217]
-    assert len(added)==11 and len(set(entries))==262
+    assert len(added)==11 and len(set(entries))==266
     assert sum(x.startswith('E3: ') for x in added)==6
     assert sum(x.startswith('E4: ') for x in added)==5
     assert entries[217:222]==['E5: independent causal identification head', 'E5: independent six-document identification closure', 'E5: causal identification OWL 2 DL profile', 'E5: causal identification consistency', 'E5: causal identification named-class satisfiability']
@@ -80,7 +80,8 @@ def test_e4_evidence_contract_retains_all_legacy_controls_and_fails_closed(tmp_p
     assert entries[234:242]==['AP3: independent portfolio ontology head', 'AP3: independent fourteen-document portfolio closure', 'AP3: portfolio OWL 2 DL profile', 'AP3: portfolio consistency and named-class satisfiability', 'AP3: portfolio and return positive typing', 'AP3: portfolio and return epistemic non-entailments', 'AP3: incomplete and extended portfolio descriptions consistent', 'AP3: optional payoff and portfolio union consistent and satisfiable in OWL 2 DL']
     assert entries[242:250]==['AP4: independent pricing mechanism ontology head', 'AP4: independent fourteen-document pricing mechanism closure', 'AP4: pricing mechanism OWL 2 DL profile', 'AP4: pricing mechanism consistency and named-class satisfiability', 'AP4: pricing mechanism and conditional result positive typing', 'AP4: pricing mechanism epistemic non-entailments', 'AP4: incomplete and extended pricing accounts consistent', 'AP4: optional pricing payoff and portfolio union consistent and satisfiable in OWL 2 DL']
     assert entries[250:258]==['AP5: independent intertemporal ontology head', 'AP5: independent six-document intertemporal closure', 'AP5: intertemporal OWL 2 DL profile', 'AP5: intertemporal consistency and named-class satisfiability', 'AP5: intertemporal positive typing and symbolic temporal arguments', 'AP5: intertemporal epistemic non-entailments', 'AP5: incomplete and extended intertemporal specifications consistent', 'AP5: optional intertemporal pricing and inference union consistent and satisfiable in OWL 2 DL']
-    assert entries[258:]==['AP6: optional empirical evaluation unions in OWL 2 DL and satisfiable', 'AP6: scoped joint hypothesis and competing evaluation positive entailments', 'AP6: no projection of reported rejection or quoted relations', 'AP6: local defeaters shared evidence and open-world extension']
+    assert entries[258:262]==['AP6: optional empirical evaluation unions in OWL 2 DL and satisfiable', 'AP6: scoped joint hypothesis and competing evaluation positive entailments', 'AP6: no projection of reported rejection or quoted relations', 'AP6: local defeaters shared evidence and open-world extension']
+    assert entries[262:266]==['AP7: financial network valuation and estimation union in OWL 2 DL and satisfiable', 'AP7: non-financial transition and estimation union in OWL 2 DL and satisfiable', 'AP7: cross-domain positive typing and scoped epistemic non-entailments', 'AP7: incomplete descriptions and explicit negative assertions remain distinct']
     report=tmp_path/'owl.txt'
     def emit(items): report.write_text('\n'.join('PASS: '+x for x in items)+'\n[INFO] BUILD SUCCESS\n')
     emit(entries)
