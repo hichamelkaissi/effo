@@ -35,8 +35,13 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml compile org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile="$RUNNER_TEMP/effo-phase9-classpath.txt"
-          java -cp "tools/owl-validation/target/classes:$(cat "$RUNNER_TEMP/effo-phase9-classpath.txt")" org.effo.validation.ModularCompetencyChecks "$GITHUB_WORKSPACE" "$RUNNER_TEMP/effo-phase9-cases" 2>&1 | tee validation-results/modular-owl.txt
+          # Use the same pinned exec plugin as Foundation validation. The exec
+          # goal launches Java with Maven's runtime classpath, including target/classes.
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec \
+            -Dexec.executable=java -Dexec.classpathScope=runtime \
+            "-Dexec.args=-classpath %classpath org.effo.validation.ModularCompetencyChecks \"$GITHUB_WORKSPACE\" \"$RUNNER_TEMP/effo-phase9-cases\"" \
+            2>&1 | tee validation-results/modular-owl.txt
       - name: Upload modular competency evidence
         if: always()
         uses: actions/upload-artifact@v6
