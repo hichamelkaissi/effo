@@ -111,12 +111,13 @@ def test_previous_adapters_and_evidence_are_preserved():
     old = json.loads((archive/'docs/validation/owl-pass-contract.json.txt').read_text())
     new = json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
     assert new['expected_pass_entries'][:227] == old['expected_pass_entries']
-    assert len(new['expected_pass_entries']) == len(set(new['expected_pass_entries'])) == 234
+    assert len(new['expected_pass_entries']) == len(set(new['expected_pass_entries'])) >= 234
+    assert sum(label.startswith('AP2: ') for label in new['expected_pass_entries']) == 7
     assert new['question_controls'] == old['question_controls']
     assert new['requirement_controls'] == old['requirement_controls']
     # Every additional evidence entry is implemented by the formal adapter.
     java = (ROOT/'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java').read_text()
-    for label in new['expected_pass_entries'][227:]:
+    for label in new['expected_pass_entries'][227:234]:
         assert label.startswith('AP2: ') and java.count('"'+label+'"') == 1
 
 

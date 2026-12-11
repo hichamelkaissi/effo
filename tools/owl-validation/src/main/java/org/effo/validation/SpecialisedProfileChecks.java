@@ -86,6 +86,7 @@ public final class SpecialisedProfileChecks {
         IRI identificationIRI = IRI.create(NS + "ontology/domains/causal-identification");
         IRI evaluationIRI = IRI.create(NS + "ontology/domains/statistical-evaluation");
         IRI payoffIRI = IRI.create(NS + "ontology/domains/asset-pricing-payoffs");
+        IRI portfolioIRI = IRI.create(NS + "ontology/domains/asset-pricing-portfolio");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -98,6 +99,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
         require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
         require(documents.containsKey(payoffIRI) && heads.remove(payoffIRI), "AP2: independent payoff ontology head");
+        require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -180,7 +182,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(identificationIRI);
         historicalDocuments.remove(evaluationIRI);
         historicalDocuments.remove(payoffIRI);
-        require(documents.size() == 68 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(portfolioIRI);
+        require(documents.size() == 69 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -276,6 +279,17 @@ public final class SpecialisedProfileChecks {
                 payoff.getImportsDeclarations().size() == 1 &&
                 payoff.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/financial-instruments")),
                 "AP2: independent twelve-document payoff closure");
+
+        OWLOntology portfolio = m.loadOntologyFromOntologyDocument(Path.of(documents.get(portfolioIRI).toURI()).toFile());
+        Set<IRI> portfolioExpected = new HashSet<>(payoffExpected);
+        portfolioExpected.remove(payoffIRI);
+        portfolioExpected.add(IRI.create(NS + "ontology/core/measurement"));
+        portfolioExpected.add(IRI.create(NS + "ontology/core/decisions"));
+        portfolioExpected.add(portfolioIRI);
+        require(portfolioExpected.size() == 14 && importClosure(portfolio).equals(portfolioExpected) &&
+                portfolio.getImportsDeclarations().size() == 1 &&
+                portfolio.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/decisions")),
+                "AP3: independent fourteen-document portfolio closure");
 
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
@@ -447,6 +461,7 @@ public final class SpecialisedProfileChecks {
             require(evaluationReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(), "E6: statistical evaluation named-class satisfiability");
         } finally { evaluationReasoner.dispose(); }
         checkPayoffSemantics(m, payoff);
+        checkPortfolioSemantics(m, portfolio, payoff);
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
@@ -550,6 +565,109 @@ public final class SpecialisedProfileChecks {
                     !extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("ContractualCashFlow"), ind.apply("incomplete"))),
                     "AP2: incomplete and extended payoff descriptions consistent");
         } finally { extended.dispose(); }
+    }
+
+    private static void checkPortfolioSemantics(OWLOntologyManager m, OWLOntology portfolio, OWLOntology payoff) throws Exception {
+        OWLOntology combined = m.createOntology();
+        for (OWLOntology item : portfolio.getImportsClosure()) m.addAxioms(combined, item.getAxioms());
+        var profile = new OWL2DLProfile().checkOntology(combined);
+        profile.getViolations().forEach(System.out::println);
+        require(profile.isInProfile(), "AP3: portfolio OWL 2 DL profile");
+        OWLReasoner schema = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(schema.isConsistent() && schema.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP3: portfolio consistency and named-class satisfiability");
+        } finally { schema.dispose(); }
+        OWLDataFactory d = m.getOWLDataFactory();
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLClass> cls =
+                name -> d.getOWLClass(IRI.create(NS + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLNamedIndividual> ind =
+                name -> d.getOWLNamedIndividual(IRI.create("urn:effo:ap3:formal:" + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLObjectProperty> prop =
+                name -> d.getOWLObjectProperty(IRI.create(NS + name));
+        java.util.function.BiConsumer<String, String> type = (name, kind) ->
+                m.addAxiom(combined, d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+        java.util.function.Consumer<String[]> link = a -> m.addAxiom(combined,
+                d.getOWLObjectPropertyAssertionAxiom(prop.apply(a[1]), ind.apply(a[0]), ind.apply(a[2])));
+        String[][] links = {
+            {"portfolio-a", "portfolioComponent", "component-a"},
+            {"portfolio-a", "portfolioComponent", "component-short"},
+            {"portfolio-b", "portfolioComponent", "component-b"},
+            {"component-a", "allocationSubject", "instrument"},
+            {"component-short", "allocationSubject", "instrument-short"},
+            {"component-b", "allocationSubject", "project"},
+            {"component-a", "allocationMagnitude", "weight-a"},
+            {"component-short", "allocationMagnitude", "weight-short"},
+            {"component-b", "allocationMagnitude", "symbol"},
+            {"return-a", "returnSubject", "portfolio-a"},
+            {"return-a", "returnBasis", "basis-a"},
+            {"return-b", "returnSubject", "portfolio-b"},
+            {"return-b", "returnRepresentation", "symbol"},
+            {"forecast", "forecastReturnSpecification", "return-a"},
+            {"outcome", "outcomeReturnSpecification", "return-a"},
+            {"model", "specificationComponent", "portfolio-b"},
+            {"decision", "feasibleAlternative", "portfolio-b"},
+            {"risk", "uncertaintyTarget", "return-a"},
+            {"assessment", "assessmentTarget", "portfolio-b"}
+        };
+        for (String[] a : links) link.accept(a);
+        type.accept("instrument", "FinancialInstrument");
+        type.accept("instrument-short", "FinancialInstrument");
+        type.accept("project", "Entity");
+        type.accept("weight-a", "QuantityValue");
+        type.accept("weight-short", "QuantityValue");
+        type.accept("symbol", "MathematicalSymbol");
+        type.accept("incomplete", "PortfolioSpecification");
+        // Negative and non-normalised magnitudes are admissible representations.
+        var decimal = d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#decimal"));
+        var number = d.getOWLDataProperty(IRI.create(NS + "quantityNumber"));
+        m.addAxiom(combined, d.getOWLDataPropertyAssertionAxiom(number, ind.apply("weight-a"), d.getOWLLiteral("1.2", decimal)));
+        m.addAxiom(combined, d.getOWLDataPropertyAssertionAxiom(number, ind.apply("weight-short"), d.getOWLLiteral("-0.5", decimal)));
+        var novel = d.getOWLClass(IRI.create("urn:effo:ap3:formal:NovelPortfolio"));
+        m.addAxiom(combined, d.getOWLDeclarationAxiom(novel));
+        m.addAxiom(combined, d.getOWLSubClassOfAxiom(novel, cls.apply("PortfolioSpecification")));
+        m.addAxiom(combined, d.getOWLClassAssertionAxiom(novel, ind.apply("portfolio-b")));
+        OWLReasoner fixture = new ReasonerFactory().createReasoner(combined);
+        try {
+            if (!fixture.isConsistent()) throw new IllegalStateException("AP3: inconsistent synthetic portfolio fixture");
+            java.util.function.BiPredicate<String, String> entails = (name, kind) ->
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+            require(entails.test("portfolio-a", "PortfolioSpecification") && entails.test("portfolio-a", "InformationContent") &&
+                    entails.test("portfolio-b", "PortfolioSpecification") && entails.test("portfolio-b", "DecisionAlternative") &&
+                    entails.test("component-short", "PortfolioComponentSpecification") && entails.test("return-a", "ReturnSpecification") &&
+                    entails.test("return-b", "ReturnSpecification") && entails.test("forecast", "EconomicForecastRecord") &&
+                    entails.test("outcome", "RealisedOutcomeRecord") && entails.test("risk", "UncertaintyDescription") &&
+                    entails.test("assessment", "EvidenceAssessment"), "AP3: portfolio and return positive typing");
+            require(!entails.test("portfolio-a", "FinancialPosition") && !entails.test("portfolio-a", "ObservedChoiceRecord") &&
+                    !entails.test("portfolio-a", "DecisionAlternative") && !entails.test("portfolio-b", "FinancialInstrument") &&
+                    !entails.test("project", "FinancialInstrument") && !entails.test("component-a", "FinancialPosition") &&
+                    !entails.test("forecast", "RealisedOutcomeRecord") && !entails.test("outcome", "EconomicForecastRecord") &&
+                    !entails.test("return-a", "RealisedOutcomeRecord") && !entails.test("risk", "FinancialRiskEstimate") &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("forecast"), ind.apply("outcome"))) &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("portfolio-a"), ind.apply("portfolio-b"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("portfolioComponent"), ind.apply("portfolio-a"), ind.apply("component-b"))),
+                    "AP3: portfolio and return epistemic non-entailments");
+        } finally { fixture.dispose(); }
+        link.accept(new String[]{"incomplete", "portfolioComponent", "component-b"});
+        OWLReasoner extended = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(extended.isConsistent() &&
+                    extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PortfolioSpecification"), ind.apply("incomplete"))) &&
+                    !extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("FinancialPosition"), ind.apply("incomplete"))),
+                    "AP3: incomplete and extended portfolio descriptions consistent");
+        } finally { extended.dispose(); }
+        // Test an optional union without altering either import closure or the historical ontology.
+        OWLOntology union = m.createOntology();
+        for (OWLOntology root : java.util.List.of(portfolio, payoff)) {
+            for (OWLOntology item : root.getImportsClosure()) m.addAxioms(union, item.getAxioms());
+        }
+        var unionProfile = new OWL2DLProfile().checkOntology(union);
+        unionProfile.getViolations().forEach(System.out::println);
+        OWLReasoner joint = new ReasonerFactory().createReasoner(union);
+        try {
+            require(unionProfile.isInProfile() && joint.isConsistent() && joint.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP3: optional payoff and portfolio union consistent and satisfiable in OWL 2 DL");
+        } finally { joint.dispose(); }
     }
 
     private SpecialisedProfileChecks() { }

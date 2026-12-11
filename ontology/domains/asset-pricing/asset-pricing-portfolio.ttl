@@ -1,0 +1,53 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/asset-pricing-portfolio> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/asset-pricing-portfolio/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+  rdfs:label "EFFO portfolio and return semantics"@en ;
+  rdfs:comment "Optional model-neutral portfolio composition and return definitions. No universal preference, risk, pricing or allocation rule."@en .
+
+e:PortfolioSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Portfolio specification"@en ; rdfs:comment "Information content describing a collection or allocation of exposures, resources, projects or other alternatives. May describe proposed, reported, hypothetical or incomplete compositions; not itself actual holdings, a choice event or an optimal allocation."@en .
+
+e:PortfolioComponentSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Portfolio component specification"@en ; rdfs:comment "Qualified description of a component in a portfolio, optionally with an amount, weight or symbolic allocation. Does not establish ownership, trade execution, uniqueness, a complete allocation or a particular normalisation."@en .
+
+e:ReturnSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Return specification"@en ; rdfs:comment "Definition or representation of a return or performance measure under a stated convention. May be monetary or non-monetary, deterministic or uncertain, absolute or relative, and model-dependent. Distinct from a claim that a return was realised."@en .
+
+e:portfolioComponent a owl:ObjectProperty ;
+  rdfs:domain e:PortfolioSpecification ; rdfs:range e:PortfolioComponentSpecification ;
+  rdfs:label "portfolioComponent"@en ; rdfs:comment "Component considered in this portfolio description; no closure, additivity or completeness assumption."@en .
+
+e:allocationSubject a owl:ObjectProperty ;
+  rdfs:domain e:PortfolioComponentSpecification ; rdfs:range e:Entity ;
+  rdfs:label "allocationSubject"@en ; rdfs:comment "Subject of a component, such as a resource, instrument, position, project or alternative; does not establish ownership or execution."@en .
+
+e:allocationMagnitude a owl:ObjectProperty ;
+  rdfs:domain e:PortfolioComponentSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "allocationMagnitude"@en ; rdfs:comment "Quantity value, scoped symbol, expression or other allocation representation. No imposed sign, unit, weight sum, or feasibility rule."@en .
+
+e:returnSubject a owl:ObjectProperty ;
+  rdfs:domain e:ReturnSpecification ; rdfs:range e:Entity ;
+  rdfs:label "returnSubject"@en ; rdfs:comment "Subject for which a return or performance measure is defined, including portfolios and non-financial alternatives."@en .
+
+e:returnRepresentation a owl:ObjectProperty ;
+  rdfs:domain e:ReturnSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "returnRepresentation"@en ; rdfs:comment "Definition, expression, scoped symbol or other representation of the return; no compulsory formula or probability distribution."@en .
+
+e:returnBasis a owl:ObjectProperty ;
+  rdfs:domain e:ReturnSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "returnBasis"@en ; rdfs:comment "Measurement convention or basis, such as gross, net, logarithmic, excess, currency-adjusted or another application-defined convention. Not a closed list."@en .
+
+e:forecastReturnSpecification a owl:ObjectProperty ;
+  rdfs:domain e:EconomicForecastRecord ; rdfs:range e:ReturnSpecification ;
+  rdfs:label "forecastReturnSpecification"@en ; rdfs:comment "Return definition used by this forecast; does not assert realisation, correctness or a unique expectation."@en .
+
+e:outcomeReturnSpecification a owl:ObjectProperty ;
+  rdfs:domain e:RealisedOutcomeRecord ; rdfs:range e:ReturnSpecification ;
+  rdfs:label "outcomeReturnSpecification"@en ; rdfs:comment "Return definition used by this recorded realised outcome; does not establish the reliability of its source or the accuracy of a forecast."@en .
