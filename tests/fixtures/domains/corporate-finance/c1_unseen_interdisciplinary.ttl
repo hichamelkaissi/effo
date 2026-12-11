@@ -1,0 +1,42 @@
+# Intentionally synthetic and unfamiliar application: no special corporate
+# finance subclass, legal-form enum or new source-specific OWL term required.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:cf1:unseen:> .
+
+x:consortium a e:Organisation .
+x:communityEnergyModel a e:ModelSpecification .
+x:regionalContext a e:Context .
+x:sourceSetting a e:ApplicabilityContext .
+x:targetSetting a e:ApplicabilityContext .
+x:renewableProject a e:EconomicResource .
+x:newFinancingInstrument a e:FinancialInstrument .
+x:innovation a e:DecisionAlternative .
+x:decline a e:DecisionAlternative .
+x:regionalDecision a e:DecisionSituation ;
+  e:decisionMaker x:consortium ; e:decisionScope x:regionalContext ;
+  e:feasibleAlternative x:innovation, x:decline .
+
+# Multiple objectives may be entertained without any global profit-maximising
+# restriction or forced reconciliation.
+x:ownerObjective a e:Proposition .
+x:communityObjective a e:Proposition .
+x:ownerRecommendation a e:Proposition ; e:conditionalObjective x:ownerObjective .
+x:communityRecommendation a e:Proposition ; e:conditionalObjective x:communityObjective .
+
+# Original assertion and different target application are not equivalent.
+x:sourceClaim a e:Proposition ; e:hasApplicability x:sourceSetting .
+x:targetClaim a e:Proposition ; e:hasApplicability x:targetSetting .
+x:publishedStatement a e:AssertionRecord ;
+  e:assertsContent x:sourceClaim ; e:hasProvenance x:provenance .
+x:provenance a e:ProvenanceRecord ; e:sourceVersion x:researchReport .
+x:researchReport a e:SourceVersion .
+
+# Two contrary evaluations may coexist without asserting a truth value.
+x:evaluationMethod a e:AssessmentMethod .
+x:evidenceA a e:EvidenceItem ; e:evidenceSource x:researchReport .
+x:sourceAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget x:sourceClaim ; e:assessmentMethod x:evaluationMethod ;
+  e:hasEvidence x:evidenceA ; e:assessmentConclusion e:Supports .
+x:targetAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget x:targetClaim ; e:assessmentMethod x:evaluationMethod ;
+  e:hasEvidence x:evidenceA ; e:assessmentConclusion e:Inconclusive .
