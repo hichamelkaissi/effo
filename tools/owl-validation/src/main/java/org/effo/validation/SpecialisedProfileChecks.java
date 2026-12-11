@@ -37,7 +37,8 @@ public final class SpecialisedProfileChecks {
     private static final String CLEARING = NS + "ontology/domains/financial-network-clearing";
     private static final String STRATEGIC = NS + "ontology/domains/financial-network-strategic-repayment";
     private static final String SUPPORT = NS + "ontology/domains/contingent-financial-support";
-    private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+<([^>]+)>");
+    private static final Pattern IMPORT_DECL = Pattern.compile("owl:imports\\s+((?:<[^>]+>\\s*,?\\s*)+)");
+    private static final Pattern IMPORT_TARGET = Pattern.compile("<([^>]+)>");
     private static final Pattern ONTOLOGY_DECL = Pattern.compile(
         "<([^>]+)>\\s+a\\s+owl:Ontology\\s*;", Pattern.MULTILINE);
 
@@ -67,7 +68,10 @@ public final class SpecialisedProfileChecks {
                 if (!id.toString().startsWith(NS + "ontology/"))
                     throw new IOException("Unexpected ontology IRI: " + id);
                 Matcher imports = IMPORT_DECL.matcher(data);
-                while (imports.find()) imported.add(IRI.create(imports.group(1)));
+                while (imports.find()) {
+                    Matcher target = IMPORT_TARGET.matcher(imports.group(1));
+                    while (target.find()) imported.add(IRI.create(target.group(1)));
+                }
                 if (documents.put(id, IRI.create(p.toFile())) != null)
                     throw new IOException("Duplicate ontology IRI: " + id);
             }
@@ -100,10 +104,19 @@ public final class SpecialisedProfileChecks {
                 "E4: independent statistical inference head");
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
         require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
-        require(documents.containsKey(payoffIRI) && heads.remove(payoffIRI), "AP2: independent payoff ontology head");
+        require(documents.containsKey(payoffIRI), "AP2: independent payoff ontology head");
+        heads.remove(payoffIRI); // A later domain may legitimately import this standalone module.
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
         require(documents.containsKey(pricingIRI) && heads.remove(pricingIRI), "AP4: independent pricing mechanism ontology head");
         require(documents.containsKey(intertemporalIRI) && heads.remove(intertemporalIRI), "AP5: independent intertemporal ontology head");
+        Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
+        Set<IRI> supplementalHeads = new HashSet<>(heads);
+        supplementalHeads.removeAll(legacyHeads);
+        if (!supplementalHeads.stream().allMatch(id -> {
+            String rel = directory.relativize(Path.of(documents.get(id).toURI()))
+                .toString().replace('\\', '/');
+            return rel.startsWith("domains/") || rel.startsWith("extensions/") || rel.startsWith("profiles/");
+        })) throw new IllegalStateException("Optional ontology root outside recognised modular paths");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -112,10 +125,11 @@ public final class SpecialisedProfileChecks {
         historicalHeads.remove(clearingIRI);
         historicalHeads.remove(strategicIRI);
         historicalHeads.remove(supportIRI);
+        historicalHeads.removeAll(supplementalHeads);
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
                 documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && documents.containsKey(supportIRI) &&
-                heads.equals(Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI)) &&
+                heads.containsAll(legacyHeads) &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -172,7 +186,29 @@ public final class SpecialisedProfileChecks {
                 evaluation.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")),
                 "E6: independent six-document evaluation closure");
         Set<IRI> historicClosure = importClosure(ontology);
+        Set<IRI> supplementalOnly = new HashSet<>();
+        for (IRI rootIRI : supplementalHeads) {
+            OWLOntology optional = m.loadOntologyFromOntologyDocument(
+                Path.of(documents.get(rootIRI).toURI()).toFile());
+            Set<IRI> optionalClosure = importClosure(optional);
+            if (optionalClosure.contains(historicalIRI))
+                throw new IllegalStateException("Independent module imports locked historical profile: " + rootIRI);
+            OWLOntology optionalCombined = m.createOntology();
+            for (OWLOntology member : optional.getImportsClosure())
+                m.addAxioms(optionalCombined, member.getAxioms());
+            if (!new OWL2DLProfile().checkOntology(optionalCombined).isInProfile())
+                throw new IllegalStateException("Optional imported closure is not OWL 2 DL: " + rootIRI);
+            OWLReasoner optionalReasoner = new ReasonerFactory().createReasoner(optional);
+            try {
+                if (!(optionalReasoner.isConsistent() &&
+                    optionalReasoner.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty()))
+                    throw new IllegalStateException("Optional ontology inconsistent or unsatisfiable: " + rootIRI);
+            } finally { optionalReasoner.dispose(); }
+            supplementalOnly.addAll(optionalClosure);
+        }
+        supplementalOnly.removeAll(historicClosure);
         Set<IRI> historicalDocuments = new HashSet<>(documents.keySet());
+        historicalDocuments.removeAll(supplementalOnly);
         historicalDocuments.remove(accountingIRI);
         historicalDocuments.remove(networkIRI);
         historicalDocuments.remove(networkDomainIRI);
@@ -189,7 +225,7 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(portfolioIRI);
         historicalDocuments.remove(pricingIRI);
         historicalDocuments.remove(intertemporalIRI);
-        require(documents.size() == 71 && historicClosure.size() == 55 &&
+        require(documents.size() >= 71 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 

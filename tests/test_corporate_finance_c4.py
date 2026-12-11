@@ -265,7 +265,7 @@ def test_live_repository_import_closure_and_fixture_vocabulary_if_available(sche
     from scripts.inspect_ontology_modules import inventory, plan
     modules = inventory(ROOT)
     closure = plan(modules, [str(IRI)])
-    assert set(IMPORTS) <= {row['iri'] for row in closure}
+    assert {str(iri) for iri in IMPORTS} <= {row['iri'] for row in closure}
     complete = Graph()
     for row in closure:
         complete.parse(ROOT / row['path'], format='turtle')

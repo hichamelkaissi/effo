@@ -72,15 +72,33 @@ def closure(root, edges):
 def test_complete_local_owl_import_closure():
     modules, edges = inventory()
     phase, root = current_accounting_root(modules)
-    assert len(modules) == EXPECTED[phase] + 16
+    assert len(modules) >= EXPECTED[phase] + 16
     assert ACCOUNTING in modules
     assert all(iri in modules for imports in edges.values() for iri in imports)
     assert modules['https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'] == PROFILE
     heads = set(modules) - set.union(set(), *edges.values())
-    assert heads == {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT, ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION, PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}, ('Unexpected roots', heads)
+    expected_old_roots = {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT,
+                          ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION,
+                          PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
+    # An importable standalone module need not remain a graph head when a later
+    # independent domain deliberately imports it (e.g. C4 imports AP2).
+    assert PAYOFF in modules
+    assert (expected_old_roots - {PAYOFF}) <= heads
+    supplemental_heads = heads - expected_old_roots
+    assert all(modules[h].relative_to(ROOT).as_posix().startswith(
+        ('ontology/domains/', 'ontology/extensions/', 'ontology/profiles/'))
+        for h in supplemental_heads)
+    supplemental_closure = set().union(*(closure(h, edges) for h in supplemental_heads)) if supplemental_heads else set()
     historic = closure(root, edges)
     assert len(historic) == EXPECTED[phase]
-    assert historic == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION, PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
+    nonhistoric_legacy = {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING,
+        STRATEGIC, SUPPORT, DATA, ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION,
+        PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
+    additional = set(modules) - historic - nonhistoric_legacy
+    assert additional <= supplemental_closure
+    assert all(modules[iri].relative_to(ROOT).as_posix().startswith(
+        ('ontology/domains/', 'ontology/extensions/', 'ontology/profiles/'))
+        for iri in additional)
     accounting = closure(ACCOUNTING, edges)
     assert len(accounting) == 23
     network = closure(NETWORK, edges)
@@ -139,7 +157,7 @@ def test_complete_local_owl_import_closure():
     assert edges[INTERTEMPORAL] == {'https://w3id.org/effo/ontology/effo'}
     assert intertemporal == closure('https://w3id.org/effo/ontology/effo', edges) | {INTERTEMPORAL}
     assert len(intertemporal) == 6
-    assert historic | accounting | network | topology | clearing | strategic | support | estimation | inference | identification | evaluation | payoff | portfolio | pricing | intertemporal == set(modules)
+    assert historic | accounting | network | topology | clearing | strategic | support | estimation | inference | identification | evaluation | payoff | portfolio | pricing | intertemporal | supplemental_closure == set(modules)
     assert closure(NETWORK_DOMAIN, edges) == network - {NETWORK}
     assert accounting - historic == {ACCOUNTING}
     assert not any('/macroeconomics' in iri or '/microeconomics' in iri or
@@ -176,7 +194,10 @@ def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_exten
     modules, edges = inventory()
     _, root = current_accounting_root(modules)
     historical = closure(root, edges)
-    assert historical == set(modules) - {ACCOUNTING, NETWORK, NETWORK_DOMAIN, TOPOLOGY, CLEARING, STRATEGIC, SUPPORT, DATA, ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION, PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
+    assert len(historical) == EXPECTED[phase]
+    assert historical <= set(modules)
+    assert not any(modules[iri].relative_to(ROOT).as_posix().startswith(
+        'ontology/domains/corporate-finance/') for iri in historical)
     union = Graph()
     for iri in historical:
         union.parse(modules[iri], format='turtle')
