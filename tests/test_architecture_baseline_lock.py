@@ -15,13 +15,13 @@ from scripts.check_architecture_baseline import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
-LOCK = 'docs/validation/architecture-baseline-lock-v1.json'
+LOCK = 'docs/validation/architecture-baseline-lock-v2.json'
 
 
 def test_baseline_is_valid_and_preserves_all_legacy_ontology_files():
     result = validate(ROOT)
     assert result['errors'] == [], '\n'.join(result['errors'])
-    assert result['architecture_version'] == '1.0.0'
+    assert result['architecture_version'] == '1.1.0'
     assert result['frozen_historical_owl_modules'] == 40
     assert result['current_owl_modules'] >= 38
     assert result['rationalisation_decisions'] == 10

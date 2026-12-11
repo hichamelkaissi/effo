@@ -21,13 +21,25 @@ def digest(path):
 
 
 def requirement_rows(root):
+    """Load the executable requirement contract without relying on prose documents."""
+    payload = load(root, 'docs/specifications/requirements-runtime.json')
+    if payload.get('schema_version') != 1 or not isinstance(payload.get('requirements'), list):
+        raise ValueError('Invalid machine-readable requirements contract')
     rows = {}
-    for line in (root / 'docs/specifications/requirements.md').read_text(encoding='utf-8').splitlines():
-        cells = [s.strip() for s in line.strip('|').split('|')]
-        if len(cells) == 3 and re.fullmatch(r'[A-Z]{2,3}-\d{2}', cells[0]) and ('MUST' in cells[1] or 'SHOULD' in cells[1] or 'MAY' in cells[1]):
-            if cells[0] in rows:
-                raise ValueError('Duplicate requirement: ' + cells[0])
-            rows[cells[0]] = {'requirement': cells[1], 'acceptance': cells[2]}
+    for record in payload['requirements']:
+        if not isinstance(record, dict):
+            raise ValueError('Invalid requirement record')
+        rid = record.get('id')
+        requirement = record.get('requirement')
+        acceptance = record.get('acceptance')
+        if (not isinstance(rid, str) or not re.fullmatch(r'[A-Z]{2,3}-\\d{2}', rid) or
+                not isinstance(requirement, str) or
+                not any(token in requirement for token in ('MUST', 'SHOULD', 'MAY')) or
+                not isinstance(acceptance, str) or not acceptance):
+            raise ValueError('Malformed requirement record: ' + str(rid))
+        if rid in rows:
+            raise ValueError('Duplicate requirement: ' + rid)
+        rows[rid] = {'requirement': requirement, 'acceptance': acceptance}
     return rows
 
 

@@ -18,8 +18,6 @@ E = Namespace('https://w3id.org/effo/')
 SHAPES = 'constraints/profiles/financial-networks/financial-network-cross-domain-phase1.ttl'
 FIXTURE = 'tests/fixtures/financial-networks/financial_network_cross_domain_phase1.ttl'
 REGISTRY = 'registry/governance/financial-network-cross-domain-phase1.json'
-DOC = 'docs/specifications/domains/financial-networks-cross-domain-phase1.md'
-SOURCES = 'docs/specifications/domains/financial-networks-source-map-phase1.md'
 
 CASES = {
     N.FinancialNetworkCaseShape: (X.caseBC,),
@@ -201,7 +199,6 @@ def test_phase1_manifest_fingerprints_and_nonendorsement_contract():
         assert row[key] is False
     for path, digest in row['sha256'].items():
         assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
-    assert (ROOT / DOC).is_file() and (ROOT / SOURCES).is_file()
 
 
 def test_all_positive_theoretical_cases_satisfy_direct_sparql():
