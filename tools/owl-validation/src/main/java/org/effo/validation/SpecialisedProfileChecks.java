@@ -488,6 +488,10 @@ public final class SpecialisedProfileChecks {
         checkPortfolioSemantics(m, portfolio, payoff);
         checkPricingSemantics(m, pricing, portfolio, payoff);
         checkIntertemporalSemantics(m, intertemporal, pricing, portfolio, payoff, inference);
+        IRI epistemicIRI = IRI.create(NS + "ontology/epistemic-evaluation");
+        OWLOntology epistemic = m.getOntology(epistemicIRI);
+        if (epistemic == null) epistemic = m.loadOntology(epistemicIRI);
+        AssetPricingAP6Checks.run(m, evaluation, inference, intertemporal, pricing, epistemic);
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
