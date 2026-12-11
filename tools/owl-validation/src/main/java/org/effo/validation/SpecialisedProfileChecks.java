@@ -88,6 +88,7 @@ public final class SpecialisedProfileChecks {
         IRI payoffIRI = IRI.create(NS + "ontology/domains/asset-pricing-payoffs");
         IRI portfolioIRI = IRI.create(NS + "ontology/domains/asset-pricing-portfolio");
         IRI pricingIRI = IRI.create(NS + "ontology/domains/asset-pricing-mechanisms");
+        IRI intertemporalIRI = IRI.create(NS + "ontology/domains/asset-pricing-intertemporal");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
         // E3 is the statistics graph head; E2 remains independently importable.
@@ -102,6 +103,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(payoffIRI) && heads.remove(payoffIRI), "AP2: independent payoff ontology head");
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
         require(documents.containsKey(pricingIRI) && heads.remove(pricingIRI), "AP4: independent pricing mechanism ontology head");
+        require(documents.containsKey(intertemporalIRI) && heads.remove(intertemporalIRI), "AP5: independent intertemporal ontology head");
         // S0 continues to describe the *historical specialised chain*;
         // the standalone accounting root is deliberately not part of it.
         Set<IRI> historicalHeads = new HashSet<>(heads);
@@ -186,7 +188,8 @@ public final class SpecialisedProfileChecks {
         historicalDocuments.remove(payoffIRI);
         historicalDocuments.remove(portfolioIRI);
         historicalDocuments.remove(pricingIRI);
-        require(documents.size() == 70 && historicClosure.size() == 55 &&
+        historicalDocuments.remove(intertemporalIRI);
+        require(documents.size() == 71 && historicClosure.size() == 55 &&
                 historicClosure.equals(historicalDocuments),
                 "S1: complete 55-module specialised import closure");
 
@@ -302,6 +305,15 @@ public final class SpecialisedProfileChecks {
                 pricing.getImportsDeclarations().size() == 1 &&
                 pricing.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/core/decisions")),
                 "AP4: independent fourteen-document pricing mechanism closure");
+
+        OWLOntology intertemporal = m.loadOntologyFromOntologyDocument(Path.of(documents.get(intertemporalIRI).toURI()).toFile());
+        Set<IRI> intertemporalExpected = new HashSet<>(inferenceExpected);
+        intertemporalExpected.remove(inferenceIRI);
+        intertemporalExpected.add(intertemporalIRI);
+        require(intertemporalExpected.size() == 6 && importClosure(intertemporal).equals(intertemporalExpected) &&
+                intertemporal.getImportsDeclarations().size() == 1 &&
+                intertemporal.getImportsDeclarations().iterator().next().getIRI().equals(IRI.create(NS + "ontology/effo")),
+                "AP5: independent six-document intertemporal closure");
 
         // Check the union of the *historical* import closure, preserving the
         // original semantics and the archived OWL 2 DL declaration policy.
@@ -475,6 +487,7 @@ public final class SpecialisedProfileChecks {
         checkPayoffSemantics(m, payoff);
         checkPortfolioSemantics(m, portfolio, payoff);
         checkPricingSemantics(m, pricing, portfolio, payoff);
+        checkIntertemporalSemantics(m, intertemporal, pricing, portfolio, payoff, inference);
         OWLReasoner reasoner = new ReasonerFactory().createReasoner(ontology);
         try {
             require(accountingConsistent && networkConsistent && topologyConsistent && clearingConsistent && strategicConsistent && supportConsistent &&
@@ -792,6 +805,117 @@ public final class SpecialisedProfileChecks {
         try {
             require(unionProfile.isInProfile() && joint.isConsistent() && joint.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
                     "AP4: optional pricing payoff and portfolio union consistent and satisfiable in OWL 2 DL");
+        } finally { joint.dispose(); }
+    }
+
+    private static void checkIntertemporalSemantics(OWLOntologyManager m, OWLOntology intertemporal,
+            OWLOntology pricing, OWLOntology portfolio, OWLOntology payoff, OWLOntology inference) throws Exception {
+        OWLOntology combined = m.createOntology();
+        for (OWLOntology item : intertemporal.getImportsClosure()) m.addAxioms(combined, item.getAxioms());
+        var profile = new OWL2DLProfile().checkOntology(combined);
+        profile.getViolations().forEach(System.out::println);
+        require(profile.isInProfile(), "AP5: intertemporal OWL 2 DL profile");
+        OWLReasoner schema = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(schema.isConsistent() && schema.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),
+                    "AP5: intertemporal consistency and named-class satisfiability");
+        } finally { schema.dispose(); }
+        OWLDataFactory d = m.getOWLDataFactory();
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLClass> cls =
+                name -> d.getOWLClass(IRI.create(NS + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLNamedIndividual> ind =
+                name -> d.getOWLNamedIndividual(IRI.create("urn:effo:ap5:formal:" + name));
+        java.util.function.Function<String, org.semanticweb.owlapi.model.OWLObjectProperty> prop =
+                name -> d.getOWLObjectProperty(IRI.create(NS + name));
+        java.util.function.BiConsumer<String, String> type = (name, kind) ->
+                m.addAxiom(combined, d.getOWLClassAssertionAxiom(cls.apply(kind), ind.apply(name)));
+        java.util.function.Consumer<String[]> link = a -> m.addAxiom(combined,
+                d.getOWLObjectPropertyAssertionAxiom(prop.apply(a[1]), ind.apply(a[0]), ind.apply(a[2])));
+        String[][] links = {
+            {"relation-a", "intertemporalOrigin", "t"},
+            {"relation-a", "intertemporalTarget", "s"},
+            {"relation-a", "intertemporalSubject", "subject"},
+            {"relation-a", "intertemporalRepresentation", "expression-a"},
+            {"relation-a", "intertemporalInformationBasis", "source"},
+            {"relation-b", "intertemporalOrigin", "calendar-origin"},
+            {"relation-b", "intertemporalTarget", "calendar-target"},
+            {"relation-b", "intertemporalRepresentation", "expression-b"},
+            {"model-a", "specificationComponent", "relation-a"},
+            {"model-b", "specificationComponent", "relation-b"},
+            {"t", "symbolScope", "model-a"},
+            {"s", "symbolScope", "model-a"},
+            {"source", "publicationTime", "calendar-target"},
+            {"report-a", "assertsContent", "claim"},
+            {"report-b", "assertsContent", "claim"}
+        };
+        for (String[] a : links) link.accept(a);
+        type.accept("t", "MathematicalSymbol"); type.accept("s", "MathematicalSymbol");
+        type.accept("calendar-origin", "TemporalContext"); type.accept("calendar-target", "TemporalContext");
+        type.accept("expression-a", "MathematicalSymbol");
+        type.accept("expression-b", "InformationContent");
+        type.accept("source", "SourceVersion"); type.accept("availability", "AvailabilityRecord");
+        type.accept("incomplete", "IntertemporalRelationSpecification");
+        m.addAxiom(combined, d.getOWLObjectPropertyAssertionAxiom(prop.apply("stance"), ind.apply("report-a"),
+                d.getOWLNamedIndividual(IRI.create(NS + "Affirmed"))));
+        m.addAxiom(combined, d.getOWLObjectPropertyAssertionAxiom(prop.apply("stance"), ind.apply("report-b"),
+                d.getOWLNamedIndividual(IRI.create(NS + "Denied"))));
+        OWLReasoner fixture = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(fixture.isConsistent() &&
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("IntertemporalRelationSpecification"), ind.apply("relation-a"))) &&
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("InformationContent"), ind.apply("relation-b"))) &&
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("Entity"), ind.apply("subject"))) &&
+                    fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("MathematicalSymbol"), ind.apply("t"))),
+                    "AP5: intertemporal positive typing and symbolic temporal arguments");
+            require(!fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("Occurrence"), ind.apply("relation-a"))) &&
+                    !fixture.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("TemporalContext"), ind.apply("t"))) &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("t"), ind.apply("s"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("hasAvailability"), ind.apply("source"), ind.apply("availability"))) &&
+                    !fixture.isEntailed(d.getOWLNegativeObjectPropertyAssertionAxiom(prop.apply("hasAvailability"), ind.apply("source"), ind.apply("availability"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("intertemporalInformationBasis"), ind.apply("relation-b"), ind.apply("source"))) &&
+                    !fixture.isEntailed(d.getOWLObjectPropertyAssertionAxiom(prop.apply("specificationComponent"), ind.apply("model-b"), ind.apply("relation-a"))) &&
+                    !fixture.isEntailed(d.getOWLSameIndividualAxiom(ind.apply("report-a"), ind.apply("report-b"))) &&
+                    !fixture.isEntailed(d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop.apply("intertemporalTarget"), d.getOWLThing()), ind.apply("incomplete"))),
+                    "AP5: intertemporal epistemic non-entailments");
+        } finally { fixture.dispose(); }
+        var novel = d.getOWLClass(IRI.create("urn:effo:ap5:formal:NovelTransition"));
+        m.addAxiom(combined, d.getOWLDeclarationAxiom(novel));
+        m.addAxiom(combined, d.getOWLSubClassOfAxiom(novel, cls.apply("IntertemporalRelationSpecification")));
+        m.addAxiom(combined, d.getOWLClassAssertionAxiom(novel, ind.apply("incomplete")));
+        link.accept(new String[]{"incomplete", "intertemporalRepresentation", "expression-b"});
+        OWLReasoner extended = new ReasonerFactory().createReasoner(combined);
+        try {
+            require(extended.isConsistent() && extended.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("IntertemporalRelationSpecification"), ind.apply("incomplete"))) &&
+                    !extended.isEntailed(d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop.apply("intertemporalOrigin"), d.getOWLThing()), ind.apply("incomplete"))),
+                    "AP5: incomplete and extended intertemporal specifications consistent");
+        } finally { extended.dispose(); }
+        OWLOntology union = m.createOntology();
+        for (OWLOntology root : java.util.List.of(intertemporal, pricing, portfolio, payoff, inference)) {
+            for (OWLOntology item : root.getImportsClosure()) m.addAxioms(union, item.getAxioms());
+        }
+        var unionProfile = new OWL2DLProfile().checkOntology(union);
+        unionProfile.getViolations().forEach(System.out::println);
+        // One application-local representation reused across independent modules.
+        String[][] jointLinks = {
+            {"joint-pricing", "pricingRepresentation", "joint-relation"},
+            {"joint-payoff", "payoffRepresentation", "joint-relation"},
+            {"joint-return", "returnRepresentation", "joint-relation"},
+            {"joint-result", "statResultRepresentation", "joint-relation"},
+            {"joint-relation", "intertemporalSubject", "joint-payoff"}
+        };
+        for (String[] a : jointLinks) m.addAxiom(union,
+                d.getOWLObjectPropertyAssertionAxiom(prop.apply(a[1]), ind.apply(a[0]), ind.apply(a[2])));
+        OWLReasoner joint = new ReasonerFactory().createReasoner(union);
+        try {
+            require(unionProfile.isInProfile() && joint.isConsistent() && joint.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty() &&
+                    joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("IntertemporalRelationSpecification"), ind.apply("joint-relation"))) &&
+                    joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PricingMechanismRecord"), ind.apply("joint-pricing"))) &&
+                    joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PayoffSpecification"), ind.apply("joint-payoff"))) &&
+                    joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("ReturnSpecification"), ind.apply("joint-return"))) &&
+                    joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("StatisticalInferenceResult"), ind.apply("joint-result"))) &&
+                    !joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("PaymentActivity"), ind.apply("joint-payoff"))) &&
+                    !joint.isEntailed(d.getOWLClassAssertionAxiom(cls.apply("Market"), ind.apply("joint-pricing"))),
+                    "AP5: optional intertemporal pricing and inference union consistent and satisfiable in OWL 2 DL");
         } finally { joint.dispose(); }
     }
 

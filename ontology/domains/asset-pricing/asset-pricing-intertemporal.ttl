@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/asset-pricing-intertemporal> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/asset-pricing-intertemporal/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/effo> ;
+  rdfs:label "EFFO intertemporal relationship semantics"@en ;
+  rdfs:comment "Optional cross-domain semantics for model-local relationships across time. No compulsory financial, stochastic or chronological model."@en .
+
+e:IntertemporalRelationSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ; owl:disjointWith e:Occurrence ;
+  rdfs:label "Intertemporal relation specification"@en ;
+  rdfs:comment "Information content specifying a relationship involving temporal arguments, for example a discounting relation, a conditional expectation, a transition or an intertemporal trade-off. May be symbolic, deterministic, stochastic, retrospective, prospective or incomplete. Not an actual event, a universal temporal law, a claim of causation or a certificate of empirical validity."@en .
+
+e:intertemporalSubject a owl:ObjectProperty ;
+  rdfs:domain e:IntertemporalRelationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "intertemporalSubject"@en ; rdfs:comment "Subject of the represented relationship, such as a payoff, resource, model variable or process; does not establish its occurrence or ownership."@en .
+
+e:intertemporalOrigin a owl:ObjectProperty ;
+  rdfs:domain e:IntertemporalRelationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "intertemporalOrigin"@en ; rdfs:comment "Reference temporal argument, such as a TemporalContext or scoped mathematical time index. Its role is model-local, not necessarily a calendar date, observation time or earlier instant."@en .
+
+e:intertemporalTarget a owl:ObjectProperty ;
+  rdfs:domain e:IntertemporalRelationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "intertemporalTarget"@en ; rdfs:comment "Target temporal argument, such as a TemporalContext or scoped mathematical time index. Does not imply a later instant, realised outcome or a fixed horizon."@en .
+
+e:intertemporalRepresentation a owl:ObjectProperty ;
+  rdfs:domain e:IntertemporalRelationSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "intertemporalRepresentation"@en ; rdfs:comment "Scoped symbol, expression or other description of the relationship, including discounting, accumulation, evolution, or a conditional valuation; not a universal formula or verified result."@en .
+
+e:intertemporalInformationBasis a owl:ObjectProperty ;
+  rdfs:domain e:IntertemporalRelationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "intertemporalInformationBasis"@en ; rdfs:comment "Information context, modelled information set, source version, availability record or other explicitly identified basis considered by the specification. Does not establish availability at either time, completeness, knowledge, truth or absence of look-ahead bias."@en .
