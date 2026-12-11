@@ -1,0 +1,38 @@
+# A new engineering domain is introduced entirely in fixture data, not EFFO.
+@prefix u: <urn:effo:context-case:novel-engineering:> .
+@prefix p: <urn:effo:contextual-applicability-review:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+u:NovelEngineeringPrediction a owl:Class ; rdfs:subClassOf e:Proposition .
+u:heatTransferPrediction a u:NovelEngineeringPrediction, e:Proposition .
+u:calibratedEnvironment a e:Proposition .
+u:targetEnvironmentUnknown a e:Proposition .
+u:originalApplicability a e:ApplicabilityContext .
+u:targetApplicability a e:ApplicabilityContext .
+u:originalInquiry a e:EpistemicEvaluationContext ;
+  e:evaluationQuestion "Thermal performance under laboratory calibration"^^xsd:string .
+u:targetInquiry a e:EpistemicEvaluationContext ;
+  e:evaluationQuestion "Thermal performance under previously untested field conditions"^^xsd:string .
+u:source a e:SourceVersion .
+u:studyEvidence a e:EvidenceItem ; e:evidenceSource u:source .
+u:originalWarrant a e:GuardianInferenceWarrant ;
+  e:guardianWarrantConclusion u:heatTransferPrediction ;
+  e:guardianWarrantPremise u:calibratedEnvironment ;
+  e:guardianWarrantEvidence u:studyEvidence ;
+  e:guardianWarrantContext u:originalInquiry ;
+  e:guardianWarrantDisposition "supported"^^xsd:string .
+u:review a p:ContextApplicationReview ;
+  p:originalProposition u:heatTransferPrediction ;
+  p:targetProposition u:heatTransferPrediction ;
+  p:originalWarrant u:originalWarrant ;
+  p:originalContext u:originalInquiry ;
+  p:targetContext u:targetInquiry ;
+  p:originalApplicability u:originalApplicability ;
+  p:targetApplicability u:targetApplicability ;
+  p:transferDisposition "unresolved"^^xsd:string ;
+  p:independentDisposition "unresolved"^^xsd:string ;
+  p:reviewRationale "The source result has not been transferred to the new operating conditions."^^xsd:string ;
+  p:reviewOutcome "hold"^^xsd:string .

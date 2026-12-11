@@ -1,0 +1,54 @@
+# Synthetic positive *transfer* despite a changed, assessed-as-irrelevant feature.
+# Bridge support is an attributed scientific warrant, not automatic scientific proof.
+@prefix r: <urn:effo:context-case:novel-transport:> .
+@prefix p: <urn:effo:contextual-applicability-review:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+r:NewMaterialTransportResult a owl:Class ; rdfs:subClassOf e:Proposition .
+r:originalResult a r:NewMaterialTransportResult, e:Proposition .
+r:fieldResult a e:Proposition .
+r:originalPremise a e:Proposition .
+r:changedExteriorPaint a e:Proposition .
+r:materialResponseMechanismStable a e:Proposition .
+r:bridgeStabilityEvidenceClaim a e:Proposition .
+r:sourceContext a e:EpistemicEvaluationContext ; e:evaluationQuestion "Laboratory response under original enclosure coating"^^xsd:string .
+r:fieldContext a e:EpistemicEvaluationContext ; e:evaluationQuestion "Field response under modified exterior coating"^^xsd:string .
+r:sourceApplicability a e:ApplicabilityContext .
+r:fieldApplicability a e:ApplicabilityContext .
+r:originalSource a e:SourceVersion .
+r:independentMechanismSource a e:SourceVersion .
+r:originalEvidence a e:EvidenceItem ; e:evidenceSource r:originalSource .
+r:bridgeEvidence a e:EvidenceItem ; e:evidenceSource r:independentMechanismSource .
+r:sourceWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:originalResult ;
+ e:guardianWarrantPremise r:originalPremise ;
+ e:guardianWarrantContext r:sourceContext ;
+ e:guardianWarrantEvidence r:originalEvidence ;
+ e:guardianWarrantDisposition "supported"^^xsd:string .
+# The material premise that carries into the target is expressed as a proposition,
+# which may be challenged by later evidence. Irrelevant features need not all match.
+r:bridgeWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:materialResponseMechanismStable ;
+ e:guardianWarrantPremise r:bridgeStabilityEvidenceClaim ;
+ e:guardianWarrantContext r:fieldContext ;
+ e:guardianWarrantEvidence r:bridgeEvidence ;
+ e:guardianWarrantDisposition "supported"^^xsd:string .
+r:transferWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:fieldResult ;
+ e:guardianWarrantPremise r:materialResponseMechanismStable, r:originalResult ;
+ e:guardianWarrantContext r:fieldContext ;
+ e:guardianWarrantEvidence r:bridgeEvidence ;
+ e:guardianWarrantDisposition "supported"^^xsd:string .
+r:review a p:ContextApplicationReview ;
+ p:originalProposition r:originalResult ; p:targetProposition r:fieldResult ;
+ p:originalContext r:sourceContext ; p:targetContext r:fieldContext ;
+ p:originalApplicability r:sourceApplicability ; p:targetApplicability r:fieldApplicability ;
+ p:originalWarrant r:sourceWarrant ; p:transferWarrant r:transferWarrant ;
+ p:bridgeProposition r:materialResponseMechanismStable ; p:bridgeWarrant r:bridgeWarrant ;
+ p:transferDisposition "supported"^^xsd:string ; p:independentDisposition "unresolved"^^xsd:string ;
+ p:contextChangeNote "A change of exterior coating is recorded; the bridge evidence is offered for mechanism stability despite that difference."^^xsd:string ;
+ p:reviewRationale "A target-scoped bridge is supported in the record, which is ready to inspect; no asserted empirical truth or blanket invariance is inferred."^^xsd:string ;
+ p:reviewOutcome "ready-for-human-review"^^xsd:string .

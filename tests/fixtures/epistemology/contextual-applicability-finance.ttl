@@ -1,0 +1,50 @@
+# Entirely synthetic competency fixture. Not a report about any existing asset.
+@prefix f: <urn:effo:context-case:finance:> .
+@prefix p: <urn:effo:contextual-applicability-review:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:NewPaperBondClaim a owl:Class ; rdfs:subClassOf e:Proposition .
+f:bondPriceClaim a f:NewPaperBondClaim, e:Proposition .
+f:fixedCashflows a e:Proposition .
+f:reassessedCashflows a e:Proposition .
+f:originalApplicability a e:ApplicabilityContext .
+f:targetApplicability a e:ApplicabilityContext .
+f:originalInquiry a e:EpistemicEvaluationContext ;
+  e:evaluationQuestion "Bond yield sensitivity with fixed expected payments"^^xsd:string .
+f:targetInquiry a e:EpistemicEvaluationContext ;
+  e:evaluationQuestion "Bond yield sensitivity after reassessing expected default losses"^^xsd:string .
+f:bookSource a e:SourceVersion .
+f:caseStudySource a e:SourceVersion .
+f:theoryEvidence a e:EvidenceItem ; e:evidenceSource f:bookSource .
+f:targetEvidence a e:EvidenceItem ; e:evidenceSource f:caseStudySource .
+f:originalWarrant a e:GuardianInferenceWarrant ;
+  e:guardianWarrantConclusion f:bondPriceClaim ;
+  e:guardianWarrantPremise f:fixedCashflows ;
+  e:guardianWarrantContext f:originalInquiry ;
+  e:guardianWarrantEvidence f:theoryEvidence ;
+  e:guardianWarrantDisposition "supported"^^xsd:string .
+# A distinct target-context study can supply its own evidence for the same
+# proposition without claiming that the original argument transported.
+f:targetWarrant a e:GuardianInferenceWarrant ;
+  e:guardianWarrantConclusion f:bondPriceClaim ;
+  e:guardianWarrantPremise f:reassessedCashflows ;
+  e:guardianWarrantContext f:targetInquiry ;
+  e:guardianWarrantEvidence f:targetEvidence ;
+  e:guardianWarrantDisposition "supported"^^xsd:string .
+f:review a p:ContextApplicationReview ;
+  p:originalProposition f:bondPriceClaim ;
+  p:targetProposition f:bondPriceClaim ;
+  p:originalContext f:originalInquiry ;
+  p:targetContext f:targetInquiry ;
+  p:originalApplicability f:originalApplicability ;
+  p:targetApplicability f:targetApplicability ;
+  p:originalWarrant f:originalWarrant ;
+  p:targetWarrant f:targetWarrant ;
+  p:transferDisposition "unresolved"^^xsd:string ;
+  p:independentDisposition "supported"^^xsd:string ;
+  p:contextChangeNote "Separate target assumptions and evidence were recorded for the altered cash-flow assessment; the profile does not verify their substantive adequacy."^^xsd:string ;
+  p:reviewRationale "An independent target warrant is recorded; the original cross-context transfer remains unresolved."^^xsd:string ;
+  p:reviewOutcome "ready-for-human-review"^^xsd:string .

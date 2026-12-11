@@ -1,0 +1,147 @@
+# EFFO optional review policy: transferable warrant vs independent target support.
+# Not an OWL ontology, a scientific truth predicate, or a universal knowledge rule.
+# Only explicitly typed p:ContextApplicationReview records activate these checks.
+@prefix p: <urn:effo:contextual-applicability-review:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:ContextApplicationReviewShape a sh:NodeShape ;
+  sh:targetClass p:ContextApplicationReview ;
+  sh:property [ sh:path p:reviewOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:in ( "hold"^^xsd:string "ready-for-human-review"^^xsd:string ) ] ;
+  sh:property [ sh:path p:transferDisposition ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string ) ] ;
+  sh:property [ sh:path p:independentDisposition ; sh:maxCount 1 ; sh:datatype xsd:string ;
+    sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string ) ] ;
+  sh:property [ sh:path p:originalProposition ; sh:maxCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:targetProposition ; sh:maxCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:originalContext ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:targetContext ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:originalApplicability ; sh:class e:ApplicabilityContext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:targetApplicability ; sh:class e:ApplicabilityContext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:originalWarrant ; sh:class e:GuardianInferenceWarrant ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  # A transfer warrant uses a bridge premise; an independent target warrant does not depend on that bridge.
+  sh:property [ sh:path p:transferWarrant ; sh:class e:GuardianInferenceWarrant ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:targetWarrant ; sh:class e:GuardianInferenceWarrant ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:bridgeProposition ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:bridgeWarrant ; sh:class e:GuardianInferenceWarrant ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path p:contextChangeNote ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path p:reviewRationale ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path p:openDefeater ; sh:class e:GuardianInferenceChallenge ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+
+  # independentDisposition refers specifically to independently grounded target support,
+  # not to the truth value of the target conclusion or support via transfer.
+
+  # Readiness is an inspection workflow label: require either a documented justified
+  # transfer path OR an independently documented target-context conclusion path.
+  sh:sparql [
+    sh:message "Ready-for-human-review needs a documented supported transfer or a separately supported target conclusion." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string .
+  FILTER NOT EXISTS { $this p:transferDisposition "supported"^^xsd:string }
+  FILTER NOT EXISTS { $this p:independentDisposition "supported"^^xsd:string }
+}""" ] ;
+
+  # The original argument is retained even when the later target conclusion
+  # has independent support and the original transfer is explicitly challenged.
+  sh:sparql [
+    sh:message "Ready review must identify source and target propositions/inquiries and the source inference, without treating source support as universally current." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this p:originalProposition ?oldClaim ; p:targetProposition ?targetClaim ;
+          p:originalContext ?oldCtx ; p:targetContext ?targetCtx ; p:originalWarrant ?origin .
+    ?origin a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?oldClaim ;
+            e:guardianWarrantContext ?oldCtx ; e:guardianWarrantPremise ?oldPrem .
+    ?oldPrem a e:Proposition .
+    ?targetClaim a e:Proposition .
+  }
+}""" ] ;
+
+  # Independently supported target conclusion: target warrant is qualified and
+  # a defeater aimed at the transfer warrant does NOT defeat this distinct step.
+  sh:sparql [
+    sh:message "An independently supported target conclusion needs an identifiable, sourced, undefeated warrant in the target inquiry." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ;
+        p:independentDisposition "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this p:targetProposition ?claim ; p:targetContext ?ctx ; p:targetWarrant ?w .
+    ?w a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim ;
+       e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
+       e:guardianWarrantPremise ?prem ; e:guardianWarrantEvidence ?ev .
+    ?prem a e:Proposition .
+    ?ev a e:EvidenceItem ; e:evidenceSource ?src . ?src a e:SourceVersion .
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?bad . FILTER(?bad != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { $this p:openDefeater ?d . ?d e:guardianChallengeWarrant ?w }
+  }
+}""" ] ;
+
+  # Supported context transfer is separate from original validity and must
+  # carry a target-scoped bridge proposition backed by its own identifiable grounds.
+  sh:sparql [
+    sh:message "Supported transfer requires sourced source, bridge, and target inferential warrants, with the bridge premise used by the target transfer inference." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ;
+        p:transferDisposition "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this p:originalProposition ?original ; p:originalContext ?originCtx ; p:originalWarrant ?sourceW ;
+          p:targetProposition ?target ; p:targetContext ?targetCtx ; p:transferWarrant ?transferW ;
+          p:bridgeProposition ?bridge ; p:bridgeWarrant ?bridgeW .
+    ?sourceW a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?original ;
+       e:guardianWarrantContext ?originCtx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
+       e:guardianWarrantPremise ?oldPrem ; e:guardianWarrantEvidence ?oldEv .
+    ?oldPrem a e:Proposition . ?oldEv a e:EvidenceItem ; e:evidenceSource ?oldSrc . ?oldSrc a e:SourceVersion .
+    ?bridgeW a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?bridge ;
+       e:guardianWarrantContext ?targetCtx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
+       e:guardianWarrantPremise ?bridgePrem ; e:guardianWarrantEvidence ?bridgeEv .
+    ?bridgePrem a e:Proposition . ?bridgeEv a e:EvidenceItem ; e:evidenceSource ?bridgeSrc . ?bridgeSrc a e:SourceVersion .
+    ?transferW a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?target ;
+       e:guardianWarrantContext ?targetCtx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
+       e:guardianWarrantPremise ?bridge ; e:guardianWarrantEvidence ?transferEv .
+    ?transferEv a e:EvidenceItem ; e:evidenceSource ?transferSrc . ?transferSrc a e:SourceVersion .
+    FILTER(?transferW != ?sourceW)
+    FILTER NOT EXISTS { ?sourceW e:guardianWarrantDisposition ?bad0 . FILTER(?bad0 != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?bridgeW e:guardianWarrantDisposition ?bad1 . FILTER(?bad1 != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?transferW e:guardianWarrantDisposition ?bad2 . FILTER(?bad2 != "supported"^^xsd:string) }
+    FILTER NOT EXISTS {
+      $this p:openDefeater ?d .
+      ?d e:guardianChallengeWarrant ?w .
+      FILTER(?w IN (?sourceW, ?bridgeW, ?transferW))
+    }
+  }
+}""" ] ;
+
+  # A documented difference is not by itself evidence of transport. It is
+  # required for human inspection, while the sourced bridge above is the ground.
+  sh:sparql [
+    sh:message "Changed inquiry contexts require a stated contextual comparison for review." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:originalContext ?one ; p:targetContext ?two .
+  FILTER(?one != ?two)
+  FILTER NOT EXISTS { $this p:contextChangeNote ?note . FILTER(STRLEN(STR(?note)) > 0) }
+}""" ] ;
+  sh:sparql [
+    sh:message "Changed declared applicability environments require a comparison note, not identity of every environmental feature." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ;
+        p:originalApplicability ?one ; p:targetApplicability ?two .
+  FILTER(?one != ?two)
+  FILTER NOT EXISTS { $this p:contextChangeNote ?note . FILTER(STRLEN(STR(?note)) > 0) }
+}""" ] .
