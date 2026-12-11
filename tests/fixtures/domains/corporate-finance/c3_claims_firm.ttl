@@ -1,0 +1,89 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf3:firm:> .
+@prefix p: <urn:effo:cf3:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Synthetic company; a descriptive example, never a certification of real securities.
+ex:issuer a e:Firm .
+ex:creditor a e:EconomicAgent .
+ex:owner a e:EconomicAgent .
+ex:contractContext a e:Context .
+ex:restructuringContext a e:Context .
+ex:frictionlessContext a e:Context .
+ex:legalSource a e:SourceVersion .
+ex:restructuringSource a e:SourceVersion .
+ex:modelSource a e:SourceVersion .
+ex:frictionlessModel a e:ModelSpecification .
+ex:debt a e:DebtInstrument ; e:instrumentTerms ex:debtTerms .
+ex:share a e:EquityInstrument .
+ex:convertible a e:FinancialInstrument .
+ex:debtTerms a e:InstrumentTerms .
+ex:debtPosition a e:FinancialAssetPosition ;
+  e:positionBearer ex:creditor ; e:positionInstrument ex:debt ;
+  e:positionClaim ex:debtClaim .
+ex:sharePosition a e:FinancialAssetPosition ;
+  e:positionBearer ex:owner ; e:positionInstrument ex:share .
+ex:convertiblePosition a e:FinancialPosition ;
+  e:positionBearer ex:creditor ; e:positionInstrument ex:convertible .
+ex:issuerLiability a e:FinancialLiabilityPosition ;
+  e:positionBearer ex:issuer ; e:positionInstrument ex:debt ;
+  e:positionObligation ex:repaymentObligation .
+ex:debtClaim a e:DirectedClaim ;
+  e:rightHolder ex:creditor ; e:claimCounterparty ex:issuer ;
+  e:correspondingObligation ex:repaymentObligation .
+ex:repaymentObligation a e:FinancialDebtObligation ; e:obligor ex:issuer .
+ex:ownershipInterest a e:BeneficialInterest ; e:rightHolder ex:owner .
+ex:originalRank a e:Proposition ;
+  rdfs:label "Under declared contractual and legal conditions the debt claim ranks ahead of the owner's residual interest"@en .
+ex:restructuredRank a e:Proposition ;
+  rdfs:label "Proposed reorganisation would alter the relevant distribution to claimholders"@en .
+ex:noValueChangeInModel a e:Proposition ;
+  rdfs:label "Under this specified frictionless model financing mix changes do not change total firm value"@en .
+ex:enforcementCondition a e:Proposition .
+ex:planApproved a e:Proposition .
+ex:frictionlessAssumptions a e:Proposition .
+
+ex:contractualRelation a e:ClaimRelationSpecification ;
+  e:claimRelationFirst ex:debtClaim ;
+  e:claimRelationSecond ex:ownershipInterest ;
+  e:claimRelationContent ex:originalRank ;
+  e:claimRelationContext ex:contractContext ;
+  e:claimRelationCondition ex:enforcementCondition ;
+  e:claimRelationSource ex:legalSource .
+
+ex:restructuringRelation a e:ClaimRelationSpecification ;
+  e:claimRelationFirst ex:debtClaim ;
+  e:claimRelationSecond ex:ownershipInterest ;
+  e:claimRelationContent ex:restructuredRank ;
+  e:claimRelationContext ex:restructuringContext ;
+  e:claimRelationCondition ex:planApproved ;
+  e:claimRelationSource ex:restructuringSource .
+
+ex:frictionlessRelation a e:ClaimRelationSpecification ;
+  e:claimRelationFirst ex:debtPosition ;
+  e:claimRelationSecond ex:sharePosition ;
+  e:claimRelationContent ex:noValueChangeInModel ;
+  e:claimRelationContext ex:frictionlessContext ;
+  e:claimRelationCondition ex:frictionlessAssumptions ;
+  e:claimRelationModel ex:frictionlessModel ;
+  e:claimRelationSource ex:modelSource .
+
+ex:fundingDecision a e:DecisionSituation ; e:decisionMaker ex:issuer ;
+  e:feasibleAlternative ex:issueDebt, ex:issueEquity, ex:hybridFunding .
+ex:issueDebt a e:DecisionAlternative .
+ex:issueEquity a e:DecisionAlternative .
+ex:hybridFunding a e:DecisionAlternative .
+ex:expansionPlan a e:ActivityPlan .
+ex:fundingMix a e:ResourceAllocationSpecification ;
+  e:allocationDecision ex:fundingDecision ;
+  e:allocationSource ex:debt, ex:share, ex:convertible ;
+  e:allocationUse ex:expansionPlan ;
+  e:allocationAlternative ex:hybridFunding ;
+  e:allocationContext ex:contractContext .
+ex:contractualRelation e:claimRelationAllocation ex:fundingMix .
+
+ex:readyReview a p:DocumentedRelationReview ;
+  p:reviewRelation ex:contractualRelation ;
+  p:reviewContent ex:originalRank ;
+  p:reviewContext ex:contractContext ;
+  p:reviewSource ex:legalSource .

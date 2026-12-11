@@ -1,0 +1,54 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/corporate-finance-claims> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/corporate-finance-claims/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/corporate-finance-allocation> ;
+    rdfs:label "EFFO contextual financial and economic claim relationships"@en ;
+    rdfs:comment "Optional description of potentially competing claims and financing arrangements, reused across corporate and non-corporate settings. No universal priority, corporate objective, instrument partition, capital structure theorem, causal effect, legal enforceability or automatic payment is asserted."@en .
+
+e:ClaimRelationSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Contextual claim relationship specification"@en ;
+    rdfs:comment "An attributed or model-local description of a relationship between two rights, claims, obligations, financial positions or other relevant entities. The relationship might concern priority, parity, subordination, conversion, contingent sharing, coordination or a novel contractual mechanism; its exact meaning is expressed in a proposition. It is not itself a legal right, agreement, enacted ranking, performance, or verified truth."@en .
+
+e:claimRelationFirst a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:Entity ;
+    rdfs:label "First claim-related subject"@en ;
+    rdfs:comment "The first identified subject of the relational claim, not automatically a senior creditor or a party to an enforceable agreement."@en .
+
+e:claimRelationSecond a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Second claim-related subject"@en ;
+    rdfs:comment "The second identified subject; its order is descriptive only and carries no built-in priority, inferiority or symmetry."@en .
+
+e:claimRelationContent a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Claim relationship content"@en ;
+    rdfs:comment "A proposition specifying what is proposed, reported, contested or derived about the relation; linkage is not endorsement or truth."@en .
+
+e:claimRelationContext a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:Context ;
+    rdfs:label "Claim relationship context"@en ;
+    rdfs:comment "Institutional, temporal, contractual, model or decision context within which the described relation is interpreted. Contexts can change without global inconsistency."@en .
+
+e:claimRelationCondition a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Claim relationship condition"@en ;
+    rdfs:comment "A relevant assumption, legal contingency or operational condition, without claiming that it holds or that listed conditions are exhaustive, jointly sufficient or conjunctive."@en .
+
+e:claimRelationModel a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Claim relationship model"@en ;
+    rdfs:comment "Optional theoretical specification for the relation, not the real-world issuer, source of truth or automatic benchmark family."@en .
+
+e:claimRelationSource a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Claim relationship source version"@en ;
+    rdfs:comment "Optional source version attributing this relation. Its identity/authenticity does not verify the proposition, terms or enforceability."@en .
+
+e:claimRelationAllocation a owl:ObjectProperty ;
+    rdfs:domain e:ClaimRelationSpecification ; rdfs:range e:ResourceAllocationSpecification ;
+    rdfs:label "Associated resource allocation specification"@en ;
+    rdfs:comment "Optional link to a proposed or described financing/resource allocation (C2). It does not turn a proposal into an executed cash transfer or validate financing suitability."@en .

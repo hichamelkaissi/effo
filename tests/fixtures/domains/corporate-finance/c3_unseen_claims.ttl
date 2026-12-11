@@ -1,0 +1,39 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf3:unseen:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fictional community technology collective. No corporation, shares or debt required.
+ex:collective a e:Organisation .
+ex:memberA a e:EconomicAgent .
+ex:memberB a e:EconomicAgent .
+ex:distributionSystem a e:EconomicResource .
+ex:capacityEntitlement a e:BeneficialInterest ; e:rightHolder ex:memberA .
+ex:repairClaim a e:DirectedClaim ; e:rightHolder ex:memberB ; e:claimCounterparty ex:collective .
+ex:sharedServiceArrangement a e:FinancialInstrument .
+ex:operationalContext a e:Context .
+ex:shortageContext a e:Context .
+ex:novelScheme a e:ModelSpecification .
+ex:normalAccess a e:Proposition ;
+  rdfs:label "Modelled order of access to shared capacity in ordinary operating conditions"@en .
+ex:shortageAccess a e:Proposition ;
+  rdfs:label "Conditional shortage regime changes the relevant service claims"@en .
+ex:shortageTrigger a e:Proposition .
+ex:normalRegime a e:ClaimRelationSpecification ;
+  e:claimRelationFirst ex:capacityEntitlement ;
+  e:claimRelationSecond ex:repairClaim ;
+  e:claimRelationContext ex:operationalContext ;
+  e:claimRelationContent ex:normalAccess ;
+  e:claimRelationModel ex:novelScheme .
+ex:scarcityRegime a e:ClaimRelationSpecification ;
+  e:claimRelationFirst ex:capacityEntitlement ;
+  e:claimRelationSecond ex:repairClaim ;
+  e:claimRelationContext ex:shortageContext ;
+  e:claimRelationContent ex:shortageAccess ;
+  e:claimRelationCondition ex:shortageTrigger ;
+  e:claimRelationModel ex:novelScheme .
+
+ex:revenuePlan a e:ResourceAllocationSpecification ;
+  e:allocationSource ex:sharedServiceArrangement ;
+  e:allocationUse ex:distributionSystem ;
+  e:allocationContext ex:shortageContext .
+ex:scarcityRegime e:claimRelationAllocation ex:revenuePlan .
