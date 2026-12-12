@@ -107,7 +107,9 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(payoffIRI), "AP2: independent payoff ontology head");
         heads.remove(payoffIRI); // A later domain may legitimately import this standalone module.
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
-        require(documents.containsKey(pricingIRI), "AP4: independently importable pricing mechanism module");
+        // Preserve the historical AP4 PASS identifier used by archived evidence.
+        // AP4 may be imported by FIM5; it need not be a graph head.
+        require(documents.containsKey(pricingIRI), "AP4: independent pricing mechanism ontology head");
         heads.remove(pricingIRI); // Later optional domains (FIM5) may legitimately import AP4.
         require(documents.containsKey(intertemporalIRI) && heads.remove(intertemporalIRI), "AP5: independent intertemporal ontology head");
         Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
