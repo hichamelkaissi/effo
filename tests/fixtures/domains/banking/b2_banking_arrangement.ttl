@@ -1,0 +1,34 @@
+# B2 instance-only supplement to B1's synthetic mutual intermediary graph.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix p: <urn:effo:banking-b2:review:> .
+
+b2:intermediation a e:IntermediationArrangementSpecification ;
+    e:intermediationIntermediary b1:mutual ;
+    e:intermediationFundingPosition b1:depositLiability ;
+    e:intermediationDeploymentPosition b1:bankLoanAsset ;
+    e:intermediationContext b1:operatingContext ;
+    e:intermediationSource b1:researchReport ;
+    e:intermediationProposition b1:riskClaim ;
+    e:intermediationModel b2:balanceSheetModel .
+
+b2:balanceSheetModel a e:ModelSpecification .
+
+# Another document proposes a partially specified alternative; it need not
+# settle the relationship between funding and lending positions.
+b2:alternative a e:IntermediationArrangementSpecification ;
+    e:intermediationIntermediary b1:mutual ;
+    e:intermediationFundingPosition b1:depositLiability ;
+    e:intermediationContext b1:futureContext ;
+    e:intermediationSource b1:alternativeReport ;
+    e:intermediationProposition b1:alternativeRiskClaim .
+
+# Only this explicit, voluntary review needs a source/context agreement.
+b2:inspection a p:ReadyForIntermediationReview ;
+    p:arrangement b2:intermediation ;
+    p:intermediary b1:mutual ;
+    p:fundingPosition b1:depositLiability ;
+    p:deploymentPosition b1:bankLoanAsset ;
+    p:context b1:operatingContext ;
+    p:source b1:researchReport .

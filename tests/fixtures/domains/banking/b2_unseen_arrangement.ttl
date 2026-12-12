@@ -1,0 +1,31 @@
+# B2 instance-only supplement to B1's non-bank water-trust example.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u2: <urn:effo:banking:b2:unseen:> .
+@prefix p: <urn:effo:banking-b2:review:> .
+
+# An unfamiliar intermediation scheme may have only one documented side.
+# Neither its mechanism nor its participants have to be typed as a bank.
+u2:intermediation a e:IntermediationArrangementSpecification ;
+    e:intermediationIntermediary u1:waterTrust ;
+    e:intermediationFundingPosition u1:trustPosition ;
+    e:intermediationContext u1:drySeason ;
+    e:intermediationSource u1:studySource ;
+    e:intermediationProposition u1:preliminaryClaim ;
+    e:intermediationModel u1:scientificModel .
+
+u2:inspection a p:ReadyForIntermediationReview ;
+    p:arrangement u2:intermediation ;
+    p:intermediary u1:waterTrust ;
+    p:fundingPosition u1:trustPosition ;
+    p:context u1:drySeason ;
+    p:source u1:studySource .
+
+# Hypothetical model-level intermediary: explicitly NOT asserted to be an
+# actual bank, corporation, licensed institution or economic agent.
+u2:agentRepresentation a e:ModelAgentRepresentation ;
+    e:representedInSpecification u1:scientificModel .
+u2:alternativeModelArrangement a e:IntermediationArrangementSpecification ;
+    e:intermediationIntermediary u2:agentRepresentation ;
+    e:intermediationContext u1:changedSeason ;
+    e:intermediationModel u1:scientificModel .

@@ -1,0 +1,36 @@
+# Optional SHACL inspection profile, separate from OWL imports. It activates
+# ONLY for a record explicitly marked p:ReadyForIntermediationReview.
+# Readiness is documentary review-readiness, never a truth/compliance decision.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:banking-b2:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:IntermediationInspectionShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForIntermediationReview ;
+    sh:property [ sh:path p:arrangement ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:IntermediationArrangementSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:class e:Context ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+      sh:message "Review context and source must describe this particular arrangement." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b2:review:>
+SELECT $this WHERE {
+  $this p:arrangement ?arr ; p:context ?ctx ; p:source ?src .
+  FILTER NOT EXISTS { ?arr e:intermediationContext ?ctx ; e:intermediationSource ?src }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "A reviewed intermediary or funding/deployment position must be linked to the reviewed arrangement." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b2:review:>
+SELECT $this WHERE {
+  $this p:arrangement ?arr ; ?reviewLink ?value .
+  VALUES (?reviewLink ?ontologyLink) {
+    (p:intermediary e:intermediationIntermediary)
+    (p:fundingPosition e:intermediationFundingPosition)
+    (p:deploymentPosition e:intermediationDeploymentPosition)
+  }
+  FILTER NOT EXISTS { ?arr ?ontologyLink ?value }
+}"""
+    ] .

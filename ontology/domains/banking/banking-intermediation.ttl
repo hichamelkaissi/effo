@@ -1,0 +1,49 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/banking-intermediation> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/banking-intermediation/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+    rdfs:label "EFFO contextual intermediation arrangements"@en ;
+    rdfs:comment "Optional, theory-neutral descriptions of intermediation relationships, including banking and unfamiliar non-bank settings. A description is not itself a banking licence, an observed flow, a causal mechanism, a legal fact or a proven scientific conclusion. Core instruments, positions, claims, roles and source semantics remain authoritative and separately reusable."@en .
+
+e:IntermediationArrangementSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Intermediation arrangement specification"@en ;
+    rdfs:comment "A possibly incomplete, proposed, attributed, modelled or contested description of how an intermediary and positions or commitments relate in some context. The same class accommodates conventional banks, non-bank intermediaries and unfamiliar arrangements. No balance-sheet identity, causal funding channel, money multiplier, profit objective, legality or performance follows from the description."@en .
+
+e:intermediationIntermediary a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described intermediary"@en ;
+    rdfs:comment "An actual, proposed or model-represented intermediary to which the description refers. Its classification as an actual economic agent, bank or licensed institution requires separate grounds; use a contextual RoleAssignment where applicable."@en .
+
+e:intermediationFundingPosition a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:FinancialPosition ;
+    rdfs:label "Funding-side financial position"@en ;
+    rdfs:comment "A position considered on a funding or obligation side of the arrangement. The link is descriptive: it does not assert that this position mechanically finances another position, was observed, or constitutes a deposit."@en .
+
+e:intermediationDeploymentPosition a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:FinancialPosition ;
+    rdfs:label "Deployment-side financial position"@en ;
+    rdfs:comment "A position considered on a lending, investment, coverage or other deployment side. This is not proof of the origination, transfer or repayment of funds, nor of a unique asset-liability correspondence."@en .
+
+e:intermediationContext a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:Context ;
+    rdfs:label "Intermediation context"@en ;
+    rdfs:comment "The particular temporal, institutional, theoretical or application setting of the described relationships; other contexts need separate assessment."@en .
+
+e:intermediationSource a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Intermediation source version"@en ;
+    rdfs:comment "A versioned source from which the description is attributed. Attribution is not agreement, source reliability, empirical confirmation or truth."@en .
+
+e:intermediationProposition a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Intermediation proposition"@en ;
+    rdfs:comment "A theoretical, reported or contested claim associated with the arrangement. Multiple and incompatible propositions can coexist with distinct sources and contexts; the link does not assert them as facts."@en .
+
+e:intermediationModel a owl:ObjectProperty ;
+    rdfs:domain e:IntermediationArrangementSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Intermediation model specification"@en ;
+    rdfs:comment "An optional model giving a proposed explanation or representation of the arrangement; it need not be any particular economic theory and its results are not certified by this link."@en .
