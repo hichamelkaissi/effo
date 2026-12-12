@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/fixed-income-credit/interest-rate-term-structures> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/fixed-income-credit/interest-rate-term-structures/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/asset-pricing-intertemporal> ,
+                <https://w3id.org/effo/ontology/domains/fixed-income-credit/debt-cash-flow-obligations> ;
+    rdfs:label "EFFO contextual term-structure descriptions"@en ;
+    rdfs:comment "Optional, cross-domain grouping of intertemporal relations into a curve or other time-indexed structure. Uses existing numeric quantities and expression, model, epistemic and source vocabulary. A grouping is neither an observed interest-rate curve nor a valid discounting rule, a traded price, a no-arbitrage conclusion or a future realised outcome."@en .
+
+e:TermStructureSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:Occurrence ;
+    rdfs:label "Contextual term-structure specification"@en ;
+    rdfs:comment "Versioned or otherwise identified description of multiple possibly incomplete, competing or heterogeneous relations across temporal arguments. A point may describe an observed quote, a proposed rate, a model-implied discount factor, a survival curve or another temporal quantity. No completeness, ordering, curve construction method, continuity, monotonicity, arbitrage-freedom, temporal reality or financial scope is implied."@en .
+
+e:termStructureSubject a owl:ObjectProperty ;
+    rdfs:domain e:TermStructureSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Term-structure subject"@en ;
+    rdfs:comment "Identified instrument, exposure, resource, process, variable or other subject to which the structure is attributed. Does not imply financing, legal claims or ownership."@en .
+
+e:termStructurePoint a owl:ObjectProperty ;
+    rdfs:domain e:TermStructureSpecification ; rdfs:range e:IntertemporalRelationSpecification ;
+    rdfs:label "Term-structure point or component"@en ;
+    rdfs:comment "Explicit membership of an individually qualified intertemporal relation, which can carry its own origin, target, representation and information basis. No fixed number of points, chronological ordering, interpolation, common source or numerical identity follows."@en .
+
+e:termStructureContext a owl:ObjectProperty ;
+    rdfs:domain e:TermStructureSpecification ; rdfs:range e:Context ;
+    rdfs:label "Term-structure context"@en ;
+    rdfs:comment "Explicit applicability or interpretation context for the grouped account. Does not establish validity in other contexts."@en .
+
+e:termStructureSource a owl:ObjectProperty ;
+    rdfs:domain e:TermStructureSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Versioned term-structure source"@en ;
+    rdfs:comment "Source cited for the account; not an assertion that every component was observed there, that the report is accurate, or that its source is independent of other sources."@en .
+
+e:termStructureModel a owl:ObjectProperty ;
+    rdfs:domain e:TermStructureSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Term-structure model specification"@en ;
+    rdfs:comment "Explicit optional theoretical or computational specification behind a curve. May be absent for raw reports. Does not impose a risk-neutral measure, arbitrage freedom, a single-curve regime or validity of model assumptions."@en .

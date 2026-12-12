@@ -1,0 +1,59 @@
+# Unfamiliar cross-domain application: ecological restoration, and a cooperative
+# repayment programme. No financial product taxonomy or universal price model.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic3:unseen:> .
+@prefix r: <urn:effo:fic3:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+u:wetland a e:EconomicResource .
+u:cooperative a e:Organisation .
+u:cooperativeAgreement a e:EconomicAgreement ; e:agreementParty u:cooperative .
+u:now a e:TemporalContext .
+u:futureNear a e:TemporalContext .
+u:futureFar a e:TemporalContext .
+u:ecologicalContext a e:Context .
+u:cooperativeContext a e:Context .
+u:ecologySource a e:SourceVersion .
+u:cooperativeSource a e:SourceVersion .
+u:forecastModel a e:ModelSpecification .
+u:ecologyIndexKind a e:QuantityKind ; e:kindDimension e:RatioDimension .
+u:cooperativeFactorKind a e:QuantityKind ; e:kindDimension e:RatioDimension .
+
+u:habitatCurve a e:TermStructureSpecification ; e:termStructureSubject u:wetland ;
+    e:termStructureContext u:ecologicalContext ; e:termStructureSource u:ecologySource ;
+    e:termStructureModel u:forecastModel ;
+    e:termStructurePoint u:habitatNear, u:habitatFar .
+u:habitatNear a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:wetland ; e:intertemporalOrigin u:now ;
+    e:intertemporalTarget u:futureNear ; e:intertemporalRepresentation u:habitatIndexNear ;
+    e:intertemporalInformationBasis u:ecologySource .
+u:habitatFar a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:wetland ; e:intertemporalOrigin u:now ;
+    e:intertemporalTarget u:futureFar ; e:intertemporalRepresentation u:habitatIndexFar ;
+    e:intertemporalInformationBasis u:ecologySource .
+u:habitatIndexNear a e:QuantityValue ; e:quantityKind u:ecologyIndexKind ;
+    e:quantityNumber "0.61"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+u:habitatIndexFar a e:QuantityValue ; e:quantityKind u:ecologyIndexKind ;
+    e:quantityNumber "0.77"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+
+# Unknown cooperative arrangement, not assumed to be a bond or a trade.
+u:repaymentCurve a e:TermStructureSpecification ;
+    e:termStructureSubject u:cooperativeAgreement ; e:termStructureContext u:cooperativeContext ;
+    e:termStructureSource u:cooperativeSource ; e:termStructurePoint u:cooperativeFuture .
+u:cooperativeFuture a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:cooperativeAgreement ; e:intertemporalOrigin u:now ;
+    e:intertemporalTarget u:futureFar ; e:intertemporalRepresentation u:cooperativeFactor ;
+    e:intertemporalInformationBasis u:cooperativeSource .
+u:cooperativeFactor a e:QuantityValue ; e:quantityKind u:cooperativeFactorKind ;
+    e:quantityNumber "0.88"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+# A separate repayment obligation remains only an identified obligation.
+u:cooperativeDuty a e:EconomicObligation ; e:obligor u:cooperative .
+u:cooperativeFlow a e:ContractualCashFlow ; e:cashFlowObligation u:cooperativeDuty .
+
+u:ecoReview a r:ReadyForTermStructureReview ; r:curve u:habitatCurve ;
+    r:point u:habitatFar ; r:origin u:now ; r:target u:futureFar ;
+    r:representation u:habitatIndexFar ; r:source u:ecologySource .
+
+# Incomplete descriptions remain admissible in an open-world ontology.
+u:unexplainedStructure a e:TermStructureSpecification .
+u:unassessedHypothesis a e:Proposition .

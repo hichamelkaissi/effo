@@ -1,0 +1,104 @@
+# All values below are wholly synthetic. They are not current/historical data.
+# Different sources and bases are retained deliberately: quoted term structure,
+# model discount curve and an explicitly competing model are not the same thing.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic3:finance:> .
+@prefix r: <urn:effo:fic3:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:bond a e:BondInstrument ; e:instrumentTerms f:bondTerms ; e:instrumentMaturity f:yearTwo .
+f:bondTerms a e:InstrumentTerms .
+f:coupon a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ; e:cashFlowTerms f:bondTerms ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:yearTwo .
+f:couponAmount a e:QuantityValue ; e:quantityNumber "4.50"^^xsd:decimal ; e:quantityUnit e:GBP .
+f:valuationDate a e:TemporalContext .
+f:yearOne a e:TemporalContext .
+f:yearTwo a e:TemporalContext .
+f:marketContext a e:Context .
+f:modelContext a e:Context .
+f:alternativeContext a e:Context .
+f:marketSource a e:SourceVersion .
+f:modelSource a e:SourceVersion .
+f:alternativeSource a e:SourceVersion .
+f:benchmarkRateKind a e:QuantityKind ; e:kindDimension e:RatioDimension .
+f:discountFactorKind a e:QuantityKind ; e:kindDimension e:RatioDimension .
+
+# Desk-reported rates with independently attributed tenor-specific records.
+f:marketCurve a e:TermStructureSpecification ; e:termStructureSubject f:bond ;
+    e:termStructurePoint f:rateYearOne, f:rateYearTwo ;
+    e:termStructureContext f:marketContext ; e:termStructureSource f:marketSource .
+f:rateYearOne a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject f:bond ; e:intertemporalOrigin f:valuationDate ;
+    e:intertemporalTarget f:yearOne ; e:intertemporalRepresentation f:rateValueOne ;
+    e:intertemporalInformationBasis f:marketSource .
+f:rateYearTwo a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject f:bond ; e:intertemporalOrigin f:valuationDate ;
+    e:intertemporalTarget f:yearTwo ; e:intertemporalRepresentation f:rateValueTwo ;
+    e:intertemporalInformationBasis f:marketSource .
+f:rateValueOne a e:QuantityValue ; e:quantityKind f:benchmarkRateKind ;
+    e:quantityNumber "0.030"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+f:rateValueTwo a e:QuantityValue ; e:quantityKind f:benchmarkRateKind ;
+    e:quantityNumber "0.035"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+
+# Model-implied discount factors require an identified model and source.
+f:discountModel a e:ModelSpecification .
+f:discountCurve a e:TermStructureSpecification ; e:termStructureSubject f:bond ;
+    e:termStructurePoint f:dfYearOne, f:dfYearTwo ;
+    e:termStructureModel f:discountModel ; e:termStructureContext f:modelContext ;
+    e:termStructureSource f:modelSource .
+f:dfYearOne a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject f:bond ; e:intertemporalOrigin f:valuationDate ;
+    e:intertemporalTarget f:yearOne ; e:intertemporalRepresentation f:dfValueOne ;
+    e:intertemporalInformationBasis f:modelSource .
+f:dfYearTwo a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject f:bond ; e:intertemporalOrigin f:valuationDate ;
+    e:intertemporalTarget f:yearTwo ; e:intertemporalRepresentation f:dfValueTwo ;
+    e:intertemporalInformationBasis f:modelSource .
+f:dfValueOne a e:QuantityValue ; e:quantityKind f:discountFactorKind ;
+    e:quantityNumber "0.970"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+f:dfValueTwo a e:QuantityValue ; e:quantityKind f:discountFactorKind ;
+    e:quantityNumber "0.930"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+f:bondPayoff a e:PayoffSpecification ; e:payoffSubject f:bond ; e:payoffContractualFlow f:coupon .
+f:discountValuation a e:ValuationRecord ; e:valueSubject f:bond ;
+    e:valueContext f:modelContext ; e:valuationSpecification f:discountModel ;
+    e:valuationPayoff f:bondPayoff ; e:monetaryValue f:theoreticalPrice .
+f:theoreticalPrice a e:QuantityValue ; e:quantityNumber "98.70"^^xsd:decimal ;
+    e:quantityUnit e:GBP .
+f:quote a e:QuotedPriceRecord ; e:valueSubject f:bond ;
+    e:valueContext f:marketContext ; e:monetaryValue f:quotedPrice .
+f:quotedPrice a e:QuantityValue ; e:quantityNumber "99.12"^^xsd:decimal ; e:quantityUnit e:GBP .
+
+# An alternative discount theory neither replaces the first nor implies truth.
+f:alternativeModel a e:ModelSpecification .
+f:alternativeCurve a e:TermStructureSpecification ; e:termStructureSubject f:bond ;
+    e:termStructurePoint f:alternativeDF ; e:termStructureModel f:alternativeModel ;
+    e:termStructureContext f:alternativeContext ; e:termStructureSource f:alternativeSource .
+f:alternativeDF a e:IntertemporalRelationSpecification ;
+    e:intertemporalOrigin f:valuationDate ; e:intertemporalTarget f:yearTwo ;
+    e:intertemporalRepresentation f:alternativeValue ;
+    e:intertemporalInformationBasis f:alternativeSource .
+f:alternativeValue a e:QuantityValue ; e:quantityKind f:discountFactorKind ;
+    e:quantityNumber "0.910"^^xsd:decimal ; e:quantityUnit e:PureRatio .
+
+# The observations/reports are versioned assertions, not independent truth.
+f:marketClaim a e:Proposition .
+f:modelClaim a e:Proposition .
+f:marketTrail a e:ProvenanceRecord ; e:sourceVersion f:marketSource .
+f:modelTrail a e:ProvenanceRecord ; e:sourceVersion f:modelSource .
+f:marketReport a e:AssertionRecord ; e:assertsContent f:marketClaim ;
+    e:hasProvenance f:marketTrail ; e:stance e:Affirmed .
+f:modelReport a e:AssertionRecord ; e:assertsContent f:modelClaim ;
+    e:hasProvenance f:modelTrail ; e:stance e:Affirmed .
+f:discountPremise a e:Proposition .
+f:assumptionRole a e:ScientificRoleAssignment ; e:roleContent f:discountPremise ;
+    e:roleContext f:discountModel ; e:scientificRole e:AssumptionRole .
+
+# A voluntarily selected documentary review; other points are not forced to be complete.
+f:reviewMarketOne a r:ReadyForTermStructureReview ; r:curve f:marketCurve ;
+    r:point f:rateYearOne ; r:origin f:valuationDate ; r:target f:yearOne ;
+    r:representation f:rateValueOne ; r:source f:marketSource .
+f:reviewModelTwo a r:ReadyForTermStructureReview ; r:curve f:discountCurve ;
+    r:point f:dfYearTwo ; r:origin f:valuationDate ; r:target f:yearTwo ;
+    r:representation f:dfValueTwo ; r:source f:modelSource .
+# The unfinished description is valid knowledge-graph input, not an error.
+f:incompleteCurve a e:TermStructureSpecification ; e:termStructureSubject f:bond .
