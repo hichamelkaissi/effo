@@ -1,0 +1,28 @@
+@prefix r: <urn:effo:derivatives:d7:review:> .
+@prefix a: <urn:effo:derivatives:d7:acceptance:> .
+@prefix f: <urn:effo:derivatives:d6:finance:> .
+@prefix u: <urn:effo:derivatives:d6:unseen:> .
+
+# Review nominations only: the linked data remain in D6's independent
+# synthetic test graphs, not in the canonical TBox or a real-world database.
+a:financeChain a r:ContractNetworkValuationReview ;
+    r:reviewInstrument f:hedge ; r:reviewAgreement f:swapAgreement ;
+    r:reviewPlan f:fixedPlan ; r:reviewFlow f:dueFlow ;
+    r:reviewObligation f:payDuty ; r:reviewEntry f:networkEntry ;
+    r:reviewScenario f:liquidityCase ; r:reviewValuation f:valueStress ;
+    r:reviewPayoff f:hedgePayoff ; r:reviewModel f:stressModel ;
+    r:reviewContext f:valuationContext .
+
+a:financeEvidence a r:EvidenceTraceReview ;
+    r:reviewAssertion f:comparisonAssertion ; r:reviewProposition f:comparisonClaim ;
+    r:reviewSource f:modelMemo ; r:reviewAssessment f:assessment ;
+    r:reviewAssessmentTarget f:comparison ; r:reviewEvidence f:evidence ;
+    r:reviewEvidenceSource f:independentStudy ;
+    r:reviewDefeater f:challenge ; r:reviewChallengedAssessment f:assessment .
+
+a:wetlandEvidence a r:EvidenceTraceReview ;
+    r:reviewAssertion u:comparisonAssertion ; r:reviewProposition u:claim ;
+    r:reviewSource u:futurePaper ; r:reviewAssessment u:assessment ;
+    r:reviewAssessmentTarget u:comparison ; r:reviewEvidence u:evidence ;
+    r:reviewEvidenceSource u:independentEvidence ;
+    r:reviewDefeater u:defeater ; r:reviewChallengedAssessment u:assessment .
