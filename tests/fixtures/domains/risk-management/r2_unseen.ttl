@@ -1,0 +1,24 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:r2:unseen:> .
+
+u:reef a e:Entity .
+u:marineRisk a e:RiskSituationSpecification ; e:riskSubject u:reef ; e:riskOutcome u:possibleEcosystemChange .
+u:possibleEcosystemChange a e:Proposition .
+u:ecologicalModel a e:ModelSpecification .
+u:habitatHorizon a e:TemporalContext .
+u:qualitativeCriterion a e:InformationContent .
+u:observationRecord a e:Entity .
+u:report a e:InformationContent .
+u:source a e:SourceVersion .
+u:comparisonAssumption a e:Proposition .
+u:marineMeasure e:riskMeasurementSituation u:marineRisk ;
+ e:riskMeasurementTarget u:reef ;
+ e:riskMeasurementCriterion u:qualitativeCriterion ;
+ e:riskMeasurementModel u:ecologicalModel ;
+ e:riskMeasurementHorizon u:habitatHorizon ;
+ e:riskMeasurementCondition u:comparisonAssumption ;
+ e:riskMeasurementInput u:observationRecord ;
+ e:riskMeasurementEstimate u:report ;
+ e:riskMeasurementSource u:source .
+# Partial candidate with no specified criterion or model, and no probability measure.
+u:unclassified a e:RiskMeasurementSpecification ; e:riskMeasurementSituation u:marineRisk .

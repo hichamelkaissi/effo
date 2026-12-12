@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:r2:finance:> .
+
+f:case a e:RiskSituationSpecification ; e:riskSubject f:bank ; e:riskDriver f:creditExposure ; e:riskScenario f:stressScenario ; e:riskResponse f:hedgeProposal .
+f:creditExposure a e:FinancialExposureRecord .
+f:stressScenario a e:FundingLiquidityScenarioSpecification .
+f:hedgeProposal a e:RiskResponseSpecification .
+f:possibleLoss a e:Proposition .
+f:riskData a e:StatisticalDataset .
+f:marketModel a e:ModelSpecification .
+f:alternativeModel a e:ModelSpecification .
+f:tenDay a e:TemporalContext .
+f:oneYear a e:TemporalContext .
+f:assessment a e:StatisticalEvaluation ; e:assessmentTarget f:reportedVaR ; e:hasEvidence f:backtest ; e:assessmentConclusion f:inconclusive .
+f:backtest a e:EvidenceItem ; e:evidenceSource f:source2024 .
+f:source2024 a e:SourceVersion .
+f:VaRCriterion a e:InformationContent .
+f:ESCriterion a e:InformationContent .
+f:reportedVaR a e:StatisticalEstimate .
+f:reportedES a e:StatisticalEstimate .
+f:uncertainty a e:UncertaintyDescription .
+f:assumption a e:Proposition .
+
+f:measureVaR a e:RiskMeasurementSpecification ;
+ e:riskMeasurementSituation f:case ;
+ e:riskMeasurementTarget f:creditExposure ;
+ e:riskMeasurementCriterion f:VaRCriterion ;
+ e:riskMeasurementMethod f:quantileEstimationMethod ;
+ e:riskMeasurementModel f:marketModel ;
+ e:riskMeasurementHorizon f:tenDay ;
+ e:riskMeasurementCondition f:assumption ;
+ e:riskMeasurementInput f:riskData ;
+ e:riskMeasurementEstimate f:reportedVaR ;
+ e:riskMeasurementEvaluation f:assessment ;
+ e:riskMeasurementUncertainty f:uncertainty ;
+ e:riskMeasurementSource f:source2024 .
+f:measureES a e:RiskMeasurementSpecification ;
+ e:riskMeasurementSituation f:case ; e:riskMeasurementCriterion f:ESCriterion ;
+ e:riskMeasurementModel f:marketModel ; e:riskMeasurementHorizon f:tenDay ;
+ e:riskMeasurementEstimate f:reportedES ; e:riskMeasurementSource f:source2024 .
+f:measureDifferentHorizon a e:RiskMeasurementSpecification ;
+ e:riskMeasurementSituation f:case ; e:riskMeasurementCriterion f:VaRCriterion ;
+ e:riskMeasurementModel f:marketModel ; e:riskMeasurementHorizon f:oneYear ;
+ e:riskMeasurementEstimate f:otherEstimate .
+f:measureDifferentModel a e:RiskMeasurementSpecification ;
+ e:riskMeasurementSituation f:case ; e:riskMeasurementCriterion f:VaRCriterion ;
+ e:riskMeasurementModel f:alternativeModel ; e:riskMeasurementHorizon f:tenDay ;
+ e:riskMeasurementEstimate f:otherModelEstimate .
