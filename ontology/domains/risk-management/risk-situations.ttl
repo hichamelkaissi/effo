@@ -1,0 +1,47 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/risk-management/risk-situations> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/risk-management/risk-situations/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/effo> ;
+  rdfs:label "EFFO R1 risk-situation foundations"@en ;
+  rdfs:comment "Optional, general-purpose account of attributed risk situations. Reuses EFFO's uncertainty, evidence, models, propositions, time, and decisions. Open-world and context-sensitive; no event, loss, probability, causation, risk reduction, regulatory compliance or source truth follows automatically. Does not define a closed financial risk taxonomy."@en .
+
+e:RiskSituationSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Risk situation specification"@en ;
+  rdfs:comment "An identifiable, potentially incomplete and disputed characterisation of possible consequences for a subject under specified conditions. May be financial or non-financial, quantitative or qualitative, favourable or adverse, and may use multiple competing models or assessments. Not a realised event, a loss, a risk metric or a decision."@en .
+
+e:riskSubject a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "risk subject"@en ; rdfs:comment "Subject whose situation is considered; need not be an institution, position or economic agent."@en .
+
+e:riskDriver a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "considered risk driver"@en ; rdfs:comment "Factor, exposure, dependency, process or other possible contributor. This is not an assertion of causal influence."@en .
+
+e:riskOutcome a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "possible risk outcome"@en ; rdfs:comment "Proposition describing a possible consequence; linking it does not establish its occurrence, likelihood, sign or severity."@en .
+
+e:riskScenario a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "risk scenario"@en ; rdfs:comment "Alternative or imagined state of affairs, including forecasts or stress descriptions; neither observed nor exhaustive by implication."@en .
+
+e:riskHorizon a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:TemporalContext ;
+  rdfs:label "risk horizon"@en ; rdfs:comment "Temporal scope for the proposed situation, distinct from observation, publication or resolution time."@en .
+
+e:riskModel a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "risk model"@en ; rdfs:comment "Model used in interpreting this risk situation; multiple or disputed models permitted, without requiring a probability model."@en .
+
+e:riskCondition a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "risk condition"@en ; rdfs:comment "Assumed or proposed condition of applicability; recorded conditions are not entailed as true."@en .
+
+e:riskUncertainty a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:UncertaintyDescription ;
+  rdfs:label "risk uncertainty description"@en ; rdfs:comment "Method-qualified uncertainty description; not required to be numerical or reducible to a probability distribution."@en .
+
+e:riskAssessment a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:EvidenceAssessment ;
+  rdfs:label "related risk evidence assessment"@en ; rdfs:comment "Evidence-qualified assessment; does not prove validity, independence, model adequacy or any realised outcome."@en .
+
+e:riskResponse a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:Entity ;
+  rdfs:label "proposed risk response"@en ; rdfs:comment "Potential response specification or other identified consideration; not a recorded choice, implemented control or achieved mitigation."@en .
+
+e:riskSource a owl:ObjectProperty ; rdfs:domain e:RiskSituationSpecification ; rdfs:range e:SourceVersion ;
+  rdfs:label "risk source"@en ; rdfs:comment "Versioned source of the attributed risk description, not independent evidence of its truth."@en .
