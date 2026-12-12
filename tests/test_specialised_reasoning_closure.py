@@ -83,7 +83,9 @@ def test_complete_local_owl_import_closure():
     # An independently importable module may become a dependency of a later
     # optional domain (e.g. C4 imports AP2, FIM5 imports AP4, FIC3 imports AP5).
     assert PAYOFF in modules
-    assert (expected_old_roots - {PAYOFF, PRICING, INTERTEMPORAL}) <= heads
+    # E4 remains independently importable even when D5 imports its module.
+    # Graph head status is not required; exact standalone closure is checked below.
+    assert (expected_old_roots - {PAYOFF, PRICING, INTERTEMPORAL, INFERENCE}) <= heads
     supplemental_heads = heads - expected_old_roots
     assert all(modules[h].relative_to(ROOT).as_posix().startswith(
         ('ontology/domains/', 'ontology/extensions/', 'ontology/profiles/'))
@@ -169,6 +171,17 @@ def test_complete_local_owl_import_closure():
     graph = Graph().parse(PROFILE, format='turtle')
     assert len(list(graph.objects(URIRef('https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning'), OWL.imports))) == 5
 
+
+
+def test_statistical_inference_independent_closure_with_derivatives_consumer():
+    modules, edges = inventory()
+    consumer = 'https://w3id.org/effo/ontology/domains/derivatives/valuation-model-comparison'
+    base = 'https://w3id.org/effo/ontology/effo'
+    assert consumer in modules
+    assert INFERENCE in closure(consumer, edges)
+    assert edges[INFERENCE] == {base}
+    assert closure(INFERENCE, edges) == closure(base, edges) | {INFERENCE}
+    assert len(closure(INFERENCE, edges)) == 6
 
 def test_old_macroeconomic_profile_still_locked():
     from scripts.check_macroeconomic_models_profile import check
