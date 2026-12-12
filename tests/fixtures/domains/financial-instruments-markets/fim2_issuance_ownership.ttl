@@ -1,0 +1,58 @@
+# Synthetic KG extension of FIM1; not a declaration of real issued securities.
+# FIM1 supplies existing firms, instruments, holdings, rights and transactions.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix m: <urn:effo:fim2:finance:> .
+@prefix p: <urn:effo:fim2:review:> .
+
+m:issueBond a e:InstrumentIssuanceSpecification ;
+  e:issuanceInstrument f:bond ;
+  e:issuanceOriginator f:issuer ;
+  e:issuanceTerms f:bondTerms ;
+  e:issuancePosition f:issuerBondLiability, f:subscriberBondAsset ;
+  e:issuanceRight f:bondClaim ;
+  e:issuanceMarket f:primaryMarket ;
+  e:issuanceContext f:primaryContext ;
+  e:issuanceSource f:issuerReport ;
+  e:issuanceProposition m:bondIssuanceClaim ;
+  e:issuanceModel m:bondStructuringModel ;
+  e:issuanceRelatedActivity f:primaryTransaction .
+
+m:bondStructuringModel a e:ModelSpecification .
+m:bondIssuanceClaim a e:Proposition ; e:hasApplicability f:publishedScope .
+m:bondIssuanceProvenance a e:ProvenanceRecord ; e:sourceVersion f:issuerReport .
+m:bondIssuanceAssertion a e:AssertionRecord ;
+  e:assertsContent m:bondIssuanceClaim ; e:hasProvenance m:bondIssuanceProvenance .
+m:bondIssuanceEvidence a e:EvidenceItem ; e:evidenceSource f:issuerReport .
+m:bondIssuanceAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget m:bondIssuanceClaim ;
+  e:hasEvidence m:bondIssuanceEvidence ; e:assessmentConclusion e:Inconclusive .
+
+# This proposal is deliberately missing any issuanceRelatedActivity:
+# an account of an issuance does not prove issuance actually occurred.
+m:proposedEquityIssuance a e:InstrumentIssuanceSpecification ;
+  e:issuanceInstrument f:share ;
+  e:issuanceOriginator f:issuer ;
+  e:issuanceTerms f:shareTerms ;
+  e:issuancePosition f:sharePosition ;
+  e:issuanceRight f:shareholderRight ;
+  e:issuanceContext f:primaryContext ;
+  e:issuanceSource f:pricingStudy ;
+  e:issuanceProposition m:equityProposalClaim .
+m:equityProposalClaim a e:Proposition ; e:hasApplicability f:modelScope .
+
+# A competing assessment may coexist; the ontological link does not resolve it.
+m:competingBondAccount a e:InstrumentIssuanceSpecification ;
+  e:issuanceInstrument f:bond ; e:issuanceContext f:primaryContext ;
+  e:issuanceSource f:pricingStudy ;
+  e:issuanceProposition m:alternativeInterpretation .
+m:alternativeInterpretation a e:Proposition .
+
+# Review is explicitly opted into by a LOCAL marker class, not canonical OWL.
+m:reviewIssue a p:ReadyForIssuanceReview ;
+  p:record m:issueBond ; p:source f:issuerReport ;
+  p:context f:primaryContext ; p:instrument f:bond .
+
+# Explicit FIM2 documentary qualification of an otherwise unqualified FIM1 claim.
+# It is not derived automatically from the instrument or transaction.
+f:bondClaim e:rightContext f:primaryContext .

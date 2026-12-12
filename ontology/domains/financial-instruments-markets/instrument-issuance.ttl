@@ -1,0 +1,69 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-instruments-markets/instrument-issuance> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-instruments-markets/instrument-issuance/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+    rdfs:label "EFFO instrument issuance specifications"@en ;
+    rdfs:comment "Optional, open-world securities and instrument issuance descriptions using existing instrument, position, rights, activity, market and epistemic foundations. A specification may be proposed, disputed or incomplete; it does not itself certify a securities issue, legal title, receipt of funds, market execution or settlement."@en .
+
+e:InstrumentIssuanceSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Instrument issuance specification"@en ;
+    rdfs:comment "Identifiable, context-qualified information about a proposed, reported, modelled or documented issuance of an instrument. Can accommodate debt, equity, unfamiliar or mixed-purpose arrangements without a closed instrument taxonomy. Distinct from an actual issuance activity, the instrument, the rights, and agent-relative positions."@en .
+
+e:issuanceInstrument a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:FinancialInstrument ;
+    rdfs:label "Issuance instrument"@en ;
+    rdfs:comment "The financial arrangement described as issued or proposed for issuance. Does not by itself entail that an instrument was in fact issued or ever traded."@en .
+
+e:issuanceOriginator a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described originator"@en ;
+    rdfs:comment "An agent, model representation or other identified entity described as originating the instrument. Not evidence of actual issuer identity, authorisation or legal status."@en .
+
+e:issuanceTerms a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:InstrumentTerms ;
+    rdfs:label "Issuance terms"@en ;
+    rdfs:comment "Version of terms relevant to this issuance description, which need not be identical to every later version of instrument terms."@en .
+
+e:issuancePosition a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:FinancialPosition ;
+    rdfs:label "Associated financial position"@en ;
+    rdfs:comment "Prospective, attributed or independently recorded agent-relative position. No holding, performance, economic benefit or legal title is created solely by this link."@en .
+
+e:issuanceRight a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:EconomicRight ;
+    rdfs:label "Described associated right"@en ;
+    rdfs:comment "Explicit right described as associated with an issuance; its holder, context, priority and legal enforceability require separate evidence or qualifications."@en .
+
+e:issuanceMarket a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:Market ;
+    rdfs:label "Relevant issuance market"@en ;
+    rdfs:comment "Optional exchange setting for an issuance. Private placements and instruments not issued through an identified market remain representable."@en .
+
+e:issuanceContext a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:Context ;
+    rdfs:label "Issuance context"@en ;
+    rdfs:comment "Applicable temporal, contractual, institutional, investigative or model context; not a universal context, mandatory unique jurisdiction, or actual validity finding."@en .
+
+e:issuanceSource a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Issuance description source"@en ;
+    rdfs:comment "Versioned provenance source for this issuance description. Source attribution, reliability, corroboration and truth remain distinct."@en .
+
+e:issuanceProposition a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Issuance proposition"@en ;
+    rdfs:comment "A reported, contested or theoretical claim about issuance, ownership or expected results. Linking the claim does not endorse or validate it."@en .
+
+e:issuanceModel a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Issuance model"@en ;
+    rdfs:comment "Optional model used to represent the arrangement; theoretical consequences are not empirical confirmation of actual issuance."@en .
+
+e:issuanceRelatedActivity a owl:ObjectProperty ;
+    rdfs:domain e:InstrumentIssuanceSpecification ; rdfs:range e:EconomicActivity ;
+    rdfs:label "Independently identified related activity"@en ;
+    rdfs:comment "Explicit association with a separately identified actual activity when evidence supports it. The class EconomicActivity is actual by design; no activity is existentially implied, and no trading, proceeds, ownership or settlement follows without further assertions."@en .

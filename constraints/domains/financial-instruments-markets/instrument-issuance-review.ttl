@@ -1,0 +1,33 @@
+# OPTIONAL documentary review profile. This is SHACL, not an OWL import.
+# Only self-identified local ReadyForIssuanceReview records are targeted.
+# A reportable mismatch is not evidence of economic falsity or legal invalidity.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:fim2:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:IssuanceReviewShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForIssuanceReview ;
+    sh:property [ sh:path p:record ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:instrument ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+      sh:message "The review-selected source/context combination must be linked to the described issuance." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:fim2:review:>
+SELECT $this WHERE {
+  $this p:record ?issue ; p:source ?source ; p:context ?context .
+  FILTER NOT EXISTS {
+    ?issue e:issuanceSource ?source ; e:issuanceContext ?context .
+  }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "The review-selected instrument must be linked to the described issuance." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:fim2:review:>
+SELECT $this WHERE {
+  $this p:record ?issue ; p:instrument ?instrument .
+  FILTER NOT EXISTS { ?issue e:issuanceInstrument ?instrument . }
+}"""
+    ] .
