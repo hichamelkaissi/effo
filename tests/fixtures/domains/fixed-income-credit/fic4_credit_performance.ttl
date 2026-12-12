@@ -1,0 +1,130 @@
+# FIC4 synthetic example: no actual default is asserted by an absence of a payment.
+# Two sources disagree about a coupon and a subsequent partial payment; a
+# distinct principal payment is recorded separately. Credit risk is a forecast.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic4:bond:> .
+@prefix r: <urn:effo:fic4:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:issuer a e:EconomicAgent .
+f:investor a e:EconomicAgent .
+f:contractContext a e:Context .
+f:reportContext a e:Context .
+f:scenarioContext a e:Context .
+f:couponDate a e:TemporalContext .
+f:lateDate a e:TemporalContext .
+f:recoveryDate a e:TemporalContext .
+f:horizon a e:TemporalContext .
+f:terms a e:InstrumentTerms .
+f:couponTerms a e:InformationContent .
+f:principalTerms a e:InformationContent .
+f:contract a e:EconomicAgreement ;
+    e:agreementObligation f:couponDuty, f:principalDuty .
+f:bond a e:BondInstrument ; e:instrumentAgreement f:contract ; e:instrumentTerms f:terms .
+f:couponDuty a e:FinancialDebtObligation ;
+    e:obligor f:issuer ; e:obligationContext f:contractContext ; e:obligationTerms f:couponTerms .
+f:principalDuty a e:FinancialDebtObligation ;
+    e:obligor f:issuer ; e:obligationContext f:contractContext ; e:obligationTerms f:principalTerms .
+f:couponFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:terms ; e:cashFlowObligation f:couponDuty ;
+    e:cashFlowDue f:couponDate ; e:cashFlowPayer f:issuer ;
+    e:cashFlowPayee f:investor ; e:cashFlowAmount f:couponQuantity .
+f:principalFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:terms ; e:cashFlowObligation f:principalDuty ;
+    e:cashFlowDue f:recoveryDate ; e:cashFlowAmount f:principalQuantity .
+f:couponQuantity a e:QuantityValue ; e:quantityNumber "50"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:principalQuantity a e:QuantityValue ; e:quantityNumber "1000"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:partialQuantity a e:QuantityValue ; e:quantityNumber "30"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:recoveryQuantity a e:QuantityValue ; e:quantityNumber "120"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+
+f:noticeSource a e:SourceVersion .
+f:bankStatementSource a e:SourceVersion .
+f:recoveryStatementSource a e:SourceVersion .
+f:analysisSource a e:SourceVersion .
+f:indentureSource a e:SourceVersion .
+f:noticeProvenance a e:ProvenanceRecord ; e:sourceVersion f:noticeSource .
+f:bankProvenance a e:ProvenanceRecord ; e:sourceVersion f:bankStatementSource .
+f:reportedNonPayment a e:Proposition .
+f:reportedLatePayment a e:Proposition .
+f:recoveryProposition a e:Proposition .
+f:defaultHypothesis a e:Proposition .
+f:disputedPrincipalStatus a e:Proposition .
+f:noticeAssertion a e:AssertionRecord ; e:assertsContent f:reportedNonPayment ;
+    e:stance e:Affirmed ; e:hasProvenance f:noticeProvenance .
+f:bankAssertion a e:AssertionRecord ; e:assertsContent f:reportedLatePayment ;
+    e:stance e:Affirmed ; e:hasProvenance f:bankProvenance .
+f:noticeEvidence a e:EvidenceItem ; e:evidenceSource f:noticeSource .
+f:bankEvidence a e:EvidenceItem ; e:evidenceSource f:bankStatementSource .
+f:recoveryEvidence a e:EvidenceItem ; e:evidenceSource f:recoveryStatementSource .
+f:method a e:AssessmentMethod .
+
+f:noticeAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget f:couponDuty ; e:assessmentConclusion f:reportedNonPayment ;
+    e:assessmentMethod f:method ; e:performanceCashFlow f:couponFlow ;
+    e:performanceContext f:contractContext ; e:performanceTime f:couponDate ;
+    e:performanceSource f:noticeSource ; e:hasEvidence f:noticeEvidence .
+f:latePayment a e:PaymentActivity ; e:paymentRelatedObligation f:couponDuty ;
+    e:paymentFrom f:issuer ; e:paymentTo f:investor ; e:paymentAmount f:partialQuantity ;
+    e:activityContext f:contractContext ; e:activityTime f:lateDate .
+f:bankAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget f:couponDuty ; e:assessmentConclusion f:reportedLatePayment ;
+    e:performanceActivity f:latePayment ; e:performanceCashFlow f:couponFlow ;
+    e:performanceContext f:contractContext ; e:performanceTime f:lateDate ;
+    e:performanceSource f:bankStatementSource ; e:hasEvidence f:bankEvidence .
+
+f:bondPosition a e:FinancialAssetPosition ; e:positionInstrument f:bond ;
+    e:positionBearer f:investor ; e:positionContext f:reportContext .
+f:exposure a e:FinancialExposureRecord ; e:exposurePosition f:bondPosition ;
+    e:exposureContext f:reportContext ; e:exposureTime f:horizon ;
+    e:exposureAmount f:principalQuantity .
+f:forecastModel a e:ModelSpecification .
+f:defaultMethod a e:AssessmentMethod .
+f:probabilityQuantity a e:QuantityValue ; e:quantityNumber "0.12"^^xsd:decimal ;
+    e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+f:riskEstimate a e:FinancialRiskEstimate ; e:riskExposure f:exposure ;
+    e:riskProbability f:probabilityQuantity ; e:riskMethod f:defaultMethod ;
+    e:riskHorizon f:horizon ; e:riskOutcome f:defaultHypothesis .
+f:scenarioAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget f:principalDuty ; e:assessmentConclusion f:disputedPrincipalStatus ;
+    e:performanceExposure f:exposure ; e:performanceContext f:scenarioContext ;
+    e:performanceTime f:horizon ; e:performanceSource f:analysisSource .
+
+# A separately attested partial recovery is not automatically full discharge,
+# a legally concluded default, a realised loss or a model-expected recovery.
+f:recoveryPayment a e:PaymentActivity ; e:paymentRelatedObligation f:principalDuty ;
+    e:paymentFrom f:issuer ; e:paymentTo f:investor ;
+    e:paymentAmount f:recoveryQuantity ; e:activityTime f:recoveryDate .
+f:recoveryAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget f:principalDuty ; e:assessmentConclusion f:recoveryProposition ;
+    e:performanceActivity f:recoveryPayment ; e:performanceExposure f:exposure ;
+    e:performanceContext f:reportContext ; e:performanceTime f:recoveryDate ;
+    e:performanceSource f:recoveryStatementSource ; e:hasEvidence f:recoveryEvidence .
+
+# A conditional-income bond illustrates why missed interest is not necessarily default.
+f:incomeBond a e:BondInstrument ; e:instrumentAgreement f:incomeAgreement .
+f:incomeAgreement a e:EconomicAgreement ; e:agreementObligation f:conditionalInterestDuty .
+f:conditionalInterestDuty a e:EconomicObligation ; e:obligationTerms f:incomeTerms .
+f:incomeTerms a e:InformationContent .
+f:earningsCondition a e:Proposition .
+f:incomeInterestFlow a e:ContingentCashFlow ;
+    e:cashFlowInstrument f:incomeBond ; e:cashFlowObligation f:conditionalInterestDuty ;
+    e:cashFlowCondition f:earningsCondition .
+f:incomeCouponReview a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget f:conditionalInterestDuty ;
+    e:performanceCashFlow f:incomeInterestFlow ; e:assessmentConclusion f:earningsCondition ;
+    e:performanceContext f:contractContext ; e:performanceSource f:indentureSource .
+
+f:noticeReview a r:ReadyForPerformanceReview ; r:assessment f:noticeAssessment ;
+    r:obligation f:couponDuty ; r:source f:noticeSource ; r:context f:contractContext ; r:time f:couponDate .
+f:noticeFlowReview a r:ReadyForFlowReview ; r:assessment f:noticeAssessment ;
+    r:obligation f:couponDuty ; r:flow f:couponFlow .
+f:bankPaymentReview a r:ReadyForPaymentReview ; r:assessment f:bankAssessment ;
+    r:obligation f:couponDuty ; r:payment f:latePayment .
+f:recoveryReview a r:ReadyForPerformanceReview ; r:assessment f:recoveryAssessment ;
+    r:obligation f:principalDuty ; r:source f:recoveryStatementSource ; r:context f:reportContext ; r:time f:recoveryDate .
+f:recoveryPaymentReview a r:ReadyForPaymentReview ; r:assessment f:recoveryAssessment ;
+    r:obligation f:principalDuty ; r:payment f:recoveryPayment .

@@ -1,0 +1,34 @@
+# Open-world, non-financial obligations; no debt, instrument, payment or credit model required.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic4:unseen:> .
+@prefix r: <urn:effo:fic4:review:> .
+
+u:community a e:EconomicAgent .
+u:restorationObligation a e:EconomicObligation ; e:obligor u:community ;
+    e:obligationContext u:ecologicalContext .
+u:ecologicalContext a e:Context .
+u:inspectionTime a e:TemporalContext .
+u:surveySource a e:SourceVersion .
+u:fieldSource a e:SourceVersion .
+u:fieldObservation a e:EvidenceItem ; e:evidenceSource u:surveySource .
+u:fieldMethod a e:AssessmentMethod .
+u:reportedDeficiency a e:Proposition .
+u:reportedProgress a e:Proposition .
+u:restorationActivity a e:EconomicActivity ; e:activityContext u:ecologicalContext .
+u:inspection a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:restorationObligation ;
+    e:assessmentConclusion u:reportedDeficiency ; e:assessmentMethod u:fieldMethod ;
+    e:hasEvidence u:fieldObservation ; e:performanceTime u:inspectionTime ;
+    e:performanceContext u:ecologicalContext ; e:performanceSource u:surveySource .
+u:followup a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:restorationObligation ;
+    e:assessmentConclusion u:reportedProgress ; e:performanceActivity u:restorationActivity ;
+    e:performanceContext u:ecologicalContext ; e:performanceSource u:fieldSource .
+
+u:inspectionReview a r:ReadyForPerformanceReview ; r:assessment u:inspection ;
+    r:obligation u:restorationObligation ; r:source u:surveySource ; r:context u:ecologicalContext ; r:time u:inspectionTime .
+
+# An unfamiliar obligation can be described before any assessment evidence exists.
+u:algorithmicAuditObligation a e:EconomicObligation .
+u:initialReview a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:algorithmicAuditObligation .

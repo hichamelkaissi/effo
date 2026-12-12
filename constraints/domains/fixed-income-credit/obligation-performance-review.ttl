@@ -1,0 +1,66 @@
+# Optional provenance and consistency review for explicitly flagged synthetic records.
+# These shapes are not imported by OWL and do not infer non-payment, default,
+# recovery, legal enforceability or objective scientific truth.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:fic4:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+r:PerformanceReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForPerformanceReview ;
+    sh:property [ sh:path r:assessment ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:obligation ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:context ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:time ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "Selected performance assessment must identify this exact obligation, context, time and source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic4:review:>
+SELECT $this WHERE {
+  $this a r:ReadyForPerformanceReview ; r:assessment ?assessment ;
+       r:obligation ?obligation ; r:source ?source ; r:context ?context ; r:time ?time .
+  FILTER NOT EXISTS {
+    ?assessment a e:ObligationPerformanceAssessment ;
+        e:assessmentTarget ?obligation ;
+        e:performanceSource ?source ; e:performanceContext ?context ; e:performanceTime ?time .
+  }
+}"""
+    ] .
+
+r:FlowReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForFlowReview ;
+    sh:property [ sh:path r:assessment ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:obligation ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:flow ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "Selected contractual flow must concern the exact assessed obligation." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic4:review:>
+SELECT $this WHERE {
+  $this a r:ReadyForFlowReview ; r:assessment ?assessment ;
+       r:obligation ?obligation ; r:flow ?flow .
+  FILTER NOT EXISTS {
+    ?assessment e:assessmentTarget ?obligation ; e:performanceCashFlow ?flow .
+    ?flow e:cashFlowObligation ?obligation .
+  }
+}"""
+    ] .
+
+r:PaymentReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForPaymentReview ;
+    sh:property [ sh:path r:assessment ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:obligation ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:payment ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "Selected payment must be separately identified as a payment concerning the assessed obligation." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic4:review:>
+SELECT $this WHERE {
+  $this a r:ReadyForPaymentReview ; r:assessment ?assessment ;
+       r:obligation ?obligation ; r:payment ?payment .
+  FILTER NOT EXISTS {
+    ?assessment e:assessmentTarget ?obligation ; e:performanceActivity ?payment .
+    ?payment a e:PaymentActivity ; e:paymentRelatedObligation ?obligation .
+  }
+}"""
+    ] .

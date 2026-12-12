@@ -1,0 +1,44 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/fixed-income-credit/obligation-performance-assessments> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/fixed-income-credit/obligation-performance-assessments/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/fixed-income-credit/debt-cash-flow-obligations> ;
+    rdfs:label "EFFO contextual obligation-performance assessments"@en ;
+    rdfs:comment "Minimal optional, cross-domain assessment bridge for contractual performance, non-performance, dispute, cure, recovery and related observations. Reuses evidence assessment, propositions, obligations, cash flows, economic activities and financial exposures. No payment, breach, default, legal finality, recovery, loss or truth follows from an assessment's existence."@en .
+
+e:ObligationPerformanceAssessment a owl:Class ;
+    rdfs:subClassOf e:EvidenceAssessment ;
+    rdfs:label "Contextual obligation-performance assessment"@en ;
+    rdfs:comment "An attributed evaluation concerning an independently identified obligation and its performance or outcome, including an incomplete, conditional, challenged or model-based evaluation. Uses existing assessmentTarget, assessmentConclusion, assessmentMethod and hasEvidence. May concern economic, financial, ecological, social or other duties. It is not the occurrence of default, a legal determination, proof of a missing action, or an actual recovery."@en .
+
+e:performanceCashFlow a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:ContractualCashFlow ;
+    rdfs:label "Cash flow considered by performance assessment"@en ;
+    rdfs:comment "Optional separately specified contractual flow considered when assessing obligation performance. Its description does not establish that it was due, unpaid, waived or performed in the stated context."@en .
+
+e:performanceActivity a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:Entity ;
+    rdfs:label "Activity or activity candidate considered by performance assessment"@en ;
+    rdfs:comment "Optional independently identified actual activity or alleged, proposed or modelled event candidate considered in an assessment. Only separately supported event typing identifies an actual EconomicActivity. This association does not itself infer an occurrence, payment, recovery, discharge or legally effective default."@en .
+
+e:performanceExposure a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:FinancialExposureRecord ;
+    rdfs:label "Exposure considered by performance assessment"@en ;
+    rdfs:comment "Optional contextual credit or other financial exposure record considered in an assessment. Not an observed default, expected loss, actual loss, or recovery amount."@en .
+
+e:performanceContext a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:Context ;
+    rdfs:label "Performance assessment context"@en ;
+    rdfs:comment "Explicit interpretation, contractual, institutional, jurisdictional or model context for this assessment. Does not establish applicability to other contexts."@en .
+
+e:performanceTime a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:TemporalContext ;
+    rdfs:label "Performance assessment time qualification"@en ;
+    rdfs:comment "Temporal qualification of this assessment, not necessarily the due date, action date, event date, publication date or default determination date."@en .
+
+e:performanceSource a owl:ObjectProperty ;
+    rdfs:domain e:ObligationPerformanceAssessment ; rdfs:range e:SourceVersion ;
+    rdfs:label "Performance assessment source version"@en ;
+    rdfs:comment "A source version attributed to the assessment. Attribution is not verification, independence, jurisdictional validity, legal effect, or truth."@en .
