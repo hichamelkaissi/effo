@@ -1,0 +1,34 @@
+# Synthetic non-bank, interdisciplinary conditional funding/liquidity example.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u2: <urn:effo:banking:b2:unseen:> .
+@prefix u3: <urn:effo:banking:b3:unseen:> .
+@prefix p: <urn:effo:banking-b3:review:> .
+
+u3:composition a e:PositionCompositionSpecification ;
+    e:positionCompositionSubject u1:waterTrust ;
+    e:positionCompositionPosition u1:trustPosition ;
+    e:positionCompositionContext u1:drySeason ;
+    e:positionCompositionSource u1:studySource ;
+    e:positionCompositionModel u1:scientificModel .
+
+u3:scenario a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject u1:waterTrust ;
+    e:liquidityScenarioComposition u3:composition ;
+    e:liquidityScenarioCondition u1:preliminaryClaim ;
+    e:liquidityScenarioAssessment u1:targetAssessment ;
+    e:liquidityScenarioContext u1:drySeason ;
+    e:liquidityScenarioSource u1:studySource ;
+    e:liquidityScenarioModel u1:scientificModel .
+
+u3:inspection a p:ReadyForFundingLiquidityReview ;
+    p:composition u3:composition ; p:scenario u3:scenario ;
+    p:position u1:trustPosition ;
+    p:context u1:drySeason ; p:source u1:studySource .
+
+# There need not be a conventional deposit, a contractual outflow, or
+# financial statement figures for a scenario to be representable.
+u3:changedContextScenario a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject u1:waterTrust ;
+    e:liquidityScenarioCondition u1:targetClaim ;
+    e:liquidityScenarioContext u1:changedSeason .

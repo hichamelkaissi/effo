@@ -1,0 +1,46 @@
+# Optional documentary review only. Not OWL axioms or bank-wide restrictions.
+# Only explicit p:ReadyForFundingLiquidityReview nodes are validated.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:banking-b3:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:FundingLiquidityInspectionShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForFundingLiquidityReview ;
+    sh:property [ sh:path p:composition ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:PositionCompositionSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:scenario ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:FundingLiquidityScenarioSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:Context ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+      sh:message "Review source and context must match the specified composition and scenario, which must be linked." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b3:review:>
+SELECT $this WHERE {
+  $this p:composition ?view ; p:scenario ?sc ; p:context ?ctx ; p:source ?src .
+  FILTER NOT EXISTS {
+    ?view e:positionCompositionContext ?ctx ; e:positionCompositionSource ?src .
+    ?sc e:liquidityScenarioComposition ?view ;
+        e:liquidityScenarioContext ?ctx ; e:liquidityScenarioSource ?src .
+  }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "Any specifically reviewed position, measurement or flow must occur in the selected view or scenario." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b3:review:>
+SELECT DISTINCT $this WHERE {
+  $this p:composition ?view ; p:scenario ?sc ; ?field ?value .
+  VALUES (?field ?owner ?relation) {
+    (p:position p:composition e:positionCompositionPosition)
+    (p:measurement p:composition e:positionCompositionMeasurement)
+    (p:flow p:scenario e:liquidityScenarioFlow)
+  }
+  FILTER NOT EXISTS {
+    $this ?owner ?subject .
+    ?subject ?relation ?value .
+  }
+}"""
+    ] .

@@ -1,0 +1,38 @@
+# Synthetic KG supplement to B1/B2, not a bank financial statement or OWL vocabulary.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix b3: <urn:effo:banking:b3:bank:> .
+@prefix p: <urn:effo:banking-b3:review:> .
+
+b3:composition a e:PositionCompositionSpecification ;
+    e:positionCompositionSubject b1:mutual ;
+    e:positionCompositionPosition b1:depositLiability, b1:bankLoanAsset ;
+    e:positionCompositionMeasurement b1:reportedDepositStock ;
+    e:positionCompositionContext b1:operatingContext ;
+    e:positionCompositionSource b1:researchReport ;
+    e:positionCompositionModel b2:balanceSheetModel .
+
+b3:scenario a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject b1:mutual ;
+    e:liquidityScenarioComposition b3:composition ;
+    e:liquidityScenarioCondition b1:withdrawalDemand ;
+    e:liquidityScenarioFlow b1:promisedWithdrawal ;
+    e:liquidityScenarioAssessment b1:estimatedLoss ;
+    e:liquidityScenarioContext b1:operatingContext ;
+    e:liquidityScenarioSource b1:researchReport ;
+    e:liquidityScenarioModel b2:balanceSheetModel .
+
+b3:inspection a p:ReadyForFundingLiquidityReview ;
+    p:composition b3:composition ; p:scenario b3:scenario ;
+    p:position b1:depositLiability ;
+    p:measurement b1:reportedDepositStock ;
+    p:flow b1:promisedWithdrawal ;
+    p:context b1:operatingContext ; p:source b1:researchReport .
+
+# This incomplete future model is deliberately not submitted for review.
+b3:futureScenario a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject b1:mutual ;
+    e:liquidityScenarioCondition b1:alternativeRiskClaim ;
+    e:liquidityScenarioContext b1:futureContext ;
+    e:liquidityScenarioSource b1:alternativeReport .
