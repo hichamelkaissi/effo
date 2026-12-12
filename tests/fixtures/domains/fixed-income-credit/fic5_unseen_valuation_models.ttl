@@ -1,0 +1,65 @@
+# FIC5 unfamiliar-domain case: contested ecological resource valuation.
+# Monetary valuations do not imply a debt, security, loan, default or realised payoff.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic5:unseen:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+u:wetland a e:Entity .
+u:steward a e:EconomicAgent .
+u:accessDuty a e:EconomicObligation ; e:obligor u:steward ; e:obligationContext u:governanceContext .
+u:governanceContext a e:Context .
+u:scienceContextA a e:Context .
+u:scienceContextB a e:Context .
+u:period a e:TemporalContext .
+u:fieldSource a e:SourceVersion .
+u:simulationSource a e:SourceVersion .
+u:localSource a e:SourceVersion .
+u:modelA a e:ModelSpecification .
+u:modelB a e:ModelSpecification .
+u:methodA a e:AssessmentMethod .
+u:methodB a e:AssessmentMethod .
+u:restorationConditionA a e:Proposition .
+u:restorationConditionB a e:Proposition .
+u:conclusionA a e:Proposition .
+u:conclusionB a e:Proposition .
+u:waterAvailability a e:EvidenceItem .
+u:populationSurvey a e:EvidenceItem .
+u:amountA a e:QuantityValue ; e:quantityNumber "180"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+u:amountB a e:QuantityValue ; e:quantityNumber "115"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+
+u:possibleBenefits a e:PayoffSpecification ; e:payoffSubject u:wetland ; e:payoffCondition u:restorationConditionA .
+u:valuationA a e:ValuationRecord ; e:valueSubject u:wetland ; e:valueContext u:scienceContextA ;
+    e:monetaryValue u:amountA ; e:valuationMethod u:methodA ; e:valuationSpecification u:modelA ;
+    e:valuationPayoff u:possibleBenefits ; e:valueTime u:period .
+u:valuationB a e:ValuationRecord ; e:valueSubject u:wetland ; e:valueContext u:scienceContextB ;
+    e:monetaryValue u:amountB ; e:valuationMethod u:methodB ; e:valuationSpecification u:modelB ;
+    e:valuationPayoff u:possibleBenefits ; e:valueTime u:period .
+u:reviewA a e:EvidenceAssessment ; e:assessmentTarget u:modelA ;
+    e:assessmentMethod u:methodA ; e:assessmentConclusion u:conclusionA ; e:hasEvidence u:waterAvailability .
+u:reviewB a e:EvidenceAssessment ; e:assessmentTarget u:modelB ;
+    e:assessmentMethod u:methodB ; e:assessmentConclusion u:conclusionB ; e:hasEvidence u:populationSurvey .
+u:scenarioA a e:ValuationScenarioSpecification ; e:scenarioSubject u:wetland ;
+    e:scenarioCondition u:restorationConditionA ; e:scenarioContext u:scienceContextA ;
+    e:scenarioSource u:fieldSource ; e:scenarioValuation u:valuationA ;
+    e:scenarioPayoff u:possibleBenefits ; e:scenarioAssessment u:reviewA .
+u:scenarioB a e:ValuationScenarioSpecification ; e:scenarioSubject u:wetland ;
+    e:scenarioCondition u:restorationConditionB ; e:scenarioContext u:scienceContextB ;
+    e:scenarioSource u:simulationSource ; e:scenarioValuation u:valuationB ;
+    e:scenarioPayoff u:possibleBenefits ; e:scenarioAssessment u:reviewB .
+
+u:reportedAccess a e:Proposition .
+u:reportedNonAccess a e:Proposition .
+u:provenanceA a e:ProvenanceRecord ; e:sourceVersion u:localSource .
+u:provenanceB a e:ProvenanceRecord ; e:sourceVersion u:fieldSource .
+u:assertionA a e:AssertionRecord ; e:assertsContent u:reportedAccess ; e:hasProvenance u:provenanceA .
+u:assertionB a e:AssertionRecord ; e:assertsContent u:reportedNonAccess ; e:hasProvenance u:provenanceB .
+u:performanceAssessment a e:ObligationPerformanceAssessment ; e:assessmentTarget u:accessDuty ;
+    e:assessmentConclusion u:reportedAccess ; e:performanceContext u:governanceContext ;
+    e:performanceSource u:localSource .
+u:proposedInspection a e:Entity .
+
+# Independently attributed assessment conclusions for exact provenance joins.
+u:researchProvenanceA a e:ProvenanceRecord ; e:sourceVersion u:fieldSource .
+u:researchProvenanceB a e:ProvenanceRecord ; e:sourceVersion u:simulationSource .
+u:researchAssertionA a e:AssertionRecord ; e:assertsContent u:conclusionA ; e:hasProvenance u:researchProvenanceA .
+u:researchAssertionB a e:AssertionRecord ; e:assertsContent u:conclusionB ; e:hasProvenance u:researchProvenanceB .

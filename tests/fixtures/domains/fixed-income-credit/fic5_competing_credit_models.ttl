@@ -1,0 +1,128 @@
+# FIC5 synthetic bond-model comparison. All numbers are illustrative.
+# Two theoretical valuations coexist; neither is a market fact or default observation.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic5:credit:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:issuer a e:EconomicAgent .
+f:investor a e:EconomicAgent .
+f:agreement a e:EconomicAgreement ; e:agreementObligation f:couponDuty, f:principalDuty .
+f:bond a e:BondInstrument ; e:instrumentAgreement f:agreement ; e:instrumentTerms f:terms .
+f:terms a e:InstrumentTerms .
+f:couponDuty a e:FinancialDebtObligation ; e:obligor f:issuer ; e:obligationContext f:contractContext .
+f:principalDuty a e:FinancialDebtObligation ; e:obligor f:issuer ; e:obligationContext f:contractContext .
+f:position a e:FinancialAssetPosition ; e:positionInstrument f:bond ; e:positionBearer f:investor ; e:positionContext f:reportContext .
+f:exposure a e:FinancialExposureRecord ; e:exposurePosition f:position ; e:exposureAmount f:principalAmount ; e:exposureTime f:horizon ; e:exposureContext f:reportContext .
+
+f:contractContext a e:Context .
+f:reportContext a e:Context .
+f:valuationContextA a e:Context .
+f:valuationContextB a e:Context .
+f:quoteContext a e:Context .
+f:couponDue a e:TemporalContext .
+f:principalDue a e:TemporalContext .
+f:asOf a e:TemporalContext .
+f:horizon a e:TemporalContext .
+f:contractSource a e:SourceVersion .
+f:paperA a e:SourceVersion .
+f:paperB a e:SourceVersion .
+f:quoteSource a e:SourceVersion .
+f:assessmentSource a e:SourceVersion .
+
+f:principalAmount a e:QuantityValue ; e:quantityNumber "1000"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:couponAmount a e:QuantityValue ; e:quantityNumber "45"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:valueA a e:QuantityValue ; e:quantityNumber "944"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:valueB a e:QuantityValue ; e:quantityNumber "865"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:quoteValue a e:QuantityValue ; e:quantityNumber "908"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:probabilityA a e:QuantityValue ; e:quantityNumber "0.06"^^xsd:decimal ; e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+f:probabilityB a e:QuantityValue ; e:quantityNumber "0.14"^^xsd:decimal ; e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+f:estimatedLossA a e:QuantityValue ; e:quantityNumber "42"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:estimatedLossB a e:QuantityValue ; e:quantityNumber "115"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+
+f:couponFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+   e:cashFlowObligation f:couponDuty ; e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+   e:cashFlowDue f:couponDue ; e:cashFlowAmount f:couponAmount .
+f:principalFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+   e:cashFlowObligation f:principalDuty ; e:cashFlowDue f:principalDue ; e:cashFlowAmount f:principalAmount .
+f:payoff a e:PayoffSpecification ; e:payoffSubject f:bond ; e:payoffContractualFlow f:couponFlow, f:principalFlow .
+
+f:modelA a e:ModelSpecification .
+f:modelB a e:ModelSpecification .
+f:methodA a e:AssessmentMethod .
+f:methodB a e:AssessmentMethod .
+f:reviewMethod a e:AssessmentMethod .
+f:defaultHypothesis a e:Proposition .
+f:assumptionA a e:Proposition .
+f:assumptionB a e:Proposition .
+f:recoveryAssumptionA a e:Proposition .
+f:recoveryAssumptionB a e:Proposition .
+f:explanationA a e:Proposition .
+f:explanationB a e:Proposition .
+f:comparativeConclusion a e:Proposition .
+f:reportedDelay a e:Proposition .
+f:alternativeInterpretation a e:Proposition .
+f:roleA a e:ScientificRoleAssignment ; e:roleContent f:assumptionA ; e:roleContext f:modelA ; e:scientificRole e:AssumptionRole .
+f:roleB a e:ScientificRoleAssignment ; e:roleContent f:assumptionB ; e:roleContext f:modelB ; e:scientificRole e:AssumptionRole .
+f:recoveryRoleA a e:ScientificRoleAssignment ; e:roleContent f:recoveryAssumptionA ; e:roleContext f:modelA ; e:scientificRole e:AssumptionRole .
+f:recoveryRoleB a e:ScientificRoleAssignment ; e:roleContent f:recoveryAssumptionB ; e:roleContext f:modelB ; e:scientificRole e:AssumptionRole .
+
+f:valuationA a e:ValuationRecord ; e:valueSubject f:bond ; e:valueContext f:valuationContextA ;
+    e:valueTime f:asOf ; e:monetaryValue f:valueA ; e:valuationMethod f:methodA ;
+    e:valuationSpecification f:modelA ; e:valuationPayoff f:payoff .
+f:valuationB a e:ValuationRecord ; e:valueSubject f:bond ; e:valueContext f:valuationContextB ;
+    e:valueTime f:asOf ; e:monetaryValue f:valueB ; e:valuationMethod f:methodB ;
+    e:valuationSpecification f:modelB ; e:valuationPayoff f:payoff .
+f:riskA a e:FinancialRiskEstimate ; e:riskExposure f:exposure ; e:riskProbability f:probabilityA ;
+    e:riskOutcome f:defaultHypothesis ; e:riskMethod f:methodA ; e:riskHorizon f:horizon .
+f:riskB a e:FinancialRiskEstimate ; e:riskExposure f:exposure ; e:riskProbability f:probabilityB ;
+    e:riskOutcome f:defaultHypothesis ; e:riskMethod f:methodB ; e:riskHorizon f:horizon .
+f:lossA a e:PotentialLossEstimate ; e:potentialLossExposure f:exposure ;
+    e:potentialLossAmount f:estimatedLossA ; e:potentialLossMethod f:methodA .
+f:lossB a e:PotentialLossEstimate ; e:potentialLossExposure f:exposure ;
+    e:potentialLossAmount f:estimatedLossB ; e:potentialLossMethod f:methodB .
+
+f:scenarioA a e:ValuationScenarioSpecification ; e:scenarioSubject f:bond ;
+    e:scenarioContext f:valuationContextA ; e:scenarioSource f:paperA ;
+    e:scenarioCondition f:assumptionA, f:recoveryAssumptionA ;
+    e:scenarioValuation f:valuationA ; e:scenarioPayoff f:payoff ;
+    e:scenarioAssessment f:riskA, f:lossA, f:reviewA .
+f:scenarioB a e:ValuationScenarioSpecification ; e:scenarioSubject f:bond ;
+    e:scenarioContext f:valuationContextB ; e:scenarioSource f:paperB ;
+    e:scenarioCondition f:assumptionB, f:recoveryAssumptionB ;
+    e:scenarioValuation f:valuationB ; e:scenarioPayoff f:payoff ;
+    e:scenarioAssessment f:riskB, f:lossB, f:reviewB .
+
+f:marketQuote a e:QuotedPriceRecord ; e:valueSubject f:bond ;
+    e:valueContext f:quoteContext ; e:monetaryValue f:quoteValue .
+f:quoteProvenance a e:ProvenanceRecord ; e:sourceVersion f:quoteSource .
+f:quoteClaim a e:Proposition .
+f:quoteAssertion a e:AssertionRecord ; e:assertsContent f:quoteClaim ; e:hasProvenance f:quoteProvenance .
+f:sourceA a e:ProvenanceRecord ; e:sourceVersion f:paperA .
+f:sourceB a e:ProvenanceRecord ; e:sourceVersion f:paperB .
+f:assertionA a e:AssertionRecord ; e:assertsContent f:explanationA ; e:hasProvenance f:sourceA .
+f:assertionB a e:AssertionRecord ; e:assertsContent f:explanationB ; e:hasProvenance f:sourceB .
+
+f:disclosureA a e:EvidenceItem .
+f:disclosureB a e:EvidenceItem .
+f:reviewA a e:EvidenceAssessment ; e:assessmentTarget f:modelA ;
+    e:assessmentMethod f:reviewMethod ; e:assessmentConclusion f:explanationA ; e:hasEvidence f:disclosureA .
+f:reviewB a e:EvidenceAssessment ; e:assessmentTarget f:modelB ;
+    e:assessmentMethod f:reviewMethod ; e:assessmentConclusion f:explanationB ; e:hasEvidence f:disclosureB .
+f:comparison a e:EvidenceAssessment ; e:assessmentTarget f:bond ;
+    e:assessmentMethod f:reviewMethod ; e:assessmentConclusion f:comparativeConclusion ;
+    e:hasEvidence f:disclosureA, f:disclosureB .
+f:mechanismA a e:PricingMechanismRecord ; e:mechanismSpecification f:modelA ;
+    e:mechanismAssumption f:roleA, f:recoveryRoleA ; e:mechanismClaim f:explanationA ;
+    e:pricingAssessment f:reviewA ; e:pricingSource f:paperA .
+f:mechanismB a e:PricingMechanismRecord ; e:mechanismSpecification f:modelB ;
+    e:mechanismAssumption f:roleB, f:recoveryRoleB ; e:mechanismClaim f:explanationB ;
+    e:pricingAssessment f:reviewB ; e:pricingSource f:paperB .
+
+# Two attributed, potentially incompatible accounts of performance; no actual event asserted.
+f:performanceA a e:ObligationPerformanceAssessment ; e:assessmentTarget f:couponDuty ;
+   e:assessmentConclusion f:reportedDelay ; e:performanceCashFlow f:couponFlow ;
+   e:performanceExposure f:exposure ; e:performanceContext f:contractContext ; e:performanceSource f:assessmentSource .
+f:performanceB a e:ObligationPerformanceAssessment ; e:assessmentTarget f:couponDuty ;
+   e:assessmentConclusion f:alternativeInterpretation ; e:performanceCashFlow f:couponFlow ;
+   e:performanceContext f:contractContext ; e:performanceSource f:contractSource .
+f:proposedRecovery a e:Entity .  # Not a PaymentActivity, FinancialLossEvent or legal discharge.
