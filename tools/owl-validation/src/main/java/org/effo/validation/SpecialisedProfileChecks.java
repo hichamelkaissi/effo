@@ -102,7 +102,7 @@ public final class SpecialisedProfileChecks {
                 "E3: statistical estimation head and data dependency");
         // E4 may be imported by an optional consumer such as D5. Its standalone
         // six-document OWL import closure and reasoning checks remain mandatory below.
-        require(documents.containsKey(inferenceIRI), "E4: statistical inference module present");
+        require(documents.containsKey(inferenceIRI), "E4: independent statistical inference head");
         heads.remove(inferenceIRI);
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
         require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
