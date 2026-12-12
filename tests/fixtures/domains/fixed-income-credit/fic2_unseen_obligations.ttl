@@ -1,0 +1,43 @@
+# Fictional cooperative finance and ecological commitments, not observed cases.
+# Nonmonetary resource delivery is an EconomicObligation, not a ContractualCashFlow.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic2:unseen:> .
+@prefix r: <urn:effo:fic2:review:> .
+
+u:cooperative a e:Organisation .
+u:community a e:Organisation .
+u:ecologist a e:EconomicAgent .
+u:period a e:TemporalContext .
+u:scope a e:Context .
+u:conditionScope a e:ApplicabilityContext .
+u:terms a e:InstrumentTerms .
+u:moneyUnit a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+u:amount a e:QuantityValue ; e:quantityUnit u:moneyUnit .
+
+u:unknownCertificate a e:FinancialInstrument ; e:instrumentTerms u:terms ;
+    e:instrumentAgreement u:cooperativeAgreement .
+u:cooperativeAgreement a e:EconomicAgreement ; e:agreementParty u:cooperative, u:community ;
+    e:agreementObligation u:financialDuty, u:habitatDuty ; e:agreementClaim u:rebateClaim .
+u:financialDuty a e:FinancialDebtObligation ; e:obligor u:cooperative ; e:obligationTerms u:terms .
+u:habitatDuty a e:EconomicObligation ; e:obligor u:cooperative .
+u:rebateClaim a e:DirectedClaim ; e:rightHolder u:community ;
+    e:claimCounterparty u:cooperative ; e:correspondingObligation u:financialDuty .
+u:futureRebate a e:ScheduledCashFlow ; e:cashFlowInstrument u:unknownCertificate ;
+    e:cashFlowTerms u:terms ; e:cashFlowObligation u:financialDuty ;
+    e:cashFlowPayer u:cooperative ; e:cashFlowPayee u:community ;
+    e:cashFlowAmount u:amount ; e:cashFlowDue u:period .
+u:incompleteAlternative a e:ContingentCashFlow ; e:cashFlowCondition u:ecologicalCondition .
+u:ecologicalCondition a e:Proposition ; e:hasApplicability u:conditionScope .
+u:deliveryPlan a e:ActivityPlan .
+
+# An independent scientific assertion is source-qualified, not an observation of delivery.
+u:ecologyClaim a e:Proposition ; e:hasApplicability u:conditionScope .
+u:scienceSource a e:SourceVersion .
+u:scienceTrail a e:ProvenanceRecord ; e:sourceVersion u:scienceSource .
+u:scientificReport a e:AssertionRecord ; e:assertsContent u:ecologyClaim ;
+    e:hasProvenance u:scienceTrail .
+u:studyModel a e:ModelSpecification .
+
+u:review a r:ReadyForDebtFlowReview ; r:flow u:futureRebate ;
+    r:obligation u:financialDuty ; r:instrument u:unknownCertificate ;
+    r:agreement u:cooperativeAgreement ; r:terms u:terms .

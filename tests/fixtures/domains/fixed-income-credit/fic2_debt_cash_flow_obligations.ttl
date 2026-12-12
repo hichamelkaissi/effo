@@ -1,0 +1,104 @@
+# Entirely synthetic FIC2 knowledge-graph data, never observed market facts.
+# The same agreement has multiple duties; cashFlowObligation disambiguates
+# which contractual flow concerns which duty without imposing one-to-one rules.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic2:finance:> .
+@prefix r: <urn:effo:fic2:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:issuer a e:Firm .
+f:investor a e:Organisation .
+f:loanCreditor a e:Organisation .
+f:contractScope a e:Context .
+f:futureDate a e:TemporalContext .
+f:pastDate a e:TemporalContext .
+f:maturity a e:TemporalContext .
+f:conditionScope a e:ApplicabilityContext .
+f:baseTerms a e:InstrumentTerms .
+f:proposalTerms a e:InstrumentTerms .
+f:loanTerms a e:InstrumentTerms .
+f:GBPUnit a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+f:couponAmount a e:QuantityValue ; e:quantityUnit f:GBPUnit ; e:quantityNumber "5.0"^^xsd:decimal .
+f:principalAmount a e:QuantityValue ; e:quantityUnit f:GBPUnit ; e:quantityNumber "100.0"^^xsd:decimal .
+
+f:bond a e:BondInstrument ; e:instrumentAgreement f:indenture ;
+    e:instrumentTerms f:baseTerms ; e:instrumentMaturity f:maturity .
+f:indenture a e:EconomicAgreement ; e:agreementParty f:issuer, f:investor ;
+    e:agreementObligation f:couponDuty, f:principalDuty ;
+    e:agreementClaim f:couponClaim, f:principalClaim .
+f:couponDuty a e:FinancialDebtObligation ; e:obligor f:issuer ;
+    e:obligationTerms f:baseTerms ; e:obligationContext f:contractScope .
+f:principalDuty a e:FinancialDebtObligation ; e:obligor f:issuer ;
+    e:obligationTerms f:baseTerms ; e:obligationContext f:contractScope .
+f:couponClaim a e:DirectedClaim ; e:rightHolder f:investor ;
+    e:claimCounterparty f:issuer ; e:correspondingObligation f:couponDuty .
+f:principalClaim a e:DirectedClaim ; e:rightHolder f:investor ;
+    e:claimCounterparty f:issuer ; e:correspondingObligation f:principalDuty .
+f:assetPosition a e:FinancialAssetPosition ; e:positionInstrument f:bond ;
+    e:positionClaim f:couponClaim, f:principalClaim ; e:positionBearer f:investor ;
+    e:positionContext f:contractScope .
+f:liabilityPosition a e:FinancialLiabilityPosition ; e:positionInstrument f:bond ;
+    e:positionObligation f:couponDuty, f:principalDuty ; e:positionBearer f:issuer ;
+    e:positionContext f:contractScope .
+
+f:futureCoupon a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:baseTerms ; e:cashFlowObligation f:couponDuty ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:futureDate .
+f:pastCoupon a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:baseTerms ; e:cashFlowObligation f:couponDuty ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:pastDate ;
+    e:cashFlowRelatedPayment f:partialPayment .
+f:partialPayment a e:PaymentActivity ; e:paymentFrom f:issuer ;
+    e:paymentTo f:investor ; e:paymentAmount f:paidPart .
+f:paidPart a e:QuantityValue ; e:quantityNumber "2.0"^^xsd:decimal ;
+    e:quantityUnit f:GBPUnit .
+f:principalFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:baseTerms ; e:cashFlowObligation f:principalDuty ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+    e:cashFlowAmount f:principalAmount ; e:cashFlowDue f:maturity .
+
+# Hypothetical proposal is NOT adopted instrument terms or an observed amendment.
+f:proposedCoupon a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:proposalTerms ; e:cashFlowObligation f:couponDuty ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:maturity .
+f:proposalScope a e:ApplicabilityContext .
+f:amendmentProposition a e:Proposition ; e:hasApplicability f:proposalScope .
+f:proposedTermsSource a e:SourceVersion .
+f:proposedTrail a e:ProvenanceRecord ; e:sourceVersion f:proposedTermsSource .
+f:proposalReport a e:AssertionRecord ; e:assertsContent f:amendmentProposition ;
+    e:hasProvenance f:proposedTrail ; e:stance e:Affirmed .
+f:otherSource a e:SourceVersion .
+f:otherTrail a e:ProvenanceRecord ; e:sourceVersion f:otherSource .
+f:otherReport a e:AssertionRecord ; e:assertsContent f:amendmentProposition ;
+    e:hasProvenance f:otherTrail ; e:stance e:Denied .
+
+# A contingent flow: its described condition is not thereby satisfied.
+f:conditionalPremise a e:Proposition ; e:hasApplicability f:conditionScope .
+f:conditionalCoupon a e:ContingentCashFlow ; e:cashFlowInstrument f:bond ;
+    e:cashFlowTerms f:baseTerms ; e:cashFlowObligation f:couponDuty ;
+    e:cashFlowCondition f:conditionalPremise .
+
+# One further agreement demonstrates that the relation is not bond-specific.
+f:loan a e:LoanInstrument ; e:instrumentAgreement f:loanAgreement ; e:instrumentTerms f:loanTerms .
+f:loanAgreement a e:EconomicAgreement ; e:agreementParty f:issuer, f:loanCreditor ;
+    e:agreementObligation f:loanDuty ; e:agreementClaim f:loanClaim .
+f:loanDuty a e:FinancialDebtObligation ; e:obligor f:issuer ; e:obligationTerms f:loanTerms .
+f:loanClaim a e:DirectedClaim ; e:rightHolder f:loanCreditor ;
+    e:claimCounterparty f:issuer ; e:correspondingObligation f:loanDuty .
+f:loanFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:loan ;
+    e:cashFlowTerms f:loanTerms ; e:cashFlowObligation f:loanDuty ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:loanCreditor ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:futureDate .
+
+# An incomplete description remains admissible under the open-world semantics.
+f:unresolvedFlow a e:ContractualCashFlow ; e:cashFlowInstrument f:bond .
+
+# Voluntary documentary checks: only flagged records are reviewed.
+f:couponReview a r:ReadyForDebtFlowReview ; r:flow f:futureCoupon ;
+    r:obligation f:couponDuty ; r:instrument f:bond ;
+    r:agreement f:indenture ; r:terms f:baseTerms .
+f:principalReview a r:ReadyForDebtFlowReview ; r:flow f:principalFlow ;
+    r:obligation f:principalDuty ; r:instrument f:bond ;
+    r:agreement f:indenture ; r:terms f:baseTerms .
