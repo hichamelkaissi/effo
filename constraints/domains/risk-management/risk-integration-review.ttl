@@ -1,0 +1,23 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix rv: <urn:effo:r5:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Optional, warning-only documentary review. Not ontology constraints or truth rules.
+rv:IntegrationReview a sh:NodeShape ; sh:targetClass e:RiskAggregationSpecification ;
+ sh:severity sh:Warning ; rdfs:comment "Flag explicit model/horizon or provenance differences for human review; absence of records is never equated with invalidity. These warnings do not imply independence, loss or causation."@en ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Explicitly different horizons among risk measurements linked to component risks: review comparability."@en ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT DISTINCT $this WHERE {
+  $this e:riskAggregationHorizon ?h .
+  $this e:riskAggregationComponent ?r .
+  ?m e:riskMeasurementSituation ?r ; e:riskMeasurementHorizon ?other .
+  FILTER(?other != ?h)
+ }""" ] ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Explicitly different sources for risk components and aggregation: review scope and provenance."@en ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT DISTINCT $this WHERE {
+  $this e:riskAggregationSource ?s ; e:riskAggregationComponent ?r .
+  ?r e:riskSource ?other . FILTER(?other != ?s)
+ }""" ] .
