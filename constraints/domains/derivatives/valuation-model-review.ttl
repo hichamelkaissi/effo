@@ -1,0 +1,64 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:derivatives:d5:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt-in integrity check for *submitted comparison reviews*, not a constraint
+# on all EFFO valuations and not an epistemic certification procedure.
+# The review vocabulary is local to the validation protocol, not canonical EFFO.
+r:ModelValuationReviewShape a sh:NodeShape ;
+    sh:targetClass r:ModelValuationReview ;
+    sh:property [ sh:path r:reviewComparison ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewBaselineValuation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewTargetValuation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSubject ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewPayoff ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewBasis ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewTime ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewAssessment ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:message "The reviewed valuations must concern the same explicit subject, payoff, context, basis and time, and use the corresponding distinct comparison models." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d5:review:>
+SELECT $this WHERE {
+  $this r:reviewComparison ?comparison ; r:reviewBaselineValuation ?base ;
+        r:reviewTargetValuation ?alternative ; r:reviewSubject ?subject ;
+        r:reviewPayoff ?payoff ; r:reviewContext ?context ;
+        r:reviewBasis ?basis ; r:reviewTime ?time .
+  FILTER NOT EXISTS {
+    ?comparison e:comparisonBaseline ?firstModel ; e:comparisonTarget ?secondModel .
+    ?base e:valuationSpecification ?firstModel ; e:valuationPayoff ?payoff ;
+          e:valueSubject ?subject ; e:valueContext ?context ;
+          e:valueBasis ?basis ; e:valueTime ?time .
+    ?alternative e:valuationSpecification ?secondModel ; e:valuationPayoff ?payoff ;
+          e:valueSubject ?subject ; e:valueContext ?context ;
+          e:valueBasis ?basis ; e:valueTime ?time .
+    FILTER(?base != ?alternative && ?firstModel != ?secondModel)
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A source of the comparison assertion must match the review's explicitly attributed source version." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d5:review:>
+SELECT $this WHERE {
+  $this r:reviewComparison ?comparison ; r:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?comparison e:comparisonAssertion ?assertion .
+    ?assertion e:hasProvenance/e:sourceVersion ?source .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The specifically reviewed assessment must target this comparison and identify sourced evidence (not necessarily the comparison's source)." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d5:review:>
+SELECT $this WHERE {
+  $this r:reviewComparison ?comparison ; r:reviewAssessment ?assessment .
+  FILTER NOT EXISTS {
+    ?assessment e:assessmentTarget ?comparison ; e:hasEvidence ?evidence .
+    ?evidence e:evidenceSource ?source .
+  }
+}"""
+    ] .

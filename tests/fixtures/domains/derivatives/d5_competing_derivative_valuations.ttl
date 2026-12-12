@@ -1,0 +1,94 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d5:finance:> .
+@prefix r: <urn:effo:derivatives:d5:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ALL INDIVIDUALS ARE SYNTHETIC; no claim concerns a real market or bank.
+# Comparison and opinions do not constitute a validated price or a transaction.
+x:swap a e:DerivativeInstrument ; e:instrumentAgreement x:swapAgreement ;
+    e:instrumentTerms x:contractTerms .
+x:swapAgreement a e:SwapArrangement, e:EconomicAgreement ;
+    e:agreementTerms x:contractTerms .
+x:contractTerms a e:InstrumentTerms .
+x:projectedFlow a e:ContingentCashFlow ;
+    e:cashFlowInstrument x:swap ; e:cashFlowCondition x:rateCondition ;
+    e:cashFlowTerms x:contractTerms .
+x:rateCondition a e:Proposition .
+x:swapPayoff a e:PayoffSpecification ; e:payoffSubject x:swap ;
+    e:payoffCondition x:rateCondition ; e:payoffContractualFlow x:projectedFlow .
+x:pricingContext a e:Context .
+x:asOf a e:TemporalContext .
+x:commonBasis a e:ValueBasis .
+x:currencyUnit a e:QuantityUnit .
+x:monetaryKind a e:QuantityKind .
+x:curveValueAmount a e:QuantityValue ; e:quantityUnit x:currencyUnit ;
+    e:quantityKind x:monetaryKind ; e:quantityNumber "105.00"^^xsd:decimal .
+x:scenarioValueAmount a e:QuantityValue ; e:quantityUnit x:currencyUnit ;
+    e:quantityKind x:monetaryKind ; e:quantityNumber "97.00"^^xsd:decimal .
+x:quotedAmount a e:QuantityValue ; e:quantityUnit x:currencyUnit ;
+    e:quantityKind x:monetaryKind ; e:quantityNumber "104.00"^^xsd:decimal .
+x:curveModel a e:ModelSpecification ; e:specificationComponent x:discountAssumption .
+x:scenarioModel a e:ModelSpecification ; e:specificationComponent x:scenarioAssumption .
+x:discountAssumption a e:Proposition .
+x:scenarioAssumption a e:Proposition .
+x:assumptionUseA a e:ScientificRoleAssignment ; e:roleContent x:discountAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:curveModel .
+x:assumptionUseB a e:ScientificRoleAssignment ; e:roleContent x:scenarioAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:scenarioModel .
+x:curveMethod a e:AssessmentMethod .
+x:scenarioMethod a e:AssessmentMethod .
+x:curveValue a e:ValuationRecord ; e:valueSubject x:swap ;
+    e:valuationSpecification x:curveModel ; e:valuationPayoff x:swapPayoff ;
+    e:valuationMethod x:curveMethod ; e:valueContext x:pricingContext ;
+    e:valueBasis x:commonBasis ; e:valueTime x:asOf ; e:monetaryValue x:curveValueAmount .
+x:scenarioValue a e:ValuationRecord ; e:valueSubject x:swap ;
+    e:valuationSpecification x:scenarioModel ; e:valuationPayoff x:swapPayoff ;
+    e:valuationMethod x:scenarioMethod ; e:valueContext x:pricingContext ;
+    e:valueBasis x:commonBasis ; e:valueTime x:asOf ; e:monetaryValue x:scenarioValueAmount .
+
+x:comparison a e:ModelComparison ; e:comparisonBaseline x:curveModel ;
+    e:comparisonTarget x:scenarioModel ; e:comparisonCondition x:rateCondition ;
+    e:comparisonAssertion x:comparisonAssertion .
+x:comparisonClaim a e:Proposition ; e:contentKind e:PositiveTheoreticalContent .
+x:comparisonAssertion a e:AssertionRecord ; e:assertsContent x:comparisonClaim ;
+    e:hasProvenance x:comparisonProvenance .
+x:comparisonProvenance a e:ProvenanceRecord ; e:sourceVersion x:modelMemo .
+x:modelMemo a e:SourceVersion .
+x:independentStudy a e:SourceVersion .
+x:sourceReviewMethod a e:AssessmentMethod .
+x:reviewConclusion a e:Proposition .
+x:challengeConclusion a e:Proposition .
+x:reviewEvidence a e:EvidenceItem ; e:evidenceSource x:independentStudy .
+x:challengeEvidence a e:EvidenceItem ; e:evidenceSource x:independentStudy .
+x:review a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentMethod x:sourceReviewMethod ; e:assessmentConclusion x:reviewConclusion ;
+    e:hasEvidence x:reviewEvidence .
+x:challenge a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentConclusion x:challengeConclusion ; e:hasEvidence x:challengeEvidence .
+x:defeater a e:DefeaterAssessment ; e:defeaterTargetAssessment x:review .
+x:uncertaintyA a e:UncertaintyDescription ; e:uncertaintyTarget x:curveValue ;
+    e:uncertaintyKind x:modelUncertainty ; e:uncertaintyMethod x:curveMethod ;
+    e:statUncertaintySource x:modelMemo .
+x:uncertaintyB a e:UncertaintyDescription ; e:uncertaintyTarget x:scenarioValue ;
+    e:uncertaintyKind x:alternativeUncertainty ; e:uncertaintyMethod x:scenarioMethod ;
+    e:statUncertaintySource x:independentStudy .
+
+# A quoted amount is NOT a deal price, even when numerically close to a model.
+x:marketQuote a e:QuotedPriceRecord ; e:valueSubject x:swap ;
+    e:valueContext x:pricingContext ; e:valueTime x:asOf ;
+    e:monetaryValue x:quotedAmount .
+
+# Not reviewed: different time and underlying payoff; cannot silently compare.
+x:otherTime a e:TemporalContext .
+x:otherPayoff a e:PayoffSpecification ; e:payoffSubject x:swap .
+x:unmatchedValue a e:ValuationRecord ; e:valueSubject x:swap ;
+    e:valuationSpecification x:scenarioModel ; e:valuationPayoff x:otherPayoff ;
+    e:valueContext x:pricingContext ; e:valueBasis x:commonBasis ;
+    e:valueTime x:otherTime .
+
+x:reviewSubmission a r:ModelValuationReview ;
+    r:reviewComparison x:comparison ; r:reviewBaselineValuation x:curveValue ;
+    r:reviewTargetValuation x:scenarioValue ; r:reviewSubject x:swap ;
+    r:reviewPayoff x:swapPayoff ; r:reviewContext x:pricingContext ;
+    r:reviewBasis x:commonBasis ; r:reviewTime x:asOf ;
+    r:reviewSource x:modelMemo ; r:reviewAssessment x:review .
