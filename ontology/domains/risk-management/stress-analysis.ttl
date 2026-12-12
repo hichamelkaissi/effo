@@ -1,0 +1,50 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/risk-management/stress-analysis> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/risk-management/stress-analysis/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/risk-management/risk-aggregation> ;
+ rdfs:label "EFFO R4 contextual stress analysis and model risk"@en ;
+ rdfs:comment "Optional, domain-neutral source-attributed stress analyses. A hypothetical or historical scenario, model result or limitation assessment is not itself a realised shock, loss, failure, causal mechanism, risk reduction or regulatory judgement. Competing and incomplete accounts are permitted."@en .
+
+e:StressAnalysisSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Contextual stress-analysis specification"@en ;
+ rdfs:comment "An identified information-level exercise comparing outcomes under considered changes, scenarios, assumptions or models. The scenario need not be a fixed probability law, historical event or mandatory financial risk taxonomy. Does not entail test execution, successful validation or actual world events."@en .
+
+e:stressAnalysisSubject a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:Entity ;
+ rdfs:label "Subject under stress"@en ; rdfs:comment "The portfolio, system, object or other subject examined; not necessarily a regulated financial firm."@en .
+
+e:stressAnalysisRisk a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:RiskSituationSpecification ;
+ rdfs:label "Relevant risk situation"@en ; rdfs:comment "Risk situation considered by the analysis, not an event or loss inferred to have occurred."@en .
+
+e:stressAnalysisScenario a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "Specified scenario"@en ; rdfs:comment "Hypothetical, historical reconstruction, observed evidence description, counterfactual or other scenario. Its association is not an occurrence assertion."@en .
+
+e:stressAnalysisShock a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "Scenario change or shock"@en ; rdfs:comment "Attributed changed input, boundary, perturbation or sensitivity dimension; not necessarily a market factor or a realised shock."@en .
+
+e:stressAnalysisModel a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "Model under examination"@en ; rdfs:comment "Model specification being evaluated; conclusions are local to its assumptions, not truths about the world."@en .
+
+e:stressAnalysisCondition a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "Assumption or applicability condition"@en ; rdfs:comment "Explicit condition whose use does not establish empirical truth or completeness."@en .
+
+e:stressAnalysisHorizon a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:TemporalContext ;
+ rdfs:label "Analysis time horizon"@en ; rdfs:comment "Temporal scope for the model exercise, not proof of the time an event happened."@en .
+
+e:stressAnalysisMethod a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "Stress-testing method"@en ; rdfs:comment "Optional sensitivity, reverse stress, scenario analysis, simulation, qualitative or previously unseen approach; no universal computational method is assumed."@en .
+
+e:stressAnalysisResult a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "Reported stress-analysis result"@en ; rdfs:comment "Estimated or conditional result, not a realised loss, failure, default or payment."@en .
+
+e:stressAnalysisEvaluation a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "Review of analysis"@en ; rdfs:comment "Associated evidence assessment, including competing appraisals; not automatic validation or endorsement."@en .
+
+e:stressAnalysisUncertainty a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:UncertaintyDescription ;
+ rdfs:label "Uncertainty or model limitation"@en ; rdfs:comment "Report of estimation, model, scenario or structural uncertainty; not automatically proof of misspecification."@en .
+
+e:stressAnalysisSource a owl:ObjectProperty ; rdfs:domain e:StressAnalysisSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "Attributed source version"@en ; rdfs:comment "Documentary attribution distinct from reliability, independent corroboration and truth."@en .

@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix r: <urn:effo:r4:review:> .
+
+r:StressAnalysisDocumentReview a sh:NodeShape ;
+ sh:targetClass e:StressAnalysisSpecification ;
+ sh:severity sh:Warning ;
+ sh:message "Optional documentary review, not scientific falsification, OWL inconsistency or automatic classification of risk."@en ;
+ sh:property [ sh:path e:stressAnalysisScenario ; sh:class e:InformationContent ; sh:severity sh:Warning ] ;
+ sh:property [ sh:path e:stressAnalysisResult ; sh:class e:InformationContent ; sh:severity sh:Warning ] ;
+ sh:property [ sh:path e:stressAnalysisEvaluation ; sh:class e:EvidenceAssessment ; sh:severity sh:Warning ] ;
+ sh:property [ sh:path e:stressAnalysisSource ; sh:class e:SourceVersion ; sh:severity sh:Warning ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "A reported result has no explicit source or review; request documentary examination." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:stressAnalysisResult ?r . FILTER NOT EXISTS { $this e:stressAnalysisSource ?s } FILTER NOT EXISTS { $this e:stressAnalysisEvaluation ?v } }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "A scenario is reported without an explicit model or methodological context; this may be an intentional partial account." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:stressAnalysisScenario ?s . FILTER NOT EXISTS { $this e:stressAnalysisModel ?m } FILTER NOT EXISTS { $this e:stressAnalysisMethod ?method } }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "Multiple model specifications: check which conclusions, assumptions and evaluations belong to each model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:stressAnalysisModel ?a, ?b . FILTER(STR(?a) < STR(?b)) }""" ] .

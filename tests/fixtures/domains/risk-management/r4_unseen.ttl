@@ -1,0 +1,17 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:r4:unseen:> .
+u:reef a e:Entity .
+u:heatScenario a e:InformationContent .
+u:salinityPerturbation a e:InformationContent .
+u:ecoModel a e:ModelSpecification .
+u:report a e:SourceVersion .
+u:proposition a e:Proposition .
+u:outcomeEstimate a e:InformationContent .
+u:uncertainty a e:UncertaintyDescription .
+u:ecoRisk a e:RiskSituationSpecification ; e:riskSubject u:reef .
+u:analysis a e:StressAnalysisSpecification ;
+ e:stressAnalysisSubject u:reef ; e:stressAnalysisRisk u:ecoRisk ; e:stressAnalysisScenario u:heatScenario ;
+ e:stressAnalysisShock u:salinityPerturbation ; e:stressAnalysisModel u:ecoModel ;
+ e:stressAnalysisCondition u:proposition ; e:stressAnalysisResult u:outcomeEstimate ;
+ e:stressAnalysisUncertainty u:uncertainty ; e:stressAnalysisSource u:report .
+u:partial a e:StressAnalysisSpecification ; e:stressAnalysisScenario u:heatScenario .
