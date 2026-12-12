@@ -1,0 +1,132 @@
+# FIC1 synthetic research KG. This is data, not an EFFO ontology extension.
+# All reported rates/prices/default probabilities below are invented examples.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic1:bond:> .
+@prefix x: <urn:effo:fic1:local:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:issuer a e:Firm .
+f:investor a e:Organisation .
+f:sourceMarket a e:Market .
+f:contractContext a e:Context .
+f:marketContext a e:Context .
+f:modelContext a e:Context .
+f:alternativeContext a e:Context .
+f:asOfDate a e:TemporalContext .
+f:futureDue a e:TemporalContext .
+f:pastDue a e:TemporalContext .
+f:assessmentHorizon a e:TemporalContext .
+f:marketScope a e:ApplicabilityContext .
+f:modelScope a e:ApplicabilityContext .
+
+# Instrument, agreement, obligation, positions and contractual flows are distinct.
+f:bond a e:BondInstrument ;
+    e:instrumentAgreement f:indenture ; e:instrumentTerms f:terms ;
+    e:instrumentMaturity f:futureDue .
+f:terms a e:InstrumentTerms .
+f:indenture a e:EconomicAgreement ;
+    e:agreementParty f:issuer, f:investor ; e:agreementObligation f:debt ;
+    e:agreementClaim f:claim .
+f:debt a e:FinancialDebtObligation ;
+    e:obligor f:issuer ; e:obligationTerms f:terms ;
+    e:obligationContext f:contractContext .
+f:claim a e:DirectedClaim ;
+    e:rightHolder f:investor ; e:claimCounterparty f:issuer ;
+    e:correspondingObligation f:debt .
+f:assetPosition a e:FinancialAssetPosition ;
+    e:positionBearer f:investor ; e:positionInstrument f:bond ;
+    e:positionClaim f:claim ; e:positionContext f:contractContext .
+f:liabilityPosition a e:FinancialLiabilityPosition ;
+    e:positionBearer f:issuer ; e:positionInstrument f:bond ;
+    e:positionObligation f:debt ; e:positionContext f:contractContext .
+
+# Scheduled cash flows describe terms, not proof of performance.
+f:futureCoupon a e:ScheduledCashFlow ;
+    e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:futureDue .
+f:pastCoupon a e:ScheduledCashFlow ;
+    e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+    e:cashFlowPayer f:issuer ; e:cashFlowPayee f:investor ;
+    e:cashFlowAmount f:couponAmount ; e:cashFlowDue f:pastDue ;
+    e:cashFlowRelatedPayment f:observedPayment .
+f:observedPayment a e:PaymentActivity ;
+    e:paymentFrom f:issuer ; e:paymentTo f:investor .
+f:couponAmount a e:QuantityValue ; e:quantityNumber "4.50"^^xsd:decimal ;
+    e:quantityUnit f:moneyUnit .
+f:moneyUnit a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+f:contingentRedemption a e:ContingentCashFlow ;
+    e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+    e:cashFlowCondition f:earlyRedemptionCondition .
+f:earlyRedemptionCondition a e:Proposition ; e:hasApplicability f:modelScope .
+
+# A quote, a model-based valuation, and a transacted price are different records.
+f:dealerQuote a e:QuotedPriceRecord ; e:valueSubject f:bond ;
+    e:valueContext f:marketContext ; e:valueBasis f:quoteBasis ;
+    e:valueTime f:asOfDate ; e:monetaryValue f:quoteAmount .
+f:quoteBasis a e:ValueBasis .
+f:quoteAmount a e:QuantityValue ; e:quantityNumber "98.75"^^xsd:decimal ;
+    e:quantityUnit f:moneyUnit .
+f:modelValuation a e:ValuationRecord ;
+    e:valueSubject f:bond ; e:valueContext f:modelContext ;
+    e:valueBasis f:valuationBasis ; e:valueTime f:asOfDate ;
+    e:valuationMethod f:discountMethod ; e:valuationSpecification f:discountModel ;
+    e:valuationPayoff f:bondPayoff ; e:monetaryValue f:modelAmount .
+f:valuationBasis a e:ValueBasis .
+f:modelAmount a e:QuantityValue ; e:quantityNumber "99.12"^^xsd:decimal ;
+    e:quantityUnit f:moneyUnit .
+f:discountMethod a e:AssessmentMethod .
+# FIM5 / Asset Pricing cross-domain reuse: a model-local explanation, not an event.
+f:mechanismAccount a e:PricingMechanismRecord ;
+    e:mechanismSpecification f:discountModel ; e:mechanismContext f:modelContext ;
+    e:pricingInformation f:interestCurve ; e:pricingSource f:academicSource .
+f:discountModel a e:ModelSpecification .
+f:bondPayoff a e:PayoffSpecification ;
+    e:payoffSubject f:bond ; e:payoffContractualFlow f:futureCoupon, f:contingentRedemption .
+# NO e:TransactionPriceRecord or e:MarketTransaction is asserted for the quote.
+
+# Interest-rate and spread estimates: local study quantities; NOT e:RateMeasurement,
+# which in EFFO denotes monetary flow per number of months, not an interest yield.
+f:interestCurve a e:InformationContent ; x:curveScope f:modelContext ;
+    x:curveSource f:deskSource ; x:rateObservation f:ratePoint .
+f:ratePoint a e:QuantityValue ; e:quantityNumber "0.042"^^xsd:decimal ;
+    e:quantityUnit f:ratioUnit .
+f:ratioUnit a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+f:discountAssumption a e:Proposition ; e:hasApplicability f:modelScope .
+f:assumptionAssignment a e:ScientificRoleAssignment ;
+    e:roleContent f:discountAssumption ; e:roleContext f:discountModel ;
+    e:scientificRole e:AssumptionRole .
+
+# A risk estimate is information about an outcome, NOT an observed default.
+f:creditExposure a e:FinancialExposureRecord ;
+    e:exposurePosition f:assetPosition ; e:exposureContext f:modelContext ;
+    e:exposureTime f:asOfDate .
+f:defaultHypothesis a e:Proposition ; e:hasApplicability f:modelScope .
+f:defaultRisk a e:FinancialRiskEstimate ;
+    e:riskExposure f:creditExposure ; e:riskOutcome f:defaultHypothesis ;
+    e:riskHorizon f:assessmentHorizon ; e:riskMethod f:creditMethod ;
+    e:riskProbability f:estimatedProbability .
+f:creditMethod a e:AssessmentMethod .
+f:estimatedProbability a e:QuantityValue ;
+    e:quantityNumber "0.045"^^xsd:decimal ; e:quantityUnit f:ratioUnit .
+
+# Competing scientific/market reports have independent source trails.
+f:deskSource a e:SourceVersion .
+f:academicSource a e:SourceVersion .
+f:deskProvenance a e:ProvenanceRecord ; e:sourceVersion f:deskSource .
+f:academicProvenance a e:ProvenanceRecord ; e:sourceVersion f:academicSource .
+f:reportedSpreadClaim a e:Proposition ; e:hasApplicability f:marketScope .
+f:alternativeSpreadClaim a e:Proposition ; e:hasApplicability f:modelScope .
+f:marketReport a e:AssertionRecord ; e:assertsContent f:reportedSpreadClaim ;
+    e:hasProvenance f:deskProvenance ; e:stance e:Affirmed .
+f:academicReport a e:AssertionRecord ; e:assertsContent f:alternativeSpreadClaim ;
+    e:hasProvenance f:academicProvenance ; e:stance e:Affirmed .
+f:deskEvidence a e:EvidenceItem ; e:evidenceSource f:deskSource .
+f:studyEvidence a e:EvidenceItem ; e:evidenceSource f:academicSource .
+f:reviewMethod a e:AssessmentMethod .
+f:deskReview a e:EvidenceAssessment ; e:assessmentTarget f:reportedSpreadClaim ;
+    e:assessmentMethod f:reviewMethod ; e:assessmentConclusion e:Inconclusive ;
+    e:hasEvidence f:deskEvidence .
+f:academicReview a e:EvidenceAssessment ; e:assessmentTarget f:alternativeSpreadClaim ;
+    e:assessmentMethod f:reviewMethod ; e:assessmentConclusion e:Inconclusive ;
+    e:hasEvidence f:studyEvidence .

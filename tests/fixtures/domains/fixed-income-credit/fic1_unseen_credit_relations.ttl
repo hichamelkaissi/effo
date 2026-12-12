@@ -1,0 +1,56 @@
+# FIC1 invented cooperative-resource arrangements, not real-world assertions.
+# The second agreement deliberately has no debt-instrument classification.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic1:unseen:> .
+@prefix x: <urn:effo:fic1:local:> .
+
+u:cooperative a e:Organisation .
+u:community a e:Organisation .
+u:ecosystem a e:Entity .
+u:season a e:TemporalContext .
+u:nextSeason a e:TemporalContext .
+u:scope a e:Context .
+u:forecastScope a e:ApplicabilityContext .
+u:studyScope a e:ApplicabilityContext .
+
+# A new cooperative financing instrument is not automatically a traditional bond.
+u:communityArrangement a e:FinancialInstrument ; e:instrumentTerms u:novelTerms ;
+    x:locallyNamedType u:CommunityParticipationCertificate .
+u:novelTerms a e:InstrumentTerms .
+u:cooperativePosition a e:FinancialPosition ;
+    e:positionInstrument u:communityArrangement ; e:positionBearer u:community ;
+    e:positionContext u:scope .
+u:resourceAgreement a e:EconomicAgreement ;
+    e:agreementParty u:cooperative, u:community ;
+    e:agreementObligation u:deliveryDuty .
+u:deliveryDuty a e:EconomicObligation ; e:obligor u:cooperative .
+# A future transfer is specified as a plan, not an economic occurrence.
+u:deliveryPlan a e:ActivityPlan ; x:plannedObligation u:deliveryDuty .
+u:conditionalPromise a e:Proposition ; e:hasApplicability u:forecastScope .
+
+# A financial, hypothetical contingent cash-flow description can coexist with
+# a separate ecological delivery duty; neither is inferred from the other.
+u:fundingFlow a e:ContingentCashFlow ;
+    e:cashFlowInstrument u:communityArrangement ;
+    e:cashFlowCondition u:conditionalPromise ;
+    e:cashFlowPayer u:cooperative ; e:cashFlowPayee u:community .
+u:nonFinancialModel a e:ModelSpecification .
+u:ecologyClaim a e:Proposition ; e:hasApplicability u:studyScope .
+u:studySource a e:SourceVersion .
+u:studyTrail a e:ProvenanceRecord ; e:sourceVersion u:studySource .
+u:studyReport a e:AssertionRecord ; e:assertsContent u:ecologyClaim ;
+    e:hasProvenance u:studyTrail .
+u:ecologyEvidence a e:EvidenceItem ; e:evidenceSource u:studySource .
+u:studyReview a e:EvidenceAssessment ; e:assessmentTarget u:ecologyClaim ;
+    e:hasEvidence u:ecologyEvidence ; e:assessmentMethod u:reviewMethod ;
+    e:assessmentConclusion e:Inconclusive .
+u:reviewMethod a e:AssessmentMethod .
+
+# Two unrelated propositions may concern the same ecosystem without implying
+# scientific consensus or causal connection.
+u:secondClaim a e:Proposition ; e:hasApplicability u:forecastScope .
+u:anotherSource a e:SourceVersion .
+u:anotherTrail a e:ProvenanceRecord ; e:sourceVersion u:anotherSource .
+u:anotherReport a e:AssertionRecord ; e:assertsContent u:secondClaim ;
+    e:hasProvenance u:anotherTrail .
+u:unknownObservation a e:InformationContent ; x:observationSubject u:ecosystem .
