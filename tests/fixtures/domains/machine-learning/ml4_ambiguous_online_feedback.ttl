@@ -1,0 +1,20 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:ml4:ambiguous:> .
+
+# A reported adaptive allocation experiment where feedback and actual choices
+# are unknown; not all RL systems have explicitly modelled Markov states.
+a:task a e:LearningTaskSpecification ; e:taskApproach a:experimentalMethod .
+a:experimentalMethod a e:InformationContent .
+a:policy0 a e:ModelSpecification .
+a:policy1 a e:ModelSpecification ; e:policyRevisionOf a:policy0 .
+a:policy2 a e:ModelSpecification ; e:policyRevisionOf a:policy1 .
+a:partialObservation a e:InformationContent .
+a:action a e:DecisionAlternative .
+a:uncertainAssumption a e:Proposition .
+a:step a e:LearningInteractionRecord ;
+  e:interactionTask a:task ; e:interactionInformation a:partialObservation ;
+  e:interactionProposedAlternative a:action ;
+  e:interactionTargetPolicy a:policy2 ;
+  e:interactionAssumption a:uncertainAssumption .
+# No interactionFeedback, recorded choice, behaviour policy, time or source.
+# Absence in this bounded fixture is not a universal OWL negation.

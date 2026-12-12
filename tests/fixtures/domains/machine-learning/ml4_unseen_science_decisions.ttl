@@ -1,0 +1,70 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml4:unseen:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic deep-ocean observation mission: no financial model or traded asset.
+u:task a e:LearningTaskSpecification ;
+  e:taskApproach u:uncertaintyGuidedSampling, u:humanAssistedAdaptation ;
+  e:taskTarget u:hydrothermalVentMap ;
+  e:taskAssumption u:sensorCalibrationStable .
+u:uncertaintyGuidedSampling a e:InformationContent .
+u:humanAssistedAdaptation a e:InformationContent .
+u:hydrothermalVentMap a e:InformationContent .
+u:sensorCalibrationStable a e:Proposition .
+u:policyA a e:ModelSpecification .
+u:policyB a e:ModelSpecification ; e:policyRevisionOf u:policyA .
+u:proposedDive a e:DecisionAlternative .
+u:proposedWait a e:DecisionAlternative .
+u:signal a e:StatisticalDatum ; e:statDatumSource u:fieldNotebook .
+u:observation a e:InformationContent .
+u:context a e:Context .
+u:fieldNotebook a e:SourceVersion .
+u:laterNotebook a e:SourceVersion .
+u:timeA a e:TemporalContext ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint u:atA .
+u:timeB a e:TemporalContext ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint u:atB .
+u:atA a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-04-01T08:00:00Z"^^xsd:dateTime .
+u:atB a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-04-02T08:00:00Z"^^xsd:dateTime .
+u:stepA a e:LearningInteractionRecord ; e:interactionTask u:task ;
+  e:interactionInformation u:observation ; e:interactionProposedAlternative u:proposedDive ;
+  e:interactionFeedback u:signal ; e:interactionBehaviourPolicy u:policyA ;
+  e:interactionNext u:stepB ; e:interactionTime u:timeA ;
+  e:interactionContext u:context ; e:interactionSource u:fieldNotebook ;
+  e:interactionAssumption u:sensorCalibrationStable .
+u:stepB a e:LearningInteractionRecord ; e:interactionTask u:task ;
+  e:interactionProposedAlternative u:proposedWait ;
+  e:interactionBehaviourPolicy u:policyB ; e:interactionTargetPolicy u:policyB ;
+  e:interactionTime u:timeB ; e:interactionSource u:laterNotebook .
+
+u:learning a e:MachineLearningActivity ; e:learningTask u:task ;
+  e:learningInput u:stepA ; e:learningOutput u:policyB .
+u:novelPolicyFamily a e:ModelFamily .
+u:policyB e:specifiesModel u:novelScientificModel .
+u:novelScientificModel a e:ScientificModel ; e:memberOfFamily u:novelPolicyFamily .
+
+u:claim a e:Proposition .
+u:oldStatement a e:AssertionRecord ; e:assertsContent u:claim ; e:hasProvenance u:oldProvenance .
+u:newStatement a e:AssertionRecord ; e:assertsContent u:claim ;
+  e:supersedes u:oldStatement ; e:hasProvenance u:newProvenance .
+u:oldProvenance a e:ProvenanceRecord ; e:sourceVersion u:fieldNotebook .
+u:newProvenance a e:ProvenanceRecord ; e:sourceVersion u:laterNotebook .
+u:assessment a e:EvidenceAssessment ; e:assessmentTarget u:claim ;
+  e:assessmentConclusion e:Inconclusive ; e:hasEvidence u:measurement .
+u:measurement a e:EvidenceItem ; e:evidenceSource u:laterNotebook .
+
+# Reuse the identical symbolic reasoner for an unfamiliar scientific survey.
+u:permitAssumed a e:Proposition .
+u:sensorResponseAssumed a e:Proposition .
+u:surveyFeasible a e:Proposition .
+u:conditionalThermalMapping a e:Proposition .
+u:ruleSurvey a e:ScopedInferenceRule ;
+  e:rulePremise u:permitAssumed, u:sensorResponseAssumed ;
+  e:ruleConclusion u:surveyFeasible ;
+  e:ruleSpecification u:policyB ; e:ruleContext u:context .
+u:ruleScientificInference a e:ScopedInferenceRule ;
+  e:rulePremise u:surveyFeasible ;
+  e:ruleConclusion u:conditionalThermalMapping ;
+  e:ruleSpecification u:policyB ; e:ruleContext u:context .
+u:scienceApplication a e:ModelApplication ;
+  e:usesSpecification u:policyB ; e:applicationContext u:context ;
+  e:applicationPremise u:permitAssumed, u:sensorResponseAssumed ;
+  e:applicationRule u:ruleSurvey, u:ruleScientificInference .

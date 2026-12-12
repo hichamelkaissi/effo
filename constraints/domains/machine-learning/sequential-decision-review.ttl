@@ -1,0 +1,59 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# OPTIONAL, warning-only checks. No closed shape, minCount, maxCount, mandatory
+# Markov decision process, source completeness, action history or reward ontology.
+e:ML4InteractionReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetClass e:LearningInteractionRecord ;
+  sh:property [ sh:path e:interactionTask ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionInformation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionProposedAlternative ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionRecordedChoice ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionFeedback ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionBehaviourPolicy ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionTargetPolicy ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionNext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionContext ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionTime ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionSource ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:interactionAssumption ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Behaviour and evaluation policies differ in this record. Review off-policy assumptions, propensities and support; difference alone is not a failure." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?behaviour ?target WHERE {
+        $this e:interactionBehaviourPolicy ?behaviour ; e:interactionTargetPolicy ?target .
+        FILTER(?behaviour != ?target)
+      }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Proposed and recorded selected alternatives differ. This can be legitimate human override or exploration, not automatically an error or proof of action execution." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?proposed ?selected WHERE {
+        $this e:interactionProposedAlternative ?proposed ;
+              e:interactionRecordedChoice/e:selectedAlternative ?selected .
+        FILTER(?proposed != ?selected)
+      }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "A recorded successor has an explicitly earlier comparable time. Review sequencing or source precision; no chronology is inferred from a successor link alone." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this ?prior ?later WHERE {
+        $this e:interactionNext ?next ; e:interactionTime ?priorTime .
+        ?next e:interactionTime ?laterTime .
+        ?priorTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint ?priorEnd .
+        ?laterTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint ?laterEnd .
+        ?priorEnd e:endpointMode e:Exact ; e:endpointValue ?prior .
+        ?laterEnd e:endpointMode e:Exact ; e:endpointValue ?later .
+        FILTER(datatype(?prior) = xsd:dateTime && datatype(?later) = xsd:dateTime && ?later < ?prior)
+      }""" ] .
+
+e:ML4PolicyRevisionReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetSubjectsOf e:policyRevisionOf ;
+  sh:property [ sh:path e:policyRevisionOf ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "A policy/model revision relation contains a cycle. Review whether this represents mistaken version lineage or intentional model iteration; it is not an OWL inconsistency." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this WHERE {
+        $this e:policyRevisionOf+ $this .
+      }""" ] .

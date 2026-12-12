@@ -1,0 +1,80 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/machine-learning-sequential-decisions> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/machine-learning-sequential-decisions/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/machine-learning-tasks>,
+              <https://w3id.org/effo/ontology/core/decisions> ;
+  rdfs:label "EFFO sequential learning and decision records"@en ;
+  rdfs:comment "Optional domain-neutral representation of reported or simulated learning interactions. A task, policy, proposed decision, choice record, feedback and physical action remain distinct. No universal Markov assumption, reward interpretation, improvement guarantee, deployed policy, or successful optimisation is asserted."@en .
+
+e:LearningInteractionRecord a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Learning interaction record"@en ;
+  rdfs:comment "An identified account of a step in an adaptive, sequential or interactive learning problem. Can describe historical, hypothetical, simulated, online or off-policy data without assuming that the reported decision occurred or that feedback was reliable. Records can describe novel methods and non-financial domains."@en .
+
+e:interactionTask a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:LearningTaskSpecification ;
+  rdfs:label "learning task of interaction"@en ;
+  rdfs:comment "Task specification to which an explicitly reported interaction belongs. Does not establish that a run was executed or completed."@en .
+
+e:interactionInformation a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:Entity ;
+  rdfs:label "interaction information"@en ;
+  rdfs:comment "Identified observed, simulated, reported or modelled information available in the described decision step. This is not an assertion of factual accuracy, timeliness or independent acquisition."@en .
+
+e:interactionProposedAlternative a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:DecisionAlternative ;
+  rdfs:label "proposed alternative"@en ;
+  rdfs:comment "Decision alternative attributed to an episode step, including an algorithm recommendation. A proposal is not necessarily selected or executed."@en .
+
+e:interactionRecordedChoice a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:ObservedChoiceRecord ;
+  rdfs:label "recorded choice"@en ;
+  rdfs:comment "Attributed record of a selected alternative. The record is information content, not the act itself, and may disagree with a proposed alternative."@en .
+
+e:interactionFeedback a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:Entity ;
+  rdfs:label "interaction feedback"@en ;
+  rdfs:comment "Reward, loss, preference, label, outcome, delayed observation or other feedback as identified by the source. It need not be monetary, numerical, observed, correct or promptly available."@en .
+
+e:interactionBehaviourPolicy a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:ModelSpecification ;
+  rdfs:label "behaviour policy"@en ;
+  rdfs:comment "Policy or decision rule attributed to generation of an interaction or its logged data; not proof of real-world deployment or of a correct propensity model."@en .
+
+e:interactionTargetPolicy a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:ModelSpecification ;
+  rdfs:label "target policy"@en ;
+  rdfs:comment "Policy being evaluated, learned about or considered in this record; it may differ from the behaviour policy, and equality or difference is not a validity judgement."@en .
+
+e:interactionNext a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:LearningInteractionRecord ;
+  rdfs:label "next interaction record"@en ;
+  rdfs:comment "Source-specified successor in a sequence of recorded interactions. Does not entail monotone time, Markov structure, causation, an executed transition or global chronology."@en .
+
+e:interactionContext a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:Context ;
+  rdfs:label "interaction context"@en ;
+  rdfs:comment "Declared context or environment for an interaction, with no default stationary or Markov assumption."@en .
+
+e:interactionTime a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:TemporalContext ;
+  rdfs:label "interaction time"@en ;
+  rdfs:comment "Qualified time of an attributed interaction record; distinct from information availability, publication time, decision time and reward-realisation time."@en .
+
+e:interactionSource a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:SourceVersion ;
+  rdfs:label "interaction source"@en ;
+  rdfs:comment "Source version reporting the interaction or simulation, not independent confirmation of its contents."@en .
+
+e:interactionAssumption a owl:ObjectProperty ;
+  rdfs:domain e:LearningInteractionRecord ; rdfs:range e:Proposition ;
+  rdfs:label "interaction assumption"@en ;
+  rdfs:comment "Explicit auxiliary condition concerning feedback, transition, action feasibility or observation; its presence does not assert its truth."@en .
+
+e:policyRevisionOf a owl:ObjectProperty ;
+  rdfs:domain e:ModelSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "policy revision of"@en ;
+  rdfs:comment "A newer or alternative model/policy formulation is explicitly described as revising another; does not imply improvement, observed adaptation, replacement in deployment, uniqueness or acyclic history."@en .

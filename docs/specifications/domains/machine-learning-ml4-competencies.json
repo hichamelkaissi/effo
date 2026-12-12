@@ -1,0 +1,374 @@
+{
+  "phase": "ML4",
+  "workstream": "machine-learning-economics-finance",
+  "scope": "Reinforcement, online and dynamic decision learning as optional domain-neutral interaction records and model-policy revisions.",
+  "core_principle": "Decision descriptions and reports of choice, reward, and policy revisions are epistemically distinct from actual actions, real-world outcomes, verified optimality or policy improvement.",
+  "guiding_references": [
+    "Knowledge: A Very Short Introduction (Jennifer Nagel)",
+    "Theory and Reality: An Introduction to the Philosophy of Science (Peter Godfrey-Smith)"
+  ],
+  "implementation_files": [
+    "ontology/domains/machine-learning/sequential-decision-learning.ttl",
+    "constraints/domains/machine-learning/sequential-decision-review.ttl",
+    "tests/fixtures/domains/machine-learning/ml4_financial_policy_updates.ttl",
+    "tests/fixtures/domains/machine-learning/ml4_unseen_science_decisions.ttl",
+    "tests/fixtures/domains/machine-learning/ml4_ambiguous_online_feedback.ttl",
+    "tests/test_machine_learning_ml4.py",
+    "docs/specifications/domains/machine-learning-ml4-competencies.json",
+    "docs/specifications/domains/machine-learning-ml4-source-map.json"
+  ],
+  "counts": {
+    "new_owl_classes": 1,
+    "new_object_properties": 13,
+    "new_datatype_properties": 0,
+    "new_named_individuals": 0,
+    "subclass_axioms": 1,
+    "domain_axioms": 13,
+    "range_axioms": 13,
+    "owl_imports": 2,
+    "optional_node_shapes": 2,
+    "optional_property_constraints": 13,
+    "optional_sparql_queries": 4,
+    "competency_questions": 36
+  },
+  "acceptance_semantics": {
+    "retrieval": "Query explicit RDF facts across tasks, interaction records, policy versions, feedback, claims and evidence.",
+    "bounded_rdfs": "Validate schema-derived class membership without claiming complete OWL DL proof.",
+    "warning": "Only opt-in SHACL review, never an automatic declaration of invalidity, empirical success, truthful evidence or actual deployment.",
+    "full_owl_ci": "GitHub HermiT and the full repository evidence pipeline are required before repository-wide release acceptance.",
+    "conditional": "Opt-in, model- and context-qualified positive inferences use the existing EFFO scoped conditional reasoner; never assert empirical truth or action occurrence."
+  },
+  "competency_questions": [
+    {
+      "id": "ML4-CQ-01",
+      "question": "What denotes a single decision-interaction record, separate from a learning activity?",
+      "test": "test_record_vs_learning_activity_not_conflated",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-02",
+      "question": "Can the same ontology represent a dynamically updated model specification?",
+      "test": "test_financial_policy_revision_linked_to_update_activity",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML4-CQ-03",
+      "question": "Does the new module add only one open reusable class?",
+      "test": "test_exact_one_reusable_class",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-04",
+      "question": "Can model policy and behavioural choice be identified separately?",
+      "test": "test_proposed_action_is_not_an_observed_choice_record",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-05",
+      "question": "Can a proposed alternative differ from a recorded selected alternative?",
+      "test": "test_financial_offpolicy_and_override_flagged_not_rejected",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-06",
+      "question": "Can a model update reference an interaction without implying real-world trade?",
+      "test": "test_learning_output_not_asserted_profitable_or_actual_trade",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-07",
+      "question": "Can online updates generate a new specification without asserting superiority?",
+      "test": "test_financial_policy_revision_linked_to_update_activity",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML4-CQ-08",
+      "question": "Can historical behaviour and evaluation policies be compared without requiring equality?",
+      "test": "test_two_policies_can_differ_in_same_record",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML4-CQ-09",
+      "question": "Does policy disagreement trigger opt-in review rather than immediate failure?",
+      "test": "test_financial_offpolicy_and_override_flagged_not_rejected",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-10",
+      "question": "Can behaviour and target policy coincide under the same record?",
+      "test": "test_same_policy_can_be_used_for_behaviour_and_target",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML4-CQ-11",
+      "question": "Can unknown behaviour policy remain unresolved without a leakage verdict?",
+      "test": "test_missing_behaviour_policy_is_unknown_not_invalid",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-12",
+      "question": "Can a missing reward remain unknown rather than silently treated as zero?",
+      "test": "test_missing_feedback_does_not_imply_zero_or_failure",
+      "source_ids": [
+        "LAI_XING_2025",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML4-CQ-13",
+      "question": "Can feedback include non-numeric and non-monetary observations?",
+      "test": "test_nonfinancial_science_reuses_exact_same_schema",
+      "source_ids": [
+        "LAI_XING_2025",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-14",
+      "question": "Can decision records be linked into a sequential history without automatic causation?",
+      "test": "test_one_successor_link_is_not_transitive_by_owl",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-15",
+      "question": "Can a sequence be queried across task, update, model and reported feedback?",
+      "test": "test_multi_step_join_links_task_learning_update_and_observations",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML4-CQ-16",
+      "question": "Can interaction time remain distinct from source version and feedback content?",
+      "test": "test_sources_feedback_and_times_remain_separate",
+      "source_ids": [
+        "GYORFI_2012",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML4-CQ-17",
+      "question": "Are explicit exact chronology contradictions raised for review?",
+      "test": "test_earlier_exact_successor_time_triggers_review",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-18",
+      "question": "Are differing temporal representations prevented from forcing a false comparison?",
+      "test": "test_incomparable_time_domains_do_not_trigger_false_comparison",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-19",
+      "question": "Does an imprecise time remain unresolved rather than rejected?",
+      "test": "test_missing_exact_time_does_not_trigger_review",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-20",
+      "question": "Can task assumptions be attributed without making them true?",
+      "test": "test_financial_explicit_assumption_not_verification",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-21",
+      "question": "Are reward claims and supporting evidence explicitly kept separate?",
+      "test": "test_reported_success_separate_from_evaluated_evidence",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-22",
+      "question": "Can an evaluated policy remain linked to inconclusive evidence?",
+      "test": "test_financial_source_and_assessment_join",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-23",
+      "question": "Can a policy revision history be queried without materialising transitive axioms?",
+      "test": "test_policy_lineage_three_abstract_versions",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML4-CQ-24",
+      "question": "Is a revision cycle reviewed rather than made into a logical inconsistency?",
+      "test": "test_explicit_cycle_in_policy_revisions_triggers_review",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-25",
+      "question": "Does the new ontology avoid closed enumerations of learning methods?",
+      "test": "test_no_universal_markov_optimality_or_closed_paradigm",
+      "source_ids": [
+        "LAI_XING_2025",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-26",
+      "question": "Can a partial online-learning record exist without a fully specified MDP?",
+      "test": "test_ambiguous_online_case_requires_no_rewards_or_markov_model",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML4-CQ-27",
+      "question": "Can non-financial autonomous research be represented with the same ontology?",
+      "test": "test_nonfinancial_science_reuses_exact_same_schema",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-28",
+      "question": "Can a novel cross-domain model be updated from a scientific interaction?",
+      "test": "test_unseen_cross_domain_join_policy_updated_from_observation",
+      "source_ids": [
+        "LAI_XING_2025",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-29",
+      "question": "Can a task describe multiple approaches without being inconsistent?",
+      "test": "test_unseen_multiple_methods_without_closed_taxonomy",
+      "source_ids": [
+        "LAI_XING_2025",
+        "CAPPONI_LEHALLE_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-30",
+      "question": "Are source revisions and evidential conclusions distinguishable?",
+      "test": "test_unseen_reports_competing_source_versions_not_truth",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-31",
+      "question": "Can an unseen model be subclassed locally without modifying EFFO?",
+      "test": "test_new_ontology_can_type_an_unseen_subclass_dynamically",
+      "source_ids": [
+        "GODFREY_SMITH",
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML4-CQ-32",
+      "question": "Are abstract policy models kept distinct from traded instruments and payments?",
+      "test": "test_unseen_policy_not_financial_contract",
+      "source_ids": [
+        "GYORFI_2012",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML4-CQ-33",
+      "question": "Are the proposed review shapes warning-only and open-world?",
+      "test": "test_optional_reviews_are_warning_only_open_shapes",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-34",
+      "question": "Can an explicit conditional RL reasoning rule derive only model-qualified consequences from adopted premises?",
+      "test": "test_financial_explicit_scoped_rule_derives_two_conditional_consequences",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-35",
+      "question": "Does withdrawal of a premise block model-scoped policy deduction without declaring the premise false?",
+      "test": "test_missing_assumed_premise_prevents_policy_conclusion",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML4-CQ-36",
+      "question": "Can the same conditional inference mechanism reason over previously unseen non-financial decision problems?",
+      "test": "test_unseen_scientific_rules_use_same_reasoning_engine",
+      "source_ids": [
+        "LAI_XING_2025",
+        "GODFREY_SMITH"
+      ]
+    }
+  ],
+  "non_goals": [
+    "No mandatory finite Markov decision process or Bellman operator.",
+    "No closed Q-learning, actor-critic, bandit or policy-gradient taxonomy.",
+    "No universal reward distribution, discount factor, optimality, convergence, exploration rule or stationarity axiom.",
+    "No unqualified inference from reward reports to performance, action occurrence or ground truth.",
+    "No requirement that all decision records carry observed rewards, timestamps or recognised algorithms."
+  ]
+}
