@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/derivatives/swaps-multiperiod-performance>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/derivatives/swaps-multiperiod-performance/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+    rdfs:comment "D4 optional compositional vocabulary for multiperiod performance plans and swap arrangements. Described flows are not executed payments. No assumption of successful netting, exact pricing, clearing, or model truth is licensed."@en .
+
+e:MultiPeriodPerformancePlan a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "multi-period performance plan"@en ;
+    rdfs:comment "Identified description organising multiple scheduled or contingent performances, financial or otherwise, without entailing their occurrence or an exhaustive closed list."@en .
+
+e:SwapArrangement a owl:Class ;
+    rdfs:subClassOf e:EconomicAgreement ;
+    rdfs:label "swap arrangement"@en ;
+    rdfs:comment "Agreement expressly classified as exchanging specified performance streams; not identical to its financial instrument, schedule, cash flows, or settlements."@en .
+
+e:performancePlanComponent a owl:ObjectProperty ;
+    rdfs:domain e:MultiPeriodPerformancePlan ;
+    rdfs:range e:InformationContent ;
+    rdfs:label "performance plan component"@en ;
+    rdfs:comment "References an identified component of a performance plan, including a contractual cash flow, without entailing actual fulfilment or completeness of the plan."@en .
+
+e:arrangementPerformancePlan a owl:ObjectProperty ;
+    rdfs:domain e:EconomicAgreement ;
+    rdfs:range e:MultiPeriodPerformancePlan ;
+    rdfs:label "arrangement performance plan"@en ;
+    rdfs:comment "Connects an agreement to a stated performance plan; no automatic identification of an instrument or actual execution."@en .
+
+e:performancePlanContext a owl:ObjectProperty ;
+    rdfs:domain e:MultiPeriodPerformancePlan ;
+    rdfs:range e:Context ;
+    rdfs:label "performance plan context"@en ;
+    rdfs:comment "Context in which the plan is interpreted, including time, institutional regime or scenario."@en .
+
+e:performancePlanReference a owl:ObjectProperty ;
+    rdfs:domain e:MultiPeriodPerformancePlan ;
+    rdfs:range e:Entity ;
+    rdfs:label "performance plan reference"@en ;
+    rdfs:comment "Rate, index, activity, benchmark or other entity relevant to the plan; does not assert its observable value or model accuracy."@en .
+
+# Existing e:cashFlowDue, e:cashFlowCondition, e:cashFlowPayer,
+# e:cashFlowPayee, e:cashFlowRelatedPayment and e:agreementObligation
+# retain their established meanings. There are no global cardinality,
+# disjointness, closed-world, arithmetic or pricing assumptions here.

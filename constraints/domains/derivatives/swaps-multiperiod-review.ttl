@@ -1,0 +1,20 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix r: <urn:effo:derivatives:d4:review:> .
+
+# An opt-in integrity review of ASSERTED named links, not a universal
+# rule that every real-world swap must contain every detail in the graph.
+r:PerformancePlanReviewShape a sh:NodeShape ;
+    sh:targetClass r:PerformancePlanReview ;
+    sh:property [ sh:path r:reviewArrangement ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewPlan ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewComponent ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:message "Each expressly reviewed component must belong to the reviewed arrangement's plan." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d4:review:>
+SELECT $this WHERE {
+  $this r:reviewArrangement ?a ; r:reviewPlan ?p ; r:reviewComponent ?c .
+  FILTER NOT EXISTS { ?a e:arrangementPerformancePlan ?p . ?p e:performancePlanComponent ?c . }
+}"""
+    ] .

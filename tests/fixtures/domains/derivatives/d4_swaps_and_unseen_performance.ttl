@@ -1,0 +1,60 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d4:fixture:> .
+@prefix r: <urn:effo:derivatives:d4:review:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Synthetic financial IRS: two sides, four period-labelled cash-flow
+# descriptions; no settlement or valuation is claimed.
+x:swapAgreement a e:SwapArrangement ;
+    e:agreementTerms x:swapTerms ;
+    e:arrangementPerformancePlan x:fixedPlan, x:floatingPlan ;
+    e:agreementObligation x:payFixedObligation, x:payFloatObligation .
+x:swapInstrument a e:DerivativeInstrument ;
+    e:instrumentAgreement x:swapAgreement ; e:instrumentTerms x:swapTerms .
+x:swapTerms a e:InstrumentTerms .
+x:bankA a e:EconomicAgent . x:bankB a e:EconomicAgent .
+x:payFixedObligation a e:EconomicObligation ; e:obligor x:bankA .
+x:payFloatObligation a e:EconomicObligation ; e:obligor x:bankB .
+x:fixedPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent x:fixed1, x:fixed2 ;
+    e:performancePlanContext x:swapContext .
+x:floatingPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent x:float1, x:float2 ;
+    e:performancePlanContext x:swapContext ;
+    e:performancePlanReference x:referenceIndex .
+x:referenceIndex a e:Entity . x:swapContext a e:Context .
+x:quarter1 a e:TemporalContext . x:quarter2 a e:TemporalContext .
+x:rateObservationCondition a e:Proposition .
+x:fixed1 a e:ScheduledCashFlow ; e:cashFlowInstrument x:swapInstrument ;
+    e:cashFlowPayer x:bankA ; e:cashFlowPayee x:bankB ; e:cashFlowDue x:quarter1 .
+x:fixed2 a e:ScheduledCashFlow ; e:cashFlowInstrument x:swapInstrument ;
+    e:cashFlowPayer x:bankA ; e:cashFlowPayee x:bankB ; e:cashFlowDue x:quarter2 .
+x:float1 a e:ContingentCashFlow ; e:cashFlowInstrument x:swapInstrument ;
+    e:cashFlowPayer x:bankB ; e:cashFlowPayee x:bankA ;
+    e:cashFlowCondition x:rateObservationCondition .
+x:float2 a e:ContingentCashFlow ; e:cashFlowInstrument x:swapInstrument ;
+    e:cashFlowPayer x:bankB ; e:cashFlowPayee x:bankA ;
+    e:cashFlowCondition x:rateObservationCondition .
+x:reviewFixed a r:PerformancePlanReview ; r:reviewArrangement x:swapAgreement ;
+    r:reviewPlan x:fixedPlan ; r:reviewComponent x:fixed1, x:fixed2 .
+x:reviewFloat a r:PerformancePlanReview ; r:reviewArrangement x:swapAgreement ;
+    r:reviewPlan x:floatingPlan ; r:reviewComponent x:float1, x:float2 .
+
+# Previously unseen, non-financial ecological performance plan.
+# One agreement requires repeated monitoring and conditional restoration.
+x:wetlandAgreement a e:EconomicAgreement ;
+    e:arrangementPerformancePlan x:wetlandPlan ;
+    e:agreementObligation x:monitoringDuty .
+x:monitoringDuty a e:EconomicObligation .
+x:wetlandPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent x:surveySpring, x:surveyAutumn, x:restorationProtocol ;
+    e:performancePlanContext x:coastalScenario ;
+    e:performancePlanReference x:tidalIndex .
+x:surveySpring a e:InformationContent .
+x:surveyAutumn a e:InformationContent .
+x:restorationProtocol a e:InformationContent .
+x:coastalScenario a e:Context .
+x:tidalIndex a e:Entity .
+x:reviewWetland a r:PerformancePlanReview ;
+    r:reviewArrangement x:wetlandAgreement ; r:reviewPlan x:wetlandPlan ;
+    r:reviewComponent x:surveySpring, x:surveyAutumn, x:restorationProtocol .
