@@ -1,0 +1,49 @@
+# Synthetic unfamiliar certificate and non-financial resource market scenarios.
+# External terms and unidentified instrument types are deliberately admissible.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fim1:unseen:> .
+@prefix v: <urn:effo:fim2:unseen:> .
+@prefix w: <urn:effo:fim3:unseen:> .
+@prefix p: <urn:effo:fim3:review:> .
+
+w:communityCertificateTrading a e:MarketTradingSpecification ;
+  e:tradingSubject u:communityCertificate ;
+  e:tradingMarket u:cooperativeMarket ;
+  e:tradingParticipant u:riverTrust, u:communityAssociation ;
+  e:tradingPlan w:cooperativeTradePlan ;
+  e:tradingQuotation w:proposedExchangeTerms ;
+  e:tradingTransaction u:exchange ;
+  e:tradingContext u:seasonalContext ;
+  e:tradingSource u:reportOne ;
+  e:tradingProposition u:favourableClaim ;
+  e:tradingModel u:hypotheticalPricingModel .
+w:cooperativeTradePlan a e:ActivityPlan .
+w:proposedExchangeTerms a e:InformationContent .
+
+# Another record depicts a non-financial resource-access arrangement with no executed transaction.
+w:fieldExchangeMarket a e:Market .
+w:fieldAccess a e:Entity .
+w:fieldPlan a e:ActivityPlan .
+w:fieldQuote a e:InformationContent .
+w:fieldModel a e:ModelSpecification .
+w:fieldAccessTrading a e:MarketTradingSpecification ;
+  e:tradingSubject w:fieldAccess ;
+  e:tradingMarket w:fieldExchangeMarket ;
+  e:tradingParticipant u:riverTrust ;
+  e:tradingPlan w:fieldPlan ; e:tradingQuotation w:fieldQuote ;
+  e:tradingContext u:futureContext ;
+  e:tradingSource u:reportTwo ;
+  e:tradingProposition u:competingClaim ;
+  e:tradingModel w:fieldModel .
+
+# No invented financial-instrument subtype, actual exchange or settlement is forced.
+w:futureInstrumentTrading e:tradingSubject v:hybridCertificate ;
+  e:tradingMarket u:cooperativeMarket ;
+  e:tradingContext u:futureContext ;
+  e:tradingSource u:reportTwo .
+
+w:communityTradeReview a p:ReadyForTradingReview ;
+  p:record w:communityCertificateTrading ;
+  p:source u:reportOne ; p:context u:seasonalContext ;
+  p:market u:cooperativeMarket ; p:subject u:communityCertificate ;
+  p:transaction u:exchange .

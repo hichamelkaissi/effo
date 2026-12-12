@@ -1,0 +1,41 @@
+# Voluntary documentary SHACL review, NOT an OWL domain restriction.
+# Review only locally flagged records; non-reviewed, incomplete, contrary or unseen data remain admissible.
+# Failing a review query indicates a selected link mismatch, not a false economic proposition.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:fim3:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:TradingReviewShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForTradingReview ;
+    sh:property [ sh:path p:record ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:market ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:subject ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "The reviewed trading record must explicitly match its selected source and context." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:fim3:review:>
+SELECT $this WHERE {
+    $this p:record ?spec ; p:source ?source ; p:context ?context .
+    FILTER NOT EXISTS { ?spec e:tradingSource ?source ; e:tradingContext ?context . }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The reviewed trading record must explicitly match its selected market and subject." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:fim3:review:>
+SELECT $this WHERE {
+    $this p:record ?spec ; p:market ?market ; p:subject ?subject .
+    FILTER NOT EXISTS { ?spec e:tradingMarket ?market ; e:tradingSubject ?subject . }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A reviewed transaction, when explicitly selected, must be associated with the trading record." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:fim3:review:>
+SELECT $this WHERE {
+    $this p:record ?spec ; p:transaction ?trade .
+    FILTER NOT EXISTS { ?spec e:tradingTransaction ?trade . }
+}"""
+    ] .

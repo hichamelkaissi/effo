@@ -1,0 +1,58 @@
+# Synthetic FIM3 descriptions extending the FIM1-FIM2 KG; none are real market data.
+# Do not interpret a quote, order, model or market account as an executed trade.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix m: <urn:effo:fim2:finance:> .
+@prefix t: <urn:effo:fim3:finance:> .
+@prefix p: <urn:effo:fim3:review:> .
+
+# A separately asserted actual secondary transaction, described alongside a plan and quote.
+t:secondaryBondTrading a e:MarketTradingSpecification ;
+  e:tradingSubject f:bond ; e:tradingMarket f:secondaryMarket ;
+  e:tradingParticipant f:subscriber, f:subsequentInvestor ;
+  e:tradingPlan f:proposedOrder ; e:tradingQuotation f:dealerQuote ;
+  e:tradingAgreement t:secondaryAgreement ;
+  e:tradingTransaction f:secondaryTransaction ;
+  e:tradingContext f:secondaryContext ;
+  e:tradingSource f:dealerReport ;
+  e:tradingProposition f:reportedQuoteClaim ;
+  e:tradingModel f:dealerModel .
+t:secondaryAgreement a e:EconomicAgreement ;
+  e:agreementParty f:subscriber, f:subsequentInvestor .
+
+# A primary-market issuance-related transaction and a secondary trade are distinct events.
+t:primaryBondTrading a e:MarketTradingSpecification ;
+  e:tradingSubject f:bond ; e:tradingMarket f:primaryMarket ;
+  e:tradingParticipant f:issuer, f:subscriber ;
+  e:tradingTransaction f:primaryTransaction ;
+  e:tradingContext f:primaryContext ; e:tradingSource f:issuerReport ;
+  e:tradingProposition m:bondIssuanceClaim .
+
+# A plan and quote exist without a separately identified executed trade.
+t:unmatchedOrder a e:MarketTradingSpecification ;
+  e:tradingSubject f:bond ; e:tradingMarket f:secondaryMarket ;
+  e:tradingPlan t:unmatchedOrderPlan ;
+  e:tradingQuotation t:indicativeQuotation ;
+  e:tradingContext f:secondaryContext ;
+  e:tradingSource f:pricingStudy ;
+  e:tradingProposition f:modelValueClaim ;
+  e:tradingModel f:dealerModel .
+t:unmatchedOrderPlan a e:ActivityPlan .
+t:indicativeQuotation a e:InformationContent .
+
+# This account contests the interpretation; it is not silently merged with an executed event.
+t:competingMarketAccount a e:MarketTradingSpecification ;
+  e:tradingSubject f:bond ; e:tradingMarket f:secondaryMarket ;
+  e:tradingContext f:secondaryContext ;
+  e:tradingSource f:pricingStudy ;
+  e:tradingProposition f:modelValueClaim .
+
+# This record becomes a MarketTradingSpecification by RDFS domain alone.
+t:implicitMarketDescription e:tradingSubject f:share ;
+  e:tradingContext f:primaryContext .
+
+# Only the record explicitly marked for local review is reviewed.
+t:secondaryTradeReview a p:ReadyForTradingReview ;
+  p:record t:secondaryBondTrading ; p:source f:dealerReport ;
+  p:context f:secondaryContext ; p:market f:secondaryMarket ;
+  p:subject f:bond ; p:transaction f:secondaryTransaction .
