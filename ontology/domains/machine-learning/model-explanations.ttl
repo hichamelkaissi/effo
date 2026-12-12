@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/machine-learning-explanations> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/machine-learning-explanations/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/machine-learning-tasks> ;
+  rdfs:label "EFFO model explanation records"@en ;
+  rdfs:comment "Open, optional explanation and interpretability semantics, independent of model architecture, financial domain, attribution method, uncertainty representation and explanation philosophy. An explanation is a documented informational account, not a causal proof, observed event, true belief or guarantee of model generalisation. Existing EFFO assertion, evidence, comparison, uncertainty and revision vocabulary remains authoritative."@en .
+
+e:LearningExplanationRecord a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "Learning explanation record"@en ;
+  rdfs:comment "Attributed account interpreting an aspect of a learning specification, model output, or application in an explicitly chosen context. Multiple rival accounts, partially reported approaches and previously unseen explanations are permitted. This record is neither the explained result nor a causal identification argument, executed activity or certificate of knowledge."@en .
+
+e:explanationModel a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:ModelSpecification ;
+  rdfs:label "explanation model"@en ;
+  rdfs:comment "Model specification to which an account is relative. Does not imply that the model generated the observed outcome or that it is correct."@en .
+
+e:explanationTarget a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:Entity ;
+  rdfs:label "explanation target"@en ;
+  rdfs:comment "Output, record, event description, model application or other entity being interpreted. The connection does not entail that the target occurred."@en .
+
+e:explanationClaim a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:Proposition ;
+  rdfs:label "explanation claim"@en ;
+  rdfs:comment "Proposition formulated by the account, whether sensitivity, attribution, explanation, causal hypothesis or something novel. No truth, causation, completeness or uniqueness is inferred."@en .
+
+e:explanationMethod a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:InformationContent ;
+  rdfs:label "explanation method"@en ;
+  rdfs:comment "Locally identified interpretive procedure or approach, which may be descriptive, statistical, causal or newly devised; no prescribed algorithm or validity follows."@en .
+
+e:explanationCondition a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:Proposition ;
+  rdfs:label "explanation condition"@en ;
+  rdfs:comment "Explicit scope condition or assumption, not asserted as a fact by using this relation."@en .
+
+e:explanationSource a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:SourceVersion ;
+  rdfs:label "explanation source"@en ;
+  rdfs:comment "Versioned source reporting an explanation, separate from its evidence and from the correctness of its claims."@en .
+
+e:explanationAssertion a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:AssertionRecord ;
+  rdfs:label "explanation assertion"@en ;
+  rdfs:comment "Attributed assertion about an explanation claim; supports competing stances, provenance and revision via existing assertion properties."@en .
+
+e:explanationAssessment a owl:ObjectProperty ;
+  rdfs:domain e:LearningExplanationRecord ; rdfs:range e:EvidenceAssessment ;
+  rdfs:label "explanation assessment"@en ;
+  rdfs:comment "Explicit evidence-qualified assessment about the explanation. Neither supportive nor adverse assessment is automatically the definitive verdict."@en .

@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt-in, non-fatal review of specific recorded patterns; no cardinality,
+# closed-world completeness or automatic inference of truth/causation.
+e:ML6ExplanationEvidenceReview a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:targetClass e:LearningExplanationRecord ;
+  sh:property [ sh:path e:explanationModel ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:explanationTarget ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:explanationClaim ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:explanationAssessment ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Two accounts of the same target within the same model have recorded contrasting assessment conclusions; review their methods and evidence, not an OWL contradiction." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?other WHERE {
+        $this e:explanationModel ?model ; e:explanationTarget ?target ;
+              e:explanationAssessment/e:assessmentConclusion ?first .
+        ?other e:explanationModel ?model ; e:explanationTarget ?target ;
+              e:explanationAssessment/e:assessmentConclusion ?second .
+        FILTER($this != ?other && ?first != ?second)
+      }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Reported explanation and supporting evaluation cite versions of the same work; examine evidential dependence rather than treating these as independent corroboration." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?work WHERE {
+        $this e:explanationSource/e:sourceWork ?work ;
+              e:explanationAssessment/e:hasEvidence/e:evidenceSource/e:sourceWork ?work .
+      }""" ] .
+
+e:ML6ExplanationAttributionReview a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:targetClass e:LearningExplanationRecord ;
+  sh:property [ sh:path e:explanationAssertion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:explanationSource ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "The linked attributed assertion explicitly concerns a different proposition from the recorded explanation claim; inspect the mapping, not a presumed falsehood." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?claimed ?asserted WHERE {
+        $this e:explanationClaim ?claimed ;
+              e:explanationAssertion/e:assertsContent ?asserted .
+        FILTER(?claimed != ?asserted)
+      }""" ] .

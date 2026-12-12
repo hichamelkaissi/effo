@@ -1,0 +1,57 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml6:finance:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Entirely fictional data. Explanations are information records, not losses or trades.
+f:bank a e:EconomicAgent .
+f:network a e:FinancialNetworkSnapshot ; e:fnSnapshotMember f:bank ; e:fnSnapshotModel f:stressModel .
+f:stressModel a e:ModelSpecification .
+f:alternativeModel a e:ModelSpecification .
+f:prediction a e:ScientificResult ; e:resultSpecification f:stressModel ; e:resultContent f:forecastClaim .
+f:forecastClaim a e:Proposition .
+f:sensitivityClaim a e:Proposition .
+f:alternativeClaim a e:Proposition .
+f:condition a e:Proposition .
+f:method a e:AssessmentMethod .
+f:otherMethod a e:AssessmentMethod .
+f:sourceWork a e:SourceWork .
+f:paper1 a e:SourceVersion ; e:sourceWork f:sourceWork .
+f:paper2 a e:SourceVersion ; e:sourceWork f:sourceWork .
+f:externalWork a e:SourceWork .
+f:externalPaper a e:SourceVersion ; e:sourceWork f:externalWork .
+f:evidence1 a e:EvidenceItem ; e:evidenceSource f:paper2 .
+f:evidence2 a e:EvidenceItem ; e:evidenceSource f:paper2 .
+f:account1 a e:LearningExplanationRecord ;
+ e:explanationModel f:stressModel ; e:explanationTarget f:prediction ;
+ e:explanationClaim f:sensitivityClaim ; e:explanationMethod f:method ;
+ e:explanationCondition f:condition ; e:explanationSource f:paper1 ;
+ e:explanationAssertion f:claimReport1 ; e:explanationAssessment f:assessment1 .
+f:account2 a e:LearningExplanationRecord ;
+ e:explanationModel f:stressModel ; e:explanationTarget f:prediction ;
+ e:explanationClaim f:alternativeClaim ; e:explanationMethod f:otherMethod ;
+ e:explanationCondition f:condition ; e:explanationSource f:externalPaper ;
+ e:explanationAssertion f:claimReport2 ; e:explanationAssessment f:assessment2 .
+f:claimReport1 a e:AssertionRecord ; e:assertsContent f:sensitivityClaim ; e:stance e:Affirmed ;
+ e:hasProvenance f:prov1 .
+f:claimReport2 a e:AssertionRecord ; e:assertsContent f:alternativeClaim ; e:stance e:Questioned ;
+ e:hasProvenance f:prov2 .
+f:prov1 a e:ProvenanceRecord ; e:sourceVersion f:paper1 .
+f:prov2 a e:ProvenanceRecord ; e:sourceVersion f:externalPaper .
+f:assessment1 a e:EvidenceAssessment ; e:assessmentTarget f:account1 ;
+ e:assessmentConclusion e:Supports ; e:hasEvidence f:evidence1 .
+f:assessment2 a e:EvidenceAssessment ; e:assessmentTarget f:account2 ;
+ e:assessmentConclusion e:Challenges ; e:hasEvidence f:evidence2 .
+f:comparison a e:ModelComparison ; e:comparisonBaseline f:stressModel ;
+ e:comparisonTarget f:alternativeModel ; e:comparisonCondition f:condition .
+f:uncertainty a e:UncertaintyDescription .
+f:sourceDependence a e:EvidenceDependenceRecord ;
+ e:evidenceDependenceMember f:evidence1, f:evidence2 ;
+ e:dependenceBasis f:paper2 .
+f:defeater a e:DefeaterAssessment ; e:defeaterTargetAssessment f:assessment1 ;
+ e:assessmentConclusion e:Challenges ; e:hasEvidence f:evidence2 .
+f:uncertaintyEvidence a e:EvidenceAssessment ; e:assessmentTarget f:uncertainty ;
+ e:assessmentConclusion e:Inconclusive ; e:hasEvidence f:evidence2 .
+# A revision changes attribution, not world facts or ontology axioms.
+f:revision a e:AssertionRecord ; e:assertsContent f:sensitivityClaim ;
+ e:stance e:Questioned ; e:supersedes f:claimReport1 ; e:hasProvenance f:prov3 .
+f:prov3 a e:ProvenanceRecord ; e:sourceVersion f:paper2 .

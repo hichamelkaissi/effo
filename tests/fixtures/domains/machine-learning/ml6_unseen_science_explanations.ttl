@@ -1,0 +1,32 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml6:unseen:> .
+
+# Fictional fieldwork: unknown model approach without a new ontology class.
+u:reefModel a e:ModelSpecification .
+u:reefOutput a e:ScientificResult ; e:resultSpecification u:reefModel ;
+ e:resultContent u:reefProjection .
+u:reefProjection a e:Proposition .
+u:interpretiveClaim a e:Proposition .
+u:ecologicalCausationClaim a e:Proposition .
+u:seasonalCondition a e:Proposition .
+u:novelMethod a e:AssessmentMethod .
+u:source a e:SourceVersion .
+u:assessmentSource a e:SourceVersion .
+u:evidence a e:EvidenceItem ; e:evidenceSource u:assessmentSource .
+u:interpretation a e:LearningExplanationRecord ;
+ e:explanationModel u:reefModel ; e:explanationTarget u:reefOutput ;
+ e:explanationClaim u:interpretiveClaim ; e:explanationMethod u:novelMethod ;
+ e:explanationCondition u:seasonalCondition ; e:explanationSource u:source ;
+ e:explanationAssertion u:report ; e:explanationAssessment u:evaluation .
+u:report a e:AssertionRecord ; e:assertsContent u:interpretiveClaim ;
+ e:stance e:Reported ; e:hasProvenance u:provenance .
+u:provenance a e:ProvenanceRecord ; e:sourceVersion u:source .
+u:evaluation a e:EvidenceAssessment ; e:assessmentTarget u:interpretation ;
+ e:assessmentConclusion e:Inconclusive ; e:hasEvidence u:evidence .
+# A causal question can be recorded independently, with no causal proof inferred.
+u:causalQuery a e:CausalQuery .
+u:causalHypothesis a e:AssertionRecord ; e:assertsContent u:ecologicalCausationClaim ;
+ e:stance e:Questioned .
+# Incomplete new method: neither feedback nor a numerical uncertainty is mandatory.
+u:additionalInterpretation a e:LearningExplanationRecord ;
+ e:explanationModel u:reefModel ; e:explanationClaim u:ecologicalCausationClaim .

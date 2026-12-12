@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:ml6:ambiguous:> .
+
+# Same target and model, opposite attributed evaluations and a deliberate claim/report mismatch.
+a:model a e:ModelSpecification .
+a:otherModel a e:ModelSpecification .
+a:output a e:ScientificResult .
+a:claimA a e:Proposition .
+a:claimB a e:Proposition .
+a:source a e:SourceVersion .
+a:evidence a e:EvidenceItem ; e:evidenceSource a:source .
+a:assessmentPositive a e:EvidenceAssessment ; e:assessmentConclusion e:Supports ;
+ e:hasEvidence a:evidence .
+a:assessmentNegative a e:EvidenceAssessment ; e:assessmentConclusion e:Challenges .
+a:accountA a e:LearningExplanationRecord ; e:explanationModel a:model ;
+ e:explanationTarget a:output ; e:explanationClaim a:claimA ;
+ e:explanationSource a:source ; e:explanationAssessment a:assessmentPositive ;
+ e:explanationAssertion a:mismatchedAssertion .
+a:accountB a e:LearningExplanationRecord ; e:explanationModel a:model ;
+ e:explanationTarget a:output ; e:explanationClaim a:claimB ;
+ e:explanationAssessment a:assessmentNegative .
+a:mismatchedAssertion a e:AssertionRecord ; e:assertsContent a:claimB .
+# A competing model does NOT share the same model-scoped conflict.
+a:accountOtherModel a e:LearningExplanationRecord ; e:explanationModel a:otherModel ;
+ e:explanationTarget a:output ; e:explanationClaim a:claimB ;
+ e:explanationAssessment a:assessmentNegative .
