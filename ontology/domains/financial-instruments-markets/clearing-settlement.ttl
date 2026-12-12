@@ -1,0 +1,85 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-instruments-markets/clearing-settlement>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-instruments-markets/clearing-settlement/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading> ;
+    rdfs:label "EFFO context-qualified clearing and settlement descriptions"@en ;
+    rdfs:comment "An optional bridge from trade accounts to clearing instructions, possible netting, independently recorded payments and settlement activities. Reuses FIM3 and the activity core. No mandatory clearing house, depository, central counterparty, netting convention, delivery-versus-payment mechanism, legal finality, or finance-only restriction. No instance data are imported."@en .
+
+e:ClearingSettlementSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Clearing and settlement specification"@en ;
+    rdfs:comment "Contextual description of possible, planned, reported, disputed or realised clearing/settlement relationships. This record is not itself clearing, matching, novation, an instruction acceptance, a payment or a settlement occurrence. Any actual events must be independently identified and attributed."@en .
+
+e:clearingSubject a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described clearing or settlement subject"@en ;
+    rdfs:comment "Instrument, obligation, certificate, entitlement, resource or unfamiliar subject. Does not classify it as financial or legally transferable."@en .
+
+e:clearingInfrastructure a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described infrastructure or facility"@en ;
+    rdfs:comment "Any attributed facility, registry, network or arrangement. Does not entail a central counterparty, exchange, licence, operational capacity or legal recognition."@en .
+
+e:clearingParticipant a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described participant"@en ;
+    rdfs:comment "Potential, modelled or identified participant; no mandatory participant role or proof of participation in an executed event."@en .
+
+e:clearingTradingAccount a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:MarketTradingSpecification ;
+    rdfs:label "Related trading description"@en ;
+    rdfs:comment "Optional link to a separate FIM3 trading account, which may itself describe a proposal, disputed claim or actual transaction. Does not entail execution."@en .
+
+e:clearingInstruction a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Associated instruction or plan content"@en ;
+    rdfs:comment "May refer to a payment instruction, delivery instruction, activity plan or other proposed step. It does not establish acceptance, execution or finality."@en .
+
+e:clearingNettingRecord a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Associated netting or calculation record"@en ;
+    rdfs:comment "Optional description of hypothetical or recorded netting; no enforceable net position, novation, cleared debt or payment follows."@en .
+
+e:clearingTransaction a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:MarketTransaction ;
+    rdfs:label "Independently identified market transaction"@en ;
+    rdfs:comment "Use only when an actual market transaction is independently warranted. The range entails MarketTransaction for an object; never attach an unexecuted or uncertain instruction here."@en .
+
+e:clearingPayment a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:PaymentActivity ;
+    rdfs:label "Independently identified actual payment"@en ;
+    rdfs:comment "Use only for an independently supported payment occurrence. Its range entails PaymentActivity; an instruction or reported/modelled cash flow belongs under clearingInstruction or clearingProposition instead. Payment alone does not entail discharge."@en .
+
+e:clearingSettlementActivity a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:SettlementActivity ;
+    rdfs:label "Independently identified settlement activity"@en ;
+    rdfs:comment "Use only for an independently warranted occurrence, not a report of settlement, model result or unfulfilled plan. Does not imply payment, delivery, title transfer or final discharge."@en .
+
+e:clearingObligation a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:EconomicObligation ;
+    rdfs:label "Identified relevant obligation"@en ;
+    rdfs:comment "Optional relationship to an obligation; not evidence of extinguishment, enforceability, performance or collateral release."@en .
+
+e:clearingContext a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:Context ;
+    rdfs:label "Clearing/settlement description context"@en ;
+    rdfs:comment "Market, institutional, temporal, reporting, research or model qualification. No global single context is presumed."@en .
+
+e:clearingSource a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Clearing/settlement description source"@en ;
+    rdfs:comment "Versioned attribution of this description, not a certification of accuracy, legal effect or empirical truth."@en .
+
+e:clearingProposition a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Associated clearing or settlement proposition"@en ;
+    rdfs:comment "A potentially disputed or hypothetical claim. Does not entail a realised event, netting validity, legal finality, or successful delivery versus payment."@en .
+
+e:clearingModel a owl:ObjectProperty ;
+    rdfs:domain e:ClearingSettlementSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Associated clearing/settlement model"@en ;
+    rdfs:comment "An optional conditional theoretical model; modelled payments and numerical clearing equilibria are not executed payment or settlement occurrences."@en .

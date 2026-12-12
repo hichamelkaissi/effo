@@ -1,0 +1,45 @@
+# Synthetic unknown-domain exchange and ecological allocation, no bank or broker taxonomy.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fim1:unseen:> .
+@prefix w: <urn:effo:fim3:unseen:> .
+@prefix z: <urn:effo:fim4:unseen:> .
+@prefix r: <urn:effo:fim4:review:> .
+
+z:cooperativeSettlement a e:ClearingSettlementSpecification ;
+  e:clearingSubject u:communityCertificate ;
+  e:clearingInfrastructure z:communityRegistry ;
+  e:clearingParticipant u:riverTrust, u:communityAssociation ;
+  e:clearingTradingAccount w:communityCertificateTrading ;
+  e:clearingInstruction z:deliveryInstruction ;
+  e:clearingNettingRecord z:optionalDistributionPlan ;
+  e:clearingTransaction u:exchange ;
+  e:clearingSettlementActivity z:communityDeliverySettlement ;
+  e:clearingContext u:seasonalContext ;
+  e:clearingSource u:reportOne ;
+  e:clearingProposition u:favourableClaim ;
+  e:clearingModel u:hypotheticalPricingModel .
+z:communityRegistry a e:Entity .
+z:deliveryInstruction a e:InformationContent .
+z:optionalDistributionPlan a e:InformationContent .
+z:communityDeliverySettlement a e:SettlementActivity ; e:activityContext u:seasonalContext .
+# No monetary payment or discharge from an ecological cooperative exchange is presumed.
+
+z:proposedWetlandAllocation a e:ClearingSettlementSpecification ;
+  e:clearingSubject w:fieldAccess ;
+  e:clearingInfrastructure z:wetlandCouncil ;
+  e:clearingTradingAccount w:fieldAccessTrading ;
+  e:clearingInstruction w:fieldPlan ;
+  e:clearingContext u:futureContext ;
+  e:clearingSource u:reportTwo ;
+  e:clearingProposition u:competingClaim .
+z:wetlandCouncil a e:Entity .
+
+# Unseen papers or newly discovered mechanisms need no new EFFO TBox subtype.
+z:futureMechanism e:clearingSubject z:novelFieldResource ;
+  e:clearingSource u:reportTwo ; e:clearingContext u:futureContext .
+
+z:cooperativeSettlementReview a r:ReadyForClearingReview ;
+  r:record z:cooperativeSettlement ; r:source u:reportOne ;
+  r:context u:seasonalContext ; r:subject u:communityCertificate ;
+  r:trading w:communityCertificateTrading ; r:transaction u:exchange ;
+  r:instruction z:deliveryInstruction ; r:settlement z:communityDeliverySettlement .
