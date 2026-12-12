@@ -1,0 +1,55 @@
+# FIM6 synthetic unfamiliar cooperative/ecological test fixture. Local q: names
+# deliberately do not create EFFO ontology terms or turn ecology into finance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fim1:unseen:> .
+@prefix w: <urn:effo:fim3:unseen:> .
+@prefix z: <urn:effo:fim4:unseen:> .
+@prefix x: <urn:effo:fim5:unseen:> .
+@prefix q: <urn:effo:fim6:unseen:> .
+
+q:communityCase a e:InformationContent ;
+    q:subject u:communityCertificate ;
+    q:trading w:communityCertificateTrading ;
+    q:clearing z:cooperativeSettlement ;
+    q:pricing x:cooperativePriceAccount ;
+    q:allocation q:restorationAllocation ;
+    q:valuation q:restorationValuation ;
+    q:assessment u:claimReview ;
+    q:source u:reportOne ; q:context u:seasonalContext ;
+    q:unfamiliarRelation q:unseenEnvironmentalMechanism .
+
+q:restorationAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource u:communityCertificate ;
+    e:allocationUse q:restorationAction ;
+    e:allocationContext u:seasonalContext ;
+    e:allocationCondition u:favourableClaim .
+q:restorationAction a e:Entity .
+q:restorationValuation a e:ValuationScenarioSpecification ;
+    e:scenarioSubject u:communityCertificate ;
+    e:scenarioFinancing q:restorationAllocation ;
+    e:scenarioContext u:seasonalContext ;
+    e:scenarioCondition u:favourableClaim ;
+    e:scenarioSource u:reportOne .
+
+# Prospective, differently sourced and scoped ecological case: no transfer,
+# no FinancialInstrument, no MarketTransaction, no PaymentActivity required.
+q:futureWetlandCase a e:InformationContent ;
+    q:subject w:fieldAccess ; q:trading w:fieldAccessTrading ;
+    q:clearing z:proposedWetlandAllocation ;
+    q:pricing x:wetlandAllocationMechanism ;
+    q:allocation q:futureAllocation ;
+    q:source u:reportTwo ; q:context u:futureContext ;
+    q:unexpectedPredicate q:unknownEcologicalPathway .
+q:futureAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource w:fieldAccess ;
+    e:allocationUse q:futureHabitatUse ;
+    e:allocationContext u:futureContext ;
+    e:allocationCondition u:competingClaim .
+q:futureHabitatUse a e:Entity .
+
+# Open-world property inference for new labels, not a claim about truth.
+q:previouslyUnseenValuation e:scenarioFinancing q:futureAllocation ;
+    e:scenarioContext u:futureContext .
+q:newDomainPricingAccount e:pricingSubject q:newBiodiversityInstrument ;
+    e:pricingSource u:reportTwo ;
+    e:mechanismContext u:futureContext .
