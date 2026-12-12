@@ -1,0 +1,20 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix r: <urn:effo:r3:review:> .
+
+r:RiskAggregationDocumentReview a sh:NodeShape ;
+ sh:targetClass e:RiskAggregationSpecification ;
+ sh:severity sh:Warning ;
+ sh:message "R3 review for an attributed aggregation; warnings are not OWL inconsistency, empirical falsity, or invalidity determinations."@en ;
+ sh:property [ sh:path e:riskAggregationComponent ; sh:class e:RiskSituationSpecification ; sh:severity sh:Warning ] ;
+ sh:property [ sh:path e:riskAggregationEvaluation ; sh:class e:EvidenceAssessment ; sh:severity sh:Warning ] ;
+ sh:property [ sh:path e:riskAggregationSource ; sh:class e:SourceVersion ; sh:severity sh:Warning ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "A reported aggregate result lacks an explicit source and evaluation; check documentary support." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskAggregationResult ?r . FILTER NOT EXISTS { $this e:riskAggregationSource ?source } FILTER NOT EXISTS { $this e:riskAggregationEvaluation ?review } }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "Joint scenario recorded without a dependence description; confirm whether that is an intentional unknown." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskAggregationScenario ?scenario . FILTER NOT EXISTS { $this e:riskAggregationDependence ?dependence } }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ; sh:message "Multiple explicitly distinct model specifications are associated; confirm which conclusions belong to which model." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskAggregationModel ?a, ?b . FILTER(str(?a) < str(?b)) }""" ] .

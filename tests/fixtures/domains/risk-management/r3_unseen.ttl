@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:r3:unseen:> .
+
+u:reef a e:Entity .
+u:marineHeat a e:RiskSituationSpecification .
+u:marinePollution a e:RiskSituationSpecification .
+u:uncertainJointEvent a e:InformationContent .
+u:researchModel a e:ModelSpecification .
+u:source a e:SourceVersion .
+u:jointImpact a e:InformationContent .
+u:proposedResult a e:Proposition .
+u:dependentEvidence a e:EvidenceItem ; e:evidenceSource u:source .
+u:review a e:EvidenceAssessment ; e:assessmentTarget u:jointImpact ; e:hasEvidence u:dependentEvidence .
+u:marineAggregate e:riskAggregationSubject u:reef ;
+ e:riskAggregationComponent u:marineHeat, u:marinePollution ;
+ e:riskAggregationScenario u:uncertainJointEvent ;
+ e:riskAggregationModel u:researchModel ;
+ e:riskAggregationResult u:jointImpact ;
+ e:riskAggregationEvaluation u:review ;
+ e:riskAggregationSource u:source .
+u:partial a e:RiskAggregationSpecification .
