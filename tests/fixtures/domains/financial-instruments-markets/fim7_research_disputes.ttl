@@ -1,0 +1,96 @@
+# Fictional FIM7 paper and independent replication. Not real research, market
+# evidence, a verified trade price, a causal finding, or a truth assessment.
+# Research case crosswalk terms (r:) belong to this test data, not EFFO.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix t: <urn:effo:fim3:finance:> .
+@prefix r: <urn:effo:fim7:research:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+r:case a e:InformationContent ;
+    r:subject f:bond ; r:trading t:secondaryBondTrading ;
+    r:mechanism r:liquidityTheory ; r:competing r:informationTheory ;
+    r:context f:secondaryContext ;
+    r:theorySource r:paperVersion ; r:comparisonSource r:replicationVersion ;
+    r:reportedMeasurement r:indicativeQuote ;
+    r:claim r:liquidityClaim ; r:counterclaim r:informationClaim ;
+    r:unmodelledLink r:unfamiliarEmpiricalFeature .
+
+r:paperVersion a e:SourceVersion .
+r:replicationVersion a e:SourceVersion .
+r:liquidityModel a e:ModelSpecification .
+r:informationModel a e:ModelSpecification .
+r:informationInput a e:InformationContent .
+
+# Pricing theories are INFORMATION records. Neither a causal mechanism
+# nor a financial-market fact is automatically inferred from these assertions.
+r:liquidityTheory a e:PricingMechanismRecord ;
+    e:pricingSubject f:bond ;
+    e:pricingTradingAccount t:secondaryBondTrading ;
+    e:pricingSource r:paperVersion ;
+    e:pricingInformation r:informationInput ;
+    e:pricingMeasurement r:indicativeQuote ;
+    e:mechanismSpecification r:liquidityModel ;
+    e:mechanismContext f:secondaryContext ;
+    e:mechanismClaim r:liquidityClaim ;
+    e:mechanismEvidence r:paperEvidence ;
+    e:competingMechanism r:informationTheory .
+
+r:informationTheory a e:PricingMechanismRecord ;
+    e:pricingSubject f:bond ;
+    e:pricingTradingAccount t:secondaryBondTrading ;
+    e:pricingSource r:replicationVersion ;
+    e:mechanismSpecification r:informationModel ;
+    e:mechanismContext f:secondaryContext ;
+    e:mechanismClaim r:informationClaim ;
+    e:mechanismEvidence r:replicationEvidence .
+
+r:liquidityClaim a e:Proposition ;
+    e:hasApplicability r:theoryApplicability ;
+    r:condition r:possibleFundingShock .
+r:informationClaim a e:Proposition ;
+    e:hasApplicability r:theoryApplicability .
+r:theoryApplicability a e:ApplicabilityContext .
+r:possibleFundingShock a e:Proposition .
+
+r:paperAssertion a e:AssertionRecord ;
+    e:assertsContent r:liquidityClaim ; e:hasProvenance r:paperProvenance .
+r:paperProvenance a e:ProvenanceRecord ; e:sourceVersion r:paperVersion .
+r:paperEvidence a e:EvidenceItem ; e:evidenceSource r:paperVersion .
+r:paperReview a e:EvidenceAssessment ;
+    e:assessmentTarget r:liquidityClaim ;
+    e:hasEvidence r:paperEvidence ;
+    e:assessmentConclusion e:Inconclusive .
+
+r:replicationAssertion a e:AssertionRecord ;
+    e:assertsContent r:informationClaim ; e:hasProvenance r:replicationProvenance .
+r:replicationProvenance a e:ProvenanceRecord ;
+    e:sourceVersion r:replicationVersion .
+r:replicationEvidence a e:EvidenceItem ;
+    e:evidenceSource r:replicationVersion .
+r:replicationReview a e:EvidenceAssessment ;
+    e:assessmentTarget r:informationClaim ;
+    e:hasEvidence r:replicationEvidence ;
+    e:assessmentConclusion e:Inconclusive .
+
+# A versioned reported quotation with its own scope, not a trade price.
+r:indicativeQuote a e:MonetaryMeasurement ;
+    e:measurementSubject f:bond ;
+    e:measurementContext f:secondaryContext ;
+    e:measurementBasis r:quotedBasis ;
+    e:measurementTime r:quotePeriod ;
+    e:measurementAmount r:quoteQuantity .
+r:quotedBasis a e:MeasurementBasis .
+r:quotePeriod a e:TemporalContext .
+r:quoteQuantity a e:QuantityValue ; e:quantityNumber "101.2"^^xsd:decimal .
+
+# Class-inference probes: no explicit rdf:type on either of these nodes.
+r:inferredMechanism e:pricingInformation r:informationInput .
+r:inferredProvenance e:sourceVersion r:paperVersion .
+
+# This research possibility must not become an observed market transaction.
+r:prospectiveMechanism a e:PricingMechanismRecord ;
+    e:pricingSubject f:bond ;
+    e:pricingTradingAccount t:unmatchedOrder ;
+    e:mechanismClaim r:liquidityClaim ;
+    e:pricingSource r:paperVersion .

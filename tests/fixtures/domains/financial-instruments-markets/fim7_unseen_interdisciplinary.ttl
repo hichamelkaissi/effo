@@ -1,0 +1,94 @@
+# Synthetic new ecology/economics paper: voluntary wetland access allocation.
+# No assertion that access was sold, ownership changed or science was validated.
+# The local n: namespace is external KG content, NOT new EFFO vocabulary.
+@prefix e: <https://w3id.org/effo/> .
+@prefix n: <urn:external:unseen-wetland-paper:> .
+
+n:researchCase a e:InformationContent ;
+    n:subject n:seasonalWetlandAccess ;
+    n:trading n:proposedExchange ; n:mechanism n:capacityModel ;
+    n:alternative n:participatoryModel ;
+    n:allocation n:possibleAllocation ; n:valuation n:conditionalValuation ;
+    n:context n:seasonalContext ; n:source n:versionOne ;
+    n:alternativeSource n:versionTwo ;
+    n:claim n:capacityClaim ; n:counterclaim n:consultationClaim ;
+    n:unanticipatedRelation n:climateAdaptationHypothesis .
+
+n:seasonalWetlandAccess a e:Entity .
+n:seasonalExchange a e:Market .
+n:seasonalContext a e:Context .
+n:scope a e:ApplicabilityContext .
+n:versionOne a e:SourceVersion .
+n:versionTwo a e:SourceVersion .
+n:proposedTransfer a e:ActivityPlan .
+
+n:proposedExchange a e:MarketTradingSpecification ;
+    e:tradingSubject n:seasonalWetlandAccess ;
+    e:tradingMarket n:seasonalExchange ;
+    e:tradingPlan n:proposedTransfer ;
+    e:tradingContext n:seasonalContext ;
+    e:tradingSource n:versionOne .
+
+n:capacityModel a e:PricingMechanismRecord ;
+    e:pricingSubject n:seasonalWetlandAccess ;
+    e:pricingTradingAccount n:proposedExchange ;
+    e:pricingSource n:versionOne ;
+    e:mechanismContext n:seasonalContext ;
+    e:mechanismClaim n:capacityClaim ;
+    e:competingMechanism n:participatoryModel .
+
+n:participatoryModel a e:PricingMechanismRecord ;
+    e:pricingSubject n:seasonalWetlandAccess ;
+    e:pricingTradingAccount n:proposedExchange ;
+    e:pricingSource n:versionTwo ;
+    e:mechanismContext n:seasonalContext ;
+    e:mechanismClaim n:consultationClaim .
+
+n:capacityClaim a e:Proposition ; e:hasApplicability n:scope .
+n:consultationClaim a e:Proposition ; e:hasApplicability n:scope .
+
+n:capacityAssertion a e:AssertionRecord ;
+    e:assertsContent n:capacityClaim ;
+    e:hasProvenance n:capacityProvenance .
+n:capacityProvenance a e:ProvenanceRecord ;
+    e:sourceVersion n:versionOne .
+n:capacityEvidence a e:EvidenceItem ; e:evidenceSource n:versionOne .
+n:capacityReview a e:EvidenceAssessment ;
+    e:assessmentTarget n:capacityClaim ; e:hasEvidence n:capacityEvidence ;
+    e:assessmentConclusion e:Inconclusive .
+
+n:consultationAssertion a e:AssertionRecord ;
+    e:assertsContent n:consultationClaim ;
+    e:hasProvenance n:consultationProvenance .
+n:consultationProvenance a e:ProvenanceRecord ;
+    e:sourceVersion n:versionTwo .
+n:consultationEvidence a e:EvidenceItem ; e:evidenceSource n:versionTwo .
+n:consultationReview a e:EvidenceAssessment ;
+    e:assessmentTarget n:consultationClaim ;
+    e:hasEvidence n:consultationEvidence ;
+    e:assessmentConclusion e:Inconclusive .
+
+n:possibleAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource n:seasonalWetlandAccess ;
+    e:allocationUse n:habitatPlan ;
+    e:allocationContext n:seasonalContext ;
+    e:allocationCondition n:capacityClaim .
+n:habitatPlan a e:Entity .
+n:conditionalValuation a e:ValuationScenarioSpecification ;
+    e:scenarioSubject n:seasonalWetlandAccess ;
+    e:scenarioFinancing n:possibleAllocation ;
+    e:scenarioContext n:seasonalContext ;
+    e:scenarioSource n:versionOne .
+
+# New identifiers are harmless and require no changes to canonical EFFO.
+n:untypedMechanism e:pricingSubject n:newEnvironmentalOutcome .
+n:untypedExchange e:tradingSubject n:seasonalWetlandAccess .
+n:untypedAllocation e:allocationUse n:habitatPlan .
+
+# Unfamiliar non-market scientific claim: no market classification required.
+n:exoplanetResult a e:Proposition ;
+    n:unexpectedObservationalProperty n:spectralFeature .
+n:exoplanetAssertion a e:AssertionRecord ;
+    e:assertsContent n:exoplanetResult ;
+    e:hasProvenance n:exoplanetProvenance .
+n:exoplanetProvenance a e:ProvenanceRecord ; e:sourceVersion n:versionTwo .
