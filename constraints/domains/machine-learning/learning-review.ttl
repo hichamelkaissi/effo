@@ -1,0 +1,40 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Opt-in file: do not install these checks in default closed-world validation.
+# All shapes are open. Two queries are warnings to review, never a verdict of leakage.
+e:ML1LearningReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetClass e:MachineLearningActivity ;
+  sh:property [ sh:path e:learningProcedure ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningInput ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningOutput ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningObjective ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningCondition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningEvaluation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Review whether evaluation data are sufficiently separated: an evaluation dataset is the same as, or is derived from, a learning input. This alone does not prove leakage." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?training ?evaluationData WHERE {
+        $this e:learningInput ?training ; e:learningEvaluation ?evaluation .
+        ?evaluation e:statEvaluationDataset ?evaluationData .
+        ?evaluationData e:statDatasetDerivedFrom* ?training .
+      }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Review potential evaluation/source dependence; a shared source alone does not prove overlap, leakage or invalidity." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?sharedSource WHERE {
+        $this e:learningInput ?training ; e:learningEvaluation ?evaluation .
+        ?training e:statDatasetSource ?sharedSource .
+        ?evaluation e:statEvaluationDataset/e:statDatasetSource ?sharedSource .
+      }""" ] .
+
+e:ML1EvaluationReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetClass e:StatisticalEvaluation ;
+  sh:property [ sh:path e:statEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statEvaluationCriterion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statEvaluationReference ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statEvaluationCondition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statEvaluationConclusionRecord ; sh:nodeKind sh:BlankNodeOrIRI ] .

@@ -1,0 +1,89 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml1:finance:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Synthetic cases; no canonical individuals and no endorsement of a claim.
+f:forecastingRun a e:MachineLearningActivity ;
+  e:learningProcedure f:regressionProcedure ;
+  e:learningInput f:trainData ;
+  e:learningOutput f:forecastSpecification ;
+  e:learningObjective f:predictionObjective ;
+  e:learningCondition f:stabilityAssumption ;
+  e:learningEvaluation f:heldoutReview .
+f:regressionProcedure a e:AssessmentMethod .
+f:predictionObjective a e:InformationContent .
+f:stabilityAssumption a e:Proposition .
+f:forecastSpecification a e:StatisticalModelSpecification .
+f:forecastApplication a e:ModelApplication ;
+  e:usesSpecification f:forecastSpecification .
+f:forecastPrediction a e:Proposition .
+f:forecastResult a e:ScientificResult ;
+  e:resultSpecification f:forecastSpecification ;
+  e:resultContent f:forecastPrediction .
+f:trainData a e:StatisticalDataset ;
+  e:statDatasetSource f:trainSource .
+f:heldoutData a e:StatisticalDataset ;
+  e:statDatasetSource f:laterSource .
+f:trainSource a e:SourceVersion .
+f:laterSource a e:SourceVersion .
+f:heldoutReview a e:StatisticalEvaluation ;
+  e:assessmentTarget f:forecastSpecification ;
+  e:statEvaluationDataset f:heldoutData ;
+  e:statEvaluationCriterion f:forecastMetric ;
+  e:statEvaluationReference f:baselineSpecification ;
+  e:statEvaluationCondition f:stabilityAssumption ;
+  e:statEvaluationConclusionRecord f:reviewClaim .
+f:forecastMetric a e:InformationContent .
+f:baselineSpecification a e:ModelSpecification .
+f:reviewClaim a e:AssertionRecord ;
+  e:assertsContent f:claimedAdvantage ;
+  e:hasProvenance f:claimProvenance .
+f:claimedAdvantage a e:Proposition .
+f:claimProvenance a e:ProvenanceRecord ;
+  e:sourceVersion f:reviewSource .
+f:reviewSource a e:SourceVersion .
+
+# A second, competing evaluation: does not imply either is correct.
+f:alternateReview a e:StatisticalEvaluation ;
+  e:assessmentTarget f:forecastSpecification ;
+  e:statEvaluationDataset f:heldoutData ;
+  e:assessmentConclusion e:Challenges ;
+  e:statEvaluationCriterion f:alternateMetric ;
+  e:statEvaluationConclusionRecord f:alternateClaim .
+f:alternateMetric a e:InformationContent .
+f:alternateClaim a e:AssertionRecord ;
+  e:assertsContent f:claimedLimitation ;
+  e:hasProvenance f:alternateProvenance .
+f:claimedLimitation a e:Proposition .
+f:alternateProvenance a e:ProvenanceRecord ; e:sourceVersion f:alternateSource .
+f:alternateSource a e:SourceVersion .
+f:comparison a e:ModelComparison ;
+  e:comparisonBaseline f:baselineSpecification ;
+  e:comparisonTarget f:forecastSpecification ;
+  e:comparisonAssertion f:reviewClaim ;
+  e:comparisonCondition f:stabilityAssumption .
+
+# Explicitly shared/derived data requires review, not automatic invalidation.
+f:reusedDataRun a e:MachineLearningActivity ;
+  e:learningInput f:originalData ;
+  e:learningOutput f:reusedModel ;
+  e:learningEvaluation f:reusedReview .
+f:originalData a e:StatisticalDataset ; e:statDatasetSource f:sharedSource .
+f:derivedData a e:StatisticalDataset ;
+  e:statDatasetDerivedFrom f:originalData ;
+  e:statDatasetSource f:sharedSource .
+f:sharedSource a e:SourceVersion .
+f:reusedModel a e:ModelSpecification .
+f:reusedReview a e:StatisticalEvaluation ;
+  e:statEvaluationDataset f:derivedData ;
+  e:statEvaluationCriterion f:forecastMetric .
+
+# New model without a recorded run is valid, and not proof of any execution.
+f:untrainedCandidate a e:ModelSpecification .
+f:unresolvedDataset a e:StatisticalDataset .
+f:unobservedPrediction a e:Proposition .
+
+# New method classes remain data-local; no canonical algorithm enumeration.
+f:UnseenPredictiveProcedure a owl:Class ; rdfs:subClassOf e:AssessmentMethod .
+f:newProcedure a f:UnseenPredictiveProcedure .
