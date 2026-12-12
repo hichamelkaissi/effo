@@ -1,0 +1,73 @@
+# B7 synthetic acceptance KG: documentary links, NOT verified bank accounts,
+# observed contagion, an enforceable supervisory decision or a national statistic.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix b3: <urn:effo:banking:b3:bank:> .
+@prefix b4: <urn:effo:banking:b4:bank:> .
+@prefix b5: <urn:effo:banking:b5:bank:> .
+@prefix b6: <urn:effo:banking:b6:bank:> .
+@prefix b7: <urn:effo:banking:b7:bank:> .
+
+# The study-specific crosswalk is KG-local. It is NOT owl:sameAs and makes no
+# claim that an economic organisation and a statistical unit are identical.
+b7:case a e:InformationContent ;
+    b7:bankSubject b1:mutual ;
+    b7:context b1:operatingContext ;
+    b7:source b1:researchReport ;
+    b7:scenario b3:scenario ;
+    b7:transmission b4:transmission ;
+    b7:response b5:proposedFundingResponse ;
+    b7:oversight b6:oversight ;
+    b7:financialStatement b7:statement ;
+    b7:network b7:networkSnapshot ;
+    b7:statisticalView b7:sectorBalance ;
+    b7:unit b7:statisticalUnit .
+
+# Financial position -> measurement -> reported statement line. The report is
+# not the position, nor is the presentation sufficient to certify its accuracy.
+b7:statement a e:AccountingFinancialStatement ;
+    e:accStatementSource b1:researchReport ;
+    e:accStatementPeriod b1:reportDate ;
+    e:accStatementLine b7:depositLine .
+b7:depositLine a e:AccountingStatementLine ;
+    e:accLineMeasurement b1:reportedDepositStock .
+
+# A statistical framework is specified rather than presumed to be implemented.
+b7:statisticalFramework a e:NationalAccountingFramework .
+b7:financialSector a e:InstitutionalAccountingSector ;
+    e:naSectorFramework b7:statisticalFramework .
+b7:statisticalUnit a e:InstitutionalAccountingUnit ;
+    e:naUnitFramework b7:statisticalFramework ;
+    e:naUnitSector b7:financialSector .
+b7:observationInstant a e:StatisticalReferenceInstant .
+b7:sectorBalance a e:SectorBalanceSheet ;
+    e:naSector b7:financialSector ;
+    e:naFramework b7:statisticalFramework ;
+    e:naBalanceInstant b7:observationInstant .
+
+# A modelled/attributed liability entry may describe a network connection.
+# Its legal direction differs from any proposed propagation of distress.
+b7:networkSnapshot a e:FinancialNetworkSnapshot ;
+    e:fnSnapshotMember b1:mutual, b1:enterprise ;
+    e:fnSnapshotEntry b7:networkEntry ;
+    e:fnSnapshotSource b1:researchReport ;
+    e:fnSnapshotModel b2:balanceSheetModel .
+b7:networkEntry a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryDebtor b1:enterprise ;
+    e:fnEntryCreditor b1:mutual ;
+    e:fnEntryObligation b1:loanObligation ;
+    e:fnEntryClaim b1:loanClaim ;
+    e:fnEntrySource b1:researchReport .
+
+# A further claim is explicitly sourced, assessed and open to revision.
+b7:attributedClaim a e:Proposition ;
+    e:hasApplicability b1:researchContext .
+b7:provenance a e:ProvenanceRecord ; e:sourceVersion b1:researchReport .
+b7:assertion a e:AssertionRecord ;
+    e:assertsContent b7:attributedClaim ; e:hasProvenance b7:provenance .
+b7:evidence a e:EvidenceItem ; e:evidenceSource b1:researchReport .
+b7:assessment a e:EvidenceAssessment ;
+    e:assessmentTarget b7:attributedClaim ;
+    e:hasEvidence b7:evidence ;
+    e:assessmentConclusion e:Inconclusive .

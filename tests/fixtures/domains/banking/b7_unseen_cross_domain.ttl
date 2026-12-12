@@ -1,0 +1,43 @@
+# B7 synthetic cross-domain data: deliberately unfamiliar ecological terminology.
+# No global banking vocabulary, factuality or closed-world completeness is assumed.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u4: <urn:effo:banking:b4:unseen:> .
+@prefix u5: <urn:effo:banking:b5:unseen:> .
+@prefix u6: <urn:effo:banking:b6:unseen:> .
+@prefix u7: <urn:effo:banking:b7:unseen:> .
+
+u7:ecologicalCase a e:InformationContent ;
+    u7:subject u4:upstreamWetland ;
+    u7:path u4:ecologicalPath ;
+    u7:response u5:ecologicalResponse ;
+    u7:oversight u6:ecologicalOversight ;
+    u7:context u1:drySeason ;
+    u7:source u1:studySource ;
+    u7:newWatershedTerm u7:unfamiliarBiologicalProcess .
+
+# Attribution and evaluation remain explicit and distinct from a true claim.
+u7:novelHypothesis a e:Proposition ;
+    e:hasApplicability u7:studyApplicability .
+u7:competingHypothesis a e:Proposition ;
+    e:hasApplicability u7:studyApplicability .
+u7:studyApplicability a e:ApplicabilityContext .
+u7:versionA a e:SourceVersion .
+u7:provenanceA a e:ProvenanceRecord ; e:sourceVersion u1:studySource .
+u7:provenanceB a e:ProvenanceRecord ; e:sourceVersion u7:versionA .
+u7:assertionA a e:AssertionRecord ;
+    e:assertsContent u7:novelHypothesis ; e:hasProvenance u7:provenanceA .
+u7:assertionB a e:AssertionRecord ;
+    e:assertsContent u7:competingHypothesis ; e:hasProvenance u7:provenanceB .
+u7:evidenceA a e:EvidenceItem ; e:evidenceSource u1:studySource .
+u7:assessmentA a e:EvidenceAssessment ;
+    e:assessmentTarget u7:novelHypothesis ;
+    e:hasEvidence u7:evidenceA ;
+    e:assessmentConclusion e:Inconclusive .
+
+# Incomplete information and alternative contexts do not imply falsehood.
+u7:futureCase a e:InformationContent ;
+    u7:subject u4:upstreamWetland ;
+    u7:context u1:changedSeason ;
+    u7:source u7:versionA ;
+    u7:newProcess u7:unexaminedMechanism .
