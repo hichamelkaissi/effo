@@ -1,0 +1,51 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/derivatives/forward-futures-commitments>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/derivatives/forward-futures-commitments/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/financial-instruments>,
+                <https://w3id.org/effo/ontology/domains/financial-instruments-markets/clearing-settlement> ;
+    rdfs:comment "D2 optional, small and extensible commitment semantics. Classifications depend on expressly recorded arrangements; no assertion of market price truth, transaction completion, enforceability or realised performance follows."@en .
+
+# Structural categories are not exhaustive product lists. Future or past delivery
+# arrangements outside finance may use the generic commitment class.
+e:DeferredExchangeCommitment a owl:Class ;
+    rdfs:subClassOf e:EconomicAgreement ;
+    rdfs:label "Deferred exchange commitment"@en ;
+    rdfs:comment "Agreement for reciprocal or otherwise related performance at a specified future context; not evidence of performance."@en .
+e:ForwardArrangement a owl:Class ;
+    rdfs:subClassOf e:DeferredExchangeCommitment ;
+    rdfs:label "Forward arrangement"@en ;
+    rdfs:comment "Deferred exchange agreement explicitly classified as a forward arrangement within the stated framework."@en .
+e:FuturesArrangement a owl:Class ;
+    rdfs:subClassOf e:DeferredExchangeCommitment ;
+    rdfs:label "Futures arrangement"@en ;
+    rdfs:comment "Deferred exchange agreement explicitly classified as a futures arrangement, without entailing that margining, clearing or settlement has occurred."@en .
+
+# Keep the agreed reference and delivery terms separate from observations of them.
+e:commitmentReference a owl:ObjectProperty ;
+    rdfs:domain e:DeferredExchangeCommitment ;
+    rdfs:range e:Entity ;
+    rdfs:label "commitment reference"@en ;
+    rdfs:comment "Asset, measure, index, event or other reference to which an exchange commitment is related."@en .
+e:commitmentPerformanceContext a owl:ObjectProperty ;
+    rdfs:domain e:DeferredExchangeCommitment ;
+    rdfs:range e:Context ;
+    rdfs:label "commitment performance context"@en ;
+    rdfs:comment "Context defining scheduled performance without asserting that performance occurred."@en .
+e:commitmentPerformanceObligation a owl:ObjectProperty ;
+    rdfs:subPropertyOf e:agreementObligation ;
+    rdfs:domain e:DeferredExchangeCommitment ;
+    rdfs:range e:EconomicObligation ;
+    rdfs:label "commitment performance obligation"@en ;
+    rdfs:comment "Obligation arising within the arrangement, including non-monetary delivery obligations."@en .
+e:commitmentSettlementSpecification a owl:ObjectProperty ;
+    rdfs:domain e:DeferredExchangeCommitment ;
+    rdfs:range e:ClearingSettlementSpecification ;
+    rdfs:label "commitment settlement specification"@en ;
+    rdfs:comment "Describes clearing or settlement design; is not a settlement activity."@en .
+
+# Deliberately no disjointness of forward/futures and no closed-world completeness.
+# Exact settlement mechanism, payment amount and margin are left to existing modules.

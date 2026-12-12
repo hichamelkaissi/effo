@@ -1,0 +1,39 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d2:fixture:> .
+@prefix r: <urn:effo:derivatives:d2:review:> .
+
+x:forward a e:DerivativeInstrument ; e:instrumentAgreement x:forwardAgreement ; e:instrumentTerms x:forwardTerms .
+x:forwardAgreement a e:ForwardArrangement ; e:agreementTerms x:forwardTerms ;
+  e:commitmentReference x:exchangeRate ; e:commitmentPerformanceContext x:maturityContext ;
+  e:commitmentPerformanceObligation x:deliverCurrency, x:payCurrency .
+x:forwardTerms a e:InstrumentTerms .
+x:exchangeRate a e:Entity .
+x:maturityContext a e:Context .
+x:deliverCurrency a e:EconomicObligation ; e:obligationTerms x:deliveryTerms .
+x:payCurrency a e:EconomicObligation ; e:obligationTerms x:paymentTerms .
+x:deliveryTerms a e:InformationContent .
+x:paymentTerms a e:InformationContent .
+x:forwardScheduledFlow a e:ScheduledCashFlow ; e:cashFlowInstrument x:forward ; e:cashFlowTerms x:forwardTerms ;
+  e:cashFlowPayer x:buyer ; e:cashFlowPayee x:seller ; e:cashFlowDue x:maturityContext .
+x:buyer a e:EconomicAgent .
+x:seller a e:EconomicAgent .
+x:forwardReview a r:CommitmentReview ; r:reviewArrangement x:forwardAgreement ; r:reviewObligation x:payCurrency .
+
+x:future a e:DerivativeInstrument ; e:instrumentAgreement x:futuresAgreement ; e:instrumentTerms x:futuresTerms .
+x:futuresAgreement a e:FuturesArrangement ; e:commitmentReference x:commodityIndex ;
+  e:commitmentPerformanceObligation x:futuresDuty ; e:commitmentSettlementSpecification x:clearingDesign .
+x:futuresTerms a e:InstrumentTerms .
+x:commodityIndex a e:Entity .
+x:futuresDuty a e:EconomicObligation .
+x:clearingDesign a e:ClearingSettlementSpecification ; e:clearingInstruction x:marginInstruction .
+x:marginInstruction a e:InformationContent .
+x:futuresReview a r:CommitmentReview ; r:reviewArrangement x:futuresAgreement ; r:reviewObligation x:futuresDuty .
+
+# Deliberately unfamiliar domain: same structural commitment semantics apply.
+x:coastalAccessAgreement a e:DeferredExchangeCommitment ;
+ e:commitmentReference x:waterLevel ; e:commitmentPerformanceObligation x:restoreWetland ;
+ e:commitmentPerformanceContext x:coastalSeason .
+x:waterLevel a e:Entity .
+x:coastalSeason a e:Context .
+x:restoreWetland a e:EconomicObligation .
+x:coastalReview a r:CommitmentReview ; r:reviewArrangement x:coastalAccessAgreement ; r:reviewObligation x:restoreWetland .
