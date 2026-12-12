@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d3:fixture:> .
+@prefix d3: <urn:effo:derivatives:d3:review:> .
+
+# Synthetic share call: exercise is permitted in a contractually defined
+# context, not dependent upon a profitable price. Market quote is not truth.
+x:callInstrument a e:DerivativeInstrument ; e:instrumentAgreement x:callAgreement ; e:instrumentTerms x:callTerms .
+x:callAgreement a e:OptionArrangement ; e:agreementClaim x:callRight ; e:agreementObligation x:writerDuty .
+x:callRight a e:ElectiveContractualRight ; e:rightHolder x:holder ;
+    e:claimCounterparty x:writer ; e:correspondingObligation x:writerDuty ;
+    e:rightTerms x:callTerms ; e:exercisePermittedContext x:exerciseWindow ;
+    e:exerciseSpecification x:exerciseInstructions .
+x:writerDuty a e:EconomicObligation ; e:obligor x:writer ; e:obligationTerms x:callTerms .
+x:callTerms a e:InstrumentTerms .
+x:holder a e:EconomicAgent .
+x:writer a e:EconomicAgent .
+x:exerciseWindow a e:Context .
+x:exerciseInstructions a e:InformationContent .
+x:callPayoff a e:PayoffSpecification ; e:payoffSubject x:callInstrument ;
+    e:payoffCondition x:positiveIntrinsicCondition ; e:payoffContractualFlow x:callFlow .
+x:callFlow a e:ContingentCashFlow ; e:cashFlowInstrument x:callInstrument ;
+    e:cashFlowCondition x:positiveIntrinsicCondition ; e:cashFlowTerms x:callTerms .
+x:positiveIntrinsicCondition a e:Proposition .
+x:reviewCall a d3:OptionRightReview ; d3:reviewArrangement x:callAgreement ;
+    d3:reviewRight x:callRight ; d3:reviewObligation x:writerDuty .
+
+# A contingent barrier-like exercise right; contractual eligibility is separate
+# from favourable payoff. The recorded proposition is not asserted as true.
+x:barrierInstrument a e:DerivativeInstrument ; e:instrumentAgreement x:barrierAgreement .
+x:barrierAgreement a e:OptionArrangement ; e:agreementClaim x:barrierRight ; e:agreementObligation x:barrierDuty .
+x:barrierRight a e:ElectiveContractualRight ; e:correspondingObligation x:barrierDuty ;
+    e:exerciseEligibilityCondition x:barrierReached ; e:exercisePermittedContext x:barrierWindow .
+x:barrierDuty a e:EconomicObligation .
+x:barrierReached a e:Proposition .
+x:barrierWindow a e:Context .
+x:reviewBarrier a d3:OptionRightReview ; d3:reviewArrangement x:barrierAgreement ;
+    d3:reviewRight x:barrierRight ; d3:reviewObligation x:barrierDuty .
+
+# Unseen, non-financial case: an elective ecological restoration concession.
+x:wetlandAgreement a e:OptionArrangement ; e:agreementClaim x:wetlandElection ;
+    e:agreementObligation x:wetlandRestorationDuty .
+x:wetlandElection a e:ElectiveContractualRight ; e:correspondingObligation x:wetlandRestorationDuty ;
+    e:exerciseEligibilityCondition x:riverLevelTrigger ; e:exercisePermittedContext x:season .
+x:wetlandRestorationDuty a e:EconomicObligation .
+x:riverLevelTrigger a e:Proposition .
+x:season a e:Context .
+x:reviewWetland a d3:OptionRightReview ; d3:reviewArrangement x:wetlandAgreement ;
+    d3:reviewRight x:wetlandElection ; d3:reviewObligation x:wetlandRestorationDuty .

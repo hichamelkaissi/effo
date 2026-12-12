@@ -1,0 +1,46 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+    rdfs:comment "D3 optional option-right semantics: reusable election rights and contractual qualification. The distinction between entitlement, eligibility, election and performance is maintained. Neither valuation nor exercise is entailed by a stated condition or payoff."@en .
+
+# An election right is not necessarily financial, profitable or exercised.
+e:ElectiveContractualRight a owl:Class ;
+    rdfs:subClassOf e:DirectedClaim ;
+    rdfs:label "Elective contractual right"@en ;
+    rdfs:comment "Directed entitlement whose holder may elect whether to invoke a specified contractual performance within an applicable context, without the election itself being asserted."@en .
+
+# An option arrangement is an agreement, not the right, instrument, or execution.
+e:OptionArrangement a owl:Class ;
+    rdfs:subClassOf e:EconomicAgreement ;
+    rdfs:label "Option arrangement"@en ;
+    rdfs:comment "Agreement explicitly identified as providing an elective contractual entitlement. This is not an exhaustive taxonomy of options and does not imply any exercise."@en .
+
+# These qualifiers are optional: silence is not a failed condition.
+e:exerciseEligibilityCondition a owl:ObjectProperty ;
+    rdfs:domain e:ElectiveContractualRight ;
+    rdfs:range e:Proposition ;
+    rdfs:label "exercise eligibility condition"@en ;
+    rdfs:comment "Proposition specifying a contractual eligibility condition, distinct from an observed market price, optimality criterion, or evidence that the condition actually holds."@en .
+
+e:exercisePermittedContext a owl:ObjectProperty ;
+    rdfs:domain e:ElectiveContractualRight ;
+    rdfs:range e:Context ;
+    rdfs:label "exercise permitted context"@en ;
+    rdfs:comment "Temporal or other context restricting an election under the agreement. Does not assert that election or subsequent performance occurred."@en .
+
+e:exerciseSpecification a owl:ObjectProperty ;
+    rdfs:domain e:ElectiveContractualRight ;
+    rdfs:range e:InformationContent ;
+    rdfs:label "exercise specification"@en ;
+    rdfs:comment "Contents specifying how a holder may elect performance, separate from the right and from an exercise action."@en .
+
+# Reuse e:agreementClaim, e:agreementObligation, e:correspondingObligation,
+# e:rightHolder, e:rightTerms and e:obligationTerms for party and duty links.
+# Reuse e:cashFlowCondition and e:payoffCondition for contingent payoffs;
+# neither is an assertion that an eligibility proposition is true.
+# No global hasValue, cardinality, disjointness or mandatory exercise axioms.
