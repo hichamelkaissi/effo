@@ -24,13 +24,17 @@ SELECT $this WHERE {
       sh:message "A reviewed intermediary or funding/deployment position must be linked to the reviewed arrangement." ;
       sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX p: <urn:effo:banking-b2:review:>
-SELECT $this WHERE {
-  $this p:arrangement ?arr ; ?reviewLink ?value .
-  VALUES (?reviewLink ?ontologyLink) {
-    (p:intermediary e:intermediationIntermediary)
-    (p:fundingPosition e:intermediationFundingPosition)
-    (p:deploymentPosition e:intermediationDeploymentPosition)
+SELECT DISTINCT $this WHERE {
+  $this p:arrangement ?arr .
+  {
+    $this p:intermediary ?value .
+    FILTER NOT EXISTS { ?arr e:intermediationIntermediary ?value }
+  } UNION {
+    $this p:fundingPosition ?value .
+    FILTER NOT EXISTS { ?arr e:intermediationFundingPosition ?value }
+  } UNION {
+    $this p:deploymentPosition ?value .
+    FILTER NOT EXISTS { ?arr e:intermediationDeploymentPosition ?value }
   }
-  FILTER NOT EXISTS { ?arr ?ontologyLink ?value }
 }"""
     ] .

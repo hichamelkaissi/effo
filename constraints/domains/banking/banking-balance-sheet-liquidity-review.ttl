@@ -32,15 +32,16 @@ SELECT $this WHERE {
       sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX p: <urn:effo:banking-b3:review:>
 SELECT DISTINCT $this WHERE {
-  $this p:composition ?view ; p:scenario ?sc ; ?field ?value .
-  VALUES (?field ?owner ?relation) {
-    (p:position p:composition e:positionCompositionPosition)
-    (p:measurement p:composition e:positionCompositionMeasurement)
-    (p:flow p:scenario e:liquidityScenarioFlow)
-  }
-  FILTER NOT EXISTS {
-    $this ?owner ?subject .
-    ?subject ?relation ?value .
+  $this p:composition ?view ; p:scenario ?sc .
+  {
+    $this p:position ?value .
+    FILTER NOT EXISTS { ?view e:positionCompositionPosition ?value }
+  } UNION {
+    $this p:measurement ?value .
+    FILTER NOT EXISTS { ?view e:positionCompositionMeasurement ?value }
+  } UNION {
+    $this p:flow ?value .
+    FILTER NOT EXISTS { ?sc e:liquidityScenarioFlow ?value }
   }
 }"""
     ] .

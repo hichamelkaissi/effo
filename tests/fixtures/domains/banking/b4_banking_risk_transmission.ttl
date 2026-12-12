@@ -1,0 +1,49 @@
+# B4 synthetic KG supplement to B1-B3. An attributed theory, not real contagion.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix b3: <urn:effo:banking:b3:bank:> .
+@prefix b4: <urn:effo:banking:b4:bank:> .
+@prefix p: <urn:effo:banking-b4:review:> .
+
+# One model-specific, sourced proposal of a possible transmission route.
+b4:transmission a e:RiskTransmissionSpecification ;
+    e:riskTransmissionFrom b1:mutual ;
+    e:riskTransmissionTo b1:enterprise ;
+    e:riskTransmissionScenario b3:scenario ;
+    e:riskTransmissionHypothesis b4:networkHypothesis ;
+    e:riskTransmissionExposure b1:liquidityExposure ;
+    e:riskTransmissionAssessment b4:vulnerability ;
+    e:riskTransmissionCondition b1:withdrawalDemand ;
+    e:riskTransmissionContext b1:operatingContext ;
+    e:riskTransmissionSource b1:researchReport ;
+    e:riskTransmissionModel b2:balanceSheetModel .
+
+# Reuses, but does not import or redefine, the specialised financial network vocabulary.
+b4:networkHypothesis a e:FinancialNetworkStressTransmissionHypothesis ;
+    e:fnStressFrom b1:mutual ;
+    e:fnStressTo b1:enterprise ;
+    e:fnStressModel b2:balanceSheetModel ;
+    e:fnStressSource b1:researchReport ;
+    e:fnStressChannel "funding-condition hypothesis" .
+
+b4:vulnerability a e:VulnerabilityAssessment ;
+    e:vulnerabilityTarget b1:depositLiability ;
+    e:vulnerabilityMethod b1:riskMethod ;
+    e:vulnerabilityConclusion b1:riskClaim .
+
+b4:inspection a p:ReadyForRiskTransmissionReview ;
+    p:transmission b4:transmission ;
+    p:origin b1:mutual ; p:recipient b1:enterprise ;
+    p:scenario b3:scenario ; p:hypothesis b4:networkHypothesis ;
+    p:exposure b1:liquidityExposure ; p:assessment b4:vulnerability ;
+    p:condition b1:withdrawalDemand ; p:model b2:balanceSheetModel ;
+    p:context b1:operatingContext ; p:source b1:researchReport .
+
+# Separate, incomplete opposing account: coexistence is not contradiction in OWL.
+b4:alternative a e:RiskTransmissionSpecification ;
+    e:riskTransmissionFrom b1:enterprise ;
+    e:riskTransmissionTo b1:mutual ;
+    e:riskTransmissionCondition b1:alternativeRiskClaim ;
+    e:riskTransmissionContext b1:futureContext ;
+    e:riskTransmissionSource b1:alternativeReport .

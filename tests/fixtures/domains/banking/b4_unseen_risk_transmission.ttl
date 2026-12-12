@@ -1,0 +1,44 @@
+# B4 synthetic water-cooperative KG: reuse a conditional pathway outside banking.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u2: <urn:effo:banking:b2:unseen:> .
+@prefix u3: <urn:effo:banking:b3:unseen:> .
+@prefix u4: <urn:effo:banking:b4:unseen:> .
+@prefix p: <urn:effo:banking-b4:review:> .
+
+u4:transmission a e:RiskTransmissionSpecification ;
+    e:riskTransmissionFrom u1:waterTrust ;
+    e:riskTransmissionTo u1:fieldLab ;
+    e:riskTransmissionScenario u3:scenario ;
+    e:riskTransmissionCondition u1:preliminaryClaim ;
+    e:riskTransmissionAssessment u1:targetAssessment ;
+    e:riskTransmissionModel u1:scientificModel ;
+    e:riskTransmissionContext u1:drySeason ;
+    e:riskTransmissionSource u1:studySource .
+
+u4:inspection a p:ReadyForRiskTransmissionReview ;
+    p:transmission u4:transmission ;
+    p:origin u1:waterTrust ; p:recipient u1:fieldLab ;
+    p:scenario u3:scenario ; p:assessment u1:targetAssessment ;
+    p:condition u1:preliminaryClaim ; p:model u1:scientificModel ;
+    p:context u1:drySeason ; p:source u1:studySource .
+
+# Model participant may not correspond to any real actor. No deposit, transfer
+# event, observed loss or special banking type is required to describe this.
+u4:unreviewedAlternative a e:RiskTransmissionSpecification ;
+    e:riskTransmissionFrom u2:agentRepresentation ;
+    e:riskTransmissionTo u1:fieldLab ;
+    e:riskTransmissionCondition u1:targetClaim ;
+    e:riskTransmissionContext u1:changedSeason .
+
+# A separate non-financial ecological pathway needs no banking or instrument
+# classes at all. Its mechanism vocabulary is open to an external KG.
+u4:ecologicalPath a e:RiskTransmissionSpecification ;
+    e:riskTransmissionFrom u4:upstreamWetland ;
+    e:riskTransmissionTo u4:downstreamWetland ;
+    e:riskTransmissionScenario u4:ecologicalScenario ;
+    e:riskTransmissionCondition u4:hydrologicalChange ;
+    e:riskTransmissionContext u1:drySeason .
+u4:ecologicalScenario a e:InformationContent ;
+    u4:proposedEcologicalMechanism u4:flowConnectivity .
+u4:hydrologicalChange a e:Proposition .

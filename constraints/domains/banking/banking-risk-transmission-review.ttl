@@ -1,0 +1,73 @@
+# Opt-in documentary linkage review; NOT global OWL restrictions or proof of causality.
+# Only nodes explicitly typed p:ReadyForRiskTransmissionReview activate this shape.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:banking-b4:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:RiskTransmissionInspectionShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForRiskTransmissionReview ;
+    sh:property [ sh:path p:transmission ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:RiskTransmissionSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:Context ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "Reviewed transmission must name the selected source version and context." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b4:review:>
+SELECT $this WHERE {
+  $this p:transmission ?spec ; p:context ?ctx ; p:source ?src .
+  FILTER NOT EXISTS {
+    ?spec e:riskTransmissionContext ?ctx ; e:riskTransmissionSource ?src .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Each optionally selected participant, scenario, hypothesis, assessment or proposition must be linked to this specific transmission description." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b4:review:>
+SELECT DISTINCT $this WHERE {
+  $this p:transmission ?spec .
+  {
+    $this p:origin ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionFrom ?named }
+  } UNION {
+    $this p:recipient ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionTo ?named }
+  } UNION {
+    $this p:scenario ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionScenario ?named }
+  } UNION {
+    $this p:hypothesis ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionHypothesis ?named }
+  } UNION {
+    $this p:exposure ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionExposure ?named }
+  } UNION {
+    $this p:assessment ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionAssessment ?named }
+  } UNION {
+    $this p:condition ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionCondition ?named }
+  } UNION {
+    $this p:model ?named .
+    FILTER NOT EXISTS { ?spec e:riskTransmissionModel ?named }
+  }
+}"""
+    ] ;
+    # Optional *network-path* coherence, only when reviewer names an actual
+    # financial-network hypothesis and its source/recipient. Does not create
+    # an import requirement or constrain a generic non-network hypothesis.
+    sh:sparql [
+        sh:message "A specifically reviewed financial-network hypothesis must agree with the selected origin and recipient and carry the reviewed source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b4:review:>
+SELECT $this WHERE {
+  $this p:hypothesis ?hyp ; p:origin ?from ; p:recipient ?to ; p:source ?src .
+  ?hyp a e:FinancialNetworkStressTransmissionHypothesis .
+  FILTER NOT EXISTS {
+    ?hyp e:fnStressFrom ?from ; e:fnStressTo ?to ; e:fnStressSource ?src .
+  }
+}"""
+    ] .
