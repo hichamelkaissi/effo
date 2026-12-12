@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/extensions/scoped-conditional-inference>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/context> ;
+    rdfs:label "EFFO optional context-qualified conditional inference vocabulary"@en ;
+    rdfs:comment "Domain-neutral, opt-in descriptions of conditional rules, explicit adopted premises and model-qualified results. OWL declarations do not apply or endorse rules. Results belong to a specified model application and do not entail real-world truth, knowledge, price, payment or event occurrence. No universal deductive, epistemic, probability or pricing mechanism is imposed."@en .
+
+e:ScopedInferenceRule a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Scoped inference rule"@en ;
+    rdfs:comment "Finite explicitly recorded conditional relationship under an identified model and context. Not an automatically true world-level implication or evidence that any premise holds."@en .
+
+e:rulePremise a owl:ObjectProperty ;
+    rdfs:domain e:ScopedInferenceRule ; rdfs:range e:Proposition ;
+    rdfs:label "Conditional premise"@en ;
+    rdfs:comment "One premise explicitly required by a nominated rule application; not a globally true proposition. A rule may require any finite number of identified premises."@en .
+e:ruleConclusion a owl:ObjectProperty ;
+    rdfs:domain e:ScopedInferenceRule ; rdfs:range e:Proposition ;
+    rdfs:label "Conditional conclusion"@en ;
+    rdfs:comment "Proposed consequence in the stated model, not an empirical or normative conclusion outside it."@en .
+e:ruleSpecification a owl:ObjectProperty ;
+    rdfs:domain e:ScopedInferenceRule ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Rule specification"@en ;
+    rdfs:comment "Mathematical, scientific or other model in which this rule is interpreted."@en .
+e:ruleContext a owl:ObjectProperty ;
+    rdfs:domain e:ScopedInferenceRule ; rdfs:range e:Context ;
+    rdfs:label "Rule context"@en ;
+    rdfs:comment "Explicit context of applicability; no universal transfer between settings is inferred."@en .
+e:applicationRule a owl:ObjectProperty ;
+    rdfs:domain e:ModelApplication ; rdfs:range e:ScopedInferenceRule ;
+    rdfs:label "Applied conditional rule"@en ;
+    rdfs:comment "Rule nominated for an identified model application; does not by itself derive anything."@en .
+e:applicationPremise a owl:ObjectProperty ;
+    rdfs:domain e:ModelApplication ; rdfs:range e:Proposition ;
+    rdfs:label "Explicit adopted premise"@en ;
+    rdfs:comment "Premise temporarily accepted for this application, as an assumption or model input; never automatically elevated to empirical truth or knowledge."@en .
+e:applicationContext a owl:ObjectProperty ;
+    rdfs:domain e:ModelApplication ; rdfs:range e:Context ;
+    rdfs:label "Application context"@en ;
+    rdfs:comment "Scope in which the model application is evaluated, distinct from a report's publication context."@en .
+e:resultApplication a owl:ObjectProperty ;
+    rdfs:domain e:ScientificResult ; rdfs:range e:ModelApplication ;
+    rdfs:label "Result application"@en ;
+    rdfs:comment "Model application generating this qualified result; not a world-level assertion or an unconditional entailment."@en .
+e:modelProbabilitySpace a owl:ObjectProperty ;
+    rdfs:domain e:ModelSpecification ; rdfs:range e:ProbabilitySpace ;
+    rdfs:label "Model probability space"@en ;
+    rdfs:comment "Explicit probability space used in a model specification, if any. The interpretation (pricing, physical, subjective or otherwise) must be separately attributed and may vary; no risk-neutral, empirical or unique-price status is implied."@en .

@@ -1,0 +1,58 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix d: <urn:effo:reference-enhancement:dynamic:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Entirely fictional exchange/trade scenario. A future margin instruction is
+# not a realised payment, and a payment does not establish final discharge.
+d:futures a e:FuturesArrangement ; e:arrangementPerformancePlan d:marginPlan ;
+    e:commitmentSettlementSpecification d:clearing .
+d:marginPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent d:marginDayOne, d:marginDayTwo .
+d:marginDayOne a e:ScheduledCashFlow ; e:cashFlowDue d:dayOne ;
+    e:cashFlowPayer d:partyA ; e:cashFlowPayee d:partyB ;
+    e:cashFlowAmount d:marginAmountOne ; e:cashFlowRelatedPayment d:paidDayOne .
+d:marginDayTwo a e:ScheduledCashFlow ; e:cashFlowDue d:dayTwo ;
+    e:cashFlowPayer d:partyB ; e:cashFlowPayee d:partyA ;
+    e:cashFlowAmount d:marginAmountTwo .
+d:dayOne a e:TemporalContext .
+d:dayTwo a e:TemporalContext .
+d:marginAmountOne a e:QuantityValue ; e:quantityNumber "25"^^xsd:decimal .
+d:marginAmountTwo a e:QuantityValue ; e:quantityNumber "15"^^xsd:decimal .
+d:partyA a e:EconomicAgent .
+d:partyB a e:EconomicAgent .
+d:plannedPaymentTwo a e:InformationContent .
+d:clearing a e:ClearingSettlementSpecification ;
+    e:clearingInstruction d:plannedPaymentTwo ;
+    e:clearingPayment d:paidDayOne ;
+    e:clearingObligation d:marginObligation .
+d:marginObligation a e:EconomicObligation .
+d:paidDayOne a e:PaymentActivity ; e:paymentFrom d:partyA ;
+    e:paymentTo d:partyB ; e:paymentAmount d:marginAmountOne .
+
+# Swap streams are distinct from a *description* of potential netting.
+d:swap a e:SwapArrangement ; e:arrangementPerformancePlan d:swapPlan .
+d:swapPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent d:legA1, d:legB1, d:legA2, d:legB2 .
+d:legA1 a e:ScheduledCashFlow ; e:cashFlowPayer d:partyA ; e:cashFlowPayee d:partyB .
+d:legB1 a e:ScheduledCashFlow ; e:cashFlowPayer d:partyB ; e:cashFlowPayee d:partyA .
+d:legA2 a e:ScheduledCashFlow ; e:cashFlowPayer d:partyA ; e:cashFlowPayee d:partyB .
+d:legB2 a e:ScheduledCashFlow ; e:cashFlowPayer d:partyB ; e:cashFlowPayee d:partyA .
+d:swapClearing a e:ClearingSettlementSpecification ; e:clearingNettingRecord d:possibleNetting .
+d:possibleNetting a e:InformationContent .
+
+# Elective right and a chosen alternative are not an exercise occurrence.
+d:option a e:OptionArrangement ; e:agreementClaim d:exerciseRight .
+d:exerciseRight a e:ElectiveContractualRight ;
+    e:exerciseEligibilityCondition d:eligibilityClaim ; e:exerciseSpecification d:exerciseTerms .
+d:eligibilityClaim a e:Proposition .
+d:exerciseTerms a e:InformationContent .
+d:observedDecision a e:ObservedChoiceRecord .
+
+# Managerial real option: a decision alternative, NOT a contractual option.
+d:investmentChoice a e:DecisionSituation ; e:decisionAlternative d:investNow, d:deferProject .
+d:investNow a e:DecisionAlternative .
+d:deferProject a e:DecisionAlternative .
+d:decisionModel a e:ModelSpecification .
+d:deferValuation a e:ValuationRecord ; e:valuationSpecification d:decisionModel ;
+    e:valueSubject d:deferProject ; e:valueContext d:decisionContext .
+d:decisionContext a e:Context .

@@ -399,12 +399,28 @@ def test_ap5_java_repair_preserves_archival_label_and_independent_tests():
 
 
 def test_ap5_python_repair_retains_independent_closure_and_scope():
-    contents=(ROOT/HISTORICAL).read_text(encoding='utf-8')
-    assert 'assert (expected_old_roots - {PAYOFF, PRICING, INTERTEMPORAL}) <= heads' in contents
-    assert 'assert edges[INTERTEMPORAL] ==' in contents
-    assert 'assert len(intertemporal) == 6' in contents
-    assert 'assert intertemporal == closure(' in contents
-    assert 'assert (expected_old_roots - {PAYOFF, PRICING}) <= heads' not in contents
+    """Check actual module dependency semantics, never a frozen source-code line.
+
+    Independent importability is a property of a module's import closure;
+    it does not require the module to remain a head of the global import graph.
+    The standalone six-document closures are also tested by the historical
+    specialised-reasoning suite.
+    """
+    base = URIRef('https://w3id.org/effo/ontology/effo')
+    ap5 = URIRef('https://w3id.org/effo/ontology/domains/asset-pricing-intertemporal')
+    e4 = URIRef('https://w3id.org/effo/ontology/domains/statistical-inference')
+    d5 = URIRef('https://w3id.org/effo/ontology/domains/derivatives/valuation-model-comparison')
+    def imports(path, iri):
+        graph = load(Path(path))
+        assert (iri, RDF.type, OWL.Ontology) in graph
+        return set(graph.objects(iri, OWL.imports))
+
+    # AP5 and E4 retain independent, foundation-only direct imports.
+    assert imports('ontology/domains/asset-pricing/asset-pricing-intertemporal.ttl', ap5) == {base}
+    assert imports('ontology/domains/statistics/statistical-inference.ttl', e4) == {base}
+    # E4 is also a legitimate dependency of D5, not necessarily a graph head.
+    assert e4 in imports('ontology/domains/derivatives/valuation-model-comparison.ttl', d5)
+    assert ap5 != e4
 
 
 def test_regression_exposes_model_and_reality_as_distinct_graphs(finance,unseen):

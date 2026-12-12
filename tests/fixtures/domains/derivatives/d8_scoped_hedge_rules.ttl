@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:reference-enhancement:hedge:> .
+@prefix r: <urn:effo:reference-enhancement:review:> .
+
+# Synthetic conditional research, not claims about observed financial markets.
+h:model a e:ModelSpecification .
+h:alternateModel a e:ModelSpecification .
+h:scenario a e:Context .
+h:otherScenario a e:Context .
+h:matchedHedge a e:Proposition .
+h:fundingAvailable a e:Proposition .
+h:marginFeasible a e:Proposition .
+h:hedgeFeasible a e:Proposition .
+h:conditionalRisk a e:Proposition .
+h:unwarrantedOutcome a e:Proposition .
+
+h:assumptionOne a e:ScientificRoleAssignment ; e:roleContent h:matchedHedge ;
+    e:roleContext h:model ; e:scientificRole e:AssumptionRole .
+h:assumptionTwo a e:ScientificRoleAssignment ; e:roleContent h:fundingAvailable ;
+    e:roleContext h:model ; e:scientificRole e:AssumptionRole .
+
+h:ruleFunding a e:ScopedInferenceRule ;
+    e:rulePremise h:matchedHedge, h:fundingAvailable ;
+    e:ruleConclusion h:marginFeasible ; e:ruleSpecification h:model ;
+    e:ruleContext h:scenario .
+h:ruleHedge a e:ScopedInferenceRule ;
+    e:rulePremise h:marginFeasible ;
+    e:ruleConclusion h:hedgeFeasible ; e:ruleSpecification h:model ;
+    e:ruleContext h:scenario .
+h:ruleRisk a e:ScopedInferenceRule ;
+    e:rulePremise h:hedgeFeasible ;
+    e:ruleConclusion h:conditionalRisk ; e:ruleSpecification h:model ;
+    e:ruleContext h:scenario .
+h:wrongModelRule a e:ScopedInferenceRule ;
+    e:rulePremise h:matchedHedge ; e:ruleConclusion h:unwarrantedOutcome ;
+    e:ruleSpecification h:alternateModel ; e:ruleContext h:scenario .
+
+h:application a e:ModelApplication, r:ReviewedRuleApplication ;
+    e:usesSpecification h:model ; e:applicationContext h:scenario ;
+    e:applicationPremise h:matchedHedge, h:fundingAvailable ;
+    e:applicationRule h:ruleFunding, h:ruleHedge, h:ruleRisk .
+h:wrongApplication a e:ModelApplication ;
+    e:usesSpecification h:model ; e:applicationContext h:scenario ;
+    e:applicationPremise h:matchedHedge ; e:applicationRule h:wrongModelRule .
+
+# A challenged assumption does not erase a conditional consequence or
+# establish that its premises are empirically true.
+h:paper a e:SourceVersion .
+h:alternativePaper a e:SourceVersion .
+h:studyEvidence a e:EvidenceItem ; e:evidenceSource h:paper .
+h:contestedEvidence a e:EvidenceItem ; e:evidenceSource h:alternativePaper .
+h:assessment a e:EvidenceAssessment ; e:assessmentTarget h:fundingAvailable ;
+    e:hasEvidence h:studyEvidence .
+h:challenger a e:DefeaterAssessment ; e:defeaterTargetAssessment h:assessment ;
+    e:hasEvidence h:contestedEvidence .

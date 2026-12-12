@@ -1,0 +1,79 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix p: <urn:effo:reference-enhancement:pricing:> .
+@prefix r: <urn:effo:reference-enhancement:review:> .
+
+# Three-state synthetic one-period example inspired by Ross, ch. 9, sec. 9.1:
+# S0=100, ST=(50,100,200), strike K=150, r=0; complete pricing NOT assumed.
+# Distinct equivalent martingale measures give prices 10 and 5 for the call.
+p:down a e:MathematicalObject .
+p:flat a e:MathematicalObject .
+p:up a e:MathematicalObject .
+p:Q1 a e:FiniteProbabilitySpace ;
+    e:sampleOutcome p:down, p:flat, p:up ;
+    e:atomicMass p:q1Down, p:q1Flat, p:q1Up .
+p:q1Down a e:ProbabilityAtom ; e:massOutcome p:down ; e:massNumber "0.4"^^xsd:decimal .
+p:q1Flat a e:ProbabilityAtom ; e:massOutcome p:flat ; e:massNumber "0.4"^^xsd:decimal .
+p:q1Up a e:ProbabilityAtom ; e:massOutcome p:up ; e:massNumber "0.2"^^xsd:decimal .
+p:Q2 a e:FiniteProbabilitySpace ;
+    e:sampleOutcome p:down, p:flat, p:up ;
+    e:atomicMass p:q2Down, p:q2Flat, p:q2Up .
+p:q2Down a e:ProbabilityAtom ; e:massOutcome p:down ; e:massNumber "0.2"^^xsd:decimal .
+p:q2Flat a e:ProbabilityAtom ; e:massOutcome p:flat ; e:massNumber "0.7"^^xsd:decimal .
+p:q2Up a e:ProbabilityAtom ; e:massOutcome p:up ; e:massNumber "0.1"^^xsd:decimal .
+p:P a e:FiniteProbabilitySpace ;
+    e:sampleOutcome p:down, p:flat, p:up ;
+    e:atomicMass p:pDown, p:pFlat, p:pUp .
+p:pDown a e:ProbabilityAtom ; e:massOutcome p:down ; e:massNumber "0.15"^^xsd:decimal .
+p:pFlat a e:ProbabilityAtom ; e:massOutcome p:flat ; e:massNumber "0.20"^^xsd:decimal .
+p:pUp a e:ProbabilityAtom ; e:massOutcome p:up ; e:massNumber "0.65"^^xsd:decimal .
+
+p:pricingModelOne a e:ModelSpecification ; e:modelProbabilitySpace p:Q1 .
+p:pricingModelTwo a e:ModelSpecification ; e:modelProbabilitySpace p:Q2 .
+p:empiricalModel a e:ModelSpecification ; e:modelProbabilitySpace p:P .
+p:pricingAssumptionOne a e:Proposition .
+p:pricingAssumptionTwo a e:Proposition .
+p:empiricalAssumption a e:Proposition .
+p:roleOne a e:ScientificRoleAssignment ; e:roleContext p:pricingModelOne ;
+    e:roleContent p:pricingAssumptionOne ; e:scientificRole e:AssumptionRole .
+p:roleTwo a e:ScientificRoleAssignment ; e:roleContext p:pricingModelTwo ;
+    e:roleContent p:pricingAssumptionTwo ; e:scientificRole e:AssumptionRole .
+p:roleP a e:ScientificRoleAssignment ; e:roleContext p:empiricalModel ;
+    e:roleContent p:empiricalAssumption ; e:scientificRole e:AssumptionRole .
+
+p:callOption a e:FinancialInstrument .
+p:payoff a e:PayoffSpecification ; e:payoffSubject p:callOption .
+p:context a e:Context .
+p:basis a e:ValueBasis .
+p:valOne a e:ValuationRecord ; e:valueSubject p:callOption ;
+    e:valueContext p:context ; e:valueBasis p:basis ;
+    e:valuationSpecification p:pricingModelOne ; e:valuationPayoff p:payoff ;
+    e:monetaryValue p:valNumberOne .
+p:valTwo a e:ValuationRecord ; e:valueSubject p:callOption ;
+    e:valueContext p:context ; e:valueBasis p:basis ;
+    e:valuationSpecification p:pricingModelTwo ; e:valuationPayoff p:payoff ;
+    e:monetaryValue p:valNumberTwo .
+p:valNumberOne a e:QuantityValue ; e:quantityNumber "10"^^xsd:decimal .
+p:valNumberTwo a e:QuantityValue ; e:quantityNumber "5"^^xsd:decimal .
+p:comparison a e:ModelComparison ;
+    e:comparisonBaseline p:pricingModelOne ; e:comparisonTarget p:pricingModelTwo .
+p:measureReview a r:ProbabilityMeasureReview ;
+    r:pricingModel p:pricingModelOne ; r:empiricalModel p:empiricalModel ;
+    r:pricingSpace p:Q1 ; r:empiricalSpace p:P ;
+    r:pricingValuation p:valOne .
+
+# Dependent testimony: two reports refer to the SAME synthetic source dataset.
+p:sharedDataset a e:SourceVersion .
+p:paperOne a e:SourceVersion .
+p:paperTwo a e:SourceVersion .
+p:evidenceA a e:EvidenceItem ; e:evidenceSource p:sharedDataset .
+p:evidenceB a e:EvidenceItem ; e:evidenceSource p:sharedDataset .
+p:assessment a e:EvidenceAssessment ; e:assessmentTarget p:comparison ;
+    e:hasEvidence p:evidenceA, p:evidenceB .
+p:dependence a e:EvidenceDependenceRecord ;
+    e:evidenceDependenceMember p:evidenceA, p:evidenceB ;
+    e:dependenceBasis p:sharedDataset .
+p:evidenceReview a r:EvidenceDependenceReview ;
+    r:reviewAssessment p:assessment ; r:reviewDependence p:dependence ;
+    r:reviewEvidenceA p:evidenceA ; r:reviewEvidenceB p:evidenceB ;
+    r:reviewCommonSource p:sharedDataset .

@@ -1,0 +1,53 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:reference-enhancement:unseen:> .
+@prefix r: <urn:effo:reference-enhancement:review:> .
+
+# Newly authored synthetic cross-domain scenario (not a real paper). A research
+# institute models tidal gate activation in a coastal restoration programme.
+u:tidalCommitment a e:DeferredExchangeCommitment ;
+    e:commitmentReference u:tidalIndex ; e:arrangementPerformancePlan u:monitoringPlan .
+u:monitoringPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent u:inspectionPlan, u:waterSamplingPlan .
+u:inspectionPlan a e:InformationContent .
+u:waterSamplingPlan a e:InformationContent .
+u:optionalGateAccess a e:ElectiveContractualRight ;
+    e:exerciseEligibilityCondition u:safetyThreshold .
+u:safetyThreshold a e:Proposition .
+u:tidalIndex a e:Entity .
+
+u:physicalModel a e:ModelSpecification .
+u:policyModel a e:ModelSpecification .
+u:researchScope a e:Context .
+u:fieldSamplesAdequate a e:Proposition .
+u:gateReliabilityAssumed a e:Proposition .
+u:interventionFeasible a e:Proposition .
+u:inferredEcologicalEffect a e:Proposition .
+u:ruleFeasibility a e:ScopedInferenceRule ;
+    e:rulePremise u:fieldSamplesAdequate, u:gateReliabilityAssumed ;
+    e:ruleConclusion u:interventionFeasible ;
+    e:ruleSpecification u:physicalModel ; e:ruleContext u:researchScope .
+u:ruleEffect a e:ScopedInferenceRule ; e:rulePremise u:interventionFeasible ;
+    e:ruleConclusion u:inferredEcologicalEffect ;
+    e:ruleSpecification u:physicalModel ; e:ruleContext u:researchScope .
+u:trial a e:ModelApplication, r:ReviewedRuleApplication ;
+    e:usesSpecification u:physicalModel ; e:applicationContext u:researchScope ;
+    e:applicationPremise u:fieldSamplesAdequate, u:gateReliabilityAssumed ;
+    e:applicationRule u:ruleFeasibility, u:ruleEffect .
+
+u:paperVersionOne a e:SourceVersion .
+u:paperVersionTwo a e:SourceVersion .
+u:assertionOne a e:AssertionRecord ; e:assertsContent u:paperClaimOne ;
+    e:hasProvenance u:provenanceOne .
+u:assertionTwo a e:AssertionRecord ; e:assertsContent u:paperClaimTwo ;
+    e:hasProvenance u:provenanceTwo ; e:supersedes u:assertionOne .
+u:paperClaimOne a e:Proposition .
+u:paperClaimTwo a e:Proposition .
+u:provenanceOne a e:ProvenanceRecord ; e:sourceVersion u:paperVersionOne .
+u:provenanceTwo a e:ProvenanceRecord ; e:sourceVersion u:paperVersionTwo .
+u:independentMeasurement a e:SourceVersion .
+u:fieldEvidence a e:EvidenceItem ; e:evidenceSource u:independentMeasurement .
+u:scientificAssessment a e:EvidenceAssessment ;
+    e:assessmentTarget u:paperClaimTwo ; e:hasEvidence u:fieldEvidence .
+u:counterEvidence a e:EvidenceItem ; e:evidenceSource u:paperVersionTwo .
+u:defeater a e:DefeaterAssessment ;
+    e:defeaterTargetAssessment u:scientificAssessment ; e:hasEvidence u:counterEvidence .
