@@ -1,0 +1,99 @@
+# Synthetic FIM1 competency KG: illustrative instances, NOT new EFFO ontology vocabulary.
+# e: statements about the synthetic world are not empirical claims about any real market.
+# The x: namespace explicitly marks dataset-specific relations pending a reusable FIM2 audit.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix x: <urn:effo:fim1:local:> .
+
+f:issuer a e:Firm .
+f:subscriber a e:Organisation .
+f:subsequentInvestor a e:Household .
+f:dealer a e:Firm .
+f:primaryMarket a e:Market .
+f:secondaryMarket a e:Market .
+f:primaryContext a e:Context .
+f:secondaryContext a e:Context .
+f:primaryPeriod a e:TemporalContext .
+f:secondaryPeriod a e:TemporalContext .
+f:publishedScope a e:ApplicabilityContext .
+f:modelScope a e:ApplicabilityContext .
+
+# A bond instrument, the issuer's liability, and investors' assets are DIFFERENT entities.
+f:bond a e:BondInstrument ;
+  e:instrumentTerms f:bondTerms ; e:instrumentAgreement f:bondAgreement .
+f:bondTerms a e:InstrumentTerms .
+f:bondAgreement a e:EconomicAgreement ;
+  e:agreementParty f:issuer, f:subscriber ;
+  e:agreementClaim f:bondClaim ; e:agreementObligation f:issuerDebt .
+f:bondClaim a e:DirectedClaim ;
+  e:rightHolder f:subscriber ; e:claimCounterparty f:issuer ;
+  e:correspondingObligation f:issuerDebt .
+f:issuerDebt a e:FinancialDebtObligation ; e:obligor f:issuer .
+f:issuerBondLiability a e:FinancialLiabilityPosition ;
+  e:positionBearer f:issuer ; e:positionInstrument f:bond ;
+  e:positionObligation f:issuerDebt ; e:positionContext f:primaryContext .
+f:subscriberBondAsset a e:FinancialAssetPosition ;
+  e:positionBearer f:subscriber ; e:positionInstrument f:bond ;
+  e:positionClaim f:bondClaim ; e:positionContext f:primaryContext .
+f:laterBondAsset a e:FinancialAssetPosition ;
+  e:positionBearer f:subsequentInvestor ; e:positionInstrument f:bond ;
+  e:positionContext f:secondaryContext .
+
+# These are distinct synthetic transactions. x: relations are LOCAL KG vocabulary.
+# A secondary resale does not establish a second issuance or second issuer receipt.
+f:primaryTransaction a e:MarketTransaction ;
+  e:transactionMarket f:primaryMarket ;
+  e:activityParticipant f:issuer, f:subscriber ;
+  e:activityContext f:primaryContext ;
+  x:tradedInstrument f:bond ; x:marketPhase x:PrimaryIssuance .
+f:secondaryTransaction a e:MarketTransaction ;
+  e:transactionMarket f:secondaryMarket ;
+  e:activityParticipant f:subscriber, f:subsequentInvestor ;
+  e:activityContext f:secondaryContext ;
+  x:tradedInstrument f:bond ; x:marketPhase x:SecondaryExchange .
+# Inference probe: transactionMarket's domain can infer MarketTransaction without type assertion.
+f:implicitMarketTransaction e:transactionMarket f:secondaryMarket ;
+  e:activityContext f:secondaryContext .
+
+# Investment claims and plans are not executed trades. Quotes are information, not prices paid.
+f:proposedOrder a e:ActivityPlan ;
+  x:orderInstrument f:bond ; x:orderMarket f:secondaryMarket .
+f:dealerQuote a e:InformationContent ;
+  x:quoteInstrument f:bond ; x:quoteContext f:secondaryContext ;
+  x:quoteMarket f:secondaryMarket ; x:quoteSource f:dealerReport ;
+  x:quoteProposition f:reportedQuoteClaim .
+f:dealerModel a e:ModelSpecification .
+f:reportedQuoteClaim a e:Proposition ; e:hasApplicability f:publishedScope .
+f:modelValueClaim a e:Proposition ; e:hasApplicability f:modelScope .
+f:noArbitrageClaim a e:Proposition ; e:hasApplicability f:modelScope .
+f:secondaryMarket e:marketNoArbitrageAssessment f:noArbitrageClaim .
+
+# An equity instrument and a specific right are not identical to the firm itself.
+f:share a e:EquityInstrument ; e:instrumentTerms f:shareTerms .
+f:shareTerms a e:InstrumentTerms .
+f:sharePosition a e:FinancialAssetPosition ;
+  e:positionBearer f:subscriber ; e:positionInstrument f:share ;
+  e:positionContext f:primaryContext .
+f:shareholderRight a e:OwnershipRight ;
+  e:rightHolder f:subscriber ; e:rightContext f:primaryContext ;
+  x:rightConcernsInstrument f:share .
+
+# Provenance, evidence, theory, and reported observations remain distinct.
+f:dealerReport a e:SourceVersion .
+f:issuerReport a e:SourceVersion .
+f:pricingStudy a e:SourceVersion .
+f:dealerTrail a e:ProvenanceRecord ; e:sourceVersion f:dealerReport .
+f:studyTrail a e:ProvenanceRecord ; e:sourceVersion f:pricingStudy .
+f:quoteAssertion a e:AssertionRecord ;
+  e:assertsContent f:reportedQuoteClaim ; e:hasProvenance f:dealerTrail .
+f:valuationAssertion a e:AssertionRecord ;
+  e:assertsContent f:modelValueClaim ; e:hasProvenance f:studyTrail .
+f:dealerEvidence a e:EvidenceItem ; e:evidenceSource f:dealerReport .
+f:studyEvidence a e:EvidenceItem ; e:evidenceSource f:pricingStudy .
+f:pricingMethod a e:AssessmentMethod .
+f:quoteAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget f:reportedQuoteClaim ; e:hasEvidence f:dealerEvidence ;
+  e:assessmentMethod f:pricingMethod ; e:assessmentConclusion e:Inconclusive .
+f:valuationAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget f:modelValueClaim ; e:hasEvidence f:studyEvidence ;
+  e:assessmentMethod f:pricingMethod ; e:assessmentConclusion e:Inconclusive .

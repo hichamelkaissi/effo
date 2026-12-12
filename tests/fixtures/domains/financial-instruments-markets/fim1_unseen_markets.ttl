@@ -1,0 +1,53 @@
+# FIM1 unfamiliar-domain transfer: an emerging cooperative certificate and ecology.
+# Neither market rules nor external instrument kinds require a new canonical OWL class.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fim1:unseen:> .
+@prefix x: <urn:effo:fim1:local:> .
+
+u:riverTrust a e:Organisation .
+u:communityAssociation a e:Organisation .
+u:wetland a e:Entity .
+u:cooperativeMarket a e:Market .
+u:seasonalContext a e:Context .
+u:futureContext a e:Context .
+u:seasonalInquiry a e:ApplicabilityContext .
+u:futureInquiry a e:ApplicabilityContext .
+
+# Deliberately no debt, equity or derivative subtype imposed on the new instrument.
+u:communityCertificate a e:FinancialInstrument ;
+  e:instrumentTerms u:certificateTerms ; x:communityDesignation u:trialProtocol .
+u:certificateTerms a e:InstrumentTerms .
+u:holding a e:FinancialPosition ;
+  e:positionBearer u:riverTrust ; e:positionInstrument u:communityCertificate ;
+  e:positionContext u:seasonalContext .
+u:exchange a e:MarketTransaction ;
+  e:transactionMarket u:cooperativeMarket ;
+  e:activityParticipant u:riverTrust, u:communityAssociation ;
+  e:activityContext u:seasonalContext ;
+  x:tradedInstrument u:communityCertificate .
+u:implicitExchange e:transactionMarket u:cooperativeMarket .
+u:proposedFutureTrade a e:ActivityPlan ;
+  x:orderInstrument u:communityCertificate ; x:orderMarket u:cooperativeMarket .
+
+# External scientific/market concepts are admissible without TBox modification.
+u:ecologicalObservation a e:InformationContent ;
+  x:observedSubject u:wetland ; x:unseenMeasurementConvention u:externalFieldMethod .
+u:hypotheticalPricingModel a e:ModelSpecification .
+u:favourableClaim a e:Proposition ; e:hasApplicability u:seasonalInquiry .
+u:competingClaim a e:Proposition ; e:hasApplicability u:futureInquiry .
+u:reportOne a e:SourceVersion .
+u:reportTwo a e:SourceVersion .
+u:traceOne a e:ProvenanceRecord ; e:sourceVersion u:reportOne .
+u:traceTwo a e:ProvenanceRecord ; e:sourceVersion u:reportTwo .
+u:firstArgument a e:AssertionRecord ;
+  e:assertsContent u:favourableClaim ; e:hasProvenance u:traceOne .
+u:secondArgument a e:AssertionRecord ;
+  e:assertsContent u:competingClaim ; e:hasProvenance u:traceTwo .
+u:evidenceOne a e:EvidenceItem ; e:evidenceSource u:reportOne .
+u:evidenceTwo a e:EvidenceItem ; e:evidenceSource u:reportTwo .
+u:reviewMethod a e:AssessmentMethod .
+u:claimReview a e:EvidenceAssessment ;
+  e:assessmentTarget u:favourableClaim ; e:hasEvidence u:evidenceOne ;
+  e:assessmentMethod u:reviewMethod ; e:assessmentConclusion e:Inconclusive .
+# A separate incomplete future record should not invalidate this KG.
+u:unreviewedFutureInstrument a e:FinancialInstrument ; x:novelArrangement u:unknownCustom .
