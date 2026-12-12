@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+# Opt-in review, not a closed-world data gate. A warning requests examination.
+e:ML5CrossDomainEvaluationReview a sh:NodeShape ; sh:severity sh:Warning ;
+ sh:targetClass e:StatisticalEvaluation ;
+ sh:property [ sh:path e:assessmentTarget ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:statEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "A reported supportive evaluation uses a dataset and evidence from an explicitly shared source. Review independence; shared provenance is not proof of invalidity." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?source WHERE {
+      $this e:assessmentConclusion e:Supports ; e:statEvaluationDataset ?data ; e:hasEvidence ?evidence .
+      ?data e:statDatasetSource ?source . ?evidence e:evidenceSource ?source .
+    }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "A supportive evaluation is tied to a dataset known to derive from designated training data. Review independence and methodology, not an automatic leakage verdict." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?assessmentData ?trainingData WHERE {
+      $this e:assessmentConclusion e:Supports ; e:statEvaluationDataset ?assessmentData .
+      ?plan e:validationEvaluation $this ; e:validationTrainingData ?trainingData .
+      ?assessmentData e:statDatasetDerivedFrom+ ?trainingData .
+    }""" ] .
+e:ML5CrossDomainPlanReview a sh:NodeShape ; sh:severity sh:Warning ;
+ sh:targetClass e:LearningValidationPlan ;
+ sh:property [ sh:path e:validationTask ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:validationTrainingData ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:validationAssessmentData ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "Planned training and assessment datasets share an explicitly attributed source; examine the split, temporal scope and origin before interpreting performance." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?source WHERE {
+      $this e:validationTrainingData/e:statDatasetSource ?source ;
+            e:validationAssessmentData/e:statDatasetSource ?source .
+    }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "A validation design explicitly reuses training data as an assessment dataset. This may be legitimate resubstitution, not proof of out-of-sample generalisation." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?same WHERE {
+      $this e:validationTrainingData ?same ; e:validationAssessmentData ?same .
+    }""" ] .
