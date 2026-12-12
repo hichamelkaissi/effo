@@ -1,0 +1,57 @@
+# Synthetic unfamiliar markets, newly named mechanisms and cross-domain allocation.
+# No automatic claim of financial status, realised exchange, legal effect or efficacy.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fim1:unseen:> .
+@prefix w: <urn:effo:fim3:unseen:> .
+@prefix x: <urn:effo:fim5:unseen:> .
+@prefix r: <urn:effo:fim5:review:> .
+
+x:cooperativePriceAccount a e:PricingMechanismRecord ;
+  e:pricingMarket u:cooperativeMarket ;
+  e:pricingSubject u:communityCertificate ;
+  e:pricingTradingAccount w:communityCertificateTrading ;
+  e:pricingInformation x:communityInformation ;
+  e:pricingMeasurement x:communityValueMeasurement ;
+  e:pricingTransaction u:exchange ;
+  e:pricingSource u:reportOne ;
+  e:pricingRepresentation w:proposedExchangeTerms ;
+  e:pricingAssessment u:claimReview ;
+  e:mechanismContext u:seasonalContext ;
+  e:mechanismClaim u:favourableClaim ;
+  e:mechanismSpecification u:hypotheticalPricingModel ;
+  e:mechanismEvidence u:evidenceOne ;
+  e:competingMechanism x:wetlandAllocationMechanism .
+x:communityInformation a e:InformationContent .
+x:communityValueMeasurement a e:EconomicMeasurementRecord ;
+  e:measurementSubject u:communityCertificate ;
+  e:measurementContext u:seasonalContext ;
+  e:measurementBasis x:communityReportingBasis ;
+  e:measurementTime x:communityObservationWindow .
+x:communityReportingBasis a e:MeasurementBasis .
+x:communityObservationWindow a e:TemporalContext .
+
+# Independent prospective ecological/resource-pricing proposal: NO executed trade.
+x:wetlandAllocationMechanism a e:PricingMechanismRecord ;
+  e:pricingMarket w:fieldExchangeMarket ;
+  e:pricingSubject w:fieldAccess ;
+  e:pricingTradingAccount w:fieldAccessTrading ;
+  e:pricingInformation u:ecologicalObservation ;
+  e:pricingSource u:reportTwo ;
+  e:pricingRepresentation w:fieldQuote ;
+  e:mechanismContext u:futureContext ;
+  e:mechanismClaim u:competingClaim ;
+  e:mechanismSpecification w:fieldModel ;
+  e:mechanismEvidence u:evidenceTwo ;
+  e:competingMechanism x:cooperativePriceAccount .
+
+# A newly encountered kind of resource and source: an open-world typing probe.
+x:unfamiliarPriceIdea e:pricingSubject x:novelHabitatCredit ;
+  e:pricingSource u:reportTwo ; e:pricingInformation u:ecologicalObservation .
+
+x:communityPriceReview a r:ReadyForPriceFormationReview ;
+  r:record x:cooperativePriceAccount ; r:source u:reportOne ;
+  r:context u:seasonalContext ; r:subject u:communityCertificate ;
+  r:market u:cooperativeMarket ; r:trading w:communityCertificateTrading ;
+  r:quotation w:proposedExchangeTerms ;
+  r:measurement x:communityValueMeasurement ; r:transaction u:exchange ;
+  r:claim u:favourableClaim .

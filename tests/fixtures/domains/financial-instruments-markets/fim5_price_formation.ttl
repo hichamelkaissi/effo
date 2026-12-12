@@ -1,0 +1,67 @@
+# FIM5 SYNTHETIC TEST GRAPH ONLY: no actual historical price or empirical market fact.
+# Reuses FIM1 market and evidence, FIM3 trading, and asset-pricing mechanism semantics.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix t: <urn:effo:fim3:finance:> .
+@prefix p: <urn:effo:fim5:finance:> .
+@prefix r: <urn:effo:fim5:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# A report about a market and a separately identified transaction are not identical.
+p:reportedTradingMechanism a e:PricingMechanismRecord ;
+  e:pricingMarket f:secondaryMarket ;
+  e:pricingSubject f:bond ;
+  e:pricingTradingAccount t:secondaryBondTrading ;
+  e:pricingInformation p:orderFlowBulletin ;
+  e:pricingMeasurement p:reportedPriceMeasurement ;
+  e:pricingTransaction f:secondaryTransaction ;
+  e:pricingSource f:dealerReport ;
+  e:pricingRepresentation f:dealerQuote ;
+  e:pricingAssessment f:quoteAssessment ;
+  e:mechanismContext f:secondaryContext ;
+  e:mechanismClaim f:reportedQuoteClaim ;
+  e:mechanismSpecification f:dealerModel ;
+  e:mechanismEvidence f:dealerEvidence ;
+  e:competingMechanism p:theoreticalModelMechanism .
+
+p:orderFlowBulletin a e:InformationContent .
+p:reportedPriceMeasurement a e:MonetaryMeasurement ;
+  e:measurementSubject f:bond ;
+  e:measurementContext f:secondaryContext ;
+  e:measurementTime f:secondaryPeriod ;
+  e:measurementBasis p:dealerReportingConvention ;
+  e:measurementAmount p:reportedPriceQuantity .
+p:dealerReportingConvention a e:MeasurementBasis .
+p:reportedPriceQuantity a e:QuantityValue ; e:quantityNumber "99.40"^^xsd:decimal .
+
+# Model-local price proposal. No trade, achieved equilibrium or measured actual price.
+p:theoreticalModelMechanism a e:PricingMechanismRecord ;
+  e:pricingMarket f:secondaryMarket ;
+  e:pricingSubject f:bond ;
+  e:pricingTradingAccount t:unmatchedOrder ;
+  e:pricingInformation p:researchMemorandum ;
+  e:pricingSource f:pricingStudy ;
+  e:pricingRepresentation t:indicativeQuotation ;
+  e:pricingAssessment f:valuationAssessment ;
+  e:pricingEquilibriumCandidate p:modelEquilibriumCandidate ;
+  e:mechanismContext f:secondaryContext ;
+  e:mechanismClaim f:modelValueClaim ;
+  e:mechanismSpecification f:dealerModel ;
+  e:mechanismEvidence f:studyEvidence ;
+  e:competingMechanism p:reportedTradingMechanism .
+p:researchMemorandum a e:InformationContent .
+p:modelEquilibriumCandidate a e:ModelEquilibriumSolution ;
+  e:equilibriumSpecification f:dealerModel .
+
+# Inference probes: deliberately no explicit PricingMechanismRecord rdf:type.
+p:untypedMechanism e:pricingSubject f:share ; e:pricingSource f:pricingStudy .
+p:incompleteMechanism e:pricingInformation p:researchMemorandum .
+
+# Voluntary documentary checks; do not target every price account.
+p:reportedPriceReview a r:ReadyForPriceFormationReview ;
+  r:record p:reportedTradingMechanism ;
+  r:source f:dealerReport ; r:context f:secondaryContext ;
+  r:subject f:bond ; r:market f:secondaryMarket ;
+  r:trading t:secondaryBondTrading ; r:quotation f:dealerQuote ;
+  r:measurement p:reportedPriceMeasurement ;
+  r:transaction f:secondaryTransaction ; r:claim f:reportedQuoteClaim .
