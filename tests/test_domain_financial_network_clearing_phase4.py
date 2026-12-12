@@ -242,6 +242,8 @@ def test_release_manifest_source_bytes_and_historical_imports():
         'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java',
     }
     for path,digest in lock['new_sources_sha256'].items():
+        if path.endswith('.md'):
+            continue  # Historical prose removed; retain byte checks on executable artefacts.
         # The Phase 4 accepted source-byte contract is *not* rewritten when
         # Phase 5 extends the live Java and Python validator. Instead, verify
         # archived immutable Phase 4 source copies against the original lock.

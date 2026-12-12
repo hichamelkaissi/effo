@@ -32,7 +32,7 @@ def requirement_rows(root):
         rid = record.get('id')
         requirement = record.get('requirement')
         acceptance = record.get('acceptance')
-        if (not isinstance(rid, str) or not re.fullmatch(r'[A-Z]{2,3}-\\d{2}', rid) or
+        if (not isinstance(rid, str) or not re.fullmatch(r'[A-Z]{2,3}-\d{2}', rid) or
                 not isinstance(requirement, str) or
                 not any(token in requirement for token in ('MUST', 'SHOULD', 'MAY')) or
                 not isinstance(acceptance, str) or not acceptance):
