@@ -124,7 +124,9 @@ def test_pyshacl_light_profile_preserves_payment_and_type_guards():
 
 def test_java_uses_reviewed_root_identities_not_an_unexplained_root_count():
     java=(ROOT/'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java').read_text()
-    assert 'heads.equals(Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI))' in java
+    assert 'Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI)' in java
+    assert 'heads.containsAll(legacyHeads)' in java
+    assert 'supplementalHeads.removeAll(legacyHeads)' in java
     assert 'heads.size() == 5' not in java
     assert 'historicClosure.size() == 55' in java
     assert 'new OWL2DLProfile().checkOntology(strategicCombined)' in java

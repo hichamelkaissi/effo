@@ -192,7 +192,7 @@ def test_no_new_semantic_assertions_in_aggregation_profile():
 
 def test_full_import_closure_supplies_foundation_classes_used_by_epistemic_extension():
     modules, edges = inventory()
-    _, root = current_accounting_root(modules)
+    phase, root = current_accounting_root(modules)
     historical = closure(root, edges)
     assert len(historical) == EXPECTED[phase]
     assert historical <= set(modules)
