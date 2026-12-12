@@ -1,0 +1,61 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf5:unseen:> .
+@prefix p: <urn:effo:cf5:review:> .
+
+# Synthetic scientific consortium: no firm, shareholders or conventional securities.
+ex:consortium a e:CollectiveAgent .
+ex:panel a e:CollectiveAgent .
+ex:communityReviewer a e:Person .
+ex:researchGroup a e:Organisation .
+ex:ordinaryContext a e:Context .
+ex:emergencyContext a e:Context .
+ex:steeringNotes a e:SourceVersion .
+ex:independentReport a e:SourceVersion .
+ex:reviewerRoleType a e:RoleType .
+ex:reviewerRole a e:RoleAssignment ; e:roleBearer ex:communityReviewer ;
+    e:roleType ex:reviewerRoleType ; e:assignmentContext ex:ordinaryContext .
+ex:sharingDecision a e:DecisionSituation ;
+    e:decisionMaker ex:panel ; e:decisionScope ex:ordinaryContext ;
+    e:feasibleAlternative ex:openData, ex:embargo .
+ex:openData a e:DecisionAlternative .
+ex:embargo a e:DecisionAlternative .
+ex:openReviewIncentive a e:IncentiveDescription ;
+    e:incentiveSituation ex:sharingDecision ;
+    e:incentiveContent ex:reviewMaySupportReproducibility .
+ex:consentRule a e:InstitutionalRule .
+ex:reviewMaySupportReproducibility a e:Proposition .
+ex:transferToEmergency a e:Proposition .
+ex:reproducibilityInEmergency a e:Proposition .
+ex:ordinaryGovernance a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant ex:consortium, ex:panel, ex:communityReviewer, ex:researchGroup ;
+    e:governanceRole ex:reviewerRole ;
+    e:governanceDecision ex:sharingDecision ;
+    e:governanceIncentive ex:openReviewIncentive ;
+    e:governanceRule ex:consentRule ;
+    e:governanceContent ex:reviewMaySupportReproducibility ;
+    e:governanceContext ex:ordinaryContext ;
+    e:governanceSource ex:steeringNotes .
+# A new context is not automatically described by the old arrangement.
+ex:emergencyGovernance a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant ex:consortium, ex:panel ;
+    e:governanceContent ex:transferToEmergency ;
+    e:governanceContext ex:emergencyContext .
+ex:originalEvidence a e:EvidenceItem ; e:evidenceSource ex:steeringNotes .
+ex:independentEvidence a e:EvidenceItem ; e:evidenceSource ex:independentReport .
+ex:originalTransferReview a e:EvidenceAssessment ;
+    e:assessmentTarget ex:transferToEmergency ;
+    e:hasEvidence ex:originalEvidence ;
+    e:assessmentConclusion e:Inconclusive .
+ex:independentTargetReview a e:EvidenceAssessment ;
+    e:assessmentTarget ex:reproducibilityInEmergency ;
+    e:hasEvidence ex:independentEvidence ;
+    e:assessmentConclusion e:Supports .
+ex:reviewOrdinary a p:ReadyForGovernanceReview ;
+    p:reviewArrangement ex:ordinaryGovernance ;
+    p:reviewParticipant ex:communityReviewer ;
+    p:reviewRole ex:reviewerRole ;
+    p:reviewContext ex:ordinaryContext ;
+    p:reviewClaim ex:reviewMaySupportReproducibility ;
+    p:reviewSource ex:steeringNotes ;
+    p:reviewDecision ex:sharingDecision ;
+    p:reviewIncentive ex:openReviewIncentive .

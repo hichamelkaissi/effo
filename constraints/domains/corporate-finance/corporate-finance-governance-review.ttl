@@ -1,0 +1,56 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:cf5:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Voluntary review marker only. Ordinary governance specifications and unfamiliar
+# records are never targeted by these shapes. These are traceability checks, not
+# universal completeness constraints or certification of truth, law or behaviour.
+p:GovernanceReadyForReviewShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForGovernanceReview ;
+    sh:property [ sh:path p:reviewArrangement ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:reviewParticipant ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:reviewContext ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:reviewClaim ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:reviewSource ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "An opt-in governance review must identify a participant, claim, context and source belonging to the same arrangement; source linkage does not establish truth." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf5:review:>
+SELECT $this WHERE {
+  $this p:reviewArrangement ?arrangement ; p:reviewParticipant ?participant ;
+        p:reviewContext ?context ; p:reviewClaim ?claim ; p:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?arrangement e:governanceParticipant ?participant ;
+                 e:governanceContext ?context ;
+                 e:governanceContent ?claim ;
+                 e:governanceSource ?source .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A role offered for review must belong to this arrangement and identify the reviewed participant as its bearer." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf5:review:>
+SELECT $this WHERE {
+  $this p:reviewArrangement ?arrangement ; p:reviewParticipant ?participant ;
+        p:reviewRole ?role .
+  FILTER NOT EXISTS {
+    ?arrangement e:governanceRole ?role .
+    ?role e:roleBearer ?participant .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A specifically reviewed incentive must belong to the arrangement and refer to the decision under review." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf5:review:>
+SELECT $this WHERE {
+  $this p:reviewArrangement ?arrangement ; p:reviewDecision ?decision ;
+        p:reviewIncentive ?incentive .
+  FILTER NOT EXISTS {
+    ?arrangement e:governanceDecision ?decision ;
+                 e:governanceIncentive ?incentive .
+    ?incentive e:incentiveSituation ?decision .
+  }
+}"""
+    ] .

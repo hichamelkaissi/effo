@@ -1,0 +1,54 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/corporate-finance-governance> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/corporate-finance-governance/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+    rdfs:label "EFFO contextual governance arrangements"@en ;
+    rdfs:comment "Optional, domain-neutral descriptions of governance arrangements and the decisions, roles, incentives, rules and attributed claims that they connect. No legal authority, control, incentive compatibility, moral hazard, profit maximisation, equilibrium, causality, compliance or knowledge is inferred merely by recording a description. Specialised game, financial-network and corporate-finance modules may be combined without compulsory imports."@en .
+
+e:GovernanceArrangementSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Governance arrangement specification"@en ;
+    rdfs:comment "Context-scoped, potentially incomplete or disputed description of how participants, roles, rules, decision arrangements and incentives are related. The specification may describe real, proposed, hypothetical, informal or unfamiliar collective arrangements. It is not itself a board, legal agreement, exercise of authority, observed choice, effective oversight or proof of its attributed claims."@en .
+
+e:governanceParticipant a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Governance participant"@en ;
+    rdfs:comment "A participant mentioned in this governance description; no principal-agent direction, legal status, authority or common objective is inferred. Roles can distinguish participants when relevant."@en .
+
+e:governanceRole a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:RoleAssignment ;
+    rdfs:label "Governance role assignment"@en ;
+    rdfs:comment "A contextual role assignment relevant to this arrangement. The role designation and bearer remain explicit, not restricted to shareholders, directors, executives or any pre-enumerated role type."@en .
+
+e:governanceDecision a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:DecisionSituation ;
+    rdfs:label "Governance decision situation"@en ;
+    rdfs:comment "A decision problem described by the governance arrangement, not a record of a choice, an allocation made or the identity of the uniquely authorised decision maker."@en .
+
+e:governanceIncentive a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:IncentiveDescription ;
+    rdfs:label "Governance incentive description"@en ;
+    rdfs:comment "A described incentive that may be relevant to the governance setting. No behavioural response, incentive compatibility or causal efficacy is asserted."@en .
+
+e:governanceRule a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:InstitutionalRule ;
+    rdfs:label "Governance institutional rule"@en ;
+    rdfs:comment "An institutional rule considered relevant to the description, without inferring enactment, jurisdictional applicability, compliance or enforceability."@en .
+
+e:governanceContent a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Governance proposition"@en ;
+    rdfs:comment "An attributed claim about authority, monitoring, objectives, information or possible behaviour. The presence of a proposition does not endorse its truth or its applicability beyond this setting."@en .
+
+e:governanceContext a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:Context ;
+    rdfs:label "Governance context"@en ;
+    rdfs:comment "The time, institution, population, decision or model setting to which the described governance relationships belong. A changed context need not preserve the original relationships."@en .
+
+e:governanceSource a owl:ObjectProperty ;
+    rdfs:domain e:GovernanceArrangementSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Governance source version"@en ;
+    rdfs:comment "Optional identified source version supplying the description. Authenticity or authority of the source does not verify the represented arrangement or its behavioural implications."@en .
