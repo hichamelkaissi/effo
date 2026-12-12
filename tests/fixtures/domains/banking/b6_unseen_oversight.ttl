@@ -1,0 +1,61 @@
+# Synthetic water-cooperative and ecological oversight: shared semantics, no bank licence.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u2: <urn:effo:banking:b2:unseen:> .
+@prefix u4: <urn:effo:banking:b4:unseen:> .
+@prefix u5: <urn:effo:banking:b5:unseen:> .
+@prefix u6: <urn:effo:banking:b6:unseen:> .
+@prefix p: <urn:effo:banking-b6:review:> .
+
+u6:waterCouncil a e:Organisation .
+u6:cooperativeConvention a e:InformalInstitutionalRule .
+u6:cooperativeApplication a e:InstitutionalApplicability ;
+    e:institutionalParticipant u1:waterTrust ;
+    e:applicableInstitutionalRule u6:cooperativeConvention .
+
+u6:cooperativeGovernance a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant u1:waterTrust, u6:waterCouncil ;
+    e:governanceRule u6:cooperativeConvention ;
+    e:governanceDecision u1:coordinationDecision ;
+    e:governanceContext u1:drySeason ;
+    e:governanceSource u1:studySource .
+
+u6:cooperativeOversight a e:InstitutionalOversightSpecification ;
+    e:oversightSubject u1:waterTrust ;
+    e:oversightAuthority u6:waterCouncil ;
+    e:oversightRule u6:cooperativeConvention ;
+    e:oversightApplicability u6:cooperativeApplication ;
+    e:oversightGovernance u6:cooperativeGovernance ;
+    e:oversightDecision u1:coordinationDecision ;
+    e:oversightAssessment u1:targetAssessment ;
+    e:oversightProposition u1:preliminaryClaim ;
+    e:oversightContext u1:drySeason ;
+    e:oversightSource u1:studySource ;
+    e:oversightModel u1:scientificModel .
+
+u6:inspection a p:ReadyForInstitutionalOversightReview ;
+    p:oversight u6:cooperativeOversight ;
+    p:subject u1:waterTrust ; p:authority u6:waterCouncil ;
+    p:rule u6:cooperativeConvention ;
+    p:applicability u6:cooperativeApplication ;
+    p:governance u6:cooperativeGovernance ; p:decision u1:coordinationDecision ;
+    p:assessment u1:targetAssessment ; p:proposition u1:preliminaryClaim ;
+    p:model u1:scientificModel ; p:context u1:drySeason ; p:source u1:studySource .
+
+# An ecological subject is not necessarily a financial institution or agent.
+u6:ecologicalConvention a e:InstitutionalRule .
+u6:ecologicalOversight a e:InstitutionalOversightSpecification ;
+    e:oversightSubject u4:upstreamWetland ;
+    e:oversightAuthority u1:fieldLab ;
+    e:oversightRule u6:ecologicalConvention ;
+    e:oversightDecision u5:ecologicalDecision ;
+    e:oversightContext u1:drySeason ;
+    e:oversightSource u1:studySource .
+
+# An assumed or modelled 'authority' is not thereby a regulator in reality.
+u6:unreviewedModelProposal a e:InstitutionalOversightSpecification ;
+    e:oversightSubject u6:unknownSystem ;
+    e:oversightAuthority u2:agentRepresentation ;
+    e:oversightProposition u1:targetClaim ;
+    e:oversightContext u1:changedSeason ;
+    u6:externalProtocol u6:unknownTechnology .

@@ -1,0 +1,75 @@
+# Optional documentary consistency review. This does not validate legal
+# compliance, rule coverage, adequate supervision or empirical truth.
+# Only explicit p:ReadyForInstitutionalOversightReview nodes are targeted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:banking-b6:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:InstitutionalOversightInspectionShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForInstitutionalOversightReview ;
+    sh:property [ sh:path p:oversight ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:InstitutionalOversightSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:Context ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "The selected oversight description must share its reviewed source and context." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b6:review:>
+SELECT $this WHERE {
+  $this p:oversight ?oversight ; p:context ?context ; p:source ?source .
+  FILTER NOT EXISTS {
+    ?oversight e:oversightContext ?context ; e:oversightSource ?source .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "An optionally selected review component must be present in the selected oversight description." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b6:review:>
+SELECT DISTINCT $this WHERE {
+  $this p:oversight ?oversight .
+  {
+    $this p:subject ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightSubject ?item }
+  } UNION {
+    $this p:authority ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightAuthority ?item }
+  } UNION {
+    $this p:rule ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightRule ?item }
+  } UNION {
+    $this p:applicability ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightApplicability ?item }
+  } UNION {
+    $this p:governance ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightGovernance ?item }
+  } UNION {
+    $this p:decision ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightDecision ?item }
+  } UNION {
+    $this p:assessment ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightAssessment ?item }
+  } UNION {
+    $this p:proposition ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightProposition ?item }
+  } UNION {
+    $this p:model ?item .
+    FILTER NOT EXISTS { ?oversight e:oversightModel ?item }
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A selected institutional applicability record must connect the reviewed participant and rule; its temporal validity remains independently qualified." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b6:review:>
+SELECT $this WHERE {
+  $this p:subject ?subject ; p:rule ?rule ; p:applicability ?applicability .
+  ?applicability a e:InstitutionalApplicability .
+  FILTER NOT EXISTS {
+    ?applicability e:institutionalParticipant ?subject ;
+                   e:applicableInstitutionalRule ?rule .
+  }
+}"""
+    ] .

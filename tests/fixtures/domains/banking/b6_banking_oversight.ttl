@@ -1,0 +1,55 @@
+# Synthetic institutional oversight KG supplement to B1-B5, not a claim of law or compliance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix b5: <urn:effo:banking:b5:bank:> .
+@prefix b6: <urn:effo:banking:b6:bank:> .
+@prefix p: <urn:effo:banking-b6:review:> .
+
+# Rule is an attributed institutional policy, not automatically binding law.
+b6:fundingPolicy a e:InstitutionalRule .
+b6:oversightCommittee a e:Organisation .
+b6:contextualApplication a e:InstitutionalApplicability ;
+    e:institutionalParticipant b1:mutual ;
+    e:applicableInstitutionalRule b6:fundingPolicy ;
+    e:institutionalValidity b1:reportDate .
+
+b6:governanceDescription a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant b1:mutual, b6:oversightCommittee ;
+    e:governanceRule b6:fundingPolicy ;
+    e:governanceDecision b1:fundingDecision ;
+    e:governanceContext b1:operatingContext ;
+    e:governanceSource b1:researchReport .
+
+b6:oversight a e:InstitutionalOversightSpecification ;
+    e:oversightSubject b1:mutual ;
+    e:oversightAuthority b6:oversightCommittee ;
+    e:oversightRule b6:fundingPolicy ;
+    e:oversightApplicability b6:contextualApplication ;
+    e:oversightGovernance b6:governanceDescription ;
+    e:oversightDecision b1:fundingDecision ;
+    e:oversightAssessment b1:assessment ;
+    e:oversightProposition b1:riskClaim ;
+    e:oversightContext b1:operatingContext ;
+    e:oversightSource b1:researchReport ;
+    e:oversightModel b2:balanceSheetModel .
+
+# Explicit review concerns only documentary linkage, NOT compliance.
+b6:inspection a p:ReadyForInstitutionalOversightReview ;
+    p:oversight b6:oversight ;
+    p:subject b1:mutual ; p:authority b6:oversightCommittee ;
+    p:rule b6:fundingPolicy ; p:applicability b6:contextualApplication ;
+    p:governance b6:governanceDescription ; p:decision b1:fundingDecision ;
+    p:assessment b1:assessment ; p:proposition b1:riskClaim ;
+    p:model b2:balanceSheetModel ;
+    p:context b1:operatingContext ; p:source b1:researchReport .
+
+# Alternative proposal in another setting: not superseded by the first.
+b6:futurePolicy a e:InstitutionalRule .
+b6:futureOversight a e:InstitutionalOversightSpecification ;
+    e:oversightSubject b1:mutual ;
+    e:oversightRule b6:futurePolicy ;
+    e:oversightDecision b5:futureDecision ;
+    e:oversightProposition b1:alternativeRiskClaim ;
+    e:oversightContext b1:futureContext ;
+    e:oversightSource b1:alternativeReport .
