@@ -1,0 +1,57 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml3:unseen:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Entirely fictional environmental monitoring scenario; no financial typing.
+u:habitatTask a e:LearningTaskSpecification ; e:taskInformation u:fieldTrain ;
+  e:taskTarget u:migrationPattern ; e:taskAssumption u:ecologicalStationarity .
+u:migrationPattern a e:InformationContent .
+u:ecologicalStationarity a e:Proposition .
+u:method a e:InformationContent .
+u:fieldGroup a e:Entity .
+u:planningReview a e:StatisticalEvaluation ;
+  e:statEvaluationDataset u:fieldTest ;
+  e:statEvaluationConclusionRecord u:reportedResult .
+u:reportedResult a e:AssertionRecord ; e:assertsContent u:effectivenessClaim ;
+  e:hasProvenance u:origin1 .
+u:effectivenessClaim a e:Proposition .
+u:origin1 a e:ProvenanceRecord ; e:sourceVersion u:paperV1 .
+u:paperV1 a e:SourceVersion .
+u:amendedResult a e:AssertionRecord ; e:assertsContent u:qualifiedClaim ;
+  e:supersedes u:reportedResult ; e:hasProvenance u:origin2 .
+u:qualifiedClaim a e:Proposition .
+u:origin2 a e:ProvenanceRecord ; e:sourceVersion u:paperV2 .
+u:paperV2 a e:SourceVersion .
+u:fieldPlan a e:LearningValidationPlan ; e:validationTask u:habitatTask ;
+  e:validationTrainingData u:fieldTrain ; e:validationAssessmentData u:fieldTest ;
+  e:validationMethod u:method ; e:validationEvaluation u:planningReview ;
+  e:validationCutoff u:fieldCutoff ; e:validationAudience u:fieldGroup ;
+  e:validationAssumption u:ecologicalStationarity .
+u:fieldTrain a e:StatisticalDataset ; e:statDatasetSource u:archiveSource .
+u:fieldTest a e:StatisticalDataset ; e:statDatasetSource u:testSource .
+u:archiveSource a e:SourceVersion ; e:hasAvailability u:archiveAvailability .
+u:testSource a e:SourceVersion .
+u:archiveAvailability a e:AvailabilityRecord ; e:audience u:fieldGroup ;
+  e:availabilityTime u:earlyAvailability .
+u:earlyAvailability a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Instant ; e:startEndpoint u:earlyEndpoint .
+u:earlyEndpoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2023-03-01T00:00:00Z"^^xsd:dateTime .
+u:fieldCutoff a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Instant ; e:startEndpoint u:fieldCutoffPoint .
+u:fieldCutoffPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2023-06-01T00:00:00Z"^^xsd:dateTime .
+# A newly proposed validation study could overlap with an earlier transformed source.
+u:dependentPlan a e:LearningValidationPlan ; e:validationTask u:habitatTask ;
+  e:validationTrainingData u:fieldTrain ; e:validationAssessmentData u:derivedTest .
+u:derivedTest a e:StatisticalDataset ; e:statDatasetDerivedFrom u:fieldTrain .
+# A new yet-unnamed ML procedure remains representable without ontology edits.
+u:novelMethod a e:InformationContent .
+u:novelPlan a e:LearningValidationPlan ; e:validationTask u:habitatTask ;
+  e:validationMethod u:novelMethod ; e:validationAssumption u:newAssumption ;
+  e:validationTrainingData u:fieldStream ; e:validationAssessmentData u:simulationEnvironment .
+u:newAssumption a e:Proposition .
+
+# Open-ended information sources need not be StatisticalDataset instances.
+u:fieldStream a e:Entity .
+u:simulationEnvironment a e:Entity .

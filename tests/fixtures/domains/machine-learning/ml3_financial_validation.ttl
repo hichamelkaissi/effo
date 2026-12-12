@@ -1,0 +1,114 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml3:finance:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Entirely fictional test data. No assertions about a real institution or study.
+f:creditTask a e:LearningTaskSpecification ; e:taskInformation f:training2019 ;
+  e:taskTarget f:loanLossTarget ; e:taskAssumption f:distributionStable .
+f:loanLossTarget a e:InformationContent .
+f:distributionStable a e:Proposition .
+f:asOfAssumption a e:Proposition .
+f:retrospectiveCondition a e:Proposition .
+f:walkForward a e:InformationContent .
+f:blockedResampling a e:InformationContent .
+f:analyst a e:Entity .
+f:auditor a e:Entity .
+f:forecaster a e:MachineLearningActivity ; e:learningTask f:creditTask ;
+  e:learningInput f:training2019 ; e:learningOutput f:fittedSpec ;
+  e:learningEvaluation f:publishedEvaluation .
+f:fittedSpec a e:ModelSpecification .
+f:publishedEvaluation a e:StatisticalEvaluation ; e:statEvaluationDataset f:test2020 ;
+  e:statEvaluationCondition f:distributionStable ;
+  e:statEvaluationConclusionRecord f:positiveAssessment .
+f:positiveAssessment a e:AssertionRecord ; e:assertsContent f:reportedImprovement ;
+  e:hasProvenance f:paperProvenance .
+f:reportedImprovement a e:Proposition .
+f:paperProvenance a e:ProvenanceRecord ; e:sourceVersion f:paperV1 .
+f:paperV1 a e:SourceVersion .
+f:negativeAssessment a e:AssertionRecord ; e:assertsContent f:challengedImprovement ;
+  e:hasProvenance f:paperProvenanceTwo ; e:supersedes f:positiveAssessment .
+f:challengedImprovement a e:Proposition .
+f:paperProvenanceTwo a e:ProvenanceRecord ; e:sourceVersion f:paperV2 .
+f:paperV2 a e:SourceVersion .
+
+f:cleanPlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
+  e:validationTrainingData f:training2019 ; e:validationAssessmentData f:test2020 ;
+  e:validationMethod f:walkForward ; e:validationCutoff f:decisionCutoff ;
+  e:validationAudience f:analyst ; e:validationAssumption f:asOfAssumption ;
+  e:validationEvaluation f:publishedEvaluation .
+f:training2019 a e:StatisticalDataset ; e:statDatasetSource f:historySource ;
+  e:statDatasetDatum f:historicalLabel .
+f:test2020 a e:StatisticalDataset ; e:statDatasetSource f:evaluationSource .
+f:historicalLabel a e:StatisticalDatum ; e:referencePeriod f:historicalHorizon .
+f:historicalHorizon a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Interval ; e:endEndpoint f:historicalHorizonEnd .
+f:historicalHorizonEnd a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-02-15T00:00:00Z"^^xsd:dateTime .
+f:historySource a e:SourceVersion ; e:hasAvailability f:historyAvailability .
+f:historyAvailability a e:AvailabilityRecord ; e:audience f:analyst ;
+  e:availabilityTime f:beforeCutoff ; e:availabilityEvidence f:archiveEvidence .
+f:archiveEvidence a e:Entity .
+f:evaluationSource a e:SourceVersion .
+f:beforeCutoff a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Instant ; e:startEndpoint f:beforePoint .
+f:beforePoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-02-20T09:00:00Z"^^xsd:dateTime .
+f:decisionCutoff a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Instant ; e:startEndpoint f:cutoffPoint .
+f:cutoffPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-03-01T00:00:00Z"^^xsd:dateTime .
+
+# Recorded dependence: an assessment subset is derived from the training pool.
+# This merits review, but might still be legitimate under a declared protocol.
+f:coupledPlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
+  e:validationTrainingData f:training2019 ; e:validationAssessmentData f:derivedAssessment ;
+  e:validationMethod f:blockedResampling ; e:validationAssumption f:retrospectiveCondition .
+f:derivedAssessment a e:StatisticalDataset ; e:statDatasetDerivedFrom f:intermediateSet .
+f:intermediateSet a e:StatisticalDataset ; e:statDatasetDerivedFrom f:training2019 .
+
+# Recorded late availability and a training label spanning the evaluation cutoff.
+f:futurePlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
+  e:validationTrainingData f:futureTrain ; e:validationAssessmentData f:test2020 ;
+  e:validationCutoff f:decisionCutoff ; e:validationAudience f:analyst ;
+  e:validationMethod f:walkForward .
+f:futureTrain a e:StatisticalDataset ; e:statDatasetSource f:lateSource ;
+  e:statDatasetDatum f:lateOutcomeLabel .
+f:lateSource a e:SourceVersion ; e:hasAvailability f:lateAvailability .
+f:lateAvailability a e:AvailabilityRecord ; e:audience f:analyst ;
+  e:availabilityTime f:afterCutoff .
+f:afterCutoff a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Instant ; e:startEndpoint f:afterPoint .
+f:afterPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-03-05T13:00:00Z"^^xsd:dateTime .
+f:lateOutcomeLabel a e:StatisticalDatum ; e:referencePeriod f:lateHorizon .
+f:lateHorizon a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
+  e:temporalKind e:Interval ; e:endEndpoint f:lateHorizonEnd .
+f:lateHorizonEnd a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-03-09T00:00:00Z"^^xsd:dateTime .
+
+# Same recorded source, different audience: not necessarily the same information set.
+f:differentAudiencePlan a e:LearningValidationPlan ;
+  e:validationTrainingData f:futureTrain ; e:validationAssessmentData f:test2020 ;
+  e:validationCutoff f:decisionCutoff ; e:validationAudience f:auditor .
+
+# Unknown availability must remain unknown, never inferred to be early/late.
+f:unknownPlan a e:LearningValidationPlan ;
+  e:validationTrainingData f:unknownTrain ; e:validationAssessmentData f:test2020 ;
+  e:validationCutoff f:decisionCutoff ; e:validationAudience f:analyst .
+f:unknownTrain a e:StatisticalDataset .
+
+# Noncomparable temporal domain is not eligible for datetime comparisons.
+f:civilPlan a e:LearningValidationPlan ; e:validationTrainingData f:futureTrain ;
+  e:validationAssessmentData f:test2020 ; e:validationCutoff f:civilCutoff ;
+  e:validationAudience f:analyst .
+f:civilCutoff a e:TemporalContext ; e:temporalDomain e:CivilDate ;
+  e:temporalKind e:Instant ; e:startEndpoint f:civilPoint .
+f:civilPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
+  e:endpointValue "2020-03-01"^^xsd:date .
+
+# Comparison of reported studies does not establish either universal superiority.
+f:alternativePlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
+  e:validationTrainingData f:training2019 ; e:validationAssessmentData f:test2020 ;
+  e:validationEvaluation f:alternativeEvaluation ; e:validationAssumption f:retrospectiveCondition .
+f:alternativeEvaluation a e:StatisticalEvaluation ; e:statEvaluationDataset f:test2020 ;
+  e:statEvaluationConclusionRecord f:negativeAssessment .

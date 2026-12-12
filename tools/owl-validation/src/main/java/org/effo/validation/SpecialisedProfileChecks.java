@@ -95,17 +95,21 @@ public final class SpecialisedProfileChecks {
         IRI intertemporalIRI = IRI.create(NS + "ontology/domains/asset-pricing-intertemporal");
         Set<IRI> heads = new HashSet<>(documents.keySet());
         heads.removeAll(imported);
-        // E3 is the statistics graph head; E2 remains independently importable.
-        // Validate this new branch explicitly before checking the legacy heads.
+        // ML1 may import E3. E2 remains an E3 dependency, and E3's standalone
+        // seven-document import closure and reasoning checks remain mandatory.
         require(documents.containsKey(dataIRI) && documents.containsKey(estimationIRI) &&
-                heads.remove(estimationIRI) && !heads.contains(dataIRI),
+                !heads.contains(dataIRI),
                 "E3: statistical estimation head and data dependency");
+        heads.remove(estimationIRI); // Head status is not independent importability.
         // E4 may be imported by an optional consumer such as D5. Its standalone
         // six-document OWL import closure and reasoning checks remain mandatory below.
         require(documents.containsKey(inferenceIRI), "E4: independent statistical inference head");
         heads.remove(inferenceIRI);
         require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
-        require(documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI), "E6: independent statistical evaluation head");
+        // ML1 may also import E6. Retain the historical evidence identifier
+        // and the independent evaluation import closure/OWL checks below.
+        require(documents.containsKey(evaluationIRI), "E6: independent statistical evaluation head");
+        heads.remove(evaluationIRI);
         require(documents.containsKey(payoffIRI), "AP2: independent payoff ontology head");
         heads.remove(payoffIRI); // A later domain may legitimately import this standalone module.
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");

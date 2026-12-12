@@ -1,0 +1,327 @@
+{
+  "phase": "ML3",
+  "workstream": "machine-learning-economics-finance",
+  "scope": "Sequential data, validation, leakage and generalisation, with open-world and source-qualified evidence semantics.",
+  "principle": "A validation design does not entail actual execution, empirical validity, independence, leakage, successful prediction or verified generalisation.",
+  "statements": {
+    "positive": "Plans, datasets, model evaluations, source availability and label horizons can be linked and retrieved using stable RDF and bounded RDFS typing.",
+    "adversarial": "Source availability, shared derivation paths and outcome horizons can trigger opt-in warnings, never automatic leakage or truth judgements.",
+    "unknown": "Missing facts remain epistemically unresolved under open-world semantics; negative tests check bounded explicit graphs, not universal non-entailment.",
+    "generality": "New methods and non-financial scientific studies reuse the same terms without introducing product- or algorithm-specific classes."
+  },
+  "implementation_files": [
+    "ontology/domains/machine-learning/validation-and-generalisation.ttl",
+    "constraints/domains/machine-learning/validation-review.ttl",
+    "tests/fixtures/domains/machine-learning/ml3_financial_validation.ttl",
+    "tests/fixtures/domains/machine-learning/ml3_unseen_validation.ttl",
+    "tests/test_machine_learning_ml3.py",
+    "docs/specifications/domains/machine-learning-ml3-competencies.json",
+    "docs/specifications/domains/machine-learning-ml3-source-map.json",
+    "tests/test_specialised_reasoning_closure.py",
+    "tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java"
+  ],
+  "competency_questions": [
+    {
+      "id": "ML3-CQ-01",
+      "question": "What is a validation design independently of its execution?",
+      "test": "test_one_new_class_no_instances",
+      "references": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-02",
+      "question": "Can a validation plan be described without creating a learning activity?",
+      "test": "test_plan_is_not_model_activity_by_bounded_inference",
+      "references": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-03",
+      "question": "Can a plan refer to a learning task without asserting completed training?",
+      "test": "test_financial_plan_connects_task_dataset_and_evaluation",
+      "references": [
+        "LIU_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-04",
+      "question": "Can training and assessment material be represented separately?",
+      "test": "test_financial_plan_connects_task_dataset_and_evaluation",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML3-CQ-05",
+      "question": "Can the training information be recorded without asserting availability at use time?",
+      "test": "test_source_availability_not_equal_to_observation_time",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-06",
+      "question": "Can the information cutoff be represented distinctly from publication and observation time?",
+      "test": "test_source_availability_not_equal_to_observation_time",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML3-CQ-07",
+      "question": "Can evidence of availability be qualified by the intended audience?",
+      "test": "test_source_availability_needs_evidenced_audience",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-08",
+      "question": "Can information recorded after the cutoff trigger review without proving misuse?",
+      "test": "test_financial_review_flags_only_explicitly_evidenced_conditions",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-09",
+      "question": "Can exactly comparable offset instants be distinguished from ambiguous dates?",
+      "test": "test_time_comparison_requires_explicit_exact_offsetinstant",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML3-CQ-10",
+      "question": "Does an unknown source availability remain unknown rather than automatically acceptable?",
+      "test": "test_no_warning_when_evidence_missing_means_unknown_not_safe",
+      "references": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-11",
+      "question": "Can an outcome horizon cross the evaluation cutoff and be reviewed?",
+      "test": "test_label_horizon_different_from_release_or_publication",
+      "references": [
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML3-CQ-12",
+      "question": "Does the ontology avoid equating a label horizon with source publication time?",
+      "test": "test_label_horizon_different_from_release_or_publication",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML3-CQ-13",
+      "question": "Can multi-stage derived assessment data be traced symbolically?",
+      "test": "test_planned_training_and_assessment_are_not_automatically_disjoint",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML3-CQ-14",
+      "question": "Does dataset dependence produce review rather than a proven-leakage class?",
+      "test": "test_planned_training_and_assessment_are_not_automatically_disjoint",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-15",
+      "question": "Does a review finding vanish when the explicit dependence path is removed?",
+      "test": "test_no_false_dependence_without_recorded_edges",
+      "references": [
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML3-CQ-16",
+      "question": "Can split design reference a locally described method rather than a mandated algorithm?",
+      "test": "test_no_algorithm_specific_or_exhaustive_taxonomy",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML3-CQ-17",
+      "question": "Can a time-ordered plan reference multiple evaluation qualifications?",
+      "test": "test_two_competing_evaluations_retain_distinct_assumptions_and_sources",
+      "references": [
+        "LIU_2023",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-18",
+      "question": "Can contradictory published performance claims remain separate assertions?",
+      "test": "test_two_competing_evaluations_retain_distinct_assumptions_and_sources",
+      "references": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-19",
+      "question": "Does a positive backtest remain distinct from realised live investment performance?",
+      "test": "test_asserted_scientific_report_does_not_reify_as_truth",
+      "references": [
+        "LIU_2023",
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML3-CQ-20",
+      "question": "Can cross-validation adequacy remain an assumed proposition rather than world truth?",
+      "test": "test_review_queries_do_not_assert_truth_or_force_a_leakage_type",
+      "references": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-21",
+      "question": "Are review checks opt-in rather than universal closed-world constraints?",
+      "test": "test_two_optional_warning_shapes_only",
+      "references": [
+        "GODFREY_SMITH",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-22",
+      "question": "Does ordinary RDFS typing infer a plan from its documented relationships?",
+      "test": "test_property_infers_expected_range",
+      "references": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML3-CQ-23",
+      "question": "Are multiple strategies and validation approaches possible without a finite taxonomy?",
+      "test": "test_no_premature_closed_world_constraints",
+      "references": [
+        "CAPPONI_LEHALLE_2023",
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML3-CQ-24",
+      "question": "Can a new non-financial sequential validation study reuse the same terms?",
+      "test": "test_unseen_case_uses_same_graph_queries_and_vocab",
+      "references": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-25",
+      "question": "Can novel methods and incomplete plans be represented without ontology changes?",
+      "test": "test_novel_validation_study_can_omit_every_optional_link_except_method",
+      "references": [
+        "CAPPONI_LEHALLE_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML3-CQ-26",
+      "question": "Can a revised scientific publication be connected to a prior claim without overwriting it?",
+      "test": "test_unseen_scientific_source_revisions_and_evidence_separated",
+      "references": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-27",
+      "question": "Can a source with evidence about a different audience avoid a false availability warning?",
+      "test": "test_source_availability_needs_evidenced_audience",
+      "references": [
+        "NAGEL",
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML3-CQ-28",
+      "question": "Can validation remain compatible with existing ML1/ML2 definitions?",
+      "test": "test_existing_ml_vocabulary_unmodified_and_no_duplicate_terms",
+      "references": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML3-CQ-29",
+      "question": "Can the new module be imported without modifying prior import closures?",
+      "test": "test_full_repo_import_closure_and_no_vocab_collision",
+      "references": [
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-30",
+      "question": "Can existing statistical and provenance terms support the new ML3 semantics?",
+      "test": "test_reused_terms_exist_in_full_repo",
+      "references": [
+        "LAI_XING_2025",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-31",
+      "question": "Can recorded information be reviewed without mutating source evidence graphs?",
+      "test": "test_warning_queries_do_not_modify_input_graph",
+      "references": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML3-CQ-32",
+      "question": "Can changing a provenance date alter availability warnings without classifying the dataset?",
+      "test": "test_challenging_date_order_does_not_require_dedicated_method",
+      "references": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023"
+      ]
+    }
+  ],
+  "acceptance": {
+    "full_repository": "Import closure and vocabulary uniqueness require a complete GitHub checkout.",
+    "owl": "OWL 2 DL consistency and entailment must be checked in GitHub Actions; RDFS tests are not a substitute.",
+    "shacl": "Optional warning-only SHACL checks require pySHACL in the complete validation environment.",
+    "unified_evidence": "Full Foundation validation, including unified evidence, required before phase accepted.",
+    "legacy_validation_repair": "ML1 imports independent statistical estimation and evaluation modules. Restore E3/E6 standalone semantics without requiring global graph-head status; preserve historical OWL PASS identifiers and independent closure/reasoner checks."
+  },
+  "non_goals": [
+    "No compulsory finance-only learning concepts or fixed lists of backtesting methods.",
+    "No assertion that temporal overlap necessarily invalidates a sample.",
+    "No global condition asserting that a held-out set is independent of a training set.",
+    "No new production instance records for real claims, instruments or institutions.",
+    "No inference from reported historical performance to future strategy profitability."
+  ],
+  "repair_scope": {
+    "reason": "ML1/ML2 Foundation GitHub runs failed in legacy E3 head requirement; E6 would fail next because ML1 imports statistical evaluation.",
+    "changes": "Only the Python root-head membership expectation and Java E3/E6 root-head gates. Existing closure, OWL 2 DL and evidence-contract labels retained.",
+    "new_ontology_axioms": 0
+  }
+}

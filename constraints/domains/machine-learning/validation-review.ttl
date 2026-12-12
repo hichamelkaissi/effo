@@ -1,0 +1,63 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt-in warning-only data review. A warning flags an evidential question, not a
+# logical contradiction, proven leakage or falsified performance claim.
+# No closed shapes, no mandatory validation method, no global independence rule.
+e:ML3ValidationDesignReview a sh:NodeShape ;
+  sh:targetClass e:LearningValidationPlan ; sh:severity sh:Warning ;
+  sh:property [ sh:path e:validationTask ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationTrainingData ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationAssessmentData ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationMethod ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationAssumption ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationEvaluation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Training and assessment datasets are identical or explicitly connected by a derivation path. Review sampling, transformations and independence; this does not by itself prove leakage." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?training ?assessment WHERE {
+        $this e:validationTrainingData ?training ; e:validationAssessmentData ?assessment .
+        FILTER(?training = ?assessment ||
+               EXISTS { ?assessment e:statDatasetDerivedFrom+ ?training } ||
+               EXISTS { ?training e:statDatasetDerivedFrom+ ?assessment })
+      }""" ] .
+
+e:ML3TemporalEvidenceReview a sh:NodeShape ;
+  sh:targetClass e:LearningValidationPlan ; sh:severity sh:Warning ;
+  sh:property [ sh:path e:validationCutoff ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:validationAudience ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "A training source's recorded availability for the specified audience is later than the explicitly comparable cutoff; review the information set and evidence. This is not an automatic leakage finding." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this ?source ?available ?cutoff WHERE {
+        $this e:validationTrainingData/e:statDatasetSource ?source ;
+              e:validationAudience ?audience ; e:validationCutoff ?cutoffTime .
+        ?cutoffTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ;
+                    e:startEndpoint ?cutoffPoint .
+        ?cutoffPoint e:endpointMode e:Exact ; e:endpointValue ?cutoff .
+        ?source e:hasAvailability ?availability .
+        ?availability e:audience ?audience ; e:availabilityTime ?availableTime .
+        ?availableTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ;
+                       e:startEndpoint ?availablePoint .
+        ?availablePoint e:endpointMode e:Exact ; e:endpointValue ?available .
+        FILTER(datatype(?available) = xsd:dateTime && datatype(?cutoff) = xsd:dateTime &&
+               ?available > ?cutoff)
+      }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "A training label's explicitly recorded outcome interval ends after the cutoff; review outcome availability and any purging/embargo. Overlap alone is not proof of leakage." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this ?datum ?outcomeEnd ?cutoff WHERE {
+        $this e:validationTrainingData/e:statDatasetDatum ?datum ;
+              e:validationCutoff ?cutoffTime .
+        ?datum e:referencePeriod ?horizon .
+        ?cutoffTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ;
+                    e:startEndpoint ?cutoffPoint .
+        ?cutoffPoint e:endpointMode e:Exact ; e:endpointValue ?cutoff .
+        ?horizon e:temporalDomain e:OffsetInstant ; e:temporalKind e:Interval ;
+                 e:endEndpoint ?endPoint .
+        ?endPoint e:endpointMode e:Exact ; e:endpointValue ?outcomeEnd .
+        FILTER(datatype(?outcomeEnd) = xsd:dateTime && datatype(?cutoff) = xsd:dateTime &&
+               ?outcomeEnd > ?cutoff)
+      }""" ] .

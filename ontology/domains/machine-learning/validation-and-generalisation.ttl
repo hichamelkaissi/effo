@@ -1,0 +1,54 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/machine-learning-validation> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/machine-learning-validation/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/machine-learning-tasks> ;
+  rdfs:label "EFFO learning validation and generalisation"@en ;
+  rdfs:comment "Optional, domain-neutral representation of validation designs and their evidential conditions. No particular split, cross-validation algorithm, stationarity assumption, leakage verdict, deployment or predictive success is implied by a plan."@en .
+
+e:LearningValidationPlan a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Learning validation plan"@en ;
+  rdfs:comment "Identifiable design or documented protocol for assessing a learning task, including sequential, cross-sectional, simulation or other evaluations. May describe one fold or an entire study. It is not a model application, completed evaluation, independence guarantee, or assertion that a generalisation claim holds."@en .
+
+e:validationTask a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:LearningTaskSpecification ;
+  rdfs:label "validation task"@en ;
+  rdfs:comment "Task addressed by a validation design; neither training nor testing is inferred."@en .
+
+e:validationTrainingData a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:Entity ;
+  rdfs:label "planned training data"@en ;
+  rdfs:comment "Dataset, stream, simulation or other input material proposed for fitting or model selection under this design; does not establish actual access, use, independence or chronological suitability. Multiple datasets are permitted."@en .
+
+e:validationAssessmentData a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:Entity ;
+  rdfs:label "planned assessment data"@en ;
+  rdfs:comment "Dataset, simulator, event stream or other information source designated for assessment in this design, including prospective, historical, simulated or reused data; designation does not guarantee genuine out-of-sample status."@en .
+
+e:validationMethod a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:InformationContent ;
+  rdfs:label "validation method"@en ;
+  rdfs:comment "Locally specified validation procedure, optionally including time ordering, blocked splits, purging, embargo, resampling or other methods, without requiring any named algorithm."@en .
+
+e:validationCutoff a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:TemporalContext ;
+  rdfs:label "validation information cutoff"@en ;
+  rdfs:comment "Explicit as-of decision or information cutoff used in this validation plan. Does not by itself identify observation time, label horizon, source publication time or information availability; relevant audiences and evidence must be stated separately."@en .
+
+e:validationAudience a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:Entity ;
+  rdfs:label "validation information audience"@en ;
+  rdfs:comment "Agent or audience for whom an information cutoff is assessed, permitting comparisons with audience-specific source availability; no universal public availability is implied."@en .
+
+e:validationAssumption a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:Proposition ;
+  rdfs:label "validation assumption"@en ;
+  rdfs:comment "Explicit assumption or condition qualifying the design or interpretation (such as stationarity, independence, processing chronology or cost treatment); it is not asserted to hold."@en .
+
+e:validationEvaluation a owl:ObjectProperty ;
+  rdfs:domain e:LearningValidationPlan ; rdfs:range e:EvidenceAssessment ;
+  rdfs:label "associated validation evaluation"@en ;
+  rdfs:comment "Identified assessment record linked to this plan; neither successful execution nor warranted generalisation nor deployment follows from the link."@en .
