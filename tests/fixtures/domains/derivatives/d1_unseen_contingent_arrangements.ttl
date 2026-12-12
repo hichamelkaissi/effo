@@ -1,0 +1,76 @@
+# D1 synthetic unfamiliar-domain KG. Not claims about actual ecology/insurance.
+# Non-financial rights/obligations MUST NOT be auto-classified as derivatives.
+@prefix e: <https://w3id.org/effo/> .
+@prefix n: <urn:effo:derivatives:d1:unseen:> .
+
+# Resource-use contingency is expressible without creating a derivative instrument.
+n:wetlandAuthority a e:EconomicAgent .
+n:communityCooperative a e:EconomicAgent .
+n:waterAccessAgreement a e:EconomicAgreement ;
+  e:agreementParty n:wetlandAuthority, n:communityCooperative ;
+  e:agreementClaim n:conditionalAccessRight ;
+  e:agreementObligation n:restorationDuty .
+n:conditionalAccessRight a e:DirectedClaim ; e:rightHolder n:communityCooperative ;
+  e:correspondingObligation n:restorationDuty ; e:rightTerms n:waterAccessTerms .
+n:restorationDuty a e:EconomicObligation ; e:obligor n:wetlandAuthority ;
+  e:obligationTerms n:restorationTerms .
+n:waterAccessTerms a e:InformationContent .
+n:restorationTerms a e:InformationContent .
+n:waterThresholdCondition a e:Proposition ; e:hasApplicability n:seasonContext .
+n:seasonContext a e:ApplicabilityContext .
+n:waterAccessPayoff a e:PayoffSpecification ; e:payoffSubject n:waterAccessAgreement ;
+  e:payoffCondition n:waterThresholdCondition ; e:payoffRepresentation n:accessFormula .
+n:accessFormula a e:MathematicalExpressionRecord .
+n:proposedRelease a e:ActivityPlan .
+
+# Two incompatible research accounts remain independently attributed; neither
+# records an actual flood, an exercised right or a realised environmental benefit.
+n:riverModelA a e:ModelSpecification .
+n:riverModelB a e:ModelSpecification .
+n:riverClaimA a e:Proposition ; e:hasApplicability n:seasonContext .
+n:riverClaimB a e:Proposition ; e:hasApplicability n:seasonContext .
+n:wetlandPaperA a e:SourceVersion .
+n:wetlandPaperB a e:SourceVersion .
+n:wetlandProvenanceA a e:ProvenanceRecord ; e:sourceVersion n:wetlandPaperA .
+n:wetlandProvenanceB a e:ProvenanceRecord ; e:sourceVersion n:wetlandPaperB .
+n:wetlandReportA a e:AssertionRecord ; e:assertsContent n:riverClaimA ;
+  e:hasProvenance n:wetlandProvenanceA .
+n:wetlandReportB a e:AssertionRecord ; e:assertsContent n:riverClaimB ;
+  e:hasProvenance n:wetlandProvenanceB .
+n:wetlandResultA a e:ScientificResult ; e:resultContent n:riverClaimA ;
+  e:resultSpecification n:riverModelA .
+n:wetlandResultB a e:ScientificResult ; e:resultContent n:riverClaimB ;
+  e:resultSpecification n:riverModelB .
+n:wetlandCompare a e:ModelComparison ; e:comparisonBaseline n:riverModelA ;
+  e:comparisonTarget n:riverModelB .
+n:wetlandEvidenceA a e:EvidenceItem ; e:evidenceSource n:wetlandPaperA .
+n:wetlandEvidenceB a e:EvidenceItem ; e:evidenceSource n:wetlandPaperB .
+n:studyMethod a e:AssessmentMethod .
+n:wetlandReviewA a e:EvidenceAssessment ; e:assessmentTarget n:riverClaimA ;
+  e:assessmentMethod n:studyMethod ; e:hasEvidence n:wetlandEvidenceA .
+n:wetlandReviewB a e:EvidenceAssessment ; e:assessmentTarget n:riverClaimB ;
+  e:assessmentMethod n:studyMethod ; e:hasEvidence n:wetlandEvidenceB .
+
+# Unfamiliar data capacity contingent right and financing product deliberately
+# share general contract/entitlement/payoff patterns but not classifications.
+n:computeAgreement a e:EconomicAgreement ; e:agreementClaim n:computeUseRight .
+n:computeUseRight a e:DirectedClaim ; e:rightHolder n:communityCooperative .
+n:computeCondition a e:Proposition .
+n:computePayoff a e:PayoffSpecification ; e:payoffSubject n:computeAgreement ;
+  e:payoffCondition n:computeCondition .
+
+# New financial product: general DerivativeInstrument is enough; there need not
+# be a canonical class for every payout or named product family.
+n:rainfallIndexedFinancialProduct a e:DerivativeInstrument ;
+  e:instrumentTerms n:rainfallIndexTerms ; e:instrumentAgreement n:rainfallAgreement .
+n:rainfallIndexTerms a e:InstrumentTerms .
+n:rainfallAgreement a e:EconomicAgreement ; e:agreementClaim n:rainfallClaim ;
+  e:agreementObligation n:rainfallDuty .
+n:rainfallClaim a e:DirectedClaim ; e:correspondingObligation n:rainfallDuty .
+n:rainfallDuty a e:EconomicObligation .
+n:rainfallThreshold a e:Proposition .
+n:rainfallPayoff a e:PayoffSpecification ; e:payoffSubject n:rainfallIndexedFinancialProduct ;
+  e:payoffCondition n:rainfallThreshold .
+n:rainfallContingentFlow a e:ContingentCashFlow ;
+  e:cashFlowInstrument n:rainfallIndexedFinancialProduct ;
+  e:cashFlowTerms n:rainfallIndexTerms ; e:cashFlowCondition n:rainfallThreshold .

@@ -1,0 +1,409 @@
+{
+  "stage": "D1",
+  "workstream": "derivatives",
+  "baseline_commit": "758d3f575b3e",
+  "name": "Derivatives — foundational concepts, reuse audit and open-world acceptance",
+  "architectural_boundary": "The ontology specifies reusable semantic commitments, NOT a populated knowledge graph; the two data fixtures are synthetic ABoxes only.",
+  "principles": [
+    "reuse-before-minting; open-world; domain-neutral; minimal semantic commitments",
+    "no financial instrument taxonomy closed to unfamiliar derivatives",
+    "no universal pricing theory, arbitrage assumption, stochastic process, hedging strategy or clearing regime",
+    "contractual right, obligation, term, described cash flow, proposed activity and actual occurrence retain distinct identities",
+    "asserted content, model result, evidence assessment, and realised event remain distinct and context/source qualified",
+    "finite RDFS entailments and SPARQL queries are not proof of universal empirical generality, knowledge or OWL2DL completeness"
+  ],
+  "phase_character": "reuse audit and tested prospective competencies; no ontology module, no canonical vocabulary or axioms",
+  "new_vocabulary": {
+    "classes": [],
+    "properties": [],
+    "axioms": []
+  },
+  "ontology_modules_reused": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/resources.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/value-money.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-payoffs.ttl",
+    "ontology/domains/financial-instruments-markets/market-trading.ttl",
+    "ontology/domains/financial-instruments-markets/clearing-settlement.ttl"
+  ],
+  "fixtures": [
+    "tests/fixtures/domains/derivatives/d1_contracts_models_and_markets.ttl",
+    "tests/fixtures/domains/derivatives/d1_unseen_contingent_arrangements.ttl"
+  ],
+  "test_suite": "tests/test_derivatives_d1.py",
+  "reference_basis": [
+    {
+      "source": "John C. Hull, Options, Futures, and Other Derivatives, 11th ed., Global Edition (Pearson, copyright 2022; supplied file labelled 2021)",
+      "selected_locations": "Chapter 1 pp 28–33 on forwards, futures and options; Chapter 2 pp 46–65 clearing and margin; Chapters 5, 7, 10, 15, 25, 35 on forward pricing, swaps, option conditions, model valuation, credit and unusual underlyings",
+      "use": "Separate agreement, position, quote, clearing process, payoff description and model; not evidence of a real transaction or timeless market practice."
+    },
+    {
+      "source": "John C. Hull, Fundamentals of Futures and Options Markets, 8th ed., Global Edition (Pearson, 2017)",
+      "selected_locations": "Chapter 1 pp 17–34; Chapter 2 pp 40–60; Chapter 7 pp 174–205; Chapters 22–24 pp 499–546",
+      "use": "Forward/futures commitment vs option right; settlement differences, swaps and unfamiliar weather/energy cases."
+    },
+    {
+      "source": "Robert L. McDonald, Derivatives Markets, 3rd ed. (Pearson, 2013)",
+      "selected_locations": "Chapters 1–3 on contracts, hedging and conditional exposures; Chapters 5–8 on forwards, futures and swaps; Chapters 9–14 on option pricing; Chapters 15–17 and 27 on structured and credit uses",
+      "use": "Heterogeneous derivatives, financial engineering and opposing long/short positions; no universal hedge effectiveness."
+    },
+    {
+      "source": "Thomas Mazzoni, A First Course in Quantitative Finance (Cambridge, 2018)",
+      "selected_locations": "Chapter 11 pp 209–220, esp. pp 211–215 (forward and call payoffs, model-local assumptions and put-call parity); Chapters 12–14 on competing pricing model constructions",
+      "use": "Distinguish contractual conditions and payoff expressions from arbitrage model assumptions and model-derived prices."
+    },
+    {
+      "source": "Sheldon M. Ross, An Elementary Introduction to Mathematical Finance, 3rd ed. (Cambridge, 2011)",
+      "selected_locations": "Preface; Chapters 5–9 on arbitrage, option valuation and limitations; Chapter 13 on exotic options; Chapter 14 on oil price data and models",
+      "use": "Model sensitivity and alternative valuation frameworks; do not impose Black–Scholes or a risk-neutral measure."
+    },
+    {
+      "source": "John C. Hull, Options, Futures, and Other Derivatives, 11th ed. Solutions Manual (supplied PDF)",
+      "selected_locations": "Chapter 1 practice questions, specifically 1.1, 1.14, 1.18 and 1.22",
+      "use": "Worked counterexamples distinguishing long/short payoff, option exercise, forward obligation, hedge and realised profit; exercise illustrations only."
+    },
+    {
+      "source": "John C. Hull, Student’s Solutions Manual and Study Guide for Fundamentals of Futures and Options Markets, 8th ed. (2014)",
+      "selected_locations": "Chapter 1 pp 1–3; contrast option rights with forwards/futures obligations, OTC vs exchange clearing and hedging vs speculation",
+      "use": "Pedagogical examples rather than legal or empirical authority."
+    },
+    {
+      "source": "Thomas Mazzoni, A First Course in Quantitative Finance, instructor solutions (2018)",
+      "selected_locations": "Chapters 2–3 probability, information filtration and mathematical modelling exercises",
+      "use": "Computational worked examples; probability distributions or filtrations belong to model context, not derivative class restrictions."
+    },
+    {
+      "source": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "selected_locations": "Maintainer-specified epistemological guide; not a file in this D1 upload",
+      "use": "Knowledge claims require more than attributed statements or a populated KG; distinguish judgement and evidence."
+    },
+    {
+      "source": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science",
+      "selected_locations": "Maintainer-specified philosophy of science guide; not a file in this D1 upload",
+      "use": "Models/theories, competing accounts, empirical tests and real outcomes must remain distinguishable."
+    }
+  ],
+  "reuse_findings": [
+    {
+      "capability": "DerivativeInstrument is a subtype of FinancialInstrument",
+      "ontology": "core/financial-instruments",
+      "decision": "reuse"
+    },
+    {
+      "capability": "Agreements, rights, obligations and party-relative positions",
+      "ontology": "core/rights-obligations + core/financial-instruments",
+      "decision": "reuse"
+    },
+    {
+      "capability": "Contractual scheduled/contingent cash flows and separate payments",
+      "ontology": "core/financial-instruments + core/activities",
+      "decision": "reuse"
+    },
+    {
+      "capability": "Model-local payoffs, valuations, quoted prices and market trading",
+      "ontology": "asset-pricing/payoffs + core/value-money + FIM market-trading",
+      "decision": "reuse"
+    },
+    {
+      "capability": "Futures clearing/margin instructions versus actual settlement",
+      "ontology": "FIM clearing-settlement",
+      "decision": "reuse"
+    },
+    {
+      "capability": "Competing scientific models, assertions, assessment, provenance, uncertainty",
+      "ontology": "foundations/epistemology + foundations/context",
+      "decision": "reuse"
+    }
+  ],
+  "future_gap_hypotheses_not_automatically_approved": [
+    {
+      "stage": "D2",
+      "question": "Would a generic, explicitly contextual relationship to the underlying/reference object or variable materially improve contract-level joins without overclassifying every derivative?",
+      "admission_test": "show at least two contract families requiring a safe inference unavailable from existing terms"
+    },
+    {
+      "stage": "D3",
+      "question": "Is a reusable contract-to-exercisable-entitlement bridge needed beyond DirectedClaim and rightTerms for exercise windows and contingent writer duties?",
+      "admission_test": "show an actual legal/right-vs-exercise reasoning gap across unseen contracts"
+    },
+    {
+      "stage": "D4",
+      "question": "Does a multi-leg generic agreement/component relation improve swap and cross-domain contractual modelling beyond existing cash flows and agreements?",
+      "admission_test": "demonstrate a missing, transferable competency, not just a convenient label"
+    },
+    {
+      "stage": "D5",
+      "question": "Can changing pricing assumptions, collateral conventions and model families be represented entirely using existing model, valuations and contexts?",
+      "admission_test": "test competing calibrations without inferring empirical validity"
+    },
+    {
+      "stage": "D6-D7",
+      "question": "Can cases spanning non-financial underlyings, unusual settlement and disputed sources use these semantics under the full OWL/SHACL pipeline?",
+      "admission_test": "positive and adversarial unseen graph tests plus existing historical ontology locks"
+    }
+  ],
+  "not_entailed": [
+    "forward contract means an actual delivery occurred",
+    "an option right implies exercise, transfer, legal enforceability or realised payoff",
+    "a futures margin instruction means margin was paid or clearing finalised",
+    "a quote or trading plan implies an executed transaction or a transaction price",
+    "a derivative position must be an asset or always have a positive value",
+    "all derivatives are cash-settled or all require an underlying that is traded",
+    "a payoff function is a realised payment",
+    "a model valuation is a market quote or the objectively true value",
+    "any pricing model, probability measure, Black–Scholes, arbitrage-freedom or hedging assumption is globally true",
+    "an assertion in a document makes its proposition true or known",
+    "absence of a triple establishes that an event did not occur under open-world semantics",
+    "finite RDFS/SPARQL checks establish complete OWL2DL validation or empirical generality"
+  ],
+  "competency_questions": [
+    {
+      "id": "D1-CQ01",
+      "category": "Instrument layering",
+      "question": "Can a derivative instrument be represented separately from agreement and terms?",
+      "epistemic_boundary": "Existence of an agreement does not establish performance or enforceability."
+    },
+    {
+      "id": "D1-CQ02",
+      "category": "Contract roles",
+      "question": "Can two distinct obligations and their parties coexist under one forward agreement?",
+      "epistemic_boundary": "Neither obligation is a payment event."
+    },
+    {
+      "id": "D1-CQ03",
+      "category": "Contract roles",
+      "question": "Can a directed claim be linked to a specific counterparty obligation?",
+      "epistemic_boundary": "The link is not evidence of enforceability."
+    },
+    {
+      "id": "D1-CQ04",
+      "category": "Positions",
+      "question": "Can long and short positions refer to the same instrument without mandatory asset/liability classifications?",
+      "epistemic_boundary": "FinancialPosition is role-relative and not automatically an asset."
+    },
+    {
+      "id": "D1-CQ05",
+      "category": "Cash flows",
+      "question": "Can a forward have a scheduled contractual monetary flow without an actual transfer?",
+      "epistemic_boundary": "Scheduled cash flows do not entail payment."
+    },
+    {
+      "id": "D1-CQ06",
+      "category": "Payoffs",
+      "question": "Can a contractual cash flow be considered in a payoff description without identifying the two?",
+      "epistemic_boundary": "A payoff is information, not performance."
+    },
+    {
+      "id": "D1-CQ07",
+      "category": "Options",
+      "question": "Can an option holder have a distinct contractual claim to exercise?",
+      "epistemic_boundary": "A right is not an exercise activity."
+    },
+    {
+      "id": "D1-CQ08",
+      "category": "Options",
+      "question": "Can an option writer have a corresponding but independent obligation?",
+      "epistemic_boundary": "No actual exercise or delivery follows."
+    },
+    {
+      "id": "D1-CQ09",
+      "category": "Options",
+      "question": "Can contingent flow conditions be propositions scoped to an applicability context?",
+      "epistemic_boundary": "A conditional proposition is not asserted to be true."
+    },
+    {
+      "id": "D1-CQ10",
+      "category": "Options",
+      "question": "Can the contractual holder/writer positions be recovered without identifying them with the instrument?",
+      "epistemic_boundary": "Positions are not contract identity."
+    },
+    {
+      "id": "D1-CQ11",
+      "category": "Payoffs",
+      "question": "Can option exercise conditions and payoff expressions be represented independently?",
+      "epistemic_boundary": "No hard-coded max function or universal exercise policy."
+    },
+    {
+      "id": "D1-CQ12",
+      "category": "Market",
+      "question": "Can a reported option quote be distinguished from its economic value?",
+      "epistemic_boundary": "A quote is not an executed trade."
+    },
+    {
+      "id": "D1-CQ13",
+      "category": "Market",
+      "question": "Can a proposed trading instruction be linked without inferring a transaction?",
+      "epistemic_boundary": "A plan is not a transaction."
+    },
+    {
+      "id": "D1-CQ14",
+      "category": "Market",
+      "question": "Can a quotation carry a separate market context, source and time?",
+      "epistemic_boundary": "A timestamp is not proof of historical access."
+    },
+    {
+      "id": "D1-CQ15",
+      "category": "Valuation",
+      "question": "Can two different models provide competing values of one claim?",
+      "epistemic_boundary": "Neither model becomes the uniquely correct theory."
+    },
+    {
+      "id": "D1-CQ16",
+      "category": "Valuation",
+      "question": "Can a model valuation be joined to its payoff and named model?",
+      "epistemic_boundary": "The valuation is not a realised gain."
+    },
+    {
+      "id": "D1-CQ17",
+      "category": "Valuation",
+      "question": "Can an attributed monetary amount be attached to each valuation without treating the quote as equal?",
+      "epistemic_boundary": "Different values can coexist."
+    },
+    {
+      "id": "D1-CQ18",
+      "category": "Models",
+      "question": "Can a model comparison record identify baseline and alternative without equality entailment?",
+      "epistemic_boundary": "Comparison is not equivalence or validation."
+    },
+    {
+      "id": "D1-CQ19",
+      "category": "Evidence",
+      "question": "Can a reported model claim be tied to an identified source version?",
+      "epistemic_boundary": "An assertion is not truth."
+    },
+    {
+      "id": "D1-CQ20",
+      "category": "Evidence",
+      "question": "Can evidence for two claims be independently attributed?",
+      "epistemic_boundary": "One source must not silently validate the other."
+    },
+    {
+      "id": "D1-CQ21",
+      "category": "Evidence",
+      "question": "Can assessment methods and evidence be joined to an exact proposition?",
+      "epistemic_boundary": "An assessment is not knowledge."
+    },
+    {
+      "id": "D1-CQ22",
+      "category": "Futures",
+      "question": "Can a futures contract have a documented clearing/margin instruction without an actual payment?",
+      "epistemic_boundary": "Clearing description does not entail settlement."
+    },
+    {
+      "id": "D1-CQ23",
+      "category": "Swaps",
+      "question": "Can two cash-flow legs be attached to one swap with different conditions?",
+      "epistemic_boundary": "No fixed leg-count restriction or automatic netting."
+    },
+    {
+      "id": "D1-CQ24",
+      "category": "Swaps",
+      "question": "Can an actual payment for an identified leg be represented independently of the other leg?",
+      "epistemic_boundary": "One paid leg does not imply other leg performance."
+    },
+    {
+      "id": "D1-CQ25",
+      "category": "Reasoning",
+      "question": "Does OWL/RDFS infer that DerivativeInstrument is FinancialInstrument?",
+      "epistemic_boundary": "Limited subclass entailment only."
+    },
+    {
+      "id": "D1-CQ26",
+      "category": "Reasoning",
+      "question": "Does OWL/RDFS infer that ContingentCashFlow is ContractualCashFlow?",
+      "epistemic_boundary": "Does not infer execution."
+    },
+    {
+      "id": "D1-CQ27",
+      "category": "Reasoning",
+      "question": "Does OWL/RDFS infer that QuotedPriceRecord is PriceRecord?",
+      "epistemic_boundary": "Does not infer a transaction price."
+    },
+    {
+      "id": "D1-CQ28",
+      "category": "Reasoning",
+      "question": "Do property domains and ranges support reuse across sparse new instance data?",
+      "epistemic_boundary": "Open world: missing details remain unspecified."
+    },
+    {
+      "id": "D1-CQ29",
+      "category": "Adversarial",
+      "question": "Does a join reject a claim linked to the wrong writer obligation?",
+      "epistemic_boundary": "No spurious claim-to-obligation matching."
+    },
+    {
+      "id": "D1-CQ30",
+      "category": "Adversarial",
+      "question": "Does a join reject a valuation with the wrong payoff subject?",
+      "epistemic_boundary": "No accidental model/subject conflation."
+    },
+    {
+      "id": "D1-CQ31",
+      "category": "Adversarial",
+      "question": "Does a provenance join reject evidence from an unrelated source?",
+      "epistemic_boundary": "Source integrity is not optional when required by a query."
+    },
+    {
+      "id": "D1-CQ32",
+      "category": "Unseen",
+      "question": "Can a wetland resource-access agreement use general rights and obligations with no financial classification?",
+      "epistemic_boundary": "Unknown domains must remain representable."
+    },
+    {
+      "id": "D1-CQ33",
+      "category": "Unseen",
+      "question": "Can an ecological outcome be represented as a contingent payoff without a cash flow?",
+      "epistemic_boundary": "Payoffs need not be monetary."
+    },
+    {
+      "id": "D1-CQ34",
+      "category": "Unseen",
+      "question": "Can rival ecological scientific conclusions retain separate sources and model specifications?",
+      "epistemic_boundary": "Model-local claims are not observed phenomena."
+    },
+    {
+      "id": "D1-CQ35",
+      "category": "Unseen",
+      "question": "Can a new information-capacity arrangement be represented with existing rights and payoff structures?",
+      "epistemic_boundary": "No unbounded product-class proliferation."
+    },
+    {
+      "id": "D1-CQ36",
+      "category": "Unseen",
+      "question": "Can a new rainfall-indexed instrument be a DerivativeInstrument without a newly minted subclass?",
+      "epistemic_boundary": "New products must not require schema edits."
+    },
+    {
+      "id": "D1-CQ37",
+      "category": "Governance",
+      "question": "Is the D1 work wholly additive and without new canonical classes or properties?",
+      "epistemic_boundary": "Acceptance phase is not a product taxonomy."
+    },
+    {
+      "id": "D1-CQ38",
+      "category": "Governance",
+      "question": "Are D1 synthetic graphs kept out of the ontology import closure?",
+      "epistemic_boundary": "Data graphs are not OWL schemas."
+    },
+    {
+      "id": "D1-CQ39",
+      "category": "Epistemology",
+      "question": "Do the tests refrain from asserting no-arbitrage, Black-Scholes truth, perfect hedging or profit?",
+      "epistemic_boundary": "Pricing theory is conditional, not reality."
+    },
+    {
+      "id": "D1-CQ40",
+      "category": "Epistemology",
+      "question": "Do tests distinguish formal inference from empirical confirmation and scientific knowledge?",
+      "epistemic_boundary": "Finite RDFS/SPARQL tests prove only bounded formal consequences."
+    }
+  ]
+}

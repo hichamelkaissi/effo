@@ -1,0 +1,132 @@
+# D1 synthetic documentary KG, NOT EFFO ontology vocabulary and NOT empirical data.
+# All institutions, instruments, prices, statements and models below are fictional.
+@prefix e: <https://w3id.org/effo/> .
+@prefix d: <urn:effo:derivatives:d1:contracts:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# An OTC currency forward: instrument, agreement, terms, obligations, positions,
+# described cash flow and payoff are DISTINCT. No payment or trade is asserted.
+d:exporter a e:EconomicAgent .
+d:dealer a e:EconomicAgent .
+d:forward a e:DerivativeInstrument ; e:instrumentAgreement d:forwardAgreement ;
+    e:instrumentTerms d:forwardTerms ; e:instrumentMaturity d:forwardMaturity .
+d:forwardTerms a e:InstrumentTerms .
+d:forwardMaturity a e:TemporalContext .
+d:forwardAgreement a e:EconomicAgreement ; e:agreementParty d:exporter, d:dealer ;
+    e:agreementObligation d:deliverCurrency, d:payCurrency ;
+    e:agreementClaim d:receiveCurrencyClaim .
+d:deliverCurrency a e:EconomicObligation ; e:obligor d:exporter ; e:obligationTerms d:forwardTerms .
+d:payCurrency a e:EconomicObligation ; e:obligor d:dealer ; e:obligationTerms d:forwardTerms .
+d:receiveCurrencyClaim a e:DirectedClaim ; e:rightHolder d:exporter ;
+    e:claimCounterparty d:dealer ; e:correspondingObligation d:payCurrency ;
+    e:rightTerms d:forwardTerms .
+d:forwardLong a e:FinancialPosition ; e:positionInstrument d:forward ;
+    e:positionBearer d:exporter ; e:positionContext d:forwardContext .
+d:forwardShort a e:FinancialPosition ; e:positionInstrument d:forward ;
+    e:positionBearer d:dealer ; e:positionContext d:forwardContext .
+d:forwardContext a e:Context .
+d:promisedDelivery a e:ScheduledCashFlow ;
+    e:cashFlowInstrument d:forward ; e:cashFlowTerms d:forwardTerms ;
+    e:cashFlowPayer d:dealer ; e:cashFlowPayee d:exporter ;
+    e:cashFlowDue d:forwardMaturity ; e:cashFlowAmount d:paymentAmount .
+d:paymentAmount a e:QuantityValue ; e:quantityNumber "100000"^^xsd:decimal ; e:quantityUnit d:usdUnit .
+d:usdUnit a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+d:forwardPayoff a e:PayoffSpecification ; e:payoffSubject d:forward ;
+    e:payoffContractualFlow d:promisedDelivery ; e:payoffRepresentation d:forwardPayoffExpression .
+d:forwardPayoffExpression a e:MathematicalExpressionRecord .
+
+# A European-style call: a holder's contractual right and writer's obligation
+# are separately represented. A model condition is not an exercise occurrence.
+d:call a e:DerivativeInstrument ; e:instrumentAgreement d:callAgreement ;
+    e:instrumentTerms d:callTerms ; e:instrumentMaturity d:callExpiry .
+d:callTerms a e:InstrumentTerms .
+d:callExpiry a e:TemporalContext .
+d:callAgreement a e:EconomicAgreement ; e:agreementParty d:investor, d:writer ;
+    e:agreementClaim d:exerciseRight ; e:agreementObligation d:writerDuty .
+d:investor a e:EconomicAgent .
+d:writer a e:EconomicAgent .
+d:exerciseRight a e:DirectedClaim ; e:rightHolder d:investor ;
+    e:claimCounterparty d:writer ; e:correspondingObligation d:writerDuty ;
+    e:rightTerms d:callTerms .
+d:writerDuty a e:EconomicObligation ; e:obligor d:writer ;
+    e:obligationTerms d:callTerms .
+d:callHolderPosition a e:FinancialAssetPosition ; e:positionBearer d:investor ;
+    e:positionInstrument d:call ; e:positionClaim d:exerciseRight .
+d:callWriterPosition a e:FinancialLiabilityPosition ; e:positionBearer d:writer ;
+    e:positionInstrument d:call ; e:positionObligation d:writerDuty .
+d:inMoneyCondition a e:Proposition ; e:hasApplicability d:optionScenario .
+d:optionScenario a e:ApplicabilityContext .
+d:callConditionalFlow a e:ContingentCashFlow ; e:cashFlowInstrument d:call ;
+    e:cashFlowTerms d:callTerms ; e:cashFlowCondition d:inMoneyCondition .
+d:callPayoff a e:PayoffSpecification ; e:payoffSubject d:call ;
+    e:payoffCondition d:inMoneyCondition ; e:payoffContractualFlow d:callConditionalFlow ;
+    e:payoffRepresentation d:callPayoffExpression .
+d:callPayoffExpression a e:MathematicalExpressionRecord .
+
+# Reported quote, proposed trade and candidate model valuation are NOT executions.
+d:quotedCall a e:QuotedPriceRecord ; e:valueSubject d:call ;
+    e:valueContext d:quotedMarketContext ; e:valueBasis d:quotedTermsBasis ;
+    e:valueTime d:observationContext ; e:monetaryValue d:quoteAmount .
+d:quoteAmount a e:QuantityValue ; e:quantityUnit d:usdUnit ; e:quantityNumber "7.20"^^xsd:decimal .
+d:quotedMarketContext a e:Context .
+d:quotedTermsBasis a e:ValueBasis .
+d:observationContext a e:TemporalContext .
+d:proposedOrder a e:ActivityPlan .
+d:optionMarketAccount a e:MarketTradingSpecification ;
+    e:tradingSubject d:call ; e:tradingPlan d:proposedOrder ;
+    e:tradingQuotation d:quotedCall ; e:tradingSource d:dealerBulletin ;
+    e:tradingContext d:quotedMarketContext .
+d:dealerBulletin a e:SourceVersion .
+d:modelSource a e:SourceVersion .
+d:modelContext a e:Context .
+d:modelBasis a e:ValueBasis .
+d:binomialModel a e:ModelSpecification .
+d:stochasticModel a e:ModelSpecification .
+d:valuationMethod a e:AssessmentMethod .
+d:valuationA a e:ValuationRecord ; e:valueSubject d:call ;
+    e:valueContext d:modelContext ; e:valueBasis d:modelBasis ;
+    e:valuationSpecification d:binomialModel ; e:valuationPayoff d:callPayoff ;
+    e:valuationMethod d:valuationMethod ; e:monetaryValue d:modelValueA .
+d:valuationB a e:ValuationRecord ; e:valueSubject d:call ;
+    e:valueContext d:modelContext ; e:valueBasis d:modelBasis ;
+    e:valuationSpecification d:stochasticModel ; e:valuationPayoff d:callPayoff ;
+    e:valuationMethod d:valuationMethod ; e:monetaryValue d:modelValueB .
+d:modelValueA a e:QuantityValue ; e:quantityUnit d:usdUnit ; e:quantityNumber "6.85"^^xsd:decimal .
+d:modelValueB a e:QuantityValue ; e:quantityUnit d:usdUnit ; e:quantityNumber "7.05"^^xsd:decimal .
+d:modelCompare a e:ModelComparison ; e:comparisonBaseline d:binomialModel ;
+    e:comparisonTarget d:stochasticModel .
+d:valuationClaimA a e:Proposition .
+d:valuationClaimB a e:Proposition .
+d:reportA a e:AssertionRecord ; e:assertsContent d:valuationClaimA ; e:hasProvenance d:provenanceA .
+d:reportB a e:AssertionRecord ; e:assertsContent d:valuationClaimB ; e:hasProvenance d:provenanceB .
+d:provenanceA a e:ProvenanceRecord ; e:sourceVersion d:modelSource .
+d:provenanceB a e:ProvenanceRecord ; e:sourceVersion d:dealerBulletin .
+d:modelEvidence a e:EvidenceItem ; e:evidenceSource d:modelSource .
+d:dealerEvidence a e:EvidenceItem ; e:evidenceSource d:dealerBulletin .
+d:modelReview a e:EvidenceAssessment ; e:assessmentTarget d:valuationClaimA ;
+    e:assessmentMethod d:valuationMethod ; e:hasEvidence d:modelEvidence .
+d:quoteReview a e:EvidenceAssessment ; e:assessmentTarget d:valuationClaimB ;
+    e:assessmentMethod d:valuationMethod ; e:hasEvidence d:dealerEvidence .
+
+# A futures contract with a margin/settlement DESCRIPTION, not payment evidence.
+d:futures a e:DerivativeInstrument ; e:instrumentTerms d:futuresTerms .
+d:futuresTerms a e:InstrumentTerms .
+d:clearingAccount a e:ClearingSettlementSpecification ; e:clearingSubject d:futures ;
+    e:clearingInstruction d:marginInstruction ; e:clearingSource d:marketRulebook .
+d:marginInstruction a e:InformationContent .
+d:marketRulebook a e:SourceVersion .
+
+# A two-leg swap with a separately documented, *actual* earlier payment.
+d:swap a e:DerivativeInstrument ; e:instrumentAgreement d:swapAgreement ; e:instrumentTerms d:swapTerms .
+d:swapTerms a e:InstrumentTerms .
+d:swapAgreement a e:EconomicAgreement ; e:agreementObligation d:fixedDuty, d:floatingDuty .
+d:fixedDuty a e:EconomicObligation ; e:obligationTerms d:swapTerms .
+d:floatingDuty a e:EconomicObligation ; e:obligationTerms d:swapTerms .
+d:fixedLeg a e:ScheduledCashFlow ; e:cashFlowInstrument d:swap ;
+    e:cashFlowTerms d:swapTerms ; e:cashFlowDue d:swapPaymentDate ;
+    e:cashFlowRelatedPayment d:attestedPriorPayment .
+d:floatingLeg a e:ContingentCashFlow ; e:cashFlowInstrument d:swap ;
+    e:cashFlowTerms d:swapTerms ; e:cashFlowCondition d:referenceRateCondition .
+d:referenceRateCondition a e:Proposition .
+d:swapPaymentDate a e:TemporalContext .
+d:attestedPriorPayment a e:PaymentActivity ; e:paymentRelatedObligation d:fixedDuty .
