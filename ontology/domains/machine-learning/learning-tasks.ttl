@@ -1,0 +1,44 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/machine-learning-tasks> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/machine-learning-tasks/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/machine-learning-activities> ;
+  rdfs:label "EFFO learning task semantics"@en ;
+  rdfs:comment "Optional, domain-neutral learning task layer. The task, execution, learned specification, evaluation and empirical warrant remain separate. No closed paradigm enumeration, mandatory labels, feedback, probability interpretation, data-generating assumption, training completion or model success is asserted."@en .
+
+e:LearningTaskSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Learning task specification"@en ;
+  rdfs:comment "Identified description of a learning problem or information-use objective. May describe supervised, unsupervised, self-supervised, semi-supervised, probabilistic, representation-based, reinforcement, hybrid or novel learning without assigning any mutually exclusive or exhaustive family. A task is neither its execution nor evidence that the problem is solved."@en .
+
+e:learningTask a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:LearningTaskSpecification ;
+  rdfs:label "learning task"@en ;
+  rdfs:comment "Task description adopted by an identified learning activity; a task description alone does not imply any activity."@en .
+
+e:taskInformation a owl:ObjectProperty ;
+  rdfs:domain e:LearningTaskSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "task information"@en ;
+  rdfs:comment "Available or intended information described for the task, including observations, variables, features or source material; this does not establish that the data were available to or consumed by any specific run."@en .
+
+e:taskTarget a owl:ObjectProperty ;
+  rdfs:domain e:LearningTaskSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "task target"@en ;
+  rdfs:comment "What the task seeks to predict, estimate, represent, optimise or explain. Absence of an explicit target is permitted; target declarations do not imply truth or empirical identification."@en .
+
+e:taskFeedback a owl:ObjectProperty ;
+  rdfs:domain e:LearningTaskSpecification ; rdfs:range e:Entity ;
+  rdfs:label "task feedback"@en ;
+  rdfs:comment "Identified labels, preferences, rewards, self-derived signals, interaction events or other feedback made relevant to the task. It need not be an independent ground truth, be observed by a run or be present at all."@en .
+
+e:taskApproach a owl:ObjectProperty ;
+  rdfs:domain e:LearningTaskSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "task approach"@en ;
+  rdfs:comment "Locally specified learning approach or methodological description. Multiple and novel approaches are permitted, with no builtin enumeration, disjointness, precedence or claim of methodological superiority."@en .
+
+e:taskAssumption a owl:ObjectProperty ;
+  rdfs:domain e:LearningTaskSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "task assumption"@en ;
+  rdfs:comment "Explicitly described task condition or auxiliary assumption. A linked proposition is not asserted true and does not imply that the task, method or evaluation satisfies it."@en .

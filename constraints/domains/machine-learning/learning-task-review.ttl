@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt-in warning-only structural and evidence-dependence review. No SHACL closure,
+# mandatory paradigm, target, label or feedback. Missing triples are not falsehoods.
+e:ML2LearningTaskReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetClass e:LearningTaskSpecification ;
+  sh:property [ sh:path e:taskInformation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:taskTarget ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:taskFeedback ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:taskApproach ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:taskAssumption ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Task feedback appears identical to or derived from task information. This can be legitimate in self-supervision; document provenance and independence claims rather than treating it as automatic leakage." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?input ?feedback WHERE {
+        $this e:taskInformation ?input ; e:taskFeedback ?feedback .
+        ?feedback e:statDatasetDerivedFrom* ?input .
+      }""" ] .
+
+e:ML2LearningActivityTaskReview a sh:NodeShape ;
+  sh:severity sh:Warning ;
+  sh:targetClass e:MachineLearningActivity ;
+  sh:property [ sh:path e:learningTask ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:learningOutput ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [ sh:severity sh:Warning ;
+    sh:message "Evaluation data overlap with task feedback or derive from it; evaluate the independence protocol before interpreting performance as out-of-sample evidence. This does not itself establish leakage." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+      SELECT $this ?feedback ?evaluationData WHERE {
+        $this e:learningTask/e:taskFeedback ?feedback ;
+              e:learningEvaluation/e:statEvaluationDataset ?evaluationData .
+        ?evaluationData e:statDatasetDerivedFrom* ?feedback .
+      }""" ] .

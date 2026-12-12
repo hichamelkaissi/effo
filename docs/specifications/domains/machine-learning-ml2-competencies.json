@@ -1,0 +1,358 @@
+{
+  "phase": "ML2",
+  "workstream": "machine-learning-economics-finance",
+  "scope": "Optional task-based semantics for supervised, unsupervised, representation, probabilistic, reinforcement and unseen learning, with no closed method taxonomy.",
+  "ontology_module": "ontology/domains/machine-learning/learning-tasks.ttl",
+  "test_module": "tests/test_machine_learning_ml2.py",
+  "source_map": "docs/specifications/domains/machine-learning-ml2-source-map.json",
+  "competency_questions": [
+    {
+      "id": "ML2-CQ-01",
+      "question": "Does ML2 declare only one optional, non-financial learning-task class?",
+      "evidence_kind": "ontology",
+      "test": "test_single_canonical_class_with_minimal_subclass",
+      "source_ids": [
+        "LAI_XING_2025",
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-02",
+      "question": "Can an activity be linked to a task while preserving their independent types?",
+      "evidence_kind": "rdfs",
+      "test": "test_rdfs_rule_from_learning_task_property",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-03",
+      "question": "Do distinct learning paradigms share one open task vocabulary?",
+      "evidence_kind": "ontology",
+      "test": "test_exact_six_generic_properties",
+      "source_ids": [
+        "GYORFI_2012",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML2-CQ-04",
+      "question": "Can unsupervised tasks remain without a supplied label or prediction target?",
+      "evidence_kind": "retrieval",
+      "test": "test_unsupervised_task_works_without_labels_or_target",
+      "source_ids": [
+        "LAI_XING_2025",
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-05",
+      "question": "Can supervised inputs, response variable and labels remain distinct?",
+      "evidence_kind": "retrieval",
+      "test": "test_supervised_feature_label_target_are_distinct",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-06",
+      "question": "Are supervision and held-out evaluation sources retrievable separately?",
+      "evidence_kind": "retrieval",
+      "test": "test_supervised_evaluation_retains_independent_source",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-07",
+      "question": "Does an unsupervised output avoid becoming a real market trade?",
+      "evidence_kind": "negative",
+      "test": "test_unsupervised_is_not_trading_activity",
+      "source_ids": [
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML2-CQ-08",
+      "question": "Can a probabilistic task retain an explicit assumption and prior?",
+      "evidence_kind": "retrieval",
+      "test": "test_probabilistic_task_separates_prior_from_model_and_assumption",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-09",
+      "question": "Can two competing model specifications be compared conditionally without equivalence?",
+      "evidence_kind": "retrieval",
+      "test": "test_model_comparison_is_conditional_not_model_identity",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-10",
+      "question": "Are training, method and learnt model individually identified?",
+      "evidence_kind": "retrieval",
+      "test": "test_supervised_method_remains_information_content_not_run",
+      "source_ids": [
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-11",
+      "question": "Can a task accommodate assumptions without assuming them to be true?",
+      "evidence_kind": "epistemic",
+      "test": "test_probabilistic_task_separates_prior_from_model_and_assumption",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-12",
+      "question": "Can self-supervised feedback be derived from the input dataset?",
+      "evidence_kind": "retrieval",
+      "test": "test_self_supervised_signal_explicitly_derived_from_input",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-13",
+      "question": "Can one task have two learning approaches without a disjointness conflict?",
+      "evidence_kind": "ontology",
+      "test": "test_two_approaches_same_task_are_not_disjoint",
+      "source_ids": [
+        "LAI_XING_2025",
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-14",
+      "question": "Can a hybrid model have three distinct approaches?",
+      "evidence_kind": "retrieval",
+      "test": "test_hybrid_task_can_have_multiple_nonexclusive_paradigms",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-15",
+      "question": "Is an intentionally derived self-supervised label flagged as a review, not failure?",
+      "evidence_kind": "shacl",
+      "test": "test_shacl_warning_derived_feedback_is_review_not_invalidity",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-16",
+      "question": "Is evaluation reuse flagged for review without automatic leakage judgement?",
+      "evidence_kind": "shacl",
+      "test": "test_shacl_warning_evaluation_related_to_task_feedback",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-17",
+      "question": "Can uncertain model results remain distinct from empirical correctness?",
+      "evidence_kind": "epistemic",
+      "test": "test_supervised_not_a_factual_correctness_guarantee",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-18",
+      "question": "Can feedback be a reward signal and output a policy without executing market trades?",
+      "evidence_kind": "retrieval",
+      "test": "test_reinforcement_task_is_not_an_executed_market_action",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023",
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-19",
+      "question": "Can unfamiliar learning approaches be declared in data rather than the canonical TBox?",
+      "evidence_kind": "generality",
+      "test": "test_novel_approach_remains_local_and_reusable",
+      "source_ids": [
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML2-CQ-20",
+      "question": "Can attributed performance assertions retain source provenance?",
+      "evidence_kind": "epistemic",
+      "test": "test_supervised_not_a_factual_correctness_guarantee",
+      "source_ids": [
+        "NAGEL",
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-21",
+      "question": "Can future methods be appended to a task without changing ontology triples?",
+      "evidence_kind": "generality",
+      "test": "test_new_approach_can_be_added_without_any_ontology_mutation",
+      "source_ids": [
+        "LIU_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-22",
+      "question": "Do task declarations avoid universal classification into known paradigms?",
+      "evidence_kind": "negative",
+      "test": "test_no_default_class_inference_from_approach_description",
+      "source_ids": [
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-23",
+      "question": "Can task feedback be non-tabular and non-independent?",
+      "evidence_kind": "generality",
+      "test": "test_reinforcement_task_is_not_an_executed_market_action",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-24",
+      "question": "Does bounded RDFS reasoning infer task subject and target ranges?",
+      "evidence_kind": "rdfs",
+      "test": "test_bounded_rdfs_domain_range_typing",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-25",
+      "question": "Can already-defined ML1 vocabulary remain unmodified?",
+      "evidence_kind": "integration",
+      "test": "test_ml2_does_not_change_ml1_vocabulary",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-26",
+      "question": "Can conditional model comparisons be expressed without global probability axioms?",
+      "evidence_kind": "epistemic",
+      "test": "test_model_comparison_is_conditional_not_model_identity",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-27",
+      "question": "Can a scientific claim remain a proposition with explicit citation, not established knowledge?",
+      "evidence_kind": "epistemic",
+      "test": "test_unseen_provenance_and_provisional_evidence",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-28",
+      "question": "Can an unfamiliar plume-learning task reuse the same task/activity relations?",
+      "evidence_kind": "generality",
+      "test": "test_unseen_science_task_uses_same_canonical_relations",
+      "source_ids": [
+        "CAPPONI_LEHALLE_2023"
+      ]
+    },
+    {
+      "id": "ML2-CQ-29",
+      "question": "Do local novel learning families and incomplete tasks work outside finance?",
+      "evidence_kind": "generality",
+      "test": "test_unseen_targetless_novel_approach_and_nonfinancial_scope",
+      "source_ids": [
+        "GYORFI_2012"
+      ]
+    },
+    {
+      "id": "ML2-CQ-30",
+      "question": "Is task information distinct from execution inputs and performance evidence?",
+      "evidence_kind": "negative",
+      "test": "test_information_and_feedback_not_exhaustively_enumerated",
+      "source_ids": [
+        "GYORFI_2012",
+        "LOPEZ_DE_PRADO_2018"
+      ]
+    },
+    {
+      "id": "ML2-CQ-31",
+      "question": "Can incomplete task descriptions exist without a training run?",
+      "evidence_kind": "negative",
+      "test": "test_unexecuted_task_must_not_be_assumed_to_have_a_run",
+      "source_ids": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML2-CQ-32",
+      "question": "Does a favourable non-financial learning result avoid implying causal truth?",
+      "evidence_kind": "epistemic",
+      "test": "test_unseen_claim_never_materialises_unscoped_causal_fact",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-33",
+      "question": "Are open-world SHACL constraints free of mandatory algorithm or label completeness?",
+      "evidence_kind": "shacl",
+      "test": "test_no_shacl_mandatory_or_closed_world_constraints",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020"
+      ]
+    },
+    {
+      "id": "ML2-CQ-34",
+      "question": "Are all new terms free from automatic identity and cardinality restrictions?",
+      "evidence_kind": "ontology",
+      "test": "test_no_premature_identity_or_closure_axiom",
+      "source_ids": [
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML2-CQ-35",
+      "question": "Does full repository loading preserve existing statistical closure imports?",
+      "evidence_kind": "integration",
+      "test": "test_local_ontology_import_can_be_resolved_when_full_repo_available",
+      "source_ids": [
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML2-CQ-36",
+      "question": "Do ML2 terms remain distinct from existing EFFO ontology vocabulary?",
+      "evidence_kind": "integration",
+      "test": "test_live_ontology_has_no_vocabulary_collisions_if_full_repo_available",
+      "source_ids": [
+        "GYORFI_2012"
+      ]
+    }
+  ],
+  "semantic_guardrails": [
+    "No model specification entails a completed training activity.",
+    "No reported output, evaluation or prediction entails true underlying outcome.",
+    "No approach labels are mutually exclusive, exhaustive, or required on every task.",
+    "Absence of labels, feedback, target, runtime details or deployment is unknown rather than negative knowledge.",
+    "Warnings about related training/evaluation data are opt-in review signals, not claims of invalidity.",
+    "Novel scientific subjects and local algorithm families require no canonical TBox changes."
+  ],
+  "acceptance_status": "Local RDF, RDFS, and optional SHACL-SPARQL tests run. Full OWL/HermiT import-closure and repository-wide acceptance require GitHub Actions."
+}
