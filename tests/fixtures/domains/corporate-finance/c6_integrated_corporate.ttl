@@ -1,0 +1,167 @@
+# Synthetic, attributed multi-domain KG specimen; not ontology axioms or an actual firm.
+@prefix e: <https://w3id.org/effo/> .
+@prefix c: <urn:effo:cf6:corporate:> .
+@prefix app: <urn:effo:contextual-applicability-review:> .
+@prefix p2: <urn:effo:cf2:review:> .
+@prefix p4: <urn:effo:cf4:review:> .
+@prefix p5: <urn:effo:cf5:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:issuer a e:Firm .
+c:manager a e:Person .
+c:investor a e:EconomicAgent .
+c:bank a e:Organisation .
+c:oversightPanel a e:CollectiveAgent .
+c:originalSetting a e:Context .
+c:targetSetting a e:Context .
+c:oldSource a e:SourceVersion .
+c:targetSource a e:SourceVersion .
+c:independentStudy a e:SourceVersion .
+c:oversightRoleType a e:RoleType .
+c:oversightRole a e:RoleAssignment ;
+    e:roleBearer c:oversightPanel ; e:roleType c:oversightRoleType ;
+    e:assignmentContext c:targetSetting .
+c:conditionalDecision a e:DecisionSituation ;
+    e:decisionMaker c:manager ; e:decisionScope c:targetSetting ;
+    e:feasibleAlternative c:proposedPlant, c:deferProject .
+c:proposedPlant a e:DecisionAlternative .
+c:deferProject a e:DecisionAlternative .
+c:liquidResources a e:EconomicResource .
+c:plantProject a e:ActivityPlan .
+c:fundingPlan a e:ResourceAllocationSpecification ;
+    e:allocationSource c:liquidResources ; e:allocationUse c:plantProject ;
+    e:allocationDecision c:conditionalDecision ;
+    e:allocationAlternative c:proposedPlant ;
+    e:allocationContext c:targetSetting .
+c:incentiveClaim a e:Proposition .
+c:projectClaim a e:Proposition .
+c:monitoringIncentive a e:IncentiveDescription ;
+    e:incentiveSituation c:conditionalDecision ;
+    e:incentiveAlternative c:proposedPlant ;
+    e:incentiveContent c:incentiveClaim .
+c:oversightRule a e:InstitutionalRule .
+c:arrangement a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant c:issuer, c:manager, c:oversightPanel, c:bank ;
+    e:governanceRole c:oversightRole ;
+    e:governanceDecision c:conditionalDecision ;
+    e:governanceIncentive c:monitoringIncentive ;
+    e:governanceRule c:oversightRule ;
+    e:governanceContent c:incentiveClaim, c:projectClaim ;
+    e:governanceContext c:targetSetting ;
+    e:governanceSource c:targetSource .
+
+# Claim hierarchy and financing are descriptions, not verified contractual seniority.
+c:bankClaim a e:DirectedClaim .
+c:issuerObligation a e:EconomicObligation .
+c:conditionalClaimRelation a e:ClaimRelationSpecification ;
+    e:claimRelationFirst c:bankClaim ;
+    e:claimRelationSecond c:issuerObligation ;
+    e:claimRelationContent c:projectClaim ;
+    e:claimRelationContext c:targetSetting ;
+    e:claimRelationAllocation c:fundingPlan ;
+    e:claimRelationSource c:targetSource .
+
+c:targetValuation a e:ValuationRecord ;
+    e:valueSubject c:issuer ; e:valueContext c:targetSetting .
+c:scenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject c:issuer ; e:scenarioContext c:targetSetting ;
+    e:scenarioFinancing c:fundingPlan ;
+    e:scenarioValuation c:targetValuation ;
+    e:scenarioCondition c:targetPremise ;
+    e:scenarioSource c:targetSource .
+c:reportedMeasurement a e:MonetaryMeasurement .
+c:statementLine a e:AccountingStatementLine ;
+    e:accLineMeasurement c:reportedMeasurement .
+c:statement a e:AccountingFinancialStatement ;
+    e:accStatementLine c:statementLine ;
+    e:accStatementSource c:targetSource .
+
+# Attributed network liability is not an executed payment or a realised default.
+c:liabilityEntry a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryDebtor c:issuer ;
+    e:fnEntryCreditor c:bank ;
+    e:fnEntryObligation c:issuerObligation ;
+    e:fnEntryClaim c:bankClaim ;
+    e:fnEntrySource c:targetSource .
+c:networkSnapshot a e:FinancialNetworkSnapshot ;
+    e:fnSnapshotMember c:issuer, c:bank ;
+    e:fnSnapshotEntry c:liabilityEntry ;
+    e:fnSnapshotSource c:targetSource .
+
+# A game describes strategies and incentive hypotheses, not observed behaviour.
+c:game a e:GameSpecification ;
+    e:gtGameClaim c:incentiveClaim ;
+    e:gtGameParticipant c:managerAttribution .
+c:managerAttribution a e:GameParticipantAttribution ;
+    e:gtActualAgent c:manager ;
+    e:gtParticipantClaim c:incentiveClaim .
+
+# The original conclusion remains attributable; its cross-context warrant is
+# challenged, while an independent target-context warrant is supported.
+c:sourceInquiry a e:EpistemicEvaluationContext ;
+    e:evaluationQuestion "Project appraisal in the original setting"^^xsd:string .
+c:targetInquiry a e:EpistemicEvaluationContext ;
+    e:evaluationQuestion "Project appraisal after a material funding change"^^xsd:string .
+c:sourceApplicability a e:ApplicabilityContext .
+c:targetApplicability a e:ApplicabilityContext .
+c:sourcePremise a e:Proposition .
+c:targetPremise a e:Proposition .
+c:originalEvidence a e:EvidenceItem ; e:evidenceSource c:oldSource .
+c:targetEvidence a e:EvidenceItem ; e:evidenceSource c:independentStudy .
+c:defeaterEvidence a e:EvidenceItem ; e:evidenceSource c:targetSource .
+c:sourceWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantConclusion c:projectClaim ;
+    e:guardianWarrantPremise c:sourcePremise ;
+    e:guardianWarrantContext c:sourceInquiry ;
+    e:guardianWarrantEvidence c:originalEvidence ;
+    e:guardianWarrantDisposition "supported"^^xsd:string .
+c:obsoleteTransferWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantConclusion c:projectClaim ;
+    e:guardianWarrantPremise c:sourcePremise ;
+    e:guardianWarrantContext c:targetInquiry ;
+    e:guardianWarrantEvidence c:originalEvidence ;
+    e:guardianWarrantDisposition "challenged"^^xsd:string .
+c:targetWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantConclusion c:projectClaim ;
+    e:guardianWarrantPremise c:targetPremise ;
+    e:guardianWarrantContext c:targetInquiry ;
+    e:guardianWarrantEvidence c:targetEvidence ;
+    e:guardianWarrantDisposition "supported"^^xsd:string .
+c:materialChangeChallenge a e:GuardianInferenceChallenge ;
+    e:guardianChallengeWarrant c:obsoleteTransferWarrant ;
+    e:guardianChallengeEvidence c:defeaterEvidence .
+c:applicabilityReview a app:ContextApplicationReview ;
+    app:originalProposition c:projectClaim ;
+    app:targetProposition c:projectClaim ;
+    app:originalContext c:sourceInquiry ;
+    app:targetContext c:targetInquiry ;
+    app:originalApplicability c:sourceApplicability ;
+    app:targetApplicability c:targetApplicability ;
+    app:originalWarrant c:sourceWarrant ;
+    app:transferWarrant c:obsoleteTransferWarrant ;
+    app:targetWarrant c:targetWarrant ;
+    app:openDefeater c:materialChangeChallenge ;
+    app:transferDisposition "challenged"^^xsd:string ;
+    app:independentDisposition "supported"^^xsd:string ;
+    app:contextChangeNote "Financing assumptions changed; source warrant does not travel unchanged."^^xsd:string ;
+    app:reviewRationale "Target conclusion has separate evidence, and the earlier transfer remains challenged."^^xsd:string ;
+    app:reviewOutcome "ready-for-human-review"^^xsd:string .
+
+# Optional traceability reviews; none certifies truth or optimality.
+c:allocationReview a p2:ReadyForDecisionReview ;
+    p2:reviewAllocation c:fundingPlan ;
+    p2:reviewDecision c:conditionalDecision ;
+    p2:reviewAlternative c:proposedPlant .
+c:valuationReview a p4:ReadyForValuationReview ;
+    p4:reviewScenario c:scenario ; p4:reviewValuation c:targetValuation ;
+    p4:reviewSubject c:issuer ; p4:reviewContext c:targetSetting ;
+    p4:reviewSource c:targetSource .
+c:governanceReview a p5:ReadyForGovernanceReview ;
+    p5:reviewArrangement c:arrangement ;
+    p5:reviewParticipant c:oversightPanel ;
+    p5:reviewRole c:oversightRole ;
+    p5:reviewDecision c:conditionalDecision ;
+    p5:reviewIncentive c:monitoringIncentive ;
+    p5:reviewContext c:targetSetting ;
+    p5:reviewClaim c:projectClaim ;
+    p5:reviewSource c:targetSource .
