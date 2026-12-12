@@ -1,0 +1,69 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/banking-risk-response> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/banking-risk-response/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+    rdfs:label "EFFO contextual risk-response specifications"@en ;
+    rdfs:comment "Optional general response descriptions for banking, finance and other domains. Reuses decisions, plans, risk descriptions, models and provenance. No fixed policy, optimal response, legal duty, execution, risk reduction, truth, regulatory compliance or universal causal mechanism is inferred."@en .
+
+e:RiskResponseSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Risk-response specification"@en ;
+    rdfs:comment "Attributed contextual description of a candidate response to a possible risk, uncertainty or other concern. One response can consider multiple alternatives, be contested, be conditional and remain unexecuted; its subject need not be a bank or economic agent."@en .
+
+e:responseSubject a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Response subject"@en ;
+    rdfs:comment "Identified subject to which the response relates, not automatically the decision maker, bank, beneficiary or actual implementer."@en .
+
+e:responseTrigger a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Considered response trigger"@en ;
+    rdfs:comment "Relevant scenario, described problem, risk-transmission proposal or other information; not proof that the proposed cause, hazard or effect exists."@en .
+
+e:responseSituation a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:DecisionSituation ;
+    rdfs:label "Related decision situation"@en ;
+    rdfs:comment "Optional identified decision situation; a proposed response is not necessarily a recorded choice."@en .
+
+e:responseAlternative a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:DecisionAlternative ;
+    rdfs:label "Considered response alternative"@en ;
+    rdfs:comment "One of potentially many alternatives, without an exhaustive choice set, feasibility judgement, selection, optimisation or execution implied."@en .
+
+e:responsePlan a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:ActivityPlan ;
+    rdfs:label "Proposed activity plan"@en ;
+    rdfs:comment "Optional intended activity; not an actual activity, settlement, payment, risk reduction or demonstrated intervention."@en .
+
+e:responseCondition a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Response condition or assumption"@en ;
+    rdfs:comment "Condition, assumption or contested prerequisite for interpreting a response, not a claim that the condition is satisfied."@en .
+
+e:responseExpectedEffect a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Proposed response effect"@en ;
+    rdfs:comment "Predicted or theorised consequence, distinct from empirical evidence, an identified causal effect or a realised outcome."@en .
+
+e:responseAssessment a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Associated response assessment"@en ;
+    rdfs:comment "Optional evidential, vulnerability, feasibility or method-qualified assessment. Association does not endorse its conclusion or certify its validity."@en .
+
+e:responseContext a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:Context ;
+    rdfs:label "Response applicability context"@en ;
+    rdfs:comment "Time, model, institutional or application context; transfer to a different setting must not be presumed."@en .
+
+e:responseSource a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Response source version"@en ;
+    rdfs:comment "Identifiable attributed source version, not evidence of the reliability or truth of its content."@en .
+
+e:responseModel a owl:ObjectProperty ;
+    rdfs:domain e:RiskResponseSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Response model"@en ;
+    rdfs:comment "Optional model under which a response is proposed; no rationality, equilibrium, optimisation or universally valid risk metric is assumed."@en .

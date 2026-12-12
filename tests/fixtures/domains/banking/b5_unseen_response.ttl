@@ -1,0 +1,55 @@
+# Unfamiliar cooperative and ecology cases: bank-independent response semantics.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u1: <urn:effo:banking:b1:unseen:> .
+@prefix u4: <urn:effo:banking:b4:unseen:> .
+@prefix u5: <urn:effo:banking:b5:unseen:> .
+@prefix p: <urn:effo:banking-b5:review:> .
+
+u5:cooperativeResponse a e:RiskResponseSpecification ;
+    e:responseSubject u1:waterTrust ;
+    e:responseTrigger u4:transmission ;
+    e:responseSituation u1:coordinationDecision ;
+    e:responseAlternative u1:rationing, u1:novelOption ;
+    e:responsePlan u5:contingencyPlan ;
+    e:responseCondition u1:preliminaryClaim ;
+    e:responseExpectedEffect u5:allocationBenefitClaim ;
+    e:responseAssessment u1:targetAssessment ;
+    e:responseContext u1:drySeason ;
+    e:responseSource u1:studySource ;
+    e:responseModel u1:scientificModel .
+u5:allocationBenefitClaim a e:Proposition .
+u5:contingencyPlan a e:ActivityPlan .
+
+u5:inspection a p:ReadyForRiskResponseReview ;
+    p:response u5:cooperativeResponse ;
+    p:subject u1:waterTrust ; p:trigger u4:transmission ;
+    p:situation u1:coordinationDecision ; p:alternative u1:rationing ;
+    p:plan u5:contingencyPlan ; p:condition u1:preliminaryClaim ;
+    p:effect u5:allocationBenefitClaim ; p:assessment u1:targetAssessment ;
+    p:model u1:scientificModel ; p:context u1:drySeason ; p:source u1:studySource .
+
+# A purely ecological pathway, not a financial intermediary, still fits.
+# The subject is a wetland, while the decision maker is a separate agent.
+u5:ecologicalDecision a e:DecisionSituation ;
+    e:decisionMaker u1:waterTrust ;
+    e:decisionScope u1:drySeason ;
+    e:feasibleAlternative u5:restoreConnectivity .
+u5:restoreConnectivity a e:DecisionAlternative ;
+    u5:unfamiliarTechnology u5:watershedProtocol .
+u5:ecologicalPlan a e:ActivityPlan .
+u5:ecologicalOutcomeClaim a e:Proposition .
+u5:ecologicalResponse a e:RiskResponseSpecification ;
+    e:responseSubject u4:upstreamWetland ;
+    e:responseTrigger u4:ecologicalPath ;
+    e:responseSituation u5:ecologicalDecision ;
+    e:responseAlternative u5:restoreConnectivity ;
+    e:responsePlan u5:ecologicalPlan ;
+    e:responseExpectedEffect u5:ecologicalOutcomeClaim ;
+    e:responseContext u1:drySeason ;
+    e:responseSource u1:studySource .
+
+# A further model-local response with an unknown subject is legal RDF input:
+# no bank, rational agent, mandatory plan or data completeness is inferred.
+u5:incompleteModelResponse a e:RiskResponseSpecification ;
+    e:responseSubject u5:hypotheticalSubject ;
+    e:responseCondition u1:targetClaim .

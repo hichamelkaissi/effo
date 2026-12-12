@@ -1,0 +1,58 @@
+# Synthetic banking response KG supplement to B1-B4: proposed, not executed.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b1: <urn:effo:banking:b1:bank:> .
+@prefix b2: <urn:effo:banking:b2:bank:> .
+@prefix b4: <urn:effo:banking:b4:bank:> .
+@prefix b5: <urn:effo:banking:b5:bank:> .
+@prefix p: <urn:effo:banking-b5:review:> .
+
+# Reuses an existing B1 decision and a B4 conditional transmission hypothesis.
+b5:proposedFundingResponse a e:RiskResponseSpecification ;
+    e:responseSubject b1:mutual ;
+    e:responseTrigger b4:transmission ;
+    e:responseSituation b1:fundingDecision ;
+    e:responseAlternative b1:reserveOption, b1:marketFundingOption ;
+    e:responsePlan b1:proposedReallocation ;
+    e:responseCondition b1:withdrawalDemand ;
+    e:responseExpectedEffect b5:potentialFundingRelief ;
+    e:responseAssessment b1:assessment ;
+    e:responseContext b1:operatingContext ;
+    e:responseSource b1:researchReport ;
+    e:responseModel b2:balanceSheetModel .
+
+b5:potentialFundingRelief a e:Proposition .
+
+# An attributed choice can exist without proof that the selected option was implemented.
+b5:reportedSelection a e:ObservedChoiceRecord ;
+    e:choiceSituation b1:fundingDecision ;
+    e:selectedAlternative b1:reserveOption ;
+    e:choiceSource b1:researchReport .
+
+# This other response remains non-reviewed, competing and conditional.
+b5:futureDecision a e:DecisionSituation ;
+    e:decisionMaker b1:mutual ;
+    e:decisionScope b1:futureContext ;
+    e:feasibleAlternative b5:alternativeFacility .
+b5:alternativeFacility a e:DecisionAlternative .
+b5:futurePlan a e:ActivityPlan .
+b5:competingResponse a e:RiskResponseSpecification ;
+    e:responseSubject b1:mutual ;
+    e:responseTrigger b4:alternative ;
+    e:responseSituation b5:futureDecision ;
+    e:responseAlternative b5:alternativeFacility ;
+    e:responsePlan b5:futurePlan ;
+    e:responseCondition b1:alternativeRiskClaim ;
+    e:responseExpectedEffect b5:contestedEffect ;
+    e:responseContext b1:futureContext ;
+    e:responseSource b1:alternativeReport .
+b5:contestedEffect a e:Proposition .
+
+# Opt-in documentary linkage inspection; not an automatic truth or policy check.
+b5:inspection a p:ReadyForRiskResponseReview ;
+    p:response b5:proposedFundingResponse ;
+    p:subject b1:mutual ; p:trigger b4:transmission ;
+    p:situation b1:fundingDecision ; p:alternative b1:reserveOption ;
+    p:plan b1:proposedReallocation ; p:condition b1:withdrawalDemand ;
+    p:effect b5:potentialFundingRelief ; p:assessment b1:assessment ;
+    p:model b2:balanceSheetModel ;
+    p:context b1:operatingContext ; p:source b1:researchReport .
