@@ -81,9 +81,9 @@ def test_complete_local_owl_import_closure():
                           ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION,
                           PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
     # An independently importable module may become a dependency of a later
-    # optional domain (e.g. C4 imports AP2, FIM5 imports AP4).
+    # optional domain (e.g. C4 imports AP2, FIM5 imports AP4, FIC3 imports AP5).
     assert PAYOFF in modules
-    assert (expected_old_roots - {PAYOFF, PRICING}) <= heads
+    assert (expected_old_roots - {PAYOFF, PRICING, INTERTEMPORAL}) <= heads
     supplemental_heads = heads - expected_old_roots
     assert all(modules[h].relative_to(ROOT).as_posix().startswith(
         ('ontology/domains/', 'ontology/extensions/', 'ontology/profiles/'))

@@ -1,0 +1,49 @@
+# Separate unfamiliar domain: wetland access, scientific allocation and model disputes.
+# No bank, financial asset, debt instrument or payment is asserted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic6:unseen:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+u:collective a e:EconomicAgent .
+u:steward a e:EconomicAgent .
+u:wetland a e:Entity .
+u:accessDuty a e:EconomicObligation ; e:obligor u:steward ; e:obligationContext u:agreementContext .
+u:agreementContext a e:Context .
+u:ecologicalContext a e:Context .
+u:methodContext a e:Context .
+u:seasonStart a e:TemporalContext .
+u:seasonEnd a e:TemporalContext .
+u:researchSource a e:SourceVersion .
+u:communitySource a e:SourceVersion .
+u:ecologicalModel a e:ModelSpecification .
+u:alternateModel a e:ModelSpecification .
+u:accessCondition a e:Proposition .
+u:contraryObservation a e:Proposition .
+u:fieldEvidence a e:EvidenceItem .
+u:allocation a e:ResourceAllocationSpecification ; e:allocationSource u:steward ;
+    e:allocationUse u:wetland ; e:allocationCondition u:accessCondition ;
+    e:allocationContext u:agreementContext .
+u:scenario a e:ValuationScenarioSpecification ; e:scenarioSubject u:wetland ;
+    e:scenarioFinancing u:allocation ; e:scenarioCondition u:accessCondition ;
+    e:scenarioContext u:ecologicalContext ; e:scenarioSource u:researchSource .
+u:relationship a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:wetland ; e:intertemporalOrigin u:seasonStart ;
+    e:intertemporalTarget u:seasonEnd ; e:intertemporalInformationBasis u:communitySource .
+u:timeSeries a e:TermStructureSpecification ; e:termStructureSubject u:wetland ;
+    e:termStructurePoint u:relationship ; e:termStructureContext u:ecologicalContext ;
+    e:termStructureSource u:communitySource ; e:termStructureModel u:ecologicalModel .
+u:alternativeTimeSeries a e:TermStructureSpecification ; e:termStructureSubject u:wetland ;
+    e:termStructurePoint u:relationship ; e:termStructureContext u:methodContext ;
+    e:termStructureSource u:researchSource ; e:termStructureModel u:alternateModel .
+u:performanceAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:accessDuty ; e:assessmentConclusion u:accessCondition ;
+    e:performanceContext u:agreementContext ; e:performanceSource u:communitySource ;
+    e:hasEvidence u:fieldEvidence ; e:performanceActivity u:accessCandidate .
+u:competingAssessment a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:accessDuty ; e:assessmentConclusion u:contraryObservation ;
+    e:performanceContext u:agreementContext ; e:performanceSource u:researchSource .
+u:accessCandidate a e:Entity .
+u:provenanceA a e:ProvenanceRecord ; e:sourceVersion u:communitySource .
+u:provenanceB a e:ProvenanceRecord ; e:sourceVersion u:researchSource .
+u:reportedAccess a e:AssertionRecord ; e:assertsContent u:accessCondition ; e:hasProvenance u:provenanceA .
+u:reportedNonAccess a e:AssertionRecord ; e:assertsContent u:contraryObservation ; e:hasProvenance u:provenanceB .

@@ -1,0 +1,118 @@
+# Synthetic integration fixture: attributed scenarios, not real-bank observations.
+# Source identity, model scope, transactions and rights must not be inferred.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fic6:integrated:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:issuer a e:EconomicAgent .
+f:holder a e:EconomicAgent .
+f:bank a e:EconomicAgent .
+f:agreement a e:EconomicAgreement ; e:agreementObligation f:couponDuty, f:principalDuty .
+f:bond a e:BondInstrument ; e:instrumentAgreement f:agreement ; e:instrumentTerms f:terms .
+f:terms a e:InstrumentTerms .
+f:couponDuty a e:FinancialDebtObligation ; e:obligor f:issuer ; e:obligationContext f:contractContext .
+f:principalDuty a e:FinancialDebtObligation ; e:obligor f:issuer ; e:obligationContext f:contractContext .
+f:contractContext a e:Context .
+f:valuationContext a e:Context .
+f:reportContext a e:Context .
+f:scenarioContext a e:Context .
+f:issueTime a e:TemporalContext .
+f:couponDue a e:TemporalContext .
+f:maturity a e:TemporalContext .
+f:reportPeriod a e:TemporalContext .
+f:horizon a e:TemporalContext .
+
+f:couponQuantity a e:QuantityValue ; e:quantityNumber "42"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:principalQuantity a e:QuantityValue ; e:quantityNumber "1000"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:DiscountFactorKind a e:QuantityKind ; e:kindDimension e:RatioDimension .
+f:discountQuantity a e:QuantityValue ; e:quantityNumber "0.94"^^xsd:decimal ;
+    e:quantityKind f:DiscountFactorKind ; e:quantityUnit e:PureRatio .
+f:valuationQuantity a e:QuantityValue ; e:quantityNumber "920"^^xsd:decimal ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:probabilityQuantity a e:QuantityValue ; e:quantityNumber "0.08"^^xsd:decimal ; e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+
+f:couponFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+    e:cashFlowObligation f:couponDuty ; e:cashFlowPayer f:issuer ; e:cashFlowPayee f:holder ;
+    e:cashFlowDue f:couponDue ; e:cashFlowAmount f:couponQuantity .
+f:principalFlow a e:ScheduledCashFlow ; e:cashFlowInstrument f:bond ; e:cashFlowTerms f:terms ;
+    e:cashFlowObligation f:principalDuty ; e:cashFlowDue f:maturity ; e:cashFlowAmount f:principalQuantity .
+f:position a e:FinancialAssetPosition ; e:positionInstrument f:bond ; e:positionBearer f:holder ; e:positionContext f:reportContext .
+f:exposure a e:FinancialExposureRecord ; e:exposurePosition f:position ; e:exposureAmount f:principalQuantity ;
+    e:exposureContext f:reportContext ; e:exposureTime f:horizon .
+
+f:contractSource a e:SourceVersion .
+f:researchSource a e:SourceVersion .
+f:filingSource a e:SourceVersion .
+f:networkSource a e:SourceVersion .
+f:marketSource a e:SourceVersion .
+f:assessmentSource a e:SourceVersion .
+f:assumption a e:Proposition .
+f:predictedDefault a e:Proposition .
+f:reportedDelay a e:Proposition .
+f:alternativeExplanation a e:Proposition .
+f:analysisMethod a e:AssessmentMethod .
+f:forecastMethod a e:AssessmentMethod .
+f:discountModel a e:ModelSpecification .
+f:creditModel a e:ModelSpecification .
+f:liquidityModel a e:ModelSpecification .
+f:discountExpression a e:MathematicalExpression .
+f:discountPoint a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject f:couponFlow ; e:intertemporalOrigin f:issueTime ;
+    e:intertemporalTarget f:couponDue ; e:intertemporalRepresentation f:discountQuantity ;
+    e:intertemporalInformationBasis f:researchSource .
+f:termStructure a e:TermStructureSpecification ; e:termStructureSubject f:bond ;
+    e:termStructurePoint f:discountPoint ; e:termStructureContext f:valuationContext ;
+    e:termStructureModel f:discountModel ; e:termStructureSource f:researchSource .
+f:payoff a e:PayoffSpecification ; e:payoffSubject f:bond ; e:payoffContractualFlow f:couponFlow, f:principalFlow .
+f:valuation a e:ValuationRecord ; e:valueSubject f:bond ; e:valueContext f:valuationContext ;
+    e:monetaryValue f:valuationQuantity ; e:valuationMethod f:analysisMethod ;
+    e:valuationSpecification f:discountModel ; e:valuationPayoff f:payoff .
+f:priceHypothesis a e:PricingMechanismRecord ; e:pricingSubject f:bond ;
+    e:pricingRepresentation f:discountExpression ; e:pricingInformation f:disclosure ;
+    e:pricingSource f:researchSource ; e:mechanismSpecification f:discountModel .
+f:disclosure a e:InformationContent .
+f:quote a e:QuotedPriceRecord ; e:valueSubject f:bond ; e:valueContext f:reportContext .
+
+f:risk a e:FinancialRiskEstimate ; e:riskExposure f:exposure ; e:riskProbability f:probabilityQuantity ;
+    e:riskOutcome f:predictedDefault ; e:riskMethod f:forecastMethod ; e:riskHorizon f:horizon .
+f:noticeProvenance a e:ProvenanceRecord ; e:sourceVersion f:assessmentSource .
+f:notice a e:AssertionRecord ; e:assertsContent f:reportedDelay ; e:hasProvenance f:noticeProvenance .
+f:assessment a e:ObligationPerformanceAssessment ; e:assessmentTarget f:couponDuty ;
+    e:assessmentConclusion f:reportedDelay ; e:performanceCashFlow f:couponFlow ;
+    e:performanceExposure f:exposure ; e:performanceContext f:contractContext ;
+    e:performanceTime f:couponDue ; e:performanceSource f:assessmentSource .
+f:alternativeAssessment a e:ObligationPerformanceAssessment ; e:assessmentTarget f:couponDuty ;
+    e:assessmentConclusion f:alternativeExplanation ; e:performanceCashFlow f:couponFlow ;
+    e:performanceContext f:contractContext ; e:performanceSource f:contractSource .
+f:proposedPayment a e:Entity .  # Deliberately NOT a PaymentActivity.
+
+# Accounting: an independently attributed reported position measurement.
+f:positionMeasurement a e:StockMeasurement ; e:measurementSubject f:position ;
+    e:measurementContext f:reportContext ; e:measurementTime f:reportPeriod ;
+    e:measurementAmount f:valuationQuantity .
+f:statementLine a e:AccountingStatementLine ; e:accLineMeasurement f:positionMeasurement .
+f:statement a e:AccountingFinancialStatement ; e:accStatementSource f:filingSource ;
+    e:accStatementPeriod f:reportPeriod ; e:accStatementLine f:statementLine .
+
+# Banking: hypothetical liquidity effect of a scheduled coupon, not a cash payment.
+f:composition a e:PositionCompositionSpecification ; e:positionCompositionSubject f:bank ;
+    e:positionCompositionPosition f:position ; e:positionCompositionMeasurement f:positionMeasurement ;
+    e:positionCompositionContext f:reportContext ; e:positionCompositionSource f:filingSource .
+f:liquidityScenario a e:FundingLiquidityScenarioSpecification ; e:liquidityScenarioSubject f:bank ;
+    e:liquidityScenarioComposition f:composition ; e:liquidityScenarioFlow f:couponFlow ;
+    e:liquidityScenarioCondition f:assumption ; e:liquidityScenarioAssessment f:assessment ;
+    e:liquidityScenarioModel f:liquidityModel ; e:liquidityScenarioContext f:scenarioContext ;
+    e:liquidityScenarioSource f:researchSource .
+
+# Corporate finance: financing choice and scenario are a separate proposed account.
+f:fundingAllocation a e:ResourceAllocationSpecification ; e:allocationSource f:issuer ;
+    e:allocationUse f:bond ; e:allocationCondition f:assumption ; e:allocationContext f:scenarioContext .
+f:corporateScenario a e:ValuationScenarioSpecification ; e:scenarioSubject f:bond ;
+    e:scenarioFinancing f:fundingAllocation ; e:scenarioCondition f:assumption ;
+    e:scenarioContext f:scenarioContext ; e:scenarioSource f:researchSource .
+
+# Financial network: reported edge, not identity with the obligation or an actual payment.
+f:networkEntry a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:issuer ;
+    e:fnEntryCreditor f:holder ; e:fnEntryObligation f:couponDuty ;
+    e:fnEntryScheduledFlow f:couponFlow ; e:fnEntrySource f:networkSource .
+f:networkSnapshot a e:FinancialNetworkSnapshot ; e:fnSnapshotEntry f:networkEntry ;
+    e:fnSnapshotSource f:networkSource .

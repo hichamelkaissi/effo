@@ -111,7 +111,9 @@ public final class SpecialisedProfileChecks {
         // AP4 may be imported by FIM5; it need not be a graph head.
         require(documents.containsKey(pricingIRI), "AP4: independent pricing mechanism ontology head");
         heads.remove(pricingIRI); // Later optional domains (FIM5) may legitimately import AP4.
-        require(documents.containsKey(intertemporalIRI) && heads.remove(intertemporalIRI), "AP5: independent intertemporal ontology head");
+        // AP5 may be imported by FIC3: independent importability is not root status.
+        require(documents.containsKey(intertemporalIRI), "AP5: independent intertemporal ontology head");
+        heads.remove(intertemporalIRI); // Preserve independent closure and OWL 2 DL checks below.
         Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
         Set<IRI> supplementalHeads = new HashSet<>(heads);
         supplementalHeads.removeAll(legacyHeads);
