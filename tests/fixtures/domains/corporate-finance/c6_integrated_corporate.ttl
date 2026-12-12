@@ -2,6 +2,7 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix c: <urn:effo:cf6:corporate:> .
 @prefix app: <urn:effo:contextual-applicability-review:> .
+@prefix p3: <urn:effo:cf3:review:> .
 @prefix p2: <urn:effo:cf2:review:> .
 @prefix p4: <urn:effo:cf4:review:> .
 @prefix p5: <urn:effo:cf5:review:> .
@@ -62,18 +63,19 @@ c:conditionalClaimRelation a e:ClaimRelationSpecification ;
     e:claimRelationSource c:targetSource .
 
 c:targetValuation a e:ValuationRecord ;
-    e:valueSubject c:issuer ; e:valueContext c:targetSetting .
+    e:valueSubject c:issuer ; e:valueContext c:targetSetting ; e:valueTime c:reportingPeriod .
 c:scenario a e:ValuationScenarioSpecification ;
     e:scenarioSubject c:issuer ; e:scenarioContext c:targetSetting ;
     e:scenarioFinancing c:fundingPlan ;
     e:scenarioValuation c:targetValuation ;
     e:scenarioCondition c:targetPremise ;
     e:scenarioSource c:targetSource .
-c:reportedMeasurement a e:MonetaryMeasurement .
+c:reportingPeriod a e:TemporalContext .
+c:reportedMeasurement a e:MonetaryMeasurement ; e:measurementSubject c:issuer .
 c:statementLine a e:AccountingStatementLine ;
     e:accLineMeasurement c:reportedMeasurement .
 c:statement a e:AccountingFinancialStatement ;
-    e:accStatementLine c:statementLine ;
+    e:accStatementLine c:statementLine ; e:accStatementPeriod c:reportingPeriod ;
     e:accStatementSource c:targetSource .
 
 # Attributed network liability is not an executed payment or a realised default.
@@ -110,18 +112,21 @@ c:originalEvidence a e:EvidenceItem ; e:evidenceSource c:oldSource .
 c:targetEvidence a e:EvidenceItem ; e:evidenceSource c:independentStudy .
 c:defeaterEvidence a e:EvidenceItem ; e:evidenceSource c:targetSource .
 c:sourceWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantLimitation "The historical appraisal assumes the original financing terms."^^xsd:string ;
     e:guardianWarrantConclusion c:projectClaim ;
     e:guardianWarrantPremise c:sourcePremise ;
     e:guardianWarrantContext c:sourceInquiry ;
     e:guardianWarrantEvidence c:originalEvidence ;
     e:guardianWarrantDisposition "supported"^^xsd:string .
 c:obsoleteTransferWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantLimitation "A material change in funding challenges the historical mechanism."^^xsd:string ;
     e:guardianWarrantConclusion c:projectClaim ;
     e:guardianWarrantPremise c:sourcePremise ;
     e:guardianWarrantContext c:targetInquiry ;
     e:guardianWarrantEvidence c:originalEvidence ;
     e:guardianWarrantDisposition "challenged"^^xsd:string .
 c:targetWarrant a e:GuardianInferenceWarrant ;
+    e:guardianWarrantLimitation "The new study supports this appraisal in the target setting only."^^xsd:string ;
     e:guardianWarrantConclusion c:projectClaim ;
     e:guardianWarrantPremise c:targetPremise ;
     e:guardianWarrantContext c:targetInquiry ;
@@ -165,3 +170,7 @@ c:governanceReview a p5:ReadyForGovernanceReview ;
     p5:reviewContext c:targetSetting ;
     p5:reviewClaim c:projectClaim ;
     p5:reviewSource c:targetSource .
+
+c:claimReview a p3:DocumentedRelationReview ;
+    p3:reviewRelation c:conditionalClaimRelation ; p3:reviewContent c:projectClaim ;
+    p3:reviewContext c:targetSetting ; p3:reviewSource c:targetSource .

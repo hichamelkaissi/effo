@@ -83,7 +83,7 @@ def set_status(g, node, path, status):
 
 def test_profile_is_optional_and_does_not_mint_canonical_vocabulary():
     g = load(PROFILE)
-    assert len(list(g.objects(P.ContextApplicationReviewShape, SH.sparql))) == 6
+    assert len(list(g.objects(P.ContextApplicationReviewShape, SH.sparql))) == 8
     for term in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.Ontology):
         assert not list(g.subjects(RDF.type, term))
     assert not list(g.triples((None, OWL.imports, None)))
@@ -293,3 +293,70 @@ def test_repository_vocabulary_contract_when_checkout_available():
                  'guardianWarrantContext', 'evidenceSource'):
         assert (E[name], RDF.type, OWL.ObjectProperty) in ont, name
     assert (E.guardianWarrantDisposition, RDF.type, OWL.DatatypeProperty) in ont
+
+
+@pytest.mark.parametrize('mode,expected', [
+    ('direct', True), ('disconnected', False), ('intermediate', True),
+    ('wrong_intermediate_conclusion', False), ('withdrawn_intermediate', False),
+    ('cyclic_intermediate', False), ('unrelated_inquiry', False),
+    ('bridge_self_only', False), ('second_conclusion', False),
+])
+def test_transfer_depends_on_the_source_result(mode, expected):
+    g = load(ROBUST)
+    if mode not in {'direct', 'bridge_self_only', 'second_conclusion'}:
+        g.remove((R.transferWarrant, E.guardianWarrantPremise, R.originalResult))
+    if mode in {'intermediate', 'wrong_intermediate_conclusion', 'withdrawn_intermediate',
+                'cyclic_intermediate', 'unrelated_inquiry'}:
+        g.add((R.intermediateClaim, RDF.type, E.Proposition))
+        g.add((R.transferWarrant, E.guardianWarrantPremise, R.intermediateClaim))
+        g.add((R.transferWarrant, P.premiseWarrant, R.step))
+        g.add((R.step, RDF.type, E.GuardianInferenceWarrant))
+        g.add((R.step, E.guardianWarrantConclusion, R.intermediateClaim))
+        g.add((R.step, E.guardianWarrantPremise, R.originalResult))
+        g.add((R.step, E.guardianWarrantEvidence, R.bridgeEvidence))
+        g.add((R.step, E.guardianWarrantContext, R.fieldContext))
+        set_status(g, R.step, E.guardianWarrantDisposition, 'supported')
+    if mode == 'wrong_intermediate_conclusion':
+        g.set((R.step, E.guardianWarrantConclusion, R.changedExteriorPaint))
+    elif mode == 'withdrawn_intermediate':
+        set_status(g, R.step, E.guardianWarrantDisposition, 'withdrawn')
+    elif mode == 'cyclic_intermediate':
+        g.add((R.step, P.premiseWarrant, R.transferWarrant))
+        g.add((R.step, E.guardianWarrantPremise, R.fieldResult))
+    elif mode == 'unrelated_inquiry':
+        g.set((R.step, E.guardianWarrantContext, R.sourceContext))
+    elif mode == 'bridge_self_only':
+        g.set((R.bridgeWarrant, E.guardianWarrantPremise, R.materialResponseMechanismStable))
+    elif mode == 'second_conclusion':
+        g.add((R.transferWarrant, E.guardianWarrantConclusion, R.changedExteriorPaint))
+    assert check(g) is expected
+
+
+@pytest.mark.parametrize('mode,expected', [
+    ('same_warrant', False), ('copied_warrant', False), ('hidden_one_step_down', False),
+    ('copied_challenged_route', False), ('same_publisher_new_observations', True),
+])
+def test_independent_confirmation_requires_its_own_route(mode, expected):
+    g = load(ROBUST)
+    set_status(g, R.review, P.independentDisposition, 'supported')
+    g.add((R.review, P.targetWarrant, R.transferWarrant if mode == 'same_warrant' else R.newWarrant))
+    if mode != 'same_warrant':
+        for predicate, obj in list(g.predicate_objects(R.transferWarrant)):
+            g.add((R.newWarrant, predicate, obj))
+    if mode in {'hidden_one_step_down', 'same_publisher_new_observations'}:
+        g.add((R.fieldObservation, RDF.type, E.Proposition))
+        g.add((R.fieldEvidence, RDF.type, E.EvidenceItem))
+        g.add((R.fieldEvidence, E.evidenceSource, R.independentMechanismSource))
+        g.set((R.newWarrant, E.guardianWarrantPremise, R.fieldObservation))
+        g.set((R.newWarrant, E.guardianWarrantEvidence, R.fieldEvidence))
+    if mode == 'hidden_one_step_down':
+        for predicate, obj in list(g.predicate_objects(R.bridgeWarrant)):
+            g.add((R.step, predicate, obj))
+        g.set((R.step, E.guardianWarrantConclusion, R.fieldObservation))
+        g.set((R.step, E.guardianWarrantPremise, R.materialResponseMechanismStable))
+        g.add((R.newWarrant, P.premiseWarrant, R.step))
+    elif mode == 'copied_challenged_route':
+        set_status(g, R.review, P.transferDisposition, 'challenged')
+        set_status(g, R.transferWarrant, E.guardianWarrantDisposition, 'challenged')
+        g.remove((R.review, P.bridgeProposition, None))
+    assert check(g) is expected

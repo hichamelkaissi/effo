@@ -120,13 +120,23 @@ These are **bounded alpha implementations**, not claims that any discipline has 
 | Financial support | [Contingent financial support](ontology/domains/financial-support/contingent-financial-support.ttl) |
 | Statistics and econometrics | [Statistical inference](ontology/domains/statistics/statistical-inference.ttl) · [Causal identification](ontology/domains/statistics/causal-identification.ttl) |
 | Asset pricing | [Payoffs](ontology/domains/asset-pricing/asset-pricing-payoffs.ttl) · [Portfolios](ontology/domains/asset-pricing/asset-pricing-portfolio.ttl) · [Mechanisms](ontology/domains/asset-pricing/asset-pricing-mechanisms.ttl) |
-| Corporate finance | [Allocation](ontology/domains/corporate-finance/corporate-finance-allocation.ttl) · [Claims](ontology/domains/corporate-finance/corporate-finance-claims.ttl) · [Valuation scenarios](ontology/domains/corporate-finance/corporate-finance-valuation-scenarios.ttl) |
+| Corporate finance | [Allocation](ontology/domains/corporate-finance/corporate-finance-allocation.ttl) · [Claims](ontology/domains/corporate-finance/corporate-finance-claims.ttl) · [Valuation scenarios](ontology/domains/corporate-finance/corporate-finance-valuation-scenarios.ttl) · [Governance](ontology/domains/corporate-finance/corporate-finance-governance.ttl) |
 
 ### Cross-domain epistemology
 
 The [epistemic evaluation extension](ontology/extensions/epistemology/epistemic-evaluation.ttl) and [epistemic guardian extension](ontology/extensions/epistemology/epistemic-guardian.ttl) support evidence-sensitive and defeasible assessment. Their corresponding [SHACL profiles](constraints/extensions/epistemology/) are separate from OWL imports. The [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) is an optional development composition, not a universal import for every domain.
 
 EFFO can represent a model result without asserting its empirical validity; a source attribution without endorsing its truth; and a conclusion supported independently of an unsuccessful contextual transfer. The ontology does not impose one philosophical theory of knowledge as a compulsory axiom.
+
+### Using the review profiles
+
+For evidence and model-aware evaluation, load the [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) with its OWL imports. Its closure supplies the foundation axioms for `EvidenceItem`, `ModelSpecification` and `SourceVersion`. Users composing smaller graphs can load [context](ontology/foundations/context.ttl) alongside the epistemic-evaluation extension.
+
+Corporate finance reached C6 on 12 December 2026. The [C6 review manifest](docs/specifications/domains/corporate-finance-c6-review-profile.json) lists the six SHACL files used together on the corporate and coastal case studies. Merge those shapes and run pySHACL on the instance data with its required type information. The corporate integration query retrieves reviews for inspection, including held reviews. An agent acting on readiness must check the review outcome and validate the graph. [Executable examples](tests/test_corporate_finance_c6.py)
+
+For a supported transfer, the target inference uses the original result and a sourced bridge. When an intermediate inference supplies a premise, link the consuming warrant to that specific inference with `<urn:effo:contextual-applicability-review:premiseWarrant>`. Record all such inferential dependencies in the submitted route. Independent support needs its own grounds in the target inquiry. Separate observations can come from the same document. The checks operate on the dependencies and evidence identities supplied in the graph. [Contextual review policy](constraints/profiles/epistemology/contextual-applicability-review.ttl)
+
+An agent adopting an assessment of a revised model can apply the [model-revision adoption profile](constraints/profiles/epistemology/model-revision-adoption.ttl) alongside the base Guardian and model-evolution shapes. Mark the impact as `AdoptedRevisionImpact` in the `urn:effo:model-revision-adoption:` namespace and supply its `revision`, `context` and `warrant` in that namespace. Record any known open objections with `openDefeater`. The warrant must concern the exact claim and an inquiry about the revised child model. Ordinary attributed assessments can record what an author concluded.
 
 ## Getting started
 
@@ -168,7 +178,7 @@ Passing tests demonstrate the **specified properties of the tested configuration
 | :--- | :--- |
 | [`ontology/`](ontology/) | Authoritative OWL/Turtle semantics and optional profiles |
 | [`constraints/`](constraints/) | SHACL validation shapes and opt-in review profiles |
-| [`mappings/`](mappings/) | Reviewed, optional external-vocabulary mappings |
+| [`mappings/`](mappings/) | Optional RDFS alignments between EFFO model terms |
 | [`registry/`](registry/) | Machine-readable semantics and governance registries |
 | [`tests/`](tests/) | Fixtures, expected inferences and adversarial regression tests |
 | [`scripts/`](scripts/) | Module discovery, validation and candidate packaging tools |

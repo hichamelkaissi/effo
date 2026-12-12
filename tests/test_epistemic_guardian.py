@@ -59,6 +59,8 @@ def fallback_validate(g):
  for node in g.subjects(RDF.type,E.GuardianBeliefRevision):
   old=g.value(node,E.guardianRevisionEarlier);new=g.value(node,E.guardianRevisionLater)
   if not old or not new:return False
+  successors = (~E.guardianRevisionEarlier / E.guardianRevisionLater) * "*"
+  if (new, successors, old) in g:return False
   if old==new or g.value(old,E.guardianDispositionProposition)!=g.value(new,E.guardianDispositionProposition):return False
   if g.value(old,E.guardianDispositionContext)!=g.value(new,E.guardianDispositionContext):return False
   if g.value(old,E.guardianDispositionStatus)==g.value(new,E.guardianDispositionStatus):return False
@@ -117,3 +119,34 @@ def test_adversarial_shacl(scenario):
  elif scenario=='supported_no_evidence':g.set((X.resilienceWarrant,E.guardianWarrantDisposition,Literal('supported',datatype=XSD.string)));g.remove((X.resilienceWarrant,E.guardianWarrantEvidence,None))
  elif scenario=='unjustified_claim_target':g.remove((X.resilienceWarrant,E.guardianWarrantConclusion,None))
  assert validate(g) is (scenario=='positive'),scenario
+
+
+@pytest.mark.parametrize('case,expected', [
+    ('original', True), ('cycle', False), ('three_record_cycle', False),
+    ('unsupported_return', False), ('fresh_supported_return', True),
+])
+def test_revision_histories_can_reinstate_a_view_with_a_new_record(case, expected):
+    from pyshacl import validate as validate_shapes
+    g = fixture()
+    if case != 'original':
+        for predicate, obj in list(g.predicate_objects(X.priorDisposition)):
+            g.add((X.thirdDisposition, predicate, obj))
+        for predicate, obj in list(g.predicate_objects(X.revision)):
+            g.add((X.secondRevision, predicate, obj))
+        g.set((X.secondRevision, E.guardianRevisionEarlier, X.revisedDisposition))
+        g.set((X.secondRevision, E.guardianRevisionLater,
+               X.priorDisposition if case == 'cycle' else X.thirdDisposition))
+        if case == 'three_record_cycle':
+            g.set((X.thirdDisposition, E.guardianDispositionStatus, Literal('withdrawn', datatype=XSD.string)))
+            for predicate, obj in list(g.predicate_objects(X.revision)):
+                g.add((X.thirdRevision, predicate, obj))
+            g.set((X.thirdRevision, E.guardianRevisionEarlier, X.thirdDisposition))
+            g.set((X.thirdRevision, E.guardianRevisionLater, X.priorDisposition))
+        if case == 'cycle':
+            g.remove((X.thirdDisposition, None, None))
+        if case == 'fresh_supported_return':
+            g.set((X.resilienceWarrant, E.guardianWarrantDisposition, Literal('supported', datatype=XSD.string)))
+    shapes = load('constraints/extensions/epistemology/epistemic-guardian.ttl')
+    ok, _, report = validate_shapes(g, shacl_graph=shapes, ont_graph=ontology_graph(), inference='rdfs')
+    assert bool(ok) == expected, str(report)
+    assert fallback_validate(g) == expected

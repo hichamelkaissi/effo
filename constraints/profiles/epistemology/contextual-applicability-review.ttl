@@ -79,8 +79,28 @@ SELECT $this WHERE {
     ?w a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim ;
        e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
        e:guardianWarrantPremise ?prem ; e:guardianWarrantEvidence ?ev .
-    ?prem a e:Proposition .
+    ?prem a e:Proposition . FILTER(?prem != ?claim)
     ?ev a e:EvidenceItem ; e:evidenceSource ?src . ?src a e:SourceVersion .
+    # The dependency edges select the actual derivation where several warrants conclude the same proposition.
+    FILTER NOT EXISTS {
+      ?w p:premiseWarrant* ?step .
+      $this (p:originalWarrant|p:bridgeWarrant|p:transferWarrant) ?step .
+    }
+    FILTER NOT EXISTS {
+      ?w p:premiseWarrant*/e:guardianWarrantPremise ?assumption .
+      $this (p:bridgeProposition|p:bridgeWarrant/e:guardianWarrantConclusion) ?assumption .
+    }
+    # Renaming a dependent warrant must not turn the same grounds into an independent route.
+    FILTER NOT EXISTS {
+      ?w p:premiseWarrant* ?step .
+      $this (p:originalWarrant|p:bridgeWarrant|p:transferWarrant) ?other .
+      ?step e:guardianWarrantConclusion ?same . ?other e:guardianWarrantConclusion ?same .
+      FILTER NOT EXISTS {
+        ?step ?kind ?ground .
+        FILTER(?kind IN (e:guardianWarrantPremise, e:guardianWarrantEvidence))
+        FILTER NOT EXISTS { ?other ?kind ?ground }
+      }
+    }
     FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?bad . FILTER(?bad != "supported"^^xsd:string) }
     FILTER NOT EXISTS { $this p:openDefeater ?d . ?d e:guardianChallengeWarrant ?w }
   }
@@ -112,7 +132,9 @@ SELECT $this WHERE {
        e:guardianWarrantContext ?targetCtx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
        e:guardianWarrantPremise ?bridge ; e:guardianWarrantEvidence ?transferEv .
     ?transferEv a e:EvidenceItem ; e:evidenceSource ?transferSrc . ?transferSrc a e:SourceVersion .
-    FILTER(?transferW != ?sourceW)
+    ?transferW p:premiseWarrant*/e:guardianWarrantPremise ?original .
+    FILTER(?transferW != ?sourceW && ?bridgeW != ?transferW && ?bridge != ?target &&
+           ?bridge != ?original && ?bridgePrem != ?bridge)
     FILTER NOT EXISTS { ?sourceW e:guardianWarrantDisposition ?bad0 . FILTER(?bad0 != "supported"^^xsd:string) }
     FILTER NOT EXISTS { ?bridgeW e:guardianWarrantDisposition ?bad1 . FILTER(?bad1 != "supported"^^xsd:string) }
     FILTER NOT EXISTS { ?transferW e:guardianWarrantDisposition ?bad2 . FILTER(?bad2 != "supported"^^xsd:string) }
@@ -144,4 +166,42 @@ SELECT $this WHERE {
         p:originalApplicability ?one ; p:targetApplicability ?two .
   FILTER(?one != ?two)
   FILTER NOT EXISTS { $this p:contextChangeNote ?note . FILTER(STRLEN(STR(?note)) > 0) }
+}""" ] .
+
+# p:premiseWarrant names the particular inference used to establish a premise.
+# Each declared intermediate must be usable in the reviewed target inquiry.
+p:ContextApplicationReviewShape sh:sparql [
+  sh:message "A declared premise derivation must be acyclic, sourced, supported, undefeated and connected to the consuming premise in the target inquiry." ;
+  sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:targetContext ?ctx .
+  { $this p:transferDisposition "supported"^^xsd:string ; p:transferWarrant ?root }
+  UNION { $this p:independentDisposition "supported"^^xsd:string ; p:targetWarrant ?root }
+  UNION { $this p:transferDisposition "supported"^^xsd:string ; p:bridgeWarrant ?root }
+  ?root p:premiseWarrant* ?parent . ?parent p:premiseWarrant ?child .
+  FILTER(EXISTS { ?child p:premiseWarrant* ?parent } ||
+         EXISTS { $this p:openDefeater/e:guardianChallengeWarrant ?child } ||
+         EXISTS { ?child e:guardianWarrantDisposition ?bad . FILTER(?bad != "supported"^^xsd:string) } ||
+         NOT EXISTS {
+           ?child a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?result ;
+                  e:guardianWarrantContext ?ctx ; e:guardianWarrantPremise ?prior ;
+                  e:guardianWarrantDisposition "supported"^^xsd:string ; e:guardianWarrantEvidence ?ev .
+           ?parent e:guardianWarrantPremise ?result .
+           ?prior a e:Proposition . ?result a e:Proposition .
+           ?ev a e:EvidenceItem ; e:evidenceSource ?source . ?source a e:SourceVersion .
+           FILTER(?prior != ?result)
+         })
+}""" ] ;
+  sh:sparql [
+    sh:message "Each reviewed warrant must identify a single conclusion and a single inquiry." ;
+    sh:select """PREFIX p: <urn:effo:contextual-applicability-review:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ;
+        (p:originalWarrant|p:transferWarrant|p:targetWarrant|p:bridgeWarrant)/p:premiseWarrant* ?w .
+  ?w ?field ?one, ?two .
+  FILTER(?field IN (e:guardianWarrantConclusion, e:guardianWarrantContext) && ?one != ?two)
 }""" ] .

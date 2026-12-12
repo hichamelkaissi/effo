@@ -7,6 +7,7 @@ existing reasoner and evidence workflows remain authoritative for their scope.
 """
 from pathlib import Path
 import importlib.util
+import json
 
 import pytest
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
@@ -18,6 +19,7 @@ C = Namespace('urn:effo:cf6:corporate:')
 U = Namespace('urn:effo:cf6:unseen:')
 APP = Namespace('urn:effo:contextual-applicability-review:')
 P2 = Namespace('urn:effo:cf2:review:')
+P3 = Namespace('urn:effo:cf3:review:')
 P4 = Namespace('urn:effo:cf4:review:')
 P5 = Namespace('urn:effo:cf5:review:')
 FIXTURES = Path('tests/fixtures/domains/corporate-finance')
@@ -36,6 +38,8 @@ PROFILES = [
      P4.ReadyForValuationReview),
     ('constraints/domains/corporate-finance/corporate-finance-governance-review.ttl',
      P5.ReadyForGovernanceReview),
+    ('constraints/domains/corporate-finance/corporate-finance-claims-review.ttl',
+     P3.DocumentedRelationReview),
     ('constraints/profiles/epistemology/contextual-applicability-review.ttl',
      APP.ContextApplicationReview),
 ]
@@ -139,15 +143,15 @@ WHERE {
   ?scenario e:scenarioSubject ?issuer ; e:scenarioContext ?scope ;
        e:scenarioFinancing ?allocation ; e:scenarioValuation ?valuation ;
        e:scenarioSource ?source .
-  ?valuation e:valueSubject ?issuer ; e:valueContext ?scope .
+  ?valuation e:valueSubject ?issuer ; e:valueContext ?scope ; e:valueTime ?period .
   ?entry e:fnEntryDebtor ?issuer ; e:fnEntryClaim ?liabilityClaim ;
        e:fnEntrySource ?source .
   ?snapshot e:fnSnapshotEntry ?entry ; e:fnSnapshotMember ?issuer .
   ?claimRelation e:claimRelationAllocation ?allocation ;
        e:claimRelationFirst ?liabilityClaim .
   ?game e:gtGameClaim ?claim .
-  ?statement e:accStatementSource ?source ; e:accStatementLine ?line .
-  ?line e:accLineMeasurement ?measurement .
+  ?statement e:accStatementSource ?source ; e:accStatementPeriod ?period ; e:accStatementLine ?line .
+  ?line e:accLineMeasurement/e:measurementSubject ?issuer .
   ?review app:targetProposition ?conclusion ;
        app:independentDisposition "supported"^^xsd:string .
 }'''
@@ -385,14 +389,61 @@ def test_full_repository_declares_all_reused_e_terms_when_available(company, nov
                 assert pred in properties, pred
 
 
+def combined_review_shapes():
+    manifest = ROOT / 'docs/specifications/domains/corporate-finance-c6-review-profile.json'
+    paths = json.loads(manifest.read_text())['shapes']
+    assert set(paths) == {file for file, _ in PROFILES} | {
+        'constraints/extensions/epistemology/epistemic-guardian.ttl'}
+    shapes = Graph()
+    for path in paths:
+        shapes += parse(path)
+    return shapes
+
+
 def test_real_pyshacl_agrees_on_review_status_when_available(company, novel):
     if importlib.util.find_spec('pyshacl') is None:
         pytest.skip('pySHACL engine not installed locally; GitHub CI supplies it')
     from pyshacl import validate
     for data in (company, novel):
-        shapes = Graph()
-        for file, _ in PROFILES:
-            shapes += parse(file)
+        shapes = combined_review_shapes()
         valid, _, report = validate(data_graph=data, shacl_graph=shapes,
                                     inference='none', advanced=True)
         assert valid, str(report)
+
+
+@pytest.mark.parametrize('subject,period,expected', [
+    (C.issuer, C.reportingPeriod, True), (C.bank, C.reportingPeriod, False),
+    (C.issuer, C.priorPeriod, False), (C.bank, C.priorPeriod, False),
+])
+def test_accounting_join_selects_measurement_subject_and_period(company, subject, period, expected):
+    g = Graph() + company
+    g.add((C.otherStatement, E.accStatementSource, C.targetSource))
+    g.add((C.otherStatement, E.accStatementPeriod, period))
+    g.add((C.otherStatement, E.accStatementLine, C.otherLine))
+    g.add((C.otherLine, E.accLineMeasurement, C.otherMeasurement))
+    g.add((C.otherMeasurement, E.measurementSubject, subject))
+    statements = {row[6] for row in _company_join(g)}
+    assert statements == ({C.statement, C.otherStatement} if expected else {C.statement})
+
+
+@pytest.mark.parametrize('case', ['governance_incentive_without_decision', 'wrong_claim_context',
+                                  'warrant_without_limitations'])
+def test_c6_combined_guardian_profile_rejects_mismatches(company, case):
+    from pyshacl import validate
+    data = Graph() + company
+    if case == 'governance_incentive_without_decision':
+        data.remove((C.governanceReview, P5.reviewDecision, None))
+        data.set((C.governanceReview, P5.reviewIncentive, C.unrelatedIncentive))
+    elif case == 'wrong_claim_context':
+        data.set((C.claimReview, P3.reviewContext, C.originalSetting))
+    else:
+        data.remove((C.targetWarrant, E.guardianWarrantLimitation, None))
+    shapes = combined_review_shapes()
+    assert not validate(data, shacl_graph=shapes, inference='none', advanced=True)[0]
+
+
+def test_governance_incentive_can_be_reviewed_without_repeating_its_decision(company):
+    from pyshacl import validate
+    data = Graph() + company
+    data.remove((C.governanceReview, P5.reviewDecision, None))
+    assert validate(data, shacl_graph=combined_review_shapes(), inference='none', advanced=True)[0]

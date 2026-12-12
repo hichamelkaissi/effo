@@ -115,3 +115,12 @@ e:GuardianSupportedWarrantEvidenceType a sh:NodeShape ; sh:targetClass e:Guardia
    $this e:guardianWarrantDisposition "supported"^^<http://www.w3.org/2001/XMLSchema#string> .
    FILTER NOT EXISTS { $this e:guardianWarrantEvidence ?ev . ?ev a e:EvidenceItem ; e:evidenceSource ?evSource . FILTER(isIRI(?evSource) || isBlank(?evSource)) FILTER(isIRI(?ev) || isBlank(?ev)) }
  }""" ] .
+
+# A reviewer may return to an earlier status using a fresh disposition record.
+e:GuardianBeliefRevisionShape sh:sparql [
+ sh:message "A belief revision must not return to the same historical disposition record." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+   $this e:guardianRevisionEarlier ?earlier ; e:guardianRevisionLater ?later .
+   ?later (^e:guardianRevisionEarlier/e:guardianRevisionLater)* ?earlier .
+ }""" ] .

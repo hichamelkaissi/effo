@@ -41,16 +41,16 @@ SELECT $this WHERE {
 }"""
     ] ;
     sh:sparql [
-        sh:message "A specifically reviewed incentive must belong to the arrangement and refer to the decision under review." ;
+        sh:message "A reviewed incentive must concern a decision of this arrangement and match the review decision when specified." ;
         sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX p: <urn:effo:cf5:review:>
 SELECT $this WHERE {
-  $this p:reviewArrangement ?arrangement ; p:reviewDecision ?decision ;
-        p:reviewIncentive ?incentive .
+  $this p:reviewArrangement ?arrangement ; p:reviewIncentive ?incentive .
+  OPTIONAL { $this p:reviewDecision ?decision }
   FILTER NOT EXISTS {
-    ?arrangement e:governanceDecision ?decision ;
-                 e:governanceIncentive ?incentive .
-    ?incentive e:incentiveSituation ?decision .
+    ?arrangement e:governanceIncentive ?incentive ; e:governanceDecision ?linkedDecision .
+    ?incentive e:incentiveSituation ?linkedDecision .
+    FILTER(!BOUND(?decision) || ?linkedDecision = ?decision)
   }
 }"""
     ] .

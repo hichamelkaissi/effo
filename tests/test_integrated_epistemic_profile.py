@@ -52,3 +52,14 @@ def test_no_global_truth_or_knowledge_entailments():
 def test_foundation_release_remains_unmodified():
     from scripts.dependency_lock import verify
     assert len(verify(ROOT)['modules'])==5
+
+
+def test_consumer_entry_point_exposes_the_evaluation_foundation_types():
+    lock = json.loads(LOCK.read_text())
+    graph = Graph()
+    for module in lock['modules'].values():
+        graph.parse(ROOT / module['path'], format='turtle')
+    for term, parent in [(E.SourceVersion, E.InformationArtefact),
+                         (E.EvidenceItem, E.InformationContent),
+                         (E.ModelSpecification, E.InformationContent)]:
+        assert (term, RDFS.subClassOf, parent) in graph

@@ -78,3 +78,43 @@ def test_assumption_operation_requirements_are_not_overgeneralised(operation, re
             h += g
             h.remove((node, predicate, None))
             assert list(h.query(query, initBindings={"this": node})), (operation, predicate)
+
+
+@pytest.mark.parametrize('case,expected', [
+    ('unadopted_author_assessment', True), ('status_alone', False),
+    ('sourced_revised_model', True), ('parent_model', False), ('different_claim', False),
+    ('missing_source', False), ('challenged_warrant', False), ('open_defeater', False),
+])
+def test_agent_adoption_of_a_model_change_impact(case, expected):
+    from pyshacl import validate
+    from rdflib import Literal
+
+    policy = Namespace('urn:effo:model-revision-adoption:')
+    graph = fixture()
+    graph.set((D.impact, E.emrImpactStatus, Literal('supported', datatype=XSD.string)))
+    if case != 'unadopted_author_assessment':
+        graph.add((D.impact, RDF.type, policy.AdoptedRevisionImpact))
+        graph.add((D.impact, policy.revision, D.revision))
+        graph.add((D.impact, policy.context, D.childInquiry))
+        graph.add((D.childInquiry, RDF.type, E.EpistemicEvaluationContext))
+        graph.add((D.childInquiry, E.evaluationModel, D.model if case == 'parent_model' else D.novelModel))
+        graph.add((D.claim, RDF.type, E.Proposition))
+    if case not in {'unadopted_author_assessment', 'status_alone'}:
+        graph.add((D.impact, policy.warrant, D.freshWarrant))
+        graph.add((D.freshWarrant, RDF.type, E.GuardianInferenceWarrant))
+        graph.add((D.freshWarrant, E.guardianWarrantConclusion, D.other if case == 'different_claim' else D.claim))
+        graph.add((D.freshWarrant, E.guardianWarrantContext, D.childInquiry))
+        status = 'challenged' if case == 'challenged_warrant' else 'supported'
+        graph.add((D.freshWarrant, E.guardianWarrantDisposition, Literal(status, datatype=XSD.string)))
+        graph.add((D.freshWarrant, E.guardianWarrantPremise, D.revisedPremise))
+        graph.add((D.revisedPremise, RDF.type, E.Proposition))
+        graph.add((D.freshWarrant, E.guardianWarrantEvidence, D.derivation))
+        graph.add((D.derivation, RDF.type, E.EvidenceItem))
+        if case != 'missing_source':
+            graph.add((D.derivation, E.evidenceSource, D.novelSource))
+        if case == 'open_defeater':
+            graph.add((D.impact, policy.openDefeater, D.objection))
+            graph.add((D.objection, E.guardianChallengeWarrant, D.freshWarrant))
+    shapes = Graph().parse(ROOT / 'constraints/profiles/epistemology/model-revision-adoption.ttl')
+    ok, _, report = validate(graph, shacl_graph=shapes, inference='none')
+    assert bool(ok) is expected, str(report)
