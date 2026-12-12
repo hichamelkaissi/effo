@@ -80,10 +80,10 @@ def test_complete_local_owl_import_closure():
     expected_old_roots = {root, ACCOUNTING, NETWORK, CLEARING, STRATEGIC, SUPPORT,
                           ESTIMATION, INFERENCE, IDENTIFICATION, EVALUATION,
                           PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL}
-    # An importable standalone module need not remain a graph head when a later
-    # independent domain deliberately imports it (e.g. C4 imports AP2).
+    # An independently importable module may become a dependency of a later
+    # optional domain (e.g. C4 imports AP2, FIM5 imports AP4).
     assert PAYOFF in modules
-    assert (expected_old_roots - {PAYOFF}) <= heads
+    assert (expected_old_roots - {PAYOFF, PRICING}) <= heads
     supplemental_heads = heads - expected_old_roots
     assert all(modules[h].relative_to(ROOT).as_posix().startswith(
         ('ontology/domains/', 'ontology/extensions/', 'ontology/profiles/'))

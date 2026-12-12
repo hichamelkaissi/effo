@@ -107,7 +107,8 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(payoffIRI), "AP2: independent payoff ontology head");
         heads.remove(payoffIRI); // A later domain may legitimately import this standalone module.
         require(documents.containsKey(portfolioIRI) && heads.remove(portfolioIRI), "AP3: independent portfolio ontology head");
-        require(documents.containsKey(pricingIRI) && heads.remove(pricingIRI), "AP4: independent pricing mechanism ontology head");
+        require(documents.containsKey(pricingIRI), "AP4: independently importable pricing mechanism module");
+        heads.remove(pricingIRI); // Later optional domains (FIM5) may legitimately import AP4.
         require(documents.containsKey(intertemporalIRI) && heads.remove(intertemporalIRI), "AP5: independent intertemporal ontology head");
         Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
         Set<IRI> supplementalHeads = new HashSet<>(heads);
