@@ -1,0 +1,34 @@
+{
+  "phase": "R7",
+  "title": "Final risk-management integration and epistemic acceptance audit",
+  "implementation_policy": "Reuse R1-R6 risk and EFFO epistemic vocabularies; no new canonical OWL terms; keep knowledge graphs as attributed instance data.",
+  "owl_vocabulary_additions": 0,
+  "canonical_modules_modified": 0,
+  "precondition": "R6 files must be present in the same repository commit or an earlier commit. R6 had not been committed at the start of R7 preparation.",
+  "references": [
+    {"work": "McNeil, Frey and Embrechts, Quantitative Risk Management, revised edition (2015)", "location": "Chapters 1-2 and 7-9; discussion of mixed risk categories, dependence, aggregation and backtesting", "audit_criterion": "Do not equate marginal risks with joint risk or confuse an estimated tail event with its occurrence."},
+    {"work": "Follmer and Schied, Stochastic Finance, fourth edition", "location": "Chapter 4, Monetary measures of risk; dynamic assessments in Chapter 11", "audit_criterion": "Do not assume VaR, expected shortfall, a unique probability law or a fixed numerical metric is mandatory."},
+    {"work": "Philippe Jorion, Value at Risk, third edition", "location": "Chapter 20, Integrated Risk Management; Chapter 6, Backtesting VaR", "audit_criterion": "Enterprise-wide aggregation remains context- and evidence-qualified, not automatic netting or proof of capital sufficiency."},
+    {"work": "John C. Hull, Risk Management and Financial Institutions (2023)", "location": "Chapter 22, Model Risk Management", "audit_criterion": "Model validation, application, failure and operational outcomes remain separate entities."},
+    {"work": "Michel Crouhy, Dan Galai and Robert Mark, The Essentials of Risk Management", "location": "Chapters 15-16, Model Risk and Stress Testing and Scenario Analysis", "audit_criterion": "Hypothetical scenarios, stresses, governance proposals and resulting observations are different propositions."},
+    {"work": "Jennifer Nagel, Knowledge: A Very Short Introduction", "location": "Chapters 4-7, analysis of knowledge, internalism/externalism, testimony and standards", "audit_criterion": "Attribution, testimony or agreement is not unconditional knowledge or truth."},
+    {"work": "Peter Godfrey-Smith, Theory and Reality, second edition", "location": "Chapters 3 and 11, Evidence and Induction; Explanation, Laws, and Causes", "audit_criterion": "A deduction within a scientific model does not demonstrate that its assumptions hold in the world."}
+  ],
+  "competency_groups": [
+    {"id": "R7-G1", "question": "Are all R1-R6 registrations, modules, fixtures and tests available without canonical vocabulary collisions?", "evidence": "scripts/r7_acceptance_audit.py"},
+    {"id": "R7-G2", "question": "Can risk situations, measures, aggregation, stress and decisions be joined across models and domains?", "evidence": "tests/test_risk_management_r7.py"},
+    {"id": "R7-G3", "question": "Do competing versions, assessments and model scopes remain separate?", "evidence": "tests/test_risk_management_r7.py"},
+    {"id": "R7-G4", "question": "Does an unfamiliar research method fit the ontology without modifying canonical OWL terms?", "evidence": "tests/test_risk_management_r7.py"},
+    {"id": "R7-G5", "question": "Do missing premises and wrong model/context block scoped conditional deductions?", "evidence": "tests/test_risk_management_r7.py"},
+    {"id": "R7-G6", "question": "Do risk and mitigation claims avoid inference of actual losses, events and causal effectiveness?", "evidence": "tests/test_risk_management_r7.py"},
+    {"id": "R7-G7", "question": "Does JUnit show no failures, errors or skips for R1-R7 on a complete checkout?", "evidence": ".github/workflows/risk-management-acceptance-audit.yml"},
+    {"id": "R7-G8", "question": "Are OWL/HermiT, SHACL, Unified Evidence and genuinely held-out paper evaluation explicitly required outside the local audit?", "evidence": "scripts/r7_acceptance_audit.py"}
+  ],
+  "scientific_limits": [
+    "Fictional unfamiliar-case tests are transfer probes, not independently held-out evaluation on actual new research papers.",
+    "RDFS closure and SPARQL join success do not constitute complete OWL 2 DL reasoning.",
+    "RDF triple absence is not OWL open-world negation.",
+    "Conditional results are local to nominated premises, model and context.",
+    "CI and external acceptance must be evaluated against the exact R7 commit before declaring the workstream accepted."
+  ]
+}
