@@ -1,0 +1,111 @@
+# Entirely synthetic, previously unseen interdisciplinary problem:
+# public flood sensors, physical-service obligations and rival forecasts.
+# Monetary benefit analysis does not classify a reservoir as a security.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fic7:unseen:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+u:sensorReservoir a e:Entity .
+u:communityOperator a e:EconomicAgent .
+u:maintenanceDuty a e:EconomicObligation ; e:obligor u:communityOperator ;
+    e:obligationContext u:publicServiceContext .
+u:publicServiceContext a e:Context .
+u:modelContextA a e:Context .
+u:modelContextB a e:Context .
+u:monitoringContext a e:Context .
+u:time0 a e:TemporalContext .
+u:time1 a e:TemporalContext .
+u:time2 a e:TemporalContext .
+u:scientificSourceA a e:SourceVersion .
+u:scientificSourceB a e:SourceVersion .
+u:communitySource a e:SourceVersion .
+u:unrelatedAstrophysicsSource a e:SourceVersion .
+u:newUnreviewedSource a e:SourceVersion .
+u:hydrologyModelA a e:ModelSpecification .
+u:hydrologyModelB a e:ModelSpecification .
+u:methodA a e:AssessmentMethod .
+u:methodB a e:AssessmentMethod .
+u:triggerConditionA a e:Proposition .
+u:triggerConditionB a e:Proposition .
+u:forecastClaimA a e:Proposition .
+u:forecastClaimB a e:Proposition .
+u:operationalClaim a e:Proposition .
+u:astrophysicsClaim a e:Proposition .
+u:dataA a e:EvidenceItem .
+u:dataB a e:EvidenceItem .
+u:proposedRepair a e:Entity . # Candidate, not an occurred activity.
+
+u:quantityA a e:QuantityValue ; e:quantityNumber "310"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+u:quantityB a e:QuantityValue ; e:quantityNumber "245"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+u:WaterReliabilityDimension a e:QuantityDimension .
+u:WaterReliabilityKind a e:QuantityKind ; e:kindDimension u:WaterReliabilityDimension .
+u:WaterReliabilityUnit a e:QuantityUnit ; e:unitDimension u:WaterReliabilityDimension .
+u:indexA a e:QuantityValue ; e:quantityNumber "0.8"^^xsd:decimal ;
+    e:quantityKind u:WaterReliabilityKind ; e:quantityUnit u:WaterReliabilityUnit .
+u:indexB a e:QuantityValue ; e:quantityNumber "0.6"^^xsd:decimal ;
+    e:quantityKind u:WaterReliabilityKind ; e:quantityUnit u:WaterReliabilityUnit .
+
+u:proposedBenefits a e:PayoffSpecification ; e:payoffSubject u:sensorReservoir ;
+    e:payoffCondition u:triggerConditionA .
+u:valuationA a e:ValuationRecord ; e:valueSubject u:sensorReservoir ;
+    e:valueContext u:modelContextA ; e:valueTime u:time0 ;
+    e:monetaryValue u:quantityA ; e:valuationMethod u:methodA ;
+    e:valuationSpecification u:hydrologyModelA ; e:valuationPayoff u:proposedBenefits .
+u:valuationB a e:ValuationRecord ; e:valueSubject u:sensorReservoir ;
+    e:valueContext u:modelContextB ; e:valueTime u:time0 ;
+    e:monetaryValue u:quantityB ; e:valuationMethod u:methodB ;
+    e:valuationSpecification u:hydrologyModelB ; e:valuationPayoff u:proposedBenefits .
+u:reviewA a e:EvidenceAssessment ; e:assessmentTarget u:hydrologyModelA ;
+    e:assessmentMethod u:methodA ; e:assessmentConclusion u:forecastClaimA ;
+    e:hasEvidence u:dataA .
+u:reviewB a e:EvidenceAssessment ; e:assessmentTarget u:hydrologyModelB ;
+    e:assessmentMethod u:methodB ; e:assessmentConclusion u:forecastClaimB ;
+    e:hasEvidence u:dataB .
+u:scenarioA a e:ValuationScenarioSpecification ; e:scenarioSubject u:sensorReservoir ;
+    e:scenarioContext u:modelContextA ; e:scenarioSource u:scientificSourceA ;
+    e:scenarioCondition u:triggerConditionA ; e:scenarioValuation u:valuationA ;
+    e:scenarioPayoff u:proposedBenefits ; e:scenarioAssessment u:reviewA .
+u:scenarioB a e:ValuationScenarioSpecification ; e:scenarioSubject u:sensorReservoir ;
+    e:scenarioContext u:modelContextB ; e:scenarioSource u:scientificSourceB ;
+    e:scenarioCondition u:triggerConditionB ; e:scenarioValuation u:valuationB ;
+    e:scenarioPayoff u:proposedBenefits ; e:scenarioAssessment u:reviewB .
+
+u:forecastProvenanceA a e:ProvenanceRecord ; e:sourceVersion u:scientificSourceA .
+u:forecastProvenanceB a e:ProvenanceRecord ; e:sourceVersion u:scientificSourceB .
+u:forecastAssertionA a e:AssertionRecord ; e:assertsContent u:forecastClaimA ;
+    e:hasProvenance u:forecastProvenanceA .
+u:forecastAssertionB a e:AssertionRecord ; e:assertsContent u:forecastClaimB ;
+    e:hasProvenance u:forecastProvenanceB .
+u:performanceReview a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget u:maintenanceDuty ; e:assessmentConclusion u:operationalClaim ;
+    e:performanceActivity u:proposedRepair ; e:performanceContext u:publicServiceContext ;
+    e:performanceSource u:communitySource .
+u:communityProvenance a e:ProvenanceRecord ; e:sourceVersion u:communitySource .
+u:communityAssertion a e:AssertionRecord ; e:assertsContent u:operationalClaim ;
+    e:hasProvenance u:communityProvenance .
+
+# A non-financial temporal trajectory uses the same FIC3 grouping semantics.
+u:qualityRelation1 a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:sensorReservoir ; e:intertemporalOrigin u:time0 ;
+    e:intertemporalTarget u:time1 ; e:intertemporalRepresentation u:indexA ;
+    e:intertemporalInformationBasis u:scientificSourceA .
+u:qualityRelation2 a e:IntertemporalRelationSpecification ;
+    e:intertemporalSubject u:sensorReservoir ; e:intertemporalOrigin u:time0 ;
+    e:intertemporalTarget u:time2 ; e:intertemporalRepresentation u:indexB ;
+    e:intertemporalInformationBasis u:scientificSourceB .
+u:qualityTrajectory a e:TermStructureSpecification ;
+    e:termStructureSubject u:sensorReservoir ; e:termStructureModel u:hydrologyModelA ;
+    e:termStructureContext u:monitoringContext ;
+    e:termStructureSource u:scientificSourceA ;
+    e:termStructurePoint u:qualityRelation1, u:qualityRelation2 .
+
+# Other new research remains representable without any financial classification.
+u:astrophysicsProvenance a e:ProvenanceRecord ;
+    e:sourceVersion u:unrelatedAstrophysicsSource .
+u:astrophysicsAssertion a e:AssertionRecord ; e:assertsContent u:astrophysicsClaim ;
+    e:hasProvenance u:astrophysicsProvenance .
+u:unreviewedProvenance a e:ProvenanceRecord ; e:sourceVersion u:newUnreviewedSource .
+u:unreviewedAssertion a e:AssertionRecord ; e:assertsContent u:newUnreviewedClaim ;
+    e:hasProvenance u:unreviewedProvenance .

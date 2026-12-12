@@ -1,0 +1,129 @@
+# Entirely synthetic cross-domain research case. Also load the FIC6 integration
+# fixture to resolve the referenced existing bond/obligation/flow/exposure KGs.
+# Neither model's calculations nor attributed claims are observations about a bank.
+@prefix e: <https://w3id.org/effo/> .
+@prefix s: <urn:effo:fic6:integrated:> .
+@prefix f: <urn:effo:fic7:credit:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:researchA a e:SourceVersion .
+f:researchB a e:SourceVersion .
+f:noticeSourceA a e:SourceVersion .
+f:noticeSourceB a e:SourceVersion .
+f:correctionSource a e:SourceVersion .
+f:contextA a e:Context .
+f:contextB a e:Context .
+f:asOf a e:TemporalContext .
+f:modelA a e:ModelSpecification .
+f:modelB a e:ModelSpecification .
+f:methodA a e:AssessmentMethod .
+f:methodB a e:AssessmentMethod .
+f:evaluationMethod a e:AssessmentMethod .
+f:recoveryAssumptionA a e:Proposition .
+f:recoveryAssumptionB a e:Proposition .
+f:defaultAssumptionA a e:Proposition .
+f:defaultAssumptionB a e:Proposition .
+f:explanationA a e:Proposition .
+f:explanationB a e:Proposition .
+f:revisedExplanationA a e:Proposition .
+f:claimedNonpayment a e:Proposition .
+f:claimedWaiver a e:Proposition .
+f:evidenceA a e:EvidenceItem .
+f:evidenceB a e:EvidenceItem .
+
+# These assumptions remain model-local and do not assert default or recovery.
+f:roleA a e:ScientificRoleAssignment ; e:roleContent f:defaultAssumptionA ;
+    e:roleContext f:modelA ; e:scientificRole e:AssumptionRole .
+f:roleB a e:ScientificRoleAssignment ; e:roleContent f:defaultAssumptionB ;
+    e:roleContext f:modelB ; e:scientificRole e:AssumptionRole .
+f:recoveryRoleA a e:ScientificRoleAssignment ; e:roleContent f:recoveryAssumptionA ;
+    e:roleContext f:modelA ; e:scientificRole e:AssumptionRole .
+f:recoveryRoleB a e:ScientificRoleAssignment ; e:roleContent f:recoveryAssumptionB ;
+    e:roleContext f:modelB ; e:scientificRole e:AssumptionRole .
+
+f:estimateA a e:QuantityValue ; e:quantityNumber "929"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:estimateB a e:QuantityValue ; e:quantityNumber "841"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+f:probabilityA a e:QuantityValue ; e:quantityNumber "0.05"^^xsd:decimal ;
+    e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+f:probabilityB a e:QuantityValue ; e:quantityNumber "0.17"^^xsd:decimal ;
+    e:quantityKind e:Probability ; e:quantityUnit e:PureRatio .
+f:partialQuantity a e:QuantityValue ; e:quantityNumber "12"^^xsd:decimal ;
+    e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP .
+
+# Both models evaluate the same existing FIC6 bond, payoff and exposure.
+f:valuationA a e:ValuationRecord ; e:valueSubject s:bond ; e:valueContext f:contextA ;
+    e:valueTime f:asOf ; e:monetaryValue f:estimateA ;
+    e:valuationMethod f:methodA ; e:valuationSpecification f:modelA ;
+    e:valuationPayoff s:payoff .
+f:valuationB a e:ValuationRecord ; e:valueSubject s:bond ; e:valueContext f:contextB ;
+    e:valueTime f:asOf ; e:monetaryValue f:estimateB ;
+    e:valuationMethod f:methodB ; e:valuationSpecification f:modelB ;
+    e:valuationPayoff s:payoff .
+f:riskA a e:FinancialRiskEstimate ; e:riskExposure s:exposure ;
+    e:riskProbability f:probabilityA ; e:riskMethod f:methodA ;
+    e:riskOutcome f:defaultAssumptionA ; e:riskHorizon s:horizon .
+f:riskB a e:FinancialRiskEstimate ; e:riskExposure s:exposure ;
+    e:riskProbability f:probabilityB ; e:riskMethod f:methodB ;
+    e:riskOutcome f:defaultAssumptionB ; e:riskHorizon s:horizon .
+f:reviewA a e:EvidenceAssessment ; e:assessmentTarget f:modelA ;
+    e:assessmentMethod f:evaluationMethod ; e:assessmentConclusion f:explanationA ;
+    e:hasEvidence f:evidenceA .
+f:reviewB a e:EvidenceAssessment ; e:assessmentTarget f:modelB ;
+    e:assessmentMethod f:evaluationMethod ; e:assessmentConclusion f:explanationB ;
+    e:hasEvidence f:evidenceB .
+f:scenarioA a e:ValuationScenarioSpecification ; e:scenarioSubject s:bond ;
+    e:scenarioSource f:researchA ; e:scenarioContext f:contextA ;
+    e:scenarioCondition f:defaultAssumptionA, f:recoveryAssumptionA ;
+    e:scenarioPayoff s:payoff ; e:scenarioValuation f:valuationA ;
+    e:scenarioAssessment f:riskA, f:reviewA .
+f:scenarioB a e:ValuationScenarioSpecification ; e:scenarioSubject s:bond ;
+    e:scenarioSource f:researchB ; e:scenarioContext f:contextB ;
+    e:scenarioCondition f:defaultAssumptionB, f:recoveryAssumptionB ;
+    e:scenarioPayoff s:payoff ; e:scenarioValuation f:valuationB ;
+    e:scenarioAssessment f:riskB, f:reviewB .
+f:pricingA a e:PricingMechanismRecord ; e:mechanismSpecification f:modelA ;
+    e:mechanismAssumption f:roleA, f:recoveryRoleA ;
+    e:mechanismClaim f:explanationA ; e:pricingAssessment f:reviewA ;
+    e:pricingSource f:researchA .
+f:pricingB a e:PricingMechanismRecord ; e:mechanismSpecification f:modelB ;
+    e:mechanismAssumption f:roleB, f:recoveryRoleB ;
+    e:mechanismClaim f:explanationB ; e:pricingAssessment f:reviewB ;
+    e:pricingSource f:researchB .
+
+# Attribution of the explanations is independent of merely citing a scenario.
+f:provenanceA a e:ProvenanceRecord ; e:sourceVersion f:researchA .
+f:provenanceB a e:ProvenanceRecord ; e:sourceVersion f:researchB .
+f:assertionA a e:AssertionRecord ; e:assertsContent f:explanationA ;
+    e:hasProvenance f:provenanceA .
+f:assertionB a e:AssertionRecord ; e:assertsContent f:explanationB ;
+    e:hasProvenance f:provenanceB .
+f:correctedProvenance a e:ProvenanceRecord ; e:sourceVersion f:correctionSource .
+f:correctedAssertionA a e:AssertionRecord ; e:assertsContent f:revisedExplanationA ;
+    e:hasProvenance f:correctedProvenance ; e:supersedes f:assertionA .
+
+# Contractual interpretation is contextual: reported nonpayment and waiver
+# hypotheses can coexist. Neither is a legally established default.
+f:performanceA a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget s:couponDuty ; e:assessmentConclusion f:claimedNonpayment ;
+    e:performanceCashFlow s:couponFlow ; e:performanceExposure s:exposure ;
+    e:performanceContext s:contractContext ; e:performanceSource f:noticeSourceA .
+f:performanceB a e:ObligationPerformanceAssessment ;
+    e:assessmentTarget s:couponDuty ; e:assessmentConclusion f:claimedWaiver ;
+    e:performanceCashFlow s:couponFlow ; e:performanceContext s:contractContext ;
+    e:performanceSource f:noticeSourceB .
+f:noticeProvenanceA a e:ProvenanceRecord ; e:sourceVersion f:noticeSourceA .
+f:noticeProvenanceB a e:ProvenanceRecord ; e:sourceVersion f:noticeSourceB .
+f:noticeAssertionA a e:AssertionRecord ; e:assertsContent f:claimedNonpayment ;
+    e:hasProvenance f:noticeProvenanceA .
+f:noticeAssertionB a e:AssertionRecord ; e:assertsContent f:claimedWaiver ;
+    e:hasProvenance f:noticeProvenanceB .
+
+# This payment is an explicitly typed event *inside the synthetic example*.
+# A small payment does not prove full discharge or legal classification.
+f:partialPayment a e:PaymentActivity ; e:paymentRelatedObligation s:couponDuty ;
+    e:paymentFrom s:issuer ; e:paymentTo s:holder ;
+    e:paymentAmount f:partialQuantity .
+s:couponFlow e:cashFlowRelatedPayment f:partialPayment .
+f:proposedFullRecovery a e:Entity . # Not an observed recovery or loss.
