@@ -1,0 +1,75 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml7:finance:> .
+
+# All resources are deliberately fictional. An extracted scholarly claim is a
+# proposition attributed to a source; its truth is not asserted by the graph.
+f:workingPaper a e:SourceWork .
+f:paperV1 a e:SourceVersion ; e:sourceWork f:workingPaper .
+f:paperV2 a e:SourceVersion ; e:sourceWork f:workingPaper .
+f:replicationWork a e:SourceWork .
+f:replicationV1 a e:SourceVersion ; e:sourceWork f:replicationWork .
+f:newsSource a e:SourceVersion .
+f:claim a e:Proposition .
+f:alternativeClaim a e:Proposition .
+f:assumption a e:Proposition .
+f:claimOld a e:AssertionRecord ; e:assertsContent f:claim ; e:stance e:Affirmed ; e:hasProvenance f:provenanceOld .
+f:claimRevised a e:AssertionRecord ; e:assertsContent f:claim ; e:stance e:Questioned ;
+ e:supersedes f:claimOld ; e:hasProvenance f:provenanceNew .
+f:claimReplication a e:AssertionRecord ; e:assertsContent f:claim ; e:stance e:Denied ;
+ e:hasProvenance f:provenanceReplication .
+f:claimNews a e:AssertionRecord ; e:assertsContent f:claim ; e:stance e:Reported ;
+ e:hasProvenance f:provenanceNews .
+f:provenanceOld a e:ProvenanceRecord ; e:sourceVersion f:paperV1 .
+f:provenanceNew a e:ProvenanceRecord ; e:sourceVersion f:paperV2 .
+f:provenanceReplication a e:ProvenanceRecord ; e:sourceVersion f:replicationV1 .
+f:provenanceNews a e:ProvenanceRecord ; e:sourceVersion f:newsSource .
+
+f:modelA a e:ModelSpecification . f:modelB a e:ModelSpecification .
+f:task a e:LearningTaskSpecification ; e:taskInformation f:network, f:liquidityScenario, f:derivativePayoff ;
+ e:taskTarget f:target ; e:taskAssumption f:assumption .
+f:target a e:InformationContent .
+f:training a e:StatisticalDataset ; e:statDatasetSource f:paperV1 .
+f:holdout a e:StatisticalDataset ; e:statDatasetSource f:replicationV1 .
+f:learning a e:MachineLearningActivity ; e:learningTask f:task ;
+ e:learningInput f:training ; e:learningOutput f:modelA ; e:learningEvaluation f:evaluationA .
+f:reviewPlan a e:LearningValidationPlan ; e:validationTask f:task ;
+ e:validationTrainingData f:training ; e:validationAssessmentData f:holdout ;
+ e:validationEvaluation f:evaluationA .
+f:sourceEvidence a e:EvidenceItem ; e:evidenceSource f:paperV1 .
+f:replicationEvidence a e:EvidenceItem ; e:evidenceSource f:replicationV1 .
+f:evaluationA a e:StatisticalEvaluation ; e:assessmentTarget f:modelA ;
+ e:statEvaluationDataset f:holdout ; e:assessmentConclusion e:Supports ;
+ e:hasEvidence f:sourceEvidence ; e:statEvaluationConclusionRecord f:claimOld .
+f:evaluationB a e:StatisticalEvaluation ; e:assessmentTarget f:modelB ;
+ e:statEvaluationDataset f:holdout ; e:assessmentConclusion e:Challenges ;
+ e:hasEvidence f:replicationEvidence ; e:statEvaluationConclusionRecord f:claimReplication .
+f:comparison a e:ModelComparison ; e:comparisonBaseline f:modelA ;
+ e:comparisonTarget f:modelB ; e:comparisonCondition f:assumption .
+
+# Cross-domain application: a forecast claim does not instantiate a loss event.
+f:bankA a e:EconomicAgent . f:bankB a e:EconomicAgent .
+f:network a e:FinancialNetworkSnapshot ; e:fnSnapshotModel f:modelA ;
+ e:fnSnapshotMember f:bankA, f:bankB ; e:fnSnapshotEntry f:liability .
+f:liability a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:bankA ; e:fnEntryCreditor f:bankB .
+f:liquidityScenario a e:FundingLiquidityScenarioSpecification ;
+ e:liquidityScenarioSubject f:bankA ; e:liquidityScenarioModel f:modelA ;
+ e:liquidityScenarioCondition f:assumption .
+f:derivativePayoff a e:PayoffSpecification .
+f:derivative a e:ForwardArrangement .
+f:valuation a e:ValuationRecord ; e:valueSubject f:derivative ;
+ e:valuationPayoff f:derivativePayoff ; e:valuationSpecification f:modelA .
+
+# Model-scoped rules: no assertion that either premise is empirically warranted.
+f:networkPremise a e:Proposition . f:liquidityPremise a e:Proposition .
+f:conditionalStress a e:Proposition . f:conditionalLiquidity a e:Proposition .
+f:caseContext a e:Context . f:otherContext a e:Context .
+f:stressRule a e:ScopedInferenceRule ; e:rulePremise f:networkPremise, f:liquidityPremise ;
+ e:ruleConclusion f:conditionalStress ; e:ruleSpecification f:modelA ; e:ruleContext f:caseContext .
+f:liquidityRule a e:ScopedInferenceRule ; e:rulePremise f:conditionalStress ;
+ e:ruleConclusion f:conditionalLiquidity ; e:ruleSpecification f:modelA ; e:ruleContext f:caseContext .
+f:application a e:ModelApplication ; e:usesSpecification f:modelA ;
+ e:applicationContext f:caseContext ; e:applicationPremise f:networkPremise, f:liquidityPremise ;
+ e:applicationRule f:stressRule, f:liquidityRule .
+f:wrongApplication a e:ModelApplication ; e:usesSpecification f:modelB ;
+ e:applicationContext f:caseContext ; e:applicationPremise f:networkPremise, f:liquidityPremise ;
+ e:applicationRule f:stressRule, f:liquidityRule .

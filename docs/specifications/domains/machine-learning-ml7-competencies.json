@@ -1,0 +1,504 @@
+{
+  "phase": "ML7",
+  "workstream": "machine-learning-economics-finance",
+  "scope": "Unseen-paper and knowledge-graph interoperability acceptance for already implemented ML semantics across finance and unfamiliar science; explicitly provisional pending ML6.",
+  "acceptance_status": "ML7-local-implementation-only",
+  "ml6_status": "not_implemented_or_not_accepted",
+  "philosophical_guardrails": [
+    "An assertion or paper is not automatically knowledge or world-level fact.",
+    "Model-dependent consequences are not unqualified empirical conclusions.",
+    "Competing evidence, scientific revisions, shared provenance and uncertainty do not entail inconsistency.",
+    "Open-world ontology semantics and reusable classes support new papers, algorithms and domains without closed enumeration.",
+    "Test synthetic knowledge graphs without placing their named individuals in canonical ontology modules."
+  ],
+  "implementation_files": [
+    "constraints/domains/machine-learning/unseen-paper-acceptance-review.ttl",
+    "tests/fixtures/domains/machine-learning/ml7_new_financial_papers.ttl",
+    "tests/fixtures/domains/machine-learning/ml7_unseen_field_research.ttl",
+    "tests/fixtures/domains/machine-learning/ml7_ambiguous_knowledge.ttl",
+    "tests/test_machine_learning_ml7.py",
+    "docs/specifications/domains/machine-learning-ml7-competencies.json",
+    "docs/specifications/domains/machine-learning-ml7-source-map.json"
+  ],
+  "counts": {
+    "new_owl_classes": 0,
+    "new_object_properties": 0,
+    "new_datatype_properties": 0,
+    "new_canonical_named_individuals": 0,
+    "new_owl_axioms": 0,
+    "new_owl_imports": 0,
+    "optional_node_shapes": 2,
+    "optional_property_constraints": 5,
+    "optional_sparql_queries": 4,
+    "competency_questions": 49
+  },
+  "competency_questions": [
+    {
+      "id": "ML7-CQ-01",
+      "question": "Do all new ML7 RDF fixture and review files parse as Turtle?",
+      "test": "test_ml7_turtle_parses",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-02",
+      "question": "Can EFFO demonstrate the following ML7 competency: ml7 metadata parses?",
+      "test": "test_ml7_metadata_parses",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-03",
+      "question": "Can EFFO demonstrate the following ML7 competency: fixture contains no canonical ontology axioms?",
+      "test": "test_fixture_contains_no_canonical_ontology_axioms",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-04",
+      "question": "Can paper assertions remain separate from realised loss, transaction or payment events?",
+      "test": "test_no_direct_world_facts_synthesised_from_papers",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-05",
+      "question": "Can EFFO demonstrate the following ML7 competency: paper reports remain attributed records?",
+      "test": "test_paper_reports_remain_attributed_records",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-06",
+      "question": "Can EFFO demonstrate the following ML7 competency: two versions are one work not independent papers?",
+      "test": "test_two_versions_are_one_work_not_independent_papers",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-07",
+      "question": "Can EFFO demonstrate the following ML7 competency: truly distinct research work is preserved?",
+      "test": "test_truly_distinct_research_work_is_preserved",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-08",
+      "question": "Can EFFO demonstrate the following ML7 competency: old paper is retained after revision?",
+      "test": "test_old_paper_is_retained_after_revision",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-09",
+      "question": "Can EFFO demonstrate the following ML7 competency: revised paper and independent replication disagree?",
+      "test": "test_revised_paper_and_independent_replication_disagree",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-10",
+      "question": "Can competing claims from different source versions be retrieved through attribution links?",
+      "test": "test_claim_sources_join_through_provenance",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-11",
+      "question": "Can EFFO demonstrate the following ML7 competency: news report does not imply independent confirming study?",
+      "test": "test_news_report_does_not_imply_independent_confirming_study",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-12",
+      "question": "Can EFFO demonstrate the following ML7 competency: joint factual and model claim are different types?",
+      "test": "test_joint_factual_and_model_claim_are_different_types",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-13",
+      "question": "Can an ML research model connect a financial-network view to a banking liquidity scenario?",
+      "test": "test_financial_network_to_liquidity_scenario_join",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-14",
+      "question": "Can EFFO demonstrate the following ML7 competency: financial network bilateral liability is not stress event?",
+      "test": "test_financial_network_bilateral_liability_is_not_stress_event",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-15",
+      "question": "Can EFFO demonstrate the following ML7 competency: derivative valuation does not imply a trade?",
+      "test": "test_derivative_valuation_does_not_imply_a_trade",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-16",
+      "question": "Can EFFO demonstrate the following ML7 competency: one learning task uses network liquidity and derivative?",
+      "test": "test_one_learning_task_uses_network_liquidity_and_derivative",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-17",
+      "question": "Can EFFO demonstrate the following ML7 competency: competing models can share target without identity?",
+      "test": "test_competing_models_can_share_target_without_identity",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-18",
+      "question": "Can EFFO demonstrate the following ML7 competency: support and challenge can coexist as assessments?",
+      "test": "test_support_and_challenge_can_coexist_as_assessments",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-19",
+      "question": "Can EFFO demonstrate the following ML7 competency: supporting evidence source need not match test dataset?",
+      "test": "test_supporting_evidence_source_need_not_match_test_dataset",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-20",
+      "question": "Can explicit finance-related premises derive conditional model results without asserting events?",
+      "test": "test_new_financial_paper_model_scoped_inference",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-21",
+      "question": "Can EFFO demonstrate the following ML7 competency: wrong model blocks financial inference?",
+      "test": "test_wrong_model_blocks_financial_inference",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-22",
+      "question": "Can EFFO demonstrate the following ML7 competency: financial inference requires all premises?",
+      "test": "test_financial_inference_requires_all_premises",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-23",
+      "question": "Can EFFO demonstrate the following ML7 competency: financial inference requires exact context?",
+      "test": "test_financial_inference_requires_exact_context",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-24",
+      "question": "Can EFFO demonstrate the following ML7 competency: scoped results are not unqualified world facts?",
+      "test": "test_scoped_results_are_not_unqualified_world_facts",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-25",
+      "question": "Can EFFO demonstrate the following ML7 competency: inference does not modify source graph?",
+      "test": "test_inference_does_not_modify_source_graph",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-26",
+      "question": "Can EFFO demonstrate the following ML7 competency: inference deterministic on repetition?",
+      "test": "test_inference_deterministic_on_repetition",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-27",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen paper revisions preserved?",
+      "test": "test_unseen_paper_revisions_preserved",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-28",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen different studies have separate work iris?",
+      "test": "test_unseen_different_studies_have_separate_work_iris",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-29",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen model and rival are not equated?",
+      "test": "test_unseen_model_and_rival_are_not_equated",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-30",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen cause is not established by observation?",
+      "test": "test_unseen_cause_is_not_established_by_observation",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-31",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen training and simulation kept separate?",
+      "test": "test_unseen_training_and_simulation_kept_separate",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-32",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen field results remain inconclusive?",
+      "test": "test_unseen_field_results_remain_inconclusive",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-33",
+      "question": "Can the same conditional reasoner derive consequences in unfamiliar non-financial science?",
+      "test": "test_unseen_model_scoped_rule_chain",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-34",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen missing premise blocks conclusion?",
+      "test": "test_unseen_missing_premise_blocks_conclusion",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-35",
+      "question": "Does a proposed decision remain distinct from an executed action?",
+      "test": "test_unseen_decision_proposal_does_not_prove_execution",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-36",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen no finance specific classes?",
+      "test": "test_unseen_no_finance_specific_classes",
+      "source_ids": [
+        "DIXON_HALPERIN_BILOKON_2020",
+        "CAPPONI_LEHALLE_2023",
+        "LAI_XING_2025"
+      ]
+    },
+    {
+      "id": "ML7-CQ-37",
+      "question": "Can EFFO demonstrate the following ML7 competency: ambiguous studies do not imply independent confirmation?",
+      "test": "test_ambiguous_studies_do_not_imply_independent_confirmation",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-38",
+      "question": "Can EFFO demonstrate the following ML7 competency: ambiguous validation known derived data?",
+      "test": "test_ambiguous_validation_known_derived_data",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-39",
+      "question": "Can EFFO demonstrate the following ML7 competency: opt in review warns on explicit evidence concern?",
+      "test": "test_opt_in_review_warns_on_explicit_evidence_concern",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-40",
+      "question": "Can EFFO demonstrate the following ML7 competency: unseen independent data not automatically warned?",
+      "test": "test_unseen_independent_data_not_automatically_warned",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-41",
+      "question": "Can EFFO demonstrate the following ML7 competency: warning review changes no source claim status?",
+      "test": "test_warning_review_changes_no_source_claim_status",
+      "source_ids": [
+        "LOPEZ_DE_PRADO_2018",
+        "LIU_2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "ML7-CQ-42",
+      "question": "Can EFFO demonstrate the following ML7 competency: optional shape is open and not global?",
+      "test": "test_optional_shape_is_open_and_not_global",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-43",
+      "question": "Can EFFO demonstrate the following ML7 competency: schema contains no new owl vocab?",
+      "test": "test_schema_contains_no_new_owl_vocab",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-44",
+      "question": "Do reusable OWL/RDFS domain and range axioms classify previously unseen learning resources?",
+      "test": "test_owl_rdfs_range_entailment_for_unseen_ml_task",
+      "source_ids": [
+        "GYORFI_2012",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-45",
+      "question": "Can EFFO demonstrate the following ML7 competency: source map covers all attached reference families?",
+      "test": "test_source_map_covers_all_attached_reference_families",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-46",
+      "question": "Does the acceptance record explicitly leave undelivered ML6 unaccepted?",
+      "test": "test_ml6_not_silently_certified_as_complete",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-47",
+      "question": "Can EFFO demonstrate the following ML7 competency: competency mappings point to real tests?",
+      "test": "test_competency_mappings_point_to_real_tests",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-48",
+      "question": "Can EFFO demonstrate the following ML7 competency: full repository module inventory when available?",
+      "test": "test_full_repository_module_inventory_when_available",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    },
+    {
+      "id": "ML7-CQ-49",
+      "question": "Can EFFO demonstrate the following ML7 competency: optional pyshacl executable when installed?",
+      "test": "test_optional_pyshacl_executable_when_installed",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY_SMITH"
+      ]
+    }
+  ],
+  "validation_semantics": "Direct RDF and SPARQL, positive bounded RDFS domain/range entailment, finite model-scoped conditional deductions, warning-only SHACL queries; full repository reasoning and release acceptance are separate.",
+  "prerequisites": "ML1–ML5 are committed; ML6 remains outstanding and is not silently marked complete."
+}

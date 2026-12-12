@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:ml7:ambiguous:> .
+
+# Two supportive reports rely on the same underlying research work.
+a:work a e:SourceWork .
+a:versionOne a e:SourceVersion ; e:sourceWork a:work .
+a:versionTwo a e:SourceVersion ; e:sourceWork a:work .
+a:claim a e:Proposition .
+a:reportedOne a e:AssertionRecord ; e:assertsContent a:claim ; e:stance e:Affirmed ; e:hasProvenance a:provenanceOne .
+a:reportedTwo a e:AssertionRecord ; e:assertsContent a:claim ; e:stance e:Affirmed ; e:hasProvenance a:provenanceTwo .
+a:provenanceOne a e:ProvenanceRecord ; e:sourceVersion a:versionOne .
+a:provenanceTwo a e:ProvenanceRecord ; e:sourceVersion a:versionTwo .
+a:model a e:ModelSpecification .
+a:training a e:StatisticalDataset ; e:statDatasetSource a:versionOne .
+a:assessmentData a e:StatisticalDataset ; e:statDatasetDerivedFrom a:training ; e:statDatasetSource a:versionTwo .
+a:task a e:LearningTaskSpecification .
+a:evidence a e:EvidenceItem ; e:evidenceSource a:versionOne .
+a:evaluation a e:StatisticalEvaluation ; e:assessmentTarget a:model ;
+ e:hasEvidence a:evidence ; e:statEvaluationDataset a:assessmentData ;
+ e:assessmentConclusion e:Supports .
+a:plan a e:LearningValidationPlan ; e:validationTask a:task ;
+ e:validationTrainingData a:training ; e:validationAssessmentData a:assessmentData ;
+ e:validationEvaluation a:evaluation .

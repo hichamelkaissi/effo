@@ -1,0 +1,47 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Optional warning-level quality review. These are NOT universal closed-world
+# constraints or proofs of correctness, knowledge, independence or causation.
+e:ML7SourceAttributionReview a sh:NodeShape ; sh:severity sh:Warning ;
+ sh:targetClass e:AssertionRecord ;
+ sh:property [ sh:path e:assertsContent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:hasProvenance ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "Two records attribute a shared claim to different versions of the same work; review dependence rather than counting independent confirmations." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?other ?work WHERE {
+      $this e:assertsContent ?claim ; e:hasProvenance/e:sourceVersion ?first .
+      ?other e:assertsContent ?claim ; e:hasProvenance/e:sourceVersion ?second .
+      ?first e:sourceWork ?work . ?second e:sourceWork ?work .
+      FILTER($this != ?other && ?first != ?second)
+    }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "Different stance records concern the same claim. Inspect the reasons and source qualifications; no automatic contradiction or truth verdict." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?other WHERE {
+      $this e:assertsContent ?claim ; e:stance ?position .
+      ?other e:assertsContent ?claim ; e:stance ?otherPosition .
+      FILTER($this != ?other && ?position != ?otherPosition)
+    }""" ] .
+
+e:ML7StudyEvidenceReview a sh:NodeShape ; sh:severity sh:Warning ;
+ sh:targetClass e:StatisticalEvaluation ;
+ sh:property [ sh:path e:assessmentTarget ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:statEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "The supportive assessment relies on explicitly derived assessment data. Review the validation design and claims of generalisation." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?dataset ?training WHERE {
+      $this e:assessmentConclusion e:Supports ; e:statEvaluationDataset ?dataset .
+      ?plan e:validationEvaluation $this ; e:validationTrainingData ?training .
+      ?dataset e:statDatasetDerivedFrom+ ?training .
+    }""" ] ;
+ sh:sparql [ sh:severity sh:Warning ;
+   sh:message "Supportive assessment evidence and its dataset are attributed to versions of the same work; examine independence." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+    SELECT $this ?work WHERE {
+      $this e:assessmentConclusion e:Supports ; e:hasEvidence/e:evidenceSource/e:sourceWork ?work ;
+            e:statEvaluationDataset/e:statDatasetSource/e:sourceWork ?work .
+    }""" ] .
