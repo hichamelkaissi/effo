@@ -1,0 +1,46 @@
+# Synthetic non-bank drought-loss mutual-assurance scheme supporting a water cooperative.
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:banking:b1:unseen:> .
+
+u:waterTrust a e:Organisation .
+u:memberOne a e:Household .
+u:fieldLab a e:Organisation .
+u:drySeason a e:Context .
+u:researchSetting a e:ApplicabilityContext .
+u:changedSeason a e:ApplicabilityContext .
+
+# Reuse the very same core intermediary role, without asserting a banking status.
+u:roleAssignment a e:EconomicRoleAssignment ;
+    e:roleBearer u:waterTrust ; e:roleType e:IntermediaryRole ;
+    e:assignmentContext u:drySeason .
+
+# A novel conditional mutual-assurance instrument is financial, but need not
+# be a deposit, loan, equity security or legally established bank liability.
+u:conditionalCover a e:FinancialInstrument ;
+    u:novelDistributionMechanism u:quotaProtocol .
+u:trustPosition a e:FinancialLiabilityPosition ;
+    e:positionBearer u:waterTrust ; e:positionInstrument u:conditionalCover ;
+    e:positionContext u:drySeason .
+u:memberPosition a e:FinancialAssetPosition ;
+    e:positionBearer u:memberOne ; e:positionInstrument u:conditionalCover ;
+    e:positionContext u:drySeason .
+
+u:coordinationDecision a e:DecisionSituation ;
+    e:decisionMaker u:waterTrust ; e:decisionScope u:drySeason ;
+    e:feasibleAlternative u:rationing, u:exchange, u:novelOption .
+u:rationing a e:DecisionAlternative .
+u:exchange a e:DecisionAlternative .
+u:novelOption a e:DecisionAlternative .
+
+u:scientificModel a e:ModelSpecification .
+u:preliminaryClaim a e:Proposition ; e:hasApplicability u:researchSetting .
+u:targetClaim a e:Proposition ; e:hasApplicability u:changedSeason .
+u:studySource a e:SourceVersion .
+u:studyProvenance a e:ProvenanceRecord ; e:sourceVersion u:studySource .
+u:publishedAssertion a e:AssertionRecord ;
+    e:assertsContent u:preliminaryClaim ; e:hasProvenance u:studyProvenance .
+u:studyEvidence a e:EvidenceItem ; e:evidenceSource u:studySource .
+u:assessmentMethod a e:AssessmentMethod .
+u:targetAssessment a e:EvidenceAssessment ;
+    e:assessmentTarget u:targetClaim ; e:hasEvidence u:studyEvidence ;
+    e:assessmentMethod u:assessmentMethod ; e:assessmentConclusion e:Inconclusive .

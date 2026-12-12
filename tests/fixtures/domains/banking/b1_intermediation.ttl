@@ -1,0 +1,83 @@
+# Synthetic illustrative knowledge graph. Not canonical OWL axioms or an assertion about an actual bank.
+@prefix e: <https://w3id.org/effo/> .
+@prefix b: <urn:effo:banking:b1:bank:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+b:mutual a e:Organisation .
+b:household a e:Household .
+b:enterprise a e:Firm .
+b:operatingContext a e:Context .
+b:researchContext a e:ApplicabilityContext .
+b:futureContext a e:ApplicabilityContext .
+b:reportDate a e:TemporalContext .
+
+# An intermediary is a contextually assigned role, not an inherent assertion
+# about every organisation, bank or type of intermediary.
+b:intermediaryAssignment a e:EconomicRoleAssignment ;
+    e:roleBearer b:mutual ; e:roleType e:IntermediaryRole ;
+    e:assignmentContext b:operatingContext ; e:economicRoleValidity b:reportDate .
+
+b:customerDeposit a e:DepositInstrument .
+b:customerLoan a e:LoanInstrument .
+
+# Asset and liability positions belong to particular agents in a context.
+# A deposit instrument is not identical with either of its agent-relative positions.
+b:depositLiability a e:FinancialLiabilityPosition ;
+    e:positionBearer b:mutual ; e:positionInstrument b:customerDeposit ;
+    e:positionContext b:operatingContext ;
+    e:positionObligation b:depositObligation .
+b:householdDepositAsset a e:FinancialAssetPosition ;
+    e:positionBearer b:household ; e:positionInstrument b:customerDeposit ;
+    e:positionContext b:operatingContext ; e:positionClaim b:depositClaim .
+b:depositObligation a e:FinancialDebtObligation ; e:obligor b:mutual .
+b:depositClaim a e:DirectedClaim ; e:rightHolder b:household ;
+    e:claimCounterparty b:mutual ;
+    e:correspondingObligation b:depositObligation .
+
+b:bankLoanAsset a e:FinancialAssetPosition ;
+    e:positionBearer b:mutual ; e:positionInstrument b:customerLoan ;
+    e:positionContext b:operatingContext ; e:positionClaim b:loanClaim .
+b:borrowerLoanLiability a e:FinancialLiabilityPosition ;
+    e:positionBearer b:enterprise ; e:positionInstrument b:customerLoan ;
+    e:positionContext b:operatingContext ; e:positionObligation b:loanObligation .
+b:loanObligation a e:FinancialDebtObligation ; e:obligor b:enterprise .
+b:loanClaim a e:DirectedClaim ; e:rightHolder b:mutual ;
+    e:claimCounterparty b:enterprise ; e:correspondingObligation b:loanObligation .
+
+# A planned future flow is not an actual settlement or payment.
+b:promisedWithdrawal a e:ContingentCashFlow ;
+    e:cashFlowInstrument b:customerDeposit ;
+    e:cashFlowCondition b:withdrawalDemand .
+b:withdrawalDemand a e:Proposition ; e:hasApplicability b:researchContext .
+b:fundingDecision a e:DecisionSituation ;
+    e:decisionMaker b:mutual ; e:decisionScope b:operatingContext ;
+    e:feasibleAlternative b:reserveOption, b:marketFundingOption, b:otherOption .
+b:reserveOption a e:DecisionAlternative .
+b:marketFundingOption a e:DecisionAlternative .
+b:otherOption a e:DecisionAlternative .
+b:proposedReallocation a e:ActivityPlan .
+
+# Loss exposure, potential loss and a realised loss are not the same thing.
+b:liquidityExposure a e:FinancialExposureRecord ;
+    e:exposurePosition b:depositLiability ; e:exposureContext b:operatingContext .
+b:riskMethod a e:AssessmentMethod .
+b:estimatedLoss a e:PotentialLossEstimate ;
+    e:potentialLossExposure b:liquidityExposure ; e:potentialLossMethod b:riskMethod .
+b:reportedDepositStock a e:StockMeasurement ;
+    e:measurementSubject b:depositLiability ; e:measurementTime b:reportDate .
+
+# Competing reported claims are attributable propositions, not globally certified facts.
+b:riskClaim a e:Proposition ; e:hasApplicability b:researchContext .
+b:alternativeRiskClaim a e:Proposition ; e:hasApplicability b:futureContext .
+b:researchReport a e:SourceVersion .
+b:alternativeReport a e:SourceVersion .
+b:sourceTrail a e:ProvenanceRecord ; e:sourceVersion b:researchReport .
+b:otherSourceTrail a e:ProvenanceRecord ; e:sourceVersion b:alternativeReport .
+b:reportedArgument a e:AssertionRecord ;
+    e:assertsContent b:riskClaim ; e:hasProvenance b:sourceTrail .
+b:reportedCounterargument a e:AssertionRecord ;
+    e:assertsContent b:alternativeRiskClaim ; e:hasProvenance b:otherSourceTrail .
+b:reportEvidence a e:EvidenceItem ; e:evidenceSource b:researchReport .
+b:assessment a e:EvidenceAssessment ;
+    e:assessmentTarget b:riskClaim ; e:hasEvidence b:reportEvidence ;
+    e:assessmentConclusion e:Inconclusive ; e:assessmentMethod b:riskMethod .
