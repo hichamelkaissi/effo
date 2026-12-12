@@ -1,7 +1,7 @@
 # EFFO — Economic & Financial Foundational Ontology
 
 <p align="center">
-  <img src="assets/logo.png" alt="EFFO — Economic & Financial Foundational Ontology" width="100%" />
+  <img src="assets/logo.png" alt="EFFO - Economic & Financial Foundational Ontology" width="100%" />
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#ffffff00","lineColor":"#788594"}}}%%
 flowchart TB
-    subgraph ONTOLOGY["EFFO — formal ontology"]
+    subgraph ONTOLOGY["EFFO - formal ontology"]
         direction LR
         F["Foundations<br/>entity · relation · time · context"]
         C["Economic & financial core<br/>agents · resources · rights · value"]
