@@ -16,7 +16,7 @@ from rdflib import Graph, Namespace, OWL, RDF, RDFS, SH
 
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
-LOCK = 'docs/validation/architecture-baseline-lock-v1.json'
+LOCK = 'docs/validation/architecture-baseline-lock-v2.json'
 
 
 def sha256(path: Path) -> str:
@@ -61,7 +61,7 @@ def validate(root: Path = ROOT) -> dict:
         spec = json.loads(path.read_text(encoding='utf-8'))
     except (OSError, ValueError) as exc:
         return {'architecture_version': None, 'errors': [f'Invalid architecture lock: {exc}']}
-    if spec.get('schema_version') != 1 or spec.get('architecture_version') != '1.0.0':
+    if spec.get('schema_version') != 1 or spec.get('architecture_version') != '1.1.0':
         errors.append('Unexpected architecture baseline schema/version: explicit versioned migration required')
     baseline = spec.get('baseline', {})
     expected = baseline.get('historic_ontology_sha256', {})

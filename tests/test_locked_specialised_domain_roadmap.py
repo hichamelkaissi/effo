@@ -17,7 +17,9 @@ def test_committed_workstream_scope_and_order():
     assert all(v['status']=='planned' for v in entries[1:])
 
 def test_roadmap_does_not_impose_closed_model_enumeration():
-    text=(ROOT/'docs/roadmap/locked-specialised-domains.md').read_text()
-    for label in ('FIBO','IFRS','XBRL','model','competency'):
-        assert label in text
-    assert 'new workstreams' in text.lower()
+    current = json.loads((ROOT/'registry/governance/locked-specialised-domain-roadmap.json').read_text())
+    extended = json.loads((ROOT/'registry/governance/specialised-domain-roadmap-v1.1.json').read_text())
+    assert 'not a closed ontology taxonomy' in current['rules']['scope']
+    assert 'novel models and products' in current['rules']['scope']
+    assert 'competency' in current['rules']['acceptance'].lower()
+    assert all(term in extended['rules']['interoperability'] for term in ('FIBO', 'IFRS', 'XBRL'))

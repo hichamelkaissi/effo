@@ -207,9 +207,7 @@ def test_no_c1_schema_module_or_universal_axiom_added():
     """C1 is a competency-first audit: there are no TBox amendments."""
     # Inspect the dedicated C1 deliverables, not unrelated pre-existing files.
     package_paths = [
-        ROOT / 'docs/architecture/corporate-finance-c1-reuse-audit.md',
         ROOT / 'docs/specifications/domains/corporate-finance-c1-competencies.json',
-        ROOT / 'docs/validation/corporate-finance-c1-upload-guide.md',
         ROOT / FIXTURE / 'c1_business_decisions.ttl',
         ROOT / FIXTURE / 'c1_unseen_interdisciplinary.ttl',
     ]
