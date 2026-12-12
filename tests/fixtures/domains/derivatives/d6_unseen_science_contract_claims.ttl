@@ -1,0 +1,79 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d6:unseen:> .
+@prefix r: <urn:effo:derivatives:d6:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Invented future paper and wetland collaboration. It is NOT an actual study.
+# These scenarios deliberately reuse generic contractual, modelling and
+# epistemic semantics without classifying the wetland as a financial product.
+x:wetlandAgreement a e:DeferredExchangeCommitment ;
+    e:commitmentPerformanceObligation x:restorationDuty ;
+    e:commitmentReference x:waterIndex ;
+    e:commitmentPerformanceContext x:seasonalContext ;
+    e:arrangementPerformancePlan x:restorationPlan .
+x:restorationDuty a e:EconomicObligation .
+x:waterIndex a e:Entity .
+x:seasonalContext a e:Context .
+x:restorationPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent x:inspectionPlan, x:plantingPlan ;
+    e:performancePlanContext x:seasonalContext .
+x:inspectionPlan a e:InformationContent .
+x:plantingPlan a e:InformationContent .
+x:accessRight a e:ElectiveContractualRight ;
+    e:exerciseEligibilityCondition x:waterThreshold ;
+    e:exercisePermittedContext x:seasonalContext .
+x:waterThreshold a e:Proposition .
+x:restorationPayoff a e:PayoffSpecification ;
+    e:payoffSubject x:wetlandAgreement ; e:payoffCondition x:waterThreshold ;
+    e:payoffRepresentation x:projection .
+x:projection a e:InformationContent .
+x:ecoContext a e:Context .
+x:timeOfReview a e:TemporalContext .
+x:comparableBasis a e:ValueBasis .
+x:baselineModel a e:ModelSpecification ; e:specificationComponent x:oldAssumption .
+x:revisedModel a e:ModelSpecification ; e:specificationComponent x:revisedAssumption .
+x:oldAssumption a e:Proposition .
+x:revisedAssumption a e:Proposition .
+x:baselineRole a e:ScientificRoleAssignment ; e:roleContent x:oldAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:baselineModel .
+x:revisedRole a e:ScientificRoleAssignment ; e:roleContent x:revisedAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:revisedModel .
+x:baselineCost a e:ValuationRecord ; e:valueSubject x:wetlandAgreement ;
+    e:valuationPayoff x:restorationPayoff ; e:valuationSpecification x:baselineModel ;
+    e:valueContext x:ecoContext ; e:valueTime x:timeOfReview ; e:valueBasis x:comparableBasis .
+x:revisedCost a e:ValuationRecord ; e:valueSubject x:wetlandAgreement ;
+    e:valuationPayoff x:restorationPayoff ; e:valuationSpecification x:revisedModel ;
+    e:valueContext x:ecoContext ; e:valueTime x:timeOfReview ; e:valueBasis x:comparableBasis .
+x:comparison a e:ModelComparison ; e:comparisonBaseline x:baselineModel ;
+    e:comparisonTarget x:revisedModel ; e:comparisonAssertion x:comparisonAssertion .
+x:claim a e:Proposition ; e:contentKind e:PositiveTheoreticalContent .
+x:comparisonAssertion a e:AssertionRecord ; e:assertsContent x:claim ;
+    e:hasProvenance x:provenance .
+x:provenance a e:ProvenanceRecord ; e:sourceVersion x:futurePaper .
+x:futurePaper a e:SourceVersion .
+x:independentEvidence a e:SourceVersion .
+x:evidence a e:EvidenceItem ; e:evidenceSource x:independentEvidence .
+x:reviewConclusion a e:Proposition .
+x:assessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentConclusion x:reviewConclusion ; e:hasEvidence x:evidence .
+x:counterEvidence a e:EvidenceItem ; e:evidenceSource x:futurePaper .
+x:counterConclusion a e:Proposition .
+x:counterAssessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentConclusion x:counterConclusion ; e:hasEvidence x:counterEvidence .
+x:defeater a e:DefeaterAssessment ; e:defeaterTargetAssessment x:assessment .
+x:scienceResult a e:ScientificResult ; e:resultSpecification x:revisedModel ;
+    e:resultContent x:claim .
+x:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget x:revisedCost ;
+    e:statUncertaintySource x:futurePaper .
+x:restorationScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject x:wetlandAgreement ; e:scenarioPayoff x:restorationPayoff ;
+    e:scenarioValuation x:revisedCost ; e:scenarioContext x:ecoContext ;
+    e:scenarioSource x:futurePaper .
+x:otherContext a e:Context .
+x:unrelatedPaper a e:SourceVersion .
+
+x:reviewModels a r:CrossModelReview ;
+    r:reviewSubject x:wetlandAgreement ; r:reviewPayoff x:restorationPayoff ;
+    r:reviewComparison x:comparison ; r:reviewFirst x:baselineCost ;
+    r:reviewSecond x:revisedCost ; r:reviewContext x:ecoContext ;
+    r:reviewAssessment x:assessment ; r:reviewSource x:futurePaper .
