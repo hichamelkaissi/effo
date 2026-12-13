@@ -1,0 +1,109 @@
+# EFFO MM3: execution and liquidity evaluation, not ontology-level market observations.
+# Canonical TBox only. Production individuals and observed trades remain external.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/market-microstructure/execution-liquidity>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/market-microstructure/execution-liquidity/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/market-microstructure/trading-interests> ,
+                <https://w3id.org/effo/ontology/core/measurement> ;
+    rdfs:label "EFFO scoped execution and market-liquidity evaluations"@en ;
+    rdfs:comment "Source- and model-qualified evaluation records for actual, proposed or hypothetical execution and for economic or non-financial liquidity. Neither evaluation implies a trade, payment, settlement, best execution, price efficiency, metric universality, true observation or causal impact. An independently identified transaction must be separately warranted. No canonical instance data."@en .
+
+e:ExecutionEvaluationRecord a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Execution evaluation record"@en ;
+    rdfs:comment "Attributed evaluation or comparison of actual, possible or simulated execution, including costs, benchmarks and uncertainty. Separate from an instruction, actual MarketTransaction, settlement, financial loss or causal mechanism."@en .
+
+e:MarketLiquidityEvaluation a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Market liquidity evaluation"@en ;
+    rdfs:comment "Method- and context-qualified information about opportunities and frictions in exchange or resource allocation. May be qualitative or quantitative, contested or incomplete; no required spread, depth, speed, continuous book or financial-market structure."@en .
+
+e:executionInterest a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:TradingInterestRecord ;
+    rdfs:label "Execution interest description"@en ;
+    rdfs:comment "Optional attributed interest or quotation associated with the evaluation; no matching, acceptance or execution follows."@en .
+
+e:executionTradingAccount a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:MarketTradingSpecification ;
+    rdfs:label "Execution trading description"@en ;
+    rdfs:comment "Optional trading account that may describe reported, hypothetical or actual activity; no realised trade follows."@en .
+
+e:executionObservedTransaction a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:MarketTransaction ;
+    rdfs:label "Independently warranted actual market transaction"@en ;
+    rdfs:comment "Use only when a separately evidenced transaction is identified. RDFS range entails an actual MarketTransaction; do not attach tentative matches, instructions, model outputs or unverified claims."@en .
+
+e:executionMeasurement a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:EconomicMeasurementRecord ;
+    rdfs:label "Execution or cost measurement record"@en ;
+    rdfs:comment "Reported cost, delay, slippage, spread, price improvement, market impact or unfamiliar measurement; method and dimensional basis belong to the measurement. Not a realised price or cost by itself."@en .
+
+e:executionBenchmark a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:InformationContent ;
+    rdfs:label "Evaluation reference or benchmark"@en ;
+    rdfs:comment "Optional versioned benchmark, comparator or proposed schedule; neither normative best execution nor comparability is assumed."@en .
+
+e:executionAssessment a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:EvidenceAssessment ;
+    rdfs:label "Evidence assessment of execution account"@en ;
+    rdfs:comment "Attributed appraisal of the account, its method and evidence. No truth or causal effectiveness follows."@en .
+
+e:executionModel a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Execution evaluation model"@en ;
+    rdfs:comment "Optional model or estimator; conclusions remain scope dependent."@en .
+
+e:executionContext a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:Context ;
+    rdfs:label "Execution evaluation context"@en ;
+    rdfs:comment "Optional market, venue, time, side, size, source or inquiry scope. Do not transfer results across contexts without support."@en .
+
+e:executionSource a owl:ObjectProperty ;
+    rdfs:domain e:ExecutionEvaluationRecord ; rdfs:range e:SourceVersion ;
+    rdfs:label "Versioned execution evaluation source"@en ;
+    rdfs:comment "Provenance for an account, prediction or measurement; source authenticity does not establish underlying execution."@en .
+
+e:liquidityTarget a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:Entity ;
+    rdfs:label "Subject of liquidity evaluation"@en ;
+    rdfs:comment "Financial or non-financial subject whose exchange or access conditions are evaluated; no instrument subclass or tradability is imposed."@en .
+
+e:liquidityMarket a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:Market ;
+    rdfs:label "Market considered for liquidity"@en ;
+    rdfs:comment "Optional market setting; not evidence that any trade occurred."@en .
+
+e:liquidityMeasurement a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:EconomicMeasurementRecord ;
+    rdfs:label "Liquidity measurement record"@en ;
+    rdfs:comment "Optional spread, depth, resiliency, immediacy, price impact, search cost or new domain-relevant measurement; no unique or universal liquidity metric."@en .
+
+e:liquidityMethod a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:AssessmentMethod ;
+    rdfs:label "Method of liquidity evaluation"@en ;
+    rdfs:comment "Optional chosen measurement or assessment method; distinct methods need not yield interchangeable quantities."@en .
+
+e:liquidityAssessment a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:EvidenceAssessment ;
+    rdfs:label "Evidence assessment of liquidity account"@en ;
+    rdfs:comment "Appraisal of interpretation, source quality or measurement uncertainty; existence does not establish liquid markets."@en .
+
+e:liquidityModel a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Model used in liquidity evaluation"@en ;
+    rdfs:comment "Contextual account of a liquidity model, not a universal market law or proven causal relation."@en .
+
+e:liquidityContext a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:Context ;
+    rdfs:label "Liquidity evaluation scope"@en ;
+    rdfs:comment "Time, venue, size, participant, access, sampling or unfamiliar setting; qualitative or quantitative assessments may coexist."@en .
+
+e:liquiditySource a owl:ObjectProperty ;
+    rdfs:domain e:MarketLiquidityEvaluation ; rdfs:range e:SourceVersion ;
+    rdfs:label "Versioned liquidity source"@en ;
+    rdfs:comment "Data source or scholarly attribution; does not certify representativeness or completeness."@en .
+

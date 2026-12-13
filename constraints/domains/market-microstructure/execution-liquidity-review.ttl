@@ -1,0 +1,19 @@
+# Optional documentary SHACL review for MM3. Missing fields under RDF's open world are not falsehood.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix x: <urn:effo:mm3:review:> .
+
+x:ExecutionProvenanceReview a sh:NodeShape ;
+  sh:targetClass e:ExecutionEvaluationRecord ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ; sh:message "No explicit execution evaluation source; absence is not evidence of a missing real-world source." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { FILTER NOT EXISTS { $this e:executionSource ?s } }""" ] .
+
+x:LiquidityScopeReview a sh:NodeShape ;
+  sh:targetClass e:MarketLiquidityEvaluation ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ; sh:message "No explicit scope for this liquidity evaluation; absence is not evidence of global scope." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { FILTER NOT EXISTS { $this e:liquidityContext ?c } }""" ] .
+
+x:LiquiditySourceReview a sh:NodeShape ;
+  sh:targetClass e:MarketLiquidityEvaluation ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ; sh:message "No explicit liquidity source; absence is not evidence of empirical invalidity." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { FILTER NOT EXISTS { $this e:liquiditySource ?s } }""" ] .
