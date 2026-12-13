@@ -1,0 +1,14 @@
+# Optional, non-blocking RR1 profile; not part of the OWL TBox.
+# Users may represent fictional/modelled relations as RelationOccurrence in a
+# *scoped application* graph; this is not evidence of external occurrence.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:RR1DirectedRelationUseReview a sh:NodeShape ;
+    sh:targetSubjectsOf e:relationParticipantFrom, e:relationParticipantTo,
+                        e:relationScopeContext ;
+    sh:class e:RelationOccurrence ;
+    sh:severity sh:Warning ;
+    rdfs:label "RR1 optional review of identified relation fields"@en ;
+    sh:message "A generic directed relation field is intended for a separately identified RelationOccurrence. If used on a descriptive edge, provide a separate identified relation and qualified correspondence; this warning does not certify or refute external occurrence."@en .
