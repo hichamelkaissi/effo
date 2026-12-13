@@ -1,0 +1,37 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:mm2:financial:> .
+
+# Fictional research descriptions, not actual market data.
+x:mechanism e:mechanismMarket x:bondMarket ;
+  e:mechanismModel x:limitModel ; e:mechanismSource x:researchV1 .
+x:accountBuy e:tradingMarket x:bondMarket ; e:tradingSubject x:bond ;
+  e:tradingParticipant x:traderA ; e:tradingQuotation x:bidQuote ;
+  e:tradingSource x:researchV1 .
+x:accountSell e:tradingMarket x:bondMarket ; e:tradingSubject x:bond ;
+  e:tradingParticipant x:traderB ; e:tradingQuotation x:askQuote .
+x:buyInterest e:interestTradingAccount x:accountBuy ;
+  e:interestMechanism x:mechanism ; e:interestCharacterisation x:indicativeBid ;
+  e:interestTerms x:bidQuote ; e:interestCondition x:limitCondition ;
+  e:interestContext x:sessionOne ; e:interestSource x:researchV1 ;
+  e:interestModel x:limitModel .
+x:sellInterest e:interestTradingAccount x:accountSell ;
+  e:interestMechanism x:mechanism ; e:interestCharacterisation x:nonFirmAsk ;
+  e:interestTerms x:askQuote ; e:interestContext x:sessionOne ;
+  e:interestSource x:researchV1 .
+x:bookInitial e:viewMechanism x:mechanism ;
+  e:viewInterest x:buyInterest , x:sellInterest ;
+  e:viewContext x:sessionOne ; e:viewSource x:researchV1 .
+x:revisedBuy e:interestTradingAccount x:accountBuy ;
+  e:interestRevises x:buyInterest ; e:interestTerms x:newBidQuote ;
+  e:interestContext x:sessionTwo ; e:interestSource x:researchV2 .
+x:bookLater e:viewMechanism x:mechanism ;
+  e:viewInterest x:revisedBuy ; e:viewPrior x:bookInitial ;
+  e:viewContext x:sessionTwo ; e:viewSource x:researchV2 .
+# Competing dealer context: same instrument is not enough to assume matching venue/model.
+x:dealerMechanism e:mechanismMarket x:dealerMarket ; e:mechanismModel x:dealerModel .
+x:dealerAccount e:tradingMarket x:dealerMarket ; e:tradingSubject x:bond .
+x:dealerInterest e:interestMechanism x:dealerMechanism ;
+  e:interestTradingAccount x:dealerAccount ; e:interestTerms x:dealerIndicativeQuote ;
+  e:interestSource x:dealerReportV1 .
+x:dealerPanel e:viewMechanism x:dealerMechanism ;
+  e:viewInterest x:dealerInterest ; e:viewSource x:dealerReportV1 .
