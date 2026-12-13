@@ -4,7 +4,7 @@
 
 <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference/0.1.0-alpha.1> ;
+    owl:versionIRI <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference/0.1.0-alpha.2> ;
     owl:imports <https://w3id.org/effo/ontology/context> ;
     rdfs:label "EFFO optional context-qualified conditional inference vocabulary"@en ;
     rdfs:comment "Domain-neutral, opt-in descriptions of conditional rules, explicit adopted premises and model-qualified results. OWL declarations do not apply or endorse rules. Results belong to a specified model application and do not entail real-world truth, knowledge, price, payment or event occurrence. No universal deductive, epistemic, probability or pricing mechanism is imposed."@en .
@@ -50,3 +50,18 @@ e:modelProbabilitySpace a owl:ObjectProperty ;
     rdfs:domain e:ModelSpecification ; rdfs:range e:ProbabilitySpace ;
     rdfs:label "Model probability space"@en ;
     rdfs:comment "Explicit probability space used in a model specification, if any. The interpretation (pricing, physical, subjective or otherwise) must be separately attributed and may vary; no risk-neutral, empirical or unique-price status is implied."@en .
+
+# G1: optional computational proof witnesses. No existence, cardinality, truth,
+# credibility or Guardian-disposition restrictions are introduced.
+e:resultAppliedRule a owl:ObjectProperty ;
+    rdfs:domain e:ScientificResult ; rdfs:range e:ScopedInferenceRule ;
+    rdfs:label "Result applied rule"@en ;
+    rdfs:comment "Rule that fired to derive this scoped result in a specific run; not a general-law assertion or evidential warrant."@en .
+e:resultPremise a owl:ObjectProperty ;
+    rdfs:domain e:ScientificResult ; rdfs:range e:Proposition ;
+    rdfs:label "Result direct premise"@en ;
+    rdfs:comment "Direct propositional input used by the fired rule, whether explicitly adopted or derived within the same model application; no empirical endorsement."@en .
+e:resultDependency a owl:ObjectProperty ;
+    rdfs:domain e:ScientificResult ; rdfs:range e:ScientificResult ;
+    rdfs:label "Result proof dependency"@en ;
+    rdfs:comment "One deterministic, acyclic supporting result used as a witness for an inferred premise in a particular snapshot. This is not a claim of exhaustive or unique proof, nor of empirical justification."@en .
