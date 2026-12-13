@@ -1,0 +1,22 @@
+# Synthetic, attributed application graph. NOT part of EFFO's ontology.
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:ief1:example:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+h:trade a e:InternationalTradeFlowDescription ; e:iefFlowOrigin h:producer ;
+ e:iefFlowDestination h:consumer ; e:iefReferenceArea h:zoneA ;
+ e:iefCounterpartArea h:zoneB ; e:iefContext h:contextA ; e:iefSource h:sourceA .
+h:position a e:ExternalPositionDescription ; e:iefPositionReferenceTime h:instant ;
+ e:iefSource h:sourceB .
+h:account a e:ExternalAccountingDescription ; e:iefAccountingBasis h:convention ;
+ e:iefContext h:contextB .
+h:mechanism a e:InternationalMechanismDescription ;
+ e:iefMechanismPremise h:premise ; e:iefMechanismConclusion h:conditionalResult ;
+ e:iefModel h:model ; e:iefContext h:contextC .
+h:classification a e:CrossAreaClassificationRecord ; e:iefClassifiedRelation h:trade ;
+ e:iefBoundaryCriterion h:residenceConvention .
+# Not a cross-border fact: no classification or concluded flow execution.
+h:unreviewed a e:InternationalFinancialFlowDescription ; e:iefReferenceArea h:zoneA ;
+ e:iefCounterpartArea h:zoneA .
+h:healthcare a e:ExternalFlowDescription ; e:iefFlowOrigin h:facility ;
+ e:iefFlowDestination h:regionalSupplyHub .

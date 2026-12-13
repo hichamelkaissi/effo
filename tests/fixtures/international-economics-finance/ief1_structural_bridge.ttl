@@ -1,0 +1,25 @@
+# Explicitly proposed cross-domain structural rule, NOT a scientific law.
+# Uses G5 G1-style application-scoped fact reification; not an OWL ontology.
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:ief1:example:> .
+@prefix g5: <urn:effo:g5:> .
+
+h:app a e:ModelApplication ; e:usesSpecification h:model ; e:applicationContext h:scope .
+h:rule a g5:StructuralRule ;
+ g5:premisePattern h:p1, h:p2 ; g5:conclusionPattern h:out .
+h:flowVariable a g5:Variable .
+h:sourceVariable a g5:Variable .
+h:targetVariable a g5:Variable .
+h:p1 g5:subject h:flowVariable ; g5:predicate e:iefFlowOrigin ; g5:object h:sourceVariable .
+h:p2 g5:subject h:flowVariable ; g5:predicate e:iefFlowDestination ; g5:object h:targetVariable .
+h:out g5:subject h:sourceVariable ; g5:predicate h:proposedRouteTo ; g5:object h:targetVariable .
+h:ruleApplication a g5:StructuralApplication ; g5:rule h:rule ;
+ g5:targetApplication h:app ; g5:targetContext h:scope ; g5:status "proposed" .
+h:fact1 a g5:ApplicationFact ; g5:factApplication h:app ;
+ g5:subject h:trade ; g5:predicate e:iefFlowOrigin ; g5:object h:producer .
+h:fact2 a g5:ApplicationFact ; g5:factApplication h:app ;
+ g5:subject h:trade ; g5:predicate e:iefFlowDestination ; g5:object h:consumer .
+h:fact3 a g5:ApplicationFact ; g5:factApplication h:app ;
+ g5:subject h:healthcare ; g5:predicate e:iefFlowOrigin ; g5:object h:facility .
+h:fact4 a g5:ApplicationFact ; g5:factApplication h:app ;
+ g5:subject h:healthcare ; g5:predicate e:iefFlowDestination ; g5:object h:regionalSupplyHub .
