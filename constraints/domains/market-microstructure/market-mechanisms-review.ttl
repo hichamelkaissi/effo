@@ -1,0 +1,13 @@
+# Optional documentary inspection; NOT OWL 2 DL semantics or closed-world acceptance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:effo:mm1:review:MarketMechanismReview> a sh:NodeShape ;
+    sh:targetClass e:MarketMechanismSpecification ;
+    sh:severity sh:Warning ;
+    rdfs:comment "Opt-in warnings about incomplete documentary context; missing information is not false under OWL open-world semantics."@en ;
+    sh:sparql [ sh:message "Review source attribution for this mechanism account; absence is not evidence against the claim." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { FILTER NOT EXISTS { $this e:mechanismSource ?s } }""" ] ;
+    sh:sparql [ sh:message "Review whether a claimed mechanism rule has a context or model qualification." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mechanismRule ?r . FILTER NOT EXISTS { $this e:mechanismContext ?c } FILTER NOT EXISTS { $this e:mechanismModel ?m } }""" ] .

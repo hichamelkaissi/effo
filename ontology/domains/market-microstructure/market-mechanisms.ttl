@@ -1,0 +1,67 @@
+# EFFO MM1: reuse-first, context-qualified market mechanism foundations.
+# Canonical TBox only; no particular participant, order, transaction or price is asserted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading> ;
+    rdfs:label "EFFO contextual market-mechanism foundations"@en ;
+    rdfs:comment "Optional description of how exchange or allocation might be organised. Reuses Market, MarketTradingSpecification, Entity, Proposition, Context, SourceVersion, ModelSpecification and EvidenceAssessment. Compatible with auction, search, negotiation, dealer, order-book, hybrid and novel mechanisms, whether financial or non-financial. The account is information, not a functioning market, executed trade, accepted order, discovered price or established causal law. No populated knowledge graph is imported."@en .
+
+e:MarketMechanismSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Market mechanism specification"@en ;
+    rdfs:comment "Context- and source-qualified description of rules and arrangements under which agents may attempt exchange, matching, allocation or price discovery. Mechanisms may be hypothetical, partial, disputed, hybrid, changing or unfamiliar. Distinct from a single trading account, an actual event and a model's asserted causal explanation."@en .
+
+e:mechanismMarket a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:Market ;
+    rdfs:label "Described market setting"@en ;
+    rdfs:comment "Market considered by this account, not a guarantee that the market operates as described or that any exchange took place."@en .
+
+e:mechanismVenue a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Considered venue or coordinating facility"@en ;
+    rdfs:comment "Optional physical, electronic, distributed or conceptual coordination setting; no central exchange, licence, ownership or successful operation is implied."@en .
+
+e:mechanismParticipant a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described potential participant"@en ;
+    rdfs:comment "Person, organisation, software agent or other participant described by a source or model; not proof of actual participation or execution."@en .
+
+e:mechanismParticipantRole a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Described participant role assignment"@en ;
+    rdfs:comment "Contextual account of buyer, seller, intermediary, dealer, maker, taker or unfamiliar roles. These roles need not be exclusive, stable, finance-specific or actually enacted."@en .
+
+e:mechanismRule a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Described operating rule or condition"@en ;
+    rdfs:comment "Claim concerning access, communication, priority, allocation, timing, pricing or other protocol. A stated rule is not automatically valid, followed, complete or legally binding."@en .
+
+e:mechanismInteraction a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:MarketTradingSpecification ;
+    rdfs:label "Associated trading interaction description"@en ;
+    rdfs:comment "Separately attributed description of a possible or observed trading interaction; linking it does not entail an order's acceptance, a match, a transaction or settlement."@en .
+
+e:mechanismContext a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:Context ;
+    rdfs:label "Mechanism applicability context"@en ;
+    rdfs:comment "Scope in which the description is intended to apply, potentially including time, venue, institutional rules or research setting. No transfer to another setting is presumed."@en .
+
+e:mechanismSource a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Versioned mechanism account source"@en ;
+    rdfs:comment "Identifiable source version documenting the account, not a guarantee of correctness, availability, regulatory compliance or historical authenticity."@en .
+
+e:mechanismModel a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Mechanism model specification"@en ;
+    rdfs:comment "Optional theoretical or computational formulation; never entails a model-independent equilibrium, price-formation law or empirically observed effect."@en .
+
+e:mechanismAssessment a owl:ObjectProperty ;
+    rdfs:domain e:MarketMechanismSpecification ; rdfs:range e:EvidenceAssessment ;
+    rdfs:label "Associated evidential assessment"@en ;
+    rdfs:comment "Separate review of evidence, model fit, mechanism explanation or observed market data. Its existence alone does not endorse the account or establish its truth."@en .
