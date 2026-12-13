@@ -1,0 +1,70 @@
+# PET4: scoped descriptions; not transfers, entitlements, outcomes or universal classification.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/public-economics/expenditure-distribution-assessments> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/public-economics/expenditure-distribution-assessments/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/public-economics/tax-incidence-assessments> ;
+ rdfs:label "EFFO expenditure, redistribution and social-protection assessments"@en ;
+ rdfs:comment "PET4 composes PET1–PET3 and existing welfare, institutional, measurement and evidence semantics. An expenditure proposal, budget allocation, accrued expense, resource transfer, benefit eligibility claim, receipt and welfare evaluation are conceptually distinct. IMF GFS expense, OECD SOCX social spending and UK Green Book welfare appraisal are source- and edition-scoped classification/evaluation systems, not automatically equivalent and not applicable universally. This module introduces no government, transfer, insurance, pension or benefits taxonomy, mandatory data restrictions, fixed welfare weights, enacted-law statements or individual KG records."@en .
+
+e:ExpenditureDistributionAssessmentSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Expenditure and distribution assessment specification"@en ;
+ rdfs:comment "A potentially partial, historical, hypothetical, disputed or model-based account of spending, redistribution, insurance-related risks, benefits or collective resource allocation in a qualified setting. The information record is neither a payment or entitlement, a social-insurance contract, an observed expenditure, an official classification, nor a warranted welfare conclusion. It can describe unfamiliar nonfinancial collective allocation systems."@en .
+
+e:distributionFiscalAccount a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:PublicFinanceArrangementSpecification ;
+ rdfs:label "distributionFiscalAccount"@en ;
+ rdfs:comment "Links to a PET1 arrangement concerning a proposed, recorded or hypothesised fiscal allocation; does not imply any payment."@en .
+
+e:distributionProvisionAccount a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:CollectiveProvisionAssessmentSpecification ;
+ rdfs:label "distributionProvisionAccount"@en ;
+ rdfs:comment "Connects to a PET2 account of provision or external effects, without asserting actual delivery or public-good status."@en .
+
+e:distributionIncidenceAccount a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:TaxIncidenceAssessmentSpecification ;
+ rdfs:label "distributionIncidenceAccount"@en ;
+ rdfs:comment "Optionally connects financing or burden analyses to PET3; a policy expenditure does not determine tax incidence."@en .
+
+e:distributionAffectedParty a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:Entity ;
+ rdfs:label "distributionAffectedParty"@en ;
+ rdfs:comment "A party or population to whom benefits, risks or burdens are attributed; no entitlement, eligibility, observed receipt or welfare improvement follows."@en .
+
+e:distributionSocialRiskAccount a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "distributionSocialRiskAccount"@en ;
+ rdfs:comment "A description of an insured or assisted contingency, eligibility, protection arrangement or risk; not a finding that a benefit is due or a risk occurred."@en .
+
+e:distributionWelfareAccount a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:WelfareEvaluationSpecification ;
+ rdfs:label "distributionWelfareAccount"@en ;
+ rdfs:comment "Context-bound normative or distributional appraisal; no Pareto ranking, moral consensus or empirically established effectiveness follows."@en .
+
+e:distributionProposition a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "distributionProposition"@en ;
+ rdfs:comment "Rival claims about spending, transfers, social insurance, targeting, take-up, risks or allocation; attribution is not endorsement."@en .
+
+e:distributionContext a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:Context ;
+ rdfs:label "distributionContext"@en ;
+ rdfs:comment "Policy, period, jurisdiction, household-equivalence convention or unfamiliar allocation setting; links do not licence transfer to other contexts."@en .
+
+e:distributionSource a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "distributionSource"@en ;
+ rdfs:comment "Identifies the relevant edition and reporting scheme, without implying that its classification is universally binding or true."@en .
+
+e:distributionModel a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "distributionModel"@en ;
+ rdfs:comment "A possible incidence, welfare, budget or social-insurance model; no empirical fit or realised causal effect is asserted."@en .
+
+e:distributionEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:ExpenditureDistributionAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "distributionEvidenceAssessment"@en ;
+ rdfs:comment "Separate assessment of evidence, including disputed or missing support; the presence of evidence does not prove an effect."@en .

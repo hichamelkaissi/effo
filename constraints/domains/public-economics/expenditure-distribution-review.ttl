@@ -1,0 +1,18 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet4-source-review> a sh:NodeShape ;
+ sh:targetClass e:ExpenditureDistributionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review prompt for optional data completeness; a missing statement is not a false statement or evidence of legal non-compliance."@en ;
+ sh:sparql [ sh:message "A source version has not been identified." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/distributionSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet4-context-review> a sh:NodeShape ;
+ sh:targetClass e:ExpenditureDistributionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review prompt for optional data completeness; a missing statement is not a false statement or evidence of legal non-compliance."@en ;
+ sh:sparql [ sh:message "A contextual qualification has not been recorded." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/distributionContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet4-fiscal-review> a sh:NodeShape ;
+ sh:targetClass e:ExpenditureDistributionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review prompt for optional data completeness; a missing statement is not a false statement or evidence of legal non-compliance."@en ;
+ sh:sparql [ sh:message "A related fiscal arrangement has not been identified." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/distributionFiscalAccount> ?value } }" ] .
