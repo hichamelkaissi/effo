@@ -1,0 +1,60 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/supervisory-review>,
+             <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment> ;
+ rdfs:label "EFFO contextual prudential assessment"@en ;
+ rdfs:comment "Source-dependent accounts of prudential requirements and adequacy. Separate risk, rule, evidence, and regulatory perimeter; no universal Basel law, automatic compliance, capital ratio, legal authorisation, realised activity, causal effect, or mandatory institutional taxonomy. Concepts generalise to non-financial risk governance."@en .
+
+e:PrudentialAssessmentSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Prudential assessment specification"@en ;
+ rdfs:comment "A potentially contested, incomplete, hypothetical or historical account evaluating a risk-related requirement, prudential condition or resilience claim. It is not an executed requirement, verified risk measurement, compliance judgement, or legally binding determination."@en .
+
+e:prudentialSubject a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:Entity ;
+ rdfs:label "prudentialSubject"@en ;
+ rdfs:comment "Actor or arrangement considered, without asserting regulated-firm status."@en .
+
+e:prudentialRuleAccount a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:InstitutionalOversightSpecification ;
+ rdfs:label "prudentialRuleAccount"@en ;
+ rdfs:comment "Described rule or oversight account, not proof of legal applicability."@en .
+
+e:prudentialPerimeterAccount a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:RegulatoryPerimeterAssessment ;
+ rdfs:label "prudentialPerimeterAccount"@en ;
+ rdfs:comment "Separate and possibly disputed regulatory perimeter account."@en .
+
+e:prudentialSupervisoryAccount a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:SupervisoryReviewSpecification ;
+ rdfs:label "prudentialSupervisoryAccount"@en ;
+ rdfs:comment "Related supervisory review, without implying a completed examination."@en .
+
+e:prudentialRiskAccount a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "prudentialRiskAccount"@en ;
+ rdfs:comment "Account of capital, liquidity, leverage, exposures, operations or other risks, without asserting a measurement."@en .
+
+e:prudentialProposition a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "prudentialProposition"@en ;
+ rdfs:comment "Competing or provisional claims about adequacy, requirements, proportionality or resilience."@en .
+
+e:prudentialContext a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:Context ;
+ rdfs:label "prudentialContext"@en ;
+ rdfs:comment "Time, jurisdiction, scenario or institutional scope, to be established separately."@en .
+
+e:prudentialSource a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "prudentialSource"@en ;
+ rdfs:comment "Version of the originating standard or description, not an automatically binding rule."@en .
+
+e:prudentialEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:PrudentialAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "prudentialEvidenceAssessment"@en ;
+ rdfs:comment "Independent evidence evaluation that does not automatically warrant any proposition."@en .

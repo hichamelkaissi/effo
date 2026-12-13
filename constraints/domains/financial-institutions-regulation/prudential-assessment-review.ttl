@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/prudential-source-review> a sh:NodeShape ;
+ sh:targetClass e:PrudentialAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional completeness review only; missing information does not imply falsehood, non-compliance or illegality."@en ;
+ sh:sparql [ sh:message "Prudential account is missing a source (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/prudentialSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/prudential-context-review> a sh:NodeShape ;
+ sh:targetClass e:PrudentialAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional completeness review only; missing information does not imply falsehood, non-compliance or illegality."@en ;
+ sh:sparql [ sh:message "Prudential account is missing a context (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/prudentialContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/prudential-claim-review> a sh:NodeShape ;
+ sh:targetClass e:PrudentialAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional completeness review only; missing information does not imply falsehood, non-compliance or illegality."@en ;
+ sh:sparql [ sh:message "Prudential account is missing a claim (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/prudentialProposition> ?value } }" ] .
