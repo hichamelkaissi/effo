@@ -261,4 +261,4 @@ def test_mm3_full_import_planner_optional():
     modules=inventory(ROOT)
     order=plan(modules,[str(IRI)])
     assert order[-1]['iri']==str(IRI)
-    assert IMP<=set(item['iri'] for item in order)
+    assert {str(iri) for iri in IMP} <= {item['iri'] for item in order}
