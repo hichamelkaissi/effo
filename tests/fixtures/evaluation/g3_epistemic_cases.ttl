@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:g3:case:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Purely synthetic evaluation instances, deliberately not part of EFFO TBox.
+x:source_one a e:SourceVersion .
+x:source_two a e:SourceVersion .
+x:prov_one a e:ProvenanceRecord ; e:sourceVersion x:source_one .
+x:prov_two a e:ProvenanceRecord ; e:sourceVersion x:source_two .
+x:claim_a a e:Proposition .
+x:claim_b a e:Proposition .
+x:statement_a a e:AssertionRecord ; e:assertsContent x:claim_a ; e:hasProvenance x:prov_one .
+x:statement_b a e:AssertionRecord ; e:assertsContent x:claim_b ; e:hasProvenance x:prov_two .
+x:scope_one a e:GuardianAuthorityScope ; e:guardianScopeSource x:source_one ; e:guardianScopeProposition x:claim_a .
+x:auth_one a e:GuardianRecordAuthentication ; e:guardianAuthAssertion x:statement_a ; e:guardianAuthSource x:source_one ; e:guardianAuthScope x:scope_one ; e:guardianAuthStatus "verified" .
+x:ctx_one a e:EpistemicEvaluationContext .
+x:ctx_two a e:EpistemicEvaluationContext .
+x:evidence_a a e:EvidenceItem .
+x:evidence_b a e:EvidenceItem .
+x:shared_dependence a e:EvidenceDependenceRecord ; e:evidenceDependenceMember x:evidence_a, x:evidence_b ; e:dependenceBasis x:source_one .
+x:warrant_a a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion x:claim_a ; e:guardianWarrantPremise x:claim_b ; e:guardianWarrantContext x:ctx_one ; e:guardianWarrantEvidence x:evidence_a ; e:guardianWarrantDisposition "supported" .
+x:challenge_a a e:GuardianInferenceChallenge ; e:guardianChallengeWarrant x:warrant_a ; e:guardianChallengeEvidence x:evidence_b .
+x:disposition_early a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:claim_a ; e:guardianDispositionContext x:ctx_one ; e:guardianDispositionWarrant x:warrant_a ; e:guardianDispositionStatus "supported" .
+x:disposition_late a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:claim_a ; e:guardianDispositionContext x:ctx_one ; e:guardianDispositionStatus "challenged" .
+x:disposition_other_context a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:claim_a ; e:guardianDispositionContext x:ctx_two ; e:guardianDispositionStatus "unresolved" .
+x:revision_a a e:GuardianBeliefRevision ; e:guardianRevisionEarlier x:disposition_early ; e:guardianRevisionLater x:disposition_late ; e:guardianRevisionEvidence x:evidence_b ; e:guardianRevisionExplanation "New criticism calls the inference into question." .
