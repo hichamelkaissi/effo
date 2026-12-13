@@ -51,7 +51,12 @@ def join(graph_,subject,ctx):
  ?per a e:RegulatoryPerimeterAssessment ; e:perimeterSubject ?who ; e:perimeterFunctionAccount ?fun ; e:perimeterContext ?where .
  ?sup a e:SupervisoryReviewSpecification ; e:supervisionSubject ?who ; e:supervisionPerimeterAccount ?per ; e:supervisionContext ?where .
  ?pru a e:PrudentialAssessmentSpecification ; e:prudentialSubject ?who ; e:prudentialSupervisoryAccount ?sup ; e:prudentialContext ?where .
- ?ex a e:InstitutionalInformationExchangeSpecification ; e:exchangeSender ?who ; e:exchangeContext ?where .
+ ?sup e:supervisionOversightAccount ?ov .
+ ?per e:perimeterOversightAccount ?ov .
+ ?ov a e:InstitutionalOversightSpecification ; e:oversightSubject ?who ; e:oversightContext ?where .
+ ?ex a e:InstitutionalInformationExchangeSpecification ; e:exchangeSender ?who ;
+     e:exchangeSupervisoryAccount ?sup ; e:exchangeOversightAccount ?ov ;
+     e:exchangeContext ?where .
  }"""
  return [row for row in graph_.query(query,initBindings={'who':subject,'where':ctx})]
 
@@ -208,8 +213,89 @@ def test_fir7_optional_pyshacl(fin,unseen):
   assert conforms
 
 def test_fir7_full_import_planner_if_available():
+ if not (ROOT/'ontology/domains/financial-institutions-regulation/institutional-functions.ttl').exists():
+  pytest.skip('Full repository import closure unavailable in isolated staging')
  try:from scripts.inspect_ontology_modules import inventory,plan
  except ImportError:pytest.skip('Full repository import planner unavailable in isolated staging')
  closure=plan(inventory(ROOT),[str(IRI)])
  assert closure[-1]['iri']==str(IRI)
  assert set(PREFIX+n for n in NAMES) <= {x['iri'] for x in closure}
+
+
+# Acceptance repair: a shared actor and context alone are NOT a validated
+# supervisory reporting chain. Missing links are unknown, not legal breaches.
+@pytest.mark.parametrize('predicate,subject,object_', [
+ (E.exchangeSupervisoryAccount,F.exchange_alpha,F.supervision_alpha),
+ (E.exchangeOversightAccount,F.exchange_alpha,F.oversight_alpha),
+ (E.supervisionOversightAccount,F.supervision_alpha,F.oversight_alpha),
+ (E.perimeterOversightAccount,F.perimeter_alpha,F.oversight_alpha),
+ (E.prudentialSupervisoryAccount,F.prudential_alpha,F.supervision_alpha),
+ (E.perimeterFunctionAccount,F.perimeter_alpha,F.function_alpha),
+])
+def test_fir7_adversarial_missing_financial_link(fin,predicate,subject,object_):
+ mutated=fin.__class__()
+ mutated += fin
+ assert (subject,predicate,object_) in mutated
+ mutated.remove((subject,predicate,object_))
+ assert not join(mutated,F.institution_alpha,F.uk_2026)
+ assert len(join(fin,F.institution_alpha,F.uk_2026))==1
+
+@pytest.mark.parametrize('predicate,subject,object_', [
+ (E.exchangeSupervisoryAccount,U.exchange_habitat,U.review_habitat),
+ (E.exchangeOversightAccount,U.exchange_habitat,U.oversight_habitat),
+ (E.supervisionOversightAccount,U.review_habitat,U.oversight_habitat),
+])
+def test_fir7_adversarial_missing_unseen_link(unseen,predicate,subject,object_):
+ mutated=unseen.__class__()
+ mutated += unseen
+ assert (subject,predicate,object_) in mutated
+ mutated.remove((subject,predicate,object_))
+ assert not join(mutated,U.resource_collective,U.drought_v3)
+
+@pytest.mark.parametrize('predicate,subject,original', [
+ (E.exchangeSupervisoryAccount,F.exchange_alpha,F.supervision_alpha),
+ (E.exchangeOversightAccount,F.exchange_alpha,F.oversight_alpha),
+ (E.supervisionOversightAccount,F.supervision_alpha,F.oversight_alpha),
+])
+def test_fir7_adversarial_wrong_target(fin,predicate,subject,original):
+ mutated=fin.__class__();mutated += fin
+ mutated.remove((subject,predicate,original))
+ mutated.add((subject,predicate,F.unrelated_account))
+ assert not join(mutated,F.institution_alpha,F.uk_2026)
+
+
+def test_fir7_orphan_same_sender_context_does_not_join(fin):
+ orphan=URIRef('urn:effo:fir7:proof:orphan')
+ altered=fin.__class__();altered += fin
+ altered.add((orphan,RDF.type,E.InstitutionalInformationExchangeSpecification))
+ altered.add((orphan,E.exchangeSender,F.institution_alpha))
+ altered.add((orphan,E.exchangeContext,F.uk_2026))
+ result=join(altered,F.institution_alpha,F.uk_2026)
+ assert len(result)==1
+ assert result[0].ex==F.exchange_alpha
+
+
+def test_fir7_type_inference_mutation_guard(fin):
+ # Bounded RDFS closure is not HermiT; the separate FIR CI workflow performs
+ # the actual OWL 2 DL checks, including positive/negative entailments.
+ local=ROOT/'ontology/domains/financial-institutions-regulation'
+ schema=Graph()
+ for p in local.glob('*.ttl'):
+  schema.parse(p,format='turtle')
+ out=bounded_closure(schema,fin)
+ for cls in (E.MarketTransaction,E.PaymentActivity,E.EconomicActivity):
+  assert (F.exchange_alpha,RDF.type,cls) not in out
+  assert (F.institution_alpha,RDF.type,cls) not in out
+ # Mutation: a dangerous future axiom must make this acceptance guard fail.
+ poison=Graph()
+ poison += schema
+ poison.add((E.InstitutionalInformationExchangeSpecification,RDFS.subClassOf,E.MarketTransaction))
+ assert (F.exchange_alpha,RDF.type,E.MarketTransaction) in bounded_closure(poison,fin)
+
+
+def test_fir7_source_version_and_assertion_not_authorisation(fin):
+ assert (F.exchange_alpha,E.exchangeSource,F.source_report) in fin
+ assert (F.exchange_alpha,E.exchangeProposition,F.claim_report_complete) in fin
+ inferred=bounded_closure(Graph(),fin)
+ assert (F.claim_report_complete,RDF.type,E.EvidenceAssessment) not in inferred
+ assert (F.institution_alpha,RDF.type,E.InstitutionalApplicability) not in inferred
