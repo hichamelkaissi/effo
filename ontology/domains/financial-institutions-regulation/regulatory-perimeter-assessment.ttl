@@ -1,0 +1,52 @@
+# FIR3: source- and context-qualified perimeter assessments, not legal determinations.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment>
+ a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-intermediation-functions>,
+             <https://w3id.org/effo/ontology/domains/banking-institutional-oversight> ;
+ rdfs:label "EFFO contextual regulatory perimeter assessments"@en ;
+ rdfs:comment "FIR3 distinguishes attributed analysis of regulatory perimeter, permission, activities and coverage from legally effective authorisation, applicability, activity performance and compliance. A regulatory report is not an adjudication. This ontology does not encode UK, EU or Basel rules as universal assertions; no automatic validity follows from a published standard, stated activity or function. Same reusable pattern applies outside finance."@en .
+
+e:RegulatoryPerimeterAssessment a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Regulatory perimeter assessment"@en ;
+ rdfs:comment "A possibly provisional, rival, historical or hypothetical analytical account of whether an activity, role or arrangement is covered by an institutional rule or authorisation regime. The account is not itself a licence, legal determination, legal rule, permission, violation or compliance finding."@en .
+
+e:perimeterSubject a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:Entity ;
+ rdfs:label "Perimeter assessment subject"@en ;
+ rdfs:comment "An actor, arrangement or other entity described by this assessment, without implying it is a regulated or legally recognised firm."@en .
+
+e:perimeterFunctionAccount a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:InstitutionalFunctionSpecification ;
+ rdfs:label "Assessed institutional function account"@en ;
+ rdfs:comment "A described activity or function considered for coverage. A function description is not proof the activity occurred or requires permission."@en .
+
+e:perimeterOversightAccount a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:InstitutionalOversightSpecification ;
+ rdfs:label "Associated oversight account"@en ;
+ rdfs:comment "Connects to a potentially competing rule or supervisory account, not to an automatically applicable legal duty."@en .
+
+e:perimeterClaim a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "Perimeter or permission claim"@en ;
+ rdfs:comment "Claim of coverage, exemption, authorisation, refusal, uncertainty or non-coverage. Its content remains a proposition pending independent appraisal; contradictory claims may coexist."@en .
+
+e:perimeterContext a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:Context ;
+ rdfs:label "Perimeter assessment context"@en ;
+ rdfs:comment "Optional jurisdictional, temporal, institutional and model context; absence does not grant global applicability."@en .
+
+e:perimeterSource a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "Perimeter assessment source version"@en ;
+ rdfs:comment "Version of a source used in the assessment, not proof of authority, correctness, current force or applicability."@en .
+
+e:perimeterEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:RegulatoryPerimeterAssessment ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "Perimeter evidence assessment"@en ;
+ rdfs:comment "Explicit evidence appraisal, including disputed or indeterminate findings; neither source nor assessment automatically makes the related proposition true."@en .

@@ -1,0 +1,19 @@
+# Optional documentary warnings only. Not part of OWL imports or legal compliance checking.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/perimeter-source-review>
+ a sh:NodeShape ; sh:targetClass e:RegulatoryPerimeterAssessment ; sh:severity sh:Warning ;
+ rdfs:comment "Missing an explicit source makes independent verification harder; absence is not noncompliance."@en ;
+ sh:sparql [ sh:message "Regulatory perimeter account lacks a versioned source (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/perimeterSource> ?x } }" ] .
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/perimeter-context-review>
+ a sh:NodeShape ; sh:targetClass e:RegulatoryPerimeterAssessment ; sh:severity sh:Warning ;
+ rdfs:comment "Missing a context makes cross-jurisdiction and date-sensitive comparisons harder; it does not imply a legal defect."@en ;
+ sh:sparql [ sh:message "Regulatory perimeter account lacks an explicit context (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/perimeterContext> ?x } }" ] .
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/perimeter-claim-review>
+ a sh:NodeShape ; sh:targetClass e:RegulatoryPerimeterAssessment ; sh:severity sh:Warning ;
+ rdfs:comment "A claim is recommended for test instances, but incomplete accounts are not assumed false."@en ;
+ sh:sparql [ sh:message "Regulatory perimeter account has no identified proposition (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/perimeterClaim> ?x } }" ] .
