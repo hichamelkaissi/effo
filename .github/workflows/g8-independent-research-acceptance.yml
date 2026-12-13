@@ -1,0 +1,31 @@
+name: G8 unseen-research benchmark protocol acceptance
+on:
+  push:
+    paths:
+      - 'scripts/g8_independent_research.py'
+      - 'scripts/g7_assumption_discovery.py'
+      - 'scripts/g6_blind_challenge.py'
+      - 'scripts/g5_structural_generalisation.py'
+      - 'tests/test_g8_independent_research.py'
+      - 'docs/specifications/evaluation/g8-independent-research.md'
+      - '.github/workflows/g8-independent-research-acceptance.yml'
+      - 'requirements-dev.txt'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g8-protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install development requirements
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run independent-benchmark protocol regressions
+        run: python -m pytest -q tests/test_g5_structural_generalisation.py tests/test_g6_unseen_evaluation.py tests/test_g7_assumption_discovery.py tests/test_g8_independent_research.py
+      - name: Explain scientific acceptance boundary
+        run: echo 'G8 authored protocol regressions passed; independent unseen-paper performance is NOT certified.'
