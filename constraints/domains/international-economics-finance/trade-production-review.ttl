@@ -1,0 +1,10 @@
+# Opt-in provenance and context completeness warnings, not universal OWL constraints.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+<urn:effo:shapes:ief2:DependencyReview> a sh:NodeShape ; sh:targetClass e:ProductionDependencyDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:iefDependencyUpstream ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Record an identified upstream endpoint to review this directional dependency." ] ;
+ sh:property [ sh:path e:iefDependencyDownstream ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Record an identified downstream endpoint to review this directional dependency." ] .
+<urn:effo:shapes:ief2:ComparisonReview> a sh:NodeShape ; sh:targetClass e:TradeProductionComparison ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:iefProductionComparisonBasis ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Declare what is compared and under what conventions before interpreting relative advantages." ] .
+<urn:effo:shapes:ief2:SnapshotReview> a sh:NodeShape ; sh:targetClass e:TradeNetworkSnapshotDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:iefSnapshotReferenceTime ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "A snapshot should identify its reference time or period." ] .
