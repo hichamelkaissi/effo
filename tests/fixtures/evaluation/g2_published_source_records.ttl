@@ -1,0 +1,91 @@
+# G2 EVALUATION FIXTURE ONLY: attributed, abstract-level source records.
+# An AssertionRecord does not make the quoted Proposition a world fact.
+@prefix e: <https://w3id.org/effo/> .
+@prefix s: <urn:effo:g2:sources:> .
+
+s:eisenberg_noe_2001 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1287/mnsc.47.2.236.9835" .
+s:eisenberg_noe_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:eisenberg_noe_2001 .
+s:eisenberg_noe_proposition a e:Proposition .
+s:eisenberg_noe_2001_assertion a e:AssertionRecord ;
+  e:assertsContent s:eisenberg_noe_proposition ;
+  e:hasProvenance s:eisenberg_noe_provenance .
+
+s:brunnermeier_pedersen_2009 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1093/rfs/hhn098" .
+s:brunnermeier_pedersen_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:brunnermeier_pedersen_2009 .
+s:brunnermeier_pedersen_proposition a e:Proposition .
+s:brunnermeier_pedersen_2009_assertion a e:AssertionRecord ;
+  e:assertsContent s:brunnermeier_pedersen_proposition ;
+  e:hasProvenance s:brunnermeier_pedersen_provenance .
+
+s:kiyotaki_moore_1997 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1086/262072" .
+s:kiyotaki_moore_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:kiyotaki_moore_1997 .
+s:kiyotaki_moore_proposition a e:Proposition .
+s:kiyotaki_moore_1997_assertion a e:AssertionRecord ;
+  e:assertsContent s:kiyotaki_moore_proposition ;
+  e:hasProvenance s:kiyotaki_moore_provenance .
+
+s:buldyrev_et_al_2010 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1038/nature08932" .
+s:buldyrev_et_al_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:buldyrev_et_al_2010 .
+s:buldyrev_et_al_proposition a e:Proposition .
+s:buldyrev_et_al_2010_assertion a e:AssertionRecord ;
+  e:assertsContent s:buldyrev_et_al_proposition ;
+  e:hasProvenance s:buldyrev_et_al_provenance .
+
+# Opposed, evaluator-supplied hypotheses can coexist as quoted content.
+# They are not declarations that either hypothesis is scientifically true.
+s:policy_hypothesis_A a e:Proposition .
+s:policy_hypothesis_B a e:Proposition .
+s:policy_hypothesis_A_quote a e:AssertionRecord ;
+  e:assertsContent s:policy_hypothesis_A ;
+  e:hasProvenance s:brunnermeier_pedersen_provenance .
+s:policy_hypothesis_B_quote a e:AssertionRecord ;
+  e:assertsContent s:policy_hypothesis_B ;
+  e:hasProvenance s:kiyotaki_moore_provenance .
+
+# Cross-domain description, neither a realised intervention nor a payment.
+# Independent academic sources intentionally do not share the same IRI.
+s:finance_network_view a e:FinancialNetworkSnapshot ;
+  e:fnSnapshotSource s:eisenberg_noe_2001 ;
+  e:fnSnapshotModel s:joint_hypothetical_model .
+s:funding_case a e:FundingLiquidityScenarioSpecification ;
+  e:liquidityScenarioSource s:brunnermeier_pedersen_2009 ;
+  e:liquidityScenarioModel s:joint_hypothetical_model ;
+  e:liquidityScenarioContext s:joint_hypothetical_context .
+s:macro_transmission a e:MonetaryTransmissionAssessmentSpecification ;
+  e:transmissionSource s:kiyotaki_moore_1997 ;
+  e:transmissionModel s:joint_hypothetical_model ;
+  e:transmissionContext s:joint_hypothetical_context .
+s:liquidity_stability_review a e:LiquiditySupportStabilityAssessmentSpecification ;
+  e:liquiditySupportNetworkAccount s:finance_network_view ;
+  e:liquiditySupportFundingScenario s:funding_case ;
+  e:liquiditySupportContext s:joint_hypothetical_context ;
+  e:liquiditySupportSource s:brunnermeier_pedersen_2009 .
+s:physical_energy_input a e:EconomicResource .
+s:physical_network_description a e:InformationContent .
+
+# Two post-G1 pilot sources from 2026: research claims, not adopted facts.
+s:wfe_health_2026 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1002/sd.71666" .
+s:wfe_health_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:wfe_health_2026 .
+s:wfe_health_claim a e:Proposition .
+s:wfe_health_2026_assertion a e:AssertionRecord ;
+  e:assertsContent s:wfe_health_claim ;
+  e:hasProvenance s:wfe_health_provenance .
+
+s:sisc_supply_chains_2026 a e:SourceVersion ;
+  e:sourceIdentifier "doi:10.1016/j.nhres.2025.09.003" .
+s:sisc_supply_chains_provenance a e:ProvenanceRecord ;
+  e:sourceVersion s:sisc_supply_chains_2026 .
+s:sisc_supply_chains_claim a e:Proposition .
+s:sisc_supply_chains_2026_assertion a e:AssertionRecord ;
+  e:assertsContent s:sisc_supply_chains_claim ;
+  e:hasProvenance s:sisc_supply_chains_provenance .

@@ -96,7 +96,13 @@ def test_module_can_be_independently_imported():
 def test_vocab_is_minimal_and_no_asserted_instances():
     g = load('ontology')
     assert len(set(g.subjects(RDF.type, OWL.Class))) == 1
-    assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 9
+    # The optional G1 proof-witness vocabulary extends this same module.
+    # Guard the exact reviewed interface rather than freezing the pre-G1 count.
+    legacy = {'rulePremise', 'ruleConclusion', 'ruleSpecification', 'ruleContext',
+              'applicationRule', 'applicationPremise', 'applicationContext',
+              'resultApplication', 'modelProbabilitySpace'}
+    g1 = {'resultAppliedRule', 'resultPremise', 'resultDependency'}
+    assert set(g.subjects(RDF.type, OWL.ObjectProperty)) == {E[name] for name in legacy | g1}
     assert not list(g.subjects(RDF.type, OWL.DatatypeProperty))
     assert not list(g.subjects(RDF.type, OWL.NamedIndividual))
     assert (E.ScopedInferenceRule, RDFS.subClassOf, E.InformationContent) in g
