@@ -1,0 +1,28 @@
+# Advisory metadata warnings: no legal conformity, policy success or causal truth check.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec4-context-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryTransmissionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentation review only, not a closed-world axiom, legal failure or truth value."@en ;
+ sh:sparql [ sh:message "Declare the policy/model context." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/transmissionContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec4-source-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryTransmissionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentation review only, not a closed-world axiom, legal failure or truth value."@en ;
+ sh:sparql [ sh:message "Identify a dated source version." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/transmissionSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec4-model-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryTransmissionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentation review only, not a closed-world axiom, legal failure or truth value."@en ;
+ sh:sparql [ sh:message "Document a conditional model when making model predictions." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/transmissionModel> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec4-evidence-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryTransmissionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentation review only, not a closed-world axiom, legal failure or truth value."@en ;
+ sh:sparql [ sh:message "Review independent evidence for empirical effect claims." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/transmissionEvidenceAssessment> ?value } }" ] .
