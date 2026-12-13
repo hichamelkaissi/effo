@@ -1,0 +1,18 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet3-source-review> a sh:NodeShape ;
+ sh:targetClass e:TaxIncidenceAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory data-completeness check, not evidence of illegality, scientific falsehood or missing legal liability."@en ;
+ sh:sparql [ sh:message "Source version not identified." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/incidenceSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet3-context-review> a sh:NodeShape ;
+ sh:targetClass e:TaxIncidenceAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory data-completeness check, not evidence of illegality, scientific falsehood or missing legal liability."@en ;
+ sh:sparql [ sh:message "Incidence context not identified." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/incidenceContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet3-fiscal-review> a sh:NodeShape ;
+ sh:targetClass e:TaxIncidenceAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory data-completeness check, not evidence of illegality, scientific falsehood or missing legal liability."@en ;
+ sh:sparql [ sh:message "Related fiscal arrangement not identified." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/incidenceFiscalAccount> ?value } }" ] .
