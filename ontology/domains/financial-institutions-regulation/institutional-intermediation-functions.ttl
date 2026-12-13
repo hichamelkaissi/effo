@@ -1,0 +1,40 @@
+# EFFO FIR2: optional typed bridges across existing function, intermediation and oversight descriptions.
+# Canonical TBox only. This is not a taxonomy of regulated institutions or evidence of regulated activity.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-intermediation-functions>
+ a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-intermediation-functions/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions> ;
+ rdfs:label "EFFO institutional intermediation function bridges"@en ;
+ rdfs:comment "FIR2 adds narrowly justified relationships among already defined information objects. Banking and non-bank, financial and non-financial descriptions can be combined in context. Source-reported roles, funding, deployment, risk and oversight are not automatically performed transactions, economically causal mechanisms, granted permissions, legal applicability, or verified compliance. No new institution taxonomy or populated knowledge graph."@en .
+
+e:functionIntermediationAccount a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:functionArrangement ;
+ rdfs:domain e:InstitutionalFunctionSpecification ;
+ rdfs:range e:IntermediationArrangementSpecification ;
+ rdfs:label "Function intermediation account"@en ;
+ rdfs:comment "Connects a function account to a separately source- and context-qualified intermediation arrangement. The superproperty makes the arrangement discoverable without turning the described funding and deployment positions into observed flows."@en .
+
+e:functionOversightAccount a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:functionArrangement ;
+ rdfs:domain e:InstitutionalFunctionSpecification ;
+ rdfs:range e:InstitutionalOversightSpecification ;
+ rdfs:label "Function oversight account"@en ;
+ rdfs:comment "Connects a function description to one of potentially many oversight descriptions. No rule or legal status is thereby made applicable or complied with."@en .
+
+e:functionRiskAccount a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:functionArrangement ;
+ rdfs:domain e:InstitutionalFunctionSpecification ;
+ rdfs:range e:InformationContent ;
+ rdfs:label "Function risk account"@en ;
+ rdfs:comment "Connects an institutional function account to a separately attributed risk, exposure, vulnerability or risk-control description; does not presume particular risk measures, effectiveness or causal impact."@en .
+
+e:functionMechanismModel a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:functionModel ;
+ rdfs:domain e:InstitutionalFunctionSpecification ;
+ rdfs:range e:ModelSpecification ;
+ rdfs:label "Function mechanism model"@en ;
+ rdfs:comment "Links one or more rival mechanism models (risk sharing, information production, liquidity transformation or unfamiliar alternatives) to a description, not an observation or endorsed explanation."@en .

@@ -1,0 +1,245 @@
+{
+  "phase": "FIR2",
+  "title": "Financial intermediation and institutional functions: semantic reuse across economic, risk and oversight accounts",
+  "version": "0.1.0-alpha.1",
+  "baseline_commit": "a62420db63d8818ffce101d0f5e6099786a0f3be",
+  "design_principles": [
+    "Ontology is TBox only; fixture graphs carry fictional instances.",
+    "No new classes, no hard-coded bank types, no exclusive functional classification.",
+    "A described arrangement is not a performed economic event or a legal permission.",
+    "Different jurisdictions, times and alternative economic theories remain separate.",
+    "Positive subproperty inference supports new and previously unseen contexts.",
+    "Optional SHACL warnings are not regulatory compliance determinations."
+  ],
+  "sources": {
+    "MISHKIN2018": {
+      "work": "Mishkin, The Economics of Money, Banking, and Financial Markets (12th ed.)",
+      "location": "Chapters 2, 8-11: financial intermediaries, information problems, institutional operations and regulation",
+      "supports": "Economic functions can be analysed independently of institutional legal labels."
+    },
+    "FREIXAS2023": {
+      "work": "Freixas and Rochet, Microeconomics of Banking (3rd ed., 2023)",
+      "location": "Chapters 1-2, 6-9: bank functions, contractual and informational arrangements, liquidity and public policy",
+      "supports": "Different theories of intermediary behaviour and intermediation can coexist."
+    },
+    "SAUNDERS2020": {
+      "work": "Saunders, Cornett and Erhemjamts, Financial Institutions Management (2020)",
+      "location": "Chapters 3, 6 and 21: institutional diversity and risk management",
+      "supports": "Institutional activities and risk descriptions should remain separable."
+    },
+    "ARMOUR2016": {
+      "work": "Armour et al., Principles of Financial Regulation (2016)",
+      "location": "Chapters 2-4: financial system, goals, strategies and limits of regulation",
+      "supports": "Regulatory scope and economic function are different analytical questions."
+    },
+    "MOLONEY2023": {
+      "work": "Moloney, EU Securities and Financial Markets Regulation (2023)",
+      "location": "Parts I and V: institutional setting, authorisation and supervisory architecture",
+      "supports": "Regulatory conclusions are time- and jurisdiction-relative, not universal OWL entailments."
+    },
+    "BCBS2024": {
+      "work": "Basel Committee on Banking Supervision, Core Principles for effective banking supervision (2024)",
+      "location": "BCP40 Principles 1, 4, 8, 14-15; https://www.bis.org/committees/bcbs/basel-framework/standard/bcp/40/inforce/2024-04-25/published/2024-04-25",
+      "supports": "Distinguishes supervisory mandate, licensing, risk assessment and bank-level risk management; does not prescribe universal institutional categories."
+    },
+    "FCA2026": {
+      "work": "UK Financial Conduct Authority, Handbook COND 1 (viewed December 2026)",
+      "location": "COND 1.1A: distinct UK threshold-condition regimes; https://handbook.fca.org.uk/handbook/cond1",
+      "supports": "Permissions and regulatory classification require jurisdiction-specific legal analysis, not inference from economic function."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "location": "Chapters concerning testimony, justification and contextualism",
+      "supports": "A reported function, model or oversight assertion is not automatically known to be true."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality (2nd ed.)",
+      "location": "Chapters on observation, models, evidence and explanation",
+      "supports": "Rival mechanisms may be modelled without presuming observed or empirically established causal truth."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "FIR2-CQ-01",
+      "question": "Can the optional FIR2 bridge ontology be identified and its FIR1 dependency resolved?",
+      "test": "test_fir2_identity_and_import",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-02",
+      "question": "Can FIR2 reuse the existing ontology classes without a new institutional taxonomy?",
+      "test": "test_fir2_zero_new_classes",
+      "sources": [
+        "MISHKIN2018"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-03",
+      "question": "Are new predicates limited to four justified cross-module bridges?",
+      "test": "test_fir2_exactly_reuse_bridges",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-04",
+      "question": "Do all bridges entail existing general relations with safe ranges and no licensing inference?",
+      "test": "test_fir2_safe_types_and_subproperty",
+      "sources": [
+        "FREIXAS2023"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-05",
+      "question": "Can a typed function-to-intermediation link yield a general function arrangement by RDFS?",
+      "test": "test_fir2_positive_intermediation_inference",
+      "sources": [
+        "MISHKIN2018"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-06",
+      "question": "Can a single function link to both regulatory oversight and risk descriptions?",
+      "test": "test_fir2_positive_oversight_and_risk_inference",
+      "sources": [
+        "SAUNDERS2020",
+        "BCBS2024"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-07",
+      "question": "Do rival institutional mechanism models inherit the generic FIR1 model link?",
+      "test": "test_fir2_positive_model_inference",
+      "sources": [
+        "FREIXAS2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-08",
+      "question": "Can source-scoped financial functions, intermediaries and oversight be joined in matching contexts only?",
+      "test": "test_fir2_contextual_join_financial",
+      "sources": [
+        "MOLONEY2023",
+        "FCA2026"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-09",
+      "question": "Does a reported institutional function avoid automatically classifying the entity as authorised or compliant?",
+      "test": "test_fir2_no_regulatory_classification_from_description",
+      "sources": [
+        "FCA2026",
+        "BCBS2024"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-10",
+      "question": "Can funding and deployment descriptions remain separate from performed payments and transactions?",
+      "test": "test_fir2_no_performed_funding_or_deployment",
+      "sources": [
+        "MISHKIN2018"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-11",
+      "question": "Can incompatible or competing economic models coexist without truth promotion?",
+      "test": "test_fir2_models_coexist_without_truth_promotion",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-12",
+      "question": "Can a novel non-bank resource allocation arrangement reuse the exact same bridge ontology?",
+      "test": "test_fir2_unseen_same_bridges",
+      "sources": [
+        "ARMOUR2016",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-13",
+      "question": "Does a different future oversight scenario stay excluded from a context-specific join?",
+      "test": "test_fir2_unseen_context_join",
+      "sources": [
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-14",
+      "question": "Can untyped subjects and objects gain reusable types from domain and range axioms?",
+      "test": "test_fir2_untagged_input_positive_inference",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-15",
+      "question": "Does FIR2 avoid mandatory cardinalities, disjointness and universal closure?",
+      "test": "test_fir2_no_rigid_owl_closure",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-16",
+      "question": "Does FIR2 remain a pure ontology with all individuals confined to test KGs?",
+      "test": "test_fir2_no_populated_ontology",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-17",
+      "question": "Do optional SHACL warnings flag provenance omissions without imposing a compliance verdict?",
+      "test": "test_fir2_review_is_optional_and_advisory",
+      "sources": [
+        "BCBS2024",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-18",
+      "question": "Can new test knowledge graphs be serialised without contaminating the TBox?",
+      "test": "test_fir2_roundtrip",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-19",
+      "question": "Does each competency trace to an identifiable intellectual or regulatory source?",
+      "test": "test_fir2_source_traceability",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-20",
+      "question": "Can the full repository import planner resolve the FIR2 module?",
+      "test": "test_fir2_import_planner_if_available",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR2-CQ-21",
+      "question": "Can the optional documentary SHACL review run without making warnings violations?",
+      "test": "test_fir2_pyshacl_if_available",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    }
+  ],
+  "files": {
+    "ontology": "ontology/domains/financial-institutions-regulation/institutional-intermediation-functions.ttl",
+    "review": "constraints/domains/financial-institutions-regulation/institutional-intermediation-review.ttl",
+    "financial_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir2_financial.ttl",
+    "unseen_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir2_unseen.ttl",
+    "tests": "tests/test_financial_institutions_regulation_fir2.py"
+  }
+}
