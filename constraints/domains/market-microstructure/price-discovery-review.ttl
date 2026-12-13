@@ -1,0 +1,24 @@
+# MM4 OPTIONAL SHACL source/model review; warnings never assert falsehood.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mm4: <urn:effo:mm4:review:> .
+
+mm4:InformationlessModelReview a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ;
+ sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Modelled price discovery lacks an explicitly linked information record; inspect source coverage, not an OWL violation." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE {
+ $this e:mechanismSpecification ?model . FILTER NOT EXISTS { $this e:pricingInformation ?info }
+ }""" ] .
+mm4:UnattributedPriceClaimReview a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ;
+ sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Price explanation carries a proposition without a source version: inspect provenance." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE {
+ $this e:mechanismClaim ?claim . FILTER NOT EXISTS { $this e:pricingSource ?source }
+ }""" ] .
+mm4:UnassessedMechanismReview a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ;
+ sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Mechanism has an attributed source but no attached evidence assessment: review only." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE {
+ $this e:pricingSource ?source . FILTER NOT EXISTS { $this e:pricingAssessment ?assessment }
+ }""" ] .
