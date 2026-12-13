@@ -1,0 +1,73 @@
+@prefix ns1: <https://w3id.org/effo/> .
+@prefix ns2: <urn:effo:g4:> .
+
+<urn:effo:g4:test:b1> a ns2:ContextualTransferBridge ;
+    ns2:sourceApplication <urn:effo:g4:test:app1> ;
+    ns2:sourceContext <urn:effo:g4:test:context1> ;
+    ns2:sourceProposition <urn:effo:g4:test:first_model_consequence> ;
+    ns2:status "adopted" ;
+    ns2:targetApplication <urn:effo:g4:test:app2> ;
+    ns2:targetContext <urn:effo:g4:test:context2> ;
+    ns2:targetPremise <urn:effo:g4:test:second_model_input> ;
+    ns2:warrant <urn:effo:g4:test:w1> .
+
+<urn:effo:g4:test:b2> a ns2:ContextualTransferBridge ;
+    ns2:sourceApplication <urn:effo:g4:test:app2> ;
+    ns2:sourceContext <urn:effo:g4:test:context2> ;
+    ns2:sourceProposition <urn:effo:g4:test:second_model_consequence> ;
+    ns2:status "adopted" ;
+    ns2:targetApplication <urn:effo:g4:test:app3> ;
+    ns2:targetContext <urn:effo:g4:test:context3> ;
+    ns2:targetPremise <urn:effo:g4:test:third_model_input> ;
+    ns2:warrant <urn:effo:g4:test:w2> .
+
+<urn:effo:g4:test:app1> a ns1:ModelApplication ;
+    ns1:applicationContext <urn:effo:g4:test:context1> ;
+    ns1:applicationPremise <urn:effo:g4:test:local_event> ;
+    ns1:applicationRule <urn:effo:g4:test:r1> ;
+    ns1:usesSpecification <urn:effo:g4:test:model1> .
+
+<urn:effo:g4:test:app3> a ns1:ModelApplication ;
+    ns1:applicationContext <urn:effo:g4:test:context3> ;
+    ns1:applicationRule <urn:effo:g4:test:r3> ;
+    ns1:usesSpecification <urn:effo:g4:test:model3> .
+
+<urn:effo:g4:test:r1> a ns1:ScopedInferenceRule ;
+    ns1:ruleConclusion <urn:effo:g4:test:first_model_consequence> ;
+    ns1:ruleContext <urn:effo:g4:test:context1> ;
+    ns1:rulePremise <urn:effo:g4:test:local_event> ;
+    ns1:ruleSpecification <urn:effo:g4:test:model1> .
+
+<urn:effo:g4:test:r2> a ns1:ScopedInferenceRule ;
+    ns1:ruleConclusion <urn:effo:g4:test:second_model_consequence> ;
+    ns1:ruleContext <urn:effo:g4:test:context2> ;
+    ns1:rulePremise <urn:effo:g4:test:local_condition>,
+        <urn:effo:g4:test:second_model_input> ;
+    ns1:ruleSpecification <urn:effo:g4:test:model2> .
+
+<urn:effo:g4:test:r3> a ns1:ScopedInferenceRule ;
+    ns1:ruleConclusion <urn:effo:g4:test:third_model_consequence> ;
+    ns1:ruleContext <urn:effo:g4:test:context3> ;
+    ns1:rulePremise <urn:effo:g4:test:third_model_input> ;
+    ns1:ruleSpecification <urn:effo:g4:test:model3> .
+
+<urn:effo:g4:test:w1> a ns1:GuardianInferenceWarrant ;
+    ns1:guardianWarrantConclusion <urn:effo:g4:test:second_model_input> ;
+    ns1:guardianWarrantContext <urn:effo:g4:test:evaluation1> ;
+    ns1:guardianWarrantDisposition "supported" ;
+    ns1:guardianWarrantEvidence <urn:effo:g4:test:evidence1> ;
+    ns1:guardianWarrantPremise <urn:effo:g4:test:first_model_consequence> .
+
+<urn:effo:g4:test:w2> a ns1:GuardianInferenceWarrant ;
+    ns1:guardianWarrantConclusion <urn:effo:g4:test:third_model_input> ;
+    ns1:guardianWarrantContext <urn:effo:g4:test:evaluation2> ;
+    ns1:guardianWarrantDisposition "supported" ;
+    ns1:guardianWarrantEvidence <urn:effo:g4:test:evidence2> ;
+    ns1:guardianWarrantPremise <urn:effo:g4:test:second_model_consequence> .
+
+<urn:effo:g4:test:app2> a ns1:ModelApplication ;
+    ns1:applicationContext <urn:effo:g4:test:context2> ;
+    ns1:applicationPremise <urn:effo:g4:test:local_condition> ;
+    ns1:applicationRule <urn:effo:g4:test:r2> ;
+    ns1:usesSpecification <urn:effo:g4:test:model2> .
+
