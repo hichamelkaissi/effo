@@ -1,0 +1,19 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet5-source-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalPositionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional review prompt, not a declaration of falsehood or regulatory non-compliance."@en ;
+ sh:sparql [ sh:message "Consider identifying the source and its edition." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalPositionSource> ?any } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet5-context-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalPositionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional review prompt, not a declaration of falsehood or regulatory non-compliance."@en ;
+ sh:sparql [ sh:message "Consider identifying the context of the fiscal assessment." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalPositionContext> ?any } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet5-model-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalPositionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Optional review prompt, not a declaration of falsehood or regulatory non-compliance."@en ;
+ sh:sparql [ sh:message "Consider recording a model or method for scenario-based conclusions." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalPositionModel> ?any } }" ] .
+

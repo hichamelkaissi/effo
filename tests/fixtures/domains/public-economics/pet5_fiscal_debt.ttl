@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:pet5:finance:> .
+f:uk_fy_2026 a e:Context . f:uk_fy_2024 a e:Context . f:counterfactual a e:Context .
+f:fiscal_policy a e:PublicFinanceArrangementSpecification ; e:publicFinanceContext f:uk_fy_2026 .
+f:old_fiscal_policy a e:PublicFinanceArrangementSpecification ; e:publicFinanceContext f:uk_fy_2024 .
+f:expenditure a e:ExpenditureDistributionAssessmentSpecification ; e:distributionFiscalAccount f:fiscal_policy ; e:distributionContext f:uk_fy_2026 .
+f:older_expenditure a e:ExpenditureDistributionAssessmentSpecification ; e:distributionFiscalAccount f:old_fiscal_policy ; e:distributionContext f:uk_fy_2024 .
+f:forecast a e:FiscalPositionAssessmentSpecification ;
+ e:fiscalPositionFiscalAccount f:fiscal_policy ; e:fiscalPositionExpenditureAccount f:expenditure ;
+ e:fiscalPositionDebtInstrument f:gilt ; e:fiscalPositionFinancialPosition f:government_debt_position ;
+ e:fiscalPositionNationalAccount f:gfs_statement ; e:fiscalPositionMeasurement f:debt_ratio_estimate ;
+ e:fiscalPositionTime f:fy2026 ; e:fiscalPositionContext f:uk_fy_2026 ;
+ e:fiscalPositionModel f:debt_projection_model ; e:fiscalPositionProposition f:stable_debt, f:unstable_debt ;
+ e:fiscalPositionSource f:forecast_edition ; e:fiscalPositionEvidenceAssessment f:uncertain_support .
+f:historical a e:FiscalPositionAssessmentSpecification ;
+ e:fiscalPositionFiscalAccount f:old_fiscal_policy ; e:fiscalPositionExpenditureAccount f:older_expenditure ;
+ e:fiscalPositionContext f:uk_fy_2024 ; e:fiscalPositionSource f:old_edition .
+f:orphan a e:FiscalPositionAssessmentSpecification ; e:fiscalPositionContext f:uk_fy_2026 ; e:fiscalPositionSource f:forecast_edition .
+f:gilt a e:DebtInstrument . f:government_debt_position a e:FinancialLiabilityPosition, e:FinancialPosition ; e:positionInstrument f:gilt ; e:positionContext f:uk_fy_2026 .
+f:gfs_statement a e:NationalAccount . f:debt_ratio_estimate a e:RatioMeasurement .
+f:debt_projection_model a e:ModelSpecification . f:fy2026 a e:TemporalContext .
+f:stable_debt a e:Proposition . f:unstable_debt a e:Proposition .
+f:forecast_edition a e:SourceVersion . f:old_edition a e:SourceVersion .
+f:uncertain_support a e:EvidenceAssessment . f:proposed_bond_sale a e:ActivityPlan .
+f:observed_outturn a e:InformationContent .

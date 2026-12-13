@@ -1,0 +1,77 @@
+# PET5 describes fiscal positions and modelled intertemporal scenarios; it is not a debt sustainability decision engine.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/public-economics/fiscal-positions-and-scenarios> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/public-economics/fiscal-positions-and-scenarios/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/public-economics/expenditure-distribution-assessments>,
+ <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> ;
+ rdfs:label "EFFO fiscal positions and intertemporal scenarios"@en ;
+ rdfs:comment "PET5 composes contextual public finance, expenditure, financial instruments and versioned national accounts. Government debt, fiscal deficits, net lending/borrowing, cash financing, contractual debt service, observed debt stocks, forecast scenarios and sustainability claims are distinct. IMF GFSM 2014, UK OBR fiscal forecasts and IMF Fiscal Transparency Code inform competency boundaries but are not universal legal or empirical facts. No numerical debt sustainability threshold, equivalence between gross/net debt, temporal closed world, or newly asserted government individual is introduced."@en .
+
+e:FiscalPositionAssessmentSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Fiscal position assessment specification"@en ;
+ rdfs:comment "A source-, context- and model-qualified account of a fiscal position, public balance sheet, debt financing or intertemporal scenario, including historical, disputed and hypothetical cases. It is an information object, not debt issuance, monetary payment, an empirically verified balance, legally enforceable debt or proven fiscal sustainability. Can represent novel non-government collective resource commitments."@en .
+
+e:fiscalPositionFiscalAccount a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:PublicFinanceArrangementSpecification ;
+ rdfs:label "fiscalPositionFiscalAccount"@en ;
+ rdfs:comment "An explicitly related fiscal arrangement, not proof that a fiscal policy was enacted."@en .
+
+e:fiscalPositionExpenditureAccount a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:ExpenditureDistributionAssessmentSpecification ;
+ rdfs:label "fiscalPositionExpenditureAccount"@en ;
+ rdfs:comment "Related spending and distribution account, without claiming that planned transfers occurred."@en .
+
+e:fiscalPositionDebtInstrument a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:DebtInstrument ;
+ rdfs:label "fiscalPositionDebtInstrument"@en ;
+ rdfs:comment "Debt-financing instrument considered by this assessment, without asserting sovereign status, issuance, or actual default risk."@en .
+
+e:fiscalPositionFinancialPosition a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:FinancialPosition ;
+ rdfs:label "fiscalPositionFinancialPosition"@en ;
+ rdfs:comment "Financial asset or liability position considered under a stated accounting and valuation basis; does not establish legal debt ownership."@en .
+
+e:fiscalPositionNationalAccount a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:NationalAccount ;
+ rdfs:label "fiscalPositionNationalAccount"@en ;
+ rdfs:comment "Relevant versioned national-account statement; fiscal balances, financing flows and debt stocks remain distinct."@en .
+
+e:fiscalPositionMeasurement a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:EconomicMeasurementRecord ;
+ rdfs:label "fiscalPositionMeasurement"@en ;
+ rdfs:comment "Debt, fiscal balance, interest, stock or flow measurement with explicit measurement and temporal basis, not an unqualified number."@en .
+
+e:fiscalPositionTime a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:TemporalContext ;
+ rdfs:label "fiscalPositionTime"@en ;
+ rdfs:comment "Period or instant qualified for the assessment; time-dependent debt and fiscal flows are not interchangeable."@en .
+
+e:fiscalPositionContext a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:Context ;
+ rdfs:label "fiscalPositionContext"@en ;
+ rdfs:comment "Explicit policy, jurisdictional, statistical, counterfactual or unfamiliar-world context; no cross-context entailment."@en .
+
+e:fiscalPositionModel a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "fiscalPositionModel"@en ;
+ rdfs:comment "Specified debt dynamics, fiscal transmission, intertemporal constraint or scenario model, without endorsing its assumptions or predictions."@en .
+
+e:fiscalPositionProposition a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "fiscalPositionProposition"@en ;
+ rdfs:comment "Potentially conflicting claims about debt, fiscal sustainability, crowding out, fiscal multipliers or policy consequences; no automatic truth assignment."@en .
+
+e:fiscalPositionSource a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "fiscalPositionSource"@en ;
+ rdfs:comment "Identified source edition distinguishing historical outturn, forecast, revised estimate, policy text and scientific argument."@en .
+
+e:fiscalPositionEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:FiscalPositionAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "fiscalPositionEvidenceAssessment"@en ;
+ rdfs:comment "Independent appraisal of evidence and defeaters; a published forecast or scenario is not an observed outcome."@en .
+
