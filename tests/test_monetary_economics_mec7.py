@@ -37,6 +37,91 @@ def joined(g,ns):
  bindings={k:ns[k] for k in ('ctx','src','model','claim','accountClaim','frameworkClaim','facility','evidence','asset','liability','rule')}
  return {tuple(r) for r in g.query(QUERY,initBindings=bindings)}
 
+# MEC7's original QUERY and 53-edge mutation contract describe one explicitly
+# single-study, single-model example. Do not weaken those checks. The second
+# query supports integration of *independently sourced* records (different
+# papers, supervisors, accounting studies and models) linked by the same
+# explicitly identified arrangement, operation and shared interpretation context.
+# Different sources or models are not inferred equivalent to one another.
+INDEPENDENT_SOURCE_LINKS = (
+ ('account', 'moneyAccountSource'),
+ ('operation', 'centralOperationSource'),
+ ('transmission', 'transmissionSource'),
+ ('framework', 'policyFrameworkSource'),
+ ('support', 'liquiditySupportSource'),
+ ('network', 'fnSnapshotSource'),
+ ('stress', 'liquidityScenarioSource'),
+ ('prudential', 'prudentialSource'),
+ ('fiscal', 'fiscalPositionSource'),
+)
+INDEPENDENT_MODEL_LINKS = (
+ ('account', 'moneyAccountModel'),
+ ('operation', 'centralOperationModel'),
+ ('transmission', 'transmissionModel'),
+ ('framework', 'policyFrameworkModel'),
+ ('support', 'liquiditySupportModel'),
+)
+
+def independent_study_query():
+    """Keep all cross-domain joins; check independent provenance separately.
+
+    RDFLib/pyparsing has a finite nesting limit on long SPARQL conjunctions.
+    Keep the core graph query small and explicitly validate source/model links
+    for each independently identified result below. Never merge source IDs.
+    """
+    query = QUERY
+    for who, predicate in INDEPENDENT_SOURCE_LINKS + INDEPENDENT_MODEL_LINKS:
+        suffix = 'Source' if (who, predicate) in INDEPENDENT_SOURCE_LINKS else 'Model'
+        old = f' ?{who} e:{predicate} ?{("src" if suffix == "Source" else "model")} .\n'
+        assert query.count(old) == 1, old
+        query = query.replace(old, '')
+    assert ' ?arrangement e:monetarySource ?src .' in query
+    assert ' ?arrangement e:monetaryModel ?model .' in query
+    return query.replace(
+      'SELECT DISTINCT ?arrangement ?account ?operation ?transmission ?framework ?support WHERE {',
+      'SELECT DISTINCT ?arrangement ?account ?operation ?transmission ?framework ?support ?stress ?network ?prudential ?fiscal WHERE {')
+
+MULTI_STUDY_QUERY = independent_study_query()
+
+def joined_multi(g, ns):
+    """Find cross-domain integration without forcing a common source/model.
+
+    Each participating record *must* have a positively typed provenance/model
+    object. Merely lacking a source never becomes a refutation of its claims.
+    All 39 retained structural/contextual links are required by the query.
+    """
+    bindings = {k: ns[k] for k in
+                ('ctx', 'src', 'model', 'claim', 'accountClaim',
+                 'frameworkClaim', 'facility', 'evidence', 'asset', 'liability', 'rule')}
+    results = set()
+    for row in g.query(MULTI_STUDY_QUERY, initBindings=bindings):
+        members = dict(zip(('arrangement','account','operation','transmission','framework',
+                            'support','stress','network','prudential','fiscal'), row))
+        required = tuple((who, predicate, E.SourceVersion) for who, predicate in INDEPENDENT_SOURCE_LINKS)
+        required += tuple((who, predicate, E.ModelSpecification) for who, predicate in INDEPENDENT_MODEL_LINKS)
+        if not all(any((obj, RDF.type, expected) in g for obj in g.objects(members[who], E[predicate]))
+                   for who, predicate, expected in required):
+            continue
+        results.add(tuple(row[:6]))
+    return results
+
+def independent_study_graph(original, ns):
+    """Transform a synthetic single-study case into a genuine multi-study case."""
+    g = original + Graph()
+    for who, predicate in INDEPENDENT_SOURCE_LINKS:
+        subject = ns[who]
+        own_source = ns[f'{who}_independent_source']
+        g.remove((subject, E[predicate], ns.src))
+        g.add((subject, E[predicate], own_source))
+        g.add((own_source, RDF.type, E.SourceVersion))
+    for who, predicate in INDEPENDENT_MODEL_LINKS:
+        subject = ns[who]
+        own_model = ns[f'{who}_independent_model']
+        g.remove((subject, E[predicate], ns.model))
+        g.add((subject, E[predicate], own_model))
+        g.add((own_model, RDF.type, E.ModelSpecification))
+    return g
+
 def without(g,triples):
  result=Graph()
  for t in g:result.add(t)
@@ -98,6 +183,64 @@ def test_mec7_positive_financial(financial):
 
 def test_mec7_positive_unseen(unseen):
  assert joined(unseen,U)=={tuple(U[k] for k in ('arrangement','account','operation','transmission','framework','support'))}
+
+def test_mec7_mec6_import_iri_contract():
+    # Check actual ontology IDs, not path-shaped approximations. These three
+    # IRIs were the direct cause of dedicated GitHub CI failure on MEC7.
+    mec6 = read('ontology/domains/monetary-economics/liquidity-support-stability.ttl')
+    mec6_iri = URIRef(D + 'liquidity-support-stability')
+    expected = {
+      URIRef('https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity'),
+      URIRef('https://w3id.org/effo/ontology/domains/banking-risk-response'),
+      URIRef('https://w3id.org/effo/ontology/domains/financial-network-foundations'),
+    }
+    imports = set(mec6.objects(mec6_iri, OWL.imports))
+    assert expected <= imports
+    assert len(imports) == 6
+    assert not any('/domains/banking/' in str(iri) or
+                   '/domains/financial-networks/' in str(iri) for iri in imports)
+
+@pytest.mark.parametrize('ns_name', ['finance', 'unseen'])
+def test_mec7_independent_multi_study_sources_models(financial, unseen, ns_name):
+    original, ns = (financial, F) if ns_name == 'finance' else (unseen, U)
+    expected = {tuple(ns[k] for k in
+                      ('arrangement','account','operation','transmission','framework','support'))}
+    assert joined_multi(original, ns) == expected  # backwards-compatible
+    independent = independent_study_graph(original, ns)
+    assert not joined(independent, ns)  # original single-study query is deliberately strict
+    assert joined_multi(independent, ns) == expected
+    for who, predicate in INDEPENDENT_SOURCE_LINKS:
+        assert (ns[who], E[predicate], ns[f'{who}_independent_source']) in independent
+    for who, predicate in INDEPENDENT_MODEL_LINKS:
+        assert (ns[who], E[predicate], ns[f'{who}_independent_model']) in independent
+
+@pytest.mark.parametrize('who,predicate', INDEPENDENT_SOURCE_LINKS)
+def test_mec7_multi_study_missing_source_rejected(financial, who, predicate):
+    graph = independent_study_graph(financial, F)
+    missing = without(graph, [(F[who], E[predicate], F[f'{who}_independent_source'])])
+    assert not joined_multi(missing, F), (who, predicate)
+
+@pytest.mark.parametrize('who,predicate', INDEPENDENT_MODEL_LINKS)
+def test_mec7_multi_study_missing_model_rejected(financial, who, predicate):
+    graph = independent_study_graph(financial, F)
+    missing = without(graph, [(F[who], E[predicate], F[f'{who}_independent_model'])])
+    assert not joined_multi(missing, F), (who, predicate)
+
+@pytest.mark.parametrize('who,predicate', INDEPENDENT_SOURCE_LINKS)
+def test_mec7_multi_study_untyped_source_rejected(financial, who, predicate):
+    graph = independent_study_graph(financial, F)
+    graph.remove((F[f'{who}_independent_source'], RDF.type, E.SourceVersion))
+    assert not joined_multi(graph, F), (who, predicate)
+
+def test_mec7_multi_study_context_mismatch_rejected(financial):
+    graph = independent_study_graph(financial, F)
+    graph.set((F.fiscal, E.fiscalPositionContext, F.old_ctx))
+    assert not joined_multi(graph, F)
+
+def test_mec7_multi_study_missing_cross_domain_link_rejected(financial):
+    graph = independent_study_graph(financial, F)
+    graph.remove((F.support, E.liquiditySupportNetworkAccount, F.network))
+    assert not joined_multi(graph, F)
 
 def test_mec7_no_cross_context_join(financial,unseen):
  for g,ns in ((financial,F),(unseen,U)):
