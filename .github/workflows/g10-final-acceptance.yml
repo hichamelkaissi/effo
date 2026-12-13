@@ -1,0 +1,114 @@
+name: G10 final engineering acceptance (scientific validation remains external)
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'ontology/**'
+      - 'constraints/**'
+      - 'tests/**'
+      - 'docs/specifications/evaluation/g10-final-acceptance.md'
+      - 'tools/owl-validation/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/g10-final-acceptance.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g10-engineering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
+      - name: Install pinned dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: G0 through G10 targeted regressions - no skips or xfails
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          python -m pytest -q \
+            tests/test_evaluation_baseline.py \
+            tests/test_g1_scoped_reasoning.py \
+            tests/test_g2_external_generalisation.py \
+            tests/test_g3_epistemic_audit.py \
+            tests/test_g4_contextual_transfer.py \
+            tests/test_g5_structural_generalisation.py \
+            tests/test_g6_unseen_evaluation.py \
+            tests/test_g7_assumption_discovery.py \
+            tests/test_g8_independent_research.py \
+            tests/test_g9_integrated_reasoning.py \
+            tests/test_g10_final_acceptance.py \
+            tests/test_derivatives_reference_grounded_enhancements.py \
+            --strict-markers -o xfail_strict=true \
+            --junitxml=validation-results/g10-regressions.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases=ET.parse('validation-results/g10-regressions.xml').getroot().findall('.//testcase')
+          assert cases, 'No tests collected'
+          for case in cases:
+              assert not any(case.find(k) is not None for k in ('skipped','failure','error')), case.attrib
+          print(f'PASS: {len(cases)} G0-G10 targeted regressions, no skips/errors/xfails')
+          PY
+      - name: Full source inventory and import integrity audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.evaluation_baseline --root . \
+            --output validation-results/g10-full-baseline.json --strict
+      - name: G10 cross-stage epistemic and knowledge-graph acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.g10_final_acceptance engineering \
+            --root . --strict-repository \
+            --output validation-results/g10-engineering.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/g10-engineering.json',encoding='utf-8'))
+          assert x['status']=='engineering_passed_full_inventory_present',x
+          assert x['independent_unseen_paper_performance']=='unassessed'
+          assert x['scientific_release_decision']=='pending_independent_evidence_and_audit'
+          assert x['authored_stress']['false_positive']==0
+          assert x['authored_stress']['false_negative']==0
+          print('PASS: engineering acceptance, external scientific evidence still pending')
+          PY
+      - name: Select complete offline G2 cross-domain OWL closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.plan_g2_competencies --output "$RUNNER_TEMP/g10-owl-cases" |
+            tee validation-results/g10-owl-plan.txt
+      - name: Independent HermiT model-coherence and entailment boundary checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec \
+            -Dexec.executable=java -Dexec.classpathScope=runtime \
+            "-Dexec.args=-classpath %classpath org.effo.validation.ModularCompetencyChecks $GITHUB_WORKSPACE $RUNNER_TEMP/g10-owl-cases" \
+            2>&1 | tee validation-results/g10-hermit.txt
+          grep -q 'PASS: 1 independent modular competency selections' validation-results/g10-hermit.txt
+      - name: Archive G10 engineering evidence (not scientific certification)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: g10-engineering-evidence
+          path: validation-results/
+          if-no-files-found: warn
