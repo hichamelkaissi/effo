@@ -1,0 +1,412 @@
+{
+  "phase": "FIR7",
+  "title": "Cross-phase financial institutions and regulation integration and epistemic acceptance",
+  "version": "0.1.0-alpha.1",
+  "baseline_commit": "3e8b8f0373 (FIR6 on main, observed 13 December 2026)",
+  "scope": "No new canonical domain taxonomy. Integrate and test FIR1-FIR6 TBoxes while keeping financial and unseen cases in test-only KGs.",
+  "design_principles": [
+    "Ontology and knowledge graph are distinct.",
+    "Only explicitly scoped claims are retrievable; no inference of legal authorisation, compliance, event execution, receipt or truth from descriptions.",
+    "Use same cross-phase competency tests on financial and genuinely unfamiliar domains.",
+    "Regulatory sources describe actual rules at cited versions; no jurisdiction-wide normative claims are encoded in the TBox.",
+    "No hard-coded class closure, compulsory fields or arbitrary institutional subtypes.",
+    "SHACL alerts serve optional documentary quality review, not legal judgement.",
+    "Formal RDF/RDFS entailment is positive and conditional; does not demonstrate comprehensive OWL DL consistency."
+  ],
+  "sources": {
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction (uploaded)",
+      "location": "Chapters 1, 4-7; knowledge vs belief, testimony, justification and contextual dependence",
+      "supports": "Reported claims and identified sources do not automatically establish knowledge."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality, 2nd ed. (uploaded)",
+      "location": "Chapters 3, 6, 9, 11 and 13; theory, observation, evidence, explanation and scientific models",
+      "supports": "Distinguish a model or hypothetical explanatory account from empirical verification."
+    },
+    "MISHKIN2018": {
+      "work": "Frederic S. Mishkin, The Economics of Money, Banking, and Financial Markets, 12th ed. (uploaded)",
+      "location": "Chapters 2, 8-10; intermediaries, asymmetric information, banking management and regulation",
+      "supports": "Intermediation and regulation interact without being identical economic or legal objects."
+    },
+    "FREIXAS2023": {
+      "work": "Xavier Freixas and Jean-Charles Rochet, Microeconomics of Banking, 3rd ed. (uploaded)",
+      "location": "Chapter 1 sections 1.1-1.3; intermediation, liquidity and financial risks",
+      "supports": "Bank functions, informational frictions and risk models do not imply a single mechanism."
+    },
+    "SAUNDERS2020": {
+      "work": "Anthony Saunders, Marcia Millon Cornett and Otgo Erhemjamts, Financial Institutions Management, 10th ed. (uploaded)",
+      "location": "Chapter 1 (functions as brokers/asset transformers) and chapters on capital and liquidity risks",
+      "supports": "Institutional functions, asset transformation and risk exposure are distinct attributes and assessments."
+    },
+    "ARMOUR2016": {
+      "work": "John Armour et al., Principles of Financial Regulation (uploaded)",
+      "location": "Part A: Foundations; chapters on the financial system, goals and strategies and limits of financial regulation",
+      "supports": "Regulatory action, perimeter and economic effect should not be identified solely from institutional descriptions."
+    },
+    "MOLONEY2023": {
+      "work": "Niamh Moloney, EU Securities and Financial Markets Regulation (uploaded)",
+      "location": "Part I, The Institutional Setting (I.1-I.6); regulatory institutions and jurisdictional design",
+      "supports": "Sources and regulatory contexts matter for claims of legal applicability."
+    },
+    "BASEL2024": {
+      "work": "Basel Committee on Banking Supervision, Core Principles for Effective Banking Supervision (25 April 2024)",
+      "location": "BCP40 paragraphs 40.1-40.3, Principles 8, 10 and 13; https://www.bis.org/committees/bcbs/basel-framework/standard/bcp/40/inforce/2024-04-25/published/2024-04-25",
+      "supports": "Supervision, reporting and cooperation require separate evidential and institutional records; Basel principles are international supervisory standards rather than universal domestic statutes."
+    },
+    "FCA_SUP15": {
+      "work": "Financial Conduct Authority, FCA Handbook, SUP 15 Notifications to the FCA (accessed 13 December 2026)",
+      "location": "SUP 15.3.1, SUP 15.6.1 and SUP 15.6.4; https://handbook.fca.org.uk/handbook/sup15",
+      "supports": "Notifications, completeness and accuracy obligations require explicit contextual applicability and should not be inferred from mere documentary descriptions."
+    },
+    "PRA_APPROACH": {
+      "work": "Bank of England Prudential Regulation Authority, approach to banking supervision",
+      "location": "Banking supervision supervisory approach and risk-based judgement; https://www.bankofengland.co.uk/prudential-regulation",
+      "supports": "Forward-looking supervisory judgement is not the same as realised supervisory intervention or proof of institutional soundness."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "FIR7-CQ-01",
+      "question": "Can the composed ontology be identified and versioned independently of any populated KG?",
+      "test": "test_fir7_identity",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-02",
+      "question": "Does one import profile explicitly compose all six accepted FIR phase modules?",
+      "test": "test_fir7_imports_all_phases",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-03",
+      "question": "Does integration introduce exactly zero new classes and zero new properties?",
+      "test": "test_fir7_zero_new_vocabulary",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-04",
+      "question": "Does integration avoid closed-world or rigid taxonomic restrictions?",
+      "test": "test_fir7_no_ontology_restrictions",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-05",
+      "question": "Is the profile labelled and explicitly distinguished from data?",
+      "test": "test_fir7_profile_metadata",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-06",
+      "question": "Can a financial case be joined across function, perimeter, review, prudential and information-exchange accounts under one context?",
+      "test": "test_fir7_join_financial",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-07",
+      "question": "Can the same cross-phase query structure operate on an unseen non-financial case?",
+      "test": "test_fir7_join_unseen",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-08",
+      "question": "Does an earlier historical context fail to satisfy a full current-context join?",
+      "test": "test_fir7_financial_old_context_isolated",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-09",
+      "question": "Does a different organisation fail to contaminate current-context results?",
+      "test": "test_fir7_financial_other_institution_isolated",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-10",
+      "question": "Can supervisory cooperation be distinguished from a report submitted by an institution?",
+      "test": "test_fir7_financial_crossborder_not_firm_report",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-11",
+      "question": "Do current and earlier regulatory-perimeter claims retain different source versions?",
+      "test": "test_fir7_financial_different_source_versions",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-12",
+      "question": "Does sharing a subject avoid collapsing distinct regulatory-perimeter accounts?",
+      "test": "test_fir7_financial_same_subject_not_same_perimeter",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-13",
+      "question": "Can opposing regulatory-perimeter propositions coexist without unilateral endorsement?",
+      "test": "test_fir7_financial_competing_perimeter_claims",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-14",
+      "question": "Can incompatible risk assessments coexist in one review record?",
+      "test": "test_fir7_financial_competing_risk_claims",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-15",
+      "question": "Can incompatible prudential adequacy claims coexist without determining solvency?",
+      "test": "test_fir7_financial_competing_adequacy_claims",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-16",
+      "question": "Can incompatible reporting-completeness claims coexist without entailing a breach?",
+      "test": "test_fir7_financial_competing_reporting_claims",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-17",
+      "question": "Does an alternative non-financial scenario stay separate from the target scenario?",
+      "test": "test_fir7_unseen_alternative_context_rejected",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-18",
+      "question": "Can an unfamiliar governance perimeter have competing scope claims?",
+      "test": "test_fir7_unseen_competing_perimeter_claims",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-19",
+      "question": "Can rival adequacy claims be stated for unfamiliar resources?",
+      "test": "test_fir7_unseen_competing_resilience_claims",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-20",
+      "question": "Can disputed transmission claims be represented without asserting delivery?",
+      "test": "test_fir7_unseen_competing_exchange_claims",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-21",
+      "question": "Does an intended corrective decision avoid entailing an executed transaction or action?",
+      "test": "test_fir7_unseen_anticipated_action_not_realized",
+      "sources": [
+        "GODFREYSMITH",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-22",
+      "question": "Does a versioned source not turn a proposition into an evidence assessment?",
+      "test": "test_fir7_source_does_not_entail_truth",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-23",
+      "question": "Does a reporting record not automatically give the institution a legal status?",
+      "test": "test_fir7_source_does_not_entail_legal_status",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH",
+        "FCA_SUP15"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-24",
+      "question": "Does an institutional description avoid asserting economic agent or organisational legal status?",
+      "test": "test_fir7_avoid_fictitious_legal_authorization",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-25",
+      "question": "Does an information exchange specification avoid becoming an actual transfer or payment?",
+      "test": "test_fir7_no_inference_of_delivery",
+      "sources": [
+        "FCA_SUP15",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-26",
+      "question": "Does FIR2 support a positive property-hierarchy inference without creating a realised market transaction?",
+      "test": "test_fir7_bounded_subproperty_inference",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-27",
+      "question": "Can the separated financial and unseen KG fixtures be serialised without information loss?",
+      "test": "test_fir7_synthetic_graph_roundtrip",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-28",
+      "question": "Do SHACL review shapes remain advisory warnings with no rigid cardinality rules?",
+      "test": "test_fir7_advisory_only",
+      "sources": [
+        "FCA_SUP15",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-29",
+      "question": "Can advisory queries span multiple FIR assessment types without adding ontology axioms?",
+      "test": "test_fir7_cross_phase_advisory_targets",
+      "sources": [
+        "FCA_SUP15",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-30",
+      "question": "Do all documented competency questions map to executable tests?",
+      "test": "test_fir7_competency_register",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-31",
+      "question": "Are academic and regulatory sources traceable to identifiable source sections?",
+      "test": "test_fir7_exact_reference_scope",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-32",
+      "question": "Is the canonical OWL profile free of populated synthetic KG facts?",
+      "test": "test_fir7_no_canonical_kg",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-33",
+      "question": "Can SHACL warnings be validated when an optional engine is present?",
+      "test": "test_fir7_optional_pyshacl",
+      "sources": [
+        "FCA_SUP15",
+        "BASEL2024"
+      ]
+    },
+    {
+      "id": "FIR7-CQ-34",
+      "question": "Can a full EFFO import planner resolve the integration profile and its dependencies?",
+      "test": "test_fir7_full_import_planner_if_available",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    }
+  ],
+  "files": {
+    "ont": "ontology/domains/financial-institutions-regulation/fir-integration-profile.ttl",
+    "sh": "constraints/domains/financial-institutions-regulation/fir-integration-review.ttl",
+    "fin": "tests/fixtures/domains/financial-institutions-regulation/fir7_financial.ttl",
+    "un": "tests/fixtures/domains/financial-institutions-regulation/fir7_unseen.ttl",
+    "test": "tests/test_financial_institutions_regulation_fir7.py",
+    "reg": "docs/specifications/domains/financial-institutions-regulation-fir7-competencies.json"
+  },
+  "vocabulary_counts": {
+    "new_owl_classes": 0,
+    "new_object_properties": 0,
+    "new_datatype_properties": 0,
+    "canonical_individuals": 0
+  }
+}

@@ -1,0 +1,71 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fir7:financial:> .
+
+# All instance data are synthetic, not official filings or evidence of actual legal status.
+f:function_alpha a e:InstitutionalFunctionSpecification ;
+ e:functionSubject f:institution_alpha ; e:functionIntermediationAccount f:intermediation_alpha ;
+ e:functionOversightAccount f:oversight_alpha ; e:functionProposition f:claim_services ;
+ e:functionContext f:uk_2026 ; e:functionSource f:source_function .
+f:intermediation_alpha a e:IntermediationArrangementSpecification ;
+ e:intermediationIntermediary f:institution_alpha ;
+ e:intermediationContext f:uk_2026 ; e:intermediationSource f:source_economic .
+f:oversight_alpha a e:InstitutionalOversightSpecification ;
+ e:oversightSubject f:institution_alpha ; e:oversightContext f:uk_2026 ;
+ e:oversightProposition f:claim_rule_relevant ; e:oversightSource f:source_oversight .
+f:perimeter_alpha a e:RegulatoryPerimeterAssessment ;
+ e:perimeterSubject f:institution_alpha ; e:perimeterFunctionAccount f:function_alpha ;
+ e:perimeterOversightAccount f:oversight_alpha ; e:perimeterClaim f:claim_authorised, f:claim_unlicensed ;
+ e:perimeterContext f:uk_2026 ; e:perimeterSource f:source_perimeter .
+f:supervision_alpha a e:SupervisoryReviewSpecification ;
+ e:supervisionSubject f:institution_alpha ; e:supervisionOversightAccount f:oversight_alpha ;
+ e:supervisionPerimeterAccount f:perimeter_alpha ; e:supervisionRiskAccount f:risk_account ;
+ e:supervisionProposition f:claim_high_risk, f:claim_low_risk ;
+ e:supervisionDecisionSituation f:possible_intervention ;
+ e:supervisionContext f:uk_2026 ; e:supervisionSource f:source_supervision .
+f:prudential_alpha a e:PrudentialAssessmentSpecification ;
+ e:prudentialSubject f:institution_alpha ; e:prudentialPerimeterAccount f:perimeter_alpha ;
+ e:prudentialRuleAccount f:oversight_alpha ; e:prudentialSupervisoryAccount f:supervision_alpha ;
+ e:prudentialRiskAccount f:risk_account ; e:prudentialProposition f:claim_capital_sufficient, f:claim_capital_insufficient ;
+ e:prudentialContext f:uk_2026 ; e:prudentialSource f:source_prudential ;
+ e:prudentialEvidenceAssessment f:inconclusive_evidence .
+f:exchange_alpha a e:InstitutionalInformationExchangeSpecification ;
+ e:exchangeSender f:institution_alpha ; e:exchangeRecipient f:supervisor_alpha ;
+ e:exchangeContent f:report_of_liquidity ; e:exchangeOversightAccount f:oversight_alpha ;
+ e:exchangeSupervisoryAccount f:supervision_alpha ;
+ e:exchangeProposition f:claim_report_complete, f:claim_report_incomplete ;
+ e:exchangeContext f:uk_2026 ; e:exchangeSource f:source_report ;
+ e:exchangeEvidenceAssessment f:inconclusive_evidence .
+
+# Same purported institution: previous period has distinct source, perimeter and review.
+f:perimeter_old a e:RegulatoryPerimeterAssessment ;
+ e:perimeterSubject f:institution_alpha ; e:perimeterClaim f:claim_previously_covered ;
+ e:perimeterContext f:uk_2024 ; e:perimeterSource f:source_old .
+f:prudential_old a e:PrudentialAssessmentSpecification ;
+ e:prudentialSubject f:institution_alpha ; e:prudentialPerimeterAccount f:perimeter_old ;
+ e:prudentialContext f:uk_2024 ; e:prudentialSource f:source_old .
+# Same year and different jurisdiction: must not be silently merged.
+f:prudential_other a e:PrudentialAssessmentSpecification ;
+ e:prudentialSubject f:institution_beta ; e:prudentialContext f:eu_2026 ;
+ e:prudentialSource f:source_eu .
+f:exchange_cross_border a e:InstitutionalInformationExchangeSpecification ;
+ e:exchangeSender f:supervisor_alpha ; e:exchangeRecipient f:supervisor_beta ;
+ e:exchangeContent f:group_information ; e:exchangeContext f:cross_border_2026 ;
+ e:exchangeSource f:source_cooperation .
+
+f:uk_2026 a e:Context . f:uk_2024 a e:Context . f:eu_2026 a e:Context .
+f:cross_border_2026 a e:Context .
+f:source_function a e:SourceVersion . f:source_economic a e:SourceVersion .
+f:source_oversight a e:SourceVersion . f:source_perimeter a e:SourceVersion .
+f:source_supervision a e:SourceVersion . f:source_prudential a e:SourceVersion .
+f:source_report a e:SourceVersion . f:source_old a e:SourceVersion .
+f:source_eu a e:SourceVersion . f:source_cooperation a e:SourceVersion .
+f:risk_account a e:InformationContent . f:report_of_liquidity a e:InformationContent .
+f:group_information a e:InformationContent .
+f:inconclusive_evidence a e:EvidenceAssessment .
+f:possible_intervention a e:DecisionSituation .
+f:claim_services a e:Proposition . f:claim_rule_relevant a e:Proposition .
+f:claim_authorised a e:Proposition . f:claim_unlicensed a e:Proposition .
+f:claim_high_risk a e:Proposition . f:claim_low_risk a e:Proposition .
+f:claim_capital_sufficient a e:Proposition . f:claim_capital_insufficient a e:Proposition .
+f:claim_report_complete a e:Proposition . f:claim_report_incomplete a e:Proposition .
+f:claim_previously_covered a e:Proposition .

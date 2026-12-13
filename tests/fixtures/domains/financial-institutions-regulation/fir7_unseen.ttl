@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:fir7:unseen:> .
+
+# New domain: governance of orbital habitat resource allocation under stress.
+u:function_habitat a e:InstitutionalFunctionSpecification ;
+ e:functionSubject u:resource_collective ; e:functionIntermediationAccount u:allocation_account ;
+ e:functionOversightAccount u:oversight_habitat ; e:functionContext u:drought_v3 ;
+ e:functionSource u:source_plan_v3 .
+u:allocation_account a e:IntermediationArrangementSpecification ;
+ e:intermediationIntermediary u:resource_collective ;
+ e:intermediationContext u:drought_v3 ; e:intermediationSource u:source_plan_v3 .
+u:oversight_habitat a e:InstitutionalOversightSpecification ;
+ e:oversightSubject u:resource_collective ; e:oversightContext u:drought_v3 ;
+ e:oversightProposition u:claim_council_rule ; e:oversightSource u:source_rule_v3 .
+u:perimeter_habitat a e:RegulatoryPerimeterAssessment ;
+ e:perimeterSubject u:resource_collective ; e:perimeterFunctionAccount u:function_habitat ;
+ e:perimeterOversightAccount u:oversight_habitat ;
+ e:perimeterClaim u:claim_scope_yes, u:claim_scope_no ;
+ e:perimeterContext u:drought_v3 ; e:perimeterSource u:source_rule_v3 .
+u:review_habitat a e:SupervisoryReviewSpecification ;
+ e:supervisionSubject u:resource_collective ; e:supervisionPerimeterAccount u:perimeter_habitat ;
+ e:supervisionProposition u:claim_shortage, u:claim_surplus ;
+ e:supervisionDecisionSituation u:proposed_rationing ;
+ e:supervisionContext u:drought_v3 ; e:supervisionSource u:source_review_v3 .
+u:resilience_habitat a e:PrudentialAssessmentSpecification ;
+ e:prudentialSubject u:resource_collective ; e:prudentialPerimeterAccount u:perimeter_habitat ;
+ e:prudentialSupervisoryAccount u:review_habitat ;
+ e:prudentialRiskAccount u:water_stress_model ;
+ e:prudentialProposition u:claim_reserves_adequate, u:claim_reserves_inadequate ;
+ e:prudentialContext u:drought_v3 ; e:prudentialSource u:source_review_v3 .
+u:exchange_habitat a e:InstitutionalInformationExchangeSpecification ;
+ e:exchangeSender u:resource_collective ; e:exchangeRecipient u:resource_council ;
+ e:exchangeContent u:reservoir_report ;
+ e:exchangeProposition u:claim_sent, u:claim_not_sent ;
+ e:exchangeContext u:drought_v3 ; e:exchangeSource u:source_report_v3 .
+# Alternative scenario, same subject but not interchangeable scope.
+u:resilience_normal a e:PrudentialAssessmentSpecification ;
+ e:prudentialSubject u:resource_collective ; e:prudentialContext u:normal_v2 ;
+ e:prudentialSource u:source_review_v2 .
+u:exchange_normal a e:InstitutionalInformationExchangeSpecification ;
+ e:exchangeSender u:resource_collective ; e:exchangeRecipient u:resource_council ;
+ e:exchangeContent u:normal_report ;
+ e:exchangeContext u:normal_v2 ; e:exchangeSource u:source_report_v2 .
+
+u:drought_v3 a e:Context . u:normal_v2 a e:Context .
+u:source_plan_v3 a e:SourceVersion . u:source_rule_v3 a e:SourceVersion .
+u:source_review_v3 a e:SourceVersion . u:source_review_v2 a e:SourceVersion .
+u:source_report_v3 a e:SourceVersion . u:source_report_v2 a e:SourceVersion .
+u:water_stress_model a e:InformationContent . u:reservoir_report a e:InformationContent .
+u:normal_report a e:InformationContent . u:proposed_rationing a e:DecisionSituation .
+u:claim_council_rule a e:Proposition . u:claim_scope_yes a e:Proposition .
+u:claim_scope_no a e:Proposition . u:claim_shortage a e:Proposition .
+u:claim_surplus a e:Proposition . u:claim_reserves_adequate a e:Proposition .
+u:claim_reserves_inadequate a e:Proposition . u:claim_sent a e:Proposition .
+u:claim_not_sent a e:Proposition .
