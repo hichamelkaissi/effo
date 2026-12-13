@@ -1,0 +1,22 @@
+# Optional documentation-quality warnings; never legal compliance rules.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/supervision-source-review> a sh:NodeShape ;
+ sh:targetClass e:SupervisoryReviewSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentary completeness only; absence does not entail falsehood, illegality or breach."@en ;
+ sh:sparql [ sh:message "A supervisory review lacks a stated source version." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/supervisionSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/supervision-context-review> a sh:NodeShape ;
+ sh:targetClass e:SupervisoryReviewSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentary completeness only; absence does not entail falsehood, illegality or breach."@en ;
+ sh:sparql [ sh:message "A supervisory review lacks explicit interpretive context." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/supervisionContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/supervision-claim-review> a sh:NodeShape ;
+ sh:targetClass e:SupervisoryReviewSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory documentary completeness only; absence does not entail falsehood, illegality or breach."@en ;
+ sh:sparql [ sh:message "No proposition or judgement is identified for this review." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/supervisionProposition> ?value } }" ] .
