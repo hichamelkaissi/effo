@@ -1,0 +1,10 @@
+# Non-blocking data quality prompts. OWL does not assume information absent means false.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+<urn:effo:ief6:scenario-review> a sh:NodeShape ; sh:targetClass e:InterdisciplinaryScenarioDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:ief6ScenarioContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Record the scenario context for reproducible interpretation." ] ;
+ sh:property [ sh:path e:ief6ScenarioModel ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Record a model before considering conditional model-specific inferences." ] .
+<urn:effo:ief6:hypothesis-review> a sh:NodeShape ; sh:targetClass e:ScopedMechanismHypothesis ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:ief6HypothesisContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Specify the applicability context; a hypothetical mechanism is not a fact." ] .
+<urn:effo:ief6:policy-review> a sh:NodeShape ; sh:targetClass e:PolicyInterventionDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:ief6InterventionContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "Specify intervention context before comparing hypothetical effects." ] .
