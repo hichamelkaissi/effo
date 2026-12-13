@@ -1,0 +1,28 @@
+# Optional review; no law, factual truth or closed-world classification is asserted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec2-source-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryCreationAccountingSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Absent documentary provenance needs review, not automatic falsehood."@en ;
+ sh:sparql [ sh:message "Consider identifying the MEC2 source metadata (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/moneyAccountSource> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec2-context-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryCreationAccountingSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Scope of monetary aggregate membership cannot be inferred globally."@en ;
+ sh:sparql [ sh:message "Consider identifying the MEC2 context metadata (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/moneyAccountContext> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec2-framework-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryCreationAccountingSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Accounting and statistical definitions may differ across source regimes."@en ;
+ sh:sparql [ sh:message "Consider identifying the MEC2 framework metadata (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/moneyAccountAccountingFramework> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec2-evidence-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryCreationAccountingSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Assessment of claimed money creation should be independently checked."@en ;
+ sh:sparql [ sh:message "Consider identifying the MEC2 evidence metadata (advisory only)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/moneyAccountEvidenceAssessment> ?v } }" ] .

@@ -1,0 +1,73 @@
+# MEC2 model- and convention-scoped money creation and statistical accounts. An ontology, not a KG.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/monetary-economics/monetary-creation-accounts> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-creation-accounts/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-arrangements> ,
+             <https://w3id.org/effo/ontology/core/measurement> ;
+ rdfs:label "EFFO MEC2 monetary creation and financial accounting descriptions"@en ;
+ rdfs:comment "Money creation and cancellation, reserve transfers, loan and deposit positions, balance sheet movements, consolidation and monetary aggregate membership are described under explicit source, methodology, institution, context and model. Deposits, reserves, currency, monetary aggregates, loan origination, accounting entries and realised transactions are never equated by default. BoE 2014, IMF MFSMCG 2016 and US Federal Reserve H.6 2026 inform conditional competencies, not global rules. Reusable in unknown non-financial collective accounting systems. No classifies-all axiom or populated KG."@en .
+
+e:MonetaryCreationAccountingSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Monetary creation and accounting specification"@en ;
+ rdfs:comment "A partial, versioned, observed-as-reported, hypothetical or contested description of a creation/cancellation, balance-sheet or aggregate-construction account. Not an actual loan, transfer, deposit, monetary aggregate, empirical result, legal mandate, accounting proof or accepted economic theory."@en .
+
+e:moneyAccountArrangement a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:MonetaryArrangementSpecification ;
+ rdfs:label "moneyAccountArrangement"@en ; rdfs:comment "A linked MEC1 description; neither money nor an issuer is asserted to exist."@en .
+
+e:moneyAccountIssuanceDescription a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "moneyAccountIssuanceDescription"@en ; rdfs:comment "An attributed creation, destruction, conversion or issuance mechanism, not an actual issuance event."@en .
+
+e:moneyAccountAssetPosition a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:FinancialPosition ;
+ rdfs:label "moneyAccountAssetPosition"@en ; rdfs:comment "A referenced financial asset position, not a proved asset purchase or loan origination."@en .
+
+e:moneyAccountLiabilityPosition a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:FinancialPosition ;
+ rdfs:label "moneyAccountLiabilityPosition"@en ; rdfs:comment "A referenced liability position; no universal balance sheet or central-bank status follows."@en .
+
+e:moneyAccountStock a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:StockMeasurement ;
+ rdfs:label "moneyAccountStock"@en ; rdfs:comment "Qualified stock measurement at an instant; not an amount of money in all statistical frameworks."@en .
+
+e:moneyAccountFlow a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:FlowMeasurement ;
+ rdfs:label "moneyAccountFlow"@en ; rdfs:comment "Qualified interval flow measurement, not automatically a transaction or accounting reconciliation."@en .
+
+e:moneyAccountAggregation a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:AggregationRecord ;
+ rdfs:label "moneyAccountAggregation"@en ; rdfs:comment "An aggregation or consolidation operation whose comparability and components need separate evidence."@en .
+
+e:moneyAccountAggregateDefinition a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "moneyAccountAggregateDefinition"@en ; rdfs:comment "Edition-specific monetary aggregate inclusion/exclusion and sector boundaries; no universal M1 or M2 category."@en .
+
+e:moneyAccountAccountingFramework a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:AccountingFramework ;
+ rdfs:label "moneyAccountAccountingFramework"@en ; rdfs:comment "Accounting recognition framework, not automatically the IMF or an applicable legal standard."@en .
+
+e:moneyAccountContext a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:Context ;
+ rdfs:label "moneyAccountContext"@en ; rdfs:comment "Jurisdiction, reference period, policy regime, scenario or unfamiliar setting."@en .
+
+e:moneyAccountSource a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "moneyAccountSource"@en ; rdfs:comment "Versioned evidence source, whose publication is not proof of truth."@en .
+
+e:moneyAccountModel a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "moneyAccountModel"@en ; rdfs:comment "Analytical money-creation or multiplier model, not empirical establishment."@en .
+
+e:moneyAccountProposition a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "moneyAccountProposition"@en ; rdfs:comment "Disputed or conditional monetary accounting claim, not an asserted observed event."@en .
+
+e:moneyAccountEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryCreationAccountingSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "moneyAccountEvidenceAssessment"@en ; rdfs:comment "Independent assessment of support; does not turn testimony into knowledge automatically."@en .
+
