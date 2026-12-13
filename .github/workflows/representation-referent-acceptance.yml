@@ -1,0 +1,82 @@
+name: Representation / referent architectural acceptance
+on:
+  push:
+    paths:
+      - 'ontology/extensions/epistemology/representation-referent-bridges.ttl'
+      - 'constraints/foundations/representation-referent-review.ttl'
+      - 'ontology/profiles/effo-representation-referent-integration.ttl'
+      - 'ontology/domains/**'
+      - 'ontology/foundations/**'
+      - 'ontology/core/**'
+      - 'scripts/rr1_referent_acceptance.py'
+      - 'scripts/ontological_strata_audit.py'
+      - 'tests/test_rr1_representation_referent.py'
+      - 'tests/test_rr1_precommit_semantics.py'
+      - 'tests/fixtures/representation-referent/**'
+      - '.github/workflows/representation-referent-acceptance.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  representation-referent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned development dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Full IEF1-IEF6 and representation-to-referent regression
+        run: |
+          python -m pytest -q -o xfail_strict=true \
+            tests/test_ief1_international_relations.py \
+            tests/test_ief2_trade_production.py \
+            tests/test_ief3_external_accounts.py \
+            tests/test_ief4_exchange_parity.py \
+            tests/test_ief5_financial_markets.py \
+            tests/test_ief6_crises_integration.py \
+            tests/test_ief_comprehensive_acceptance.py \
+            tests/test_rr1_representation_referent.py \
+            tests/test_rr1_precommit_semantics.py
+      - name: Advisory SHACL review of directed-relation misuse
+        run: |
+          python - <<'PY'
+          from rdflib import Graph, Namespace
+          from rdflib.namespace import RDF, SH
+          from pyshacl import validate
+          E = Namespace('https://w3id.org/effo/')
+          H = Namespace('urn:effo:rr1:check:')
+          shapes=Graph().parse('constraints/foundations/representation-referent-review.ttl', format='turtle')
+          good=Graph()
+          good.add((H.relation,RDF.type,E.RelationOccurrence))
+          good.add((H.relation,E.relationParticipantFrom,H.a))
+          conforms,report,_=validate(good,shacl_graph=shapes,allow_warnings=True)
+          assert conforms and not list(report.subjects(RDF.type,SH.ValidationResult))
+          misuse=Graph()
+          misuse.add((H.description,RDF.type,E.InformationContent))
+          misuse.add((H.description,E.relationParticipantFrom,H.a))
+          conforms,report,_=validate(misuse,shacl_graph=shapes,allow_warnings=True)
+          results=list(report.subjects(RDF.type,SH.ValidationResult))
+          assert conforms and len(results)==1
+          assert (results[0],SH.resultSeverity,SH.Warning) in report
+          print('PASS: directed-relation misuse produces advisory warning, never automatic world typing')
+          PY
+      - name: Explicit epistemic separation diagnostics
+        run: python -m scripts.rr1_referent_acceptance --strict --output validation-results/rr1-engineering.json
+      - name: Repository-wide class-ancestry inventory (non-scientific)
+        run: python -m scripts.ontological_strata_audit --output validation-results/rr1-class-census.json
+      - name: Offline ontology import-closure inventory
+        run: |
+          python -m scripts.inspect_ontology_modules --repo . \
+            --select https://w3id.org/effo/ontology/profiles/effo-representation-referent-integration \
+            > validation-results/rr1-import-closure.json
+      - name: Archive diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rr1-ontology-representation-referent-diagnostics
+          path: validation-results/rr1-*.json
+          if-no-files-found: warn
