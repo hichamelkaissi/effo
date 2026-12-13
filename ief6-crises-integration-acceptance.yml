@@ -1,0 +1,44 @@
+name: IEF6 international crises and cross-domain acceptance
+on:
+  push:
+    paths:
+      - 'ontology/domains/international-economics-finance/**'
+      - 'constraints/domains/international-economics-finance/**'
+      - 'tests/test_ief*.py'
+      - 'tests/fixtures/international-economics-finance/**'
+      - 'scripts/ief*_competency.py'
+      - 'docs/specifications/domains/ief6-international-crises-integration.md'
+      - '.github/workflows/ief6-crises-integration-acceptance.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ief6-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dev dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Full IEF1-IEF6 authored regression suite
+        run: |
+          python -m pytest -q tests/test_ief1_international_relations.py tests/test_ief2_trade_production.py tests/test_ief3_external_accounts.py tests/test_ief4_exchange_parity.py tests/test_ief5_financial_markets.py tests/test_ief6_crises_integration.py -o xfail_strict=true
+      - name: Read-only scenario diagnostics
+        run: python -m scripts.ief6_competency --strict
+      - name: Offline IEF6 import-closure discovery
+        run: python -m scripts.inspect_ontology_modules --repo . --select https://w3id.org/effo/ontology/domains/international-economics-finance/international-crises-integration
+      - name: Advisory SHACL review
+        run: |
+          python - <<'PY'
+          from rdflib import Graph
+          from pyshacl import validate
+          data=Graph().parse('tests/fixtures/international-economics-finance/ief6_hypothetical_cases.ttl')
+          shapes=Graph().parse('constraints/domains/international-economics-finance/international-crises-review.ttl')
+          conforms,report,_=validate(data_graph=data,shacl_graph=shapes,advanced=False,allow_warnings=True)
+          print(report)
+          assert conforms, 'Unexpected SHACL errors; warnings alone are advisory'
+          PY
