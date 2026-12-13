@@ -1,0 +1,17 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix g5: <urn:effo:g5:> .
+@prefix ex: <urn:effo:g5:fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:app a e:ModelApplication ; e:usesSpecification ex:model ; e:applicationContext ex:context .
+ex:rule a g5:StructuralRule ; g5:premisePattern ex:p1, ex:p2 ; g5:conclusionPattern ex:c .
+ex:x a g5:Variable . ex:y a g5:Variable . ex:z a g5:Variable .
+ex:p1 g5:subject ex:x ; g5:predicate ex:dependsOn ; g5:object ex:y .
+ex:p2 g5:subject ex:y ; g5:predicate ex:dependsOn ; g5:object ex:z .
+ex:c g5:subject ex:x ; g5:predicate ex:indirectlyDependsOn ; g5:object ex:z .
+ex:use a g5:StructuralApplication ; g5:rule ex:rule ; g5:targetApplication ex:app ;
+  g5:targetContext ex:context ; g5:status "proposed" .
+ex:f1 a g5:ApplicationFact ; g5:factApplication ex:app ; g5:subject ex:clinic ;
+  g5:predicate ex:dependsOn ; g5:object ex:cold_chain .
+ex:f2 a g5:ApplicationFact ; g5:factApplication ex:app ; g5:subject ex:cold_chain ;
+  g5:predicate ex:dependsOn ; g5:object ex:power_grid .
