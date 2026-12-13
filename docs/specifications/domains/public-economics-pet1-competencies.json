@@ -1,0 +1,293 @@
+{
+  "phase": "PET1",
+  "title": "Public economics and taxation foundations: contextual fiscal arrangements",
+  "version": "0.1.0-alpha.1",
+  "status": "local-tests-require-full-github-ci",
+  "base_commit": "105e1da699346febc6d8318475c4fb402098396d",
+  "design_principles": [
+    "An ontology rather than populated knowledge graph: hypothetical cases are fixtures only.",
+    "Legal liabilities, cash payments, statistical classifications and economic incidence are different claims or events.",
+    "No universal government, statutory tax or tax-compliance type is inferred from a source report.",
+    "Existing EFFO agents, institutional rules, measurements, propositions, models, sources and welfare accounts are reused.",
+    "Unseen non-financial collective arrangements must remain representable without new taxonomies.",
+    "Missing data are not negation; SHACL is an optional warning layer.",
+    "No universal fiscal arithmetic, behavioural predictions or social-welfare axioms are introduced."
+  ],
+  "sources": {
+    "OECD2026": {
+      "work": "OECD Revenue Statistics 2026",
+      "location": "Definitions of tax revenue and classification by base, publication released 10 December 2026",
+      "url": "https://www.oecd.org/en/publications/revenue-statistics-2026_a8a96038-en.html",
+      "supports": "Source-specific tax revenue classification, not an unconditional property of every fiscal resource flow."
+    },
+    "GFSM2014": {
+      "work": "IMF Government Finance Statistics Manual 2014",
+      "location": "Chapters 3, 4, 5 and 6: economic flows, classification of revenue and expense; GFS vs OECD social contribution classification",
+      "url": "https://www.imf.org/external/pubs/ft/gfs/manual/2014/gfsfinal.pdf",
+      "supports": "Statistical classification of government fiscal flows and distinction between revenues, expenses and cash payments; historical edition."
+    },
+    "HMRC": {
+      "work": "HM Revenue & Customs, HMRC manuals",
+      "location": "HMRC manuals collection notice: guidance is not definitive and reflects law at publication",
+      "url": "https://www.gov.uk/government/collections/hmrc-manuals",
+      "supports": "Version- and jurisdiction-sensitive descriptions of law and tax administration, not automatically applicable obligations."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction (uploaded EPUB)",
+      "location": "Chapters 4, 5 and 7: knowledge analysis, internalism/externalism, contextualism",
+      "supports": "Attribution and assessed evidence do not entail true content or knowledge."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality (2nd ed., uploaded EPUB)",
+      "location": "Chapters 3, 6, 11 and 13: evidence, theories, causal explanation, truth and models",
+      "supports": "Distinguish inferential model descriptions from observed reality, preserve rival hypotheses."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "PET1-CQ-01",
+      "question": "Does PET1 have a stable ontology identity and version?",
+      "test": "test_pet1_ontology_identity",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-02",
+      "question": "Does PET1 import established EFFO measurement rather than duplicate payment/agent machinery?",
+      "test": "test_pet1_reuses_core",
+      "sources": [
+        "GFSM2014",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-03",
+      "question": "Does PET1 introduce one class, 11 object properties and no datatype properties?",
+      "test": "test_pet1_vocabulary_counts",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-04",
+      "question": "Are property domains, ranges and documentation well specified?",
+      "test": "test_pet1_semantic_contracts",
+      "sources": [
+        "GFSM2014"
+      ]
+    },
+    {
+      "id": "PET1-CQ-05",
+      "question": "Are no rigid cardinality, fixed tax types or universal exclusions introduced?",
+      "test": "test_pet1_no_closed_world_axioms",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-06",
+      "question": "Are hypothetical taxpayers and governments confined to fixtures?",
+      "test": "test_pet1_no_canonical_kg",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-07",
+      "question": "Can an unseen relationship infer its account and source types?",
+      "test": "test_pet1_positive_domain_and_range",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-08",
+      "question": "Does a PET1 account infer InformationContent?",
+      "test": "test_pet1_positive_subclass",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-09",
+      "question": "Can a UK 2026 case be queried without matching the historical or another jurisdiction?",
+      "test": "test_pet1_financial_context_isolation",
+      "sources": [
+        "HMRC",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-10",
+      "question": "Are legal incidence and economic burden recorded as separate propositions?",
+      "test": "test_pet1_legal_economic_incidence_distinct",
+      "sources": [
+        "OECD2026",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-11",
+      "question": "Can transfer and fiscal collection be represented without asserting equivalence?",
+      "test": "test_pet1_transfer_not_tax",
+      "sources": [
+        "GFSM2014"
+      ]
+    },
+    {
+      "id": "PET1-CQ-12",
+      "question": "Does a forecast measurement avoid entailing a payment event?",
+      "test": "test_pet1_measure_not_payment",
+      "sources": [
+        "GFSM2014",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-13",
+      "question": "Does citing a rule avoid establishing its legal applicability or compliance?",
+      "test": "test_pet1_rule_not_legal_fact",
+      "sources": [
+        "HMRC",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-14",
+      "question": "Does having a cited source leave claims unevaluated as world truths?",
+      "test": "test_pet1_source_not_truth",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-15",
+      "question": "Can non-financial water allocation use the same class?",
+      "test": "test_pet1_unseen_domain_same_class",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-16",
+      "question": "Can unfamiliar scenarios remain distinct?",
+      "test": "test_pet1_unseen_context_isolation",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-17",
+      "question": "Can incompatible policy-effect claims coexist without resolution?",
+      "test": "test_pet1_unseen_competing_claims",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-18",
+      "question": "Does an unfamiliar collective remain untyped as government or legal institution?",
+      "test": "test_pet1_unseen_no_government_status",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-19",
+      "question": "Can source and context-qualified fiscal and welfare accounts join?",
+      "test": "test_pet1_query_welfare_join",
+      "sources": [
+        "NAGEL",
+        "GFSM2014"
+      ]
+    },
+    {
+      "id": "PET1-CQ-20",
+      "question": "Does removal of the stated distributional link block the strict cross-domain query?",
+      "test": "test_pet1_query_missing_link_rejected",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-21",
+      "question": "Can fiscal revenue and social transfer accounts coexist without being conflated?",
+      "test": "test_pet1_multiple_accounts_same_context",
+      "sources": [
+        "GFSM2014"
+      ]
+    },
+    {
+      "id": "PET1-CQ-22",
+      "question": "Do SHACL review shapes avoid mandatory fiscal or legal classifications?",
+      "test": "test_pet1_shapes_advisory",
+      "sources": [
+        "HMRC",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-23",
+      "question": "Can example KG fixtures be safely serialised and reloaded?",
+      "test": "test_pet1_roundtrip",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-24",
+      "question": "Are test questions linked to verifiable sources and test names?",
+      "test": "test_pet1_traceability",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET1-CQ-25",
+      "question": "Are OECD, IMF and HMRC conventions attributed and not asserted globally?",
+      "test": "test_pet1_official_scope",
+      "sources": [
+        "OECD2026",
+        "GFSM2014",
+        "HMRC"
+      ]
+    },
+    {
+      "id": "PET1-CQ-26",
+      "question": "Can the full repository import planner resolve PET1 when staged with core?",
+      "test": "test_pet1_full_import_planner_if_available",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "PET1-CQ-27",
+      "question": "Can optional SHACL documentary warnings run without failing open-world data?",
+      "test": "test_pet1_optional_pyshacl",
+      "sources": [
+        "HMRC"
+      ]
+    },
+    {
+      "id": "PET1-CQ-28",
+      "question": "Can OECD and IMF statistical classifications of a reported contribution remain distinct, source-qualified propositions without entailing equivalent legal rules?",
+      "test": "test_pet1_source_framework_classifications_distinct",
+      "sources": [
+        "OECD2026",
+        "GFSM2014",
+        "NAGEL"
+      ]
+    }
+  ],
+  "files": {
+    "ontology": "ontology/domains/public-economics/public-finance-arrangements.ttl",
+    "review": "constraints/domains/public-economics/public-finance-review.ttl",
+    "financial_fixture": "tests/fixtures/domains/public-economics/pet1_public_finance.ttl",
+    "unseen_fixture": "tests/fixtures/domains/public-economics/pet1_unseen.ttl",
+    "tests": "tests/test_public_economics_pet1.py"
+  },
+  "reference_scope_note": "Only the uploaded Nagel and Godfrey-Smith philosophical books and pre-existing financial texts were accessible in this conversation. New specialist public-finance textbooks requested for PET were not uploaded or accessible as of PET1; do not misattribute PET1 to those books. Official OECD, IMF and HMRC references were inspected separately."
+}

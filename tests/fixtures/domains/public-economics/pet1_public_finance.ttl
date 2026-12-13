@@ -1,0 +1,59 @@
+# Entirely synthetic public-finance KG test data, never part of canonical ontology.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:pet1:finance:> .
+
+f:tax_uk_2026 a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:jurisdiction_unit ; e:publicFinanceCounterparty f:actor_one ;
+ e:publicFinanceRule f:tax_rule_account ; e:publicFinanceActivityAccount f:contribution_plan ;
+ e:publicFinanceMeasurement f:forecast_flow ; e:publicFinanceDistributionAccount f:incidence_model_account ;
+ e:publicFinanceProposition f:legal_liability_claim, f:economic_burden_claim ;
+ e:publicFinanceContext f:uk_2026 ; e:publicFinanceSource f:source_a ;
+ e:publicFinanceModel f:model_a ; e:publicFinanceEvidenceAssessment f:assessment_a .
+f:tax_uk_2024 a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:jurisdiction_unit ; e:publicFinanceRule f:old_rule ;
+ e:publicFinanceProposition f:old_legal_claim ;
+ e:publicFinanceContext f:uk_2024 ; e:publicFinanceSource f:source_old .
+f:transfer_uk_2026 a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:jurisdiction_unit ; e:publicFinanceCounterparty f:beneficiary ;
+ e:publicFinanceActivityAccount f:benefit_plan ; e:publicFinanceMeasurement f:transfer_forecast ;
+ e:publicFinanceContext f:uk_2026 ; e:publicFinanceSource f:source_b ;
+ e:publicFinanceProposition f:welfare_benefit_claim .
+f:tax_eu_2026 a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:another_unit ; e:publicFinanceContext f:eu_2026 ;
+ e:publicFinanceSource f:source_eu .
+f:forecast_flow a e:FlowMeasurement .
+f:transfer_forecast a e:FlowMeasurement .
+f:tax_rule_account a e:InstitutionalRule .
+f:contribution_plan a e:ActivityPlan .
+f:benefit_plan a e:ActivityPlan .
+f:incidence_model_account a e:WelfareEvaluationSpecification .
+f:legal_liability_claim a e:Proposition .
+f:economic_burden_claim a e:Proposition .
+f:welfare_benefit_claim a e:Proposition .
+f:old_legal_claim a e:Proposition .
+f:source_a a e:SourceVersion .
+f:source_old a e:SourceVersion .
+f:source_b a e:SourceVersion .
+f:source_eu a e:SourceVersion .
+f:assessment_a a e:EvidenceAssessment .
+f:uk_2026 a e:Context .
+f:uk_2024 a e:Context .
+f:eu_2026 a e:Context .
+
+# The same fictional contribution may have distinct source-framework classifications.
+# Source-bound propositions are not owl:sameAs and do not entail statutory liability.
+f:oecd_classification_case a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:jurisdiction_unit ;
+ e:publicFinanceContext f:comparison_2026 ;
+ e:publicFinanceSource f:oecd_edition ;
+ e:publicFinanceProposition f:oecd_classification_claim .
+f:imf_classification_case a e:PublicFinanceArrangementSpecification ;
+ e:publicFinanceSubject f:jurisdiction_unit ;
+ e:publicFinanceContext f:comparison_2026 ;
+ e:publicFinanceSource f:imf_gfs_edition ;
+ e:publicFinanceProposition f:imf_classification_claim .
+f:oecd_edition a e:SourceVersion .
+f:imf_gfs_edition a e:SourceVersion .
+f:oecd_classification_claim a e:Proposition .
+f:imf_classification_claim a e:Proposition .
+f:comparison_2026 a e:Context .
