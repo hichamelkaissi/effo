@@ -1,0 +1,63 @@
+# EFFO FIR1: contextual institutional functions, independently of an actual licence or action.
+# Canonical TBox only; fictional KG cases are confined to tests/fixtures.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/banking-intermediation> ,
+                <https://w3id.org/effo/ontology/domains/banking-institutional-oversight> ;
+    rdfs:label "EFFO contextual institutional functions"@en ;
+    rdfs:comment "A reusable, minimally committed description of possible, claimed, planned, modelled, or documented institutional functions. Existing Organisation, economic roles, financial positions, InstitutionalRule, InstitutionalOversightSpecification, provenance and scientific assessment remain authoritative. No bank classification, actual activity, licence, regulatory power, legal obligation, applicability, compliance, causation, or factual claim follows from an attributed function. Neither a jurisdiction-specific regulatory taxonomy nor populated institutional knowledge graph is imported."@en .
+
+e:InstitutionalFunctionSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Institutional function specification"@en ;
+    rdfs:comment "Source-, context- and model-qualified description of what an actual, proposed, fictional, collective or model-represented institution may do. The description is not an actual action, licence, economic agent or determined legal status. It supports unfamiliar non-financial functions without an exhaustive function taxonomy."@en .
+
+e:functionSubject a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described institutional subject"@en ;
+    rdfs:comment "Organisation, represented actor, arrangement or unfamiliar institution considered. No classification as bank, licensed firm or actual EconomicAgent follows."@en .
+
+e:functionRoleAssignment a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:RoleAssignment ;
+    rdfs:label "Associated role assignment"@en ;
+    rdfs:comment "Separately qualified attribution of a role; role validity, bearer and real-world recognition are not inferred."@en .
+
+e:functionArrangement a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Related economic or institutional arrangement"@en ;
+    rdfs:comment "Optional intermediation, service, governance or other description; no transaction, performance or funding flow follows."@en .
+
+e:functionPlan a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:ActivityPlan ;
+    rdfs:label "Associated proposed activity plan"@en ;
+    rdfs:comment "Intended or hypothetical actions are not realised activity, payment or completed intermediation."@en .
+
+e:functionProposition a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Institutional function proposition"@en ;
+    rdfs:comment "Attributed function or effect claim; the link does not assert the proposition as a true or legally authoritative fact."@en .
+
+e:functionContext a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:Context ;
+    rdfs:label "Institutional function context"@en ;
+    rdfs:comment "Optional temporal, economic, jurisdictional, model or other context, without a mandatory single jurisdiction."@en .
+
+e:functionSource a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Institutional function source version"@en ;
+    rdfs:comment "Versioned source of this attributed description; its presence does not certify the description."@en .
+
+e:functionModel a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Institutional function model"@en ;
+    rdfs:comment "Optional model in which the function is posited; no model validity or applicability is inferred."@en .
+
+e:functionAssessment a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalFunctionSpecification ; rdfs:range e:EvidenceAssessment ;
+    rdfs:label "Evidence assessment of institutional function"@en ;
+    rdfs:comment "Explicitly recorded supporting, challenging or indeterminate appraisal; not an entailment of truth or knowledge."@en .

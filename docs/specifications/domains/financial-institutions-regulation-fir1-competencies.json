@@ -1,0 +1,418 @@
+{
+  "phase": "FIR1",
+  "title": "Financial institutions and regulatory foundations — attributed functions and contextual oversight",
+  "version": "0.1.0-alpha.1",
+  "status": "local-validation-pending-full-ci",
+  "design_principles": [
+    "TBox and test knowledge graphs are separate; no real institutional instance data in ontology modules.",
+    "Descriptions of functions and oversight are not actual institutional actions or legal permissions.",
+    "Applicability propositions and separately warranted InstitutionalApplicability relation occurrences must not be conflated.",
+    "Legal and regulatory scopes, versions, jurisdictions and dates are explicit where known; absence is not negation.",
+    "No financial-only closure: unfamiliar institutions and non-financial governance are valid applications.",
+    "No automatic compliance, licence, solvency, actual activity, causal impact or source-truth inference.",
+    "SHACL review is optional and documentary; accepted full-repository OWL/SHACL must be verified in GitHub."
+  ],
+  "sources": {
+    "ARMOUR2016": {
+      "work": "John Armour, Dan Awrey, Paul Davies, Luca Enriques, Jeffrey N. Gordon, Colin Mayer and Jennifer Payne, Principles of Financial Regulation (2016)",
+      "location": "Chapter 2: The Financial System, sections 2.2-2.5; Chapter 3: The Goals and Strategies of Financial Regulation, sections 3.3-3.5; Chapter 4: The Limits of Financial Regulation, sections 4.2-4.6",
+      "supports": "Institutional functions are varied; regulatory aims, strategies and limits depend on the institutional and economic setting."
+    },
+    "MISHKIN2018": {
+      "work": "Frederic S. Mishkin, The Economics of Money, Banking, and Financial Markets, 12th edition (uploaded 2018 file)",
+      "location": "Chapters 2, 8, 9, 10 and 11, particularly financial intermediaries, bank management, financial regulation and the shadow banking system",
+      "supports": "Economic roles and functions of intermediaries, information problems and distinguishable prudential and institutional frameworks."
+    },
+    "FREIXAS2023": {
+      "work": "Xavier Freixas and Jean-Charles Rochet, Microeconomics of Banking, third edition (2023)",
+      "location": "Chapter 1 section 1.1; Chapters 2, 6, 7, 8 and 9",
+      "supports": "Functional and model-specific views of banks, intermediation, liquidity, informational frictions, micro- and macroprudential policy."
+    },
+    "SAUNDERS2020": {
+      "work": "Anthony Saunders, Marcia Millon Cornett and Otgo Erhemjamts, Financial Institutions Management: A Risk Management Approach (uploaded 2020 edition)",
+      "location": "Chapters on finance companies, insurance companies and capital adequacy (notably Chapters 3, 6 and 21)",
+      "supports": "Institutional diversity, activity and risk differences, and differing capital and operational settings."
+    },
+    "MOLONEY2023": {
+      "work": "Niamh Moloney, EU Securities and Financial Markets Regulation (2023)",
+      "location": "Part I, The Institutional Setting, sections I.1-I.6; sections on trading venue scope, authorisation and supervision (Chapter V); rating agencies (Chapter VII)",
+      "supports": "Regulatory perimeter, authorisation, institutional design, supervision, change and jurisdiction-relative applicability; EU claims must not be generalised globally."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction (user-provided epistemological reference)",
+      "location": "Chapters 4-7: knowledge analysis, internalism/externalism, testimony and contextualism",
+      "supports": "Source attribution, testimony, justification and epistemic status cannot simply be identified with facts."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science, second edition (user-provided epistemological reference)",
+      "location": "Chapters 3, 6, 9, 11 and 13: evidence, theory frameworks, observation, explanation, models",
+      "supports": "Model-dependent scientific inference and rival explanations require explicit empirical assessment; do not equate explanatory representation with observed reality."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "FIR1-CQ-01",
+      "question": "Can one identify the ontology module and its version without importing a populated KG?",
+      "test": "test_fir1_ontology_identity",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-02",
+      "question": "Does the institutional function module import the previously accepted banking intermediation and oversight modules?",
+      "test": "test_fir1_reuses_existing_imports",
+      "sources": [
+        "MISHKIN2018",
+        "FREIXAS2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-03",
+      "question": "Is a function description information rather than an actual institution or event?",
+      "test": "test_fir1_one_minimal_class",
+      "sources": [
+        "ARMOUR2016",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-04",
+      "question": "Does FIR1 add only a general function-description class rather than a fixed taxonomy of institution types?",
+      "test": "test_fir1_one_minimal_class",
+      "sources": [
+        "ARMOUR2016",
+        "SAUNDERS2020"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-05",
+      "question": "Are all new function relationships explicit and type-qualified?",
+      "test": "test_fir1_exactly_nine_properties",
+      "sources": [
+        "MISHKIN2018"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-06",
+      "question": "Can the described function refer to an unfamiliar actor without classifying it as a licensed bank?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-07",
+      "question": "Can function descriptions link to an independently qualified role attribution?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-08",
+      "question": "Can a function refer to an existing intermediation or other institution arrangement?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "FREIXAS2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-09",
+      "question": "Can an institution have only a proposed plan without an observed action?",
+      "test": "test_fir1_multiple_function_claims_can_coexist",
+      "sources": [
+        "FREIXAS2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-10",
+      "question": "Can a function statement retain a distinct source version?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "NAGEL",
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-11",
+      "question": "Can a description remain explicitly model dependent?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "FREIXAS2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-12",
+      "question": "Can an institutional function receive an independent evidence assessment?",
+      "test": "test_fir1_properties_have_safe_domains_and_ranges",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-13",
+      "question": "Does the canonical TBox avoid real or fictional institutions as named individuals?",
+      "test": "test_fir1_has_no_canonical_kg",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-14",
+      "question": "Does the TBox avoid universal cardinality and closed-world assumptions?",
+      "test": "test_fir1_no_closed_world_or_rigid_cardinality",
+      "sources": [
+        "ARMOUR2016",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-15",
+      "question": "Can the same financial institution have function and oversight accounts linked by its identifier?",
+      "test": "test_fir1_financial_shared_institution_has_function_and_oversight",
+      "sources": [
+        "ARMOUR2016",
+        "MISHKIN2018"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-16",
+      "question": "Can two function descriptions belong to different institutions with different oversight?",
+      "test": "test_fir1_financial_shared_institution_has_function_and_oversight",
+      "sources": [
+        "SAUNDERS2020",
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-17",
+      "question": "Can multiple oversight accounts refer to an institution without implying unique applicable regulation?",
+      "test": "test_fir1_financial_shared_institution_has_function_and_oversight",
+      "sources": [
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-18",
+      "question": "Does a context-specific query exclude a rule described for another period?",
+      "test": "test_fir1_regulatory_scopes_are_separate",
+      "sources": [
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-19",
+      "question": "Can old and new versions of a regulation remain independently represented?",
+      "test": "test_fir1_oversight_revisions_remain_distinct",
+      "sources": [
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-20",
+      "question": "Can documentary source versions for successive oversight reports remain distinct?",
+      "test": "test_fir1_oversight_revisions_remain_distinct",
+      "sources": [
+        "MOLONEY2023",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-21",
+      "question": "Can a contested applicability claim be modelled as a proposition rather than a legally established applicability fact?",
+      "test": "test_fir1_unverified_rule_applicability_is_a_proposition",
+      "sources": [
+        "ARMOUR2016",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-22",
+      "question": "Does merely mentioning an institution avoid entailing a banking licence?",
+      "test": "test_fir1_no_automatic_licence_or_compliance",
+      "sources": [
+        "ARMOUR2016",
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-23",
+      "question": "Does an attributed rule or oversight description avoid entailing compliance?",
+      "test": "test_fir1_no_automatic_licence_or_compliance",
+      "sources": [
+        "ARMOUR2016",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-24",
+      "question": "Does a function description avoid entailing a transaction, payment or actual activity?",
+      "test": "test_fir1_no_automatic_licence_or_compliance",
+      "sources": [
+        "MISHKIN2018",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-25",
+      "question": "Can a novel, previously untyped description be inferred as an institutional function record from a typed relation domain?",
+      "test": "test_fir1_positive_domain_inference",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-26",
+      "question": "Can a previously untyped source be inferred to be a SourceVersion from an explicit range axiom?",
+      "test": "test_fir1_positive_domain_inference",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-27",
+      "question": "Can OWL subclasses support bounded positive classification without importing populated instances?",
+      "test": "test_fir1_positive_class_inference",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-28",
+      "question": "Can unfamiliar orbital resource-allocation institutions be described without new canonical terms?",
+      "test": "test_fir1_unseen_domain_uses_same_class",
+      "sources": [
+        "ARMOUR2016",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-29",
+      "question": "Can an unfamiliar resource-management arrangement be linked through existing intermediation semantics?",
+      "test": "test_fir1_unseen_domain_uses_same_class",
+      "sources": [
+        "FREIXAS2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-30",
+      "question": "Can alternative governance rules remain explicitly distinct in a novel domain?",
+      "test": "test_fir1_unseen_competing_rule_versions",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-31",
+      "question": "Does an unfamiliar context-qualified join reject an alternative scenario?",
+      "test": "test_fir1_unseen_context_join_excludes_alternative",
+      "sources": [
+        "MOLONEY2023",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-32",
+      "question": "Does novel resource-management oversight avoid generating a legal status or economic agent from a report?",
+      "test": "test_fir1_no_automatic_legal_status_in_unseen",
+      "sources": [
+        "NAGEL",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-33",
+      "question": "Can planned and disputed institutional functions coexist with observed economic descriptions?",
+      "test": "test_fir1_multiple_function_claims_can_coexist",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-34",
+      "question": "Can economic intermediation and legal oversight remain different information objects?",
+      "test": "test_fir1_legal_and_economic_records_are_distinct",
+      "sources": [
+        "FREIXAS2023",
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-35",
+      "question": "Does source credibility remain separate from factual truth and regulatory legal standing?",
+      "test": "test_fir1_sources_are_independent_of_truth",
+      "sources": [
+        "NAGEL",
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-36",
+      "question": "Are documentary SHACL findings advisory rather than normative compliance judgements?",
+      "test": "test_fir1_review_constraints_are_advisory",
+      "sources": [
+        "ARMOUR2016",
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-37",
+      "question": "Are competency sources traceable and tests referenced by real functions?",
+      "test": "test_fir1_competency_register_traceability",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-38",
+      "question": "Do reference records identify specific book sections rather than asserting unsupported coverage?",
+      "test": "test_fir1_registered_sources_are_specific",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-39",
+      "question": "Can fictional KG test data be serialised and reloaded independently of the ontology?",
+      "test": "test_fir1_fixture_roundtrip",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-40",
+      "question": "Does the canonical import planner resolve the new ontology with established EFFO modules?",
+      "test": "test_fir1_full_repository_import_planner_if_available",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-41",
+      "question": "Can optional SHACL review run without making missing evidence an automatic legal failure?",
+      "test": "test_fir1_pyshacl_advisory_validation_if_available",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR1-CQ-42",
+      "question": "Can explicitly adopted premises produce a scoped model result while missing premises or mismatched contexts block it?",
+      "test": "test_fir1_scoped_deduction_not_world_fact_if_available",
+      "sources": [
+        "GODFREYSMITH",
+        "NAGEL"
+      ]
+    }
+  ],
+  "files": {
+    "ontology": "ontology/domains/financial-institutions-regulation/institutional-functions.ttl",
+    "review": "constraints/domains/financial-institutions-regulation/institutional-functions-review.ttl",
+    "financial_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir1_financial.ttl",
+    "unseen_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir1_unseen.ttl",
+    "tests": "tests/test_financial_institutions_regulation_fir1.py"
+  }
+}
