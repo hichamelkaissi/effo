@@ -1,0 +1,117 @@
+name: G2 external-research generalisation pilot
+on:
+  push:
+    paths:
+      - 'scripts/g2_external_generalisation.py'
+      - 'scripts/plan_g2_competencies.py'
+      - 'scripts/scoped_conditional_reasoning.py'
+      - 'ontology/**'
+      - 'tests/test_g2_external_generalisation.py'
+      - 'tests/test_derivatives_reference_grounded_enhancements.py'
+      - 'tests/test_g1_scoped_reasoning.py'
+      - 'tests/test_evaluation_baseline.py'
+      - 'tests/fixtures/evaluation/g2_*.ttl'
+      - 'docs/specifications/evaluation/g2-*.json'
+      - 'docs/specifications/evaluation/g2-*.md'
+      - 'tools/owl-validation/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/g2-generalisation-acceptance.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  g2-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
+      - name: Install pinned RDF, SHACL and test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Enforce version-frozen ontology and G1 reasoner
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The pilot scores a frozen G1 ontology; intentional later TBox changes
+          # require a new declared benchmark version instead of silent rescore.
+          git cat-file -e d4f632bb3968e1500a93569c8da8bbb5dade8324^{commit}
+          if ! git diff --quiet d4f632bb3968e1500a93569c8da8bbb5dade8324 HEAD -- ontology/; then
+            echo 'G2 benchmark TBox differs from its declared frozen baseline' >&2
+            exit 1
+          fi
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.g2_external_generalisation import load_registry, validate_registry, verify_frozen_engine
+          reg=load_registry();validate_registry(reg)
+          verify_frozen_engine(Path('.'),reg)
+          print('PASS: G2 frozen baseline and declaration')
+          PY
+      - name: Execute G0-G2 regressions with no skips, failures or expected failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          python -m pytest -q tests/test_evaluation_baseline.py tests/test_g1_scoped_reasoning.py tests/test_g2_external_generalisation.py \
+            tests/test_derivatives_reference_grounded_enhancements.py \
+            --strict-markers -o xfail_strict=true --junitxml=validation-results/g2-regression.xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases=ET.parse('validation-results/g2-regression.xml').getroot().findall('.//testcase')
+          assert cases, 'No G2 regression cases collected'
+          for case in cases:
+              assert not any(case.find(k) is not None for k in ('skipped','failure','error')),case.attrib
+          print(f'PASS: {len(cases)} G0-G2 regression cases without skipped/failed/error')
+          PY
+      - name: Run auditable G2 pilot with complete EFFO vocabulary contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.g2_external_generalisation --root . --strict --full-tbox \
+            --output validation-results/g2-external-pilot.json
+          python - <<'PY'
+          import json
+          r=json.load(open('validation-results/g2-external-pilot.json'))
+          assert r['status']=='pilot_passed' and r['case_count']==10
+          assert r['forbidden_entailment_count']==0 and r['new_ontology_terms']==0
+          assert len(r['ontology_vocabulary_validation']['required_modules_verified']) == 6
+          assert r['independent_semantic_fidelity']=='unassessed'
+          assert r['unseen_paper_generalisation']=='unassessed'
+          print('PASS: G2 authored research pilot (NOT a blinded independent benchmark)')
+          PY
+      - name: Construct selected complete offline cross-domain import closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.plan_g2_competencies --output "$RUNNER_TEMP/g2-owl-cases" | tee validation-results/g2-plan.txt
+      - name: Independent HermiT OWL 2 DL, coherence and entailment boundaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec \
+            -Dexec.executable=java -Dexec.classpathScope=runtime \
+            "-Dexec.args=-classpath %classpath org.effo.validation.ModularCompetencyChecks $GITHUB_WORKSPACE $RUNNER_TEMP/g2-owl-cases" \
+            2>&1 | tee validation-results/g2-hermit.txt
+          grep -q 'PASS: 1 independent modular competency selections' validation-results/g2-hermit.txt
+      - name: Upload G2 acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: g2-generalisation-pilot-evidence
+          path: validation-results/
+          if-no-files-found: warn
