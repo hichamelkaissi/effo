@@ -1,0 +1,19 @@
+# MM6 optional warning-only review queries. Never imported as ontology axioms.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix m: <urn:effo:mm6:review:> .
+
+m:executionWithoutSource a sh:NodeShape ; sh:targetClass e:ExecutionEvaluationRecord ;
+ sh:severity sh:Warning ; sh:message "Consider source provenance for route comparisons; no universal source requirement."@en ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Route comparison has no attributed source."@en ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/executionSource> ?source . } }" ] .
+
+m:mechanismWithoutContext a sh:NodeShape ; sh:targetClass e:MarketMechanismSpecification ;
+ sh:severity sh:Warning ; sh:message "Consider market/context qualification for cross-venue comparisons."@en ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "A venue description has no specified market."@en ;
+ sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/mechanismVenue> ?venue . FILTER NOT EXISTS { $this <https://w3id.org/effo/mechanismMarket> ?market . } }" ] .
+
+m:interestWithoutMechanism a sh:NodeShape ; sh:targetClass e:TradingInterestRecord ;
+ sh:severity sh:Warning ; sh:message "Consider disclosing which trading arrangement is assumed for routed interests."@en ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Trading interest is not linked to a mechanism description."@en ;
+ sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/interestTradingAccount> ?account . FILTER NOT EXISTS { $this <https://w3id.org/effo/interestMechanism> ?mechanism . } }" ] .

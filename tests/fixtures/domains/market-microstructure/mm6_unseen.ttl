@@ -1,0 +1,56 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:mm6:unseen:> .
+# Invented ecosystem adaptation exchange of seasonal research sampling allocations.
+u:market a e:Market .
+u:wetlandSlot a e:Entity .
+u:siteA a e:Entity .
+u:siteB a e:Entity .
+u:modelA a e:ModelSpecification .
+u:modelB a e:ModelSpecification .
+u:contextA a e:Context .
+u:contextB a e:Context .
+u:crossContext a e:Context .
+u:sourceA a e:SourceVersion .
+u:sourceB a e:SourceVersion .
+u:assessmentA a e:EvidenceAssessment .
+u:assessmentB a e:EvidenceAssessment .
+u:proposedPlan a e:ActivityPlan .
+u:alternatePlan a e:ActivityPlan .
+u:mechanismA a e:MarketMechanismSpecification ; e:mechanismMarket u:market ;
+ e:mechanismVenue u:siteA ; e:mechanismModel u:modelA ;
+ e:mechanismSource u:sourceA ; e:mechanismContext u:contextA .
+u:mechanismB a e:MarketMechanismSpecification ; e:mechanismMarket u:market ;
+ e:mechanismVenue u:siteB ; e:mechanismModel u:modelB ;
+ e:mechanismSource u:sourceB ; e:mechanismContext u:contextB .
+u:tradeA a e:MarketTradingSpecification ; e:tradingMarket u:market ;
+ e:tradingSubject u:wetlandSlot ; e:tradingPlan u:proposedPlan .
+u:tradeB a e:MarketTradingSpecification ; e:tradingMarket u:market ;
+ e:tradingSubject u:wetlandSlot ; e:tradingPlan u:alternatePlan .
+u:interestA a e:TradingInterestRecord ; e:interestTradingAccount u:tradeA ;
+ e:interestMechanism u:mechanismA ; e:interestSource u:sourceA .
+u:interestB a e:TradingInterestRecord ; e:interestTradingAccount u:tradeB ;
+ e:interestMechanism u:mechanismB ; e:interestSource u:sourceB .
+u:viewA a e:MarketInterestView ; e:viewMechanism u:mechanismA ;
+ e:viewInterest u:interestA ; e:viewSource u:sourceA .
+u:viewB a e:MarketInterestView ; e:viewMechanism u:mechanismB ;
+ e:viewInterest u:interestB ; e:viewSource u:sourceB .
+u:strategy a e:GameStrategySpecification ; e:gtStrategyModel u:modelA .
+u:routeA a e:ExecutionEvaluationRecord ; e:executionInterest u:interestA ;
+ e:executionModel u:modelA ; e:executionContext u:contextA ;
+ e:executionSource u:sourceA ; e:executionAssessment u:assessmentA .
+u:routeB a e:ExecutionEvaluationRecord ; e:executionInterest u:interestB ;
+ e:executionModel u:modelB ; e:executionContext u:contextB ;
+ e:executionSource u:sourceB ; e:executionAssessment u:assessmentB .
+u:liquidityA a e:MarketLiquidityEvaluation ; e:liquidityMarket u:market ;
+ e:liquidityTarget u:wetlandSlot ; e:liquidityModel u:modelA .
+u:priceClaim a e:PricingMechanismRecord ; e:pricingMarket u:market ;
+ e:pricingSubject u:wetlandSlot ; e:mechanismSpecification u:modelA .
+u:premise1 a e:Proposition .
+u:premise2 a e:Proposition .
+u:conclusion a e:Proposition .
+u:rule a e:ScopedInferenceRule ; e:ruleSpecification u:modelA ;
+ e:ruleContext u:crossContext ; e:rulePremise u:premise1, u:premise2 ;
+ e:ruleConclusion u:conclusion .
+u:application a e:ModelApplication ; e:usesSpecification u:modelA ;
+ e:applicationContext u:crossContext ; e:applicationPremise u:premise1, u:premise2 ;
+ e:applicationRule u:rule .
