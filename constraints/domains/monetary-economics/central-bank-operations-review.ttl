@@ -1,0 +1,27 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec3-source-review> a sh:NodeShape ;
+ sh:targetClass e:CentralBankOperationAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory incompleteness flag; not legal breach, economic falsity, or proof of policy outcome."@en ;
+ sh:sparql [ sh:message "Consider a versioned operational source (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/centralOperationSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec3-context-review> a sh:NodeShape ;
+ sh:targetClass e:CentralBankOperationAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory incompleteness flag; not legal breach, economic falsity, or proof of policy outcome."@en ;
+ sh:sparql [ sh:message "Consider an explicit jurisdiction or operating context (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/centralOperationContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec3-account-review> a sh:NodeShape ;
+ sh:targetClass e:CentralBankOperationAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory incompleteness flag; not legal breach, economic falsity, or proof of policy outcome."@en ;
+ sh:sparql [ sh:message "Consider linking a monetary accounting description (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/centralOperationMoneyAccount> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec3-evidence-review> a sh:NodeShape ;
+ sh:targetClass e:CentralBankOperationAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory incompleteness flag; not legal breach, economic falsity, or proof of policy outcome."@en ;
+ sh:sparql [ sh:message "Consider independent support for asserted operational consequences (advisory)." ;
+ sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/centralOperationEvidenceAssessment> ?value } }" ] .
