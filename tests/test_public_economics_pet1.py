@@ -101,6 +101,11 @@ def welfare_join(g, subject, context):
     return set(g.query(query, initBindings={'who': subject, 'ctx': context}))
 
 
+def test_pet1_ontology_identity(schema):
+    assert list(schema.subjects(RDF.type, OWL.Ontology)) == [IRI]
+    assert (IRI, OWL.versionIRI, URIRef(str(IRI) + '/0.1.0-alpha.1')) in schema
+
+
 def test_pet1_reuses_core(schema):
     assert set(schema.objects(IRI, OWL.imports)) == {
         URIRef('https://w3id.org/effo/ontology/core/measurement')}

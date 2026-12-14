@@ -87,6 +87,11 @@ def count_matches(graph, query):
     return len(list(graph.query(query)))
 
 
+def test_fir1_ontology_identity(schema):
+    assert list(schema.subjects(RDF.type, OWL.Ontology)) == [IRI]
+    assert (IRI, OWL.versionIRI, URIRef(str(IRI) + '/0.1.0-alpha.1')) in schema
+
+
 def test_fir1_reuses_existing_imports(schema):
     assert {str(o) for o in schema.objects(IRI, OWL.imports)} == IMPORTS
 

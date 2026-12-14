@@ -85,26 +85,3 @@ def test_schema_does_not_assert_application_individuals(topic, filename):
     if topic == "relations":
         assert not any(g.triples((None, RDF.type, E.SourceVersion)))
         assert not any(g.triples((None, RDF.type, E.ScientificResult)))
-
-
-# These equivalent identity/version checks previously lived in individual
-# FIR/PET development-phase files. Each row still evaluates its own *real*
-# ontology source, so a stage-specific regression cannot hide in another row.
-SPECIALIST_IDENTITY_CASES = (
-    ("institutional-functions", "financial-institutions-regulation/institutional-functions", "test_financial_institutions_regulation_fir1.py::test_fir1_ontology_identity"),
-    ("supervisory-review", "financial-institutions-regulation/supervisory-review", "test_financial_institutions_regulation_fir4.py::test_fir4_ontology_identity"),
-    ("prudential-assessment", "financial-institutions-regulation/prudential-assessment", "test_financial_institutions_regulation_fir5.py::test_fir5_identity"),
-    ("institutional-information-exchange", "financial-institutions-regulation/institutional-information-exchange", "test_financial_institutions_regulation_fir6.py::test_fir6_identity"),
-    ("public-finance", "public-economics/public-finance-arrangements", "test_public_economics_pet1.py::test_pet1_ontology_identity"),
-    ("collective-provision", "public-economics/collective-provision-assessments", "test_public_economics_pet2.py::test_pet2_identity"),
-    ("tax-incidence", "public-economics/tax-incidence-assessments", "test_public_economics_pet3.py::test_pet3_identity"),
-    ("expenditure-distribution", "public-economics/expenditure-distribution-assessments", "test_public_economics_pet4.py::test_pet4_identity"),
-)
-
-
-@pytest.mark.parametrize("case,relative,legacy_test", SPECIALIST_IDENTITY_CASES, ids=[row[0] for row in SPECIALIST_IDENTITY_CASES])
-def test_specialist_module_identity_and_exact_version(case, relative, legacy_test):
-    g = Graph().parse(ROOT / "ontology/domains" / (relative + ".ttl"), format="turtle")
-    iri = URIRef("https://w3id.org/effo/ontology/domains/" + relative)
-    assert set(g.subjects(RDF.type, OWL.Ontology)) == {iri}, (case, legacy_test)
-    assert (iri, OWL.versionIRI, URIRef(str(iri) + "/0.1.0-alpha.1")) in g, (case, legacy_test)

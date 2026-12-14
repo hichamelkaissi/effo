@@ -37,6 +37,9 @@ def closure(schema,data):
    for x in list(g.subjects(RDF.type,sub)):g.add((x,RDF.type,sup))
   if len(g)==before:break
  return g
+def test_fir5_identity(schema):
+ assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
+ assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
 def test_fir5_imports(schema):
  assert {str(x) for x in schema.objects(IRI,OWL.imports)}=={'https://w3id.org/effo/ontology/domains/financial-institutions-regulation/supervisory-review','https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment'}
 def test_fir5_vocabulary(schema):

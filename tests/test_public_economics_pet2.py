@@ -78,6 +78,10 @@ SELECT DISTINCT ?assessment ?finance ?welfare ?option WHERE {
 def matches(graph, subject, context):
     return {tuple(r) for r in graph.query(QUERY,initBindings={'subject':subject,'context':context})}
 
+def test_pet2_identity(schema):
+    assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
+    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
+
 def test_pet2_imports(schema):
     assert set(schema.objects(IRI,OWL.imports))=={
         URIRef('https://w3id.org/effo/ontology/domains/public-economics/public-finance-arrangements'),

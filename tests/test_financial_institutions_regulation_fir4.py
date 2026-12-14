@@ -40,6 +40,10 @@ def closure(schema,data):
   if len(out)==before:break
  return out
 
+def test_fir4_ontology_identity(schema):
+ assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
+ assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
+
 def test_fir4_imports(schema):
  assert {str(x) for x in schema.objects(IRI,OWL.imports)}=={
  'https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment',

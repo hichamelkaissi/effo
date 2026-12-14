@@ -73,6 +73,10 @@ SELECT DISTINCT ?ass ?fiscal ?provision ?incidence ?party WHERE {
 }"""
 def linked(g,context):return {tuple(x) for x in g.query(QUERY,initBindings={'context':context})}
 
+def test_pet4_identity(schema):
+ assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
+ assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
+
 def test_pet4_imports_pet3(schema):
  assert set(schema.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/public-economics/tax-incidence-assessments')}
 
