@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-structural-change> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-structural-change/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-technology>, <https://w3id.org/effo/ontology/domains/labour-economics-mobility>, <https://w3id.org/effo/ontology/domains/labour-economics-inequality> ;
+  rdfs:label "EFFO LE4 labour structural transformation"@en ;
+  rdfs:comment "Tracks sectoral shifts, changing task composition, institutional adaptation and distributional impacts as candidate mechanisms and observations."@en .
+
+e:LabourStructuralTransformationDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Structural Transformation Description"@en ; rdfs:comment "Scoped account of changes in sectoral, occupational, task or production composition across time."@en .
+e:LabourStructuralChangeObservation a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Structural Change Observation"@en ; rdfs:comment "Measurement of labour composition or transition in a named population and period."@en .
+e:LabourReallocationMechanismSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Labour Reallocation Mechanism Specification"@en ; rdfs:comment "Conditional model of workers, jobs, capabilities or tasks being reallocated across economic uses."@en .
+e:LabourTransitionAdjustmentAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Transition Adjustment Assessment"@en ; rdfs:comment "Assessment of transition costs, adjustment frictions, distributional incidence or policy responses."@en .
+e:LabourStructuralPolicyScenario a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Structural Policy Scenario"@en ; rdfs:comment "Counterfactual or proposed policy scenario concerning changes in employment structure."@en .
+e:LabourCrossDomainMechanismBridge a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Cross Domain Mechanism Bridge"@en ; rdfs:comment "Explicit mapping from a labour mechanism to a mechanism represented in another EFFO domain; mapping is not equivalence."@en .
+
+e:labourTransformationClaim a owl:ObjectProperty ; rdfs:domain e:LabourStructuralTransformationDescription ; rdfs:range e:Proposition ;
+  rdfs:label "labourTransformationClaim"@en ; rdfs:comment "Claim about scope and nature of a structural transformation."@en .
+e:labourStructuralObservationClaim a owl:ObjectProperty ; rdfs:domain e:LabourStructuralChangeObservation ; rdfs:range e:Proposition ;
+  rdfs:label "labourStructuralObservationClaim"@en ; rdfs:comment "Observed or estimated transformation with definition, method and sampling context."@en .
+e:labourReallocationModel a owl:ObjectProperty ; rdfs:domain e:LabourReallocationMechanismSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "labourReallocationModel"@en ; rdfs:comment "Theory in which task, sector or occupational reallocation is proposed."@en .
+e:labourReallocationClaim a owl:ObjectProperty ; rdfs:domain e:LabourReallocationMechanismSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "labourReallocationClaim"@en ; rdfs:comment "Model-conditional prediction or mechanism description."@en .
+e:labourTransitionCostClaim a owl:ObjectProperty ; rdfs:domain e:LabourTransitionAdjustmentAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "labourTransitionCostClaim"@en ; rdfs:comment "Qualified transition cost or adjustment claim."@en .
+e:labourTransitionEvidence a owl:ObjectProperty ; rdfs:domain e:LabourTransitionAdjustmentAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "labourTransitionEvidence"@en ; rdfs:comment "Evidence informing transition and distributional assessments."@en .
+e:labourStructuralScenarioModel a owl:ObjectProperty ; rdfs:domain e:LabourStructuralPolicyScenario ; rdfs:range e:ModelSpecification ;
+  rdfs:label "labourStructuralScenarioModel"@en ; rdfs:comment "Model specifying a counterfactual structural policy scenario."@en .
+e:labourStructuralScenarioClaim a owl:ObjectProperty ; rdfs:domain e:LabourStructuralPolicyScenario ; rdfs:range e:Proposition ;
+  rdfs:label "labourStructuralScenarioClaim"@en ; rdfs:comment "Counterfactual or hypothetical scenario outcome, never an observed outcome."@en .
+e:labourCrossDomainSourceClaim a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainMechanismBridge ; rdfs:range e:Proposition ;
+  rdfs:label "labourCrossDomainSourceClaim"@en ; rdfs:comment "Source-domain proposition proposed as structurally relevant."@en .
+e:labourCrossDomainTargetClaim a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainMechanismBridge ; rdfs:range e:Proposition ;
+  rdfs:label "labourCrossDomainTargetClaim"@en ; rdfs:comment "Target-domain candidate proposition; no entailment from resemblance alone."@en .
+e:labourCrossDomainWarrant a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainMechanismBridge ; rdfs:range e:Proposition ;
+  rdfs:label "labourCrossDomainWarrant"@en ; rdfs:comment "Explicit bridging warrant or premise requiring independent evaluation."@en .
+
+e:LabourStructuralPolicyScenario owl:disjointWith e:LabourWorkActivity .
+
