@@ -136,3 +136,85 @@ def test_game_theory_entry_points_preserve_result_contract(
     assert len(called) == 1
     assert called[0][0][0] == tmp_path
     assert called[0][0][3] == module.REGISTRY
+
+
+def test_macro_profile_retains_cardinality_and_lock_count_gates(locked_profile):
+    """The macro wrapper must enforce repository size and source-declared totals."""
+    from scripts.profile_lock_validation import check_macroeconomic_extension
+
+    root, previous, current = locked_profile
+    folder = root / "docs/validation"
+    folder.mkdir(parents=True, exist_ok=True)
+    registry_dir = root / "registry/domains/macroeconomics"
+    registry_dir.mkdir(parents=True, exist_ok=True)
+    (folder / "base-profile-lock.json").write_text(json.dumps(previous), encoding="utf-8")
+    current["term_count"] = 1
+    (folder / "extension-profile-lock.json").write_text(json.dumps(current), encoding="utf-8")
+    (registry_dir / "extension.json").write_text(
+        (root / "registry.json").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    ontology = root / "ontology"
+    ontology.mkdir()
+    (ontology / "one.ttl").write_text("", encoding="utf-8")
+    (ontology / "two.ttl").write_text("", encoding="utf-8")
+
+    def validate(expected=2):
+        return check_macroeconomic_extension(root, "base", "extension", expected)
+
+    assert validate() == (2, 1)
+    with pytest.raises(ValueError, match="Expected 3 registered modules"):
+        validate(3)
+    (ontology / "two.ttl").unlink()
+    with pytest.raises(ValueError, match="Ontology tree has fewer than 2"):
+        validate()
+    (ontology / "two.ttl").write_text("", encoding="utf-8")
+    current["term_count"] = 999
+    (folder / "extension-profile-lock.json").write_text(json.dumps(current), encoding="utf-8")
+    with pytest.raises(ValueError, match="Profile and registry term-count mismatch"):
+        validate()
+
+
+@pytest.mark.parametrize(
+    "module_name, previous, current, expected",
+    [
+        ("check_solow_swan_growth_profile", "epistemic-guardian", "solow-swan-growth", 35),
+        ("check_ramsey_cass_koopmans_profile", "solow-swan-growth", "ramsey-cass-koopmans-growth", 36),
+    ],
+)
+def test_macro_entry_points_preserve_two_count_api(
+    monkeypatch, tmp_path, module_name, previous, current, expected
+):
+    import importlib
+
+    module = importlib.import_module("scripts." + module_name)
+    received = []
+
+    def fake_check(*args):
+        received.append(args)
+        return (expected, 5)
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_macroeconomic_extension", fake_check)
+    assert module.check() == (expected, 5)
+    assert received == [(tmp_path, previous, current, expected)]
+
+
+def test_diamond_olg_preserves_both_named_validation_routes(monkeypatch, tmp_path):
+    from scripts import check_diamond_olg_profile as module
+
+    calls = []
+
+    def fake_check(*args):
+        calls.append(args)
+        return args[-1], 6
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_macroeconomic_extension", fake_check)
+    assert module.check("macroeconomic-model-evolution") == (37, 6)
+    assert module.check() == (38, 6)
+    assert calls == [
+        (tmp_path, "ramsey-cass-koopmans-growth", "macroeconomic-model-evolution", 37),
+        (tmp_path, "macroeconomic-model-evolution", "diamond-overlapping-generations-growth", 38),
+    ]
+    with pytest.raises(AssertionError):
+        module.check("nonexistent-stage")
