@@ -4,6 +4,15 @@ from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import RDF, RDFS, OWL, XSD
 from scripts.ief3_competency import ROOT,S,D,E,H,CONVENTION,closure,reconcile,assess
 
+
+import pytest
+
+
+@pytest.fixture(scope='module')
+def expanded():
+    """Stable baseline closure; mutation tests continue to copy raw data."""
+    return closure(schema, data)
+
 schema=Graph().parse(ROOT/S,format='turtle')
 data=Graph().parse(ROOT/D,format='turtle')
 
@@ -15,34 +24,28 @@ def test_declarations_explained():
             assert list(schema.objects(term,RDFS.label))
             assert list(schema.objects(term,RDFS.comment))
 
-def test_new_class_subsumption():
-    expanded=closure(schema,data)
+def test_new_class_subsumption(expanded):
     assert (H.statement,RDF.type,E.ExternalAccountingDescription) in expanded
     assert (H.opening,RDF.type,E.ExternalPositionDescription) in expanded
     assert (H.val,RDF.type,E.ExternalPositionChangeDescription) in expanded
 
-def test_ief1_property_reuse():
-    expanded=closure(schema,data)
+def test_ief1_property_reuse(expanded):
     assert (H.opening,E.iefPositionReferenceTime,H.t0) in expanded
 
 def test_no_real_world_individuals_in_schema():
     assert not list(schema.subjects(RDF.type,OWL.NamedIndividual))
 
-def test_snapshot_not_transaction():
-    g=closure(schema,data)
-    assert (H.opening,RDF.type,E.AccountingTransaction) not in g
+def test_snapshot_not_transaction(expanded):
+    assert (H.opening,RDF.type,E.AccountingTransaction) not in expanded
 
-def test_val_change_not_transaction():
-    g=closure(schema,data)
-    assert (H.val,RDF.type,E.AccountingTransaction) not in g
+def test_val_change_not_transaction(expanded):
+    assert (H.val,RDF.type,E.AccountingTransaction) not in expanded
 
-def test_component_does_not_create_export():
-    g=closure(schema,data)
-    assert (H.component,RDF.type,E.InternationalTradeFlowDescription) not in g
+def test_component_does_not_create_export(expanded):
+    assert (H.component,RDF.type,E.InternationalTradeFlowDescription) not in expanded
 
-def test_no_world_fact_from_reconciliation():
-    g=closure(schema,data)
-    assert (H.reconciliation,RDF.type,E.ScientificResult) not in g
+def test_no_world_fact_from_reconciliation(expanded):
+    assert (H.reconciliation,RDF.type,E.ScientificResult) not in expanded
 
 def test_numeric_equal_case():
     r=reconcile(data,H.reconciliation)
@@ -96,10 +99,8 @@ def test_constraints_parse():
     SH='http://www.w3.org/ns/shacl#'
     assert len(list(g.subjects(RDF.type,URIRef(SH+'NodeShape'))))==2
 
-def test_conditional_relation_not_world_classification():
-    g=closure(schema,data)
-    assert (H.statement,RDF.type,E.EconomicActivity) not in g
+def test_conditional_relation_not_world_classification(expanded):
+    assert (H.statement,RDF.type,E.EconomicActivity) not in expanded
 
-def test_representation_is_not_national_account_without_mapping():
-    g=closure(schema,data)
-    assert (H.statement,RDF.type,E.NationalAccount) not in g
+def test_representation_is_not_national_account_without_mapping(expanded):
+    assert (H.statement,RDF.type,E.NationalAccount) not in expanded
