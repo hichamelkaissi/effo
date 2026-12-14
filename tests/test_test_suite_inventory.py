@@ -50,3 +50,61 @@ def test_functional_groups_have_unique_registered_markers():
         "ontology_foundations", "interoperability_integration",
         "validation_infrastructure",
     }
+
+def test_consolidated_symbolic_workflow_keeps_all_unique_gate_checks():
+    root = Path(__file__).resolve().parents[1]
+    workflow = (root / ".github/workflows/symbolic-reasoning-acceptance.yml").read_text(encoding="utf-8")
+    for name in (
+        "tests/test_g3_epistemic_audit.py",
+        "tests/test_g4_contextual_transfer.py",
+        "tests/test_g5_structural_generalisation.py",
+        "tests/test_g6_unseen_evaluation.py",
+        "tests/test_g7_assumption_discovery.py",
+        "tests/test_g8_independent_research.py",
+        "scripts.g3_epistemic_audit",
+        "scripts.g4_contextual_transfer",
+        "scripts.g5_structural_generalisation",
+        "scripts.g6_unseen_evaluation",
+        "independent_unseen_generalisation",
+        "blinded_unseen_problem_performance",
+        "new_ontology_terms",
+        "asserted_real_world_facts",
+        "independent_paper_gold",
+        "xfail_strict=true",
+    ):
+        assert name in workflow, name
+    assert "pull_request:" in workflow
+    assert "workflow_dispatch:" in workflow
+    for filename in (
+        "g3-epistemic-acceptance.yml",
+        "g4-contextual-transfer-acceptance.yml",
+        "g5-structural-generality-acceptance.yml",
+        "g6-unseen-evaluation-acceptance.yml",
+        "g7-assumption-discovery-acceptance.yml",
+        "g8-independent-research-acceptance.yml",
+    ):
+        assert not (root / ".github/workflows" / filename).exists(), filename
+
+
+def test_specialist_workflow_keeps_domain_audits_and_no_skip_policy():
+    root = Path(__file__).resolve().parents[1]
+    workflow = (root / ".github/workflows/specialist-domain-audits.yml").read_text(encoding="utf-8")
+    for name in (
+        "tests/test_risk_management_r[1-7].py",
+        "tests/test_market_microstructure_mm[1-7].py",
+        "tests/test_machine_learning_ml[1-8].py",
+        "scripts.r7_acceptance_audit",
+        "scripts.mm7_acceptance_audit",
+        "scripts.ml8_acceptance_audit",
+        "fail-fast: false",
+        "--check",
+        "--strict-markers",
+        "xfail_strict=true",
+    ):
+        assert name in workflow, name
+    for filename in (
+        "risk-management-acceptance-audit.yml",
+        "market-microstructure-acceptance-audit.yml",
+        "ml-acceptance-audit.yml",
+    ):
+        assert not (root / ".github/workflows" / filename).exists(), filename
