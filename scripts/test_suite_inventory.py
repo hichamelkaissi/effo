@@ -61,10 +61,17 @@ def script_reference_inventory(root: Path) -> dict:
     see external CLIs, generated strings, dynamic loading or user workflows.
     """
     script_paths = sorted((root / "scripts").glob("*.py"))
-    sources = sorted((root / "scripts").glob("*.py"))
-    sources += sorted((root / "tests").rglob("*.py"))
-    sources += sorted((root / ".github" / "workflows").glob("*.yml"))
-    sources += sorted((root / ".github" / "workflows").glob("*.yaml"))
+    # A live script can be called from nested tooling or repository-level
+    # configuration, not just tests and GitHub Actions. Exclude only generated
+    # or version-control trees; never treat this scan as proof of dead code.
+    excluded = {".git", ".venv", "venv", "node_modules", "__pycache__", "build", "dist"}
+    sources = sorted(
+        path for path in root.rglob("*")
+        if path.is_file()
+        and path.suffix in {".py", ".yml", ".yaml"}
+        and not any(part in excluded for part in path.relative_to(root).parts)
+        and "docs/validation/archive/" not in path.relative_to(root).as_posix()
+    )
     refs = {}
     for path in sources:
         relative = path.relative_to(root).as_posix()
