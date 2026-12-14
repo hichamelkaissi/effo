@@ -4,51 +4,54 @@ from rdflib import Graph, Namespace
 from rdflib.namespace import RDF,RDFS,OWL
 from scripts.ief1_competency import E,H,SH,TBOX,SHAPES,DATA,ROOT,assess,closure,review_warnings
 
+
+import pytest
+
+
+@pytest.fixture(scope='module')
+def expanded():
+    """Shared read-only baseline; ablation cases build their own fresh graphs."""
+    return closure(SCHEMA, EXAMPLE)
+
 SCHEMA=Graph().parse(ROOT/TBOX,format='turtle')
 SHAPE_GRAPH=Graph().parse(ROOT/SHAPES,format='turtle')
 EXAMPLE=Graph().parse(ROOT/DATA,format='turtle')
 
 
-def test_trade_classification_entails_external_description():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.trade,RDF.type,E.ExternalFlowDescription) in g
-    assert (H.trade,RDF.type,E.InformationContent) in g
+def test_trade_classification_entails_external_description(expanded):
+    assert (H.trade,RDF.type,E.ExternalFlowDescription) in expanded
+    assert (H.trade,RDF.type,E.InformationContent) in expanded
 
 
-def test_financial_flow_inferred_without_claiming_payment_occurrence():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.unreviewed,RDF.type,E.ExternalFlowDescription) in g
-    assert (H.unreviewed,RDF.type,E.PaymentActivity) not in g
+def test_financial_flow_inferred_without_claiming_payment_occurrence(expanded):
+    assert (H.unreviewed,RDF.type,E.ExternalFlowDescription) in expanded
+    assert (H.unreviewed,RDF.type,E.PaymentActivity) not in expanded
 
 
-def test_origin_destination_have_generic_superproperties():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.trade,E.iefFlowParticipant,H.producer) in g
-    assert (H.trade,E.iefFlowParticipant,H.consumer) in g
-    assert (H.trade,E.iefAreaInScope,H.zoneA) in g
-    assert (H.trade,E.iefAreaInScope,H.zoneB) in g
+def test_origin_destination_have_generic_superproperties(expanded):
+    assert (H.trade,E.iefFlowParticipant,H.producer) in expanded
+    assert (H.trade,E.iefFlowParticipant,H.consumer) in expanded
+    assert (H.trade,E.iefAreaInScope,H.zoneA) in expanded
+    assert (H.trade,E.iefAreaInScope,H.zoneB) in expanded
 
 
-def test_broad_structural_reuse_with_nonfinancial_case():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.healthcare,E.iefFlowParticipant,H.facility) in g
-    assert (H.healthcare,RDF.type,E.ExternalFlowDescription) in g
-    assert (H.healthcare,RDF.type,E.InternationalTradeFlowDescription) not in g
+def test_broad_structural_reuse_with_nonfinancial_case(expanded):
+    assert (H.healthcare,E.iefFlowParticipant,H.facility) in expanded
+    assert (H.healthcare,RDF.type,E.ExternalFlowDescription) in expanded
+    assert (H.healthcare,RDF.type,E.InternationalTradeFlowDescription) not in expanded
 
 
-def test_cross_area_not_entailed_by_two_identifiers():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.unreviewed,RDF.type,E.CrossAreaClassificationRecord) not in g
-    assert (H.zoneA,OWL.differentFrom,H.zoneB) not in g
-    assert (H.zoneA,OWL.sameAs,H.zoneB) not in g
+def test_cross_area_not_entailed_by_two_identifiers(expanded):
+    assert (H.unreviewed,RDF.type,E.CrossAreaClassificationRecord) not in expanded
+    assert (H.zoneA,OWL.differentFrom,H.zoneB) not in expanded
+    assert (H.zoneA,OWL.sameAs,H.zoneB) not in expanded
 
 
-def test_conditional_propositions_are_not_adopted():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.mechanism,E.iefRelatedProposition,H.premise) in g
-    assert (H.mechanism,E.iefRelatedProposition,H.conditionalResult) in g
-    assert (H.mechanism,E.applicationPremise,H.premise) not in g
-    assert (H.mechanism,RDF.type,E.ScientificResult) not in g
+def test_conditional_propositions_are_not_adopted(expanded):
+    assert (H.mechanism,E.iefRelatedProposition,H.premise) in expanded
+    assert (H.mechanism,E.iefRelatedProposition,H.conditionalResult) in expanded
+    assert (H.mechanism,E.applicationPremise,H.premise) not in expanded
+    assert (H.mechanism,RDF.type,E.ScientificResult) not in expanded
 
 
 def test_accounting_basis_is_explicit_not_universal_identity():
@@ -83,17 +86,15 @@ def test_assessment_passes_positive_and_forbidden_contract():
     assert result['owl_2_dl_independent_reasoner']=='not_assessed'
 
 
-def test_reversed_relation_does_not_appear():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.producer,E.iefFlowOrigin,H.trade) not in g
-    assert (H.consumer,E.iefFlowDestination,H.trade) not in g
+def test_reversed_relation_does_not_appear(expanded):
+    assert (H.producer,E.iefFlowOrigin,H.trade) not in expanded
+    assert (H.consumer,E.iefFlowDestination,H.trade) not in expanded
 
 
-def test_no_universal_trade_direction_or_parity_law():
-    g=closure(SCHEMA,EXAMPLE)
-    assert (H.position,RDF.type,E.InternationalTradeFlowDescription) not in g
-    assert (H.mechanism,RDF.type,E.InternationalFinancialFlowDescription) not in g
-    assert (H.trade,RDF.type,E.EconomicActivity) not in g
+def test_no_universal_trade_direction_or_parity_law(expanded):
+    assert (H.position,RDF.type,E.InternationalTradeFlowDescription) not in expanded
+    assert (H.mechanism,RDF.type,E.InternationalFinancialFlowDescription) not in expanded
+    assert (H.trade,RDF.type,E.EconomicActivity) not in expanded
 
 
 def test_g5_proposes_structure_for_unfamiliar_financial_and_nonfinancial_cases():
