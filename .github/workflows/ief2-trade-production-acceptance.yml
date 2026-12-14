@@ -6,6 +6,7 @@ on:
       - 'ontology/domains/international-economics-finance/**'
       - 'constraints/domains/international-economics-finance/**'
       - 'tests/fixtures/international-economics-finance/**'
+      - 'tests/test_ontology_schema_contracts.py'
       - 'tests/test_ief2_trade_production.py'
       - 'scripts/ief2_competency.py'
       - 'docs/specifications/domains/ief2-trade-production-networks.md'
@@ -15,6 +16,7 @@ on:
       - 'ontology/domains/international-economics-finance/**'
       - 'constraints/domains/international-economics-finance/**'
       - 'tests/fixtures/international-economics-finance/**'
+      - 'tests/test_ontology_schema_contracts.py'
       - 'tests/test_ief2_trade_production.py'
       - 'scripts/ief2_competency.py'
       - 'docs/specifications/domains/ief2-trade-production-networks.md'
@@ -34,7 +36,7 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Complete IEF1 and IEF2 local regression
         run: |
-          python -m pytest -q tests/test_ief1_international_relations.py tests/test_ief_ontology_contracts.py tests/test_ief2_trade_production.py --strict-markers -o xfail_strict=true
+          python -m pytest -q tests/test_ief1_international_relations.py tests/test_ontology_schema_contracts.py tests/test_ief2_trade_production.py --strict-markers -o xfail_strict=true
           python -m scripts.ief2_competency --root . --strict
       - name: Check selected module import closure offline
         run: |
