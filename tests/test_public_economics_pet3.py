@@ -129,11 +129,19 @@ def test_pet3_old_context_isolation(finance):
 def test_pet3_unknown_context_isolation(unseen):
     assert not matches(unseen,U.alternative_era)
 
-def test_pet3_remove_fiscal_link(finance):
-    assert not matches(without(finance,(F.tax_incidence_2026,E.incidenceFiscalAccount,F.consumption_arrangement)),F.uk_2026)
+@pytest.mark.parametrize(
+    "removed_triple",
+    [
+        pytest.param((F.tax_incidence_2026, E.incidenceFiscalAccount, F.consumption_arrangement), id="remove_fiscal_link"),
+        pytest.param((F.tax_incidence_2026, E.incidenceStatutoryParty, F.retailer), id="remove_legal_party"),
+        pytest.param((F.consumption_arrangement, E.publicFinanceContext, F.uk_2026), id="remove_account_context"),
+        pytest.param((F.tax_incidence_2026, E.incidenceContext, F.uk_2026), id="remove_review_context"),
+    ],
+)
+def test_pet3_required_links_fail_closed(finance, removed_triple):
+    """Each missing-link case still has an independent, named negative oracle."""
+    assert not matches(without(finance, removed_triple), F.uk_2026)
 
-def test_pet3_remove_legal_party(finance):
-    assert not matches(without(finance,(F.tax_incidence_2026,E.incidenceStatutoryParty,F.retailer)),F.uk_2026)
 
 def test_pet3_remove_all_economic_parties(finance):
     g=without(finance,(F.tax_incidence_2026,E.incidenceEconomicParty,F.consumers))
@@ -144,12 +152,6 @@ def test_pet3_wrong_account_context(finance):
     g=without(finance,(F.tax_incidence_2026,E.incidenceFiscalAccount,F.consumption_arrangement))
     g.add((F.tax_incidence_2026,E.incidenceFiscalAccount,F.obsolete_arrangement))
     assert not matches(g,F.uk_2026)
-
-def test_pet3_remove_account_context(finance):
-    assert not matches(without(finance,(F.consumption_arrangement,E.publicFinanceContext,F.uk_2026)),F.uk_2026)
-
-def test_pet3_remove_review_context(finance):
-    assert not matches(without(finance,(F.tax_incidence_2026,E.incidenceContext,F.uk_2026)),F.uk_2026)
 
 def test_pet3_separate_statutory_and_economic_parties(finance):
     assert F.retailer not in set(finance.objects(F.tax_incidence_2026,E.incidenceEconomicParty))
