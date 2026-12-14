@@ -170,6 +170,24 @@ python scripts/run_strict_validation.py
 - [Foundation validation](.github/workflows/foundation-validation.yml): Python/SHACL regressions, OWL/HermiT checks and unified execution evidence.
 - [Modular competency validation](.github/workflows/modular-competency-validation.yml): independent and opt-in module reasoning checks.
 
+### Lean functional test groups
+
+Tests are organised by **semantic responsibility**, with automatic pytest markers that retain historical test IDs and all authored positive and adversarial cases. Fast local checks can use:
+
+```bash
+python -m pytest -q -m effo_ontology
+python -m pytest -q -m effo_domains
+python -m pytest -q -m effo_reasoning
+python -m pytest -q -m effo_epistemology
+python -m pytest -q -m effo_integration
+```
+
+The remaining groups are `effo_validation` and `effo_crosscutting`. A selected group is **not** full acceptance. Release validation still collects and executes the entire suite, with strict JUnit-to-collection verification and independent OWL/HermiT checks. Group membership is a maintenance convenience, not an ontology class or domain restriction.
+
+For conservative bounded xdist benchmarking, the Foundation workflow defaults to two workers; manual runs may select 2, 4, 6 or 8 workers when runner resources permit. Locally set `EFFO_PYTEST_WORKERS=4` before running `scripts/run_strict_validation.py` if benchmarking four workers. Measure elapsed time and memory before changing the default.
+
+Run `python -m scripts.test_suite_inventory` to inspect function groups and duplicate-test **candidates**, and `python -m scripts.obsolete_path_inventory` to examine old test-report references. Neither tool deletes files. Unseen-paper understanding and scientific generality still require independently selected, adjudicated evaluation.
+
 Passing tests demonstrate the **specified properties of the tested configurations**. They do not establish that every combination is consistent, that all scientific claims are true, or that EFFO is production-complete.
 
 ## Repository structure
