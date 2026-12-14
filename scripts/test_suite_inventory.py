@@ -72,9 +72,9 @@ def script_reference_inventory(root: Path) -> dict:
     usage = {}
     for path in script_paths:
         name = path.stem
-        file_form = re.compile(r"(?<![A-Za-z0-9_])scripts/" + re.escape(name) + r"\\.py(?![A-Za-z0-9_])")
-        module_form = re.compile(r"(?<![A-Za-z0-9_])scripts\\." + re.escape(name) + r"(?![A-Za-z0-9_])")
-        from_form = re.compile(r"\\bfrom\\s+scripts\\s+import\\s+(?:[^\\n#]*\\b)" + re.escape(name) + r"\\b")
+        file_form = re.compile(r"(?<![A-Za-z0-9_])scripts/" + re.escape(name) + r"\.py(?![A-Za-z0-9_])")
+        module_form = re.compile(r"(?<![A-Za-z0-9_])scripts\." + re.escape(name) + r"(?![A-Za-z0-9_])")
+        from_form = re.compile(r"\bfrom\s+scripts\s+import\s+(?:[^\n#]*\b)" + re.escape(name) + r"\b")
         matches = [
             source for source, content in refs.items()
             if source != path.relative_to(root).as_posix()
