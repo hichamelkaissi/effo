@@ -39,6 +39,7 @@ def test_inventory_reports_root_yaml_as_dormant_not_active(tmp_path):
 
 def test_new_ief_structural_contract_suite_is_grouped_by_function():
     assert group_for(Path("tests/test_ontology_schema_contracts.py")) == "ontology_foundations"
+    assert group_for(Path("tests/test_bounded_rdfs_shared.py")) == "ontology_foundations"
 
 
 def test_functional_groups_have_unique_registered_markers():
