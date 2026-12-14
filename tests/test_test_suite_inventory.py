@@ -181,4 +181,14 @@ def test_historical_generated_pytest_reports_not_committed_to_active_tree():
         for p in folder.glob(pattern)
         if p.is_file()
     })
-    assert not generated, 'Generated execution reports belong in CI artefacts, not the active repository: ' + str(generated)
+    # Nested local JUnit files are generated evidence too. Release and
+    # distribution manifests remain separate, intentionally retained inputs.
+    nested = sorted(
+        p.relative_to(root).as_posix()
+        for p in folder.rglob('*.xml')
+        if p.is_file() and (p.name == 'pytest.xml' or p.name.endswith('-local-pytest.xml'))
+    )
+    assert not (generated or nested), (
+        'Generated execution reports belong in CI artefacts, not the active repository: '
+        + str(sorted(set(generated) | set(nested)))
+    )
