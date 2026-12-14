@@ -42,7 +42,7 @@ def test_new_ief_structural_contract_suite_is_grouped_by_function():
 
 
 def test_functional_groups_have_unique_registered_markers():
-    from conftest import GROUP_MARKERS
+    from scripts.test_suite_inventory import GROUP_MARKERS
     assert len(GROUP_MARKERS) == len(set(GROUP_MARKERS.values()))
     assert set(GROUP_MARKERS) >= {
         "domain_competencies", "symbolic_reasoning", "epistemic_reasoning",

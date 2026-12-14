@@ -14,6 +14,16 @@ from pathlib import Path
 import re
 
 
+GROUP_MARKERS = {
+    "ontology_foundations": "effo_ontology",
+    "domain_competencies": "effo_domains",
+    "symbolic_reasoning": "effo_reasoning",
+    "epistemic_reasoning": "effo_epistemology",
+    "interoperability_integration": "effo_integration",
+    "validation_infrastructure": "effo_validation",
+    "cross_cutting_or_unclassified": "effo_crosscutting",
+}
+
 TEST_REFERENCE = re.compile(r"tests/test_[A-Za-z0-9_.*?\[\]-]+\.py")
 
 
