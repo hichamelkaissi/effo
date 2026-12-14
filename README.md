@@ -171,6 +171,8 @@ python scripts/run_strict_validation.py
 | International economic and financial competencies | [International economics acceptance](.github/workflows/international-economics-acceptance.yml) |
 | Specialist domain audits | [Specialist domain audits](.github/workflows/specialist-domain-audits.yml) |
 
+The Foundation Python/SHACL job now defaults to **four pytest-xdist workers** using `loadfile` scheduling. Override with `EFFO_PYTEST_WORKERS=2`, `6` or `8` locally, or use the Foundation workflow's manual `python_workers` input. Higher parallelism is a benchmark option, not a guarantee of faster runs: compare `validation-results/pytest-timings.json` and runner memory before raising the default further. Every worker setting retains strict test collection, JUnit reconciliation and no-skip acceptance checks.
+
 The test infrastructure supports **functional group selection** without erasing historical competency identifiers:
 
 ```bash
