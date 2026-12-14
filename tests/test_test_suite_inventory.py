@@ -235,3 +235,38 @@ def test_readme_local_paths_resolve_in_active_repository():
         and not (root / path).exists()
     })
     assert not missing, "README links to missing repository paths: " + str(missing)
+
+
+def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree():
+    """Archive cleanup must not delete the live tests or competency planner."""
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    archive = root / "docs/validation/archive"
+    expected = {
+        "retired-asset-pricing-unified-evidence-snapshots-2026-12-14.json": 6,
+        "retired-asset-pricing-specialised-reasoning-snapshots-2026-12-14.json": 4,
+        "retired-statistics-modular-planner-snapshots-2026-12-14.json": 4,
+    }
+    deleted = set()
+    for name, count in expected.items():
+        record = json.loads((archive / name).read_text(encoding="utf-8"))
+        assert record["source_commit"] and record["restore_instruction"], name
+        assert len(record["files"]) == count, name
+        for entry in record["files"]:
+            source = entry["path"]
+            assert source not in deleted, ("duplicated retirement record", source)
+            assert source.startswith("docs/validation/archive/"), source
+            assert "/pre-integration/" in source, source
+            assert source.endswith(".py.txt"), source
+            assert entry["bytes"] > 0 and entry["git_blob_sha1"], source
+            assert not (root / source).exists(), source
+            deleted.add(source)
+
+    assert len(deleted) == 14
+    for live in (
+        "tests/test_unified_evidence.py",
+        "tests/test_specialised_reasoning_closure.py",
+        "scripts/plan_modular_competencies.py",
+    ):
+        assert (root / live).is_file(), live
