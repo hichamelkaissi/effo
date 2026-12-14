@@ -129,18 +129,25 @@ def test_pet3_old_context_isolation(finance):
 def test_pet3_unknown_context_isolation(unseen):
     assert not matches(unseen,U.alternative_era)
 
-@pytest.mark.parametrize(
-    "removed_triple",
-    [
-        pytest.param((F.tax_incidence_2026, E.incidenceFiscalAccount, F.consumption_arrangement), id="remove_fiscal_link"),
-        pytest.param((F.tax_incidence_2026, E.incidenceStatutoryParty, F.retailer), id="remove_legal_party"),
-        pytest.param((F.consumption_arrangement, E.publicFinanceContext, F.uk_2026), id="remove_account_context"),
-        pytest.param((F.tax_incidence_2026, E.incidenceContext, F.uk_2026), id="remove_review_context"),
-    ],
-)
-def test_pet3_required_links_fail_closed(finance, removed_triple):
-    """Each missing-link case still has an independent, named negative oracle."""
-    assert not matches(without(finance, removed_triple), F.uk_2026)
+def _assert_missing_required_link(finance, triple):
+    """A single mutation oracle shared by registry-stable competency tests."""
+    assert not matches(without(finance, triple), F.uk_2026)
+
+
+def test_pet3_remove_fiscal_link(finance):
+    _assert_missing_required_link(finance, (F.tax_incidence_2026, E.incidenceFiscalAccount, F.consumption_arrangement))
+
+
+def test_pet3_remove_legal_party(finance):
+    _assert_missing_required_link(finance, (F.tax_incidence_2026, E.incidenceStatutoryParty, F.retailer))
+
+
+def test_pet3_remove_account_context(finance):
+    _assert_missing_required_link(finance, (F.consumption_arrangement, E.publicFinanceContext, F.uk_2026))
+
+
+def test_pet3_remove_review_context(finance):
+    _assert_missing_required_link(finance, (F.tax_incidence_2026, E.incidenceContext, F.uk_2026))
 
 
 def test_pet3_remove_all_economic_parties(finance):
