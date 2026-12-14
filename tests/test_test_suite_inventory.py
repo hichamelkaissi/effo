@@ -172,43 +172,55 @@ def test_international_economics_workflow_has_six_competency_engines():
     assert "SH.ValidationResult" in content
     assert "--strict" in content and "--junitxml" in content
 
-def test_historical_generated_pytest_reports_not_committed_to_active_tree():
+def test_retired_execution_paths_remain_absent_and_recoverable():
+    """One repository-wide gate for all retired generated execution artefacts.
+
+    The restoration manifests are evidence; no historical suite or semantic
+    lock is removed. New nested JUnit reports must also fail the guard.
+    """
+    import json
+
     root = Path(__file__).resolve().parents[1]
+    archive = root / 'docs/validation/archive'
+    manifests = (
+        'retired-pytest-reports-2026-12-14.json',
+        'retired-nested-pytest-reports-2026-12-14.json',
+        'retired-local-execution-snapshots-2026-12-14.json',
+    )
+    retired = set()
+    for name in manifests:
+        payload = json.loads((archive / name).read_text(encoding='utf-8'))
+        assert payload['source_commit'], name
+        assert payload['files'], name
+        for entry in payload['files']:
+            path = entry['path']
+            assert path not in retired, ('duplicate retired path', path)
+            assert path.startswith('docs/validation/'), path
+            assert not path.startswith('docs/validation/archive/'), path
+            assert entry['bytes'] > 0, path
+            assert entry.get('sha256') or entry.get('git_blob_sha1'), path
+            retired.add(path)
+
+    assert len(retired) == 21  # 16 earlier reports + 2 nested + 3 environment/OWL outputs.
+    assert not [path for path in sorted(retired) if (root / path).exists()]
+
     folder = root / 'docs/validation'
-    generated = sorted({
+    generated = {
         p.relative_to(root).as_posix()
         for pattern in ('pytest-alpha*.xml', 'pytest-alpha*.txt', 'alpha*-local-environment.txt')
         for p in folder.glob(pattern)
         if p.is_file()
-    })
-    # Nested local JUnit files are generated evidence too. Release and
-    # distribution manifests remain separate, intentionally retained inputs.
-    nested = sorted(
+    }
+    generated |= {
         p.relative_to(root).as_posix()
         for p in folder.rglob('*.xml')
         if p.is_file() and (p.name == 'pytest.xml' or p.name.endswith('-local-pytest.xml'))
-    )
-    assert not (generated or nested), (
+    }
+    assert not generated, (
         'Generated execution reports belong in CI artefacts, not the active repository: '
-        + str(sorted(set(generated) | set(nested)))
+        + str(sorted(generated))
     )
 
-def test_generated_local_execution_snapshots_retired_across_repository():
-    """CI runtime records are artefacts, not ontology schemas or frozen locks."""
-    root = Path(__file__).resolve().parents[1]
-    obsolete_outputs = (
-        'docs/validation/alpha11-ci/environment.txt',
-        'docs/validation/alpha11-ci/owl.txt',
-        'docs/validation/core/agents-local-environment.txt',
-        'docs/validation/alpha11-ci/pytest.xml',
-        'docs/validation/core/agents-local-pytest.xml',
-    )
-    assert not [p for p in obsolete_outputs if (root / p).exists()]
-    # Retain a versioned, machine-readable restoration trail.
-    import json
-    manifest = json.loads((root / 'docs/validation/archive/retired-local-execution-snapshots-2026-12-14.json').read_text(encoding='utf-8'))
-    assert {row['path'] for row in manifest['files']} == set(obsolete_outputs[:3])
-    assert all(row['git_blob_sha1'] and row['bytes'] > 0 for row in manifest['files'])
 
 def test_readme_local_paths_resolve_in_active_repository():
     """Prevent documentation drift after whole-repository path retirement."""
