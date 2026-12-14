@@ -108,3 +108,66 @@ def test_specialist_workflow_keeps_domain_audits_and_no_skip_policy():
         "ml-acceptance-audit.yml",
     ):
         assert not (root / ".github/workflows" / filename).exists(), filename
+
+def test_epistemic_stack_workflow_retains_independent_gates():
+    root = Path(__file__).resolve().parents[1]
+    path = root / ".github/workflows/epistemic-stack-acceptance.yml"
+    assert path.is_file()
+    content = path.read_text(encoding="utf-8")
+    # These are intentionally distinct acceptance oracles, not just repeated tests.
+    required = (
+        "scripts.rr1_referent_acceptance",
+        "scripts.ontological_strata_audit",
+        "scripts.rr2_scoped_referents",
+        "scripts.rr3_guarded_generalisation",
+        "scripts.rr4_mechanism_composition",
+        "scripts.rr5_kg_readiness",
+        "audit_g9_view",
+        "rr4_generic_reviews.ttl",
+        "rr4_direct_warrants.ttl",
+        "rr5_partitioned_hypothetical.trig",
+        "guarded-generalisation-review.ttl",
+        "scoped-referent-review.ttl",
+        "representation-referent-review.ttl",
+        "scoped-mechanism-composition-review.ttl",
+        "epistemic-kg-readiness-review.ttl",
+        "g9_qualified_export",
+        "world_assertions_generated",
+        "scientific_truth",
+        "independent_unseen_papers",
+        "--strict-markers",
+        "xfail_strict=true",
+    )
+    for item in required:
+        assert item in content, item
+    for stage in (
+        "test_rr1_representation_referent.py",
+        "test_rr1_precommit_semantics.py",
+        "test_rr2_scoped_referents.py",
+        "test_rr3_guarded_generalisation.py",
+        "test_rr4_mechanism_composition.py",
+        "test_rr5_kg_readiness.py",
+    ):
+        assert stage in content, stage
+    obsolete = (
+        "representation-referent-acceptance.yml",
+        "rr2-scoped-referent-acceptance.yml",
+        "rr3-guarded-generalisation-acceptance.yml",
+        "rr4-scoped-mechanism-composition-acceptance.yml",
+        "rr5-ontology-kg-readiness-acceptance.yml",
+    )
+    for name in obsolete:
+        assert not (root / ".github/workflows" / name).exists(), name
+
+
+def test_international_economics_workflow_has_six_competency_engines():
+    root = Path(__file__).resolve().parents[1]
+    path = root / ".github/workflows/international-economics-acceptance.yml"
+    assert path.is_file()
+    content = path.read_text(encoding="utf-8")
+    assert "for stage in 1 2 3 4 5 6" in content
+    assert "scripts.ief_comprehensive_acceptance" in content
+    assert "tests/test_ief*.py" in content
+    assert "tests/test_ontology_schema_contracts.py" in content
+    assert "SH.ValidationResult" in content
+    assert "independent" not in content.lower() or "no" in content.lower()
