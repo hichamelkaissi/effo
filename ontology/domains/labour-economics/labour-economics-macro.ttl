@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-macro> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-macro/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-le4> ;
+  rdfs:label "EFFO LE5 macro-labour dynamics"@en ;
+  rdfs:comment "Macroeconomic employment mechanisms, aggregate measurements and policy targets remain context-indexed and are not universal equilibria."@en .
+
+e:MacroLabourMechanismSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Macro Labour Mechanism Specification"@en ; rdfs:comment "Model-specific hypothesis linking aggregate conditions and labour adjustment; the relationship can be nonlinear, unstable or absent."@en .
+e:AggregateLabourStateAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Aggregate Labour State Assessment"@en ; rdfs:comment "Measured or modelled aggregate labour-market state with an explicit population, definition and date."@en .
+e:LabourBusinessCycleAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Business Cycle Assessment"@en ; rdfs:comment "Context-qualified analysis of employment, hours, participation and unemployment over economic fluctuations."@en .
+e:WageInflationInteractionSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Wage Inflation Interaction Specification"@en ; rdfs:comment "Specified wage and price adjustment mechanism; no universal Phillips curve or causal direction."@en .
+e:EmploymentAdjustmentPropagationSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Employment Adjustment Propagation Specification"@en ; rdfs:comment "Proposed pathway through which a disturbance propagates across workers, firms, regions or markets."@en .
+e:MaximumEmploymentAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Maximum Employment Assessment"@en ; rdfs:comment "Revisable estimate or judgment of sustainable employment under specified policy and economic assumptions."@en .
+e:MacroLabourForecast a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Macro Labour Forecast"@en ; rdfs:comment "Model-contingent forecast of labour outcomes; not a realised observation."@en .
+e:macroLabourModel a owl:ObjectProperty ; rdfs:domain e:MacroLabourMechanismSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "macroLabourModel"@en ; rdfs:comment "Model defining macroeconomic and labour-market premises."@en .
+e:macroLabourMechanismClaim a owl:ObjectProperty ; rdfs:domain e:MacroLabourMechanismSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "macroLabourMechanismClaim"@en ; rdfs:comment "Model-specific statement of a proposed mechanism."@en .
+e:aggregateLabourClaim a owl:ObjectProperty ; rdfs:domain e:AggregateLabourStateAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "aggregateLabourClaim"@en ; rdfs:comment "Measured or estimated macro-labour result with statistical scope."@en .
+e:aggregateLabourPopulation a owl:ObjectProperty ; rdfs:domain e:AggregateLabourStateAssessment ; rdfs:range e:EconomicPopulation ;
+  rdfs:label "aggregateLabourPopulation"@en ; rdfs:comment "Population against which a labour statistic is defined."@en .
+e:cycleLabourClaim a owl:ObjectProperty ; rdfs:domain e:LabourBusinessCycleAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "cycleLabourClaim"@en ; rdfs:comment "Claim about cyclical labour patterns, not automatically causal."@en .
+e:wageInflationMechanismClaim a owl:ObjectProperty ; rdfs:domain e:WageInflationInteractionSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "wageInflationMechanismClaim"@en ; rdfs:comment "Conditional wage and inflation linkage."@en .
+e:propagationMacroModel a owl:ObjectProperty ; rdfs:domain e:EmploymentAdjustmentPropagationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "propagationMacroModel"@en ; rdfs:comment "Macro or network model describing assumed propagation channels."@en .
+e:propagationLabourClaim a owl:ObjectProperty ; rdfs:domain e:EmploymentAdjustmentPropagationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "propagationLabourClaim"@en ; rdfs:comment "Proposed transmission of an aggregate or local disturbance."@en .
+e:maximumEmploymentClaim a owl:ObjectProperty ; rdfs:domain e:MaximumEmploymentAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "maximumEmploymentClaim"@en ; rdfs:comment "Qualified policy assessment of sustainable employment, revisable and uncertain."@en .
+e:maximumEmploymentEvidence a owl:ObjectProperty ; rdfs:domain e:MaximumEmploymentAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "maximumEmploymentEvidence"@en ; rdfs:comment "Evidence used in an assessment, not a fixed universal target."@en .
+e:macroForecastModel a owl:ObjectProperty ; rdfs:domain e:MacroLabourForecast ; rdfs:range e:ModelSpecification ;
+  rdfs:label "macroForecastModel"@en ; rdfs:comment "Model associated with a labour projection."@en .
+e:macroForecastClaim a owl:ObjectProperty ; rdfs:domain e:MacroLabourForecast ; rdfs:range e:Proposition ;
+  rdfs:label "macroForecastClaim"@en ; rdfs:comment "Scenario or forecast statement, not an observed result."@en .
+
+e:MacroLabourForecast owl:disjointWith e:LabourWorkActivity .
+e:MaximumEmploymentAssessment owl:disjointWith e:LabourWorkActivity .
+

@@ -1,0 +1,50 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-policy-evaluation> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-policy-evaluation/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-econometrics>, <https://w3id.org/effo/ontology/domains/labour-economics-institutions> ;
+  rdfs:label "EFFO LE5 labour policy evaluation"@en ;
+  rdfs:comment "Policy scenarios, implementation, observational evidence and counterfactual findings are represented independently."@en .
+
+e:LabourPolicyEvaluationDesign a owl:Class ; rdfs:subClassOf e:LabourResearchDesign ;
+  rdfs:label "Labour Policy Evaluation Design"@en ; rdfs:comment "Specified comparison strategy and policy evaluation population; no automatic identification."@en .
+e:LabourPolicyExposureAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Policy Exposure Assessment"@en ; rdfs:comment "Context-qualified assessment of intended or realised exposure, eligibility or compliance."@en .
+e:LabourPolicyImplementationEpisode a owl:Class ; rdfs:subClassOf e:EconomicActivity ;
+  rdfs:label "Labour Policy Implementation Episode"@en ; rdfs:comment "Actual policy implementation activity, distinct from legal texts or proposed policies."@en .
+e:LabourPolicyCounterfactualScenario a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Policy Counterfactual Scenario"@en ; rdfs:comment "Hypothetical policy state and projected outcomes conditional on an explicit model."@en .
+e:LabourPolicyEffectAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Policy Effect Assessment"@en ; rdfs:comment "Empirical or theoretical estimate of direct, indirect and distributional policy effects."@en .
+e:LabourPolicySpilloverAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Policy Spillover Assessment"@en ; rdfs:comment "Examination of interference, equilibrium feedback, displacement or cross-market spillovers."@en .
+e:LabourPolicyWelfareAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Policy Welfare Assessment"@en ; rdfs:comment "Normative evaluation under declared welfare criteria, weights and institutional context."@en .
+e:policyEvaluationIntervention a owl:ObjectProperty ; rdfs:domain e:LabourPolicyEvaluationDesign ; rdfs:range e:LabourPolicyInterventionDescription ;
+  rdfs:label "policyEvaluationIntervention"@en ; rdfs:comment "Intervention being evaluated, whether proposed or implemented."@en .
+e:policyEvaluationEstimand a owl:ObjectProperty ; rdfs:domain e:LabourPolicyEvaluationDesign ; rdfs:range e:LabourCausalEstimandSpecification ;
+  rdfs:label "policyEvaluationEstimand"@en ; rdfs:comment "Evaluation target whose identification requires independent assessment."@en .
+e:policyExposureClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicyExposureAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "policyExposureClaim"@en ; rdfs:comment "Evidence-qualified eligibility or programme exposure statement."@en .
+e:policyImplementationReference a owl:ObjectProperty ; rdfs:domain e:LabourPolicyImplementationEpisode ; rdfs:range e:LabourPolicyInterventionDescription ;
+  rdfs:label "policyImplementationReference"@en ; rdfs:comment "Description connected to observed implementation, not universal applicability."@en .
+e:policyCounterfactualModel a owl:ObjectProperty ; rdfs:domain e:LabourPolicyCounterfactualScenario ; rdfs:range e:ModelSpecification ;
+  rdfs:label "policyCounterfactualModel"@en ; rdfs:comment "Declared counterfactual model and assumptions."@en .
+e:policyCounterfactualClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicyCounterfactualScenario ; rdfs:range e:Proposition ;
+  rdfs:label "policyCounterfactualClaim"@en ; rdfs:comment "Hypothetical effect that cannot be asserted as observed."@en .
+e:policyEffectStudy a owl:ObjectProperty ; rdfs:domain e:LabourPolicyEffectAssessment ; rdfs:range e:LabourResearchDesign ;
+  rdfs:label "policyEffectStudy"@en ; rdfs:comment "Study supporting an effect evaluation."@en .
+e:policyEffectClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicyEffectAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "policyEffectClaim"@en ; rdfs:comment "Policy-effect assertion, conditional on evidence and identification."@en .
+e:policyEffectEvidence a owl:ObjectProperty ; rdfs:domain e:LabourPolicyEffectAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "policyEffectEvidence"@en ; rdfs:comment "Evidence for and against the policy evaluation."@en .
+e:policySpilloverClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicySpilloverAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "policySpilloverClaim"@en ; rdfs:comment "Attributed claim about indirect or equilibrium effects."@en .
+e:policyWelfareClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicyWelfareAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "policyWelfareClaim"@en ; rdfs:comment "Normative policy evaluation, not an objective universal ranking."@en .
+
+e:LabourPolicyCounterfactualScenario owl:disjointWith e:LabourPolicyImplementationEpisode .
+e:LabourPolicyEvaluationDesign owl:disjointWith e:LabourPolicyImplementationEpisode .
+
