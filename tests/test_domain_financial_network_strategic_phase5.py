@@ -359,7 +359,7 @@ def test_phase5_import_and_archived_phase4_governance_contract():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==expected_hash,path
     old=json.loads((ROOT/'docs/validation/financial-networks-clearing-phase4-lock.json').read_text())
     for path in lock['phase4_archived_sources']:
-        copy=ROOT/'docs/validation/archive/financial-networks-phase4'/path
+        copy=ROOT/'docs/validation/archive/financial-networks-phase4'/(path + '.txt' if path.endswith('.py') else path)
         assert sha256(copy.read_bytes()).hexdigest()==old['new_sources_sha256'][path]
 
 
