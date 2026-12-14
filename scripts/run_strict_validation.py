@@ -18,8 +18,8 @@ from scripts.requirement_audit import read_junit
 from scripts.unified_evidence import check_collection
 
 def configured_workers(value=None):
-    """Explicit bounded xdist setting; two remains the conservative CI default."""
-    raw = os.environ.get('EFFO_PYTEST_WORKERS', '2') if value is None else value
+    """Explicit bounded xdist setting; four is the CI and local default."""
+    raw = os.environ.get('EFFO_PYTEST_WORKERS', '4') if value is None else value
     try:
         count = int(raw)
     except (ValueError, TypeError) as exc:
