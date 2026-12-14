@@ -93,3 +93,34 @@ def check_extension_profile(
         "historical profile unchanged"
     )
     return len(reached)
+
+
+def check_macroeconomic_extension(
+    root: Path,
+    previous_name: str,
+    current_name: str,
+    expected_modules: int,
+) -> tuple[int, int]:
+    """Preserve macroeconomic cardinality gates around the common OWL verifier."""
+    current_lock = f"docs/validation/{current_name}-profile-lock.json"
+    registry_path = f"registry/domains/macroeconomics/{current_name}.json"
+    current = json.loads((root / current_lock).read_text(encoding="utf-8"))
+    if len(current["modules"]) != expected_modules:
+        raise ValueError(f"Expected {expected_modules} registered modules for {current_name}")
+    # Historical macro profile checks require a sufficiently complete repository,
+    # not merely a self-consistent locked subset.
+    if len(list((root / "ontology").rglob("*.ttl"))) < expected_modules:
+        raise ValueError(f"Ontology tree has fewer than {expected_modules} Turtle modules")
+    modules = check_extension_profile(
+        root,
+        f"docs/validation/{previous_name}-profile-lock.json",
+        current_lock,
+        registry_path,
+        previous_name=previous_name,
+        domain_name=current_name,
+        print_name=current_name,
+    )
+    term_count = json.loads((root / registry_path).read_text(encoding="utf-8"))["term_count"]
+    if current["term_count"] != term_count:
+        raise ValueError(f"Profile and registry term-count mismatch: {current_name}")
+    return modules, term_count
