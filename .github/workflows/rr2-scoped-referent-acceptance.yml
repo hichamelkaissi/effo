@@ -1,0 +1,112 @@
+name: RR2 scoped representation / referent acceptance
+on:
+  push:
+    paths:
+      - 'ontology/extensions/epistemology/scoped-referent-interpretations.ttl'
+      - 'ontology/extensions/epistemology/representation-referent-bridges.ttl'
+      - 'ontology/profiles/effo-scoped-referent-integration.ttl'
+      - 'ontology/profiles/effo-representation-referent-integration.ttl'
+      - 'ontology/foundations/**'
+      - 'ontology/core/**'
+      - 'ontology/domains/international-economics-finance/**'
+      - 'constraints/foundations/scoped-referent-review.ttl'
+      - 'scripts/rr2_scoped_referents.py'
+      - 'scripts/g5_structural_generalisation.py'
+      - 'tests/test_rr2_scoped_referents.py'
+      - 'tests/fixtures/representation-referent/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/rr2-scoped-referent-acceptance.yml'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rr2-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install repository's declared development dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: RR1, RR2, G5, and IEF1-IEF6 regression gates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          python -m pytest -q --strict-markers -o xfail_strict=true \
+            tests/test_rr1_representation_referent.py \
+            tests/test_rr1_precommit_semantics.py \
+            tests/test_rr2_scoped_referents.py \
+            tests/test_g5_structural_generalisation.py \
+            tests/test_ief1_international_relations.py \
+            tests/test_ief2_trade_production.py \
+            tests/test_ief3_external_accounts.py \
+            tests/test_ief4_exchange_parity.py \
+            tests/test_ief5_financial_markets.py \
+            tests/test_ief6_crises_integration.py \
+            tests/test_ief_comprehensive_acceptance.py \
+            --junitxml=validation-results/rr2-regressions.xml
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          cases = ET.parse('validation-results/rr2-regressions.xml').getroot().findall('.//testcase')
+          assert cases
+          assert not [(c.attrib, x) for c in cases for x in ('failure','error','skipped') if c.find(x) is not None]
+          print(f'PASS: {len(cases)} RR2 and cross-domain regression cases, no skipped cases')
+          PY
+      - name: RR2 read-only contextual and cross-domain G5 diagnostics
+        run: |
+          python -m scripts.rr2_scoped_referents --strict --output validation-results/rr2-evidence.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/rr2-evidence.json'))
+          assert (x['candidate_count'], x['review_count'], x['incomplete_count']) == (5, 1, 1)
+          assert len(x['g5_proposed_candidates']) == 4
+          assert x['g5_adopted_conclusions'] == 0
+          assert x['real_world_fact_assertions_generated'] == 0
+          assert x['source_unchanged']
+          print('PASS: scoped interpretations are *candidates*, not world claims')
+          PY
+      - name: Optional SHACL warning contract (incomplete is not inconsistent)
+        shell: bash
+        run: |
+          python - <<'PY'
+          from rdflib import Graph, Namespace
+          from rdflib.namespace import RDF, SH
+          from pyshacl import validate
+          e=Namespace('https://w3id.org/effo/')
+          x=Namespace('urn:effo:rr2:ci:')
+          shapes=Graph().parse('constraints/foundations/scoped-referent-review.ttl',format='turtle')
+          good=Graph()
+          good.add((x.r,RDF.type,e.ScopedReferentInterpretationRecord))
+          for p,o in ((e.rr2InterpretationRepresentation,x.description),
+                      (e.rr2InterpretationCandidateReferent,x.possibleReferent),
+                      (e.rr2InterpretationContext,x.context),
+                      (e.rr2InterpretationSource,x.sourceVersion),
+                      (e.rr2InterpretationProposition,x.hypothesis)):
+              good.add((x.r,p,o))
+          conforms,report,_=validate(good,shacl_graph=shapes,allow_warnings=True)
+          assert conforms and not list(report.subjects(RDF.type,SH.ValidationResult))
+          incomplete=Graph()
+          incomplete.add((x.r,RDF.type,e.ScopedReferentInterpretationRecord))
+          conforms,report,_=validate(incomplete,shacl_graph=shapes,allow_warnings=True)
+          results=list(report.subjects(RDF.type,SH.ValidationResult))
+          assert conforms and len(results)==5
+          assert all((r,SH.resultSeverity,SH.Warning) in report for r in results)
+          print('PASS: five optional completeness warnings, no logical inconsistency claim')
+          PY
+      - name: Offline RR2 import closure inventory (not a DL reasoner)
+        shell: bash
+        run: |
+          python -m scripts.inspect_ontology_modules --repo . \
+            --select https://w3id.org/effo/ontology/profiles/effo-scoped-referent-integration \
+            > validation-results/rr2-import-closure.json
+      - name: Archive evidence (engineering only, not scientific certification)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rr2-scoped-referent-engineering
+          path: validation-results/
+          if-no-files-found: warn
