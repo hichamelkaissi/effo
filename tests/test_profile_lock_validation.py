@@ -218,3 +218,45 @@ def test_diamond_olg_preserves_both_named_validation_routes(monkeypatch, tmp_pat
     ]
     with pytest.raises(AssertionError):
         module.check("nonexistent-stage")
+
+
+def test_game_theory_foundation_retains_integer_check_api(monkeypatch, tmp_path):
+    from scripts import check_game_theory_profile as module
+
+    calls = []
+
+    def verify(*args, **kwargs):
+        calls.append((args, kwargs))
+        return 25
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_extension_profile", verify)
+    assert module.check() == 25
+    assert len(calls) == 1
+    assert calls[0][0][0] == tmp_path
+    assert calls[0][0][3] == "registry/domains/game-theory/game-theory.json"
+
+
+def test_epistemic_game_profile_chain_preserves_two_stage_api(monkeypatch, tmp_path):
+    from scripts import check_epistemic_game_information_profiles as module
+
+    calls = []
+
+    def verify(*args, **kwargs):
+        calls.append((args, kwargs))
+        return 24 + len(calls)
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_extension_profile", verify)
+    for index, (previous, current, registry_name) in enumerate(module.STEPS, 1):
+        registry = tmp_path / registry_name
+        registry.parent.mkdir(parents=True, exist_ok=True)
+        registry.write_text(json.dumps({"term_count": 40 + index}), encoding="utf-8")
+
+    assert module.check() == [(25, 41), (26, 42)]
+    assert len(calls) == 2
+    for (args, _), (previous, current, registry_name) in zip(calls, module.STEPS):
+        assert args[:4] == (
+            tmp_path, "docs/validation/" + previous,
+            "docs/validation/" + current, registry_name,
+        )
