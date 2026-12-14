@@ -31,30 +31,23 @@ jobs:
           python-version: '3.12'
       - name: Install repository's declared development dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: RR1, RR2, G5, and IEF1-IEF6 regression gates
+      # RR6 + Foundation own complete cross-stage regression coverage.
+      # Run only this phase's distinct tests here; preserve standalone CLI/SHACL gates.
+      - name: RR2 focused regressions (no skipped cases)
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p validation-results
           python -m pytest -q --strict-markers -o xfail_strict=true \
-            tests/test_rr1_representation_referent.py \
-            tests/test_rr1_precommit_semantics.py \
             tests/test_rr2_scoped_referents.py \
-            tests/test_g5_structural_generalisation.py \
-            tests/test_ief1_international_relations.py \
-            tests/test_ief2_trade_production.py \
-            tests/test_ief3_external_accounts.py \
-            tests/test_ief4_exchange_parity.py \
-            tests/test_ief5_financial_markets.py \
-            tests/test_ief6_crises_integration.py \
-            tests/test_ief_comprehensive_acceptance.py \
             --junitxml=validation-results/rr2-regressions.xml
           python - <<'PY'
           from xml.etree import ElementTree as ET
           cases = ET.parse('validation-results/rr2-regressions.xml').getroot().findall('.//testcase')
-          assert cases
-          assert not [(c.attrib, x) for c in cases for x in ('failure','error','skipped') if c.find(x) is not None]
-          print(f'PASS: {len(cases)} RR2 and cross-domain regression cases, no skipped cases')
+          assert cases, 'Empty phase regression suite'
+          for case in cases:
+              assert not any(case.find(k) is not None for k in ('skipped', 'failure', 'error')), case.attrib
+          print('PASS: RR2 focused regressions with no skips or failures:', len(cases))
           PY
       - name: RR2 read-only contextual and cross-domain G5 diagnostics
         run: |

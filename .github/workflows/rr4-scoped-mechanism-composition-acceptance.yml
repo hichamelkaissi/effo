@@ -43,25 +43,24 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Install reproducible RDF and test dependencies
         run: python -m pip install -r requirements-dev.txt
-      - name: IEF1-IEF6 and RR1-RR4 targeted regression acceptance
+      # RR6 + Foundation own complete cross-stage regression coverage.
+      # Run only this phase's distinct tests here; preserve standalone CLI/SHACL gates.
+      - name: RR4 focused regressions (no skipped cases)
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p validation-results
-          python -m pytest -q \
-            tests/test_ief1_international_relations.py \
-            tests/test_ief2_trade_production.py \
-            tests/test_ief3_external_accounts.py \
-            tests/test_ief4_exchange_parity.py \
-            tests/test_ief5_financial_markets.py \
-            tests/test_ief6_crises_integration.py \
-            tests/test_rr1_representation_referent.py \
-            tests/test_rr1_precommit_semantics.py \
-            tests/test_rr2_scoped_referents.py \
-            tests/test_rr3_guarded_generalisation.py \
+          python -m pytest -q --strict-markers -o xfail_strict=true \
             tests/test_rr4_mechanism_composition.py \
-            --strict-markers -o xfail_strict=true \
             --junitxml=validation-results/rr4-regressions.xml
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          cases = ET.parse('validation-results/rr4-regressions.xml').getroot().findall('.//testcase')
+          assert cases, 'Empty phase regression suite'
+          for case in cases:
+              assert not any(case.find(k) is not None for k in ('skipped', 'failure', 'error')), case.attrib
+          print('PASS: RR4 focused regressions with no skips or failures:', len(cases))
+          PY
       - name: RR4 conditional AND-join, generic and direct-route gates
         shell: bash
         run: |
