@@ -2,6 +2,7 @@
 import json,re
 from pathlib import Path
 from rdflib import Graph,RDF,RDFS,OWL,Literal,XSD
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E,iri,one,require,parse
 from scripts.dependency_lock import resolve,verify
 from scripts.release_inventory import ontology_inventory,foundation_paths
@@ -17,9 +18,7 @@ def value_closure(root=ROOT):
     require({k:actual['modules'][k] for k in base['modules']}==base['modules'],'Foundation closure mismatch')
     return actual
 def schema_graph(root=ROOT):
-    g=Graph()
-    for row in value_closure(root)['modules'].values():g+=parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, value_closure(root))
 def validate(g,*,root=ROOT):
     schema=schema_graph(root)
     def kinds(c):return {c,*schema.transitive_subjects(RDFS.subClassOf,c)}
