@@ -1,0 +1,115 @@
+name: International economics and finance competency acceptance
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ontology/domains/international-economics-finance/**'
+      - 'constraints/domains/international-economics-finance/**'
+      - 'tests/test_ief*.py'
+      - 'tests/test_ontology_schema_contracts.py'
+      - 'tests/fixtures/international-economics-finance/**'
+      - 'scripts/ief*_competency.py'
+      - 'scripts/ief_comprehensive_acceptance.py'
+      - 'scripts/g5_structural_generalisation.py'
+      - 'docs/specifications/domains/ief*'
+      - 'requirements-dev.txt'
+      - '.github/workflows/international-economics-acceptance.yml'
+  pull_request:
+    paths:
+      - 'ontology/domains/international-economics-finance/**'
+      - 'constraints/domains/international-economics-finance/**'
+      - 'tests/test_ief*.py'
+      - 'tests/test_ontology_schema_contracts.py'
+      - 'tests/fixtures/international-economics-finance/**'
+      - 'scripts/ief*_competency.py'
+      - 'scripts/ief_comprehensive_acceptance.py'
+      - 'scripts/g5_structural_generalisation.py'
+      - 'docs/specifications/domains/ief*'
+      - 'requirements-dev.txt'
+      - '.github/workflows/international-economics-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  international-economics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Run six-domain ontology and adversarial tests once
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          python -m pytest -q tests/test_ief*.py tests/test_ontology_schema_contracts.py \
+            --strict-markers -o xfail_strict=true \
+            --junitxml=validation-results/ief-all-tests.xml
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          cases=ET.parse('validation-results/ief-all-tests.xml').getroot().findall('.//testcase')
+          assert cases, 'IEF competency test suite empty'
+          assert not any(any(case.find(x) is not None for x in ('skipped', 'failure', 'error')) for case in cases)
+          print('PASS: IEF1-IEF6 and shared structural tests, all completed:',len(cases))
+          PY
+      - name: Execute IEF1–IEF6 read-only structural and quantitative checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          for stage in 1 2 3 4 5 6; do
+            python -m "scripts.ief${stage}_competency" --root . --strict \
+              --output "validation-results/ief${stage}-competency.json"
+          done
+          python -m scripts.ief_comprehensive_acceptance --root . --strict \
+            --output validation-results/ief-integrated-acceptance.json
+      - name: Verify offline import closure of all international domain modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          for module in international-relations-foundations trade-production-networks external-accounts-positions-valuation exchange-rates-parity-arbitrage international-financial-markets-exposures international-crises-integration; do
+            python -m scripts.inspect_ontology_modules \
+              --select "https://w3id.org/effo/ontology/domains/international-economics-finance/${module}" \
+              >> validation-results/ief-import-inspection.txt
+          done
+      - name: Enforce SHACL advisory warnings and prevent accidental violations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from rdflib import Graph, Namespace
+          from rdflib.namespace import RDF, SH
+          from pyshacl import validate
+          e=Namespace('https://w3id.org/effo/')
+          cases=(
+              (1,'international-relations-review.ttl','CrossAreaClassificationRecord','urn:effo:ief1:example:',2),
+              (2,'trade-production-review.ttl','ProductionDependencyDescription','urn:effo:ief2:test:',2),
+          )
+          for number,shape_name,type_name,namespace,warnings in cases:
+              data=Graph().parse(f'tests/fixtures/international-economics-finance/ief{number}_hypothetical_cases.ttl',format='turtle')
+              shapes=Graph().parse('constraints/domains/international-economics-finance/'+shape_name,format='turtle')
+              conforms,report,_=validate(data,shacl_graph=shapes,allow_warnings=True)
+              assert conforms and not list(report.subjects(RDF.type,SH.ValidationResult)),number
+              bad=Graph()
+              bad.add((Namespace(namespace).missing,RDF.type,e[type_name]))
+              _,report,_=validate(bad,shacl_graph=shapes,allow_warnings=True)
+              results=list(report.subjects(RDF.type,SH.ValidationResult))
+              assert len(results)==warnings,(number,len(results))
+              assert all(severity==SH.Warning for severity in report.objects(None,SH.resultSeverity))
+          data=Graph().parse('tests/fixtures/international-economics-finance/ief3_hypothetical_cases.ttl',format='turtle')
+          conforms,_,report=validate(data,shacl_graph='constraints/domains/international-economics-finance/external-accounts-review.ttl',inference='none',allow_warnings=True)
+          assert conforms,report
+          assert e.ExternalStockFlowReconciliationDescription in set(data.objects(None,RDF.type))
+          print('PASS: optional IEF1-IEF3 review warnings; no OWL-world truth promoted')
+          PY
+      - name: Archive all IEF semantic and review evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: international-economics-competency-evidence
+          path: validation-results/
+          if-no-files-found: warn

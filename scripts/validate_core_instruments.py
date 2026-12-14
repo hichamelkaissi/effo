@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from rdflib import Graph,RDF,RDFS,OWL,Literal,XSD
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E,iri,one,require,parse
 from scripts.dependency_lock import resolve
 from scripts.release_inventory import ontology_inventory
@@ -22,9 +23,7 @@ def instruments_closure(root=ROOT):
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual
 def schema_graph(root=ROOT):
-    g=Graph()
-    for row in instruments_closure(root)['modules'].values():g+=parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, instruments_closure(root))
 PROFILE={'instrumentAgreement': ('FinancialInstrument', 'EconomicAgreement', 1, 1), 'instrumentTerms': ('FinancialInstrument', 'InstrumentTerms', 1, None), 'instrumentMaturity': ('FinancialInstrument', 'TemporalContext', 0, 1), 'positionInstrument': ('FinancialPosition', 'FinancialInstrument', 1, 1), 'positionBearer': ('FinancialPosition', 'EconomicAgent', 1, 1), 'positionContext': ('FinancialPosition', 'Context', 1, 1), 'positionValidity': ('FinancialPosition', 'TemporalContext', 1, 1), 'positionClaim': ('FinancialAssetPosition', 'DirectedClaim', 0, None), 'positionObligation': ('FinancialLiabilityPosition', 'EconomicObligation', 0, None), 'cashFlowTerms': ('ContractualCashFlow', 'InstrumentTerms', 1, 1), 'cashFlowInstrument': ('ContractualCashFlow', 'FinancialInstrument', 1, 1), 'cashFlowPayer': ('ContractualCashFlow', 'EconomicAgent', 1, 1), 'cashFlowPayee': ('ContractualCashFlow', 'EconomicAgent', 1, 1), 'cashFlowAmount': ('ScheduledCashFlow', 'QuantityValue', 1, 1), 'cashFlowDue': ('ScheduledCashFlow', 'TemporalContext', 1, 1), 'cashFlowCondition': ('ContingentCashFlow', 'Proposition', 1, 1), 'cashFlowRelatedPayment': ('ContractualCashFlow', 'PaymentActivity', 0, None), 'exposurePosition': ('FinancialExposureRecord', 'FinancialPosition', 1, 1), 'exposureAmount': ('FinancialExposureRecord', 'QuantityValue', 1, 1), 'exposureTime': ('FinancialExposureRecord', 'TemporalContext', 1, 1), 'exposureContext': ('FinancialExposureRecord', 'Context', 1, 1), 'vulnerabilityTarget': ('VulnerabilityAssessment', 'FinancialPosition', 1, 1), 'vulnerabilityMethod': ('VulnerabilityAssessment', 'AssessmentMethod', 1, 1), 'vulnerabilityConclusion': ('VulnerabilityAssessment', 'Proposition', 1, 1), 'lossEventPosition': ('FinancialLossEvent', 'FinancialPosition', 1, 1), 'lossEventTime': ('FinancialLossEvent', 'TemporalContext', 1, 1), 'lossEventContext': ('FinancialLossEvent', 'Context', 1, 1), 'potentialLossExposure': ('PotentialLossEstimate', 'FinancialExposureRecord', 1, 1), 'potentialLossAmount': ('PotentialLossEstimate', 'QuantityValue', 1, 1), 'potentialLossMethod': ('PotentialLossEstimate', 'AssessmentMethod', 1, 1), 'riskExposure': ('FinancialRiskEstimate', 'FinancialExposureRecord', 1, 1), 'riskProbability': ('FinancialRiskEstimate', 'QuantityValue', 1, 1), 'riskMethod': ('FinancialRiskEstimate', 'AssessmentMethod', 1, 1), 'riskOutcome': ('FinancialRiskEstimate', 'Proposition', 1, 1), 'riskHorizon': ('FinancialRiskEstimate', 'TemporalContext', 1, 1), 'realisedLossEvent': ('RealisedLossRecord', 'FinancialLossEvent', 1, 1), 'realisedLossAmount': ('RealisedLossRecord', 'QuantityValue', 1, 1)}
 def validate(g,*,root=ROOT):
     schema=schema_graph(root);module=parse(Path(root)/MODULE)

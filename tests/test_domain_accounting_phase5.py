@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, Literal, SH, OWL, XSD, URIRef
 from rdflib.plugins.sparql.parser import parseQuery
-from scripts.check_accounting_phase5_profile import check
-from scripts.check_accounting_phase4_profile import check as historical_check
+from scripts.check_accounting_profiles import check_phase5 as check
+from scripts.check_accounting_profiles import check_phase4 as historical_check
 
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')

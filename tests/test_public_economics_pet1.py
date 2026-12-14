@@ -8,6 +8,8 @@ import json
 
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +38,8 @@ PROPS = {
 }
 
 
+
+bounded_rdfs = partial(bounded_positive_closure, max_passes=10, subproperties=True)
 def read(path):
     return Graph().parse(ROOT / path, format='turtle')
 
@@ -54,29 +58,6 @@ def unseen(): return read(UN)
 
 @pytest.fixture(scope='module')
 def register(): return json.loads((ROOT / REG).read_text(encoding='utf-8'))
-
-
-def bounded_rdfs(schema, records):
-    """Finite positive domain/range/subclass/subproperty closure; no open-world negation."""
-    result = schema + records
-    for _ in range(10):
-        old = len(result)
-        for prop, _, sup in list(result.triples((None, RDFS.subPropertyOf, None))):
-            for s, _, o in list(result.triples((None, prop, None))):
-                result.add((s, sup, o))
-        for prop, _, cls in list(result.triples((None, RDFS.domain, None))):
-            for s in list(result.subjects(prop, None)):
-                result.add((s, RDF.type, cls))
-        for prop, _, cls in list(result.triples((None, RDFS.range, None))):
-            for o in list(result.objects(None, prop)):
-                if isinstance(o, URIRef):
-                    result.add((o, RDF.type, cls))
-        for sub, _, sup in list(result.triples((None, RDFS.subClassOf, None))):
-            for s in list(result.subjects(RDF.type, sub)):
-                result.add((s, RDF.type, sup))
-        if old == len(result):
-            break
-    return result
 
 
 def scoped_cases(g, subject, context):

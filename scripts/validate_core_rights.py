@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from rdflib import Graph,RDF,RDFS,OWL
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E,iri,one,require,parse
 from scripts.validate_core_agents import agents_closure, validate as validate_agents
 from scripts.validate_core_resources import resources_closure,validate as validate_resources
@@ -20,9 +21,7 @@ def rights_closure(root=ROOT):
     return actual
 
 def schema_graph(root=ROOT):
-    g=Graph()
-    for row in rights_closure(root)['modules'].values(): g+=parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, rights_closure(root))
 
 # min/max counts apply to explicit records, not OWL existential requirements.
 FIELDS={

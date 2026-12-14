@@ -247,7 +247,8 @@ def test_release_manifest_source_bytes_and_historical_imports():
         # The Phase 4 accepted source-byte contract is *not* rewritten when
         # Phase 5 extends the live Java and Python validator. Instead, verify
         # archived immutable Phase 4 source copies against the original lock.
-        source = (ROOT / 'docs/validation/archive/financial-networks-phase4' / path
+        source = (ROOT / 'docs/validation/archive/financial-networks-phase4' /
+                  (path + '.txt' if path.endswith('.py') else path)
                   if path in original_phase4_sources else ROOT / path)
         assert sha256(source.read_bytes()).hexdigest() == digest, path
     assert lock['expected_total_owl_files']==60

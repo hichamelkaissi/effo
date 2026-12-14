@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -16,6 +18,9 @@ UN='tests/fixtures/domains/financial-institutions-regulation/fir6_unseen.ttl'
 REG='docs/specifications/domains/financial-institutions-regulation-fir6-competencies.json'
 PROPS={'exchangeSender': 'Entity', 'exchangeRecipient': 'Entity', 'exchangeContent': 'InformationContent', 'exchangeOversightAccount': 'InstitutionalOversightSpecification', 'exchangeSupervisoryAccount': 'SupervisoryReviewSpecification', 'exchangeProposition': 'Proposition', 'exchangeContext': 'Context', 'exchangeSource': 'SourceVersion', 'exchangeEvidenceAssessment': 'EvidenceAssessment'}
 IMPORTS={'https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment', 'https://w3id.org/effo/ontology/domains/banking-institutional-oversight'}
+
+closure = partial(bounded_positive_closure, max_passes=6, subproperties=False)
+
 def graph(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return graph(ONT)
@@ -25,20 +30,6 @@ def financial():return graph(FIN)
 def unseen():return graph(UN)
 @pytest.fixture(scope='module')
 def register():return json.loads((ROOT/REG).read_text(encoding='utf-8'))
-def closure(schema,data):
- out=schema+data
- for _ in range(6):
-  before=len(out)
-  for p,_,cl in list(out.triples((None,RDFS.domain,None))):
-   for s in list(out.subjects(p,None)):out.add((s,RDF.type,cl))
-  for p,_,cl in list(out.triples((None,RDFS.range,None))):
-   for o in list(out.objects(None,p)):
-    if isinstance(o,URIRef):out.add((o,RDF.type,cl))
-  for sub,_,sup in list(out.triples((None,RDFS.subClassOf,None))):
-   for s in list(out.subjects(RDF.type,sub)):out.add((s,RDF.type,sup))
-  if len(out)==before:break
- return out
-
 def test_fir6_identity(schema):
  assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema

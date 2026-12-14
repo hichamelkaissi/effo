@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -16,6 +18,8 @@ UN='tests/fixtures/domains/monetary-economics/mec4_unseen.ttl'
 REG='docs/specifications/domains/monetary-economics-mec4-competencies.json'
 PROPS={'transmissionOperation': 'CentralBankOperationAssessmentSpecification', 'transmissionMechanism': 'MacroMonetaryTransmissionSpecification', 'transmissionRateAccount': 'InformationContent', 'transmissionExpectation': 'EconomicExpectationRecord', 'transmissionCreditAccount': 'InformationContent', 'transmissionBehaviourAccount': 'InformationContent', 'transmissionOutcomeAccount': 'InformationContent', 'transmissionPolicyDecision': 'DecisionSituation', 'transmissionComparisonAccount': 'InformationContent', 'transmissionContext': 'Context', 'transmissionHorizon': 'TemporalContext', 'transmissionSource': 'SourceVersion', 'transmissionModel': 'ModelSpecification', 'transmissionProposition': 'Proposition', 'transmissionEvidenceAssessment': 'EvidenceAssessment'}
 QUERY='PREFIX e: <https://w3id.org/effo/>\nSELECT DISTINCT ?case ?mechanism ?expectation ?source WHERE {\n VALUES (?case ?context ?source) {\n  (<urn:effo:mec4:finance:uk_case> <urn:effo:mec4:finance:uk_2026> <urn:effo:mec4:finance:boe_2024>)\n }\n ?case a e:MonetaryTransmissionAssessmentSpecification ;\n   e:transmissionOperation ?operation ; e:transmissionMechanism ?mechanism ;\n   e:transmissionRateAccount ?rate ; e:transmissionExpectation ?expectation ;\n   e:transmissionCreditAccount ?credit ; e:transmissionBehaviourAccount ?behaviour ;\n   e:transmissionOutcomeAccount ?outcome ; e:transmissionPolicyDecision ?decision ;\n   e:transmissionComparisonAccount ?comparison ; e:transmissionContext ?context ;\n   e:transmissionHorizon ?horizon ; e:transmissionSource ?source ;\n   e:transmissionModel ?model ; e:transmissionProposition ?claim ;\n   e:transmissionEvidenceAssessment ?evidence .\n ?operation a e:CentralBankOperationAssessmentSpecification ;\n   e:centralOperationContext ?context ; e:centralOperationPolicyDecision ?decision .\n ?decision a e:DecisionSituation ; e:decisionScope ?context .\n ?model a e:MacroeconomicModelCase ; e:mmTransmission ?mechanism .\n ?rate a e:TermStructureSpecification ; e:termStructureContext ?context ; e:termStructureModel ?model .\n ?credit a e:InformationContent .\n ?behaviour a e:InformationContent .\n ?outcome a e:InformationContent .\n ?comparison a e:InformationContent .\n ?horizon a e:TemporalContext .\n ?claim a e:Proposition .\n ?evidence a e:EvidenceAssessment .\n ?expectation a e:EconomicExpectationRecord ; e:expectationContext ?context ;\n   e:expectationSource ?source .\n}'
+
+rdfs_closure = partial(bounded_positive_closure, max_passes=12, subproperties=False)
 def read(p): return Graph().parse(ROOT/p, format='turtle')
 @pytest.fixture(scope='module')
 def schema(): return read(ONT)
@@ -23,20 +27,6 @@ def schema(): return read(ONT)
 def financial(): return read(FIN)
 @pytest.fixture(scope='module')
 def unseen(): return read(UN)
-def rdfs_closure(schema,data):
- g=schema+data
- for _ in range(12):
-  before=len(g)
-  for p,_,c in list(g.triples((None,RDFS.domain,None))):
-   for s in list(g.subjects(p,None)): g.add((s,RDF.type,c))
-  for p,_,c in list(g.triples((None,RDFS.range,None))):
-   for o in list(g.objects(None,p)):
-    if isinstance(o,URIRef): g.add((o,RDF.type,c))
-  for c,_,parent in list(g.triples((None,RDFS.subClassOf,None))):
-   for s in list(g.subjects(RDF.type,c)): g.add((s,RDF.type,parent))
-  if len(g)==before:break
- return g
-
 def result(g):return {tuple(row) for row in g.query(QUERY)}
 def test_mec4_identity(schema):
  assert set(schema.subjects(RDF.type,OWL.Ontology))=={IRI}

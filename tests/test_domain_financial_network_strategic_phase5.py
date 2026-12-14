@@ -351,15 +351,19 @@ def test_phase5_import_and_archived_phase4_governance_contract():
     for path,sha in lock['new_sources_sha256'].items():
         if path.endswith('.md') or path == 'tests/test_domain_financial_network_clearing_phase4.py':
             continue  # Historical prose removed; retain byte checks on executable artefacts.
-        source=(ROOT/'docs/validation/archive/contingent-financial-support-phase6/phase5-alpha2'/(path+'.txt')
-                if path in phase6_archived_sources else ROOT/path)
+        if path.startswith('docs/validation/archive/financial-networks-phase4/') and path.endswith('.py'):
+            source = ROOT / (path + '.txt')
+        elif path in phase6_archived_sources:
+            source = ROOT / 'docs/validation/archive/contingent-financial-support-phase6/phase5-alpha2' / (path + '.txt')
+        else:
+            source = ROOT / path
         assert sha256(source.read_bytes()).hexdigest()==sha,path
     assert lock['version'] == '0.1.0-alpha.2'
     for path,expected_hash in lock['previous_phase5_artifacts_sha256'].items():
         assert sha256((ROOT/path).read_bytes()).hexdigest()==expected_hash,path
     old=json.loads((ROOT/'docs/validation/financial-networks-clearing-phase4-lock.json').read_text())
     for path in lock['phase4_archived_sources']:
-        copy=ROOT/'docs/validation/archive/financial-networks-phase4'/path
+        copy=ROOT/'docs/validation/archive/financial-networks-phase4'/(path + '.txt' if path.endswith('.py') else path)
         assert sha256(copy.read_bytes()).hexdigest()==old['new_sources_sha256'][path]
 
 

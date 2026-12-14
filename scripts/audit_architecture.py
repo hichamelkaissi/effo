@@ -5,7 +5,7 @@ It does not certify claims, economic truth, professional standards or releases.
 """
 from collections import defaultdict
 from pathlib import Path
-from rdflib import Graph, OWL, RDF, SH, URIRef
+from rdflib import Graph, OWL, RDF, RDFS, SH, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 VOCABULARY_KINDS = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
@@ -13,6 +13,12 @@ EQUIVALENCE_PREDICATES = (OWL.equivalentClass, OWL.equivalentProperty, OWL.sameA
 ACCOUNTING_ROOT = 'ontology/domains/accounting/accounting-digital-interoperability.ttl'
 HISTORICAL_ACCOUNTING_ROOT = 'ontology/profiles/effo-accounting-phase9-closure.ttl'
 BRIDGE_PROFILE = 'ontology/profiles/effo-cross-domain-integration.ttl'
+RR1_ALIGNMENT_PROFILE = 'ontology/profiles/effo-representation-referent-integration.ttl'
+RR1_ALIGNMENT_TARGETS = {
+    URIRef('https://w3id.org/effo/' + name)
+    for name in ('representationAbout', 'representationDenotes',
+                 'representationSource', 'representationProposition')
+}
 
 
 def _location(path, root):
@@ -140,8 +146,22 @@ def inspect(root=ROOT):
         raise ValueError('Historical accounting validation and domain-only closures unexpectedly coincide')
 
     for path, graph in graphs.items():
-        if _scope(path) == 'profile' and path != BRIDGE_PROFILE:
-            if any(subject != next(graph.subjects(RDF.type, OWL.Ontology)) for subject, _, _ in graph):
+        if _scope(path) == 'profile':
+            ontology = next(graph.subjects(RDF.type, OWL.Ontology))
+            additions = [(subject, predicate, obj) for subject, predicate, obj in graph
+                         if subject != ontology]
+            if path == RR1_ALIGNMENT_PROFILE:
+                # RR1 intentionally contains *one-way* semantic bridges, not merely
+                # imports. Permit only explicitly sourced EFFO subproperty alignments.
+                # This does not authorise owl:equivalentProperty, descriptions becoming
+                # events, identity axioms or arbitrary axioms in other profiles.
+                if any(predicate != RDFS.subPropertyOf
+                       or not isinstance(subject, URIRef)
+                       or not str(subject).startswith('https://w3id.org/effo/')
+                       or obj not in RR1_ALIGNMENT_TARGETS
+                       for subject, predicate, obj in additions):
+                    raise ValueError(f'{path}: unreviewed RR1 alignment axiom')
+            elif path != BRIDGE_PROFILE and additions:
                 raise ValueError(f'{path}: an import-only profile asserts extra axioms')
         # Exact identity/equivalence across any domain requires a separately
         # reviewed, explicit alignment change. The current ontology declares no

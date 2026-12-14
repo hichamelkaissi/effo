@@ -3,7 +3,7 @@ from pathlib import Path
 from rdflib import Graph, Namespace, OWL, RDF, SH, URIRef, Literal
 import json, importlib.util
 import pytest
-from scripts.check_accounting_phase9_profile import check
+from scripts.check_accounting_profiles import check_phase9 as check
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 X=Namespace('urn:effo:accounting-phase9-synthetic/')

@@ -13,24 +13,26 @@
 
 <p align="center"><strong>Formal semantics · Modular economics and finance · Epistemic discipline · Symbolic reasoning · Knowledge-graph interoperability</strong></p>
 
-**EFFO** is an open-source, modular **OWL 2 DL ontology** for expressing economic and financial entities, relationships, decisions, models, assumptions and claims in a machine-interpretable form. Its foundations and extensions also support problems that cross disciplinary boundaries, including unfamiliar theories and new scientific claims.
+**EFFO** is a modular **OWL 2 DL foundational ontology for economics and finance**, built to connect formal economic structure with disciplined reasoning about scientific knowledge. It represents agents, institutions, rights, transactions, markets, models, assumptions, evidence and claims using machine-interpretable semantics—without collapsing theory into observation or inference into fact.
 
-> [!IMPORTANT]
-> **An ontology is not a populated knowledge graph, a numerical model or a truth oracle.** EFFO provides semantic distinctions and reasoning structures. A mathematically valid model result, a well-sourced assertion, an empirical observation and an established real-world fact must not be silently treated as equivalent. Conclusions depend on the assumptions, evidence and contexts that justify them.
+EFFO is designed for problems that do not fit neatly inside one discipline. Its foundational vocabulary, independently selectable domain modules and epistemic extensions provide a coherent basis for **symbolic reasoning across established and unfamiliar theories**, including the representation of hypotheses and research claims from new sources. The same semantics can underpin **attributed, context-aware knowledge graphs**.
 
-## What makes EFFO different?
+## What EFFO brings together
 
-| Capability | Design principle |
+| Capability | What it enables |
 | :--- | :--- |
-| **Foundational and modular** | Reuse common concepts without requiring every specialist domain to be imported. |
-| **Cross-domain reasoning** | Combine concepts from multiple disciplines in one problem while preserving their different roles. |
-| **Epistemologically aware** | Represent scientific claims, assumptions, evidence, provenance, objections and context-qualified assessments. |
-| **Contextual applicability** | Keep an inference valid in its original setting distinct from whether its conclusion is justified elsewhere. |
-| **Theory-neutral by default** | Do not impose one equilibrium, valuation method, financing objective or empirical model on all applications. |
-| **Knowledge-graph ready** | Supply reusable RDF/OWL semantics for independently constructed, provenance-aware knowledge graphs. |
-| **Tested semantics** | Check selected module closures with Python, SHACL and OWL 2 DL/HermiT competency validation. |
+| **Foundational semantic architecture** | Shared distinctions for entities, events, roles, relationships, time, value, measurements, actions and information content. |
+| **Broad economics and finance coverage** | Independently composable modules spanning economic theory, financial institutions and markets, banking, regulation, risk, accounting, networks and beyond. |
+| **Epistemic reasoning by design** | Explicit representation of propositions, sources, evidence, model assumptions, competing interpretations, defeaters and qualified assessments. |
+| **Context-aware transfer** | Distinguish results established under one model or context from conclusions warranted in another; make transfer assumptions and bridge arguments explicit. |
+| **Guarded generalisation and structural reasoning** | Represent structural correspondences, candidate explanations and conditional inferences without promoting resemblance or correlation into established causality. |
+| **Open-world discipline** | Preserve unknowns, alternatives and incompleteness; absent evidence does not automatically imply falsehood. |
+| **Knowledge-graph interoperability** | Modular RDF/OWL vocabularies, opt-in semantic profiles and qualified export structures for application-built knowledge graphs. |
+| **Executable competency contracts** | Positive, adversarial and integration tests using RDF, SHACL, Python and OWL/HermiT to check specified entailments and safeguards. |
 
-## Architecture and epistemological reasoning
+**The defining principle:** a claim may be precisely represented without being endorsed; a model may be valid under its assumptions without describing reality; and a conclusion may be inferable without yet being justified for a new context. EFFO makes those differences usable in formal knowledge representation.
+
+## Architecture: semantics, evidence and reasoning
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"edgeLabelBackground":"#ffffff00","lineColor":"#788594"}}}%%
@@ -76,71 +78,65 @@ flowchart TB
     linkStyle default stroke:#788594,stroke-width:2px
 ```
 
-**How to read this diagram:** Solid arrows in the ontology layer show *conceptual reuse*, not a requirement to load every module. Dashed arrows identify optional cross-cutting semantics. The lower pipeline is an **illustrative application workflow**, not a claim that EFFO itself parses papers, verifies truth or automatically builds knowledge graphs.
+The **upper layer is EFFO itself**: reusable foundations, economic and financial semantics, and opt-in epistemic extensions. The **lower layer is an illustrative downstream workflow**: external systems extract or curate attributed claims from papers, reports or disclosures, examine evidence and assumptions, populate knowledge graphs, and apply validation or reasoning. EFFO supplies the formal vocabulary and reasoning contracts; it does not claim to be a document parser, an oracle of scientific truth or a pre-populated universal graph.
 
-**The epistemological step matters.** When a claim is extracted from a new paper or report, an application should preserve who asserted it, its model and assumptions, the evidence and inference offered, relevant defeaters, and whether the grounds extend to the intended context. If one transfer argument fails, a narrower result or independently supported conclusion may still hold. Assessment is not the same as certification of truth.
+## Ontology coverage
 
-## Ontology modules
+### Foundations and economic-financial core
 
-### Foundational ontology
-
-| Module | Covers |
+| Layer | Modules |
 | :--- | :--- |
-| [Entity](ontology/foundations/entity.ttl) | Entities, identity, roles and information content |
-| [Relation](ontology/foundations/relation.ttl) | Relations, propositions and formal representations |
-| [Epistemology](ontology/foundations/epistemology.ttl) | Scientific modelling, evidence and the status of claims |
-| [Context](ontology/foundations/context.ttl) | Time, provenance, applicability and contextual qualifications |
+| **Foundational ontology** | [Entity](ontology/foundations/entity.ttl) · [Relation](ontology/foundations/relation.ttl) · [Epistemology](ontology/foundations/epistemology.ttl) · [Context](ontology/foundations/context.ttl) |
+| **Economic and financial core** | [Agents](ontology/core/agents.ttl) · [Resources](ontology/core/resources.ttl) · [Rights and obligations](ontology/core/rights-obligations.ttl) · [Value and money](ontology/core/value-money.ttl) · [Activities](ontology/core/activities.ttl) · [Financial instruments](ontology/core/financial-instruments.ttl) · [Measurement](ontology/core/measurement.ttl) · [Decisions](ontology/core/decisions.ttl) |
 
-The [foundation entry point](ontology/effo.ttl) supplies the foundational import closure. The [economic and financial core entry point](ontology/core/economic-financial-core.ttl) provides an additional integrated selection.
+Use the [foundation entry point](ontology/effo.ttl) or the [integrated economic-financial core](ontology/core/economic-financial-core.ttl). Specialist domains are opt-in: applications select the import closures they need, rather than loading every discipline by default.
 
-### Economic and financial core
+### Specialist domains
 
-| Module | Covers |
-| :--- | :--- |
-| [Agents and institutions](ontology/core/agents.ttl) | Agents, organisations, institutions and roles |
-| [Resources and capital](ontology/core/resources.ttl) | Economic resources, goods, services and uses |
-| [Rights and obligations](ontology/core/rights-obligations.ttl) | Claims, entitlements, obligations and agreements |
-| [Value and money](ontology/core/value-money.ttl) | Monetary values, prices, costs and valuations |
-| [Activities and exchange](ontology/core/activities.ttl) | Economic activity, transactions, payments and settlement |
-| [Financial instruments](ontology/core/financial-instruments.ttl) | Instruments, positions, contingent flows and exposures |
-| [Economic measurement](ontology/core/measurement.ttl) | Stock-flow distinctions, quantities, rates and aggregation |
-| [Preferences and decisions](ontology/core/decisions.ttl) | Decision alternatives, preferences, objectives and expectations |
+EFFO's domain architecture currently spans **20 specialist areas**. These are evolving semantic modules with specific competency coverage, not a claim that any entire discipline has been exhaustively axiomatized.
 
-### Optional and specialised domains
+| Area | Representative ontology modules | Scope |
+| :--- | :--- | :--- |
+| **Microeconomics** | [microeconomics consumer](ontology/domains/microeconomics/microeconomics-consumer.ttl) · [microeconomics general equilibrium](ontology/domains/microeconomics/microeconomics-general-equilibrium.ttl) | Consumer and production theory, uncertainty, welfare and equilibrium |
+| **Game theory** | [game theory](ontology/domains/game-theory/game-theory.ttl) · [game information structures](ontology/domains/game-theory/game-information-structures.ttl) | Strategic interaction, information, signalling, equilibrium refinements and global games |
+| **Macroeconomics** | [macroeconomic models](ontology/domains/macroeconomics/macroeconomic-models.ttl) · [national accounts foundations](ontology/domains/macroeconomics/national-accounts-foundations.ttl) | Growth, macroeconomic models, national accounts and model evolution |
+| **Accounting** | [accounting identities cashflows](ontology/domains/accounting/accounting-identities-cashflows.ttl) · [accounting digital interoperability](ontology/domains/accounting/accounting-digital-interoperability.ttl) | Recognition, reporting, reconciliation, cashflows and digital interoperability |
+| **Banking** | [banking intermediation](ontology/domains/banking/banking-intermediation.ttl) · [banking balance sheet liquidity](ontology/domains/banking/banking-balance-sheet-liquidity.ttl) | Intermediation, funding, balance sheets, liquidity and institutional oversight |
+| **Monetary economics** | [monetary arrangements](ontology/domains/monetary-economics/monetary-arrangements.ttl) · [central bank operations](ontology/domains/monetary-economics/central-bank-operations.ttl) | Money creation, monetary arrangements, central banking and liquidity support |
+| **Public economics** | [collective provision assessments](ontology/domains/public-economics/collective-provision-assessments.ttl) · [expenditure distribution assessments](ontology/domains/public-economics/expenditure-distribution-assessments.ttl) | Tax incidence, collective provision, redistribution and fiscal assessments |
+| **International economics and finance** | [external accounts positions valuation](ontology/domains/international-economics-finance/external-accounts-positions-valuation.ttl) · [international crises integration](ontology/domains/international-economics-finance/international-crises-integration.ttl) | Trade, external accounts, exchange rates, capital flows and crises |
+| **Financial institutions and regulation** | [institutional functions](ontology/domains/financial-institutions-regulation/institutional-functions.ttl) · [institutional information exchange](ontology/domains/financial-institutions-regulation/institutional-information-exchange.ttl) | Institutional functions, regulation, intermediation and information exchange |
+| **Financial instruments and markets** | [instrument issuance](ontology/domains/financial-instruments-markets/instrument-issuance.ttl) · [clearing settlement](ontology/domains/financial-instruments-markets/clearing-settlement.ttl) | Issuance, trading, market information, clearing and settlement |
+| **Financial networks** | [financial network topology](ontology/domains/financial-networks/financial-network-topology.ttl) · [financial network clearing](ontology/domains/financial-networks/financial-network-clearing.ttl) | Network exposures, topology, clearing and strategic repayment |
+| **Financial support** | [contingent financial support](ontology/domains/financial-support/contingent-financial-support.ttl) | Contingent support and commitment structures |
+| **Asset pricing** | [asset pricing payoffs](ontology/domains/asset-pricing/asset-pricing-payoffs.ttl) · [asset pricing portfolio](ontology/domains/asset-pricing/asset-pricing-portfolio.ttl) | Payoffs, portfolios, pricing mechanisms and intertemporal claims |
+| **Corporate finance** | [corporate finance allocation](ontology/domains/corporate-finance/corporate-finance-allocation.ttl) · [corporate finance governance](ontology/domains/corporate-finance/corporate-finance-governance.ttl) | Capital allocation, corporate claims, valuation scenarios and governance |
+| **Derivatives** | [options contingent rights](ontology/domains/derivatives/options-contingent-rights.ttl) · [swaps multiperiod performance](ontology/domains/derivatives/swaps-multiperiod-performance.ttl) | Options, forwards, futures, swaps and contingent obligations |
+| **Fixed income and credit** | [debt cash flow obligations](ontology/domains/fixed-income-credit/debt-cash-flow-obligations.ttl) · [interest rate term structures](ontology/domains/fixed-income-credit/interest-rate-term-structures.ttl) | Debt cash flows, term structures and obligation-performance assessments |
+| **Market microstructure** | [market mechanisms](ontology/domains/market-microstructure/market-mechanisms.ttl) · [execution liquidity](ontology/domains/market-microstructure/execution-liquidity.ttl) | Trading interests, execution, market mechanisms and liquidity |
+| **Risk management** | [risk measurement](ontology/domains/risk-management/risk-measurement.ttl) · [stress analysis](ontology/domains/risk-management/stress-analysis.ttl) | Risk measurement, aggregation, stress analysis and situations |
+| **Statistics and econometrics** | [statistical inference](ontology/domains/statistics/statistical-inference.ttl) · [causal identification](ontology/domains/statistics/causal-identification.ttl) | Estimation, inference, evaluation and causal identification |
+| **Machine learning** | [learning tasks](ontology/domains/machine-learning/learning-tasks.ttl) · [model explanations](ontology/domains/machine-learning/model-explanations.ttl) | Learning tasks, sequential decisions and model explanation |
 
-These are **bounded alpha implementations**, not claims that any discipline has been completely encoded. Select and combine the modules relevant to a problem, respecting their actual declared imports.
+### Epistemology, generalisation and qualified knowledge graphs
 
-| Domain | Example entry point |
-| :--- | :--- |
-| Microeconomics | [Consumer theory](ontology/domains/microeconomics/microeconomics-consumer.ttl) · [General equilibrium](ontology/domains/microeconomics/microeconomics-general-equilibrium.ttl) |
-| Game theory | [Game theory](ontology/domains/game-theory/game-theory.ttl) · [Information structures](ontology/domains/game-theory/game-information-structures.ttl) |
-| Macroeconomics | [Macroeconomic models](ontology/domains/macroeconomics/macroeconomic-models.ttl) · [National accounts](ontology/domains/macroeconomics/national-accounts-foundations.ttl) |
-| Accounting | [Independent accounting profile](ontology/profiles/effo-accounting.ttl) |
-| Financial networks | [Independent financial-network profile](ontology/profiles/effo-financial-networks.ttl) · [Topology](ontology/domains/financial-networks/financial-network-topology.ttl) |
-| Financial support | [Contingent financial support](ontology/domains/financial-support/contingent-financial-support.ttl) |
-| Statistics and econometrics | [Statistical inference](ontology/domains/statistics/statistical-inference.ttl) · [Causal identification](ontology/domains/statistics/causal-identification.ttl) |
-| Asset pricing | [Payoffs](ontology/domains/asset-pricing/asset-pricing-payoffs.ttl) · [Portfolios](ontology/domains/asset-pricing/asset-pricing-portfolio.ttl) · [Mechanisms](ontology/domains/asset-pricing/asset-pricing-mechanisms.ttl) |
-| Corporate finance | [Allocation](ontology/domains/corporate-finance/corporate-finance-allocation.ttl) · [Claims](ontology/domains/corporate-finance/corporate-finance-claims.ttl) · [Valuation scenarios](ontology/domains/corporate-finance/corporate-finance-valuation-scenarios.ttl) · [Governance](ontology/domains/corporate-finance/corporate-finance-governance.ttl) |
+The [epistemic evaluation](ontology/extensions/epistemology/epistemic-evaluation.ttl) and [epistemic guardian](ontology/extensions/epistemology/epistemic-guardian.ttl) extensions provide vocabulary for assessing claims against evidence, models, assumptions and objections. Additional modules cover [representation–referent bridges](ontology/extensions/epistemology/representation-referent-bridges.ttl), [scoped interpretations](ontology/extensions/epistemology/scoped-referent-interpretations.ttl), [guarded cross-domain generalisation](ontology/extensions/epistemology/guarded-cross-domain-generalisation.ttl), [mechanism composition](ontology/extensions/epistemology/scoped-mechanism-composition.ttl) and [conditional inference](ontology/extensions/reasoning/scoped-conditional-inference.ttl).
 
-### Cross-domain epistemology
+The [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) provides an opt-in composition. Its [SHACL constraints](constraints/extensions/epistemology/) complement, rather than replace, OWL semantics.
 
-The [epistemic evaluation extension](ontology/extensions/epistemology/epistemic-evaluation.ttl) and [epistemic guardian extension](ontology/extensions/epistemology/epistemic-guardian.ttl) support evidence-sensitive and defeasible assessment. Their corresponding [SHACL profiles](constraints/extensions/epistemology/) are separate from OWL imports. The [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) is an optional development composition, not a universal import for every domain.
+Crucially, EFFO can preserve:
+- **Attribution:** who claimed what, from which versioned source.
+- **Interpretation:** which referent, model and context a proposition concerns.
+- **Inference:** which premises, mechanisms and warrants support a candidate conclusion.
+- **Qualification:** what is contested, missing, conditional, revised or context-bound.
+- **Transfer:** whether evidence for one setting can justify an inference elsewhere.
+- **Export:** how qualified assertions enter downstream knowledge graphs without becoming unconditional real-world facts.
 
-EFFO can represent a model result without asserting its empirical validity; a source attribution without endorsing its truth; and a conclusion supported independently of an unsuccessful contextual transfer. The ontology does not impose one philosophical theory of knowledge as a compulsory axiom.
+These distinctions allow the same ontology to accommodate rival hypotheses, changing models and structurally novel problems without hardcoding a single economic theory as universal truth.
 
-### Using the review profiles
+## Get started
 
-For evidence and model-aware evaluation, load the [integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) with its OWL imports. Its closure supplies the foundation axioms for `EvidenceItem`, `ModelSpecification` and `SourceVersion`. Users composing smaller graphs can load [context](ontology/foundations/context.ttl) alongside the epistemic-evaluation extension.
-
-Corporate finance reached C6 on 12 December 2026. The [C6 review manifest](docs/specifications/domains/corporate-finance-c6-review-profile.json) lists the six SHACL files used together on the corporate and coastal case studies. Merge those shapes and run pySHACL on the instance data with its required type information. The corporate integration query retrieves reviews for inspection, including held reviews. An agent acting on readiness must check the review outcome and validate the graph. [Executable examples](tests/test_corporate_finance_c6.py)
-
-For a supported transfer, the target inference uses the original result and a sourced bridge. When an intermediate inference supplies a premise, link the consuming warrant to that specific inference with `<urn:effo:contextual-applicability-review:premiseWarrant>`. Record all such inferential dependencies in the submitted route. Independent support needs its own grounds in the target inquiry. Separate observations can come from the same document. The checks operate on the dependencies and evidence identities supplied in the graph. [Contextual review policy](constraints/profiles/epistemology/contextual-applicability-review.ttl)
-
-An agent adopting an assessment of a revised model can apply the [model-revision adoption profile](constraints/profiles/epistemology/model-revision-adoption.ttl) alongside the base Guardian and model-evolution shapes. Mark the impact as `AdoptedRevisionImpact` in the `urn:effo:model-revision-adoption:` namespace and supply its `revision`, `context` and `warrant` in that namespace. Record any known open objections with `openDefeater`. The warrant must concern the exact claim and an inquiry about the revised child model. Ordinary attributed assessments can record what an author concluded.
-
-## Getting started
-
-The repository targets Python 3.12 in CI. From a local checkout:
+EFFO targets Python 3.12 in CI.
 
 ```bash
 git clone https://github.com/hichamelkaissi/effo.git
@@ -149,46 +145,73 @@ python -m pip install -r requirements-dev.txt
 python -m scripts.inspect_ontology_modules
 ```
 
-Inspect a particular independently selectable root and its local import closure:
+Inspect the independent financial-network profile and its import closure:
 
 ```bash
-python -m scripts.inspect_ontology_modules \
-  --select https://w3id.org/effo/ontology/profiles/effo-financial-networks
+python -m scripts.inspect_ontology_modules --select https://w3id.org/effo/ontology/profiles/effo-financial-networks
 ```
 
-For reproducible candidate packaging, use [`scripts/build_alpha_candidate.py`](scripts/build_alpha_candidate.py), which requires explicit `--select` and `--output` arguments. Candidate packaging is **not** release certification.
+The [module inspector](scripts/inspect_ontology_modules.py) and [alpha-candidate packager](scripts/build_alpha_candidate.py) support explicit module selection and reproducible candidate assemblies. Packaging is not itself a release certificate.
 
-## Validation
+## Validation and developer workflows
 
-EFFO uses **RDF/Turtle**, **OWL 2 DL**, **SHACL**, Python tests and **OWL API/HermiT**. Its validation workflows exercise positive and adversarial cases, import-closure contracts and bounded cross-domain competencies.
+EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
 
 ```bash
 python -m pip install -r requirements-ci.txt
 python scripts/run_strict_validation.py
 ```
 
-- [Foundation validation](.github/workflows/foundation-validation.yml): Python/SHACL regressions, OWL/HermiT checks and unified execution evidence.
-- [Modular competency validation](.github/workflows/modular-competency-validation.yml): independent and opt-in module reasoning checks.
-
-Passing tests demonstrate the **specified properties of the tested configurations**. They do not establish that every combination is consistent, that all scientific claims are true, or that EFFO is production-complete.
-
-## Repository structure
-
-| Location | Purpose |
+| CI responsibility | Workflow |
 | :--- | :--- |
-| [`ontology/`](ontology/) | Authoritative OWL/Turtle semantics and optional profiles |
-| [`constraints/`](constraints/) | SHACL validation shapes and opt-in review profiles |
-| [`mappings/`](mappings/) | Optional RDFS alignments between EFFO model terms |
-| [`registry/`](registry/) | Machine-readable semantics and governance registries |
-| [`tests/`](tests/) | Fixtures, expected inferences and adversarial regression tests |
-| [`scripts/`](scripts/) | Module discovery, validation and candidate packaging tools |
-| [`tools/owl-validation/`](tools/owl-validation/) | Java OWL validation and HermiT integration |
-| [`docs/specifications/`](docs/specifications/) · [`docs/validation/`](docs/validation/) | **Machine-readable** requirements, locks and test contracts (not academic documentation) |
+| Foundation, Python and OWL evidence | [Foundation validation](.github/workflows/foundation-validation.yml) |
+| Independent module reasoning | [Modular competency validation](.github/workflows/modular-competency-validation.yml) |
+| Symbolic reasoning and transfer | [Symbolic reasoning acceptance](.github/workflows/symbolic-reasoning-acceptance.yml) |
+| Interpretation, epistemic composition and KG qualification | [Epistemic stack acceptance](.github/workflows/epistemic-stack-acceptance.yml) |
+| International economic and financial competencies | [International economics acceptance](.github/workflows/international-economics-acceptance.yml) |
+| Specialist domain audits | [Specialist domain audits](.github/workflows/specialist-domain-audits.yml) |
 
-Academic source books, downloaded research papers and populated knowledge graphs are **not bundled** in this repository. Application-specific assertions and bibliographies belong in separately attributed datasets and projects.
+The Foundation Python/SHACL job now defaults to **four pytest-xdist workers** using `loadfile` scheduling. Override with `EFFO_PYTEST_WORKERS=2`, `6` or `8` locally, or use the Foundation workflow's manual `python_workers` input. Higher parallelism is a benchmark option, not a guarantee of faster runs: compare `validation-results/pytest-timings.json` and runner memory before raising the default further. Every worker setting retains strict test collection, JUnit reconciliation and no-skip acceptance checks.
 
-## Development status and licence
+The test infrastructure supports **functional group selection** without erasing historical competency identifiers:
 
-EFFO is in **alpha development**. Some domains are intentionally partial, and validation is limited to its recorded competency scope. Stable release certification, universal model coverage and independent validation of arbitrary research claims are not implied.
+```bash
+python -m pytest -q -m effo_ontology
+python -m pytest -q -m effo_domains
+python -m pytest -q -m effo_reasoning
+python -m pytest -q -m effo_epistemology
+python -m pytest -q -m effo_integration
+```
 
-Contributions to reusable semantics, new-domain competency questions, interoperability mappings and validation tests are welcome. EFFO is released under the [MIT Licence](LICENSE).
+Additional markers include `effo_validation` and `effo_crosscutting`. These local selections **do not replace the complete acceptance suite**. The strict runner checks test collection and execution evidence; OWL/HermiT remains an independent reasoning gate.
+
+Historical accounting closure checks have been consolidated into [one phase-aware validator](scripts/check_accounting_profiles.py), while preserving the underlying source locks:
+
+```bash
+python -m scripts.check_accounting_profiles --all
+python -m pytest -q tests/test_accounting_profile_unification.py
+```
+
+A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies functional groupings and candidate duplications. Generated reports belong in CI artefacts, not in the active semantic repository; archival restoration metadata is kept under [validation archives](docs/validation/archive/).
+
+## Repository map
+
+| Path | Purpose |
+| :--- | :--- |
+| [`ontology/`](ontology/) | Authoritative OWL/Turtle vocabularies, foundations, domains and optional profiles |
+| [`constraints/`](constraints/) | SHACL validation and advisory review profiles |
+| [`mappings/`](mappings/) | Optional cross-model alignments |
+| [`registry/`](registry/) | Machine-readable semantic registries |
+| [`tests/`](tests/) | Competency examples, adversarial cases and regression fixtures |
+| [`scripts/`](scripts/) | Module inspection, validation and packaging utilities |
+| [`tools/owl-validation/`](tools/owl-validation/) | OWL API / HermiT verification |
+| [`docs/specifications/`](docs/specifications/) | Machine-readable specifications and contracts |
+| [`docs/validation/`](docs/validation/) | Versioned validation locks and historical evidence |
+
+## Development and contribution
+
+EFFO is an **active alpha ontology** with a broad modular foundation and a substantial suite of engineered competency checks. Its architecture is explicitly designed for extension to new economic, financial and cross-disciplinary problems. Scientific generalisation over independently selected unseen papers, exhaustive coverage of all module compositions and production-release certification are distinct evaluations—not claims inferred from passing authored tests.
+
+Contributions that strengthen semantic coherence, epistemic expressiveness, cross-domain interoperability, computational reasoning and reproducible validation are welcome.
+
+**Licence:** [MIT](LICENSE). 

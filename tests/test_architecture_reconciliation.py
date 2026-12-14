@@ -132,3 +132,28 @@ def test_structural_control_rejects_undisclosed_semantic_profile_axiom(tmp_path)
     g.serialize(profile, format='turtle')
     with pytest.raises(ValueError, match='import-only profile asserts extra axioms'):
         inspect(tmp_path)
+
+
+def test_rr1_one_way_alignment_profile_is_not_mistaken_for_import_only(tmp_path):
+    base = _minimal_model(tmp_path)
+    profile = tmp_path / 'ontology/profiles/effo-representation-referent-integration.ttl'
+    _write_ontology(tmp_path, 'ontology/profiles/effo-representation-referent-integration.ttl',
+                    base + 'rr1-profile')
+    g = Graph().parse(profile, format='turtle')
+    g.add((URIRef('https://w3id.org/effo/iefSubject'), RDFS.subPropertyOf,
+           URIRef('https://w3id.org/effo/representationAbout')))
+    g.serialize(profile, format='turtle')
+    assert inspect(tmp_path)['ontology_documents'] == 6
+
+
+def test_rr1_alignment_profile_cannot_inject_unrelated_axioms(tmp_path):
+    base = _minimal_model(tmp_path)
+    profile = tmp_path / 'ontology/profiles/effo-representation-referent-integration.ttl'
+    _write_ontology(tmp_path, 'ontology/profiles/effo-representation-referent-integration.ttl',
+                    base + 'rr1-profile')
+    g = Graph().parse(profile, format='turtle')
+    g.add((URIRef('https://w3id.org/effo/description'), RDFS.subClassOf,
+           URIRef('https://w3id.org/effo/PaymentActivity')))
+    g.serialize(profile, format='turtle')
+    with pytest.raises(ValueError, match='unreviewed RR1 alignment axiom'):
+        inspect(tmp_path)

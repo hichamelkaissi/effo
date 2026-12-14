@@ -10,24 +10,6 @@ SHAPES_G = Graph().parse(ROOT / SHAPES,format='turtle')
 DATA_G = Graph().parse(ROOT / DATA,format='turtle')
 
 
-def test_ontology_iri_import_and_version():
-    ids=list(SCHEMA.subjects(RDF.type,OWL.Ontology))
-    assert len(ids)==1
-    assert str(ids[0]).endswith('/trade-production-networks')
-    assert list(SCHEMA.objects(ids[0],OWL.imports))==[E['ontology/domains/international-economics-finance/international-relations-foundations']]
-    assert len(list(SCHEMA.objects(ids[0],OWL.versionIRI)))==1
-
-
-def test_every_new_term_documented():
-    for kind in [OWL.Class,OWL.ObjectProperty]:
-        terms=set(SCHEMA.subjects(RDF.type,kind))
-        assert terms
-        for term in terms:
-            assert str(term).startswith(str(E))
-            assert SCHEMA.value(term,RDFS.label)
-            assert SCHEMA.value(term,RDFS.comment)
-
-
 def test_no_hard_coded_trade_model_or_real_world_instances():
     for p in [OWL.equivalentClass,OWL.equivalentProperty,OWL.sameAs,OWL.propertyChainAxiom,OWL.inverseOf,OWL.hasKey]:
         assert not list(SCHEMA.triples((None,p,None)))

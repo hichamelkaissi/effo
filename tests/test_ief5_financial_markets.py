@@ -8,27 +8,28 @@ def read():
     return Graph().parse(ROOT/TBOX, format='turtle'), Graph().parse(ROOT/DATA, format='turtle')
 
 
-def test_ontology_and_exact_dependency():
-    schema, _ = read()
-    ids = list(schema.subjects(RDF.type, OWL.Ontology))
-    assert len(ids) == 1
-    assert list(schema.objects(ids[0], OWL.imports)) == [E['ontology/domains/international-economics-finance/exchange-rates-parity-arbitrage']]
-    assert len(list(schema.objects(ids[0], OWL.versionIRI))) == 1
+
+import pytest
 
 
-def test_new_terms_documented():
-    schema, _ = read()
-    for kind in (OWL.Class, OWL.ObjectProperty):
-        terms = set(schema.subjects(RDF.type, kind))
-        assert terms
-        for t in terms:
-            assert str(t).startswith(str(E))
-            assert schema.value(t, RDFS.label)
-            assert schema.value(t, RDFS.comment)
+@pytest.fixture(scope='module')
+def baseline_graphs():
+    """Parse immutable source inputs once for this competency suite."""
+    return read()
 
 
-def test_no_global_equality_chains_or_invented_instances():
-    schema, _ = read()
+@pytest.fixture
+def graphs(baseline_graphs):
+    """Each test receives isolated graphs; adversarial mutations never leak."""
+    schema, data = baseline_graphs
+    schema_copy, data_copy = Graph(), Graph()
+    schema_copy += schema
+    data_copy += data
+    return schema_copy, data_copy
+
+
+def test_no_global_equality_chains_or_invented_instances(graphs):
+    schema, _ = graphs
     for p in (OWL.equivalentClass, OWL.equivalentProperty, OWL.sameAs, OWL.propertyChainAxiom, OWL.inverseOf):
         assert not list(schema.triples((None, p, None)))
     assert not list(schema.subjects(RDF.type, OWL.NamedIndividual))
@@ -42,8 +43,8 @@ def test_evaluation_contract():
     assert r['input_unchanged']
 
 
-def test_nonfinancial_case_reuses_structure_without_financial_flow():
-    schema, data=read()
+def test_nonfinancial_case_reuses_structure_without_financial_flow(graphs):
+    schema, data=graphs
     c=closure(schema,data)
     assert (H.cl1,RDF.type,E.InternationalFinancialFlowDescription) not in c
     assert (H.cl1,RDF.type,E.InformationContent) in c
@@ -51,67 +52,67 @@ def test_nonfinancial_case_reuses_structure_without_financial_flow():
     assert (H.careView,RDF.type,E.InternationalFinancialNetworkView) not in c
 
 
-def test_sources_and_risk_claims_not_facts():
-    schema, data=read()
+def test_sources_and_risk_claims_not_facts(graphs):
+    schema, data=graphs
     c=closure(schema,data)
     assert (H.funding,RDF.type,E.PaymentActivity) not in c
     assert (H.l1,RDF.type,E.FinancialNetworkStressTransmissionHypothesis) not in c
     assert (H.mismatch,E.applicationPremise,H.premise) not in c
 
 
-def test_two_independent_views():
-    _,data=read()
+def test_two_independent_views(graphs):
+    _,data=graphs
     results=two_step_candidates(data)
     assert len(results)==2
     assert {x['view'] for x in results}=={str(H.view),str(H.careView)}
 
 
-def test_path_is_direction_sensitive():
-    _,data=read()
+def test_path_is_direction_sensitive(graphs):
+    _,data=graphs
     data.set((H.l2,E.ief5LinkFrom,H.other))
     r=two_step_candidates(data)
     assert len(r)==1 and r[0]['view']==str(H.careView)
 
 
-def test_missing_premise_fails_closed():
-    _,data=read()
+def test_missing_premise_fails_closed(graphs):
+    _,data=graphs
     data.remove((H.l2,E.ief5LinkTo,H.fundC))
     assert len(two_step_candidates(data))==1
 
 
-def test_context_leak_prevented():
-    _,data=read()
+def test_context_leak_prevented(graphs):
+    _,data=graphs
     data.set((H.l2,E.ief5LinkContext,H.careCtx))
     assert len(two_step_candidates(data))==1
 
 
-def test_ambiguous_direction_fails_closed():
-    _,data=read()
+def test_ambiguous_direction_fails_closed(graphs):
+    _,data=graphs
     data.add((H.l2,E.ief5LinkFrom,H.alternativeOrigin))
     assert len(two_step_candidates(data))==1
 
 
-def test_ambiguous_view_context_fails_closed():
-    _,data=read()
+def test_ambiguous_view_context_fails_closed(graphs):
+    _,data=graphs
     data.add((H.view,E.ief5ViewContext,H.careCtx))
     assert len(two_step_candidates(data))==1
 
 
-def test_reversed_order_is_not_inferred():
-    _,data=read()
+def test_reversed_order_is_not_inferred(graphs):
+    _,data=graphs
     rs=two_step_candidates(data)
     assert not any(x['origin']==str(H.fundC) and x['destination']==str(H.bankA) for x in rs)
 
 
-def test_no_world_links_written():
-    _,data=read()
+def test_no_world_links_written(graphs):
+    _,data=graphs
     before=set(data)
     two_step_candidates(data)
     assert before==set(data)
 
 
-def test_soft_shacl_review_targets_new_classes():
-    schema,_=read()
+def test_soft_shacl_review_targets_new_classes(graphs):
+    schema,_=graphs
     shapes=Graph().parse(ROOT/SHAPES,format='turtle')
     assert len(list(shapes.subjects(RDF.type,SH.NodeShape)))==3
     classes=set(schema.subjects(RDF.type,OWL.Class))

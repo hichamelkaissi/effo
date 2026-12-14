@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -17,6 +19,8 @@ UN='tests/fixtures/domains/public-economics/pet6_unseen.ttl'
 REG='docs/specifications/domains/public-economics-pet6-competencies.json'
 CLS=E.FiscalGovernanceEvaluationSpecification
 PROPS={'fiscalGovernanceFiscalAccount': 'PublicFinanceArrangementSpecification', 'fiscalGovernancePositionAccount': 'FiscalPositionAssessmentSpecification', 'fiscalGovernanceOversightAccount': 'InstitutionalOversightSpecification', 'fiscalGovernanceDecision': 'DecisionSituation', 'fiscalGovernanceAlternative': 'SocialAlternativeSpecification', 'fiscalGovernanceWelfareAccount': 'WelfareEvaluationSpecification', 'fiscalGovernanceRule': 'InstitutionalRule', 'fiscalGovernanceContext': 'Context', 'fiscalGovernanceSource': 'SourceVersion', 'fiscalGovernanceModel': 'ModelSpecification', 'fiscalGovernanceProposition': 'Proposition', 'fiscalGovernanceEvidenceAssessment': 'EvidenceAssessment'}
+
+closure = partial(bounded_positive_closure, max_passes=6, subproperties=False)
 def graph(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return graph(ONT)
@@ -46,20 +50,6 @@ SELECT DISTINCT ?review ?fiscal ?position ?oversight ?choice ?alternative ?evalu
  ?alternative e:wfAlternativeModel ?model .
 }"""
 def joined(g,context):return {tuple(r) for r in g.query(QUERY,initBindings={'context':context})}
-def closure(schema,data):
- out=schema+data
- for _ in range(6):
-  old=len(out)
-  for p,_,r in list(out.triples((None,RDFS.domain,None))):
-   for s in list(out.subjects(p,None)):out.add((s,RDF.type,r))
-  for p,_,r in list(out.triples((None,RDFS.range,None))):
-   for o in list(out.objects(None,p)):
-    if isinstance(o,URIRef):out.add((o,RDF.type,r))
-  for sub,_,sup in list(out.triples((None,RDFS.subClassOf,None))):
-   for s in list(out.subjects(RDF.type,sub)):out.add((s,RDF.type,sup))
-  if len(out)==old:break
- return out
-
 def test_pet6_ontology_identity(schema):
  assert set(schema.subjects(RDF.type,OWL.Ontology))=={IRI}
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema

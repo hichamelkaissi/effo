@@ -4,7 +4,7 @@ import importlib.util
 import pytest
 from rdflib import Graph, Namespace, Literal, XSD, SH, OWL, RDF
 from rdflib.plugins.sparql.parser import parseQuery
-from scripts.check_accounting_phase7_profile import check
+from scripts.check_accounting_profiles import check_phase7 as check
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 X=Namespace('urn:effo:accounting-phase7-synthetic/')

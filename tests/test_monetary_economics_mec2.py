@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, Literal
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,6 +40,8 @@ PROPS = {
 }
 
 
+
+bounded_rdfs = partial(bounded_positive_closure, max_passes=12, subproperties=False)
 def read(path): return Graph().parse(ROOT / path, format='turtle')
 
 @pytest.fixture(scope='module')
@@ -48,21 +52,6 @@ def finance(): return read(FIN)
 def unseen(): return read(UN)
 @pytest.fixture(scope='module')
 def registry(): return json.loads((ROOT / REG).read_text())
-
-
-def bounded_rdfs(schema, records):
-    result = schema + records
-    for _ in range(12):
-        old = len(result)
-        for prop, _, domain in list(result.triples((None, RDFS.domain, None))):
-            for subj in list(result.subjects(prop, None)): result.add((subj, RDF.type, domain))
-        for prop, _, range_ in list(result.triples((None, RDFS.range, None))):
-            for obj in list(result.objects(None, prop)):
-                if isinstance(obj, URIRef): result.add((obj, RDF.type, range_))
-        for sub, _, parent in list(result.triples((None, RDFS.subClassOf, None))):
-            for subj in list(result.subjects(RDF.type, sub)): result.add((subj, RDF.type, parent))
-        if len(result) == old: break
-    return result
 
 
 def accounting_join(g, arrangement, context, definition):

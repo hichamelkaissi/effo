@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -27,6 +29,8 @@ PROPS={
 'distributionModel':'ModelSpecification',
 'distributionEvidenceAssessment':'EvidenceAssessment',
 }
+
+limited_rdfs = partial(bounded_positive_closure, max_passes=8, subproperties=True)
 def read(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(ONT)
@@ -41,23 +45,6 @@ def without(g,*triples):
  for t in g:x.add(t)
  for t in triples:x.remove(t)
  return x
-
-def limited_rdfs(schema,data):
- """Positive RDFS domain/range/subclass fragment only; neither full OWL nor negative entailment proof."""
- g=schema+data
- for _ in range(8):
-  previous=len(g)
-  for p,_,parent in list(g.triples((None,RDFS.subPropertyOf,None))):
-   for subject,_,obj in list(g.triples((None,p,None))):g.add((subject,parent,obj))
-  for p,_,cls in list(g.triples((None,RDFS.domain,None))):
-   for subject in list(g.subjects(p,None)):g.add((subject,RDF.type,cls))
-  for p,_,cls in list(g.triples((None,RDFS.range,None))):
-   for obj in list(g.objects(None,p)):
-    if isinstance(obj,URIRef):g.add((obj,RDF.type,cls))
-  for child,_,parent in list(g.triples((None,RDFS.subClassOf,None))):
-   for subject in list(g.subjects(RDF.type,child)):g.add((subject,RDF.type,parent))
-  if len(g)==previous:break
- return g
 
 # Require actual link chain, shared context, and programme-specific association;
 # never infer linkage by co-occurring account holders or familiar vocabulary.

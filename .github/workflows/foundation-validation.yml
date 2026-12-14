@@ -1,13 +1,23 @@
 name: Foundation validation
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      python_workers:
+        description: 'Pytest workers (4 default; benchmark 2, 6, 8 against runner memory)'
+        type: choice
+        required: false
+        default: '4'
+        options: ['2', '4', '6', '8']
 permissions:
   contents: read
 jobs:
   python-shacl:
     runs-on: ubuntu-24.04
+    env:
+      EFFO_PYTEST_WORKERS: ${{ inputs.python_workers || '4' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

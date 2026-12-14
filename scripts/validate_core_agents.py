@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from rdflib import Graph, RDF, RDFS, OWL, URIRef
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E, iri, require, one, parse
 from scripts.dependency_lock import resolve, verify
 from scripts.release_inventory import ontology_inventory, foundation_paths
@@ -26,10 +27,7 @@ def agents_closure(root=ROOT):
 
 
 def schema_graph(root=ROOT):
-    g = Graph()
-    for row in agents_closure(root)['modules'].values():
-        g += parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, agents_closure(root))
 
 
 def validate(g, *, root=ROOT):

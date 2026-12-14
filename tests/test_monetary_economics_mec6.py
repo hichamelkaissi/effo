@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,6 +20,8 @@ REG='docs/specifications/domains/monetary-economics-mec6-competencies.json'
 PROPS={'liquiditySupportOperation': 'CentralBankOperationAssessmentSpecification', 'liquiditySupportFramework': 'MonetaryPolicyFrameworkAssessmentSpecification', 'liquiditySupportFacilityAccount': 'InformationContent', 'liquiditySupportFundingScenario': 'FundingLiquidityScenarioSpecification', 'liquiditySupportRiskResponse': 'RiskResponseSpecification', 'liquiditySupportCollateralAccount': 'InformationContent', 'liquiditySupportNetworkAccount': 'FinancialNetworkSnapshot', 'liquiditySupportPrudentialAccount': 'PrudentialAssessmentSpecification', 'liquiditySupportFiscalPosition': 'FiscalPositionAssessmentSpecification', 'liquiditySupportFinancialPosition': 'FinancialPosition', 'liquiditySupportAuthorityAccount': 'InformationContent', 'liquiditySupportContext': 'Context', 'liquiditySupportSource': 'SourceVersion', 'liquiditySupportModel': 'ModelSpecification', 'liquiditySupportProposition': 'Proposition', 'liquiditySupportEvidenceAssessment': 'EvidenceAssessment'}
 IMPORTS=['https://w3id.org/effo/ontology/domains/monetary-economics/monetary-policy-frameworks', 'https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity', 'https://w3id.org/effo/ontology/domains/banking-risk-response', 'https://w3id.org/effo/ontology/domains/financial-network-foundations', 'https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment', 'https://w3id.org/effo/ontology/domains/public-economics/fiscal-positions-and-scenarios']
 
+
+bounded_rdfs = partial(bounded_positive_closure, max_passes=12, subproperties=False)
 def read(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(ONT)
@@ -25,20 +29,6 @@ def schema():return read(ONT)
 def financial():return read(FIN)
 @pytest.fixture(scope='module')
 def unseen():return read(UN)
-
-def bounded_rdfs(schema,data):
- g=schema+data
- for _ in range(12):
-  previous=len(g)
-  for prop,_,cls in list(g.triples((None,RDFS.domain,None))):
-   for s in list(g.subjects(prop,None)):g.add((s,RDF.type,cls))
-  for prop,_,cls in list(g.triples((None,RDFS.range,None))):
-   for o in list(g.objects(None,prop)):
-    if isinstance(o,URIRef):g.add((o,RDF.type,cls))
-  for sub,_,parent in list(g.triples((None,RDFS.subClassOf,None))):
-   for s in list(g.subjects(RDF.type,sub)):g.add((s,RDF.type,parent))
-  if previous==len(g):break
- return g
 
 # All sixteen links must be joined to typed cross-domain witnesses, with a common context,
 # source and model when those supporting accounts specify one. This is retrieval, not causality.
