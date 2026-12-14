@@ -290,7 +290,15 @@ def test_optional_review_policies_parse():
 
 
 def test_acceptance_workflow_exists():
-    assert (ROOT / '.github/workflows/risk-management-acceptance-audit.yml').exists()
+    # The domain gate is now a named matrix case, not a standalone YAML file.
+    workflow = ROOT / '.github/workflows/specialist-domain-audits.yml'
+    assert workflow.is_file()
+    content = workflow.read_text(encoding='utf-8')
+    assert 'risk-management' in content
+    assert 'tests/test_risk_management_r[1-7].py' in content
+    assert 'scripts.r7_acceptance_audit' in content
+    assert '--junit-xml' in content and '--check' in content
+    assert 'uses: actions/upload-artifact@v6' in content
 
 
 def test_script_and_registry_are_repo_relative():
