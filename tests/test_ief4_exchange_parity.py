@@ -8,6 +8,15 @@ from scripts.ief4_competency import E,H,ROOT,TBOX,FIXTURE,SHAPES,assess,quotatio
 S=Graph().parse(ROOT/TBOX,format='turtle')
 D=Graph().parse(ROOT/FIXTURE,format='turtle')
 
+import pytest
+
+
+@pytest.fixture(scope='module')
+def expanded():
+    """Read-only inferred baseline for the three classification contracts."""
+    return lightweight_closure(S, D)
+
+
 def copy_graph():
     g=Graph();g+=D;return g
 
@@ -21,19 +30,16 @@ def test_no_global_equivalences_or_chains():
 def test_rdfs_positive_and_negative_contract():
     assert assess()['status']=='passed'
 
-def test_forward_is_not_transaction():
-    g=lightweight_closure(S,D)
-    assert (H.forward,RDF.type,E.ExchangeQuotationDescription) in g
-    assert (H.forward,RDF.type,E.TransactionPriceRecord) not in g
+def test_forward_is_not_transaction(expanded):
+    assert (H.forward,RDF.type,E.ExchangeQuotationDescription) in expanded
+    assert (H.forward,RDF.type,E.TransactionPriceRecord) not in expanded
 
-def test_expected_is_not_forward():
-    g=lightweight_closure(S,D)
-    assert (H.expectation,RDF.type,E.ExchangeQuotationDescription) in g
-    assert (H.expectation,RDF.type,E.ForwardExchangeQuotationDescription) not in g
+def test_expected_is_not_forward(expanded):
+    assert (H.expectation,RDF.type,E.ExchangeQuotationDescription) in expanded
+    assert (H.expectation,RDF.type,E.ForwardExchangeQuotationDescription) not in expanded
 
-def test_nonfinancial_ratio_is_not_trade_event():
-    g=lightweight_closure(S,D)
-    assert (H.nonFinancialQuote,RDF.type,E.InternationalTradeFlowDescription) not in g
+def test_nonfinancial_ratio_is_not_trade_event(expanded):
+    assert (H.nonFinancialQuote,RDF.type,E.InternationalTradeFlowDescription) not in expanded
 
 def test_covered_parity_is_conditional():
     r=conditional_assessment(D,H.covered)
