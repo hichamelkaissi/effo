@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF,RDFS,OWL,SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -15,6 +17,9 @@ FIN='tests/fixtures/domains/financial-institutions-regulation/fir5_financial.ttl
 UN='tests/fixtures/domains/financial-institutions-regulation/fir5_unseen.ttl'
 REG='docs/specifications/domains/financial-institutions-regulation-fir5-competencies.json'
 PROPS={'prudentialSubject': 'Entity', 'prudentialRuleAccount': 'InstitutionalOversightSpecification', 'prudentialPerimeterAccount': 'RegulatoryPerimeterAssessment', 'prudentialSupervisoryAccount': 'SupervisoryReviewSpecification', 'prudentialRiskAccount': 'InformationContent', 'prudentialProposition': 'Proposition', 'prudentialContext': 'Context', 'prudentialSource': 'SourceVersion', 'prudentialEvidenceAssessment': 'EvidenceAssessment'}
+
+closure = partial(bounded_positive_closure, max_passes=5, subproperties=False)
+
 def graph(p):return Graph().parse(ROOT/p,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return graph(ONT)
@@ -24,19 +29,6 @@ def financial():return graph(FIN)
 def unseen():return graph(UN)
 @pytest.fixture(scope='module')
 def register():return json.loads((ROOT/REG).read_text(encoding='utf8'))
-def closure(schema,data):
- g=schema+data
- for _ in range(5):
-  before=len(g)
-  for p,_,c in list(g.triples((None,RDFS.domain,None))):
-   for x in list(g.subjects(p,None)):g.add((x,RDF.type,c))
-  for p,_,c in list(g.triples((None,RDFS.range,None))):
-   for x in list(g.objects(None,p)):
-    if isinstance(x,URIRef):g.add((x,RDF.type,c))
-  for sub,_,sup in list(g.triples((None,RDFS.subClassOf,None))):
-   for x in list(g.subjects(RDF.type,sub)):g.add((x,RDF.type,sup))
-  if len(g)==before:break
- return g
 def test_fir5_identity(schema):
  assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema

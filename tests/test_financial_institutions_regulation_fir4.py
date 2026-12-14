@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph,Namespace,URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF,RDFS,OWL,SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -16,6 +18,9 @@ UN='tests/fixtures/domains/financial-institutions-regulation/fir4_unseen.ttl'
 REG='docs/specifications/domains/financial-institutions-regulation-fir4-competencies.json'
 PROPS={'supervisionSubject': 'Entity', 'supervisionOversightAccount': 'InstitutionalOversightSpecification', 'supervisionPerimeterAccount': 'RegulatoryPerimeterAssessment', 'supervisionRiskAccount': 'InformationContent', 'supervisionProposition': 'Proposition', 'supervisionDecisionSituation': 'DecisionSituation', 'supervisionContext': 'Context', 'supervisionSource': 'SourceVersion', 'supervisionEvidenceAssessment': 'EvidenceAssessment'}
 
+
+closure = partial(bounded_positive_closure, max_passes=5, subproperties=False)
+
 def graph(p):return Graph().parse(ROOT/p,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return graph(ONT)
@@ -25,20 +30,6 @@ def financial():return graph(FIN)
 def unseen():return graph(UN)
 @pytest.fixture(scope='module')
 def reg():return json.loads((ROOT/REG).read_text(encoding='utf8'))
-
-def closure(schema,data):
- out=schema+data
- for _ in range(5):
-  before=len(out)
-  for prop,_,cls in list(out.triples((None,RDFS.domain,None))):
-   for subj in list(out.subjects(prop,None)):out.add((subj,RDF.type,cls))
-  for prop,_,cls in list(out.triples((None,RDFS.range,None))):
-   for obj in list(out.objects(None,prop)):
-    if isinstance(obj,URIRef):out.add((obj,RDF.type,cls))
-  for sub,_,parent in list(out.triples((None,RDFS.subClassOf,None))):
-   for subj in list(out.subjects(RDF.type,sub)):out.add((subj,RDF.type,parent))
-  if len(out)==before:break
- return out
 
 def test_fir4_ontology_identity(schema):
  assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]

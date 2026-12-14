@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
@@ -20,6 +22,9 @@ PROPS={'perimeterSubject':E.Entity,'perimeterFunctionAccount':E.InstitutionalFun
  'perimeterOversightAccount':E.InstitutionalOversightSpecification,'perimeterClaim':E.Proposition,
  'perimeterContext':E.Context,'perimeterSource':E.SourceVersion,
  'perimeterEvidenceAssessment':E.EvidenceAssessment}
+
+closure = partial(bounded_positive_closure, max_passes=5, subproperties=False)
+
 def read(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(MODULE)
@@ -27,20 +32,6 @@ def schema():return read(MODULE)
 def fin():return read(FIN)
 @pytest.fixture(scope='module')
 def unseen():return read(UNSEEN)
-def closure(s,d):
- g=s+d
- for _ in range(5):
-  before=len(g)
-  for p,_,cl in list(g.triples((None,RDFS.domain,None))):
-   for a in list(g.subjects(p,None)):g.add((a,RDF.type,cl))
-  for p,_,cl in list(g.triples((None,RDFS.range,None))):
-   for obj in list(g.objects(None,p)):
-    if isinstance(obj,URIRef):g.add((obj,RDF.type,cl))
-  for cl,_,sup in list(g.triples((None,RDFS.subClassOf,None))):
-   for a in list(g.subjects(RDF.type,cl)):g.add((a,RDF.type,sup))
-  if len(g)==before:break
- return g
-
 def test_fir3_identity_and_version(schema):
  assert (IRI,RDF.type,OWL.Ontology) in schema
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema

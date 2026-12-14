@@ -28,6 +28,10 @@ DOMAINS = (
     ("pet4", "public-economics/expenditure-distribution-assessments", 8, True),
     ("pet5", "public-economics/fiscal-positions-and-scenarios", 6, False),
     ("pet6", "public-economics/fiscal-governance-policy-evaluation", 6, False),
+    ("fir3", "financial-institutions-regulation/regulatory-perimeter-assessment", 5, False),
+    ("fir4", "financial-institutions-regulation/supervisory-review", 5, False),
+    ("fir5", "financial-institutions-regulation/prudential-assessment", 5, False),
+    ("fir6", "financial-institutions-regulation/institutional-information-exchange", 6, False),
 )
 
 
