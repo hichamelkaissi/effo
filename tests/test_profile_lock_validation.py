@@ -104,3 +104,35 @@ def test_additive_profile_rejects_contract_drift(locked_profile, change, expecte
     (root / "current.json").write_text(json.dumps(current), encoding="utf-8")
     with pytest.raises(ValueError, match=expected):
         check(root)
+
+
+@pytest.mark.parametrize(
+    "module_name, registry_name",
+    [
+        ("check_signalling_screening_profile", "signalling-screening"),
+        ("check_equilibrium_refinements_profile", "equilibrium-refinements"),
+        ("check_global_games_selection_profile", "global-games-selection"),
+    ],
+)
+def test_game_theory_entry_points_preserve_result_contract(
+    monkeypatch, tmp_path, module_name, registry_name
+):
+    """Refactoring must preserve established two-number check() results."""
+    import importlib
+
+    module = importlib.import_module("scripts." + module_name)
+    registry = tmp_path / "registry/domains/game-theory" / (registry_name + ".json")
+    registry.parent.mkdir(parents=True, exist_ok=True)
+    registry.write_text(json.dumps({"term_count": 7}), encoding="utf-8")
+    called = []
+
+    def verify(*args, **kwargs):
+        called.append((args, kwargs))
+        return 29
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_extension_profile", verify)
+    assert module.check() == (29, 7)
+    assert len(called) == 1
+    assert called[0][0][0] == tmp_path
+    assert called[0][0][3] == module.REGISTRY
