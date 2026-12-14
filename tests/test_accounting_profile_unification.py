@@ -38,9 +38,12 @@ def test_no_live_python_or_workflow_references_obsolete_checkers():
     roots = (ROOT / "scripts", ROOT / "tests", ROOT / ".github" / "workflows", ROOT / "tools")
     sources = (p for folder in roots for p in folder.rglob("*")
                if p.is_file() and p.suffix.lower() in (".py", ".yml", ".yaml", ".java"))
+    obsolete_references = []
     for source in sources:
         if "archive" in source.parts or "__pycache__" in source.parts:
             continue
         content = source.read_text(encoding="utf-8")
         for phase in EXPECTED_TERMS:
-            assert f"check_accounting_phase{phase}_profile" not in content, source
+            if f"check_accounting_phase{phase}_profile" in content:
+                obsolete_references.append(source.relative_to(ROOT).as_posix())
+    assert not obsolete_references, sorted(set(obsolete_references))
