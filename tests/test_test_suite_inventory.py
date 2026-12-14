@@ -324,3 +324,22 @@ def test_script_references_from_nested_tooling_and_root_yaml_are_not_missed(tmp_
     assert result["references"]["scripts/nested_target.py"] == ["tools/audit/runner.py"]
     assert result["references"]["scripts/root_yaml_target.py"] == ["release.yaml"]
     assert result["unreferenced_candidates"] == ["scripts/archived_only.py"]
+
+
+def test_inventory_includes_yaml_workflows_without_changing_pytest_collection(tmp_path):
+    """Both GitHub-supported workflow suffixes belong in the static inventory."""
+    (tmp_path / "tests").mkdir()
+    workflows = tmp_path / ".github" / "workflows"
+    workflows.mkdir(parents=True)
+    (workflows / "primary.yml").write_text(
+        "run: pytest tests/test_primary.py\n", encoding="utf-8"
+    )
+    (workflows / "secondary.yaml").write_text(
+        "run: pytest tests/test_secondary.py\n", encoding="utf-8"
+    )
+    report = build_inventory(tmp_path)
+    assert report["counts"]["workflow_files"] == 2
+    assert report["explicit_workflow_test_references"] == {
+        ".github/workflows/primary.yml": ["tests/test_primary.py"],
+        ".github/workflows/secondary.yaml": ["tests/test_secondary.py"],
+    }
