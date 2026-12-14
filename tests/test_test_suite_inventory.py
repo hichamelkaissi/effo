@@ -170,7 +170,7 @@ def test_international_economics_workflow_has_six_competency_engines():
     assert "tests/test_ief*.py" in content
     assert "tests/test_ontology_schema_contracts.py" in content
     assert "SH.ValidationResult" in content
-    assert "independent" not in content.lower() or "no" in content.lower()
+    assert "--strict" in content and "--junitxml" in content
 
 def test_historical_generated_pytest_reports_not_committed_to_active_tree():
     root = Path(__file__).resolve().parents[1]

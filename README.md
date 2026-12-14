@@ -169,6 +169,8 @@ python scripts/run_strict_validation.py
 
 - [Foundation validation](.github/workflows/foundation-validation.yml): Python/SHACL regressions, OWL/HermiT checks and unified execution evidence.
 - [Modular competency validation](.github/workflows/modular-competency-validation.yml): independent and opt-in module reasoning checks.
+- [Symbolic reasoning](.github/workflows/symbolic-reasoning-acceptance.yml) and [epistemic composition/KG qualification](.github/workflows/epistemic-stack-acceptance.yml): standalone contextual, abductive and warrant-guarded reasoning checks.
+- [International economics](.github/workflows/international-economics-acceptance.yml) and [specialist domain audits](.github/workflows/specialist-domain-audits.yml): grouped domain competency validation.
 
 ### Lean functional test groups
 
@@ -186,7 +188,7 @@ The remaining groups are `effo_validation` and `effo_crosscutting`. A selected g
 
 For conservative bounded xdist benchmarking, the Foundation workflow defaults to two workers; manual runs may select 2, 4, 6 or 8 workers when runner resources permit. Locally set `EFFO_PYTEST_WORKERS=4` before running `scripts/run_strict_validation.py` if benchmarking four workers. Measure elapsed time and memory before changing the default.
 
-Run `python -m scripts.test_suite_inventory` to inspect function groups and duplicate-test **candidates**, to examine the test inventory; historical pytest reports are recorded in `docs/validation/archive/retired-pytest-reports-2026-12-14.json`. Neither tool deletes files. Unseen-paper understanding and scientific generality still require independently selected, adjudicated evaluation.
+Run `python -m scripts.test_suite_inventory` for a read-only inventory of functional test groups and potential duplicate implementations. Retired pytest output reports are recorded, with restoration hashes, in `docs/validation/archive/retired-pytest-reports-2026-12-14.json`. Unseen-paper understanding and scientific generality still require independently selected, adjudicated evaluation.
 
 Passing tests demonstrate the **specified properties of the tested configurations**. They do not establish that every combination is consistent, that all scientific claims are true, or that EFFO is production-complete.
 
