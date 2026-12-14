@@ -1,6 +1,8 @@
 """Lightweight tests of the static, non-destructive functional test inventory."""
 from pathlib import Path
 
+import pytest
+
 from scripts.test_suite_inventory import build_inventory, group_for
 
 
@@ -237,20 +239,21 @@ def test_readme_local_paths_resolve_in_active_repository():
     assert not missing, "README links to missing repository paths: " + str(missing)
 
 
-def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree():
-    """Keep historical source bytes immutable, outside executable pytest paths."""
+_PRESERVED_SNAPSHOT_MANIFESTS = {
+    "retired-asset-pricing-unified-evidence-snapshots-2026-12-14.json": 6,
+    "retired-asset-pricing-specialised-reasoning-snapshots-2026-12-14.json": 4,
+    "retired-statistics-modular-planner-snapshots-2026-12-14.json": 4,
+}
+
+
+def _verify_preserved_snapshots(root: Path) -> None:
+    """Fail closed on missing, altered or miscatalogued historical source bytes."""
     from hashlib import sha1
     import json
 
-    root = Path(__file__).resolve().parents[1]
     archive = root / "docs/validation/archive"
-    expected = {
-        "retired-asset-pricing-unified-evidence-snapshots-2026-12-14.json": 6,
-        "retired-asset-pricing-specialised-reasoning-snapshots-2026-12-14.json": 4,
-        "retired-statistics-modular-planner-snapshots-2026-12-14.json": 4,
-    }
     preserved = set()
-    for name, count in expected.items():
+    for name, count in _PRESERVED_SNAPSHOT_MANIFESTS.items():
         record = json.loads((archive / name).read_text(encoding="utf-8"))
         assert record["source_commit"] and record["restore_instruction"], name
         assert record["status"] == "preserved_immutable_historical_sources", name
@@ -259,22 +262,116 @@ def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree(
             source = entry["path"]
             assert source not in preserved, ("duplicated historical source", source)
             assert source.startswith("docs/validation/archive/"), source
+            assert ".." not in Path(source).parts, ("unsafe archive path", source)
             assert "/pre-integration/" in source, source
             assert source.endswith(".py.txt"), source
             assert entry["bytes"] > 0 and entry["git_blob_sha1"], source
-            raw = (root / source).read_bytes()
+            snapshot = root / source
+            assert snapshot.is_file(), ("missing historical snapshot", source)
+            raw = snapshot.read_bytes()
             assert len(raw) == entry["bytes"], source
             blob_id = sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
             assert blob_id == entry["git_blob_sha1"], source
             preserved.add(source)
 
     assert len(preserved) == 14
+
+
+def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree():
+    """Preserve exact historical bytes without restoring executable pytest paths."""
+    root = Path(__file__).resolve().parents[1]
+    _verify_preserved_snapshots(root)
     for live in (
         "tests/test_unified_evidence.py",
         "tests/test_specialised_reasoning_closure.py",
         "scripts/plan_modular_competencies.py",
     ):
         assert (root / live).is_file(), live
+
+
+def _make_synthetic_preserved_snapshots(root: Path):
+    """Independent, tiny archive matching the real three-manifest contract."""
+    from hashlib import sha1
+    import json
+
+    archive = root / "docs/validation/archive"
+    archive.mkdir(parents=True)
+    sources = []
+    for manifest, count in _PRESERVED_SNAPSHOT_MANIFESTS.items():
+        entries = []
+        for index in range(count):
+            source = (
+                f"docs/validation/archive/{manifest.removesuffix('.json')}/"
+                f"pre-integration/tests/source_{index}.py.txt"
+            )
+            payload = f"historical:{manifest}:{index}\n".encode("utf-8")
+            target = root / source
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(payload)
+            digest = sha1(
+                b"blob " + str(len(payload)).encode("ascii") + b"\0" + payload
+            ).hexdigest()
+            entries.append({"path": source, "bytes": len(payload), "git_blob_sha1": digest})
+            sources.append(target)
+        record = {
+            "source_commit": "a" * 40,
+            "restore_instruction": "git show <source_commit>:<path> > <path>",
+            "status": "preserved_immutable_historical_sources",
+            "files": entries,
+        }
+        (archive / manifest).write_text(json.dumps(record), encoding="utf-8")
+    return sources
+
+
+def test_archival_guard_accepts_independent_valid_snapshots(tmp_path):
+    """The validator must accept genuine, unmodified historical source bytes."""
+    sources = _make_synthetic_preserved_snapshots(tmp_path)
+    assert len(sources) == 14
+    _verify_preserved_snapshots(tmp_path)
+
+
+@pytest.mark.parametrize("mutation", (
+    "same_length_byte_change",
+    "truncated_file",
+    "missing_file",
+    "changed_digest",
+    "changed_manifest_size",
+    "duplicate_manifest_path",
+    "unsafe_relative_path",
+    "missing_provenance",
+))
+def test_archival_guard_rejects_corruption(tmp_path, mutation):
+    """Each independent mutation must fail; never revise the accepted hash."""
+    import json
+
+    sources = _make_synthetic_preserved_snapshots(tmp_path)
+    archive = tmp_path / "docs/validation/archive"
+    name = next(iter(_PRESERVED_SNAPSHOT_MANIFESTS))
+    manifest = archive / name
+    record = json.loads(manifest.read_text(encoding="utf-8"))
+    if mutation == "same_length_byte_change":
+        data = sources[0].read_bytes()
+        sources[0].write_bytes(bytes([data[0] ^ 1]) + data[1:])
+    elif mutation == "truncated_file":
+        sources[0].write_bytes(sources[0].read_bytes()[:-1])
+    elif mutation == "missing_file":
+        sources[0].unlink()
+    elif mutation == "changed_digest":
+        record["files"][0]["git_blob_sha1"] = "0" * 40
+    elif mutation == "changed_manifest_size":
+        record["files"][0]["bytes"] += 1
+    elif mutation == "duplicate_manifest_path":
+        record["files"][1]["path"] = record["files"][0]["path"]
+    elif mutation == "unsafe_relative_path":
+        record["files"][0]["path"] = record["files"][0]["path"].replace(
+            "/pre-integration/", "/../pre-integration/"
+        )
+    elif mutation == "missing_provenance":
+        record["source_commit"] = ""
+    manifest.write_text(json.dumps(record), encoding="utf-8")
+
+    with pytest.raises(AssertionError):
+        _verify_preserved_snapshots(tmp_path)
 
 
 def test_script_reference_inventory_distinguishes_active_paths_from_review_candidates(tmp_path):
