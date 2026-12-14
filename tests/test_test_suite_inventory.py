@@ -270,3 +270,30 @@ def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree(
         "scripts/plan_modular_competencies.py",
     ):
         assert (root / live).is_file(), live
+
+
+def test_script_reference_inventory_distinguishes_active_paths_from_review_candidates(tmp_path):
+    """Imports and workflow CLIs protect live entrypoints from auto-deletion."""
+    from scripts.test_suite_inventory import script_reference_inventory
+
+    scripts = tmp_path / "scripts"
+    tests = tmp_path / "tests"
+    workflows = tmp_path / ".github/workflows"
+    scripts.mkdir()
+    tests.mkdir()
+    workflows.mkdir(parents=True)
+    for stem in ("through_import", "through_cli", "through_from", "candidate"):
+        (scripts / (stem + ".py")).write_text("def check(): pass\n", encoding="utf-8")
+    (tests / "test_references.py").write_text(
+        "import scripts.through_import\nfrom scripts import through_from\n",
+        encoding="utf-8",
+    )
+    (workflows / "validation.yml").write_text(
+        "run: python scripts/through_cli.py\n", encoding="utf-8",
+    )
+    inventory = script_reference_inventory(tmp_path)
+    assert inventory["references"]["scripts/through_import.py"] == ["tests/test_references.py"]
+    assert inventory["references"]["scripts/through_from.py"] == ["tests/test_references.py"]
+    assert inventory["references"]["scripts/through_cli.py"] == [".github/workflows/validation.yml"]
+    assert inventory["unreferenced_candidates"] == ["scripts/candidate.py"]
+    assert "not dead code" in inventory["warning"]
