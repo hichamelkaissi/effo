@@ -343,3 +343,11 @@ def test_inventory_includes_yaml_workflows_without_changing_pytest_collection(tm
         ".github/workflows/primary.yml": ["tests/test_primary.py"],
         ".github/workflows/secondary.yaml": ["tests/test_secondary.py"],
     }
+
+
+def test_inventory_without_github_workflow_directory_remains_valid(tmp_path):
+    """Missing optional CI metadata must not crash the read-only inventory."""
+    (tmp_path / "tests").mkdir()
+    report = build_inventory(tmp_path)
+    assert report["counts"]["workflow_files"] == 0
+    assert report["explicit_workflow_test_references"] == {}
