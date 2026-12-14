@@ -42,6 +42,18 @@ def unseen():return read(UN)
 @pytest.fixture(scope='module')
 def register():return json.loads((ROOT/REG).read_text(encoding='utf-8'))
 
+@pytest.fixture(scope='module')
+def expanded_financial(schema, finance):
+    """Immutable authored baseline for independent bounded RDFS assertions."""
+    return closure(schema, finance)
+
+
+@pytest.fixture(scope='module')
+def expanded_unseen(schema, unseen):
+    """Distinct unseen-domain baseline; no shared mutable inferred state."""
+    return closure(schema, unseen)
+
+
 # Require a specific, explicit link from an incidence review to an account
 # with the same context. Simply co-occurring in the graph is insufficient.
 QUERY='''PREFIX e: <https://w3id.org/effo/>
@@ -100,8 +112,8 @@ def test_pet3_positive_domain_range_inference(schema):
     assert (F.untagged,RDF.type,E.TaxIncidenceAssessmentSpecification) in c
     assert (F.untagged_account,RDF.type,E.PublicFinanceArrangementSpecification) in c
 
-def test_pet3_positive_information_content(schema,finance):
-    assert (F.tax_incidence_2026,RDF.type,E.InformationContent) in closure(schema,finance)
+def test_pet3_positive_information_content(expanded_financial):
+    assert (F.tax_incidence_2026,RDF.type,E.InformationContent) in expanded_financial
 
 def test_pet3_financial_join(finance):
     assert matches(finance,F.uk_2026)=={
@@ -149,34 +161,34 @@ def test_pet3_rival_economic_shares(finance):
 def test_pet3_unseen_rival_response(unseen):
     assert set(unseen.objects(U.levy_review,E.incidenceProposition))=={U.claim_high_cost,U.claim_no_change}
 
-def test_pet3_legal_claim_does_not_establish_liability(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_legal_claim_does_not_establish_liability(expanded_financial):
+    c=expanded_financial
     for cls in [E.EconomicAgent,E.Organisation,E.InstitutionalApplicability,E.LegalRule,E.EconomicObligation]:
         assert (F.retailer,RDF.type,cls) not in c
 
-def test_pet3_incidence_is_not_payment(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_incidence_is_not_payment(expanded_financial):
+    c=expanded_financial
     for cls in [E.PaymentActivity,E.EconomicTransaction,E.EconomicActivity]:
         assert (F.tax_incidence_2026,RDF.type,cls) not in c
         assert (F.retailer,RDF.type,cls) not in c
 
-def test_pet3_model_not_evidence(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_model_not_evidence(expanded_financial):
+    c=expanded_financial
     assert (F.elasticities_model,RDF.type,E.ModelSpecification) in c
     assert (F.consumer_share_high,RDF.type,E.EvidenceAssessment) not in c
 
-def test_pet3_proposal_not_observed_activity(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_proposal_not_observed_activity(expanded_financial):
+    c=expanded_financial
     for cls in (E.PaymentActivity,E.EconomicActivity):
         assert (F.proposed_cash_payment,RDF.type,cls) not in c
 
-def test_pet3_unseen_not_government(schema,unseen):
-    c=closure(schema,unseen)
+def test_pet3_unseen_not_government(expanded_unseen):
+    c=expanded_unseen
     for cls in (E.Organisation,E.EconomicAgent,E.LegalRule):
         assert (U.resource_collector,RDF.type,cls) not in c
 
-def test_pet3_no_welfare_conclusion(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_no_welfare_conclusion(expanded_financial):
+    c=expanded_financial
     assert (F.welfare_2026,RDF.type,E.WelfareEvaluationSpecification) in c
     assert (F.consumer_share_low,RDF.type,E.WelfareEvaluationSpecification) not in c
 
@@ -184,8 +196,8 @@ def test_pet3_distinct_source_versions(finance):
     assert (F.tax_incidence_2026,E.incidenceSource,F.source_2026) in finance
     assert (F.tax_incidence_old,E.incidenceSource,F.source_2024) in finance
 
-def test_pet3_hypothesis_not_observed_response(schema,finance):
-    c=closure(schema,finance)
+def test_pet3_hypothesis_not_observed_response(expanded_financial):
+    c=expanded_financial
     assert (F.pass_through_hypothesis,RDF.type,E.InformationContent) in c
     assert (F.pass_through_hypothesis,RDF.type,E.EconomicActivity) not in c
 
