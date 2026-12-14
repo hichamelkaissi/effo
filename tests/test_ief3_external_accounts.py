@@ -5,6 +5,9 @@ from rdflib.namespace import RDF, RDFS, OWL, XSD
 from scripts.ief3_competency import ROOT,S,D,E,H,CONVENTION,closure,reconcile,assess
 
 
+schema=Graph().parse(ROOT/S,format='turtle')
+data=Graph().parse(ROOT/D,format='turtle')
+
 import pytest
 
 
@@ -12,9 +15,6 @@ import pytest
 def expanded():
     """Stable baseline closure; mutation tests continue to copy raw data."""
     return closure(schema, data)
-
-schema=Graph().parse(ROOT/S,format='turtle')
-data=Graph().parse(ROOT/D,format='turtle')
 
 def test_declarations_explained():
     for kind in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty):
