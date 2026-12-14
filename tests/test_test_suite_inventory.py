@@ -297,3 +297,30 @@ def test_script_reference_inventory_distinguishes_active_paths_from_review_candi
     assert inventory["references"]["scripts/through_cli.py"] == [".github/workflows/validation.yml"]
     assert inventory["unreferenced_candidates"] == ["scripts/candidate.py"]
     assert "not dead code" in inventory["warning"]
+
+
+def test_script_references_from_nested_tooling_and_root_yaml_are_not_missed(tmp_path):
+    """Do not mark a script obsolete when another live entrypoint uses it."""
+    from scripts.test_suite_inventory import script_reference_inventory
+
+    scripts = tmp_path / "scripts"
+    nested = tmp_path / "tools" / "audit"
+    scripts.mkdir()
+    nested.mkdir(parents=True)
+    for stem in ("nested_target", "root_yaml_target", "archived_only"):
+        (scripts / (stem + ".py")).write_text("def check(): pass\n", encoding="utf-8")
+    (nested / "runner.py").write_text(
+        "from scripts.nested_target import check\n", encoding="utf-8"
+    )
+    (tmp_path / "release.yaml").write_text(
+        "run: python -m scripts.root_yaml_target\n", encoding="utf-8"
+    )
+    archive = tmp_path / "docs" / "validation" / "archive"
+    archive.mkdir(parents=True)
+    (archive / "obsolete.yaml").write_text(
+        "run: python -m scripts.archived_only\n", encoding="utf-8"
+    )
+    result = script_reference_inventory(tmp_path)
+    assert result["references"]["scripts/nested_target.py"] == ["tools/audit/runner.py"]
+    assert result["references"]["scripts/root_yaml_target.py"] == ["release.yaml"]
+    assert result["unreferenced_candidates"] == ["scripts/archived_only.py"]
