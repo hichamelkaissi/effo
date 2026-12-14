@@ -35,3 +35,17 @@ def test_inventory_reports_root_yaml_as_dormant_not_active(tmp_path):
     report = build_inventory(tmp_path)
     assert report["root_level_dormant_yaml"] == ["unused.yml"]
     assert report["counts"]["workflow_files"] == 0
+
+
+def test_new_ief_structural_contract_suite_is_grouped_by_function():
+    assert group_for(Path("tests/test_ief_ontology_contracts.py")) == "ontology_foundations"
+
+
+def test_functional_groups_have_unique_registered_markers():
+    from tests.conftest import GROUP_MARKERS
+    assert len(GROUP_MARKERS) == len(set(GROUP_MARKERS.values()))
+    assert set(GROUP_MARKERS) >= {
+        "domain_competencies", "symbolic_reasoning", "epistemic_reasoning",
+        "ontology_foundations", "interoperability_integration",
+        "validation_infrastructure",
+    }

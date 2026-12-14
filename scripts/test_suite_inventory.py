@@ -19,6 +19,8 @@ TEST_REFERENCE = re.compile(r"tests/test_[A-Za-z0-9_.*?\[\]-]+\.py")
 
 def group_for(path: Path) -> str:
     name = path.name
+    if name == "test_ief_ontology_contracts.py":
+        return "ontology_foundations"
     if any(s in name for s in ("ci_", "parallel_runner", "validation", "unified_evidence", "rdf_graph_cache")):
         return "validation_infrastructure"
     if name.startswith(("test_g1_", "test_g2_", "test_g3_", "test_g4_", "test_g5_", "test_g6_", "test_g7_", "test_g8_", "test_g9_", "test_g10_")):
