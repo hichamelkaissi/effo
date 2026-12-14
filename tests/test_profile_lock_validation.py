@@ -91,7 +91,9 @@ def test_additive_profile_rejects_contract_drift(locked_profile, change, expecte
         current["modules"][NEW_IRI]["imports"] = []
     elif change == "cycle":
         # Both registered modules retain declared identities and are reachable.
+        previous["modules"][BASE_IRI]["imports"] = [NEW_IRI]
         current["modules"][BASE_IRI]["imports"] = [NEW_IRI]
+        (root / "previous.json").write_text(json.dumps(previous), encoding="utf-8")
     elif change == "digest":
         current["modules"][NEW_IRI]["sha256"] = "0" * 64
     elif change == "registry":
