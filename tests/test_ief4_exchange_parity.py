@@ -51,37 +51,37 @@ def test_uncovered_not_automatically_true():
     assert r['zero_residual'] is False
     assert r['scientific_truth']=='not_assessed'
 
-def test_missing_model_condition_abstains():
-    g=copy_graph();g.remove((H.covered,E.ief4ModelCondition,None))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
+@pytest.mark.parametrize(
+    "operation, subject, predicate, value, assessment",
+    [
+        ("remove", H.covered, E.ief4ModelCondition, None, H.covered),
+        ("set", H.forward, E.ief4BaseUnit, H.B, H.covered),
+        ("set", H.forward, E.ief4QuoteContext, H.otherContext, H.covered),
+        ("set", H.forward, E.ief4QuoteTime, H.otherTime, H.covered),
+        ("set", H.forward, E.ief4NumericRate, Literal(Decimal(0)), H.covered),
+        ("add", H.forward, E.ief4NumericRate, Literal(Decimal("3")), H.covered),
+        ("remove", H.covered, E.ief4ComparableRatio, None, H.covered),
+        ("set", H.priceParity, E.ief4ModelCondition, Literal("different-baskets"), H.priceParity),
+    ],
+    ids=[
+        "missing-model-condition", "reversed-quote-direction",
+        "mismatched-quote-context", "mismatched-quote-time",
+        "nonpositive-rate", "duplicate-rate",
+        "missing-comparable-ratio", "incomparable-ppp-baskets",
+    ],
+)
+def test_ief4_invalid_conditions_abstain(operation, subject, predicate, value, assessment):
+    """Each negative case uses a fresh baseline; no mutation leaks across cases."""
+    g = copy_graph()
+    triple = (subject, predicate, value)
+    if operation == "remove":
+        g.remove((subject, predicate, None))
+    elif operation == "set":
+        g.set(triple)
+    else:
+        g.add(triple)
+    assert conditional_assessment(g, assessment)["status"] == "not_evaluable"
 
-def test_misordered_quote_direction_abstains():
-    g=copy_graph();g.set((H.forward,E.ief4BaseUnit,H.B))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_mismatched_quote_context_abstains():
-    g=copy_graph();g.set((H.forward,E.ief4QuoteContext,H.otherContext))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_mismatched_quote_time_abstains():
-    g=copy_graph();g.set((H.forward,E.ief4QuoteTime,H.otherTime))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_nonpositive_rate_abstains():
-    g=copy_graph();g.set((H.forward,E.ief4NumericRate,Literal(Decimal(0))))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_duplicate_rate_abstains():
-    g=copy_graph();g.add((H.forward,E.ief4NumericRate,Literal(Decimal('3'))))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_unknown_aggregate_rate_abstains():
-    g=copy_graph();g.remove((H.covered,E.ief4ComparableRatio,None))
-    assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
-
-def test_ppp_requires_comparable_basket():
-    g=copy_graph();g.set((H.priceParity,E.ief4ModelCondition,Literal('different-baskets')))
-    assert conditional_assessment(g,H.priceParity)['status']=='not_evaluable'
 
 def test_ordered_closed_path_is_hypothetical():
     r=ordered_path(D,[H.leg1,H.leg2,H.leg3],context=H.context,time=H.time)
