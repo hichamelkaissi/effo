@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from rdflib import Graph,RDF,RDFS,OWL
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E,iri,one,require,parse
 from scripts.dependency_lock import resolve,verify
 from scripts.release_inventory import ontology_inventory,foundation_paths
@@ -18,9 +19,7 @@ def activities_closure(root=ROOT):
     require({k:actual['modules'][k] for k in base['modules']}==base['modules'],'Foundation mismatch')
     return actual
 def schema_graph(root=ROOT):
-    g=Graph()
-    for row in activities_closure(root)['modules'].values():g+=parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, activities_closure(root))
 PROFILE={'activityParticipant': ('EconomicActivity', 'EconomicAgent', 1, None), 'activityContext': ('EconomicActivity', 'Context', 1, 1), 'activityTime': ('EconomicActivity', 'TemporalContext', 1, 1), 'activityAgreement': ('EconomicActivity', 'EconomicAgreement', 0, None), 'realisesActivityPlan': ('EconomicActivity', 'ActivityPlan', 0, None), 'productionOutput': ('ProductionActivity', 'EconomicResource', 1, None), 'outputActivity': ('OutputObservation', 'ProductionActivity', 1, 1), 'outputMagnitude': ('OutputObservation', 'QuantityValue', 1, 1), 'revisesOutputObservation': ('OutputObservation', 'OutputObservation', 0, 1), 'transactionMarket': ('MarketTransaction', 'Market', 1, 1), 'equilibriumSpecification': ('ModelEquilibriumSolution', 'ModelSpecification', 1, 1), 'transferResource': ('ResourceTransfer', 'EconomicResource', 1, 1), 'transferFrom': ('ResourceTransfer', 'EconomicAgent', 1, 1), 'transferTo': ('ResourceTransfer', 'EconomicAgent', 1, 1), 'paymentFrom': ('PaymentActivity', 'EconomicAgent', 1, 1), 'paymentTo': ('PaymentActivity', 'EconomicAgent', 1, 1), 'paymentAmount': ('PaymentActivity', 'QuantityValue', 1, 1), 'paymentRelatedObligation': ('PaymentActivity', 'EconomicObligation', 0, None), 'settlementPayment': ('SettlementActivity', 'PaymentActivity', 0, None), 'outcomeActivity': ('ActivityOutcomeRecord', 'EconomicActivity', 1, 1), 'activityOutcomeKind': ('ActivityOutcomeRecord', 'ActivityOutcomeKind', 1, 1), 'marketClearingAssessment': ('Market', 'Proposition', 0, None), 'marketEfficiencyAssessment': ('Market', 'Proposition', 0, None), 'marketNoArbitrageAssessment': ('Market', 'Proposition', 0, None)}
 def validate(g,*,root=ROOT):
     schema=schema_graph(root); module=parse(Path(root)/MODULE)
