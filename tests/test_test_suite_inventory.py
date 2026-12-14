@@ -216,7 +216,7 @@ def test_readme_local_paths_resolve_in_active_repository():
     root = Path(__file__).resolve().parents[1]
     text = (root / "README.md").read_text(encoding="utf-8")
     # Markdown links only. Absolute URLs, anchors and mailto are not local paths.
-    links = re.findall(r"\\]\\(([^)#]+)(?:#[^)]*)?\\)", text)
+    links = [item.split("#", 1)[0] for item in re.findall(r"\]\(([^)]+)\)", text)]
     missing = sorted({
         path for path in links
         if not path.startswith(("https://", "http://", "mailto:"))
