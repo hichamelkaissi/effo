@@ -351,3 +351,27 @@ def test_inventory_without_github_workflow_directory_remains_valid(tmp_path):
     report = build_inventory(tmp_path)
     assert report["counts"]["workflow_files"] == 0
     assert report["explicit_workflow_test_references"] == {}
+
+
+def test_multiline_and_aliased_python_imports_protect_live_scripts(tmp_path):
+    """AST import discovery must prevent false obsolete-path candidates."""
+    from scripts.test_suite_inventory import script_reference_inventory
+
+    scripts = tmp_path / "scripts"
+    callers = tmp_path / "tools"
+    scripts.mkdir()
+    callers.mkdir()
+    for name in ("grouped", "aliased", "module_import", "candidate"):
+        (scripts / (name + ".py")).write_text("def check(): pass\n", encoding="utf-8")
+    (callers / "runner.py").write_text(
+        "from scripts import (\n"
+        "    grouped,\n"
+        "    aliased as alias,\n"
+        ")\n"
+        "import scripts.module_import as mod\n",
+        encoding="utf-8",
+    )
+    inventory = script_reference_inventory(tmp_path)
+    for name in ("grouped", "aliased", "module_import"):
+        assert inventory["references"]["scripts/" + name + ".py"] == ["tools/runner.py"]
+    assert inventory["unreferenced_candidates"] == ["scripts/candidate.py"]
