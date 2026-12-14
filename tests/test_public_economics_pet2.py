@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -33,6 +35,8 @@ NAMES={
 'provisionEvidenceAssessment': E.EvidenceAssessment,
 }
 
+
+closure = partial(bounded_positive_closure, max_passes=8, subproperties=True)
 def read(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(ONT)
@@ -42,23 +46,6 @@ def financial():return read(FIN)
 def unseen():return read(UN)
 @pytest.fixture(scope='module')
 def register():return json.loads((ROOT/REG).read_text(encoding='utf-8'))
-
-def closure(schema,records):
-    """Positive, shallow entailment over a local graph; not an OWL DL reasoner."""
-    g=schema+records
-    for _ in range(8):
-        before=len(g)
-        for p,_,superprop in list(g.triples((None,RDFS.subPropertyOf,None))):
-            for s,_,o in list(g.triples((None,p,None))):g.add((s,superprop,o))
-        for p,_,cls in list(g.triples((None,RDFS.domain,None))):
-            for s in list(g.subjects(p,None)):g.add((s,RDF.type,cls))
-        for p,_,cls in list(g.triples((None,RDFS.range,None))):
-            for o in list(g.objects(None,p)):
-                if isinstance(o,URIRef):g.add((o,RDF.type,cls))
-        for sub,_,sup in list(g.triples((None,RDFS.subClassOf,None))):
-            for s in list(g.subjects(RDF.type,sub)):g.add((s,RDF.type,sup))
-        if len(g)==before:break
-    return g
 
 # A cross-domain query MUST require real links. Mere co-occurrence of a
 # financial account and a welfare record in one context is insufficient.

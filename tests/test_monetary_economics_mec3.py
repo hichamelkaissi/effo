@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +21,8 @@ PROPS = {'centralOperationMoneyAccount': 'MonetaryCreationAccountingSpecificatio
 QUERY = 'PREFIX e: <https://w3id.org/effo/>\nSELECT ?case ?asset ?liability ?collateral ?source WHERE {\n  ?case a e:CentralBankOperationAssessmentSpecification ;\n    e:centralOperationMoneyAccount ?account ;\n    e:centralOperationArrangement ?arrangement ;\n    e:centralOperationAssetPosition ?asset ;\n    e:centralOperationLiabilityPosition ?liability ;\n    e:centralOperationCollateralAccount ?collateral ;\n    e:centralOperationFacilityAccount ?facility ;\n    e:centralOperationContext ?context ;\n    e:centralOperationSource ?source .\n  ?account a e:MonetaryCreationAccountingSpecification .\n  ?arrangement a e:MonetaryArrangementSpecification .\n  ?asset a e:FinancialAssetPosition .\n  ?liability a e:FinancialLiabilityPosition .\n  FILTER (?context = <urn:effo:mec3:financial:uk_repo_scenario>)\n  FILTER (?source = <urn:effo:mec3:financial:boe_smf_source>)\n}'
 
 
+
+bounded_rdfs = partial(bounded_positive_closure, max_passes=12, subproperties=False)
 def read(path):
     return Graph().parse(ROOT / path, format='turtle')
 
@@ -33,21 +37,6 @@ def financial(): return read(FIN)
 
 @pytest.fixture(scope='module')
 def unseen(): return read(UN)
-
-
-def bounded_rdfs(schema, data):
-    g = schema + data
-    for _ in range(12):
-        before = len(g)
-        for prop, _, domain in list(g.triples((None, RDFS.domain, None))):
-            for subject in list(g.subjects(prop, None)): g.add((subject, RDF.type, domain))
-        for prop, _, rng in list(g.triples((None, RDFS.range, None))):
-            for obj in list(g.objects(None, prop)):
-                if isinstance(obj, URIRef): g.add((obj, RDF.type, rng))
-        for child, _, parent in list(g.triples((None, RDFS.subClassOf, None))):
-            for subject in list(g.subjects(RDF.type, child)): g.add((subject, RDF.type, parent))
-        if before == len(g): break
-    return g
 
 
 def matches(g):

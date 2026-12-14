@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -30,6 +32,8 @@ PROPS={
  'fiscalPositionSource':'SourceVersion',
  'fiscalPositionEvidenceAssessment':'EvidenceAssessment',
 }
+
+closure = partial(bounded_positive_closure, max_passes=6, subproperties=False)
 def graph(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return graph(ONT)
@@ -57,20 +61,6 @@ SELECT DISTINCT ?assessment ?fiscal ?expenditure ?instrument ?position WHERE {
  ?position a e:FinancialPosition ; e:positionInstrument ?instrument ; e:positionContext ?context .
 }"""
 def joined(g,context):return {tuple(x) for x in g.query(QUERY,initBindings={'context':context})}
-def closure(schema,data):
- out=schema+data
- for _ in range(6):
-  n=len(out)
-  for p,_,r in list(out.triples((None,RDFS.domain,None))):
-   for subject in list(out.subjects(p,None)):out.add((subject,RDF.type,r))
-  for p,_,r in list(out.triples((None,RDFS.range,None))):
-   for obj in list(out.objects(None,p)):
-    if isinstance(obj,URIRef):out.add((obj,RDF.type,r))
-  for child,_,parent in list(out.triples((None,RDFS.subClassOf,None))):
-   for subj in list(out.subjects(RDF.type,child)):out.add((subj,RDF.type,parent))
-  if len(out)==n:break
- return out
-
 def test_pet5_ontology_identity(schema):
  assert set(schema.subjects(RDF.type,OWL.Ontology))=={IRI}
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema

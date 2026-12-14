@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF, RDFS, OWL, SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -28,6 +30,8 @@ PROPS={
 'incidenceEvidenceAssessment':'EvidenceAssessment',
 }
 
+
+closure = partial(bounded_positive_closure, max_passes=7, subproperties=True)
 def read(p):return Graph().parse(ROOT/p,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(ONT)
@@ -37,23 +41,6 @@ def finance():return read(FIN)
 def unseen():return read(UN)
 @pytest.fixture(scope='module')
 def register():return json.loads((ROOT/REG).read_text(encoding='utf-8'))
-
-def closure(schema,data):
-    """Minimal positive RDFS fragment only; not an OWL 2 DL reasoner."""
-    g=schema+data
-    for _ in range(7):
-        previous=len(g)
-        for p,_,parent in list(g.triples((None,RDFS.subPropertyOf,None))):
-            for s,_,o in list(g.triples((None,p,None))):g.add((s,parent,o))
-        for p,_,cls in list(g.triples((None,RDFS.domain,None))):
-            for s in list(g.subjects(p,None)):g.add((s,RDF.type,cls))
-        for p,_,cls in list(g.triples((None,RDFS.range,None))):
-            for o in list(g.objects(None,p)):
-                if isinstance(o,URIRef):g.add((o,RDF.type,cls))
-        for a,_,b in list(g.triples((None,RDFS.subClassOf,None))):
-            for x in list(g.subjects(RDF.type,a)):g.add((x,RDF.type,b))
-        if len(g)==previous:break
-    return g
 
 # Require a specific, explicit link from an incidence review to an account
 # with the same context. Simply co-occurring in the graph is insufficient.

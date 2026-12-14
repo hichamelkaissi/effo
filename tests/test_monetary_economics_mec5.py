@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import pytest
 from rdflib import Graph, Namespace, URIRef
+from functools import partial
+from scripts.testing_rdfs import bounded_positive_closure
 from rdflib.namespace import RDF,RDFS,OWL,SH
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
@@ -36,6 +38,8 @@ SELECT DISTINCT ?case ?decision ?transmission ?source WHERE {
  ?expectation a e:EconomicExpectationRecord ; e:expectationContext ?context ; e:expectationSource ?source .
  ?claim a e:Proposition . ?evidence a e:EvidenceAssessment .
 }"""
+
+bounded_rdfs = partial(bounded_positive_closure, max_passes=12, subproperties=False)
 def read(path):return Graph().parse(ROOT/path,format='turtle')
 @pytest.fixture(scope='module')
 def schema():return read(ONT)
@@ -44,20 +48,6 @@ def financial():return read(FIN)
 @pytest.fixture(scope='module')
 def unseen():return read(UN)
 def result(g):return {tuple(row) for row in g.query(QUERY)}
-def bounded_rdfs(schema,data):
- g=schema+data
- for _ in range(12):
-  n=len(g)
-  for p,_,c in list(g.triples((None,RDFS.domain,None))):
-   for s in list(g.subjects(p,None)):g.add((s,RDF.type,c))
-  for p,_,c in list(g.triples((None,RDFS.range,None))):
-   for o in list(g.objects(None,p)):
-    if isinstance(o,URIRef):g.add((o,RDF.type,c))
-  for c,_,parent in list(g.triples((None,RDFS.subClassOf,None))):
-   for s in list(g.subjects(RDF.type,c)):g.add((s,RDF.type,parent))
-  if n==len(g):break
- return g
-
 def test_mec5_identity(schema):
  assert set(schema.subjects(RDF.type,OWL.Ontology))=={IRI}
  assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
