@@ -171,3 +171,14 @@ def test_international_economics_workflow_has_six_competency_engines():
     assert "tests/test_ontology_schema_contracts.py" in content
     assert "SH.ValidationResult" in content
     assert "independent" not in content.lower() or "no" in content.lower()
+
+def test_historical_generated_pytest_reports_not_committed_to_active_tree():
+    root = Path(__file__).resolve().parents[1]
+    folder = root / 'docs/validation'
+    generated = sorted({
+        p.relative_to(root).as_posix()
+        for pattern in ('pytest-alpha*.xml', 'pytest-alpha*.txt', 'alpha*-local-environment.txt')
+        for p in folder.glob(pattern)
+        if p.is_file()
+    })
+    assert not generated, 'Generated execution reports belong in CI artefacts, not the active repository: ' + str(generated)
