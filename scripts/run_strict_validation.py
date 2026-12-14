@@ -5,6 +5,7 @@ execution phase must produce exactly the same JUnit test identities, with no
 skips, xfails, missing cases, duplicates, or weakened SHACL constraints.
 """
 import importlib.metadata as md
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +15,19 @@ sys.path.insert(0, str(ROOT))
 from scripts.requirement_audit import read_junit
 from scripts.unified_evidence import check_collection
 
-WORKERS = 2  # Conservative bound for ubuntu-24.04 GitHub-hosted runners.
+def configured_workers(value=None):
+    """Explicit bounded xdist setting; two remains the conservative CI default."""
+    raw = os.environ.get('EFFO_PYTEST_WORKERS', '2') if value is None else value
+    try:
+        count = int(raw)
+    except (ValueError, TypeError) as exc:
+        raise ValueError('EFFO_PYTEST_WORKERS must be an integer from 2 to 8') from exc
+    if not 2 <= count <= 8 or str(raw).strip() != str(count):
+        raise ValueError('EFFO_PYTEST_WORKERS must be an integer from 2 to 8')
+    return count
+
+
+WORKERS = configured_workers()
 
 
 def pytest_collection_command(collection):
