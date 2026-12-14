@@ -51,3 +51,13 @@ def test_bounded_xdist_worker_override_preserves_default_and_fail_closed_policy(
     for bad in ('1', '9', 'auto', '2.5', '02', ''):
         with pytest.raises(ValueError):
             configured_workers(bad)
+
+
+def test_default_worker_count_and_override_isolation(monkeypatch):
+    """Keep CI and local defaults aligned without leaking environment state."""
+    monkeypatch.delenv('EFFO_PYTEST_WORKERS', raising=False)
+    assert configured_workers() == 4
+    monkeypatch.setenv('EFFO_PYTEST_WORKERS', '2')
+    assert configured_workers() == 2
+    monkeypatch.setenv('EFFO_PYTEST_WORKERS', '8')
+    assert configured_workers() == 8
