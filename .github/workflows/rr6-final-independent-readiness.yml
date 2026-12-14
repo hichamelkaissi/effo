@@ -52,6 +52,18 @@ jobs:
           assert not x['root_level_dormant_yaml'],x['root_level_dormant_yaml']
           print('PASS: test/workflow inventory recorded, not scientific certification')
           PY
+      - name: Identify unreferenced historical pytest execution artefacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.obsolete_path_inventory \
+            --output validation-results/obsolete-path-inventory.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/obsolete-path-inventory.json'))
+          assert x['status']=='inventory_only_no_deletions'
+          print('Old pytest artefacts reviewed:', x['counts']['candidate_reports'])
+          PY
       - name: RR1-RR6, IEF1-IEF6 and G3-G10 targeted tests (no skips)
         shell: bash
         run: |
