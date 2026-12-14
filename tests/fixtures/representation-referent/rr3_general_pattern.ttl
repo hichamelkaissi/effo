@@ -1,0 +1,23 @@
+# Author-declared generic G5 structural pattern, completely outside IEF5.
+@prefix e: <https://w3id.org/effo/> .
+@prefix g5: <urn:effo:g5:> .
+@prefix g: <urn:effo:rr3:generic:> .
+@prefix x: <urn:effo:rr2:example:> .
+
+g:rule a g5:StructuralRule ; g5:premisePattern g:p1,g:p2 ; g5:conclusionPattern g:conclusion .
+g:vRelation a g5:Variable .
+g:vBefore a g5:Variable .
+g:vAfter a g5:Variable .
+g:p1 g5:subject g:vRelation ; g5:predicate g:precedes ; g5:object g:vBefore .
+g:p2 g5:subject g:vRelation ; g5:predicate g:follows ; g5:object g:vAfter .
+g:conclusion g5:subject g:vBefore ; g5:predicate g:tentativeOrderedRelation ; g5:object g:vAfter .
+
+g:financeApp a e:ModelApplication ; e:usesSpecification g:financeModel ; e:applicationContext x:financeContext .
+g:bioApp a e:ModelApplication ; e:usesSpecification g:bioModel ; e:applicationContext x:bioContext .
+g:financeUse a g5:StructuralApplication ; g5:rule g:rule ; g5:targetApplication g:financeApp ; g5:targetContext x:financeContext ; g5:status "proposed" .
+g:bioUse a g5:StructuralApplication ; g5:rule g:rule ; g5:targetApplication g:bioApp ; g5:targetContext x:bioContext ; g5:status "proposed" .
+
+g:factF1 a g5:ApplicationFact ; g5:factApplication g:financeApp ; g5:subject x:loanLink ; g5:predicate g:precedes ; g5:object g:financialAntecedent .
+g:factF2 a g5:ApplicationFact ; g5:factApplication g:financeApp ; g5:subject x:loanLink ; g5:predicate g:follows ; g5:object g:financialConsequent .
+g:factB1 a g5:ApplicationFact ; g5:factApplication g:bioApp ; g5:subject x:bioLink ; g5:predicate g:precedes ; g5:object g:biologicalAntecedent .
+g:factB2 a g5:ApplicationFact ; g5:factApplication g:bioApp ; g5:subject x:bioLink ; g5:predicate g:follows ; g5:object g:biologicalConsequent .
