@@ -260,3 +260,50 @@ def test_epistemic_game_profile_chain_preserves_two_stage_api(monkeypatch, tmp_p
             tmp_path, "docs/validation/" + previous,
             "docs/validation/" + current, registry_name,
         )
+
+
+@pytest.mark.parametrize(
+    "module_name,current_lock,expected,registry",
+    [
+        (
+            "check_macroeconomics_national_accounts_profile",
+            "macroeconomics-national-accounts", 31,
+            "national-accounts-foundations",
+        ),
+        (
+            "check_macroeconomic_models_profile",
+            "macroeconomic-models", 32, "macroeconomic-models",
+        ),
+    ],
+)
+def test_early_macro_validators_preserve_count_and_return_contract(
+    monkeypatch, tmp_path, module_name, current_lock, expected, registry
+):
+    """Older macro profile locks lack a term_count: use registry, not new lock keys."""
+    import importlib
+
+    module = importlib.import_module("scripts." + module_name)
+    lock = tmp_path / module.CURRENT_LOCK
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    lock.write_text(
+        json.dumps({"modules": {str(i): {} for i in range(expected)}}),
+        encoding="utf-8",
+    )
+    reg = tmp_path / module.REGISTRY
+    reg.parent.mkdir(parents=True, exist_ok=True)
+    reg.write_text(json.dumps({"term_count": 9}), encoding="utf-8")
+    called = []
+
+    def verify(*args, **kwargs):
+        called.append(args)
+        return expected
+
+    monkeypatch.setattr(module, "ROOT", tmp_path)
+    monkeypatch.setattr(module, "check_extension_profile", verify)
+    assert module.check() == (expected, 9)
+    assert len(called) == 1 and called[0][0] == tmp_path
+    assert called[0][0][3] == module.REGISTRY
+    lock.write_text(json.dumps({"modules": {}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Expected .* registered modules"):
+        module.check()
+    assert len(called) == 1
