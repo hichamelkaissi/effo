@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-wages> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-wages/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-theories> ;
+  rdfs:label "EFFO LE2 wages and compensation"@en ;
+  rdfs:comment "Separates pay agreements, wage-setting mechanisms, estimates and realised transactions; supports competitive, bargaining and monopsonistic interpretations without privileging one."@en .
+
+e:LabourWageSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour wage specification"@en ; rdfs:comment "Specified monetary remuneration rate or schedule; not a transfer, observed earnings or universal market price."@en .
+e:LabourNonWageRewardSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour non-wage reward specification"@en ; rdfs:comment "Specified benefits, amenities, compensation in kind or other labour rewards."@en .
+e:LabourWageSettingMechanism a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Labour wage-setting mechanism"@en ; rdfs:comment "Proposed process of determining remuneration, such as bargaining, posting, rules or competition."@en .
+e:CompensatingDifferentialSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Compensating differential specification"@en ; rdfs:comment "Conditional association between job attributes and compensation; not proof of causal compensation."@en .
+e:LabourPayObservation a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour pay observation"@en ; rdfs:comment "Recorded or estimated pay or earnings within a defined measurement and population context."@en .
+e:LabourWageInequalityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour wage inequality assessment"@en ; rdfs:comment "Evidence- or model-relative representation of a distributional difference."@en .
+
+e:wageSpecificationEngagement a owl:ObjectProperty ; rdfs:domain e:LabourWageSpecification ; rdfs:range e:LabourEngagement ;
+  rdfs:label "wageSpecificationEngagement"@en ; rdfs:comment "Labour engagement associated with a wage specification; no realised payment follows."@en .
+e:wageSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:LabourWageSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "wageSpecificationClaim"@en ; rdfs:comment "Wage or rate proposition in its own scope."@en .
+e:wageSpecificationModel a owl:ObjectProperty ; rdfs:domain e:LabourWageSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "wageSpecificationModel"@en ; rdfs:comment "Optional wage determination model."@en .
+e:nonWageRewardClaim a owl:ObjectProperty ; rdfs:domain e:LabourNonWageRewardSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "nonWageRewardClaim"@en ; rdfs:comment "Non-pecuniary reward or benefit proposition."@en .
+e:wageSettingModel a owl:ObjectProperty ; rdfs:domain e:LabourWageSettingMechanism ; rdfs:range e:ModelSpecification ;
+  rdfs:label "wageSettingModel"@en ; rdfs:comment "Proposed wage-setting model."@en .
+e:wageSettingClaim a owl:ObjectProperty ; rdfs:domain e:LabourWageSettingMechanism ; rdfs:range e:Proposition ;
+  rdfs:label "wageSettingClaim"@en ; rdfs:comment "Attributed wage-setting hypothesis."@en .
+e:compensatingDifferentialModel a owl:ObjectProperty ; rdfs:domain e:CompensatingDifferentialSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "compensatingDifferentialModel"@en ; rdfs:comment "Hedonic or compensating wage model."@en .
+e:compensatingDifferentialClaim a owl:ObjectProperty ; rdfs:domain e:CompensatingDifferentialSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "compensatingDifferentialClaim"@en ; rdfs:comment "Candidate compensating wage relation."@en .
+e:labourPayObservationClaim a owl:ObjectProperty ; rdfs:domain e:LabourPayObservation ; rdfs:range e:Proposition ;
+  rdfs:label "labourPayObservationClaim"@en ; rdfs:comment "Observed or estimated wage claim, not an unqualified truth."@en .
+e:labourPayObservationContext a owl:ObjectProperty ; rdfs:domain e:LabourPayObservation ; rdfs:range e:Context ;
+  rdfs:label "labourPayObservationContext"@en ; rdfs:comment "Wage measurement reference period and population."@en .
+e:labourInequalityClaim a owl:ObjectProperty ; rdfs:domain e:LabourWageInequalityAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "labourInequalityClaim"@en ; rdfs:comment "Contextual claim about pay or earnings differences."@en .
+
+# Representation and model specification must not be equated with an observed work activity.
+e:LabourWageSpecification owl:disjointWith e:LabourWorkActivity .
+e:LabourNonWageRewardSpecification owl:disjointWith e:LabourWorkActivity .
+e:CompensatingDifferentialSpecification owl:disjointWith e:LabourWorkActivity .
+e:LabourPayObservation owl:disjointWith e:LabourWorkActivity .
+e:LabourWageInequalityAssessment owl:disjointWith e:LabourWorkActivity .

@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-human-capital> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-human-capital/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-theories> ;
+  rdfs:label "EFFO LE2 human capital and education"@en ;
+  rdfs:comment "Represent human capability, schooling, experience, learning, signalling and return assessments without equating education with productivity or treating persons as ownable assets."@en .
+
+e:LabourCapabilityDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour capability description"@en ; rdfs:comment "Description of a participant capability or skill, with context and assessment method; not a saleable ownership right over a person."@en .
+e:HumanCapitalInvestmentDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Human capital investment description"@en ; rdfs:comment "Planned or modelled investment in education, experience or training, distinct from a completed activity."@en .
+e:EducationLabourRelationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Education-labour relation specification"@en ; rdfs:comment "Model or claim linking education and labour outcomes, allowing human-capital, signalling and selection interpretations."@en .
+e:LabourLearningProcessDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour learning process description"@en ; rdfs:comment "Description of learning, training or skill acquisition; does not assert improvement or realised training."@en .
+e:SkillSignallingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Skill signalling specification"@en ; rdfs:comment "Model-indexed account of credentials or signals and beliefs; not an assertion of actual productivity."@en .
+e:HumanCapitalReturnAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Human capital return assessment"@en ; rdfs:comment "Attributed, conditional or empirical estimate of private or social returns, potentially heterogeneous and uncertain."@en .
+
+e:capabilityBearer a owl:ObjectProperty ; rdfs:domain e:LabourCapabilityDescription ; rdfs:range e:EconomicAgent ;
+  rdfs:label "capabilityBearer"@en ; rdfs:comment "Agent whose capability is represented; no ownership is inferred."@en .
+e:capabilityClaim a owl:ObjectProperty ; rdfs:domain e:LabourCapabilityDescription ; rdfs:range e:Proposition ;
+  rdfs:label "capabilityClaim"@en ; rdfs:comment "Claim characterising capability, including disputed claims."@en .
+e:humanCapitalInvestmentModel a owl:ObjectProperty ; rdfs:domain e:HumanCapitalInvestmentDescription ; rdfs:range e:ModelSpecification ;
+  rdfs:label "humanCapitalInvestmentModel"@en ; rdfs:comment "Model in which education or training is treated as an investment."@en .
+e:humanCapitalInvestmentClaim a owl:ObjectProperty ; rdfs:domain e:HumanCapitalInvestmentDescription ; rdfs:range e:Proposition ;
+  rdfs:label "humanCapitalInvestmentClaim"@en ; rdfs:comment "Investment description or predicted outcome."@en .
+e:educationLabourModel a owl:ObjectProperty ; rdfs:domain e:EducationLabourRelationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "educationLabourModel"@en ; rdfs:comment "Education-labour relationship model."@en .
+e:educationLabourClaim a owl:ObjectProperty ; rdfs:domain e:EducationLabourRelationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "educationLabourClaim"@en ; rdfs:comment "Candidate education and labour relationship."@en .
+e:learningProcessClaim a owl:ObjectProperty ; rdfs:domain e:LabourLearningProcessDescription ; rdfs:range e:Proposition ;
+  rdfs:label "learningProcessClaim"@en ; rdfs:comment "Description of learning that need not imply attainment."@en .
+e:signallingModel a owl:ObjectProperty ; rdfs:domain e:SkillSignallingSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "signallingModel"@en ; rdfs:comment "Optional signalling theory."@en .
+e:signallingClaim a owl:ObjectProperty ; rdfs:domain e:SkillSignallingSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "signallingClaim"@en ; rdfs:comment "Signal and belief relation without automatic knowledge attribution."@en .
+e:humanCapitalReturnModel a owl:ObjectProperty ; rdfs:domain e:HumanCapitalReturnAssessment ; rdfs:range e:ModelSpecification ;
+  rdfs:label "humanCapitalReturnModel"@en ; rdfs:comment "Model supporting assessment of returns."@en .
+e:humanCapitalReturnClaim a owl:ObjectProperty ; rdfs:domain e:HumanCapitalReturnAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "humanCapitalReturnClaim"@en ; rdfs:comment "Claim on estimated returns with assumptions and possible bias."@en .
+e:humanCapitalReturnContext a owl:ObjectProperty ; rdfs:domain e:HumanCapitalReturnAssessment ; rdfs:range e:Context ;
+  rdfs:label "humanCapitalReturnContext"@en ; rdfs:comment "Population, timeframe and institutional scope of the assessment."@en .
+
+# Representation and model specification must not be equated with an observed work activity.
+e:LabourCapabilityDescription owl:disjointWith e:LabourWorkActivity .
+e:HumanCapitalInvestmentDescription owl:disjointWith e:LabourWorkActivity .
+e:EducationLabourRelationSpecification owl:disjointWith e:LabourWorkActivity .
+e:LabourLearningProcessDescription owl:disjointWith e:LabourWorkActivity .
+e:SkillSignallingSpecification owl:disjointWith e:LabourWorkActivity .
+e:HumanCapitalReturnAssessment owl:disjointWith e:LabourWorkActivity .

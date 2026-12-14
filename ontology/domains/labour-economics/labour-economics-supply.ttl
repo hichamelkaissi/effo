@@ -1,0 +1,55 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-supply> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-supply/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-theories> ;
+  rdfs:label "EFFO LE2 labour supply and participation"@en ;
+  rdfs:comment "Supply choices, time allocation and participation are model-indexed descriptions; realised activity and statistical classification remain separate."@en .
+
+e:LabourParticipationDecision a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour participation decision"@en ; rdfs:comment "Description of a choice, constraint, intention or eligibility concerning participation, without a requirement to work."@en .
+e:LabourTimeAllocationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour time allocation specification"@en ; rdfs:comment "Model-scoped allocation of time among work, household production, care, leisure or other uses."@en .
+e:LabourLeisureTradeoffSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour-leisure trade-off specification"@en ; rdfs:comment "Optional model of consumption and time choice, not a universal behavioural law."@en .
+e:HouseholdLabourAllocationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Household labour allocation specification"@en ; rdfs:comment "Model of potentially interdependent decisions among household participants; no unitary household optimiser is imposed."@en .
+e:LabourSupplyResponseAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour supply response assessment"@en ; rdfs:comment "Attributed claim or estimate about a response to incentives, policy or constraints; direction and magnitude are not presumed."@en .
+e:LabourSupplyElasticitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour supply elasticity specification"@en ; rdfs:comment "Definition or estimate of a model-specific supply elasticity with a declared basis and scope; neither positivity nor differentiability is universal."@en .
+
+e:participationDecisionAgent a owl:ObjectProperty ; rdfs:domain e:LabourParticipationDecision ; rdfs:range e:EconomicAgent ;
+  rdfs:label "participationDecisionAgent"@en ; rdfs:comment "Decision participant, without inferring realised employment."@en .
+e:participationDecisionModel a owl:ObjectProperty ; rdfs:domain e:LabourParticipationDecision ; rdfs:range e:ModelSpecification ;
+  rdfs:label "participationDecisionModel"@en ; rdfs:comment "Optional model in which participation is represented."@en .
+e:participationDecisionClaim a owl:ObjectProperty ; rdfs:domain e:LabourParticipationDecision ; rdfs:range e:Proposition ;
+  rdfs:label "participationDecisionClaim"@en ; rdfs:comment "Attributed or conditional participation assertion."@en .
+e:timeAllocationModel a owl:ObjectProperty ; rdfs:domain e:LabourTimeAllocationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "timeAllocationModel"@en ; rdfs:comment "Time-allocation specification scope."@en .
+e:timeAllocationClaim a owl:ObjectProperty ; rdfs:domain e:LabourTimeAllocationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "timeAllocationClaim"@en ; rdfs:comment "Claim about allocation of time; not a work record."@en .
+e:labourLeisureModel a owl:ObjectProperty ; rdfs:domain e:LabourLeisureTradeoffSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "labourLeisureModel"@en ; rdfs:comment "Optional labour-leisure model."@en .
+e:householdLabourModel a owl:ObjectProperty ; rdfs:domain e:HouseholdLabourAllocationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "householdLabourModel"@en ; rdfs:comment "Household decision model, not a real household."@en .
+e:householdLabourClaim a owl:ObjectProperty ; rdfs:domain e:HouseholdLabourAllocationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "householdLabourClaim"@en ; rdfs:comment "Conditional household allocation proposition."@en .
+e:supplyResponseClaim a owl:ObjectProperty ; rdfs:domain e:LabourSupplyResponseAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "supplyResponseClaim"@en ; rdfs:comment "Reported or hypothesised supply response."@en .
+e:supplyResponseContext a owl:ObjectProperty ; rdfs:domain e:LabourSupplyResponseAssessment ; rdfs:range e:Context ;
+  rdfs:label "supplyResponseContext"@en ; rdfs:comment "Context of supply response."@en .
+e:supplyElasticityModel a owl:ObjectProperty ; rdfs:domain e:LabourSupplyElasticitySpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "supplyElasticityModel"@en ; rdfs:comment "Model supporting elasticity definition or estimate."@en .
+e:supplyElasticityClaim a owl:ObjectProperty ; rdfs:domain e:LabourSupplyElasticitySpecification ; rdfs:range e:Proposition ;
+  rdfs:label "supplyElasticityClaim"@en ; rdfs:comment "Model-indexed elasticity statement, not automatically an observation."@en .
+
+# Representation and model specification must not be equated with an observed work activity.
+e:LabourParticipationDecision owl:disjointWith e:LabourWorkActivity .
+e:LabourTimeAllocationSpecification owl:disjointWith e:LabourWorkActivity .
+e:LabourLeisureTradeoffSpecification owl:disjointWith e:LabourWorkActivity .
+e:HouseholdLabourAllocationSpecification owl:disjointWith e:LabourWorkActivity .
+e:LabourSupplyResponseAssessment owl:disjointWith e:LabourWorkActivity .
+e:LabourSupplyElasticitySpecification owl:disjointWith e:LabourWorkActivity .
