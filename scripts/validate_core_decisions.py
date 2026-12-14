@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from rdflib import Graph,RDF,RDFS,OWL,Literal,XSD
+from scripts.core_schema_loader import load_locked_schema
 from scripts.validate_expressions import E,iri,one,require,parse
 from scripts.dependency_lock import resolve
 from scripts.release_inventory import ontology_inventory
@@ -21,9 +22,7 @@ def decisions_closure(root=ROOT):
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual
 def schema_graph(root=ROOT):
-    g=Graph()
-    for row in decisions_closure(root)['modules'].values():g+=parse(Path(root)/row['path'])
-    return g
+    return load_locked_schema(root, decisions_closure(root))
 def validate(g,*,root=ROOT):
     schema=schema_graph(root);module=parse(Path(root)/MODULE)
     def kinds(c):return {c,*schema.transitive_subjects(RDFS.subClassOf,c)}
