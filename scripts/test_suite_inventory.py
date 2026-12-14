@@ -53,6 +53,41 @@ def _case_fingerprint(node: ast.FunctionDef | ast.AsyncFunctionDef) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
 
+
+def script_reference_inventory(root: Path) -> dict:
+    """Conservative static view of live script references, never deletion proof.
+
+    Source scanning catches imports and explicit -m/file invocations, but cannot
+    see external CLIs, generated strings, dynamic loading or user workflows.
+    """
+    script_paths = sorted((root / "scripts").glob("*.py"))
+    sources = sorted((root / "scripts").glob("*.py"))
+    sources += sorted((root / "tests").rglob("*.py"))
+    sources += sorted((root / ".github" / "workflows").glob("*.yml"))
+    sources += sorted((root / ".github" / "workflows").glob("*.yaml"))
+    refs = {}
+    for path in sources:
+        relative = path.relative_to(root).as_posix()
+        refs[relative] = path.read_text(encoding="utf-8")
+    usage = {}
+    for path in script_paths:
+        name = path.stem
+        file_form = re.compile(r"(?<![A-Za-z0-9_])scripts/" + re.escape(name) + r"\\.py(?![A-Za-z0-9_])")
+        module_form = re.compile(r"(?<![A-Za-z0-9_])scripts\\." + re.escape(name) + r"(?![A-Za-z0-9_])")
+        from_form = re.compile(r"\\bfrom\\s+scripts\\s+import\\s+(?:[^\\n#]*\\b)" + re.escape(name) + r"\\b")
+        matches = [
+            source for source, content in refs.items()
+            if source != path.relative_to(root).as_posix()
+            and (file_form.search(content) or module_form.search(content) or from_form.search(content))
+        ]
+        usage[path.relative_to(root).as_posix()] = matches
+    return {
+        "references": usage,
+        "unreferenced_candidates": sorted(p for p, sources in usage.items() if not sources),
+        "warning": "Candidate means no literal local reference found, not dead code. Preserve external CLIs, dynamic imports, registries and semantic entry points.",
+    }
+
+
 def build_inventory(root: Path) -> dict:
     root = root.resolve()
     test_paths = sorted((root / "tests").glob("test_*.py"))
@@ -88,6 +123,7 @@ def build_inventory(root: Path) -> dict:
         "duplicate_body_candidates": sorted((sorted(v) for v in duplicate_bodies.values() if len(v) > 1), key=lambda v: (-len(v), v)),
         "explicit_workflow_test_references": workflow_references,
         "root_level_dormant_yaml": sorted(p.name for p in root.glob("*.yml")),
+        "script_reference_inventory": script_reference_inventory(root),
         "warning": "Never delete a test solely because its AST, name or workflow references appear duplicated. Existing pytest discovery and semantic contracts remain authoritative.",
     }
 
