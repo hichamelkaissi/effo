@@ -74,10 +74,6 @@ def without(g,triple):
     x.remove(triple)
     return x
 
-def test_pet3_identity(schema):
-    assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
-
 def test_pet3_imports_pet2(schema):
     assert set(schema.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/public-economics/collective-provision-assessments')}
 

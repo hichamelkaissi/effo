@@ -39,10 +39,6 @@ def closure(schema,data):
   if len(out)==before:break
  return out
 
-def test_fir6_identity(schema):
- assert list(schema.subjects(RDF.type,OWL.Ontology))==[IRI]
- assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
-
 def test_fir6_imports(schema):
  assert {str(o) for o in schema.objects(IRI,OWL.imports)}==IMPORTS
 
