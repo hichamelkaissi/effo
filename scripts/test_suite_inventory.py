@@ -76,6 +76,30 @@ def script_reference_inventory(root: Path) -> dict:
     for path in sources:
         relative = path.relative_to(root).as_posix()
         refs[relative] = path.read_text(encoding="utf-8")
+    # Parse Python imports as syntax as well as text: multiline
+    # "from scripts import (...)" is valid but the line-based regex misses it.
+    # Retain literal scanning for workflow commands and dynamic references.
+    imported_modules = {}
+    for source, content in refs.items():
+        modules = set()
+        if source.endswith(".py"):
+            try:
+                tree = ast.parse(content, filename=source)
+            except SyntaxError:
+                tree = None  # Keep conservative literal scanning.
+            if tree is not None:
+                for node in ast.walk(tree):
+                    if isinstance(node, ast.Import):
+                        modules.update(alias.name.split(".")[1] for alias in node.names
+                                       if alias.name.startswith("scripts.")
+                                       and len(alias.name.split(".")) > 1)
+                    elif isinstance(node, ast.ImportFrom):
+                        if node.level == 0 and node.module == "scripts":
+                            modules.update(alias.name for alias in node.names)
+                        elif node.level == 0 and node.module and node.module.startswith("scripts."):
+                            modules.add(node.module.split(".")[1])
+        imported_modules[source] = modules
+
     usage = {}
     for path in script_paths:
         name = path.stem
@@ -85,7 +109,8 @@ def script_reference_inventory(root: Path) -> dict:
         matches = [
             source for source, content in refs.items()
             if source != path.relative_to(root).as_posix()
-            and (file_form.search(content) or module_form.search(content) or from_form.search(content))
+            and (name in imported_modules[source]
+                 or file_form.search(content) or module_form.search(content) or from_form.search(content))
         ]
         usage[path.relative_to(root).as_posix()] = matches
     return {
