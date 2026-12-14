@@ -58,30 +58,27 @@ def test_numeric_mismatch_case():
 def test_missing_not_zero():
     assert reconcile(data,H.incomplete)['status']=='not_evaluable'
 
-def test_unknown_convention_fails_closed():
-    g=Graph();g+=data
-    g.set((H.reconciliation,E.ief3EquationConvention,Literal('unknown')))
-    assert reconcile(g,H.reconciliation)['status']=='not_evaluable'
+@pytest.mark.parametrize(
+    "case,operation,predicate,value",
+    [
+        ("unknown_convention_fails_closed", "set", E.ief3EquationConvention, Literal("unknown")),
+        ("mixed_conventions_fail_closed", "add", E.ief3EquationConvention, Literal("alternative")),
+        ("context_required", "remove", E.ief3ReconciliationContext, None),
+        ("non_decimal_amount_fails_closed", "set", E.ief3ValuationAmount, Literal("15")),
+        ("double_valuations_fail_closed", "add", E.ief3ValuationAmount, Literal("20", datatype=XSD.decimal)),
+    ],
+    ids=lambda row: row if isinstance(row, str) else None,
+)
+def test_invalid_reconciliation_abstains(case, operation, predicate, value):
+    """Distinct malformed-input contracts sharing one isolated mutation harness."""
+    g = Graph()
+    g += data
+    if operation == "remove":
+        g.remove((H.reconciliation, predicate, None))
+    else:
+        getattr(g, operation)((H.reconciliation, predicate, value))
+    assert reconcile(g, H.reconciliation)["status"] == "not_evaluable", case
 
-def test_mixed_conventions_fail_closed():
-    g=Graph();g+=data
-    g.add((H.reconciliation,E.ief3EquationConvention,Literal('alternative')))
-    assert reconcile(g,H.reconciliation)['status']=='not_evaluable'
-
-def test_context_required():
-    g=Graph();g+=data
-    g.remove((H.reconciliation,E.ief3ReconciliationContext,None))
-    assert reconcile(g,H.reconciliation)['status']=='not_evaluable'
-
-def test_non_decimal_amount_fails_closed():
-    g=Graph();g+=data
-    g.set((H.reconciliation,E.ief3ValuationAmount,Literal('15')))
-    assert reconcile(g,H.reconciliation)['status']=='not_evaluable'
-
-def test_double_valuations_fail_closed():
-    g=Graph();g+=data
-    g.add((H.reconciliation,E.ief3ValuationAmount,Literal('20',datatype=XSD.decimal)))
-    assert reconcile(g,H.reconciliation)['status']=='not_evaluable'
 
 def test_assessor_has_own_scoped_outputs():
     r=assess()
