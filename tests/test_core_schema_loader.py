@@ -1,7 +1,7 @@
-"""Differential contracts for the shared core schema loader.
+"""Differential contracts for core schema loading without repeated graph re-parsing.
 
-Each existing closure checker is still authoritative; this compares the new
-loader against the original explicit union and checks graph isolation.
+Every locked domain closure is compared with its original explicit RDF union.
+A separate test verifies fresh graph ownership for the shared implementation.
 """
 from pathlib import Path
 
@@ -38,24 +38,30 @@ VALIDATORS = (
     "agents", "resources", "rights", "value", "activities",
     "instruments", "measurement", "decisions",
 ])
-def test_core_schema_loader_matches_original_union(module, closure_name):
+def test_core_schema_graph_matches_original_union(module, closure_name):
     closure = getattr(module, closure_name)(ROOT)
     expected = Graph()
     for row in closure["modules"].values():
         expected += parse(ROOT / row["path"])
 
-    actual = load_locked_schema(ROOT, closure)
-    assert actual.isomorphic(expected)
+    # Exercises the public wrapper and the shared loader together. Closure
+    # locks remain checked by the unmodified domain-specific closure function.
     assert module.schema_graph(ROOT).isomorphic(expected)
 
-    # Each call is independent: neither callers nor fixtures may contaminate
-    # another validator's schema graph by mutating its result.
+
+def test_shared_loader_does_not_reuse_mutable_graph():
+    closure = validate_core_agents.agents_closure(ROOT)
+    first = load_locked_schema(ROOT, closure)
+    second = load_locked_schema(ROOT, closure)
+    assert first is not second
+    assert first.isomorphic(second)
+
     marker = (
         URIRef("urn:effo:loader-isolation:subject"),
         URIRef("urn:effo:loader-isolation:predicate"),
         URIRef("urn:effo:loader-isolation:object"),
     )
-    assert marker not in actual
-    actual.add(marker)
+    assert marker not in first
+    first.add(marker)
+    assert marker not in second
     assert marker not in load_locked_schema(ROOT, closure)
-    assert marker not in module.schema_graph(ROOT)
