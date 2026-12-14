@@ -3,7 +3,7 @@ import importlib.util
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, Literal, XSD, URIRef
-from scripts.check_accounting_phase2_profile import check
+from scripts.check_accounting_profiles import check_phase2 as check
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 A=Namespace('urn:effo:accounting-phase2-synthetic/')
@@ -100,8 +100,8 @@ def test_historical_40_document_profile_remains_unchanged():
 
 def test_historical_phase2_lock_and_current_release_evidence_are_separate():
  import json
- from scripts.check_accounting_phase2_profile import check as historical_check
- from scripts.check_accounting_phase9_profile import check as current_check
+ from scripts.check_accounting_profiles import check_phase2 as historical_check
+ from scripts.check_accounting_profiles import check_phase9 as current_check
  assert historical_check()==(42,16)
  count,*_=current_check()
  contract=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())

@@ -4,7 +4,7 @@ import importlib.util
 import pytest
 from rdflib import Graph, Namespace, RDF, OWL, RDFS, SH, Literal, XSD, URIRef
 from rdflib.plugins.sparql.parser import parseQuery
-from scripts.check_accounting_phase3_profile import check
+from scripts.check_accounting_profiles import check_phase3 as check
 ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 P=Namespace('urn:effo:accounting-phase3-synthetic/')
@@ -31,7 +31,7 @@ def real_conforms(g):
 
 def test_44_document_closure_and_historical_42_lock():
  assert check()==(44,14)
- from scripts.check_accounting_phase2_profile import check as old
+ from scripts.check_accounting_profiles import check_phase2 as old
  assert old()==(42,16)
 
 def test_release_is_domain_independent_and_frozen():

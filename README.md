@@ -172,6 +172,22 @@ python scripts/run_strict_validation.py
 - [Symbolic reasoning](.github/workflows/symbolic-reasoning-acceptance.yml) and [epistemic composition/KG qualification](.github/workflows/epistemic-stack-acceptance.yml): standalone contextual, abductive and warrant-guarded reasoning checks.
 - [International economics](.github/workflows/international-economics-acceptance.yml) and [specialist domain audits](.github/workflows/specialist-domain-audits.yml): grouped domain competency validation.
 
+### Unified historical accounting-lock validation
+
+The original phase-2 through phase-9 accounting closure and competency locks are
+checked by **one** read-only entry point:
+
+```bash
+python -m scripts.check_accounting_profiles --all
+python -m pytest -q tests/test_accounting_profile_unification.py
+```
+
+The historical lock JSON files, ontology sources, import checks and original
+source digests have **not** been altered. Phase-specific executable scripts have
+been retired; prior implementations remain recoverable from Git history.
+This is an engineering audit, not evidence of financial reporting truth or
+successful reasoning over genuinely unseen research.
+
 ### Lean functional test groups
 
 Tests are organised by **semantic responsibility**, with automatic pytest markers that retain historical test IDs and all authored positive and adversarial cases. Fast local checks can use:
