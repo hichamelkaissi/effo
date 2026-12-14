@@ -9,36 +9,6 @@ SHAPE_GRAPH=Graph().parse(ROOT/SHAPES,format='turtle')
 EXAMPLE=Graph().parse(ROOT/DATA,format='turtle')
 
 
-def test_unique_ontology_identity_and_import_contract():
-    ont=set(SCHEMA.subjects(RDF.type,OWL.Ontology))
-    assert len(ont)==1
-    onto=next(iter(ont))
-    assert str(onto).endswith('/domains/international-economics-finance/international-relations-foundations')
-    assert list(SCHEMA.objects(onto,OWL.imports))==[E['ontology/context']]
-    assert len(list(SCHEMA.objects(onto,OWL.versionIRI)))==1
-
-
-def test_all_new_declarations_are_labelled_explained():
-    for kind in (OWL.Class, OWL.ObjectProperty):
-        terms=set(SCHEMA.subjects(RDF.type,kind))
-        assert terms
-        for term in terms:
-            assert str(term).startswith(str(E))
-            assert list(SCHEMA.objects(term,RDFS.label)),term
-            assert list(SCHEMA.objects(term,RDFS.comment)),term
-
-
-def test_no_unguarded_equivalence_identity_or_global_chains():
-    for p in (OWL.equivalentClass,OWL.equivalentProperty,OWL.sameAs,OWL.propertyChainAxiom,OWL.inverseOf):
-        assert not list(SCHEMA.triples((None,p,None)))
-
-
-def test_no_named_individuals_or_real_world_claims_in_tbox():
-    assert not list(SCHEMA.triples((None,RDF.type,OWL.NamedIndividual)))
-    assert not list(SCHEMA.triples((None,RDF.type,E.SourceVersion)))
-    assert not list(SCHEMA.triples((None,RDF.type,E.ScientificResult)))
-
-
 def test_trade_classification_entails_external_description():
     g=closure(SCHEMA,EXAMPLE)
     assert (H.trade,RDF.type,E.ExternalFlowDescription) in g

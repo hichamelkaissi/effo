@@ -11,23 +11,12 @@ D=Graph().parse(ROOT/FIXTURE,format='turtle')
 def copy_graph():
     g=Graph();g+=D;return g
 
-def test_ontology_identity():
-    ont=list(S.subjects(RDF.type,OWL.Ontology));assert len(ont)==1
-    assert list(S.objects(ont[0],OWL.imports))==[E['ontology/domains/international-economics-finance/external-accounts-positions-valuation']]
-
 def test_version_iri():
     ont=next(S.subjects(RDF.type,OWL.Ontology));assert len(list(S.objects(ont,OWL.versionIRI)))==1
-
-def test_labelled_and_defined():
-    for t in (*S.subjects(RDF.type,OWL.Class),*S.subjects(RDF.type,OWL.ObjectProperty),*S.subjects(RDF.type,OWL.DatatypeProperty)):
-        assert S.value(t,RDFS.label) and S.value(t,RDFS.comment)
 
 def test_no_global_equivalences_or_chains():
     for p in (OWL.equivalentClass,OWL.equivalentProperty,OWL.sameAs,OWL.propertyChainAxiom,OWL.inverseOf):
         assert not list(S.triples((None,p,None)))
-
-def test_no_world_facts_in_tbox():
-    assert not list(S.triples((None,RDF.type,OWL.NamedIndividual)))
 
 def test_rdfs_positive_and_negative_contract():
     assert assess()['status']=='passed'

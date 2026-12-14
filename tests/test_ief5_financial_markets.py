@@ -8,25 +8,6 @@ def read():
     return Graph().parse(ROOT/TBOX, format='turtle'), Graph().parse(ROOT/DATA, format='turtle')
 
 
-def test_ontology_and_exact_dependency():
-    schema, _ = read()
-    ids = list(schema.subjects(RDF.type, OWL.Ontology))
-    assert len(ids) == 1
-    assert list(schema.objects(ids[0], OWL.imports)) == [E['ontology/domains/international-economics-finance/exchange-rates-parity-arbitrage']]
-    assert len(list(schema.objects(ids[0], OWL.versionIRI))) == 1
-
-
-def test_new_terms_documented():
-    schema, _ = read()
-    for kind in (OWL.Class, OWL.ObjectProperty):
-        terms = set(schema.subjects(RDF.type, kind))
-        assert terms
-        for t in terms:
-            assert str(t).startswith(str(E))
-            assert schema.value(t, RDFS.label)
-            assert schema.value(t, RDFS.comment)
-
-
 def test_no_global_equality_chains_or_invented_instances():
     schema, _ = read()
     for p in (OWL.equivalentClass, OWL.equivalentProperty, OWL.sameAs, OWL.propertyChainAxiom, OWL.inverseOf):

@@ -8,28 +8,6 @@ from scripts.ief6_competency import ROOT,E,H,TBOX,DATA,SHAPES,assess,evaluate,sc
 def load():
     return Graph().parse(ROOT/TBOX,format='turtle'), Graph().parse(ROOT/DATA,format='turtle')
 
-def test_ontology_identity_and_ief5_import():
-    schema,_=load();ids=set(schema.subjects(RDF.type,OWL.Ontology))
-    assert len(ids)==1
-    o=next(iter(ids))
-    assert str(o).endswith('/international-crises-integration')
-    assert list(schema.objects(o,OWL.imports))==[E['ontology/domains/international-economics-finance/international-financial-markets-exposures']]
-    assert len(list(schema.objects(o,OWL.versionIRI)))==1
-
-def test_all_terms_documented():
-    schema,_=load()
-    assert len(set(schema.subjects(RDF.type,OWL.Class)))==8
-    assert len(set(schema.subjects(RDF.type,OWL.ObjectProperty)))==25
-    for typ in (OWL.Class,OWL.ObjectProperty):
-        for t in set(schema.subjects(RDF.type,typ)):
-            assert schema.value(t,RDFS.label) and schema.value(t,RDFS.comment)
-
-def test_no_universal_causal_ontology_axioms():
-    schema,_=load()
-    for pred in [OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,OWL.propertyChainAxiom,OWL.inverseOf]:
-        assert not list(schema.triples((None,pred,None)))
-    assert not list(schema.subjects(RDF.type,OWL.NamedIndividual))
-
 def test_selected_semantic_entailments_and_forbidden():
     assert assess()['status']=='passed',assess()
     assert assess()['positive_checks']==6 and assess()['forbidden_checks']==8

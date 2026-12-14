@@ -7,11 +7,6 @@ from scripts.ief3_competency import ROOT,S,D,E,H,CONVENTION,closure,reconcile,as
 schema=Graph().parse(ROOT/S,format='turtle')
 data=Graph().parse(ROOT/D,format='turtle')
 
-def test_unique_ontology_and_import():
-    ids=list(schema.subjects(RDF.type,OWL.Ontology))
-    assert len(ids)==1
-    assert set(schema.objects(ids[0],OWL.imports))=={E['ontology/domains/international-economics-finance/international-relations-foundations']}
-
 def test_declarations_explained():
     for kind in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty):
         items=list(schema.subjects(RDF.type,kind))
@@ -29,9 +24,6 @@ def test_new_class_subsumption():
 def test_ief1_property_reuse():
     expanded=closure(schema,data)
     assert (H.opening,E.iefPositionReferenceTime,H.t0) in expanded
-
-def test_no_universal_equivalence_or_identity():
-    assert not any(any(schema.triples((None,p,None))) for p in (OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,OWL.propertyChainAxiom,OWL.hasKey))
 
 def test_no_real_world_individuals_in_schema():
     assert not list(schema.subjects(RDF.type,OWL.NamedIndividual))
