@@ -1,0 +1,161 @@
+"""Phase 9: explicit, independent competency selections; no ontology mutation.
+
+Uses the accepted Phase 7 local import planner. Emits per-case TSV plans for
+HermiT and validates the actual declared vocabulary before reasoning.
+"""
+import argparse
+from dataclasses import dataclass
+from pathlib import Path
+
+from rdflib import Graph, Namespace, RDF, RDFS, OWL
+from scripts.inspect_ontology_modules import inventory, plan
+
+NS = 'https://w3id.org/effo/'
+E = Namespace(NS)
+D = NS + 'ontology/domains/'
+P = NS + 'ontology/profiles/'
+MICRO = D + 'microeconomics-welfare-social-choice'
+GAME = D + 'game-theory'
+MACRO = D + 'macroeconomic-models'
+ACCOUNTING = P + 'effo-accounting'
+NETWORK = P + 'effo-financial-networks'
+CLEARING = D + 'financial-network-clearing'
+STRATEGIC = D + 'financial-network-strategic-repayment'
+SUPPORT = D + 'contingent-financial-support'
+HISTORIC = P + 'effo-full-specialised-reasoning'
+
+
+@dataclass(frozen=True)
+class Link:
+    subject: str
+    property: str
+    object: str
+    domain: str
+    range: str
+    parent: str
+    forbidden: str = 'Occurrence'
+    disjoint: bool = False
+
+
+@dataclass(frozen=True)
+class Case:
+    name: str
+    roots: tuple
+    excluded: tuple
+    links: tuple
+
+
+WELFARE = Link('evaluation', 'wfEvaluationAlternative', 'alternative',
+               'WelfareEvaluationSpecification', 'SocialAlternativeSpecification', 'InformationContent')
+PLAYER = Link('participant', 'gtActualAgent', 'agent',
+              'GameParticipantAttribution', 'EconomicAgent', 'InformationContent')
+MACRO_MODEL = Link('macro', 'mmSource', 'source',
+                   'MacroeconomicModelCase', 'SourceVersion', 'ModelSpecification')
+ACCOUNT = Link('mapping', 'accMappingSource', 'source',
+               'AccountingTaxonomyMapping', 'SourceVersion', 'InformationContent')
+DEBTOR = Link('entry', 'fnEntryDebtor', 'agent',
+              'FinancialNetworkLiabilityEntry', 'EconomicAgent', 'InformationContent', 'PaymentActivity')
+NETWORK_SOURCE = Link('entry', 'fnEntrySource', 'source',
+                      'FinancialNetworkLiabilityEntry', 'SourceVersion', 'InformationContent', 'PaymentActivity')
+EN = Link('mechanical', 'fnENCandidateModel', 'en-model',
+          'FinancialNetworkENCandidate', 'FinancialNetworkENModel', 'InformationContent', 'PaymentActivity', True)
+SR = Link('strategic', 'fnSRCandidateModel', 'sr-model',
+          'FinancialNetworkStrategicCandidate', 'FinancialNetworkStrategicRepaymentModel', 'InformationContent', 'PaymentActivity', True)
+DECISION = Link('decision', 'fnSRDecisionAgent', 'agent',
+                'FinancialNetworkStrategicNodeDecision', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)
+FACILITY = Link('facility', 'cfSupportBeneficiary', 'agent',
+                'ContingentFinancialSupportSpecification', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)
+FACILITY_SOURCE = Link('facility', 'cfSupportSource', 'source',
+                       'ContingentFinancialSupportSpecification', 'SourceVersion', 'InformationContent', 'PaymentActivity', True)
+
+# The older economics chain has declared prerequisites (e.g. game imports
+# welfare). Do not falsely require its legacy imports to be independent.
+NEW_FINANCE = (NETWORK, CLEARING, STRATEGIC, SUPPORT)
+CASES = (
+    Case('microeconomics', (MICRO,), NEW_FINANCE + (ACCOUNTING, HISTORIC, GAME, MACRO), (WELFARE,)),
+    Case('game-theory', (GAME,), NEW_FINANCE + (ACCOUNTING, HISTORIC, MACRO), (PLAYER,)),
+    Case('macroeconomics', (MACRO,), NEW_FINANCE + (ACCOUNTING, HISTORIC), (MACRO_MODEL,)),
+    Case('accounting', (ACCOUNTING,), NEW_FINANCE + (HISTORIC, GAME, MACRO), (ACCOUNT,)),
+    Case('financial-networks', (NETWORK,), (CLEARING, STRATEGIC, SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC), (DEBTOR, NETWORK_SOURCE)),
+    Case('mechanical-clearing', (CLEARING,), (STRATEGIC, SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC), (EN,)),
+    Case('strategic-repayment', (STRATEGIC,), (CLEARING, SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC), (SR, DECISION)),
+    Case('contingent-support', (SUPPORT,), (NETWORK, CLEARING, STRATEGIC, ACCOUNTING, GAME, MACRO, HISTORIC), (FACILITY,)),
+    Case('compare-clearing-theories', (CLEARING, STRATEGIC), (SUPPORT, ACCOUNTING, GAME, MACRO, HISTORIC), (EN, SR)),
+    Case('strategic-support-game', (STRATEGIC, SUPPORT, GAME), (CLEARING, ACCOUNTING, MACRO, HISTORIC), (SR, DECISION, FACILITY, PLAYER)),
+    Case('accounting-network-support', (ACCOUNTING, NETWORK, SUPPORT), (CLEARING, STRATEGIC, GAME, MACRO, HISTORIC), (ACCOUNT, DEBTOR, NETWORK_SOURCE, FACILITY, FACILITY_SOURCE)),
+    Case('macro-accounting', (MACRO, ACCOUNTING), NEW_FINANCE + (HISTORIC,), (MACRO_MODEL, ACCOUNT)),
+)
+
+
+def selected_plan(modules, case):
+    entries = plan(modules, case.roots)
+    selected = {entry['iri'] for entry in entries}
+    if len(entries) != len(selected):
+        raise ValueError(f'{case.name}: duplicate selected ontology')
+    unexpected = selected.intersection(case.excluded)
+    if unexpected:
+        raise ValueError(f'{case.name}: unintended dependency: {sorted(unexpected)}')
+    return entries
+
+
+def load_selected(repo, entries):
+    graph = Graph()
+    for entry in entries:
+        graph.parse(Path(repo) / entry['path'], format='turtle')
+    return graph
+
+
+def check_vocabulary(graph, case):
+    """Assert declared terms, direct domain/range, and named subclass paths.
+
+    This is a static check, NOT an OWL reasoner. HermiT independently tests
+    actual entailments and consistency on the same selected import closure.
+    """
+    for link in case.links:
+        p, domain, range_, parent, forbidden = (E[x] for x in (
+            link.property, link.domain, link.range, link.parent, link.forbidden))
+        for cls in (domain, range_, parent, forbidden):
+            if (cls, RDF.type, OWL.Class) not in graph:
+                raise ValueError(f'{case.name}: undeclared class {cls}')
+        for triple in ((p, RDF.type, OWL.ObjectProperty), (p, RDFS.domain, domain), (p, RDFS.range, range_)):
+            if triple not in graph:
+                raise ValueError(f'{case.name}: missing property contract {triple}')
+        if parent != domain and parent not in set(graph.transitive_objects(domain, RDFS.subClassOf)):
+            raise ValueError(f'{case.name}: missing named superclass {parent} for {domain}')
+        if link.disjoint and not ((domain, OWL.disjointWith, forbidden) in graph or
+                                  (forbidden, OWL.disjointWith, domain) in graph):
+            raise ValueError(f'{case.name}: missing explicit disjointness {domain} / {forbidden}')
+
+
+def write_case(repo, modules, case, output):
+    entries = selected_plan(modules, case)
+    check_vocabulary(load_selected(repo, entries), case)
+    rows = [('case', case.name)]
+    rows.extend(('module', e['iri'], e['path']) for e in entries)
+    rows.extend(('root', root) for root in case.roots)
+    for l in case.links:
+        rows.append(('link', l.subject, l.property, l.object, l.domain, l.range,
+                     l.parent, l.forbidden, str(l.disjoint).lower()))
+    if any('\t' in v or '\n' in v or '\r' in v for row in rows for v in row):
+        raise ValueError('Invalid TSV field')
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    (output / (case.name + '.tsv')).write_text(''.join('\t'.join(row) + '\n' for row in rows), encoding='utf-8')
+    return len(entries)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists() and any(args.output.iterdir()):
+        parser.error('Use a new or empty output directory to avoid stale case plans')
+    modules = inventory(args.repo)
+    for case in CASES:
+        count = write_case(args.repo, modules, case, args.output)
+        print(f'PASS: {case.name}: {count} selected ontology documents; vocabulary contracts present')
+
+
+if __name__ == '__main__':
+    main()

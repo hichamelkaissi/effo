@@ -238,7 +238,8 @@ def test_readme_local_paths_resolve_in_active_repository():
 
 
 def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree():
-    """Archive cleanup must not delete the live tests or competency planner."""
+    """Keep historical source bytes immutable, outside executable pytest paths."""
+    from hashlib import sha1
     import json
 
     root = Path(__file__).resolve().parents[1]
@@ -248,22 +249,26 @@ def test_retired_tc9_archived_sources_remain_recoverable_and_out_of_active_tree(
         "retired-asset-pricing-specialised-reasoning-snapshots-2026-12-14.json": 4,
         "retired-statistics-modular-planner-snapshots-2026-12-14.json": 4,
     }
-    deleted = set()
+    preserved = set()
     for name, count in expected.items():
         record = json.loads((archive / name).read_text(encoding="utf-8"))
         assert record["source_commit"] and record["restore_instruction"], name
+        assert record["status"] == "preserved_immutable_historical_sources", name
         assert len(record["files"]) == count, name
         for entry in record["files"]:
             source = entry["path"]
-            assert source not in deleted, ("duplicated retirement record", source)
+            assert source not in preserved, ("duplicated historical source", source)
             assert source.startswith("docs/validation/archive/"), source
             assert "/pre-integration/" in source, source
             assert source.endswith(".py.txt"), source
             assert entry["bytes"] > 0 and entry["git_blob_sha1"], source
-            assert not (root / source).exists(), source
-            deleted.add(source)
+            raw = (root / source).read_bytes()
+            assert len(raw) == entry["bytes"], source
+            blob_id = sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+            assert blob_id == entry["git_blob_sha1"], source
+            preserved.add(source)
 
-    assert len(deleted) == 14
+    assert len(preserved) == 14
     for live in (
         "tests/test_unified_evidence.py",
         "tests/test_specialised_reasoning_closure.py",

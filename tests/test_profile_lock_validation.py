@@ -302,7 +302,7 @@ def test_early_macro_validators_preserve_count_and_return_contract(
     monkeypatch.setattr(module, "check_extension_profile", verify)
     assert module.check() == (expected, 9)
     assert len(called) == 1 and called[0][0] == tmp_path
-    assert called[0][0][3] == module.REGISTRY
+    assert called[0][3] == module.REGISTRY
     lock.write_text(json.dumps({"modules": {}}), encoding="utf-8")
     with pytest.raises(ValueError, match="Expected .* registered modules"):
         module.check()
