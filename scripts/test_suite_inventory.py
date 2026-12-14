@@ -112,7 +112,8 @@ def build_inventory(root: Path) -> dict:
             duplicate_bodies.setdefault(_case_fingerprint(node), []).append(f"{relative}::{node.name}")
         records.append({"path": relative, "group": group, "test_functions": len(tests), "sha256": hashlib.sha256(source.encode("utf-8")).hexdigest()})
     workflow_references = {}
-    for path in sorted((root / ".github" / "workflows").glob("*.yml")):
+    for path in sorted(p for p in (root / ".github" / "workflows").iterdir()
+                       if p.is_file() and p.suffix in {".yml", ".yaml"}):
         relative = path.relative_to(root).as_posix()
         references = sorted(set(TEST_REFERENCE.findall(path.read_text(encoding="utf-8"))))
         workflow_references[relative] = references
