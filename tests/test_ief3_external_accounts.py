@@ -67,7 +67,7 @@ def test_missing_not_zero():
         ("non_decimal_amount_fails_closed", "set", E.ief3ValuationAmount, Literal("15")),
         ("double_valuations_fail_closed", "add", E.ief3ValuationAmount, Literal("20", datatype=XSD.decimal)),
     ],
-    ids=lambda row: row if isinstance(row, str) else None,
+    ids=["unknown-convention", "mixed-conventions", "missing-context", "nondecimal-amount", "duplicate-valuations"],
 )
 def test_invalid_reconciliation_abstains(case, operation, predicate, value):
     """Distinct malformed-input contracts sharing one isolated mutation harness."""
