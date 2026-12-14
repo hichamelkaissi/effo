@@ -192,3 +192,20 @@ def test_historical_generated_pytest_reports_not_committed_to_active_tree():
         'Generated execution reports belong in CI artefacts, not the active repository: '
         + str(sorted(set(generated) | set(nested)))
     )
+
+def test_generated_local_execution_snapshots_retired_across_repository():
+    """CI runtime records are artefacts, not ontology schemas or frozen locks."""
+    root = Path(__file__).resolve().parents[1]
+    obsolete_outputs = (
+        'docs/validation/alpha11-ci/environment.txt',
+        'docs/validation/alpha11-ci/owl.txt',
+        'docs/validation/core/agents-local-environment.txt',
+        'docs/validation/alpha11-ci/pytest.xml',
+        'docs/validation/core/agents-local-pytest.xml',
+    )
+    assert not [p for p in obsolete_outputs if (root / p).exists()]
+    # Retain a versioned, machine-readable restoration trail.
+    import json
+    manifest = json.loads((root / 'docs/validation/archive/retired-local-execution-snapshots-2026-12-14.json').read_text(encoding='utf-8'))
+    assert {row['path'] for row in manifest['files']} == set(obsolete_outputs[:3])
+    assert all(row['git_blob_sha1'] and row['bytes'] > 0 for row in manifest['files'])
