@@ -209,3 +209,17 @@ def test_generated_local_execution_snapshots_retired_across_repository():
     manifest = json.loads((root / 'docs/validation/archive/retired-local-execution-snapshots-2026-12-14.json').read_text(encoding='utf-8'))
     assert {row['path'] for row in manifest['files']} == set(obsolete_outputs[:3])
     assert all(row['git_blob_sha1'] and row['bytes'] > 0 for row in manifest['files'])
+
+def test_readme_local_paths_resolve_in_active_repository():
+    """Prevent documentation drift after whole-repository path retirement."""
+    import re
+    root = Path(__file__).resolve().parents[1]
+    text = (root / "README.md").read_text(encoding="utf-8")
+    # Markdown links only. Absolute URLs, anchors and mailto are not local paths.
+    links = re.findall(r"\\]\\(([^)#]+)(?:#[^)]*)?\\)", text)
+    missing = sorted({
+        path for path in links
+        if not path.startswith(("https://", "http://", "mailto:"))
+        and not (root / path).exists()
+    })
+    assert not missing, "README links to missing repository paths: " + str(missing)
