@@ -1,0 +1,129 @@
+name: RR6 final engineering and independent-evaluation readiness
+
+on:
+  push:
+    paths:
+      - 'ontology/**'
+      - 'constraints/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'docs/specifications/evaluation/rr6-**'
+      - 'docs/specifications/foundations/rr5-**'
+      - 'tools/owl-validation/**'
+      - 'requirements-dev.txt'
+      - '.github/workflows/rr6-final-independent-readiness.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+jobs:
+  rr6-engineering-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install pinned engineering dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: RR1-RR6, IEF1-IEF6 and G3-G10 targeted tests (no skips)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p validation-results
+          python -m pytest -q \
+            tests/test_ief*.py \
+            tests/test_rr*.py \
+            tests/test_g3_epistemic_audit.py \
+            tests/test_g4_contextual_transfer.py \
+            tests/test_g5_structural_generalisation.py \
+            tests/test_g6_unseen_evaluation.py \
+            tests/test_g7_assumption_discovery.py \
+            tests/test_g8_independent_research.py \
+            tests/test_g9_integrated_reasoning.py \
+            tests/test_g10_final_acceptance.py \
+            --strict-markers -o xfail_strict=true \
+            --junitxml=validation-results/rr6-regressions.xml
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          cases=ET.parse('validation-results/rr6-regressions.xml').getroot().findall('.//testcase')
+          assert cases, 'No tests collected'
+          assert not any(c.find(x) is not None for c in cases for x in ('skipped','failure','error'))
+          print(f'PASS: {len(cases)} targeted regression cases, no skipped/failed/errored tests')
+          PY
+      - name: RR5 partition check, qualified RR4 export and G9 interoperability
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.rr5_kg_readiness --strict --check-rr4 \
+            --output validation-results/rr6-rr5-interoperability.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/rr6-rr5-interoperability.json'))
+          assert x['status']=='passed' and x['rr4_interoperability']['status']=='passed',x
+          assert x['world_assertions_generated']==0
+          assert x['independent_unseen_paper_validation']=='unassessed'
+          PY
+      - name: RR6 full inventory and semantic import profile audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.rr6_final_acceptance engineering --root . --strict \
+            --output validation-results/rr6-engineering.json
+          python - <<'PY'
+          import json
+          a=json.load(open('validation-results/rr6-engineering.json'))
+          assert a['status']=='engineering_passed_full_inventory',a
+          assert a['independent_paper_evaluation']=='not_evaluated'
+          assert a['scientific_certification'] is False
+          assert not a['rr5_import_closure']['unresolved_imports']
+          PY
+      - name: Freeze and re-check complete semantic execution surface
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.rr6_final_acceptance freeze --root . \
+            --output validation-results/rr6-semantic-freeze.json
+          python -m scripts.rr6_final_acceptance verify --root . \
+            --freeze validation-results/rr6-semantic-freeze.json \
+            --output validation-results/rr6-freeze-verification.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/rr6-freeze-verification.json'))
+          assert x['status']=='passed',x
+          a=json.load(open('validation-results/rr6-semantic-freeze.json'))
+          assert a['snapshot']['git']['semantic_tree_clean']
+          assert a['snapshot']['git']['commit']
+          assert a['scientific_validation']=='not_performed'
+          print('PASS: hash-addressed, committed semantic baseline; NOT a paper benchmark result')
+          PY
+      - name: Run existing G10 full-inventory engineering acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.g10_final_acceptance engineering --root . --strict-repository \
+            --output validation-results/rr6-g10-engineering.json
+          python - <<'PY'
+          import json
+          x=json.load(open('validation-results/rr6-g10-engineering.json'))
+          assert x['status']=='engineering_passed_full_inventory_present',x
+          assert x['independent_unseen_paper_performance']=='unassessed'
+          print('PASS: G10 engineering; scientific claim remains unassessed')
+          PY
+      - name: Archive RR6 engineering and freeze evidence (NOT independent research)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: rr6-final-engineering-evidence
+          path: validation-results/
+          if-no-files-found: warn
