@@ -1,0 +1,45 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-contracts> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-contracts/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-le2> ;
+  rdfs:label "EFFO LE3 labour contracts and incentives"@en ;
+  rdfs:comment "Institutionally scoped employment terms, incomplete contracts, monitoring and incentives; contract descriptions do not entail actual performance."@en .
+
+e:LabourContractDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Contract Description"@en ; rdfs:comment "Specified employment or service terms, including explicit, implicit, incomplete and contingent arrangements."@en .
+e:EmploymentTermsSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Employment Terms Specification"@en ; rdfs:comment "One set of proposed, negotiated or operative terms of a labour arrangement, not necessarily legally enforceable."@en .
+e:LabourIncentiveScheme a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Incentive Scheme"@en ; rdfs:comment "Performance pay, monitoring, deferred compensation or other incentive mechanism description."@en .
+e:LabourRiskSharingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Risk Sharing Specification"@en ; rdfs:comment "Contractual or theoretical allocation of uncertainty, risk and contingent rewards."@en .
+e:LabourContractPerformanceAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Contract Performance Assessment"@en ; rdfs:comment "Qualified assessment of performance or compliance, not independent proof of fulfilment."@en .
+e:LabourPrincipalAgentSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Principal Agent Specification"@en ; rdfs:comment "Model of potentially asymmetric information, hidden action or delegation in labour arrangements."@en .
+
+e:labourContractEngagement a owl:ObjectProperty ; rdfs:domain e:LabourContractDescription ; rdfs:range e:LabourEngagement ;
+  rdfs:label "labourContractEngagement"@en ; rdfs:comment "Engagement governed or proposed to be governed by the terms."@en .
+e:labourContractTerms a owl:ObjectProperty ; rdfs:domain e:LabourContractDescription ; rdfs:range e:EmploymentTermsSpecification ;
+  rdfs:label "labourContractTerms"@en ; rdfs:comment "Terms associated with a description, without assuming execution."@en .
+e:labourContractClaim a owl:ObjectProperty ; rdfs:domain e:LabourContractDescription ; rdfs:range e:Proposition ;
+  rdfs:label "labourContractClaim"@en ; rdfs:comment "Proposition describing a contractual claim, obligation or uncertainty."@en .
+e:employmentTermsClaim a owl:ObjectProperty ; rdfs:domain e:EmploymentTermsSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "employmentTermsClaim"@en ; rdfs:comment "Statement of terms rather than actual realised payments."@en .
+e:incentiveSchemeClaim a owl:ObjectProperty ; rdfs:domain e:LabourIncentiveScheme ; rdfs:range e:Proposition ;
+  rdfs:label "incentiveSchemeClaim"@en ; rdfs:comment "Conditional scheme or prediction, not an observed worker response."@en .
+e:riskSharingModel a owl:ObjectProperty ; rdfs:domain e:LabourRiskSharingSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "riskSharingModel"@en ; rdfs:comment "Model for risk allocation assumptions."@en .
+e:principalAgentModel a owl:ObjectProperty ; rdfs:domain e:LabourPrincipalAgentSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "principalAgentModel"@en ; rdfs:comment "Model imposing agent and information assumptions only locally."@en .
+e:contractPerformanceClaim a owl:ObjectProperty ; rdfs:domain e:LabourContractPerformanceAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "contractPerformanceClaim"@en ; rdfs:comment "Scoped interpretation of performance; separate from realised action."@en .
+e:contractPerformanceEvidence a owl:ObjectProperty ; rdfs:domain e:LabourContractPerformanceAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "contractPerformanceEvidence"@en ; rdfs:comment "Specific evidence for a contract-performance assessment."@en .
+
+e:LabourContractDescription owl:disjointWith e:LabourWorkActivity .
+e:LabourContractPerformanceAssessment owl:disjointWith e:LabourWorkActivity .
+

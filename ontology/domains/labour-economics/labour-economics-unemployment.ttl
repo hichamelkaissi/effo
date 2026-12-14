@@ -1,0 +1,47 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-unemployment> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-unemployment/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-matching> ;
+  rdfs:label "EFFO LE3 unemployment and labour underutilisation"@en ;
+  rdfs:comment "Distinguishes jurisdiction- and scheme-specific statistical statuses from dynamic economic mechanisms and policy interpretations."@en .
+
+e:UnemploymentStatusAssessment a owl:Class ; rdfs:subClassOf e:LabourStatusObservation ;
+  rdfs:label "Unemployment Status Assessment"@en ; rdfs:comment "Recorded classification of unemployment under a specified statistical scheme, period and population."@en .
+e:LabourUnderutilisationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Underutilisation Assessment"@en ; rdfs:comment "Broader estimate or classification of labour underutilisation, possibly beyond unemployment."@en .
+e:UnemploymentDurationObservation a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Unemployment Duration Observation"@en ; rdfs:comment "Observed or estimated unemployment spell duration, conditional on spell and survey definitions."@en .
+e:LabourMarketInactivityAssessment a owl:Class ; rdfs:subClassOf e:LabourStatusObservation ;
+  rdfs:label "Labour Market Inactivity Assessment"@en ; rdfs:comment "Context-specific statistical or administrative assessment of non-participation, not inability or unwillingness to work."@en .
+e:UnemploymentMechanismSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Unemployment Mechanism Specification"@en ; rdfs:comment "Theoretical explanation of unemployment, which can compete with other explanatory accounts."@en .
+e:LabourBeveridgeRelationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Beveridge Relation Specification"@en ; rdfs:comment "Model-dependent relation between vacancy and unemployment measures; no stable curve or slope assumed."@en .
+e:EmploymentPolicyAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Employment Policy Assessment"@en ; rdfs:comment "Attributed policy-oriented assessment of an employment or unemployment measure, not a policy fact."@en .
+
+e:unemploymentStatusScheme a owl:ObjectProperty ; rdfs:domain e:UnemploymentStatusAssessment ; rdfs:range e:LabourStatusClassification ;
+  rdfs:label "unemploymentStatusScheme"@en ; rdfs:comment "Scheme against which a particular assessment was made."@en .
+e:unemploymentStatusSubject a owl:ObjectProperty ; rdfs:domain e:UnemploymentStatusAssessment ; rdfs:range e:Person ;
+  rdfs:label "unemploymentStatusSubject"@en ; rdfs:comment "Person classified; does not establish eligibility for any particular benefit."@en .
+e:unemploymentStatusClaim a owl:ObjectProperty ; rdfs:domain e:UnemploymentStatusAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "unemploymentStatusClaim"@en ; rdfs:comment "Qualified statement describing a status assessment."@en .
+e:underutilisationClaim a owl:ObjectProperty ; rdfs:domain e:LabourUnderutilisationAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "underutilisationClaim"@en ; rdfs:comment "Definition-dependent underutilisation statement."@en .
+e:unemploymentDurationClaim a owl:ObjectProperty ; rdfs:domain e:UnemploymentDurationObservation ; rdfs:range e:Proposition ;
+  rdfs:label "unemploymentDurationClaim"@en ; rdfs:comment "Measured duration with potential censoring and observation limits."@en .
+e:unemploymentMechanismClaim a owl:ObjectProperty ; rdfs:domain e:UnemploymentMechanismSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "unemploymentMechanismClaim"@en ; rdfs:comment "Model-specific causal or descriptive explanation, not established from co-occurrence."@en .
+e:beveridgeModel a owl:ObjectProperty ; rdfs:domain e:LabourBeveridgeRelationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "beveridgeModel"@en ; rdfs:comment "Model fixing the relation and definitions."@en .
+e:beveridgeClaim a owl:ObjectProperty ; rdfs:domain e:LabourBeveridgeRelationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "beveridgeClaim"@en ; rdfs:comment "Context-indexed asserted relationship."@en .
+e:employmentPolicyClaim a owl:ObjectProperty ; rdfs:domain e:EmploymentPolicyAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "employmentPolicyClaim"@en ; rdfs:comment "Evaluation of a policy claim without endorsement of its welfare consequences."@en .
+
+# No covering partition, mutual exclusivity or universal transition rule is imposed.
+e:UnemploymentMechanismSpecification owl:disjointWith e:LabourWorkActivity .
+

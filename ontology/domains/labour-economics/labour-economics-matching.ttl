@@ -1,0 +1,48 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-matching> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-matching/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-search> ;
+  rdfs:label "EFFO LE3 matching and worker-job flows"@en ;
+  rdfs:comment "Prospective pairing, documented matching, model predictions and realised engagements are distinct."@en .
+
+e:LabourMatchCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Match Candidate"@en ; rdfs:comment "Proposed pairing or compatibility description of labour participants and opportunity; not an actual hire."@en .
+e:LabourMatchAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Match Assessment"@en ; rdfs:comment "Qualified evaluation of potential or reported matching with evidence and a contextual validity scope."@en .
+e:LabourMatchingMechanism a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
+  rdfs:label "Labour Matching Mechanism"@en ; rdfs:comment "Description of a mechanism generating potential pairings, possibly algorithmic, institutional or relational."@en .
+e:LabourMatchingOutcomeRecord a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Matching Outcome Record"@en ; rdfs:comment "Recorded assessment of a matching episode, not an actual work relationship."@en .
+e:LabourFlowObservation a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Flow Observation"@en ; rdfs:comment "Measured or reported worker/job flows using an explicit statistical population and period."@en .
+e:LabourMatchingFunctionSpecification a owl:Class ; rdfs:subClassOf e:LabourMatchingSpecification ;
+  rdfs:label "Labour Matching Function Specification"@en ; rdfs:comment "Theoretical matching function under identified assumptions, not a law of nature."@en .
+e:LabourTightnessAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Tightness Assessment"@en ; rdfs:comment "Measured or model-implied tightness under a declared vacancy and unemployment definition."@en .
+
+e:matchCandidateSearch a owl:ObjectProperty ; rdfs:domain e:LabourMatchCandidate ; rdfs:range e:LabourSearchEpisode ;
+  rdfs:label "matchCandidateSearch"@en ; rdfs:comment "Search episode connected to the candidate pairing."@en .
+e:matchCandidateOpportunity a owl:ObjectProperty ; rdfs:domain e:LabourMatchCandidate ; rdfs:range e:LabourOpportunity ;
+  rdfs:label "matchCandidateOpportunity"@en ; rdfs:comment "Opportunity participating in a candidate match."@en .
+e:matchAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:LabourMatchAssessment ; rdfs:range e:LabourMatchCandidate ;
+  rdfs:label "matchAssessmentCandidate"@en ; rdfs:comment "Candidate being evaluated rather than automatically accepted."@en .
+e:matchAssessmentEvidence a owl:ObjectProperty ; rdfs:domain e:LabourMatchAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "matchAssessmentEvidence"@en ; rdfs:comment "Versioned evidence supporting or contesting an assessment."@en .
+e:matchAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:LabourMatchAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "matchAssessmentClaim"@en ; rdfs:comment "Scope-qualified conclusion about a candidate pairing."@en .
+e:matchingFunctionModel a owl:ObjectProperty ; rdfs:domain e:LabourMatchingFunctionSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "matchingFunctionModel"@en ; rdfs:comment "Model for which matching structure is specified."@en .
+e:matchingMechanismClaim a owl:ObjectProperty ; rdfs:domain e:LabourMatchingMechanism ; rdfs:range e:Proposition ;
+  rdfs:label "matchingMechanismClaim"@en ; rdfs:comment "Contested or conditionally warranted account of a matching mechanism."@en .
+e:flowObservationClaim a owl:ObjectProperty ; rdfs:domain e:LabourFlowObservation ; rdfs:range e:Proposition ;
+  rdfs:label "flowObservationClaim"@en ; rdfs:comment "Statistical worker or job flow observation, with method external to this declaration."@en .
+e:tightnessAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:LabourTightnessAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "tightnessAssessmentClaim"@en ; rdfs:comment "Model- or data-qualified tightness claim without fixed mathematical definition."@en .
+
+# A proposed match never implies an engagement or work activity.
+e:LabourMatchCandidate owl:disjointWith e:LabourEngagement .
+e:LabourMatchingOutcomeRecord owl:disjointWith e:LabourWorkActivity .
+
