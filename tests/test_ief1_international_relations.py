@@ -5,6 +5,10 @@ from rdflib.namespace import RDF,RDFS,OWL
 from scripts.ief1_competency import E,H,SH,TBOX,SHAPES,DATA,ROOT,assess,closure,review_warnings
 
 
+SCHEMA=Graph().parse(ROOT/TBOX,format='turtle')
+SHAPE_GRAPH=Graph().parse(ROOT/SHAPES,format='turtle')
+EXAMPLE=Graph().parse(ROOT/DATA,format='turtle')
+
 import pytest
 
 
@@ -12,10 +16,6 @@ import pytest
 def expanded():
     """Shared read-only baseline; ablation cases build their own fresh graphs."""
     return closure(SCHEMA, EXAMPLE)
-
-SCHEMA=Graph().parse(ROOT/TBOX,format='turtle')
-SHAPE_GRAPH=Graph().parse(ROOT/SHAPES,format='turtle')
-EXAMPLE=Graph().parse(ROOT/DATA,format='turtle')
 
 
 def test_trade_classification_entails_external_description(expanded):
