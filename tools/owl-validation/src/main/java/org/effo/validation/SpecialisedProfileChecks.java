@@ -105,7 +105,10 @@ public final class SpecialisedProfileChecks {
         // six-document OWL import closure and reasoning checks remain mandatory below.
         require(documents.containsKey(inferenceIRI), "E4: independent statistical inference head");
         heads.remove(inferenceIRI);
-        require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
+        // DE8 imports E5; independent importability does not require global head status.
+        // Keep the historical PASS identifier and verify the exact E5 closure below.
+        require(documents.containsKey(identificationIRI), "E5: independent causal identification head");
+        heads.remove(identificationIRI);
         // ML1 may also import E6. Retain the historical evidence identifier
         // and the independent evaluation import closure/OWL checks below.
         require(documents.containsKey(evaluationIRI), "E6: independent statistical evaluation head");
@@ -120,6 +123,9 @@ public final class SpecialisedProfileChecks {
         // AP5 may be imported by FIC3: independent importability is not root status.
         require(documents.containsKey(intertemporalIRI), "AP5: independent intertemporal ontology head");
         heads.remove(intertemporalIRI); // Preserve independent closure and OWL 2 DL checks below.
+        // DE7 may reuse the standalone support ontology; its exact
+        // twelve-document closure is verified below, regardless of head status.
+        Set<IRI> requiredHistoricalHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI);
         Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
         Set<IRI> supplementalHeads = new HashSet<>(heads);
         supplementalHeads.removeAll(legacyHeads);
@@ -140,7 +146,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
                 documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && documents.containsKey(supportIRI) &&
-                heads.containsAll(legacyHeads) &&
+                heads.containsAll(requiredHistoricalHeads) &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
@@ -207,8 +213,11 @@ public final class SpecialisedProfileChecks {
             OWLOntology optionalCombined = m.createOntology();
             for (OWLOntology member : optional.getImportsClosure())
                 m.addAxioms(optionalCombined, member.getAxioms());
-            if (!new OWL2DLProfile().checkOntology(optionalCombined).isInProfile())
-                throw new IllegalStateException("Optional imported closure is not OWL 2 DL: " + rootIRI);
+            var optionalProfile = new OWL2DLProfile().checkOntology(optionalCombined);
+            if (!optionalProfile.isInProfile())
+                throw new IllegalStateException("Optional imported closure is not OWL 2 DL: " + rootIRI +
+                    "\n" + optionalProfile.getViolations().stream().limit(16)
+                        .map(Object::toString).collect(java.util.stream.Collectors.joining("\n")));
             OWLReasoner optionalReasoner = new ReasonerFactory().createReasoner(optional);
             try {
                 if (!(optionalReasoner.isConsistent() &&

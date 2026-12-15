@@ -123,11 +123,57 @@ def test_pyshacl_light_profile_preserves_payment_and_type_guards():
 
 
 def test_java_uses_reviewed_root_identities_not_an_unexplained_root_count():
-    java=(ROOT/'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java').read_text()
-    assert 'Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI)' in java
-    assert 'heads.containsAll(legacyHeads)' in java
-    assert 'supplementalHeads.removeAll(legacyHeads)' in java
+    """Test the actual ontology graph, not the text of a Java implementation.
+
+    Independent importability of contingent support must survive its reuse by
+    later domains, without relaxing historical root or closure requirements.
+    The Foundation OWL job separately runs the Java OWL 2 DL/HermiT checks.
+    """
+    from scripts.inspect_ontology_modules import inventory, plan
+
+    modules = inventory(ROOT)
+    prefix = 'https://w3id.org/effo/ontology/'
+    historical = prefix + 'profiles/effo-accounting-phase9-closure'
+    accounting = prefix + 'profiles/effo-accounting'
+    network = prefix + 'profiles/effo-financial-networks'
+    clearing = prefix + 'domains/financial-network-clearing'
+    strategic = prefix + 'domains/financial-network-strategic-repayment'
+    support = prefix + 'domains/contingent-financial-support'
+
+    # These historical roots remain independent even as optional consumers
+    # legitimately import the separate contingent-support ontology.
+    imported = {dep for entry in modules.values() for dep in entry['imports']}
+    heads = set(modules) - imported
+    assert {historical, accounting, network, clearing, strategic} <= heads
+
+    def members(iri):
+        return {entry['iri'] for entry in plan(modules, [iri])}
+
+    historic = members(historical)
+    clearing_closure = members(clearing)
+    strategic_closure = members(strategic)
+    support_closure = members(support)
+    assert len(historic) == 55
+    assert len(clearing_closure) == len(strategic_closure) == 14
+    assert len(support_closure) == 12
+    assert clearing not in strategic_closure
+    assert strategic not in clearing_closure
+    assert support not in historic | clearing_closure | strategic_closure
+    assert historical not in support_closure
+    # A later consumer may import support without altering its own closure.
+    de7 = prefix + 'domains/development-economics-finance-trade-technology-sustainability'
+    assert support in modules[de7]['imports']
+    assert support not in heads
+
+    # The Java acceptance gate must still check the historical closure and
+    # strategic OWL 2 DL/HermiT consistency. Only the obsolete source-text
+    # requirement that support be a global head has been removed.
+    java = (ROOT / 'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java').read_text()
+    for required in (
+        'historicClosure.size() == 55',
+        'historicalHeads.equals(Set.of(historicalIRI))',
+        'new OWL2DLProfile().checkOntology(strategicCombined)',
+        'strategicReasoner.isConsistent()',
+    ):
+        assert required in java
     assert 'heads.size() == 5' not in java
-    assert 'historicClosure.size() == 55' in java
-    assert 'new OWL2DLProfile().checkOntology(strategicCombined)' in java
-    assert 'strategicReasoner.isConsistent()' in java
