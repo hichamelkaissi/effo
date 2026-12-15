@@ -28,7 +28,7 @@ A source *reports* a crisis; it does not thereby prove it occurred. A formal mod
 
 ## Test contract
 
-`python -m scripts.ief6_competency --strict` tests a limited local RDFS lower bound and the same read-only IEF5 `two_step_candidates` engine. Every result is a **conditional candidate path**, not an OWL triple or fact. Scenario/view/context/model alignment is required; ambiguity fails closed. No transitive causality, absence-as-falsity or truth promotion. Soft SHACL warnings signal incomplete metadata, not OWL inconsistency. `tests/test_ief6_crises_integration.py` includes positive, negative, ablation and cross-domain authored tests.
+`python -m scripts.ief6_competency --strict` tests a limited local RDFS lower bound and the same read-only IEF5 `two_step_candidates` engine. Every result is a **conditional candidate path**, not an OWL triple or fact. Scenario/view/context/model alignment is required; ambiguity fails closed. No transitive causality, absence-as-falsity or truth promotion. Soft SHACL warnings signal incomplete metadata, not OWL inconsistency. `tests/domains/international_economics_finance/test_ief6_crises_integration.py` includes positive, negative, ablation and cross-domain authored tests.
 
 ## Acceptance and limitations
 

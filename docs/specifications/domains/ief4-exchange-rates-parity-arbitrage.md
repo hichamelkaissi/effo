@@ -30,7 +30,7 @@ An exchange quotation is a ratio of explicitly specified units. This is reusable
 - An application-provided **ordered** exchange path can be multiplied, but un-ordered RDF edges never establish sequence. The output explicitly reports no executable arbitrage.
 
 ## Acceptance and limitations
-`python -m pytest -q tests/test_ief4_exchange_parity.py`
+`python -m pytest -q tests/domains/international_economics_finance/test_ief4_exchange_parity.py`
 `python -m scripts.ief4_competency --strict`
 
 Selected RDFS closure is an independent limited test oracle, **not** an OWL 2 DL reasoner. A full-repository import audit, SHACL verification and independent OWL 2 DL HermiT reasoning must pass on GitHub before the stage can be declared integrated. All examples are synthetic authored cases. Independent held-out paper-level reasoning remains untested.
