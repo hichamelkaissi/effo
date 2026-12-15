@@ -6,8 +6,8 @@ Historical superseded beliefs remain archivally valid; adopting them anew does n
 import importlib.util
 from rdflib import Graph, Namespace, Literal, RDF, XSD
 import pytest
-from tests.test_domain_solow_swan_growth import fixture as solow_fixture, conforms as solow_conforms, local_validate as solow_local
-from tests.test_domain_ramsey_cass_koopmans_growth import fixture as ramsey_fixture, conforms as ramsey_conforms, local_validate as ramsey_local
+from tests.domains.macroeconomics.test_domain_solow_swan_growth import fixture as solow_fixture, conforms as solow_conforms, local_validate as solow_local
+from tests.domains.macroeconomics.test_domain_ramsey_cass_koopmans_growth import fixture as ramsey_fixture, conforms as ramsey_conforms, local_validate as ramsey_local
 from tests.test_epistemic_guardian import fixture as guardian_fixture, fallback_validate as guardian_local, ontology_graph, load
 E=Namespace('https://w3id.org/effo/')
 S=Namespace('urn:effo:solow-case/')

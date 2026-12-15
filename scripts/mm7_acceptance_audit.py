@@ -36,7 +36,7 @@ def audit(root: Path = ROOT, *, junit_xml: Path | None = None) -> dict:
     for phase in PHASES:
         idx = int(phase[2:])
         specfile = root / f'docs/specifications/domains/market-microstructure-mm{idx}-competencies.json'
-        testfile = root / f'tests/test_market_microstructure_mm{idx}.py'
+        testfile = root / f'tests/domains/market-microstructure/test_market_microstructure_mm{idx}.py'
         row = {'competencies': 0, 'mapped': 0, 'tests': 0}
         phases[phase] = row
         if not specfile.is_file() or not testfile.is_file():
