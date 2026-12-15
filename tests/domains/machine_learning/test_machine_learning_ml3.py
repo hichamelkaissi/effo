@@ -461,9 +461,18 @@ def test_ml1_ml2_foundation_validator_repairs_keep_e3_e6_evidence_contracts():
     assert 'heads.remove(estimationIRI) &&' not in java
     assert 'heads.remove(evaluationIRI)' in java
     assert 'documents.containsKey(evaluationIRI) && heads.remove(evaluationIRI)' not in java
-    for text in ('assert len(estimation) == 7', 'assert len(evaluation) == 6',
-                 'INFERENCE, ESTIMATION, EVALUATION}) <= heads'):
+    for text in ('assert len(estimation) == 7', 'assert len(evaluation) == 6'):
         assert text in python
+    # Test the independent closures themselves. Comparing the literal source of
+    # a global-head set is brittle when another domain legitimately imports E5
+    # or a standalone support module.
+    from scripts.inspect_ontology_modules import inventory, plan
+    modules = inventory(ROOT)
+    for iri, count in (
+        ('https://w3id.org/effo/ontology/domains/statistical-estimation', 7),
+        ('https://w3id.org/effo/ontology/domains/statistical-evaluation', 6),
+    ):
+        assert len(plan(modules, [iri])) == count
 
 
 def test_optional_pyshacl_review_reports_warnings_without_falsity(finance, unseen):
