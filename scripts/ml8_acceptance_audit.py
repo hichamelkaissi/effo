@@ -32,7 +32,7 @@ def audit(root: Path = ROOT, junit_xml: Path | None = None) -> dict:
     for n in range(1, 8):
         phase = f'ML{n}'
         spec_path = root / DOMAIN / f'machine-learning-ml{n}-competencies.json'
-        test_path = root / 'tests/domains/machine-learning' / f'test_machine_learning_ml{n}.py'
+        test_path = root / 'tests/domains/machine_learning' / f'test_machine_learning_ml{n}.py'
         entry = {'phase': phase, 'competencies': 0, 'tests_defined': 0, 'test_mapping': 'unchecked'}
         stages[phase] = entry
         if not spec_path.is_file():

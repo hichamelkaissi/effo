@@ -2,8 +2,8 @@
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL
-from tests.test_domain_microeconomics_uncertainty import conforms as uncertainty_conforms, graph as load_graph
-from tests.test_domain_microeconomics_general_equilibrium import conforms as equilibrium_conforms
+from tests.domains.microeconomics.test_domain_microeconomics_uncertainty import conforms as uncertainty_conforms, graph as load_graph
+from tests.domains.microeconomics.test_domain_microeconomics_general_equilibrium import conforms as equilibrium_conforms
 ROOT = Path(__file__).resolve().parents[3]
 E = Namespace("https://w3id.org/effo/")
 U = Namespace("https://w3id.org/effo/fixture/domains/micro/uncertainty/")

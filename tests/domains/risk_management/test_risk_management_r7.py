@@ -295,7 +295,7 @@ def test_acceptance_workflow_exists():
     assert workflow.is_file()
     content = workflow.read_text(encoding='utf-8')
     assert 'risk-management' in content
-    assert 'tests/test_risk_management_r[1-7].py' in content
+    assert 'tests/domains/risk_management/test_risk_management_r[1-7].py' in content
     assert 'scripts.r7_acceptance_audit' in content
     assert '--junit-xml' in content and '--check' in content
     assert 'uses: actions/upload-artifact@v6' in content

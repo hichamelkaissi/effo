@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Literal, RDF, RDFS, Namespace, XSD, URIRef
 from scripts.check_cross_domain_integration_profile import check
-from tests import test_domain_game_theory as gt
-from tests import test_domain_epistemic_game_information as eg
-from tests import test_domain_signalling_screening as ss
-from tests import test_domain_equilibrium_refinements as er
-from tests import test_domain_global_games_selection as gg
+from tests.domains.game_theory import test_domain_game_theory as gt
+from tests.domains.game_theory import test_domain_epistemic_game_information as eg
+from tests.domains.game_theory import test_domain_signalling_screening as ss
+from tests.domains.game_theory import test_domain_equilibrium_refinements as er
+from tests.domains.game_theory import test_domain_global_games_selection as gg
 
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')

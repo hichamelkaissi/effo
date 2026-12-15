@@ -241,11 +241,11 @@ def test_mm7_rejection_of_missing_phase_dependency(tmp_path):
     # Only one omission, use complete staging copied from pre-existing paths.
     import shutil
     for folder in ('ontology/domains/market-microstructure','constraints/domains/market-microstructure',
-                   'docs/specifications/domains','tests/fixtures/domains/market-microstructure','tests'):
+                   'docs/specifications/domains','tests/fixtures/domains/market-microstructure','tests/domains/market_microstructure'):
         src = ROOT/folder
         dest = tmp_path/folder
         dest.parent.mkdir(parents=True,exist_ok=True)
-        if folder=='tests':
+        if folder=='tests/domains/market_microstructure':
             dest.mkdir(parents=True,exist_ok=True)
             for p in src.glob('test_market_microstructure_mm[1-6].py'):
                 shutil.copy2(p,dest/p.name)
@@ -255,7 +255,7 @@ def test_mm7_rejection_of_missing_phase_dependency(tmp_path):
                 shutil.copy2(p,dest/p.name)
         else:
             shutil.copytree(src,dest,dirs_exist_ok=True)
-    missing = tmp_path/'tests/test_market_microstructure_mm6.py'
+    missing = tmp_path/'tests/domains/market_microstructure/test_market_microstructure_mm6.py'
     missing.unlink()
     assert any('MM6' in e for e in audit(tmp_path)['errors'])
 

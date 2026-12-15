@@ -131,7 +131,7 @@ def test_mm5_optional_warnings_are_targeted(financial):
  assert any(F.alternativeMarketExplanation in h for h in hits)
 
 def test_mm5_competencies_mapped_to_real_tests():
- spec=json.loads(REGISTER.read_text());tree=ast.parse((ROOT/'tests/test_market_microstructure_mm5.py').read_text())
+ spec=json.loads(REGISTER.read_text());tree=ast.parse((ROOT/'tests/domains/market_microstructure/test_market_microstructure_mm5.py').read_text())
  names={n.name for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name.startswith('test_')}
  assert len(spec['competency_questions'])>=28
  ids=set()

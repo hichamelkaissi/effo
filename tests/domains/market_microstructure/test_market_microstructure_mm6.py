@@ -185,7 +185,7 @@ def test_shacl_queries_are_syntactically_valid(financial):
 
 def test_register_links_actual_tests():
  spec=json.loads(REGISTER.read_text(encoding='utf-8'))
- tree=ast.parse((ROOT/'tests/test_market_microstructure_mm6.py').read_text(encoding='utf-8'))
+ tree=ast.parse((ROOT/'tests/domains/market_microstructure/test_market_microstructure_mm6.py').read_text(encoding='utf-8'))
  tests={x.name for x in ast.walk(tree) if isinstance(x,ast.FunctionDef) and x.name.startswith('test_')}
  ids=set()
  assert len(spec['competency_questions'])>=30

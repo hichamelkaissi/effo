@@ -4,7 +4,7 @@ import importlib.util
 import pytest
 from rdflib import Graph,RDF,RDFS,OWL,URIRef,Namespace,Literal,XSD
 from scripts.check_global_games_selection_profile import check
-from tests.test_domain_equilibrium_refinements import conforms as previous_conforms
+from tests.domains.game_theory.test_domain_equilibrium_refinements import conforms as previous_conforms
 from rdflib.namespace import SH
 from rdflib.term import Variable
 ROOT=Path(__file__).resolve().parents[3]

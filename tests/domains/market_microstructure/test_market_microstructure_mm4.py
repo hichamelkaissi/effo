@@ -198,7 +198,7 @@ def test_mm4_review_warns_only_if_target_is_incomplete():
 
 def test_mm4_competencies_machine_mapped():
     spec=json.loads((ROOT/REGISTER).read_text())
-    tree=ast.parse((ROOT/'tests/test_market_microstructure_mm4.py').read_text())
+    tree=ast.parse((ROOT/'tests/domains/market_microstructure/test_market_microstructure_mm4.py').read_text())
     tests={node.name for node in ast.walk(tree) if isinstance(node,ast.FunctionDef) and node.name.startswith('test_')}
     assert len(spec['competency_questions'])>=25
     ids=set()
