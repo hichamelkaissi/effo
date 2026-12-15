@@ -92,9 +92,9 @@ def test_specialist_workflow_keeps_domain_audits_and_no_skip_policy():
     root = Path(__file__).resolve().parents[1]
     workflow = (root / ".github/workflows/specialist-domain-audits.yml").read_text(encoding="utf-8")
     for name in (
-        "tests/test_risk_management_r[1-7].py",
-        "tests/test_market_microstructure_mm[1-7].py",
-        "tests/test_machine_learning_ml[1-8].py",
+        "tests/domains/risk_management/test_risk_management_r[1-7].py",
+        "tests/domains/market_microstructure/test_market_microstructure_mm[1-7].py",
+        "tests/domains/machine_learning/test_machine_learning_ml[1-8].py",
         "scripts.r7_acceptance_audit",
         "scripts.mm7_acceptance_audit",
         "scripts.ml8_acceptance_audit",
@@ -169,7 +169,7 @@ def test_international_economics_workflow_has_six_competency_engines():
     content = path.read_text(encoding="utf-8")
     assert "for stage in 1 2 3 4 5 6" in content
     assert "scripts.ief_comprehensive_acceptance" in content
-    assert "tests/test_ief*.py" in content
+    assert "tests/domains/international_economics_finance/test_ief*.py" in content
     assert "tests/test_ontology_schema_contracts.py" in content
     assert "SH.ValidationResult" in content
     assert "--strict" in content and "--junitxml" in content

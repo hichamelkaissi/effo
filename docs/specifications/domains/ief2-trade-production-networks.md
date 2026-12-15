@@ -22,6 +22,6 @@ No universal Ricardian, Heckscher-Ohlin, gravity, input-output, price-pass-throu
 
 ## Acceptance evidence
 
-Run `python -m pytest -q tests/test_ief1_international_relations.py tests/test_ief2_trade_production.py` and `python -m scripts.ief2_competency --root . --strict`. Complete repository OWL 2 DL/HermiT import closure and live GitHub CI must be checked after manual upload. `pyshacl` CI checks warning shapes. No independent unseen-paper comprehension claim.
+Run `python -m pytest -q tests/domains/international_economics_finance/test_ief1_international_relations.py tests/domains/international_economics_finance/test_ief2_trade_production.py` and `python -m scripts.ief2_competency --root . --strict`. Complete repository OWL 2 DL/HermiT import closure and live GitHub CI must be checked after manual upload. `pyshacl` CI checks warning shapes. No independent unseen-paper comprehension claim.
 
 The files under `tests/fixtures/` are synthetic application-level *example ABoxes*, not authoritative ontology modules or real-world KG content.

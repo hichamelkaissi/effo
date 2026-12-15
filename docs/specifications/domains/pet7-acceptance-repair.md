@@ -13,7 +13,7 @@ Date: 13 December 2026. The ZIP is an **overlay**: retain all existing PET modul
 
 ## Exact local verification and remaining CI gate
 
-Local isolated overlay: `pytest -q tests/test_public_economics_pet*.py tests/test_pet_acceptance_repair.py --disable-warnings` => **333 passed, 16 skipped, 0 failed**. Sixteen skips: seven original phase full-repository-planner checks, seven original phase pySHACL checks and two new pySHACL checks. Those **must not be described as passed**. The direct SHACL SPARQL diagnostic tests passed locally. Full HermiT and full import closure cannot be run from this partial PET-only source package and are **not claimed to have passed**.
+Local isolated overlay: `pytest -q tests/test_public_economics_pet*.py tests/domains/public_economics/test_pet_acceptance_repair.py --disable-warnings` => **333 passed, 16 skipped, 0 failed**. Sixteen skips: seven original phase full-repository-planner checks, seven original phase pySHACL checks and two new pySHACL checks. Those **must not be described as passed**. The direct SHACL SPARQL diagnostic tests passed locally. Full HermiT and full import closure cannot be run from this partial PET-only source package and are **not claimed to have passed**.
 
 After overlaying the ZIP onto the complete EFFO repository, watch the **PET1-PET7 dedicated OWL acceptance** workflow on the exact uploaded commit. Require a green workflow, a `pet-plan.txt` showing two planned cases, `pet-hermit.txt` with the 2-case HermiT success footer, and `pet-pytest.xml` with no skips/failures. Verify separate generic Foundation validation as well, including Java OWL and Python SHACL evidence; a PET workflow cannot substitute for the generic full-repository Foundation workflow.
 

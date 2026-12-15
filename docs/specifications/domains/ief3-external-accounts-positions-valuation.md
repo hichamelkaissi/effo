@@ -37,7 +37,7 @@ No alternative, source-specific current-account / financial-account sign convent
 
 ## Acceptance
 
-`python -m pytest -q tests/test_ief1_international_relations.py tests/test_ief2_trade_production.py tests/test_ief3_external_accounts.py`
+`python -m pytest -q tests/domains/international_economics_finance/test_ief1_international_relations.py tests/domains/international_economics_finance/test_ief2_trade_production.py tests/domains/international_economics_finance/test_ief3_external_accounts.py`
 
 `python -m scripts.ief3_competency --strict --output validation-results/ief3-competency.json`
 

@@ -55,7 +55,7 @@ The books inform **competency questions and distinctions**, not universal assert
 ## Tests, imports, nonclaims
 
 ```bash
-python -m pytest -q tests/test_ief1_international_relations.py
+python -m pytest -q tests/domains/international_economics_finance/test_ief1_international_relations.py
 python -m scripts.ief1_competency --root . --strict --output validation-results/ief1-rdfs.json
 python -m scripts.inspect_ontology_modules --select https://w3id.org/effo/ontology/domains/international-economics-finance/international-relations-foundations
 ```

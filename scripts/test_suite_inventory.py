@@ -24,11 +24,13 @@ GROUP_MARKERS = {
     "cross_cutting_or_unclassified": "effo_crosscutting",
 }
 
-TEST_REFERENCE = re.compile(r"tests/test_[A-Za-z0-9_.*?\[\]-]+\.py")
+TEST_REFERENCE = re.compile(r"tests/(?:domains/[A-Za-z0-9_-]+/)?test_[A-Za-z0-9_.*?\[\]-]+\.py")
 
 
 def group_for(path: Path) -> str:
     name = path.name
+    if "domains" in path.parts:
+        return "domain_competencies"
     if name in ("test_ontology_schema_contracts.py", "test_bounded_rdfs_shared.py"):
         return "ontology_foundations"
     if any(s in name for s in ("ci_", "parallel_runner", "validation", "unified_evidence", "rdf_graph_cache")):
@@ -37,7 +39,7 @@ def group_for(path: Path) -> str:
         return "symbolic_reasoning"
     if name.startswith(("test_rr", "test_epistemic", "test_guardian")):
         return "epistemic_reasoning"
-    if name.startswith(("test_ief", "test_domain", "test_monetary", "test_public", "test_asset", "test_banking", "test_derivatives", "test_financial", "test_risk", "test_market", "test_machine", "test_fixed", "test_corporate", "test_accounting", "test_econometrics")):
+    if name.startswith(("test_ief", "test_domain", "test_monetary", "test_public", "test_asset", "test_banking", "test_derivatives", "test_financial", "test_risk", "test_market", "test_machine", "test_fixed", "test_corporate", "test_accounting", "test_econometrics", "test_labour", "test_statistical")):
         return "domain_competencies"
     if any(s in name for s in ("interop", "cross_domain", "kg_", "integration", "revision")):
         return "interoperability_integration"
@@ -122,7 +124,7 @@ def script_reference_inventory(root: Path) -> dict:
 
 def build_inventory(root: Path) -> dict:
     root = root.resolve()
-    test_paths = sorted((root / "tests").glob("test_*.py"))
+    test_paths = sorted((root / "tests").rglob("test_*.py"))
     groups: dict[str, list[str]] = {}
     duplicate_bodies: dict[str, list[str]] = {}
     records = []

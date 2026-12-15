@@ -2,9 +2,9 @@
 import pytest
 from rdflib import Literal, Namespace, RDF, SH, XSD
 from scripts.empirical_transfer import adoption_query
-from tests import test_domain_diamond_olg_growth as diamond
-from tests import test_domain_ramsey_cass_koopmans_growth as ramsey
-from tests import test_domain_solow_swan_growth as solow
+from tests.domains.macroeconomics import test_domain_diamond_olg_growth as diamond
+from tests.domains.macroeconomics import test_domain_ramsey_cass_koopmans_growth as ramsey
+from tests.domains.macroeconomics import test_domain_solow_swan_growth as solow
 from tests.test_epistemic_model_adoption_contract import positive_transfer
 
 E = solow.E

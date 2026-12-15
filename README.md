@@ -189,7 +189,7 @@ Historical accounting closure checks have been consolidated into [one phase-awar
 
 ```bash
 python -m scripts.check_accounting_profiles --all
-python -m pytest -q tests/test_accounting_profile_unification.py
+python -m pytest -q tests/domains/accounting/test_accounting_profile_unification.py
 ```
 
 A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies functional groupings and candidate duplications. Generated reports belong in CI artefacts, not in the active semantic repository; archival restoration metadata is kept under [validation archives](docs/validation/archive/).

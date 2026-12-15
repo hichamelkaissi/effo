@@ -29,7 +29,7 @@ def audit(root: Path = ROOT, *, junit_xml: Path | None = None) -> dict:
     for phase_no in range(1, 7):
         phase = f'R{phase_no}'
         register = root / SPECS / f'risk-management-r{phase_no}-competencies.json'
-        test = root / 'tests' / f'test_risk_management_r{phase_no}.py'
+        test = root / 'tests/domains/risk_management' / f'test_risk_management_r{phase_no}.py'
         row = {'competencies': 0, 'test_functions': 0, 'mapped_to_tests': 0,
                'register': str(register.relative_to(root))}
         phases[phase] = row
