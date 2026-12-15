@@ -81,10 +81,17 @@ def test_regulatory_material_is_context_not_normative_automatic_axiom(graph):
     labels = [str(x).lower() for x in graph.objects(O, RDFS.comment)]
     assert any("infringement" in v and "not" in v for v in labels)
 
-def test_repo_integration_when_available(graph):
-    candidates = [ROOT / "ontology/foundations/context.ttl", ROOT / "ontology/core/decisions.ttl", ROOT / "ontology/domains/game-theory/game-theory.ttl"]
-    if not all(p.exists() for p in candidates):
-        pytest.skip("Full EFFO repository not present in standalone staging area")
+def test_repo_integration_resolves_external_class_references(graph):
+    candidates = [
+        ROOT / "ontology/foundations/entity.ttl",
+        ROOT / "ontology/foundations/epistemology.ttl",
+        ROOT / "ontology/foundations/context.ttl",
+        ROOT / "ontology/core/agents.ttl",
+        ROOT / "ontology/core/decisions.ttl",
+        ROOT / "ontology/domains/game-theory/game-theory.ttl",
+    ]
+    for path in candidates:
+        assert path.is_file(), f"Missing EFFO prerequisite: {path}"
     closure = Graph()
     for f in candidates:
         closure.parse(f, format="turtle")

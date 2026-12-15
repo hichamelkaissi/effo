@@ -134,6 +134,9 @@ def test_regulatory_links_are_documentation_not_rules(combined):
     assert any('justice.gov' in str(r) for r in refs)
     assert not list(combined.triples((None, OWL.hasValue, None)))
 
-def test_source_files_are_only_io_turtle(modules):
-    assert len(list(DOM.glob('*.ttl'))) == 8
+def test_release_modules_exist_without_forbidding_future_extensions(modules):
+    # Opt-in future modules are valid; this stage locks the eight required files.
+    expected = {name + '.ttl' for name in ORDER + ['industrial-organisation']}
+    existing = {p.name for p in DOM.glob('*.ttl')}
+    assert expected <= existing
     assert all(k in modules for k in ORDER)

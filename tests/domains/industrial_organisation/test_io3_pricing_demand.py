@@ -1,5 +1,4 @@
 from pathlib import Path
-from zipfile import ZipFile
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, BNode
 
@@ -154,10 +153,9 @@ def test_regulatory_provenance_is_non_normative(graph):
     assert not list(graph.objects(ontology,OWL.equivalentClass))
 
 
-def test_full_repository_core_optional():
+def test_full_repository_core_has_reused_terms():
     core=ROOT/'ontology/core/decisions.ttl'
-    if not core.exists():
-        pytest.skip('Complete EFFO checkout not available; inspect after extraction')
+    assert core.is_file(), f'Core module is missing: {core}'
     g=Graph().parse(core,format='turtle')
     assert (E.ObservedChoiceRecord,RDF.type,OWL.Class) in g
     assert (E.EconomicMechanismRecord,RDF.type,OWL.Class) in g

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[3]
 DOMAIN = ROOT / "ontology" / "domains" / "behavioural-economics"
 FILES = ["behavioural-economics-foundations.ttl", "behavioural-economics-choice.ttl", "behavioural-economics-cognition-beliefs.ttl", "behavioural-economics-time-learning.ttl"]
 CLASSES = "TemporalChoiceSpecification DiscountingSpecification DynamicPreferenceAccount SelfControlAccount CommitmentArrangementSpecification LearningProcessSpecification LearningUpdateRecord ExperienceFeedbackRecord BehaviouralAdaptationAccount TemporalModelComparison".split()
-PROPERTIES = "temporalChoiceSituation temporalChoiceModel temporalChoiceConsequences temporalChoicePeriod discountingModel discountingFunction discountingPremise dynamicPreferenceSituation dynamicPreferenceRelation dynamicPreferencePeriod dynamicPreferenceModel selfControlSituation selfControlClaim selfControlModel commitmentSituation commitmentRule commitmentTime learningModel learningSituation learningInput learningProcedure updateProcess updatePriorBelief updatePosteriorBelief updateClaim feedbackSituation feedbackContent feedbackSource adaptationLearning adaptationEvidence adaptationClaim temporalComparisonModel temporalComparisonObservation temporalComparisonClaim".split()
+PROPERTIES = "temporalChoiceSituation temporalChoiceModel temporalChoiceConsequences temporalChoicePeriod discountingModel discountingFunction discountingPremise dynamicPreferenceSituation dynamicPreferenceRelation dynamicPreferencePeriod dynamicPreferenceModel selfControlSituation selfControlClaim selfControlModel commitmentSituation commitmentRule commitmentTime learningModel learningSituation learningProcessInput learningProcessProcedure updateProcess updatePriorBelief updatePosteriorBelief updateClaim feedbackSituation feedbackContent feedbackSource adaptationLearning adaptationEvidence adaptationClaim temporalComparisonModel temporalComparisonObservation temporalComparisonClaim".split()
 
 @pytest.fixture(scope="module")
 def be4():
@@ -35,6 +35,19 @@ def test_declared_properties(be4,name):
     assert (E[name],RDF.type,OWL.ObjectProperty) in be4
     assert (E[name],RDFS.domain,None) in be4
     assert (E[name],RDFS.range,None) in be4
+
+
+def test_learning_process_properties_do_not_redeclare_ml_activity_properties(be4):
+    # Otherwise RDFS infers MachineLearningActivity for a behavioural process.
+    ml_path = ROOT / "ontology/domains/machine-learning/learning-activity.ttl"
+    assert ml_path.is_file(), f"Missing ML1 module: {ml_path}"
+    ml = Graph().parse(ml_path, format="turtle")
+    for legacy, process in (("learningInput", "learningProcessInput"),
+                            ("learningProcedure", "learningProcessProcedure")):
+        assert (E[legacy], RDF.type, OWL.ObjectProperty) in ml
+        assert (E[legacy], RDF.type, OWL.ObjectProperty) not in be4
+        assert (E[process], RDF.type, OWL.ObjectProperty) in be4
+        assert (E[process], RDFS.domain, E.LearningProcessSpecification) in be4
 
 
 def test_exact_local_counts(be4):
