@@ -20,7 +20,7 @@ C = Namespace('urn:effo:cf6:corporate:')
 U = Namespace('urn:effo:cf6:unseen:')
 APP = Namespace('urn:effo:contextual-applicability-review:')
 CONTRACT = ROOT / 'docs/specifications/domains/corporate-finance-c7-acceptance.json'
-C6_TEST = ROOT / 'tests/test_corporate_finance_c6.py'
+C6_TEST = ROOT / 'tests/domains/corporate_finance/test_corporate_finance_c6.py'
 
 
 def existing_c6():

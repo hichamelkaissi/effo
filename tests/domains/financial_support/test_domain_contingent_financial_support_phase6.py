@@ -152,4 +152,11 @@ def test_phase5_accepted_source_snapshots_remain_byte_identical():
     for rel in archived:
         snapshot=ROOT/'docs/validation/archive/contingent-financial-support-phase6/phase5-alpha2'/(rel+'.txt')
         assert sha256(snapshot.read_bytes()).hexdigest()==old['new_sources_sha256'][rel],rel
-        assert snapshot.read_bytes()!=(ROOT/rel).read_bytes(),rel
+        # Historical snapshot paths are unchanged; live test files moved.
+        current_rel = {
+            'tests/test_financial_network_theory_modularity_alpha2.py':
+                'tests/domains/financial_networks/test_financial_network_theory_modularity_alpha2.py',
+            'tests/test_domain_financial_network_strategic_phase5.py':
+                'tests/domains/financial_networks/test_domain_financial_network_strategic_phase5.py',
+        }.get(rel, rel)
+        assert snapshot.read_bytes()!=(ROOT/current_rel).read_bytes(),rel

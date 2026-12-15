@@ -83,7 +83,12 @@ def test_archived_e3_sources_are_exact():
     for rel,h in expected.items():
         raw=(ROOT/'docs/validation/archive/statistics-e4/pre-integration'/(rel+'.txt')).read_bytes()
         assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==h,rel
-        assert raw!=(ROOT/rel).read_bytes()
+        # Keep immutable archive keys and digests, resolving only live paths.
+        current_rel = {
+            'tests/test_statistical_estimation_e3.py':
+                'tests/domains/statistics/test_statistical_estimation_e3.py',
+        }.get(rel, rel)
+        assert raw!=(ROOT/current_rel).read_bytes()
 
 
 def test_existing_competencies_retained_and_new_cases_optional():
