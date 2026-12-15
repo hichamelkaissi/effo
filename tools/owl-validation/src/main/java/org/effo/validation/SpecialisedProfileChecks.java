@@ -123,6 +123,9 @@ public final class SpecialisedProfileChecks {
         // AP5 may be imported by FIC3: independent importability is not root status.
         require(documents.containsKey(intertemporalIRI), "AP5: independent intertemporal ontology head");
         heads.remove(intertemporalIRI); // Preserve independent closure and OWL 2 DL checks below.
+        // DE7 may reuse the standalone support ontology; its exact
+        // twelve-document closure is verified below, regardless of head status.
+        Set<IRI> requiredHistoricalHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI);
         Set<IRI> legacyHeads = Set.of(historicalIRI, accountingIRI, networkIRI, clearingIRI, strategicIRI, supportIRI);
         Set<IRI> supplementalHeads = new HashSet<>(heads);
         supplementalHeads.removeAll(legacyHeads);
@@ -143,7 +146,7 @@ public final class SpecialisedProfileChecks {
         require(documents.containsKey(accountingIRI) && documents.containsKey(networkIRI) &&
                 documents.containsKey(networkDomainIRI) && documents.containsKey(topologyIRI) &&
                 documents.containsKey(clearingIRI) && documents.containsKey(strategicIRI) && documents.containsKey(supportIRI) &&
-                heads.containsAll(legacyHeads) &&
+                heads.containsAll(requiredHistoricalHeads) &&
                 historicalHeads.equals(Set.of(historicalIRI)),
                 "S0: exactly one specialised import-chain head");
 
