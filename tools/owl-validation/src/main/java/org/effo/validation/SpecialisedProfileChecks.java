@@ -210,8 +210,11 @@ public final class SpecialisedProfileChecks {
             OWLOntology optionalCombined = m.createOntology();
             for (OWLOntology member : optional.getImportsClosure())
                 m.addAxioms(optionalCombined, member.getAxioms());
-            if (!new OWL2DLProfile().checkOntology(optionalCombined).isInProfile())
-                throw new IllegalStateException("Optional imported closure is not OWL 2 DL: " + rootIRI);
+            var optionalProfile = new OWL2DLProfile().checkOntology(optionalCombined);
+            if (!optionalProfile.isInProfile())
+                throw new IllegalStateException("Optional imported closure is not OWL 2 DL: " + rootIRI +
+                    "\n" + optionalProfile.getViolations().stream().limit(16)
+                        .map(Object::toString).collect(java.util.stream.Collectors.joining("\n")));
             OWLReasoner optionalReasoner = new ReasonerFactory().createReasoner(optional);
             try {
                 if (!(optionalReasoner.isConsistent() &&
