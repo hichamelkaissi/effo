@@ -2,7 +2,6 @@
 Run: python -m pytest -q -p no:cacheprovider tests/domains/industrial_organisation/
 """
 from pathlib import Path
-from zipfile import ZipFile
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 E = Namespace('https://w3id.org/effo/')
@@ -117,11 +116,8 @@ def test_no_axioms_that_unconditionally_assert_market_effects(g):
     assert not list(g.triples((None,RDF.type,OWL.TransitiveProperty)))
     assert not list(g.triples((None,RDF.type,OWL.FunctionalProperty)))
 
-def test_zip_is_source_only_when_present():
-    z=ROOT/'EFFO-X-IO5-Vertical-Contracts-Platforms-Networks.zip'
-    if not z.exists(): pytest.skip('ZIP is delivered separately from repository source tree')
-    with ZipFile(z) as f:
-        names=f.namelist()
-        assert len(names)==2
-        assert all(n.endswith(('.ttl','.py')) for n in names)
-        assert f.testzip() is None
+def test_io5_is_schema_not_a_populated_knowledge_graph(g):
+    # Delivery archives are not part of the repository's source/test contract.
+    assert CURRENT.is_file()
+    assert not list(g.subjects(RDF.type, OWL.NamedIndividual))
+    assert not list(g.triples((None, E.assessmentConclusion, None)))

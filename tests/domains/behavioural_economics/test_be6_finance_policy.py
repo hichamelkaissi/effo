@@ -37,10 +37,22 @@ def test_versions(g):
     assert (ontology, OWL.versionIRI, URIRef(BASE+"behavioural-economics-finance-policy/0.1.0-alpha.1")) in g
 
 @pytest.mark.parametrize("iri", [
-    "behavioural-economics-social-strategic", "asset-pricing-payoffs", "corporate-finance-allocation", "banking-intermediation", "institutional-functions"
+    "behavioural-economics-social-strategic", "asset-pricing-payoffs", "corporate-finance-allocation", "banking-intermediation", "financial-institutions-regulation/institutional-functions"
 ])
 def test_integration_imports(g,iri):
     assert (URIRef(BASE+"behavioural-economics-finance-policy"), OWL.imports, URIRef(BASE+iri)) in g
+
+def test_fir_dependency_resolves_to_local_ontology(g):
+    """Regression: BE6 must import FIR1 by its declared, not shortened, IRI."""
+    canonical = URIRef(BASE + "financial-institutions-regulation/institutional-functions")
+    target = ROOT / "ontology/domains/financial-institutions-regulation/institutional-functions.ttl"
+    assert target.is_file(), f"Missing FIR1 source: {target}"
+    firmodule = Graph().parse(target, format="turtle")
+    assert (canonical, RDF.type, OWL.Ontology) in firmodule
+    assert (URIRef(BASE + "behavioural-economics-finance-policy"), OWL.imports, canonical) in g
+    assert (URIRef(BASE + "behavioural-economics-finance-policy"), OWL.imports,
+            URIRef(BASE + "institutional-functions")) not in g
+
 
 def test_declared_counts(g):
     assert len(set(g.subjects(RDF.type,OWL.Class)))==12

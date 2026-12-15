@@ -2,7 +2,6 @@
 from pathlib import Path
 from collections import defaultdict
 import re
-import zipfile
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, Literal, BNode
 from rdflib.collection import Collection
@@ -190,13 +189,9 @@ def test_source_and_evidence_explicit_and_regulator_citations(schema):
  assert (E.io7AssessmentSource,RDFS.range,E.SourceVersion) in schema
  assert (E.io7AssessmentEvidence,RDFS.range,E.EvidenceItem) in schema
 
-def test_zip_if_present_is_clean_and_incremental():
- archive=Path('/mnt/data/EFFO-X-IO7-Epistemic-Unseen-Generalisation.zip')
- if not archive.exists():pytest.skip('Delivery archive built after source tests')
- with zipfile.ZipFile(archive) as z:
-  names=z.namelist()
-  assert set(names)=={
-   'ontology/domains/industrial-organisation/industrial-organisation-epistemic-generalisation.ttl',
-   'tests/domains/industrial_organisation/test_io7_epistemic_generalisation.py'}
-  assert z.testzip() is None
-  assert not any(n.endswith(('.md','.pyc','.txt')) or '__pycache__' in n for n in names)
+def test_io7_schema_contains_no_unverified_example_individuals(schema):
+ # A repository test must not depend on a separately delivered archive.
+ assert MODULE.is_file()
+ assert not list(schema.subjects(RDF.type, OWL.NamedIndividual))
+ assert not any(str(node).startswith(('https://example.org/', 'urn:io7-example:'))
+                for node in schema.all_nodes() if isinstance(node, URIRef))
