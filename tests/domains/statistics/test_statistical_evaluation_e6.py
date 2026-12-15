@@ -94,7 +94,12 @@ def test_archived_e5_adapters_are_exact():
     for rel, h in expected.items():
         raw = (ROOT/'docs/validation/archive/statistics-e6/pre-integration'/(rel+'.txt')).read_bytes()
         assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == h, rel
-        assert raw != (ROOT/rel).read_bytes(), rel
+        # Archive keys are historical paths; only live source locations moved.
+        current_rel = {
+            'tests/test_causal_identification_e5.py':
+                'tests/domains/econometrics/test_causal_identification_e5.py',
+        }.get(rel, rel)
+        assert raw != (ROOT/current_rel).read_bytes(), rel
     old = json.loads((ROOT/'docs/validation/archive/statistics-e6/pre-integration/docs/validation/owl-pass-contract.json.txt').read_bytes())
     new = json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_bytes())
     assert new['expected_pass_entries'][:222] == old['expected_pass_entries']
