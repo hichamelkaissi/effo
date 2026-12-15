@@ -1,0 +1,62 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/behavioural-economics-foundations> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-foundations/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+    rdfs:label "EFFO behavioural economics: foundational bridge (BE1)"@en ;
+    rdfs:comment "Opt-in, theory-neutral bridge between decision records, behavioural explanatory accounts and choice environments. Observed patterns are not evidence of a unique mechanism; models, explanations and regulatory conclusions require independent assessment."@en .
+
+# Existing EFFO vocabularies are reused: DecisionSituation, ObservedChoiceRecord,
+# PreferenceRelationRecord, BeliefRecord, BehaviouralAssumptionRecord,
+# EconomicMechanismRecord, ModelSpecification, Proposition and EvidenceItem.
+# No new psychological bias taxonomy or presumption of irrationality is introduced.
+
+e:BehaviouralExplanationRecord a owl:Class ;
+    rdfs:subClassOf e:EconomicMechanismRecord ;
+    rdfs:label "Behavioural explanation record"@en ;
+    rdfs:comment "Attributed, model-relative candidate explanation of a pattern of behaviour; neither diagnosis nor established cause. Multiple competing explanations may target the same observations."@en .
+
+e:ChoiceEnvironmentSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Choice environment specification"@en ;
+    rdfs:comment "Description of information presentation, alternatives or decision context, not itself a realised intervention or a claim of causal effectiveness."@en .
+
+e:BehaviouralModelComparison a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Behavioural model comparison"@en ;
+    rdfs:comment "Scoped comparison of candidate models against claims or observations; does not identify a winning theory without separate epistemic evaluation."@en .
+
+e:explainsChoiceRecord a owl:ObjectProperty ;
+    rdfs:domain e:BehaviouralExplanationRecord ; rdfs:range e:ObservedChoiceRecord ;
+    rdfs:label "proposes explanation for choice record"@en ;
+    rdfs:comment "Links a candidate account to evidence-bearing observed-choice record; no automatic causal entailment."@en .
+
+e:describesDecisionSituation a owl:ObjectProperty ;
+    rdfs:domain e:ChoiceEnvironmentSpecification ; rdfs:range e:DecisionSituation ;
+    rdfs:label "describes decision situation"@en ;
+    rdfs:comment "Links a context description to a decision situation without assuming a choice was made."@en .
+
+e:describesPresentationClaim a owl:ObjectProperty ;
+    rdfs:domain e:ChoiceEnvironmentSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "describes presentation claim"@en ;
+    rdfs:comment "Attributed proposition describing a proposed feature of the choice environment; its truth and impact are not asserted."@en .
+
+e:comparisonModel a owl:ObjectProperty ;
+    rdfs:domain e:BehaviouralModelComparison ; rdfs:range e:ModelSpecification ;
+    rdfs:label "comparison model"@en ;
+    rdfs:comment "Candidate theoretical model included in a comparison; can have multiple values."@en .
+
+e:comparisonChoiceRecord a owl:ObjectProperty ;
+    rdfs:domain e:BehaviouralModelComparison ; rdfs:range e:ObservedChoiceRecord ;
+    rdfs:label "comparison choice record"@en ;
+    rdfs:comment "Observation used within a comparative study; no ranking or model confirmation follows."@en .
+
+e:comparisonQuestion a owl:ObjectProperty ;
+    rdfs:domain e:BehaviouralModelComparison ; rdfs:range e:Proposition ;
+    rdfs:label "comparison question"@en ;
+    rdfs:comment "Proposition under evaluation, possibly disputed or unresolved."@en .
+
+# Deliberately no owl:equivalentClass, property-chain, universal agent typing,
+# functional property, closed-world assumption, or bias detection rule.
