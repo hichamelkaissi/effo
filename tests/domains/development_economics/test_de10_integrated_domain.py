@@ -32,6 +32,13 @@ EXTERNAL_IMPORTS = {
  URIRef('https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation'),
  URIRef('https://w3id.org/effo/ontology/epistemic-guardian'),
  URIRef('https://w3id.org/effo/ontology/extensions/scoped-conditional-inference'),
+ URIRef('https://w3id.org/effo/ontology/domains/labour-economics-mobility'),
+ URIRef('https://w3id.org/effo/ontology/domains/international-economics-finance/trade-production-networks'),
+ URIRef('https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions'),
+ URIRef('https://w3id.org/effo/ontology/domains/international-economics-finance/international-financial-markets-exposures'),
+ URIRef('https://w3id.org/effo/ontology/domains/public-economics/public-finance-arrangements'),
+ URIRef('https://w3id.org/effo/ontology/domains/contingent-financial-support'),
+ URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics'),
 }
 # Exact source locations verified against upstream EFFO at DE10 release preparation.
 EXTERNAL_CLASSES = {
