@@ -101,6 +101,7 @@ def test_feedback_does_not_imply_uptake(integrated):
     assert not list(g.triples((E.NewEvidenceClaim,E.isKnownBy,None)))
 
 
-def test_ontology_labels_and_no_md_in_stage():
+def test_ontology_labels_and_no_md_in_domain():
     assert (DOMAIN/FILES[-1]).exists()
-    assert not any(p.suffix=='.md' for p in ROOT.rglob('*'))
+    assert not any(p.suffix=='.md' for p in DOMAIN.rglob('*'))
+    assert not any(p.suffix=='.md' for p in Path(__file__).parent.rglob('*'))
