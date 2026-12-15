@@ -164,3 +164,16 @@ def test_java_uses_reviewed_root_identities_not_an_unexplained_root_count():
     de7 = prefix + 'domains/development-economics-finance-trade-technology-sustainability'
     assert support in modules[de7]['imports']
     assert support not in heads
+
+    # The Java acceptance gate must still check the historical closure and
+    # strategic OWL 2 DL/HermiT consistency. Only the obsolete source-text
+    # requirement that support be a global head has been removed.
+    java = (ROOT / 'tools/owl-validation/src/main/java/org/effo/validation/SpecialisedProfileChecks.java').read_text()
+    for required in (
+        'historicClosure.size() == 55',
+        'historicalHeads.equals(Set.of(historicalIRI))',
+        'new OWL2DLProfile().checkOntology(strategicCombined)',
+        'strategicReasoner.isConsistent()',
+    ):
+        assert required in java
+    assert 'heads.size() == 5' not in java
