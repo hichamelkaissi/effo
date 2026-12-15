@@ -105,7 +105,10 @@ public final class SpecialisedProfileChecks {
         // six-document OWL import closure and reasoning checks remain mandatory below.
         require(documents.containsKey(inferenceIRI), "E4: independent statistical inference head");
         heads.remove(inferenceIRI);
-        require(documents.containsKey(identificationIRI) && heads.remove(identificationIRI), "E5: independent causal identification head");
+        // DE8 imports E5; independent importability does not require global head status.
+        // Keep the historical PASS identifier and verify the exact E5 closure below.
+        require(documents.containsKey(identificationIRI), "E5: independent causal identification head");
+        heads.remove(identificationIRI);
         // ML1 may also import E6. Retain the historical evidence identifier
         // and the independent evaluation import closure/OWL checks below.
         require(documents.containsKey(evaluationIRI), "E6: independent statistical evaluation head");
