@@ -9,6 +9,6 @@ p:RiskDocumentationReview a sh:NodeShape ;
   sh:severity sh:Warning ;
   rdfs:comment "Optional documentary completeness review. Open-world omissions are review prompts only, not claims that unrecorded evidence is absent."@en ;
   sh:property [ sh:path e:riskSubject ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ; sh:message "Use an identified subject when one is supplied." ] ;
-  sh:property [ sh:path e:riskOutcome ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ; sh:message "Use an identified proposition when an outcome is supplied." ] ;
+  sh:property [ sh:path e:riskSituationOutcome ; sh:nodeKind sh:IRI ; sh:severity sh:Warning ; sh:message "Use an identified proposition when an outcome is supplied." ] ;
   sh:sparql [ sh:severity sh:Warning ; sh:message "Proposed response lacks an explicit scenario or condition: review applicability, not efficacy." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:riskResponse ?response . FILTER NOT EXISTS { $this e:riskScenario ?scenario } FILTER NOT EXISTS { $this e:riskCondition ?condition } }""" ] ;
   sh:sparql [ sh:severity sh:Warning ; sh:message "Assessment is recorded without its model or source on the situation: review provenance, not truth." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:riskAssessment ?assessment . FILTER NOT EXISTS { $this e:riskModel ?model } FILTER NOT EXISTS { $this e:riskSource ?source } }""" ] .
