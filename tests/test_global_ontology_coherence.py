@@ -131,3 +131,11 @@ def test_mixed_market_microstructure_fixture_preserves_two_mechanism_senses():
     assert (F.mechanismDealer, E.marketMechanismContext, F.contextDealer) in data
     assert (F.pricingTheory, E.mechanismContext, F.contextLit) in data
     assert (F.pricingTheory, E.marketMechanismContext, F.contextLit) not in data
+
+def test_unseen_market_fixture_uses_scoped_market_mechanism_context():
+    data = _load("tests/fixtures/domains/market-microstructure/mm6_unseen.ttl")
+    U = Namespace("urn:effo:mm6:unseen:")
+    assert (U.mechanismA, E.marketMechanismContext, U.contextA) in data
+    assert (U.mechanismB, E.marketMechanismContext, U.contextB) in data
+    assert (U.mechanismA, E.mechanismContext, U.contextA) not in data
+    assert (U.mechanismB, E.mechanismContext, U.contextB) not in data
