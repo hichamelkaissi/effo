@@ -93,7 +93,7 @@ Use the [foundation entry point](ontology/effo.ttl) or the [integrated economic-
 
 ### Specialist domains
 
-EFFO's domain architecture currently spans **20 specialist areas**. These are evolving semantic modules with specific competency coverage, not a claim that any entire discipline has been exhaustively axiomatized.
+EFFO's domain architecture currently spans **28 specialist areas**. These are evolving semantic modules with specific competency coverage, not a claim that any entire discipline has been exhaustively axiomatized.
 
 | Area | Representative ontology modules | Scope |
 | :--- | :--- | :--- |
@@ -117,6 +117,16 @@ EFFO's domain architecture currently spans **20 specialist areas**. These are ev
 | **Risk management** | [risk measurement](ontology/domains/risk-management/risk-measurement.ttl) · [stress analysis](ontology/domains/risk-management/stress-analysis.ttl) | Risk measurement, aggregation, stress analysis and situations |
 | **Statistics and econometrics** | [statistical inference](ontology/domains/statistics/statistical-inference.ttl) · [causal identification](ontology/domains/statistics/causal-identification.ttl) | Estimation, inference, evaluation and causal identification |
 | **Machine learning** | [learning tasks](ontology/domains/machine-learning/learning-tasks.ttl) · [model explanations](ontology/domains/machine-learning/model-explanations.ttl) | Learning tasks, sequential decisions and model explanation |
+| **Actuarial finance and insurance** | [foundations](ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-foundations.ttl) · [reinsurance and risk-sharing](ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-reinsurance-risk-sharing.ttl) | Risk pooling, contingencies, valuation, claims and insurance governance |
+| **Behavioural economics** | [foundations](ontology/domains/behavioural-economics/behavioural-economics-foundations.ttl) · [cognition and beliefs](ontology/domains/behavioural-economics/behavioural-economics-cognition-beliefs.ttl) | Behaviour, beliefs, learning, intertemporal and social choice |
+| **Development economics** | [foundations](ontology/domains/development-economics/development-economics-foundations.ttl) · [poverty and inequality](ontology/domains/development-economics/development-economics-poverty-inequality.ttl) | Development mechanisms, institutions, inclusion, migration and evaluation |
+| **Financial mathematics** | [foundations](ontology/domains/financial-mathematics/financial-mathematics-foundations.ttl) · [arbitrage and pricing](ontology/domains/financial-mathematics/financial-mathematics-arbitrage-martingales-pricing.ttl) | Models, stochastic structures, valuation, risk and model-dependent results |
+| **Financial technology and digital finance** | [FT1–FT10 entry point](ontology/domains/financial-technology-digital-finance/financial-technology-digital-finance.ttl) · [FT10 epistemic integration](ontology/domains/financial-technology-digital-finance/financial-technology-digital-finance-epistemic-integration.ttl) | Payments, platforms, digital assets, DeFi, AI, RegTech and guarded KG reasoning |
+| **Industrial organisation** | [foundations](ontology/domains/industrial-organisation/industrial-organisation-foundations.ttl) · [vertical platforms](ontology/domains/industrial-organisation/industrial-organisation-vertical-platforms.ttl) | Firm strategy, market structure, pricing, competition and platforms |
+| **Institutional economics and economic history** | [foundations](ontology/domains/institutional-economics-economic-history/institutional-economic-history-foundations.ttl) · [rights and enforcement](ontology/domains/institutional-economics-economic-history/institutional-economic-history-rights-enforcement.ttl) | Institutions, economic evolution, path dependence and historical evidence |
+| **Labour economics** | [foundations](ontology/domains/labour-economics/labour-economics-foundations.ttl) · [matching](ontology/domains/labour-economics/labour-economics-matching.ttl) | Labour supply, demand, matching, bargaining, human capital and inequalities |
+
+The [offline coherence scanner](scripts/check_ontology_coherence.py) rejects duplicate class/property declarations across modules, which can otherwise create unintended intersections of RDFS domains. Shared labels are reported for review rather than treated as equivalent. Existing specialised reasoning profiles remain **opt-in selected closures**, not declarations that every specialist domain has been imported or jointly OWL-validated.
 
 ### Epistemology, generalisation and qualified knowledge graphs
 

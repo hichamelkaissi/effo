@@ -24,7 +24,7 @@ UNSEEN = Path('tests/fixtures/domains/market-microstructure/mm1_unseen.ttl')
 IRI = URIRef('https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms')
 IMPORT = URIRef('https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading')
 PROPERTIES = tuple(E[x] for x in ('mechanismMarket', 'mechanismVenue', 'mechanismParticipant',
-    'mechanismParticipantRole', 'mechanismRule', 'mechanismInteraction', 'mechanismContext',
+    'mechanismParticipantRole', 'mechanismRule', 'mechanismInteraction', 'marketMechanismContext',
     'mechanismSource', 'mechanismModel', 'mechanismAssessment'))
 
 
