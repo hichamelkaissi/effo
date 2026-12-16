@@ -38,7 +38,8 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: requirements-dev.txt
-      - uses: actions/setup-java@v6
+      - id: effo_java
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -46,6 +47,16 @@ jobs:
           cache-dependency-path: |
             tools/owl-validation/pom.xml
             tools/owl-validation/settings.xml
+      # Preserve the existing Maven repository when the POM hash changes.
+      # Fresh version-range metadata and plugin POM requests can be HTTP 429.
+      - name: Restore compatible Maven cache on a changed dependency key
+        if: ${{ steps.effo_java.outputs['cache-hit'] != 'true' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.effo_java.outputs['cache-primary-key'] }}
+          restore-keys: |
+            setup-java-Linux-x64-maven-
       - name: Install pinned dev dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: G0 through G10 targeted regressions - no skips or xfails
