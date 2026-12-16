@@ -18,8 +18,8 @@ POLICY = Path('constraints/domains/risk-management/risk-situation-review.ttl')
 FIN = Path('tests/fixtures/domains/risk-management/r1_financial.ttl')
 UNSEEN = Path('tests/fixtures/domains/risk-management/r1_unseen.ttl')
 SPEC = Path('docs/specifications/domains/risk-management-r1-competencies.json')
-PROPS = ['riskSubject', 'riskDriver', 'riskOutcome', 'riskScenario',
-         'riskHorizon', 'riskModel', 'riskCondition', 'riskUncertainty',
+PROPS = ['riskSubject', 'riskDriver', 'riskSituationOutcome', 'riskScenario',
+         'riskSituationHorizon', 'riskModel', 'riskCondition', 'riskUncertainty',
          'riskAssessment', 'riskResponse', 'riskSource']
 RANGES = ['Entity','Entity','Proposition','InformationContent','TemporalContext',
           'ModelSpecification','Proposition','UncertaintyDescription',
@@ -106,7 +106,7 @@ def test_financial_cross_domain_join(finance):
 
 def test_competing_models_preserved(finance):
     assert set(finance.objects(F.example,E.riskModel)) != set(finance.objects(F.alternative,E.riskModel))
-    assert set(finance.objects(F.example,E.riskOutcome)) != set(finance.objects(F.alternative,E.riskOutcome))
+    assert set(finance.objects(F.example,E.riskSituationOutcome)) != set(finance.objects(F.alternative,E.riskSituationOutcome))
     assert len(list(finance.subjects(E.riskSubject,F.bankA))) == 2
 
 
@@ -134,7 +134,7 @@ def test_unseen_reasoning_from_properties(schema,unseen):
 
 def test_unseen_partial_is_valid(schema,unseen):
     assert (U.unknownFutureRisk,RDF.type,E.RiskSituationSpecification) in unseen
-    assert (U.unknownFutureRisk,E.riskOutcome,None) not in unseen
+    assert (U.unknownFutureRisk,E.riskSituationOutcome,None) not in unseen
     assert not list(schema.objects(E.RiskSituationSpecification,OWL.equivalentClass))
 
 
