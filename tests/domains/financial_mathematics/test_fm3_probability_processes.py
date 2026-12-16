@@ -166,6 +166,16 @@ def test_regulatory_scope_is_not_compliance(g):
  assert not list(g.triples((E.FinancialStochasticModelAssessment,OWL.equivalentClass,None)))
 
 def test_no_guidance_docs_in_technical_tree():
- for p in ROOT.rglob('*'):
-  if p.is_file() and not any(x in p.parts for x in ('__pycache__','.pytest_cache')):
-   assert p.suffix in {'.ttl','.py','.json'}
+ # Release-file checks apply to the Financial Mathematics domain, not the
+ # repository root (which legitimately contains .gitignore, workflows, etc.).
+ technical_dirs = (
+  (DIR, {'.ttl'}),
+  (ROOT/'constraints/domains/financial-mathematics', {'.ttl'}),
+  (ROOT/'tests/domains/financial_mathematics', {'.py'}),
+  (REG.parent, {'.json'}),
+ )
+ for folder, allowed in technical_dirs:
+  assert folder.is_dir(), f'Missing Financial Mathematics directory: {folder}'
+  for p in folder.rglob('*'):
+   if p.is_file() and not any(x in p.relative_to(folder).parts for x in ('__pycache__','.pytest_cache')):
+    assert p.suffix in allowed, f'Unexpected Financial Mathematics file: {p}'
