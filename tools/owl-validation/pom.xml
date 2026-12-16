@@ -2,6 +2,19 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.effo</groupId><artifactId>owl-validation</artifactId><version>0.1.0</version>
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <!--
+    HermiT's transitive dependency POMs contain version ranges. Resolve the
+    ranges to compatible fixed versions here so CI does not request live
+    maven-metadata.xml on every build (Maven Central may return HTTP 429).
+    These managed versions do not replace the pinned HermiT reasoner.
+  -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>21.0</version></dependency>
+      <dependency><groupId>com.google.code.findbugs</groupId><artifactId>jsr305</artifactId><version>3.0.2</version></dependency>
+      <dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>1.7.25</version></dependency>
+    </dependencies>
+  </dependencyManagement>
   <dependencies>
     <dependency><groupId>net.sourceforge.owlapi</groupId><artifactId>org.semanticweb.hermit</artifactId><version>1.4.5.519</version></dependency>
   </dependencies>
