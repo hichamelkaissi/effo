@@ -281,3 +281,33 @@ e:q rdfs:subPropertyOf e:p .
     assert len(result) == 1
     assert result[0]["status"] == "subsumed_in_observed_closures"
     assert [c["entry_point"] for c in result[0]["contexts"]] == ["ontology/profile.ttl"]
+
+
+def test_a22_pattern_discovery_includes_different_labels_without_mapping(tmp_path):
+    folder = tmp_path / "ontology" / "domains"
+    prefixes = """@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+"""
+    for area, name, label in (("alpha", "alphaAssessmentContext", "evaluation setting"),
+                              ("beta", "betaAssessmentContext", "comparison scope")):
+        path = folder / area / "module.ttl"
+        path.parent.mkdir(parents=True)
+        path.write_text(prefixes + f"""
+e:{name} a owl:ObjectProperty ; rdfs:label "{label}"@en ;
+  rdfs:domain e:Record ; rdfs:range e:Context .
+""", encoding="utf-8")
+    report = audit(tmp_path)["semantic_pattern_discovery"]
+    assert report["object_properties_examined"] == 2
+    assert len(report["cross_area_exact_signature_groups"]) == 1
+    assert any(g["suffix"] == "assessment context"
+               for g in report["cross_area_lexical_families"])
+    assert report["cross_area_existing_superproperty_groups"] == []
+    assert all(not item["named_superproperties_union_review"] for item in report["inventory"])
+
+
+def test_a22_pattern_inventory_accounts_for_all_object_properties():
+    result = audit(ROOT)
+    report = result["semantic_pattern_discovery"]
+    assert report["object_properties_examined"] == result["entity_kind_counts"]["object_property"]
+    assert len({item["iri"] for item in report["inventory"]}) == report["object_properties_examined"]

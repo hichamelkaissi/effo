@@ -96,3 +96,19 @@ axiom deletion follows from the report. Lexical groups are classified by entity
 kind, with definitions and property signatures for later semantic review.
 Historical labels remain untouched; application-level disambiguation can use
 entity kind, IRI, definition and signature. No new ontology axioms or workflows.
+
+
+## A2.2 — global semantic pattern discovery
+
+Every declared object property is indexed, including properties with absent
+signatures. Candidate groups span distinct repository areas and use exact
+nonempty domain/range signatures, one- and two-token lexical suffixes, shared
+suffix plus range, and existing named superproperty reachability. The latter
+uses the union of repository axioms solely for discovery, not scoped entailment.
+The full JSON inventory retains definitions, owners, signatures and candidate
+members; the CI log shows counts and the first 25 groups per index.
+Identical signatures never imply equivalent relations. Lexical clues never
+establish subsumption. Candidates must undergo semantic and import-closure
+review before alignment, and actual events must remain distinct from
+representations, hypotheses, and regulatory assessments. No OWL or historical
+lock changes occur in this stage.

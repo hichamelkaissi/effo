@@ -168,6 +168,74 @@ def scoped_signature_classification(graphs, imports, candidates):
             for iri in sorted(wanted) for contexts in [results[iri]]]
 
 
+
+def discover_semantic_patterns(kind_by_iri, declarations, labels, definitions,
+                               domains, ranges, property_edges, class_edges):
+    """Generate review indexes, not mappings or logical equivalence claims."""
+    import re
+
+    def tokens(value):
+        value = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", value)
+        value = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", value)
+        return re.findall(r"[a-z]+", value.casefold())
+
+    def area(path):
+        parts = path.split("/")
+        return "/".join(parts[:3] if len(parts) > 3 else parts[:2])
+
+    records = []
+    exact, families, targets, anchors = (defaultdict(list) for _ in range(4))
+    for iri in sorted(kind_by_iri):
+        if "object_property" not in kind_by_iri[iri]:
+            continue
+        modules = sorted(declarations[(iri, "object_property")])
+        areas = sorted({area(p) for p in modules})
+        ds, rs = sorted(domains.get(iri, ())), sorted(ranges.get(iri, ()))
+        # Include both IRI and labels: prefixed specialist names often differ
+        # while the final relational phrase is shared.
+        phrases = [tokens(iri.rsplit("/", 1)[-1])]
+        phrases += [tokens(label) for label, _ in labels.get(iri, ())]
+        suffixes = sorted({" ".join(p[-n:]) for p in phrases for n in (1, 2)
+                           if len(p) >= n})
+        parents = sorted(reachable(iri, property_edges) - {iri})
+        record = {"iri": iri, "areas": areas, "modules": modules,
+                  "domains": ds, "ranges": rs, "lexical_suffixes": suffixes,
+                  "named_superproperties_union_review": parents,
+                  "definitions": sorted(definitions.get(iri, ()))}
+        records.append(record)
+        if ds and rs:
+            exact[(tuple(ds), tuple(rs))].append(record)
+        for suffix in suffixes:
+            families[suffix].append(record)
+            for target in rs:
+                targets[(suffix, target)].append(record)
+        for parent in parents:
+            anchors[parent].append(record)
+
+    def groups(index, fields):
+        result = []
+        for key, members in sorted(index.items()):
+            areas = sorted({a for m in members for a in m["areas"]})
+            if len(members) < 2 or len(areas) < 2:
+                continue
+            key = key if isinstance(key, tuple) else (key,)
+            result.append(dict(zip(fields, key), count=len(members), areas=areas,
+                               iris=sorted(m["iri"] for m in members)))
+        return sorted(result, key=lambda g: (-g["count"], g["iris"]))
+
+    return {
+        "object_properties_examined": len(records),
+        "properties_without_explicit_domain": sum(not r["domains"] for r in records),
+        "properties_without_explicit_range": sum(not r["ranges"] for r in records),
+        "cross_area_exact_signature_groups": groups(exact, ("domains", "ranges")),
+        "cross_area_lexical_families": groups(families, ("suffix",)),
+        "cross_area_suffix_range_groups": groups(targets, ("suffix", "range")),
+        "cross_area_existing_superproperty_groups": groups(anchors, ("superproperty",)),
+        "inventory": records,
+        "interpretation": "Global candidate discovery only; union hierarchy and lexical or signature similarity do not establish equivalence, subsumption, or import-scope availability.",
+    }
+
+
 def audit(root: Path = ROOT) -> dict:
     root = Path(root).resolve()
     declarations = defaultdict(set)
@@ -301,6 +369,9 @@ def audit(root: Path = ROOT) -> dict:
                         for _, iri, kind in expected)):
             historical = missing & expected
     return {
+        "semantic_pattern_discovery": discover_semantic_patterns(
+            kind_by_iri, declarations, label_details, definitions,
+            property_domains, property_ranges, property_edges, class_edges),
         "ontology_files": len(paths),
         "unique_declared_terms": len(kind_by_iri),
         "entity_kind_counts": {k: sum(k in v for v in kind_by_iri.values()) for k in KINDS},
