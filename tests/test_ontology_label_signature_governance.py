@@ -24,7 +24,12 @@ def _parse(*files):
 def test_no_remaining_casefolded_label_ambiguities_across_ontology():
     findings = audit(ROOT)
     assert findings["ontology_files"] > 200
-    assert findings["shared_labels_review"] == []
+    # Historical rdfs:label triples remain unchanged because profile releases
+    # explicitly pin the original module bytes.
+    assert len(findings["shared_labels_review"]) == 38
+    assert findings["display_label_overrides_count"] == 49
+    assert findings["display_label_override_errors"] == []
+    assert findings["display_label_collisions_review"] == []
     assert findings["duplicate_term_declarations"] == []
     assert findings["property_kind_conflicts"] == []
 
@@ -59,7 +64,11 @@ def test_scoped_assessment_contexts_not_equated():
         "ontology/domains/international-economics-finance/exchange-rates-parity-arbitrage.ttl",
         "ontology/domains/international-economics-finance/international-financial-markets-exposures.ttl")
     props = (E.io7AssessmentContext, E.ief4AssessmentContext, E.ief5AssessmentContext)
-    assert len({str(next(graph.objects(p, RDFS.label))).casefold() for p in props}) == 3
+    # The original local labels intentionally remain shared; presentation
+    # labels in the external registry distinguish their interpretation.
+    import json
+    labels = json.loads((ROOT / "registry/ontology-display-labels.json").read_text())["labels"]
+    assert len({labels[str(p).removeprefix(str(E))].casefold() for p in props}) == 3
     for p in props:
         assert (p, RDF.type, OWL.ObjectProperty) in graph
         assert not list(graph.objects(p, OWL.equivalentProperty))
@@ -72,7 +81,10 @@ def test_class_property_labels_separate_without_changing_term_identity():
     graph = _parse("ontology/foundations/context.ttl")
     a = next(graph.objects(E.SourceVersion, RDFS.label))
     b = next(graph.objects(E.sourceVersion, RDFS.label))
-    assert str(a).casefold() != str(b).casefold()
+    assert str(a).casefold() == str(b).casefold()  # historically locked raw labels
+    import json
+    overrides = json.loads((ROOT / "registry/ontology-display-labels.json").read_text())["labels"]
+    assert overrides["sourceVersion"].casefold() != str(a).casefold()
     assert (E.SourceVersion, RDF.type, OWL.Class) in graph
     assert (E.sourceVersion, RDF.type, OWL.ObjectProperty) in graph
 
@@ -119,7 +131,7 @@ e:Idea a owl:Class ; rdfs:label "concept"@en .
 e:relatedIdea a owl:ObjectProperty ; rdfs:label "Concept"@en .
 """, encoding="utf-8")
     findings = audit(tmp_path)
-    assert findings["shared_labels_review"] == [{
+    assert findings["display_label_collisions_review"] == [{
         "label": "concept",
         "iris": [str(E.Idea), str(E.relatedIdea)]
     }]

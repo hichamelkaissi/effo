@@ -1,81 +1,67 @@
-# EFFO: readable labels and property-signature review
+# Ontology presentation labels and property-signature governance
 
-## Findings and scope
+## Why the original edits failed
 
-The prior audit identified **38 case-insensitive shared-label groups**, not
-38 duplicate class IRIs: 29 class/property groups and nine property/property
-groups. Those are genuine human-facing discovery ambiguities, not automatically
-OWL reasoning defects.
+The initial PR #12 directly edited `rdfs:label` statements in 27 ontology
+modules. EFFO's core, foundations, and accounting release profiles use
+**immutable SHA-256 byte locks**. Even label-only edits caused cascading CI
+failures. Updating historical checksums would undermine the very integrity
+guarantee those profiles provide.
 
-This repair gives the **49 properties** in those groups distinct, relationally
-meaningful English `rdfs:label` values. The class and property IRIs, RDF
-types, domains, ranges, subclasses, object-property hierarchies, and imports
-remain unchanged. Historical labels need not be retained as competing
-`rdfs:label` values; they are still recoverable from stable property IRIs.
-Consumers that cache display labels should refresh them, but existing RDF
-triples need no migration.
+**Repair:** restore all 27 ontology files byte-for-byte from `main`.
+There are no changes to the published RDF graph, OWL imports, class/property
+identifiers, domains, ranges, or entailment axioms. The remaining **38
+case-folded raw `rdfs:label` collision groups stay in the historical sources**
+and remain visible in diagnostic reports.
 
-In particular, `SourceVersion` still denotes a class; `sourceVersion`
-still relates a provenance record to its cited version. The two labels no
-longer collapse under case-folded discovery.
+The 49 clearer strings previously proposed now live in
+`registry/ontology-display-labels.json`. This is a **presentation-only
+registry** keyed by stable local IRI names. It supports human-readable
+knowledge-graph browsers and LLM term discovery without modifying historical
+ontology releases or conflating distinct properties. Consumers must opt in to
+the registry to obtain disambiguated labels.
 
-## Same signature != same property
+## Interpreting same-signature properties
 
-`transferFrom` and `transferTo` both relate a `ResourceTransfer` to an
-`EconomicAgent`, but their respective source and destination roles differ.
-They are **not inverses**. Inverse properties reverse subject and object.
-Declaring these inverses would wrongly make the agent the subject of a
-`ResourceTransfer`-domain property.
+A pair of properties with the same domain and range is a **review candidate**,
+not proof of identity or redundancy.
 
-Likewise, `assessmentTarget` and `assessor` share the
-`EvidenceAssessment` to `Entity` signature, but one identifies the
-object of evaluation and the other the evaluating party.
+- `transferFrom` and `transferTo` both attach an `EconomicAgent` to a
+  `ResourceTransfer` but denote source and destination roles. They are **not
+  inverses**; an inverse would reverse the subject/object direction.
+- `assessmentTarget` and `assessor` share an `EvidenceAssessment` →
+  `Entity` signature but represent the object and agent of assessment.
+- `io7AssessmentContext`, `ief4AssessmentContext` and
+  `ief5AssessmentContext` are *object properties*, not classes. Equal labels
+  do not justify `owl:equivalentClass` or `owl:equivalentProperty`.
+- `fm8AllocationWeight` and `fm8AllocationHorizon` deliberately permit
+  `InformationContent` representations, including symbolic, conditional,
+  hypothetical and incomplete descriptions. No new numeric range is imposed.
 
-An identical domain/range signature is recorded for **review only**; it is
-not evidence supporting `owl:equivalentProperty`, `owl:inverseOf`, or
-`rdfs:subPropertyOf`. A diagnostic enumerator must not silently rewrite
-or collapse those relations.
+## Validation
 
-## Context-dependent relationships
-
-`io7AssessmentContext`, `ief4AssessmentContext` and
-`ief5AssessmentContext` are **object properties**, not classes. Their
-models and documentary scopes differ. Even where two have the same
-domain/range, module-specific interpretation does not establish equivalent
-property extensions. No shared core `AssessmentContext` class, global
-equivalence or cross-domain typing bridge is introduced.
-
-The same rule applies to the separately labelled clearing, trading,
-pricing, learning, governance and liquidity relations.
-
-## Deliberately broad FM8 ranges
-
-`fm8AllocationWeight` and `fm8AllocationHorizon` retain the
-`InformationContent` range: symbolic weight expressions, incomplete model
-horizons and previously unknown encodings must remain representable.
-Their comments explain that breadth. Neither property entails a realised
-allocation, numeric scalar or completed transaction.
-
-## Repeatable checks
-
-```sh
+```bash
 python -m scripts.check_ontology_coherence --check --check-labels --json
 python -m pytest -q tests/test_ontology_label_signature_governance.py
 ```
 
-The scanner reports remaining case-folded labels and same-signature property
-groups, but only the former are optionally actionable validation failures.
-Identical signatures remain a review category, **never** an automatic reason
-to merge terms.
+The audit distinguishes:
 
-This test suite establishes vocabulary hygiene and bounded structural
-properties; full OWL satisfiability and unseen-paper scientific generalisation
-are separate tests.
+- `shared_labels_review`: original duplicate `rdfs:label` literals,
+  retained for transparent historical reporting;
+- `display_label_collisions_review`: ambiguities **after applying** the
+  optional presentation-label registry;
+- `display_label_override_errors`: invalid or unresolvable overrides;
+- `same_signature_review`: properties with an identical kind, unique domain,
+  and unique range, strictly **review-only**.
 
-## Formal reference
+Do not silently promote a display label into an ontology axiom, update
+historical lock hashes, or make an asserted equivalence/inverse relationship
+solely from text similarity.
 
-- [W3C OWL 2 Direct Semantics](https://www.w3.org/TR/owl2-semantics/) —
-  inverse object properties reverse the ordered pair; equivalent object
-  properties have the same extension; domains and ranges determine typing.
-- [W3C OWL 2 Structural Specification](https://www.w3.org/TR/owl2-syntax/) —
-  property-expression syntax and formal axiom structures.
+## References
+
+- W3C OWL 2 Direct Semantics:
+  https://www.w3.org/TR/owl2-semantics/
+- W3C OWL 2 Structural Specification:
+  https://www.w3.org/TR/owl2-syntax/
