@@ -499,3 +499,112 @@ def test_a33_competing_models_and_scoped_adequacy(a3_named_schema, setting):
     assert len(set(second.subjects(E.resultContent, d.outcome))) == 2
     assert not list(second.subjects(RDF.type, E.AssertionRecord))
     assert set(g) == original
+
+
+@pytest.fixture(scope="module")
+def a35_import_index():
+    from collections import defaultdict
+    graphs = {}
+    owners = defaultdict(set)
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        key = path.relative_to(ROOT).as_posix()
+        g = _load(key)
+        graphs[key] = g
+        for iri in g.subjects(RDF.type, OWL.Ontology):
+            owners[iri].add(key)
+            for version in g.objects(iri, OWL.versionIRI):
+                owners[version].add(key)
+    return graphs, owners
+
+
+def _a35_import_closure(index, entry):
+    graphs, owners = index
+    pending, seen = [entry], set()
+    result = Graph()
+    while pending:
+        path = pending.pop()
+        if path in seen:
+            continue
+        seen.add(path)
+        g = graphs[path]
+        result += g
+        for target in g.objects(None, OWL.imports):
+            assert len(owners[target]) == 1, (path, target)
+            pending.extend(owners[target])
+    return result
+
+
+@pytest.mark.parametrize("area,stem,predicate,domain", [
+    ("actuarial-finance-insurance", "actuarial-finance-insurance", "afi10DefeaterClaim", "ActuarialDefeaterReview"),
+    ("behavioural-economics", "behavioural-economics", "transferBridgePremise", "ContextTransferAssessment"),
+    ("development-economics", "development-economics", "de9ReasoningPremise", "DevelopmentConditionalReasoningAccount"),
+    ("financial-mathematics", "financial-mathematics", "fm10WarrantPremise", "FinancialMathematicalInferenceWarrantReview"),
+    ("institutional-economics-economic-history", "institutional-economic-history", "ieh9TransferPremise", "InstitutionalCrossContextTransferAssessment"),
+    ("industrial-organisation", "industrial-organisation", "io7TransferCandidateClaim", "IndustrialTransferAssessment"),
+])
+def test_a35_specialised_claims_do_not_become_adopted_premises(
+        a35_import_index, a3_named_schema, area, stem, predicate, domain):
+    from scripts.g2_external_generalisation import case_graph, case_namespace, actual_conclusions
+    d = case_namespace("a35_" + area.replace("-", "_"))
+    case = {
+        "id": "a35_" + area.replace("-", "_"), "source_ids": [],
+        "adopted_premises": ["input"],
+        "rules": [{"id": "rule", "premises": ["input"], "conclusion": "output"}],
+        "expected_new_conclusions": ["output"], "expected_not_entailed": ["world_fact"],
+        "critical_premise": "input"
+    }
+    g, app = case_graph(case)
+    g.remove((app, E.applicationPremise, d.input))
+    g.add((d.review, E[predicate], d.input))
+    # Join specialist and generic records on the very same proposition;
+    # shared identity is intentional, shared evidential status is not.
+    g.add((d.assessment, E.assessmentTarget, d.input))
+    g.add((d.assessment, E.assessmentConclusion, E.Supports))
+    g.add((d.assessment, E.hasEvidence, d.evidence))
+    original = set(g)
+    path = f"ontology/domains/{area}/{stem}-epistemic-generalisation.ttl"
+    scoped = _a35_import_closure(a35_import_index, path)
+    # The model-local reasoning module is explicitly selected for this test.
+    scoped += _a35_import_closure(a35_import_index,
+        "ontology/extensions/reasoning/scoped-conditional-inference.ttl")
+    for schema in (scoped, a3_named_schema):
+        facts = _a3_named_closure(schema, original)
+        assert (d.review, RDF.type, E[domain]) in facts
+        assert (d.input, RDF.type, E.Proposition) in facts
+        assert (d.assessment, RDF.type, E.EvidenceAssessment) in facts
+        assert (d.review, E.assertsContent, d.input) not in facts
+        assert (d.review, RDF.type, E.AssertionRecord) not in facts
+        assert (d.review, RDF.type, E.Occurrence) not in facts
+        assert (app, E.applicationPremise, d.input) not in facts
+        assert (d.assessment, E.assessmentTarget, d.output) not in facts
+        expanded = Graph()
+        for triple in facts:
+            expanded.add(triple)
+        assert actual_conclusions(case, expanded)[0] == set()
+        expanded.add((app, E.applicationPremise, d.input))
+        assert actual_conclusions(case, expanded)[0] == {"output"}
+    assert set(g) == original
+
+
+def test_a35_optional_bridge_preserves_epistemic_roles(a3_named_schema):
+    import json
+    spec = json.loads((ROOT / "registry/governance/representation-alignment-a2.json").read_text(encoding="utf-8"))
+    bridge = _load(spec["bridge_file"])
+    d = Namespace("urn:effo:a35:bridge:")
+    data = set()
+    expected = set()
+    for i, entry in enumerate(spec["safe_alignments"]):
+        s, o = d[f"record{i}"], d[f"value{i}"]
+        data.add((s, E[entry["source"]], o))
+        expected.add((s, E[entry["target"]], o))
+    baseline = _a3_named_closure(a3_named_schema, data)
+    aligned = _a3_named_closure(a3_named_schema + bridge, data)
+    assert not expected & baseline
+    assert expected <= aligned
+    assert data <= aligned
+    for facts in (baseline, aligned):
+        assert not {t for t in facts - data if t[1] in (
+            E.assertsContent, E.applicationPremise, E.representationDenotes, OWL.sameAs)}
+        for s, _, _ in data:
+            assert (s, RDF.type, E.AssertionRecord) not in facts
+            assert (s, RDF.type, E.Occurrence) not in facts

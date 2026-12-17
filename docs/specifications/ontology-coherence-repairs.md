@@ -237,3 +237,22 @@ automatic defeasible truth maintenance; recorded revisions alone do not
 alter adopted model premises. G3 remains a partial diagnostic, not a
 replacement for the stronger current-adoption SHACL contract. No locked
 ontology, rule engine or A2 dependency is modified.
+
+
+## A3.5 — cross-module epistemic boundary acceptance
+
+Six specialised domains supply real declared proposition-bearing predicates
+for the same fresh-instance competency: a proposed premise or candidate
+claim shares its proposition identifier with a supporting assessment and
+a nominated conditional rule, but is not an adopted application premise.
+The test requires no result until explicit adoption, then exactly the
+expected model-local result. Each fixture is evaluated in its resolved
+local import closure plus the explicitly selected conditional-reasoning
+closure, and again in the conservative global ontology union. The optional
+A2 bridge is separately checked against the global named fragment: seven
+generic links may be derived without assertion, adoption, denotation,
+identity or occurrence promotion. The checks are synthetic and bounded;
+they neither constitute complete OWL non-entailment proofs nor measure
+autonomous unseen-paper extraction. No ontology or frozen dependency is
+modified. A2.4d remains deferred. Final acceptance
+requires successful same-head CI, including Foundation unified evidence.
