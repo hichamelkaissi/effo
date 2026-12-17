@@ -27,3 +27,72 @@ Run `python -m scripts.check_ontology_coherence --check --json` for full-reposit
 Shared labels and legitimate transitive import redundancy are **review findings**, not unconditional reasons to merge or delete concepts. Full compositional OWL 2 DL acceptance and external, unseen-paper scientific validation require additional independent evaluation.
 
 The W3ID publication namespace is intentionally unchanged pending the coordinated EFFO release update.
+
+
+## A1 structural audit expansion
+
+The existing coherence command now inventories all six OWL entity kinds, language-aware
+labels, direct and named-superproperty-inherited domain/range signatures, named hierarchy
+cycles, ontology/version identifiers and local import-closure declaration diagnostics.
+It preserves class/individual punning and does not treat missing constraints, shared
+labels or hierarchy cycles as automatic errors. Multiple ranges/domains are conjunctions,
+not alternatives. Anonymous signature expressions are reported using structural RDF
+graph digests, not transient blank-node IDs.
+
+Closure diagnostics cover selected unambiguous RDF axiom positions for EFFO vocabulary;
+they are enforced by the structural gate after baseline triage, not a substitute for
+OWLAPI profile validation. Global ownership and incompatible entity types are EFFO governance gates;
+unresolved local imports also fail the command. No new ontology axioms, mappings,
+namespace redirects or closed-world assumptions are introduced. This preserves the
+ability to represent unfamiliar phenomena and cross-disciplinary reuse.
+
+References: W3C OWL 2 Structural Specification, section 5.8.1
+(https://www.w3.org/TR/owl2-syntax/#Typing_Constraints_of_OWL_2_DL);
+BCBS 239 implementation report
+(https://www.bis.org/publications/implementation-principles-effective-risk-data-aggregation-and-risk-reporting-bcbs-239-principles)
+for lineage, data quality and emerging-risk reporting context, not universal OWL axioms.
+
+
+## A1.3 — confirmed dependency repairs
+
+The diagnostic run for commit 0d740bf reported 239 ontology documents, 7,362
+declared entities, zero unresolved import targets, and seven missing declarations
+within two individual import closures. AFI7 now explicitly imports AFI3 (life
+contingencies) alongside AFI6; the epistemic evaluation extension imports context,
+which transitively imports epistemology. No vocabulary is redeclared, renamed,
+or made equivalent. The bounded declaration diagnostics now fail strict validation.
+The existing independent OWL and architecture checks remain necessary.
+
+The 51 inherited signature findings and 38 label groups are not blanket errors.
+Their interpretation requires hierarchy and semantic review. No label or alignment
+changes are made in this dependency-only repair. The W3ID publication update
+remains deferred.
+
+
+## A1.3 correction — preserve historical byte locks
+
+The direct modification of epistemic-evaluation alpha.2 broke historical accounting,
+economic-model and Guardian profile locks. Restore its original bytes and all existing
+locks unchanged. New applications needing standalone epistemic evaluation should load
+the domain-neutral import-only profile effo-epistemic-evaluation-context, which imports
+both the historical extension and context. The three historical standalone declaration
+findings remain visible in historical_closure_exceptions; they are not claimed repaired
+inside the historical file itself. The exemption is limited to the exact original
+SHA-256, exact three class IRIs and verified availability in the new profile closure.
+Other bounded declaration findings remain strict errors. AFI7's exact import-set test
+now requires both actual dependencies. No historical hashes are regenerated.
+
+
+## A1.4 — inherited signatures and lexical ambiguity
+
+The audit classifies inherited signatures separately in actual local import closures,
+using named subclass reachability and explicit named disjointness (including
+AllDisjointClasses). It records the entry points and minimal named types, and
+distinguishes subsumed signatures, unresolved intersections and explicit
+disjointness witnesses. A union-of-files candidate that does not occur in any
+individual entry-point closure is reported separately. This is a bounded diagnostic,
+not a complete reasoner or a guarantee of property non-emptiness. No automatic
+axiom deletion follows from the report. Lexical groups are classified by entity
+kind, with definitions and property signatures for later semantic review.
+Historical labels remain untouched; application-level disambiguation can use
+entity kind, IRI, definition and signature. No new ontology axioms or workflows.
