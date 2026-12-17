@@ -77,3 +77,49 @@ def test_do_not_infer_independence_from_two_items():
     assert audit(g)['counts']['dependence_records'] == 1
     assert len(set(g.objects(X.shared_dependence, E.evidenceDependenceMember))) == 2
     assert audit(g)['scientific_validity'] == 'not_assessed'
+
+
+# A3.2: attribution integrity, not an automatic truth or knowledge verdict.
+import pytest
+
+
+@pytest.mark.parametrize("subject,predicate,replacement", [
+    (X.auth_one, E.guardianAuthSource, X.source_two),
+    (X.scope_one, E.guardianScopeSource, X.source_two),
+    (X.scope_one, E.guardianScopeProposition, X.claim_b),
+    (X.prov_one, E.sourceVersion, X.source_two),
+    (X.scope_one, E.guardianScopeProposition, None),
+    (X.prov_one, E.sourceVersion, None),
+])
+def test_a32_authentication_cannot_escape_attributed_scope(subject, predicate, replacement):
+    g = scenario()
+    g.remove((subject, predicate, None))
+    if replacement is not None:
+        g.add((subject, predicate, replacement))
+    before = set(g)
+    result = audit(g)
+    assert result["audit_status"] == "issues_found"
+    assert any("authentication source/proposition" in x for x in result["problems"])
+    assert result["epistemic_truth"] == "not_assessed"
+    assert set(g) == before
+
+
+def test_a32_authentication_rejects_ambiguous_provenance():
+    g = scenario()
+    g.add((X.statement_a, E.hasProvenance, X.prov_two))
+    assert any("authentication source/proposition" in x for x in audit(g)["problems"])
+
+
+def test_a32_evidence_provenance_warning_is_not_truth_rejection():
+    g = scenario()
+    before = set(g)
+    result = audit(g)
+    assert any("without identified source-version provenance" in x for x in result["warnings"])
+    assert result["audit_status"] == "passed"
+    assert set(g) == before
+    g.add((X.evidence_a, E.evidenceSource, X.source_one))
+    revised = audit(g)
+    assert not any("without identified source-version provenance" in x for x in revised["warnings"])
+    assert any("recorded challenge" in x for x in revised["warnings"])
+    assert revised["epistemic_truth"] == "not_assessed"
+    assert revised["dispositions"] == result["dispositions"]

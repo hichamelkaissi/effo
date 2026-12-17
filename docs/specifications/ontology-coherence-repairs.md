@@ -174,3 +174,21 @@ recorded revision does not change objective truth. These are competency
 boundaries, not an attempt to settle a theory of knowledge.
 A2.4d (external regulatory/non-financial extension) remains deferred by
 project decision; A3 proceeds on the existing branch.
+
+
+## A3.2 — authentication and evidential provenance audit parity
+
+The G3 read-only audit previously checked for a source and scope identifier
+but did not reconcile either with the assertion's proposition and provenance.
+The existing Guardian SHACL contract already requires this reconciliation.
+The audit now detects mismatched or missing scope content, source-version
+identity, and ambiguous assertion provenance. This is a record-contract
+failure, not a determination that the reported proposition is false.
+Supported warrants with evidence lacking identified source-version
+provenance now generate a manual-review warning, retaining compatibility
+with historical and incomplete records. The warning is not a substitute
+for the stronger current-adoption SHACL contract. No evidence count,
+authentication status or provenance completeness promotes a claim to
+knowledge or changes an epistemic disposition.
+Eight regression cases exercise scope mutations, ambiguous provenance and
+non-mutating warning behaviour. No ontology or frozen A2 files are edited.
