@@ -280,3 +280,74 @@ def test_a23_cross_domain_projection_preserves_original_roles():
     assert set(data) == before
     assert (d.transfer, E.io7TransferSourceContext, d.destination) not in data
     assert (d.assessment, E.hasEvidence, d.evidence) not in data
+
+
+def test_a24_comparative_ablation_all_reviewed_predicates():
+    """Identical synthetic ABox; measure marginal entailment and query coverage."""
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    d = Namespace("urn:effo:a24:ablation:")
+    data = Graph()
+    schema = load(spec["target_module"])
+    modules = {e["module"] for e in spec["safe_alignments"]}
+    modules.update(m["module"] for f in spec["reviewed_query_families"] for m in f["members"])
+    for module in sorted(modules):
+        schema += load(module)
+    schema += load("ontology/domains/international-economics-finance/international-relations-foundations.ttl")
+    expected = set()
+    for i, entry in enumerate(spec["safe_alignments"]):
+        s, o = d[f"mapped{i}"], d[f"value{i}"]
+        data.add((s, E[entry["source"]], o))
+        expected.add((s, E[entry["target"]], o))
+    projected = set()
+    for family in spec["reviewed_query_families"]:
+        for member in family["members"]:
+            p = E[member["property"]]
+            s, o = d[member["property"]], d[member["property"] + "_value"]
+            data.add((s, p, o))
+            projected.add((s, p, o, member["role"]))
+    data.add((d.control, E.representationProposition, d.control_value))
+    original = set(data)
+    baseline = data + schema
+    aligned = baseline + load(spec["bridge_file"])
+    for graph in (baseline, aligned):
+        DeductiveClosure(RDFS_Semantics).expand(graph)
+        assert original <= set(graph)
+    assert len(expected) == 7
+    assert not expected.intersection(baseline)
+    assert expected <= set(aligned)
+    generic = {E.representationProposition, E.representationSource}
+    gained = {(s,p,o) for s,p,o in aligned - baseline if p in generic and str(s).startswith(str(d))}
+    assert gained == expected
+    assert not any((d.control, E[e["source"]], d.control_value) in aligned for e in spec["safe_alignments"])
+    assert not list(aligned.triples((d.control, E.assertsContent, None)))
+    before_query = set(aligned)
+    result = set()
+    for family in spec["reviewed_query_families"]:
+        values = " ".join(f"(<{E[m['property']]}> {json.dumps(m['role'])})" for m in family["members"])
+        query = ("SELECT ?record ?predicate ?value ?role WHERE { VALUES (?predicate ?role) { "
+                 + values + " } ?record ?predicate ?value . }")
+        result.update((row.record, row.predicate, row.value, str(row.role)) for row in aligned.query(query))
+    assert result == projected
+    assert len(result) == 18
+    assert set(aligned) == before_query
+    assert set(data) == original
+    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 18 role-tagged query rows")
+
+
+def test_a24_alignment_does_not_change_paper_conditional_closure():
+    from scripts.g2_external_generalisation import case_graph, actual_conclusions, oracle_conclusions
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    manifest = json.loads((ROOT / "docs/specifications/evaluation/a2-paper-benchmark.json").read_text(encoding="utf-8"))
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    for paper in manifest["cases"]:
+        case = dict(paper, source_ids=[paper["id"]])
+        graph, _ = case_graph(case)
+        baseline = graph + load(spec["target_module"])
+        aligned = baseline + bridge
+        for configuration in (baseline, aligned):
+            DeductiveClosure(RDFS_Semantics).expand(configuration)
+            actual, _ = actual_conclusions(case, configuration)
+            assert actual == oracle_conclusions(case) == set(case["expected_new_conclusions"])
+            assert not actual.intersection(case["expected_not_entailed"])
