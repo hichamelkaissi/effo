@@ -312,3 +312,21 @@ source records with disagreement, and snapshot-local revision. No source
 graph is merged or mutated, and no ontology or frozen A2 dependency is
 modified. This audit does not resolve real-world entity identity or
 certify external claims.
+
+
+## Consolidated ontology redundancy audit (A4 suspended)
+
+The repository-wide redundancy inventory is emitted by Foundation CI as
+ontology-redundancy.json. Every declared class, object property, datatype
+property and named individual is inventoried; exact same-kind labels and
+definitions, named signatures, repeated named logical triples, explicit
+identity links, mutually reachable named hierarchies and independently
+redundant hierarchy edges in each declaring document's local import
+closure are reported. Candidate similarity is not a deletion criterion.
+The scan preserves published ontology bytes and the A2 frozen dependency
+contract. Existing OWL consistency/satisfiability and strict regression
+checks remain mandatory. The report is not a complete OWL semantic
+minimisation certificate: anonymous restriction equivalence, reasoner-only
+equivalence, alternate profiles and human conceptual adjudication remain
+outside this bounded scan. No KG development is added. Review actual
+findings before interpreting successful CI as absence of semantic redundancy.

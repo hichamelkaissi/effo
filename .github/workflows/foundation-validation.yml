@@ -38,6 +38,8 @@ jobs:
         run: |
           mkdir -p validation-results
           python -m scripts.check_ontology_coherence --check --json > validation-results/global-ontology-coherence.json
+          python -m scripts.audit_ontology_redundancy > validation-results/ontology-redundancy.json
+          python -c 'import json; r=json.load(open("validation-results/ontology-redundancy.json")); print("Redundancy inventory:", {k:len(v) for k,v in r.items() if isinstance(v,list)}, r["counts"])'
           python - <<'PY'
           import json
           from pathlib import Path
