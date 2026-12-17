@@ -293,3 +293,22 @@ the exact positive witness set, incorrect join, missing mapping evidence,
 foreign application fact and reversed edge. These are synthetic structural
 competency tests, not autonomous analogy discovery or semantic alignment
 induction. No ontology or frozen benchmark dependencies are modified.
+
+
+## A4.3 — multi-source KG record identity
+
+RR5 previously audited individual named graphs without comparing the
+explicitly single-valued identifying fields of records repeated across
+same-role partitions. Two locally complete partitions could therefore
+reuse one record IRI with different proposition, referent, review status,
+or step conclusion and both pass. A bounded cross-partition diagnostic
+now flags incompatible values for explicitly typed records as requiring
+review, retaining both graph identities and the record identifier.
+Distinct records can share propositions/referents and disagree; replicated
+identical records and multiple provenance links remain permissible.
+This is a dataset integration contract, not a global OWL cardinality or
+identity axiom. Six regression cases cover four conflict types, distinct
+source records with disagreement, and snapshot-local revision. No source
+graph is merged or mutated, and no ontology or frozen A2 dependency is
+modified. This audit does not resolve real-world entity identity or
+certify external claims.
