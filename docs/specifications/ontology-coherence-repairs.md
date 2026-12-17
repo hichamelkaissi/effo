@@ -112,3 +112,21 @@ establish subsumption. Candidates must undergo semantic and import-closure
 review before alignment, and actual events must remain distinct from
 representations, hypotheses, and regulatory assessments. No OWL or historical
 lock changes occur in this stage.
+
+
+## A2.3b — first reviewed representation alignments
+
+Seven one-way subproperty alignments reuse representationProposition and
+representationSource across industrial organisation and international finance.
+The A2 mapping and its registry extend the existing optional alignment approach
+without editing the historical, byte-locked mapping or governance registry.
+Consumers explicitly load the mapping with the appropriate source and target
+ontology closures; it is not automatically imported. Five proposition-reference
+and two source-attribution mappings preserve the specialist predicates and
+do not imply truth, proof, identity, execution or evidential independence.
+io7AssessmentClaim and io7AssessmentSource are deliberately excluded: their
+domain is an EvidenceAssessment subclass, and EvidenceAssessment is not
+established as a subclass of InformationContent. Matching ranges alone cannot
+justify importing the representation domain. Tests verify exact mapping
+membership, signatures, subclass paths, positive RDFS inference and no
+reverse specialisation or premise/conclusion exchange in a finite synthetic KG.

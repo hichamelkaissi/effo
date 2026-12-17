@@ -175,3 +175,63 @@ def test_real_shacl_unfamiliar_financial_model_without_family():
         advanced=True,
     )
     assert bool(ok), str(report)
+
+
+A2_REGISTRY = "registry/governance/representation-alignment-a2.json"
+
+
+def test_a23_representation_extension_exact_reviewed_signatures():
+    from scripts.audit_model_vocabulary import sub_class_of
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    target = load(spec["target_module"])
+    entries = spec["safe_alignments"]
+    expected = {(E[x["source"]], RDFS.subPropertyOf, E[x["target"]]) for x in entries}
+    assert len(expected) == len(entries) == 7
+    assert set(bridge) == expected
+    # Check direct signatures and source-specific hierarchy rather than infer
+    # a match merely from labels or an unconstrained source.
+    for entry in entries:
+        source = load(entry["module"])
+        p, q = E[entry["source"]], E[entry["target"]]
+        assert entry["question"] and entry["rationale"]
+        assert (p, RDF.type, OWL.ObjectProperty) in source
+        assert (q, RDF.type, OWL.ObjectProperty) in target
+        assert set(source.objects(p, RDFS.domain)) == {E[entry["domain"]]}
+        assert set(source.objects(p, RDFS.range)) == {E[entry["range"]]}
+        assert set(target.objects(q, RDFS.domain)) == {E.InformationContent}
+        assert set(target.objects(q, RDFS.range)) == {E[entry["range"]]}
+        hierarchy = source + load("ontology/domains/international-economics-finance/international-relations-foundations.ttl")
+        assert sub_class_of(hierarchy, E[entry["domain"]], E.InformationContent)
+    for entry in spec["excluded"]:
+        assert (E[entry["source"]], RDFS.subPropertyOf, E[entry["target"]]) not in bridge
+        assert entry["reason"]
+    assert not list(bridge.triples((None, OWL.imports, None)))
+
+
+def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    d = Namespace("urn:effo:a2:unseen:")
+    graph = Graph()
+    graph.add((d.transfer, E.io7TransferPremise, d.premise))
+    graph.add((d.transfer, E.io7TransferCandidateClaim, d.conclusion))
+    graph.add((d.revision, E.io7RevisionSource, d.source))
+    graph.add((d.mechanism, E.ief4AssessmentSource, d.source))
+    graph.add((d.other, E.representationProposition, d.otherClaim))
+    graph.add((d.assessment, E.io7AssessmentClaim, d.unverified))
+    before = Graph()
+    before += graph
+    DeductiveClosure(RDFS_Semantics).expand(before)
+    assert (d.transfer, E.representationProposition, d.premise) not in before
+    graph += bridge
+    graph += load(spec["target_module"])
+    DeductiveClosure(RDFS_Semantics).expand(graph)
+    assert set(graph.objects(d.transfer, E.representationProposition)) == {d.premise, d.conclusion}
+    assert set(graph.subjects(E.representationSource, d.source)) == {d.revision, d.mechanism}
+    assert (d.transfer, E.io7TransferPremise, d.conclusion) not in graph
+    assert (d.other, E.io7TransferCandidateClaim, d.otherClaim) not in graph
+    assert (d.assessment, E.representationProposition, d.unverified) not in graph
+    assert (d.assessment, RDF.type, E.InformationContent) not in graph
+    assert not list(graph.triples((d.transfer, E.assertsContent, None)))
