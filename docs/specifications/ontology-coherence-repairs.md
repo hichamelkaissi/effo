@@ -151,3 +151,26 @@ on traceability and adaptable reporting; NIST AI RMF 1.0
 (https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
 on flexible cross-sector risk management. These motivate competency questions,
 not universal logical commitments.
+
+
+## A3.1 — named epistemic boundary screen
+
+The A2 paper benchmark remains byte-frozen; its dependencies are not edited.
+Eleven source-neutral positive/negative boundary fixtures exercise assertion,
+representation, source attribution, authentication, warrant, disposition,
+revision, evidence, scientific result and model specification. The screen
+loads the complete local ontology union and materialises a bounded positive
+fragment over fresh ABox identifiers: named subclass/subproperty and
+equivalence, inverse, domain/range, named chains, symmetric and transitive
+properties. A synthetic mutation proves detection of indirect equivalence
+and chain leakage. The global union is intentionally a conservative screen,
+not a substitute for checking actual import closures; any finding requires
+closure-specific review. Anonymous class expressions, identity reasoning,
+existentials and full OWL non-entailment are outside this screen.
+No blanket disjointness between InformationContent and Occurrence is added:
+lack of an axiom is not evidence of a defect. Likewise an evidential
+disposition is not automatically an agent's psychological belief, and a
+recorded revision does not change objective truth. These are competency
+boundaries, not an attempt to settle a theory of knowledge.
+A2.4d (external regulatory/non-financial extension) remains deferred by
+project decision; A3 proceeds on the existing branch.

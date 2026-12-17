@@ -311,3 +311,117 @@ def test_a22_pattern_inventory_accounts_for_all_object_properties():
     report = result["semantic_pattern_discovery"]
     assert report["object_properties_examined"] == result["entity_kind_counts"]["object_property"]
     assert len({item["iri"] for item in report["inventory"]}) == report["object_properties_examined"]
+
+
+@pytest.fixture(scope="module")
+def a3_named_schema():
+    """All local TBox modules, a deliberately conservative union for leakage screening."""
+    graph = Graph()
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        graph.parse(path, format="turtle")
+    return graph
+
+
+def _a3_named_closure(schema, data):
+    """Finite positive fragment: named subclass/subproperty/equivalence, inverse,
+    domains/ranges and named property chains. No claim of full OWL reasoning.
+    Only ABox facts are materialised; schema never becomes instance input.
+    """
+    from collections import defaultdict
+    from rdflib.collection import Collection
+    from scripts.check_ontology_coherence import reachable
+    ce, pe, inv, ds, rs = (defaultdict(set) for _ in range(5))
+    for predicate, edges, symmetric in (
+        (RDFS.subClassOf, ce, False), (OWL.equivalentClass, ce, True),
+        (RDFS.subPropertyOf, pe, False), (OWL.equivalentProperty, pe, True),
+        (OWL.inverseOf, inv, True), (RDFS.domain, ds, False), (RDFS.range, rs, False),
+    ):
+        for a, b in schema.subject_objects(predicate):
+            if isinstance(a, URIRef) and isinstance(b, URIRef):
+                edges[a].add(b)
+                if symmetric:
+                    edges[b].add(a)
+    chains = []
+    for prop, head in schema.subject_objects(OWL.propertyChainAxiom):
+        members = tuple(Collection(schema, head))
+        if isinstance(prop, URIRef) and members and all(isinstance(m, URIRef) for m in members):
+            chains.append((prop, members))
+    for p in schema.subjects(RDF.type, OWL.TransitiveProperty):
+        if isinstance(p, URIRef):
+            chains.append((p, (p, p)))
+    for p in schema.subjects(RDF.type, OWL.SymmetricProperty):
+        if isinstance(p, URIRef):
+            inv[p].add(p)
+    facts = set(data)
+    while True:
+        more = set()
+        by_p = defaultdict(set)
+        for s, p, o in facts:
+            by_p[p].add((s, o))
+            if p == RDF.type:
+                more.update((s, RDF.type, c) for c in reachable(o, ce))
+                continue
+            for q in reachable(p, pe):
+                more.add((s, q, o))
+                more.update((s, RDF.type, c) for c in ds[q])
+                if isinstance(o, URIRef):
+                    more.update((o, RDF.type, c) for c in rs[q])
+                    more.update((o, inverse, s) for inverse in inv[q])
+        for p, members in chains:
+            pairs = by_p[members[0]].copy()
+            for q in members[1:]:
+                right = defaultdict(set)
+                for a, b in by_p[q]:
+                    right[a].add(b)
+                pairs = {(a, c) for a, b in pairs for c in right[b]}
+                if not pairs:
+                    break
+            more.update((a, p, b) for a, b in pairs)
+        if more <= facts:
+            return facts
+        facts.update(more)
+
+
+@pytest.mark.parametrize("predicate,subject_type,object_type,forbidden_subject,forbidden_object", [
+    ("assertsContent", "AssertionRecord", "Proposition", ("Occurrence", "ScientificResult"), ("Occurrence", "AssertionRecord")),
+    ("representationAbout", "InformationContent", "Entity", ("Occurrence", "AssertionRecord"), ()),
+    ("representationProposition", "InformationContent", "Proposition", ("Occurrence", "AssertionRecord"), ("Occurrence",)),
+    ("representationSource", "InformationContent", "SourceVersion", ("Occurrence", "AssertionRecord"), ("Proposition",)),
+    ("guardianAuthAssertion", "GuardianRecordAuthentication", "AssertionRecord", ("Occurrence", "AssertionRecord"), ("Occurrence",)),
+    ("guardianWarrantConclusion", "GuardianInferenceWarrant", "Proposition", ("AssertionRecord", "ScientificResult", "Occurrence"), ("Occurrence",)),
+    ("guardianDispositionProposition", "GuardianEpistemicDisposition", "Proposition", ("AssertionRecord", "Occurrence"), ("Occurrence",)),
+    ("guardianRevisionEarlier", "GuardianBeliefRevision", "GuardianEpistemicDisposition", ("Occurrence", "AssertionRecord"), ("Occurrence", "AssertionRecord")),
+    ("hasEvidence", "EvidenceAssessment", "EvidenceItem", ("Occurrence", "AssertionRecord"), ("Occurrence",)),
+    ("resultContent", "ScientificResult", "Proposition", ("AssertionRecord", "Occurrence"), ("Occurrence",)),
+    ("specifiesModel", "ModelSpecification", "ScientificModel", ("ScientificModel", "Occurrence"), ("ModelSpecification", "Occurrence")),
+])
+def test_a31_named_epistemic_boundaries(a3_named_schema, predicate, subject_type, object_type,
+                                       forbidden_subject, forbidden_object):
+    d = Namespace("urn:effo:a31:boundary:")
+    data = {(d.record, E[predicate], d.target)}
+    facts = _a3_named_closure(a3_named_schema, data)
+    assert (d.record, RDF.type, E[subject_type]) in facts
+    assert (d.target, RDF.type, E[object_type]) in facts
+    for node, excluded in ((d.record, forbidden_subject), (d.target, forbidden_object)):
+        assert not {(node, RDF.type, E[c]) for c in excluded} & facts
+    assert not {(s,p,o) for s,p,o in facts if p in (E.applicationPremise, E.representationDenotes)
+                and (s,p,o) not in data}
+
+
+def test_a31_named_screen_detects_indirect_semantic_leakage():
+    d = Namespace("urn:effo:a31:mutation:")
+    schema = Graph()
+    schema.add((E.representationProposition, RDFS.subPropertyOf, d.intermediate))
+    schema.add((d.intermediate, OWL.equivalentProperty, E.assertsContent))
+    schema.add((E.assertsContent, RDFS.domain, E.AssertionRecord))
+    schema.add((E.AssertionRecord, RDFS.subClassOf, E.InformationContent))
+    facts = _a3_named_closure(schema, {(d.record, E.representationProposition, d.claim)})
+    assert (d.record, E.assertsContent, d.claim) in facts
+    assert (d.record, RDF.type, E.AssertionRecord) in facts
+    from rdflib.collection import Collection
+    from rdflib import BNode
+    head = BNode()
+    Collection(schema, head, [d.first, d.second])
+    schema.add((E.applicationPremise, OWL.propertyChainAxiom, head))
+    facts = _a3_named_closure(schema, {(d.app, d.first, d.link), (d.link, d.second, d.claim)})
+    assert (d.app, E.applicationPremise, d.claim) in facts
