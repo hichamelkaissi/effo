@@ -27,3 +27,27 @@ Run `python -m scripts.check_ontology_coherence --check --json` for full-reposit
 Shared labels and legitimate transitive import redundancy are **review findings**, not unconditional reasons to merge or delete concepts. Full compositional OWL 2 DL acceptance and external, unseen-paper scientific validation require additional independent evaluation.
 
 The W3ID publication namespace is intentionally unchanged pending the coordinated EFFO release update.
+
+
+## A1 structural audit expansion
+
+The existing coherence command now inventories all six OWL entity kinds, language-aware
+labels, direct and named-superproperty-inherited domain/range signatures, named hierarchy
+cycles, ontology/version identifiers and local import-closure declaration diagnostics.
+It preserves class/individual punning and does not treat missing constraints, shared
+labels or hierarchy cycles as automatic errors. Multiple ranges/domains are conjunctions,
+not alternatives. Anonymous signature expressions are reported using structural RDF
+graph digests, not transient blank-node IDs.
+
+Closure diagnostics cover selected unambiguous RDF axiom positions for EFFO vocabulary;
+they are review findings pending baseline triage, not a substitute for OWLAPI profile
+validation. Global ownership and incompatible entity types are EFFO governance gates;
+unresolved local imports also fail the command. No new ontology axioms, mappings,
+namespace redirects or closed-world assumptions are introduced. This preserves the
+ability to represent unfamiliar phenomena and cross-disciplinary reuse.
+
+References: W3C OWL 2 Structural Specification, section 5.8.1
+(https://www.w3.org/TR/owl2-syntax/#Typing_Constraints_of_OWL_2_DL);
+BCBS 239 implementation report
+(https://www.bis.org/publications/implementation-principles-effective-risk-data-aggregation-and-risk-reporting-bcbs-239-principles)
+for lineage, data quality and emerging-risk reporting context, not universal OWL axioms.

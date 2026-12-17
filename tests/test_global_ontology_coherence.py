@@ -139,3 +139,59 @@ def test_unseen_market_fixture_uses_scoped_market_mechanism_context():
     assert (U.mechanismB, E.marketMechanismContext, U.contextB) in data
     assert (U.mechanismA, E.mechanismContext, U.contextA) not in data
     assert (U.mechanismB, E.mechanismContext, U.contextB) not in data
+
+
+def test_a1_structural_diagnostics(tmp_path):
+    folder = tmp_path / "ontology"
+    folder.mkdir()
+    (folder / "a.ttl").write_text("""
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+e:A a owl:Class, owl:NamedIndividual ; rdfs:label "Example"@en ; rdfs:subClassOf e:B .
+e:B a owl:Class ; rdfs:label "example"@fr ; rdfs:subClassOf e:A .
+e:C a owl:Class ; rdfs:label "EXAMPLE"@en .
+e:Bad a owl:ObjectProperty, owl:AnnotationProperty .
+e:BadType a owl:Class, rdfs:Datatype .
+e:p a owl:ObjectProperty ; rdfs:domain e:A ; rdfs:range e:A, e:B .
+e:q a owl:ObjectProperty ; rdfs:subPropertyOf e:p ; rdfs:domain e:C .
+e:r a owl:ObjectProperty ; rdfs:subPropertyOf e:s .
+e:s a owl:ObjectProperty ; rdfs:subPropertyOf e:r .
+""", encoding="utf-8")
+    result = audit(tmp_path)
+    assert [v["iri"] for v in result["property_kind_conflicts"]] == [str(E.Bad)]
+    assert [v["iri"] for v in result["class_datatype_conflicts"]] == [str(E.BadType)]
+    assert result["named_class_cycles_review"] == [[str(E.A), str(E.B)]]
+    assert result["named_property_cycles_review"] == [[str(E.r), str(E.s)]]
+    assert result["shared_labels_review"] == [
+        {"label": "example", "language": "en", "iris": [str(E.A), str(E.C)]}]
+    assert result["multiple_property_ranges_review"] == [
+        {"iri": str(E.p), "ranges": [str(E.A), str(E.B)]}]
+    assert result["inherited_property_signatures_review"] == [
+        {"iri": str(E.q), "domains": [str(E.A), str(E.C)],
+         "ranges": [str(E.A), str(E.B)]}]
+    assert result["closure_declaration_review"] == []
+
+
+def test_a1_import_closure_does_not_forbid_interdisciplinary_reuse(tmp_path):
+    folder = tmp_path / "ontology"
+    folder.mkdir()
+    prefixes = """@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+"""
+    (folder / "b.ttl").write_text(prefixes + """
+e:ontologyB a owl:Ontology ; owl:versionIRI e:versionB .
+e:Shared a owl:Class .
+""", encoding="utf-8")
+    a = folder / "a.ttl"
+    content = "e:ontologyA a owl:Ontology .\ne:Local a owl:Class ; rdfs:subClassOf e:Shared ."
+    a.write_text(prefixes + content, encoding="utf-8")
+    assert audit(tmp_path)["closure_declaration_review"] == [
+        {"module": "ontology/a.ttl", "iri": str(E.Shared), "expected_kind": "class"}]
+    a.write_text(prefixes + content + "\ne:ontologyA owl:imports e:versionB .", encoding="utf-8")
+    assert audit(tmp_path)["closure_declaration_review"] == []
+    assert audit(tmp_path)["unresolved_imports"] == []
+    a.write_text(prefixes + content + "\ne:ontologyA owl:imports e:missing .", encoding="utf-8")
+    assert audit(tmp_path)["unresolved_imports"] == [
+        {"module": "ontology/a.ttl", "import": str(E.missing)}]
