@@ -192,3 +192,29 @@ authentication status or provenance completeness promotes a claim to
 knowledge or changes an epistemic disposition.
 Eight regression cases exercise scope mutations, ambiguous provenance and
 non-mutating warning behaviour. No ontology or frozen A2 files are edited.
+
+
+## A3.3 — competing explanations and intended-use adequacy
+
+The general scientific-model, model-application, evidence-assessment and RR3
+vocabulary already separates formal derivation, empirical review, model
+comparison and proposed cross-context transfer. The regression exercises
+two distinct specifications with the same candidate outcome but different
+adopted assumptions. A source-context assessment does not support the target
+specification automatically, and a proposed transfer premise does not
+activate the target application. Explicit target adoption produces its own
+separately scoped result. Alternative explanations remain discoverable.
+Three synthetic settings (bank liquidity, ecological resilience and an
+unclassified system) deliberately reuse the same structure; these are
+domain-neutral competency fixtures, not empirical studies or independent
+cross-domain validation.
+
+Regulatory motivation: PRA SS1/23, current version published and effective
+23 April 2026, principles 3 and 4 (development, intended use, validation):
+https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss
+Federal Reserve, Supervisory Guidance on Model Risk Management, sections
+on outcomes analysis and ongoing monitoring:
+https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm
+These motivate separation of conceptual soundness, performance and use;
+the fixture is not a regulatory compliance assessment. No ontology, locked
+dependency, new model family or universal adequacy criterion is introduced.

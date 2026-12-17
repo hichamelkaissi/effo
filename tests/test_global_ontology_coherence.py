@@ -425,3 +425,77 @@ def test_a31_named_screen_detects_indirect_semantic_leakage():
     schema.add((E.applicationPremise, OWL.propertyChainAxiom, head))
     facts = _a3_named_closure(schema, {(d.app, d.first, d.link), (d.link, d.second, d.claim)})
     assert (d.app, E.applicationPremise, d.claim) in facts
+
+
+@pytest.mark.parametrize("setting", ["bank_liquidity", "ecological_resilience", "unclassified_system"])
+def test_a33_competing_models_and_scoped_adequacy(a3_named_schema, setting):
+    """Same abstract competency across domains, including an unnamed model family."""
+    from rdflib import Literal
+    from scripts.scoped_conditional_reasoning import derive_model_results_with_trace
+    d = Namespace("urn:effo:a33:" + setting + ":")
+    g = Graph()
+    # Two distinct model specifications explain the same candidate outcome
+    # under different assumptions. Neither is globally preferred.
+    for suffix in ("a", "b"):
+        model, spec, app, rule = (d[k + suffix] for k in ("model", "spec", "app", "rule"))
+        premise, context = d["assumption" + suffix], d["context" + suffix]
+        for node, kind in ((model, E.ScientificModel), (spec, E.ModelSpecification),
+                           (app, E.ModelApplication), (rule, E.ScopedInferenceRule),
+                           (premise, E.Proposition), (context, E.Context)):
+            g.add((node, RDF.type, kind))
+        for triple in ((spec, E.specifiesModel, model), (app, E.usesSpecification, spec),
+                       (app, E.applicationContext, context), (app, E.applicationRule, rule),
+                       (rule, E.ruleSpecification, spec), (rule, E.ruleContext, context),
+                       (rule, E.rulePremise, premise), (rule, E.ruleConclusion, d.outcome)):
+            g.add(triple)
+    g.add((d.outcome, RDF.type, E.Proposition))
+    g.add((d.appa, E.applicationPremise, d.assumptiona))
+    # Empirical review of one specification is a separately attributed record.
+    g.add((d.review, RDF.type, E.EvidenceBearingAssessment))
+    g.add((d.review, E.assessmentTarget, d.speca))
+    g.add((d.review, E.epistemicContext, d.inquiry))
+    g.add((d.review, E.hasEvidence, d.evidence))
+    g.add((d.review, E.assessmentConclusion, E.Supports))
+    g.add((d.inquiry, E.evaluationModel, d.speca))
+    g.add((d.inquiry, E.evaluationQuestion, Literal("Adequate for the specified intended use?")))
+    g.add((d.evidence, E.evidenceSource, d.source))
+    g.add((d.comparison, E.comparisonBaseline, d.speca))
+    g.add((d.comparison, E.comparisonTarget, d.specb))
+    g.add((d.comparison, E.comparisonCondition, d.assumptiona))
+    g.add((d.transfer, E.rr3ReviewModel, d.speca))
+    g.add((d.transfer, E.rr3SourceContext, d.contexta))
+    g.add((d.transfer, E.rr3TargetContext, d.contextb))
+    g.add((d.transfer, E.rr3ProposedPremise, d.assumptionb))
+    g.add((d.transfer, E.rr3CandidateConclusion, d.outcome))
+    g.add((d.transfer, E.rr3AlternativeExplanation, d.alternative))
+    original = set(g)
+    facts = _a3_named_closure(a3_named_schema, original)
+    assert original <= facts
+    assert (d.transfer, E.representationProposition, d.alternative) in facts
+    assert (d.review, RDF.type, E.EvidenceAssessment) in facts
+    assert (d.comparison, RDF.type, E.ModelComparison) in facts
+    assert (d.evidence, RDF.type, E.EvidenceItem) in facts
+    assert (d.specb, RDF.type, E.ModelSpecification) in facts
+    for triple in ((d.review, E.assessmentTarget, d.specb),
+                   (d.appb, E.applicationPremise, d.assumptionb),
+                   (d.transfer, E.assertsContent, d.outcome),
+                   (d.transfer, RDF.type, E.ScientificResult),
+                   (d.comparison, RDF.type, E.AssertionRecord),
+                   (d.review, RDF.type, E.ScientificResult),
+                   (d.speca, RDF.type, E.ScientificModel),
+                   (d.specb, RDF.type, E.ScientificModel)):
+        assert triple not in facts
+    expanded = Graph()
+    for triple in facts:
+        expanded.add(triple)
+    first = derive_model_results_with_trace(expanded)
+    assert set(first.objects(None, E.resultApplication)) == {d.appa}
+    assert set(first.objects(None, E.resultContent)) == {d.outcome}
+    # Explicitly adopt the target assumption, independently of source review.
+    expanded.add((d.appb, E.applicationPremise, d.assumptionb))
+    second = derive_model_results_with_trace(expanded)
+    assert set(second.objects(None, E.resultApplication)) == {d.appa, d.appb}
+    assert set(second.objects(None, E.resultContent)) == {d.outcome}
+    assert len(set(second.subjects(E.resultContent, d.outcome))) == 2
+    assert not list(second.subjects(RDF.type, E.AssertionRecord))
+    assert set(g) == original
