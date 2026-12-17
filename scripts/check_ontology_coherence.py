@@ -113,7 +113,7 @@ def audit(root: Path = ROOT) -> dict:
             effective_labels[label.casefold()].add(iri)
     display_collisions = [
         {"label": label, "iris": sorted(iris)}
-        for label, iri in effective_labels.items() if label and len(iri) > 1
+        for label, iris in effective_labels.items() if label and len(iris) > 1
     ]
     return {
         "ontology_files": len(paths),
