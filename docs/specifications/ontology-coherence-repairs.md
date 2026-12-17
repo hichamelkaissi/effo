@@ -67,3 +67,17 @@ The 51 inherited signature findings and 38 label groups are not blanket errors.
 Their interpretation requires hierarchy and semantic review. No label or alignment
 changes are made in this dependency-only repair. The W3ID publication update
 remains deferred.
+
+
+## A1.3 correction — preserve historical byte locks
+
+The direct modification of epistemic-evaluation alpha.2 broke historical accounting,
+economic-model and Guardian profile locks. Restore its original bytes and all existing
+locks unchanged. New applications needing standalone epistemic evaluation should load
+the domain-neutral import-only profile effo-epistemic-evaluation-context, which imports
+both the historical extension and context. The three historical standalone declaration
+findings remain visible in historical_closure_exceptions; they are not claimed repaired
+inside the historical file itself. The exemption is limited to the exact original
+SHA-256, exact three class IRIs and verified availability in the new profile closure.
+Other bounded declaration findings remain strict errors. AFI7's exact import-set test
+now requires both actual dependencies. No historical hashes are regenerated.

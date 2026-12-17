@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -195,6 +196,22 @@ def audit(root: Path = ROOT) -> dict:
                 require(o, {"class"})
             if "datatype_property" in kind_by_iri.get(str(s), set()):
                 require(o, {"datatype"})
+    # Preserve the exact historical version. Its standalone closure remains
+    # incomplete; only these three documented findings are grandfathered,
+    # and only if the domain-neutral replacement entry point supplies them.
+    legacy = "ontology/extensions/epistemology/epistemic-evaluation.ttl"
+    profile = "ontology/profiles/effo-epistemic-evaluation-context.ttl"
+    historical = set()
+    if legacy in graphs and profile in graphs:
+        expected_hash = "83805ef8501390414cc529874bb3dc3a32073988b6520a46428003b241373c0b"
+        profile_closure = reachable(profile, imports)
+        expected = {(legacy, str(E[name]), "class") for name in
+                    ("EvidenceItem", "ModelSpecification", "SourceVersion")}
+        if (hashlib.sha256((root / legacy).read_bytes()).hexdigest() == expected_hash
+                and legacy in profile_closure
+                and all(declarations.get((iri, kind), set()) & profile_closure
+                        for _, iri, kind in expected)):
+            historical = missing & expected
     return {
         "ontology_files": len(paths),
         "unique_declared_terms": len(kind_by_iri),
@@ -205,7 +222,8 @@ def audit(root: Path = ROOT) -> dict:
         "named_class_cycles_review": cycles(class_edges),
         "named_property_cycles_review": cycles(property_edges),
         "unresolved_imports": sorted(unresolved, key=lambda x: (x["module"], x["import"])),
-        "closure_declaration_review": [{"module": p, "iri": i, "expected_kind": k} for p, i, k in sorted(missing)],
+        "closure_declaration_review": [{"module": p, "iri": i, "expected_kind": k} for p, i, k in sorted(missing - historical)],
+        "historical_closure_exceptions": [{"module": p, "iri": i, "expected_kind": k, "replacement_profile": profile} for p, i, k in sorted(historical)],
         "ontology_identifiers": [{"iri": i, "modules": sorted(v)} for i, v in sorted(ontology_ids.items())],
         "version_identifiers": [{"iri": i, "modules": sorted(v)} for i, v in sorted(versions.items())],
         "label_inventory": [{"iri": i, "kinds": sorted(kind_by_iri[i]), "labels": [{"text": s, "language": l} for s,l in sorted(label_details[i])], "definitions": sorted(definitions[i]), "modules": sorted(set().union(*(declarations[(i,k)] for k in kind_by_iri[i]))), "domains": sorted(property_domains[i]), "ranges": sorted(property_ranges[i])} for i in sorted(kind_by_iri)],
@@ -230,7 +248,7 @@ def main() -> int:
         for kind in ("duplicate_term_declarations", "property_kind_conflicts", "class_datatype_conflicts",
                      "multiple_property_domains_review", "multiple_property_ranges_review",
                      "inherited_property_signatures_review", "named_class_cycles_review",
-                     "named_property_cycles_review", "closure_declaration_review", "unresolved_imports",
+                     "named_property_cycles_review", "closure_declaration_review", "historical_closure_exceptions", "unresolved_imports",
                      "shared_labels_review"):
             print(f"{kind}: {len(result[kind])}")
     return int(bool(args.check and (

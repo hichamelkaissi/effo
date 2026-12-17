@@ -40,6 +40,8 @@ def test_no_accidental_redeclarations_across_all_ontology_modules():
     assert result["class_datatype_conflicts"] == []
     assert result["unresolved_imports"] == []
     assert result["closure_declaration_review"] == []
+    assert {item["iri"] for item in result["historical_closure_exceptions"]} == {
+        str(E[name]) for name in ("EvidenceItem", "ModelSpecification", "SourceVersion")}
 
 
 def test_duplicate_declaration_checker_rejects_same_iri_twice(tmp_path):
@@ -204,10 +206,43 @@ def test_a1_repaired_modules_import_canonical_dependencies():
     cases = (
         ("ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-pensions-longevity.ttl",
          "ontology/domains/actuarial-finance-insurance-life-contingencies"),
-        ("ontology/extensions/epistemology/epistemic-evaluation.ttl",
+        ("ontology/profiles/effo-epistemic-evaluation-context.ttl",
          "ontology/context"),
+        ("ontology/profiles/effo-epistemic-evaluation-context.ttl",
+         "ontology/epistemic-evaluation"),
     )
     for path, dependency in cases:
         graph = _load(path)
         ontology = next(graph.subjects(RDF.type, OWL.Ontology))
         assert (ontology, OWL.imports, E[dependency]) in graph
+
+
+def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_path):
+    from shutil import copyfile
+    paths = (
+        "ontology/extensions/epistemology/epistemic-evaluation.ttl",
+        "ontology/profiles/effo-epistemic-evaluation-context.ttl",
+        "ontology/foundations/context.ttl",
+        "ontology/foundations/epistemology.ttl",
+        "ontology/foundations/relation.ttl",
+        "ontology/foundations/entity.ttl",
+    )
+    for path in paths:
+        target = tmp_path / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(ROOT / path, target)
+    assert len(audit(tmp_path)["historical_closure_exceptions"]) == 3
+    profile = tmp_path / paths[1]
+    original = profile.read_text(encoding="utf-8")
+    profile.write_text(original.replace(
+        ", <https://w3id.org/effo/ontology/context>", ""), encoding="utf-8")
+    report = audit(tmp_path)
+    assert report["historical_closure_exceptions"] == []
+    assert len(report["closure_declaration_review"]) >= 3
+    profile.write_text(original, encoding="utf-8")
+    historical = tmp_path / paths[0]
+    with historical.open("a", encoding="utf-8") as stream:
+        stream.write("\n# unreviewed change\n")
+    report = audit(tmp_path)
+    assert report["historical_closure_exceptions"] == []
+    assert len(report["closure_declaration_review"]) >= 3
