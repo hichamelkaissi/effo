@@ -720,6 +720,7 @@ def test_a41_cross_paper_composition(mutation, expected):
     assert (set(g), set(reviews)) == before
     kg = {t for graph in qualified_view(report).graphs() for t in graph}
     assert (A4.step2, E.rr4StepSource, A4.synthesis_source) in kg
-    assert (A4.step2, E.rr4StepDependsOn, A4.step0) in kg
+    dependency = (A4.step2, E.rr4StepDependsOn, A4.step0)
+    assert (dependency in kg) == (dependency in g)
     assert not any(p in (E.applicationPremise, E.representationDenotes, OWL.sameAs) for _, p, _ in kg)
     assert not any(p == RDF.type and o in (E.ScientificResult, E.PaymentActivity) for _, p, o in kg)

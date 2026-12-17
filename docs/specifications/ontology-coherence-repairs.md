@@ -275,3 +275,21 @@ different context and competing explanation. Qualified KG export must
 retain the synthesis attribution and named dependency without world
 assertions, adopted premises or scientific-result promotion.
 No ontology, frozen manifest or existing reasoning engine changes.
+
+
+## A4.2 — heterogeneous structural generalisation
+
+A4.1's missing-dependency mutation incorrectly required the exported graph
+to contain the deliberately deleted edge. The regression now requires
+exact preservation of that edge's presence or absence. No composition
+engine change is needed for this failure.
+
+The G5 regression adds a three-conjunct heterogeneous relational pattern:
+two differently named directed predicates connected by a shared variable,
+plus an independent condition on the intermediate node. Opaque target
+predicates are mapped only by separately reviewed, adopted local alignments.
+A decoy condition on a different node is insufficient. Five cases exercise
+the exact positive witness set, incorrect join, missing mapping evidence,
+foreign application fact and reversed edge. These are synthetic structural
+competency tests, not autonomous analogy discovery or semantic alignment
+induction. No ontology or frozen benchmark dependencies are modified.
