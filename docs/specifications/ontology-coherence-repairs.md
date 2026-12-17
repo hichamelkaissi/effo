@@ -218,3 +218,22 @@ https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-
 These motivate separation of conceptual soundness, performance and use;
 the fixture is not a regulatory compliance assessment. No ontology, locked
 dependency, new model family or universal adequacy criterion is introduced.
+
+
+## A3.4 — revision identity and defeasibility
+
+The G3 diagnostic previously rejected self-revision and changed propositions
+but did not detect changed inquiry contexts, unchanged disposition statuses,
+or multi-record revision cycles. Existing Guardian SHACL constraints already
+encode these record-level boundaries. The diagnostic now reconciles them,
+without requiring a unique successor or forbidding reinstatement of a former
+status in a fresh disposition record. Seven regression cases cover context
+and status mismatches, cycles of length two and three, reinstatement,
+branching histories, and the distinction between epistemic reconsideration
+and explicit premise withdrawal/restoration in a model application.
+The last case reuses G2's existing fixture constructor and G1 inference
+engine with an unclassified synthetic scenario. It does not implement
+automatic defeasible truth maintenance; recorded revisions alone do not
+alter adopted model premises. G3 remains a partial diagnostic, not a
+replacement for the stronger current-adoption SHACL contract. No locked
+ontology, rule engine or A2 dependency is modified.

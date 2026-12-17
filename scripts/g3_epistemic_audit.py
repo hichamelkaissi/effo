@@ -127,14 +127,34 @@ def audit(g: Graph) -> dict:
                         'context': str(context) if context else None,
                         'recorded_status': str(status) if status else None,
                         'warrants': _items(g, d, E.guardianDispositionWarrant)})
+    revision_edges = {}
     for r in revisions:
         earlier, later = _one(g, r, E.guardianRevisionEarlier), _one(g, r, E.guardianRevisionLater)
         if earlier not in reviews or later not in reviews or earlier == later:
             problems.append(f'{r}: revision requires distinct earlier/later disposition records')
-        elif _one(g, earlier, E.guardianDispositionProposition) != _one(g, later, E.guardianDispositionProposition):
-            problems.append(f'{r}: revision changes proposition identity')
+        else:
+            revision_edges.setdefault(earlier, set()).add(later)
+            if _one(g, earlier, E.guardianDispositionProposition) != _one(g, later, E.guardianDispositionProposition):
+                problems.append(f'{r}: revision changes proposition identity')
+            if _one(g, earlier, E.guardianDispositionContext) != _one(g, later, E.guardianDispositionContext):
+                problems.append(f'{r}: revision changes inquiry context')
+            if _one(g, earlier, E.guardianDispositionStatus) == _one(g, later, E.guardianDispositionStatus):
+                problems.append(f'{r}: revision does not change recorded disposition status')
         if not list(g.objects(r, E.guardianRevisionEvidence)) and not list(g.objects(r, E.guardianRevisionExplanation)):
             problems.append(f'{r}: revision has no evidence or explanation')
+    # The same assessment status can recur in a fresh record. Only a cycle
+    # in record identity is invalid; competing branches remain permissible.
+    for start in sorted(revision_edges, key=str):
+        pending = list(revision_edges[start])
+        seen = set()
+        while pending:
+            node = pending.pop()
+            if node == start:
+                problems.append(f'{start}: cyclic historical disposition revision')
+                break
+            if node not in seen:
+                seen.add(node)
+                pending.extend(revision_edges.get(node, ()))
     if any(True for _ in g.triples((None, OWL.sameAs, None))):
         warnings.append('owl:sameAs present: review identity and scope before inference')
     # Not a vote or a single universal epistemic verdict: concurrent, divergent
