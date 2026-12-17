@@ -246,3 +246,38 @@ def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_p
     report = audit(tmp_path)
     assert report["historical_closure_exceptions"] == []
     assert len(report["closure_declaration_review"]) >= 3
+
+
+def test_a14_named_signature_analysis_distinguishes_subsumption_from_unknown():
+    from scripts.check_ontology_coherence import classify_named_signature
+    edges = {"Child": {"Parent"}, "Grandchild": {"Child"}}
+    assert classify_named_signature({"Grandchild", "Parent"}, edges, set())["status"] == "single_or_subsumed"
+    assert classify_named_signature({"Child", "Other"}, edges, set())["status"] == "intersection_review"
+    result = classify_named_signature({"Grandchild", "Other"}, edges,
+                                      {frozenset(("Parent", "Other"))})
+    assert result["status"] == "explicit_disjointness_conflict"
+    assert result["disjoint_witnesses"] == [["Other", "Parent"]]
+
+
+def test_a14_optional_alignment_does_not_leak_into_unselected_closure(tmp_path):
+    folder = tmp_path / "ontology"
+    folder.mkdir()
+    prefixes = """@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+"""
+    (folder / "base.ttl").write_text(prefixes + """
+e:Base a owl:Ontology .
+e:A a owl:Class .
+e:B a owl:Class ; rdfs:subClassOf e:A .
+e:p a owl:ObjectProperty ; rdfs:domain e:A .
+e:q a owl:ObjectProperty ; rdfs:domain e:B .
+""", encoding="utf-8")
+    (folder / "profile.ttl").write_text(prefixes + """
+e:Profile a owl:Ontology ; owl:imports e:Base .
+e:q rdfs:subPropertyOf e:p .
+""", encoding="utf-8")
+    result = audit(tmp_path)["inherited_signature_classification"]
+    assert len(result) == 1
+    assert result[0]["status"] == "subsumed_in_observed_closures"
+    assert [c["entry_point"] for c in result[0]["contexts"]] == ["ontology/profile.ttl"]

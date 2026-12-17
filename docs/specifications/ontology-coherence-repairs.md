@@ -81,3 +81,18 @@ inside the historical file itself. The exemption is limited to the exact origina
 SHA-256, exact three class IRIs and verified availability in the new profile closure.
 Other bounded declaration findings remain strict errors. AFI7's exact import-set test
 now requires both actual dependencies. No historical hashes are regenerated.
+
+
+## A1.4 — inherited signatures and lexical ambiguity
+
+The audit classifies inherited signatures separately in actual local import closures,
+using named subclass reachability and explicit named disjointness (including
+AllDisjointClasses). It records the entry points and minimal named types, and
+distinguishes subsumed signatures, unresolved intersections and explicit
+disjointness witnesses. A union-of-files candidate that does not occur in any
+individual entry-point closure is reported separately. This is a bounded diagnostic,
+not a complete reasoner or a guarantee of property non-emptiness. No automatic
+axiom deletion follows from the report. Lexical groups are classified by entity
+kind, with definitions and property signatures for later semantic review.
+Historical labels remain untouched; application-level disambiguation can use
+entity kind, IRI, definition and signature. No new ontology axioms or workflows.

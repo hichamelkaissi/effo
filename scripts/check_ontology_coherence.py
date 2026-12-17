@@ -80,6 +80,94 @@ def signature_value(graph, term):
     return "anonymous-expression:" + str(to_isomorphic(sub).graph_digest())
 
 
+
+def classify_named_signature(values, edges, disjoint):
+    """Bounded positive subclass/disjointness evidence, not OWL satisfiability."""
+    values = set(values)
+    if not values:
+        return {"status": "unconstrained", "minimal_types": [], "disjoint_witnesses": []}
+    ancestors = {v: reachable(v, edges) for v in values}
+    witnesses = sorted({tuple(sorted(pair)) for pair in disjoint
+                        if pair <= set().union(*ancestors.values())})
+    minimal = sorted(v for v in values if not any(
+        v in ancestors[w] and w not in ancestors[v] for w in values if w != v))
+    if witnesses:
+        status = "explicit_disjointness_conflict"
+    elif any(v.startswith("anonymous-expression:") for v in values):
+        status = "anonymous_expression_review"
+    elif len(values) == 1 or any(values <= a for a in ancestors.values()):
+        status = "single_or_subsumed"
+    else:
+        status = "intersection_review"
+    return {"status": status, "minimal_types": minimal,
+            "disjoint_witnesses": [list(w) for w in witnesses]}
+
+
+def scoped_signature_classification(graphs, imports, candidates):
+    """Check actual import closures, never infer from an unselected profile."""
+    from rdflib.collection import Collection
+    wanted = {item["iri"] for item in candidates}
+    if not wanted:
+        return []
+    # Index local axioms once. Evaluate each distinct import closure only once.
+    index = {}
+    for path, graph in graphs.items():
+        ce, pe, ds, rs = (defaultdict(set) for _ in range(4))
+        for pred, target in ((RDFS.subClassOf, ce), (RDFS.subPropertyOf, pe)):
+            for a, b in graph.subject_objects(pred):
+                if isinstance(a, URIRef) and isinstance(b, URIRef):
+                    target[str(a)].add(str(b))
+        for pred, target in ((RDFS.domain, ds), (RDFS.range, rs)):
+            for a, b in graph.subject_objects(pred):
+                if isinstance(a, URIRef):
+                    target[str(a)].add(signature_value(graph, b))
+        disjoint = {frozenset((str(a), str(b))) for a, b in
+                    graph.subject_objects(OWL.disjointWith)
+                    if isinstance(a, URIRef) and isinstance(b, URIRef)}
+        for node in graph.subjects(RDF.type, OWL.AllDisjointClasses):
+            for head in graph.objects(node, OWL.members):
+                members = [str(x) for x in Collection(graph, head) if isinstance(x, URIRef)]
+                disjoint.update(frozenset((a, b)) for i, a in enumerate(members)
+                                for b in members[i+1:])
+        index[path] = (ce, pe, ds, rs, disjoint)
+    results = defaultdict(list)
+    cache = {}
+    for path in sorted(graphs):
+        closure = frozenset(reachable(path, imports))
+        if closure not in cache:
+            ce, pe, ds, rs = (defaultdict(set) for _ in range(4))
+            disjoint = set()
+            for module in closure:
+                for target, source in zip((ce, pe, ds, rs), index[module][:4]):
+                    for k, v in source.items():
+                        target[k].update(v)
+                disjoint.update(index[module][4])
+            found = {}
+            for iri in sorted(wanted & pe.keys()):
+                parents = reachable(iri, pe)
+                domains = set().union(*(ds.get(p, set()) for p in parents))
+                ranges = set().union(*(rs.get(p, set()) for p in parents))
+                if not ((len(domains) > 1 and domains != ds.get(iri, set())) or
+                        (len(ranges) > 1 and ranges != rs.get(iri, set()))):
+                    continue
+                found[iri] = {"domains": sorted(domains), "ranges": sorted(ranges),
+                              "domain_analysis": classify_named_signature(domains, ce, disjoint),
+                              "range_analysis": classify_named_signature(ranges, ce, disjoint)}
+            cache[closure] = found
+        for iri, analysis in cache[closure].items():
+            results[iri].append({"entry_point": path, **analysis})
+    return [{"iri": iri, "contexts": contexts,
+             "status": ("not_observed_in_individual_closure" if not contexts else
+                        "explicit_disjointness_conflict" if any(
+                            c[k]["status"] == "explicit_disjointness_conflict"
+                            for c in contexts for k in ("domain_analysis", "range_analysis")) else
+                        "intersection_review" if any(
+                            c[k]["status"] in {"intersection_review", "anonymous_expression_review"}
+                            for c in contexts for k in ("domain_analysis", "range_analysis")) else
+                        "subsumed_in_observed_closures")}
+            for iri in sorted(wanted) for contexts in [results[iri]]]
+
+
 def audit(root: Path = ROOT) -> dict:
     root = Path(root).resolve()
     declarations = defaultdict(set)
@@ -219,6 +307,16 @@ def audit(root: Path = ROOT) -> dict:
         "class_datatype_conflicts": sorted(datatype_conflicts, key=lambda x: x["iri"]),
         "multiple_property_ranges_review": sorted(multiple_ranges, key=lambda x: x["iri"]),
         "inherited_property_signatures_review": inherited,
+        "inherited_signature_classification": scoped_signature_classification(graphs, imports, inherited),
+        "lexical_collision_classification": [dict(item, category=(
+            "class_property_ambiguity" if any("class" in kind_by_iri[i] for i in item["iris"]) and
+            any(kind_by_iri[i] & PROPERTY_KINDS for i in item["iris"]) else
+            "same_kind_lexical_overlap" if len({tuple(sorted(kind_by_iri[i])) for i in item["iris"]}) == 1 else
+            "mixed_kind_lexical_overlap"),
+            members=[{"iri": i, "kinds": sorted(kind_by_iri[i]),
+                      "definitions": sorted(definitions[i]), "domains": sorted(property_domains[i]),
+                      "ranges": sorted(property_ranges[i])} for i in item["iris"]])
+            for item in sorted(shared_labels, key=lambda x: (x["label"], x["language"]))],
         "named_class_cycles_review": cycles(class_edges),
         "named_property_cycles_review": cycles(property_edges),
         "unresolved_imports": sorted(unresolved, key=lambda x: (x["module"], x["import"])),
