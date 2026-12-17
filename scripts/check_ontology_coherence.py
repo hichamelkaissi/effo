@@ -219,7 +219,7 @@ def audit(root: Path = ROOT) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--check", action="store_true", help="Nonzero status on accidental duplicate definitions")
+    parser.add_argument("--check", action="store_true", help="Nonzero status on structural errors including bounded import-closure declarations")
     parser.add_argument("--json", action="store_true", help="Print machine-readable diagnostic report")
     args = parser.parse_args()
     result = audit(args.root)
@@ -236,6 +236,7 @@ def main() -> int:
     return int(bool(args.check and (
         result["duplicate_term_declarations"] or result["property_kind_conflicts"]
         or result["class_datatype_conflicts"] or result["unresolved_imports"]
+        or result["closure_declaration_review"]
     )))
 
 

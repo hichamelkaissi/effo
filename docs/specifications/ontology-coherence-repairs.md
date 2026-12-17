@@ -40,8 +40,8 @@ not alternatives. Anonymous signature expressions are reported using structural 
 graph digests, not transient blank-node IDs.
 
 Closure diagnostics cover selected unambiguous RDF axiom positions for EFFO vocabulary;
-they are review findings pending baseline triage, not a substitute for OWLAPI profile
-validation. Global ownership and incompatible entity types are EFFO governance gates;
+they are enforced by the structural gate after baseline triage, not a substitute for
+OWLAPI profile validation. Global ownership and incompatible entity types are EFFO governance gates;
 unresolved local imports also fail the command. No new ontology axioms, mappings,
 namespace redirects or closed-world assumptions are introduced. This preserves the
 ability to represent unfamiliar phenomena and cross-disciplinary reuse.
@@ -51,3 +51,19 @@ References: W3C OWL 2 Structural Specification, section 5.8.1
 BCBS 239 implementation report
 (https://www.bis.org/publications/implementation-principles-effective-risk-data-aggregation-and-risk-reporting-bcbs-239-principles)
 for lineage, data quality and emerging-risk reporting context, not universal OWL axioms.
+
+
+## A1.3 — confirmed dependency repairs
+
+The diagnostic run for commit 0d740bf reported 239 ontology documents, 7,362
+declared entities, zero unresolved import targets, and seven missing declarations
+within two individual import closures. AFI7 now explicitly imports AFI3 (life
+contingencies) alongside AFI6; the epistemic evaluation extension imports context,
+which transitively imports epistemology. No vocabulary is redeclared, renamed,
+or made equivalent. The bounded declaration diagnostics now fail strict validation.
+The existing independent OWL and architecture checks remain necessary.
+
+The 51 inherited signature findings and 38 label groups are not blanket errors.
+Their interpretation requires hierarchy and semantic review. No label or alignment
+changes are made in this dependency-only repair. The W3ID publication update
+remains deferred.

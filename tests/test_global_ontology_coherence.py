@@ -37,6 +37,9 @@ def test_no_accidental_redeclarations_across_all_ontology_modules():
     assert result["ontology_files"] > 200
     assert result["duplicate_term_declarations"] == []
     assert result["property_kind_conflicts"] == []
+    assert result["class_datatype_conflicts"] == []
+    assert result["unresolved_imports"] == []
+    assert result["closure_declaration_review"] == []
 
 
 def test_duplicate_declaration_checker_rejects_same_iri_twice(tmp_path):
@@ -195,3 +198,16 @@ e:Shared a owl:Class .
     a.write_text(prefixes + content + "\ne:ontologyA owl:imports e:missing .", encoding="utf-8")
     assert audit(tmp_path)["unresolved_imports"] == [
         {"module": "ontology/a.ttl", "import": str(E.missing)}]
+
+
+def test_a1_repaired_modules_import_canonical_dependencies():
+    cases = (
+        ("ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-pensions-longevity.ttl",
+         "ontology/domains/actuarial-finance-insurance-life-contingencies"),
+        ("ontology/extensions/epistemology/epistemic-evaluation.ttl",
+         "ontology/context"),
+    )
+    for path, dependency in cases:
+        graph = _load(path)
+        ontology = next(graph.subjects(RDF.type, OWL.Ontology))
+        assert (ontology, OWL.imports, E[dependency]) in graph
