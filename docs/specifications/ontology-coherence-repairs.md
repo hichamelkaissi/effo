@@ -256,3 +256,22 @@ they neither constitute complete OWL non-entailment proofs nor measure
 autonomous unseen-paper extraction. No ontology or frozen dependency is
 modified. A2.4d remains deferred. Final acceptance
 requires successful same-head CI, including Foundation unified evidence.
+
+
+## A4.1 — guarded cross-paper conditional composition
+
+Reuse the frozen A2 manifest's climate_resilience and debt_bargaining
+formal abstractions in a new RR4 direct-warrant composition. Two separate
+paper-derived steps feed a third evaluator-authored joint-assessment
+candidate, contingent on an explicit hypothetical joint-applicability
+assumption. The synthesis source is distinct from both publication
+sources. The supported warrant statuses are synthetic test inputs, not
+independent scientific assessments. The benchmark does not assert that
+both mechanisms operate simultaneously in any actual economy, and the
+joint conclusion is a candidate for assessment rather than a new
+scientific discovery. Six variants cover the positive route, missing
+bridge assumption, missing explicit dependency, withdrawn warrant,
+different context and competing explanation. Qualified KG export must
+retain the synthesis attribution and named dependency without world
+assertions, adopted premises or scientific-result promotion.
+No ontology, frozen manifest or existing reasoning engine changes.
