@@ -130,3 +130,24 @@ established as a subclass of InformationContent. Matching ranges alone cannot
 justify importing the representation domain. Tests verify exact mapping
 membership, signatures, subclass paths, positive RDFS inference and no
 reverse specialisation or premise/conclusion exchange in a finite synthetic KG.
+
+
+## A2.3c — role-preserving context, model and evidence discovery
+
+The existing A2 registry additionally records eighteen reviewed query predicates
+(ten context, four model, four evidence). These are not new OWL axioms:
+a SPARQL VALUES projection retrieves the original record, predicate, value
+and explicitly reviewed role. Context of origin, target applicability and
+evaluation setting remain distinguishable; the model of a composition is
+not automatically the model of each step. Evidence cited or challenged is
+not necessarily supporting evidence. This avoids both new generic predicates
+whose meanings are underspecified and unintended domain classification.
+Existing hasEvidence and relationScopeContext are not universal replacements:
+the former concerns EvidenceAssessment, the latter an identified relation.
+The exact-range and unseen synthetic query regressions exercise this distinction.
+Relevant external guidance: Basel Committee BCBS 239 implementation report
+(https://www.bis.org/publications/implementation-principles-effective-risk-data-aggregation-and-risk-reporting-bcbs-239-principles)
+on traceability and adaptable reporting; NIST AI RMF 1.0
+(https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
+on flexible cross-sector risk management. These motivate competency questions,
+not universal logical commitments.

@@ -235,3 +235,48 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     assert (d.assessment, E.representationProposition, d.unverified) not in graph
     assert (d.assessment, RDF.type, E.InformationContent) not in graph
     assert not list(graph.triples((d.transfer, E.assertsContent, None)))
+
+
+def test_a23_role_preserving_query_families_match_declared_ranges():
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    seen = set()
+    for family in spec["reviewed_query_families"]:
+        for member in family["members"]:
+            p = E[member["property"]]
+            source = load(member["module"])
+            assert p not in seen
+            seen.add(p)
+            assert (p, RDF.type, OWL.ObjectProperty) in source
+            assert set(source.objects(p, RDFS.range)) == {E[family["range"]]}
+            assert member["role"]
+            assert not list(bridge.triples((p, RDFS.subPropertyOf, None)))
+    assert len(seen) == 18
+
+
+def test_a23_cross_domain_projection_preserves_original_roles():
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    d = Namespace("urn:effo:a2:unseen-projection:")
+    data = Graph()
+    data.add((d.transfer, E.io7TransferSourceContext, d.origin))
+    data.add((d.transfer, E.io7TransferTargetContext, d.destination))
+    data.add((d.composition, E.rr4CompositionContext, d.destination))
+    data.add((d.step, E.rr4StepModel, d.model))
+    data.add((d.assessment, E.io7AssessmentEvidence, d.evidence))
+    data.add((d.unclassified, E.representationAbout, d.destination))
+    family = next(f for f in spec["reviewed_query_families"] if f["family"] == "context")
+    values = " ".join(f"(<{E[m['property']]}> {json.dumps(m['role'])})"
+                      for m in family["members"])
+    query = ("SELECT ?record ?predicate ?value ?role WHERE { VALUES (?predicate ?role) { "
+             + values + " } ?record ?predicate ?value . }")
+    before = set(data)
+    results = {(row.record, row.predicate, row.value, str(row.role))
+               for row in data.query(query)}
+    assert results == {
+        (d.transfer, E.io7TransferSourceContext, d.origin, "transfer origin"),
+        (d.transfer, E.io7TransferTargetContext, d.destination, "transfer destination"),
+        (d.composition, E.rr4CompositionContext, d.destination, "composition review scope"),
+    }
+    assert set(data) == before
+    assert (d.transfer, E.io7TransferSourceContext, d.destination) not in data
+    assert (d.assessment, E.hasEvidence, d.evidence) not in data
