@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/signalling-screening> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/signalling-screening/0.1.0-alpha.4> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/signalling-screening/0.1.0-alpha.5> ;
  owl:imports <https://w3id.org/effo/ontology/domains/game-information-structures> ;
  rdfs:label "EFFO Phase 3.8c signalling and screening"@en ;
  rdfs:comment "Model-dependent signalling, screening, hidden characteristics, incentive constraints and conditional results without converting model predictions into empirical truths."@en .
@@ -147,12 +147,8 @@ e:signallingConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:Signa
 
 e:signallingConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "signallingConditionalRuleSource"@en ; rdfs:comment "Versioned source for conditional result."@en .
 
-e:signallingConditionalApplicationModel a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "signallingConditionalApplicationModel"@en ; rdfs:comment "Model in which rule is assessed."@en .
 
-e:signallingConditionalApplicationRule a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:SignallingConditionalRule ; rdfs:label "signallingConditionalApplicationRule"@en ; rdfs:comment "Rule being assessed."@en .
-
-e:signallingConditionalApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "signallingConditionalApplicationAssessment"@en ; rdfs:comment "Assessment of a premise registered for a signalling conditional application."@en .
-
-e:signallingConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "signallingConditionalApplicationContext"@en ; rdfs:comment "Epistemic context for assessment."@en .
+e:signallingConditionalApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:SignallingConditionalRule ; rdfs:label "signallingConditionalApplicationRule"@en ; rdfs:comment "Rule being assessed."@en .
 
 e:signallingCandidateOutcomeStatus a owl:DatatypeProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range xsd:string ; rdfs:label "signallingCandidateOutcomeStatus"@en ; rdfs:comment "Status of candidate: proposed, checked-in-model or unresolved. Not a claim of real-world equilibrium."@en .

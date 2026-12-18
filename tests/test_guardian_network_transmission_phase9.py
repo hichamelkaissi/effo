@@ -12,6 +12,8 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, SH, XSD
 
+from scripts.ontology_consolidation_v1 import historical_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 T = Namespace('urn:effo:guardian-transmission:phase9:')
 I = Namespace('urn:effo:guardian-identification:phase8:')
@@ -196,7 +198,7 @@ def test_phase9_registry_lock_and_nonendorsement_contract():
                   'causal_effect_certified', 'shacl_triple_generation'):
         assert row[field] is False
     for path, digest in row['sha256'].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest, path
 
 
 def test_all_three_statuses_are_structurally_reviewable_without_truth():

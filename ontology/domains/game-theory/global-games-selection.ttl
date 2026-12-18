@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/global-games-selection> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/global-games-selection/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/global-games-selection/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/equilibrium-refinements> ;
  rdfs:label "EFFO Phase 3.8e global games and equilibrium selection"@en ;
  rdfs:comment "Conditional global-game and information-based equilibrium-selection representations. No universal uniqueness or actual-belief assertions."@en .
@@ -127,12 +127,8 @@ e:globalGameConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:Globa
 
 e:globalGameConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "globalGameConditionalRuleSource"@en ; rdfs:comment "Versioned source of the mathematical result."@en .
 
-e:globalGameConditionalApplicationModel a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "globalGameConditionalApplicationModel"@en ; rdfs:comment "Model to which a rule is applied."@en .
+e:globalGameConditionalApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:GlobalGameConditionalApplication ; rdfs:range e:GlobalGameConditionalRule ; rdfs:label "globalGameConditionalApplicationRule"@en ; rdfs:comment "Sourced rule being applied."@en .
 
-e:globalGameConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "globalGameConditionalApplicationContext"@en ; rdfs:comment "Epistemic context in which the rule is appraised."@en .
-
-e:globalGameConditionalApplicationRule a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalApplication ; rdfs:range e:GlobalGameConditionalRule ; rdfs:label "globalGameConditionalApplicationRule"@en ; rdfs:comment "Sourced rule being applied."@en .
-
-e:globalGameConditionalApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "globalGameConditionalApplicationAssessment"@en ; rdfs:comment "Model-specific assessment of one registered assumption."@en .
 
 e:globalGameSelectionAssessmentApplication a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:GlobalGameConditionalApplication ; rdfs:label "globalGameSelectionAssessmentApplication"@en ; rdfs:comment "Conditional application with explicitly registered premises and the exact conclusion being assessed for selection."@en .

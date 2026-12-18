@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control> ;
  rdfs:label "EFFO FM9: numerical methods, calibration and simulation"@en ;
  rdfs:comment "Opt-in FM9 numerical methods and computational inquiry vocabulary. Model, method, calibration estimate, simulation and evidence are distinct; no universal discretisation, estimation algorithm, financial pricing theorem, empirical observation, convergence, compliance or mathematical correctness is entailed by these declarations."@en ;
@@ -277,6 +277,7 @@ e:financialNumericalErrorAssessmentCondition a owl:ObjectProperty ;
  rdfs:comment "Conditions under which a claim about error would hold."@en .
 
 e:financialNumericalErrorAssessmentEvidence a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:hasEvidence ;
  rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialNumericalErrorAssessmentEvidence"@en ;
  rdfs:comment "Evidence supporting or challenging the error assessment."@en .
@@ -636,10 +637,6 @@ e:financialComputationalGeneralisationAssessmentChallenge a owl:ObjectProperty ;
  rdfs:label "financialComputationalGeneralisationAssessmentChallenge"@en ;
  rdfs:comment "Counterexample or limitation."@en .
 
-e:financialComputationalGeneralisationAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:Context ;
- rdfs:label "financialComputationalGeneralisationAssessmentContext"@en ;
- rdfs:comment "Scope of transfer."@en .
 
 e:financialComputationalRegulatoryAssessmentSource a owl:ObjectProperty ;
  rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:SourceVersion ;
@@ -651,10 +648,6 @@ e:financialComputationalRegulatoryAssessmentSubject a owl:ObjectProperty ;
  rdfs:label "financialComputationalRegulatoryAssessmentSubject"@en ;
  rdfs:comment "Institution, model or model use under review."@en .
 
-e:financialComputationalRegulatoryAssessmentScope a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Context ;
- rdfs:label "financialComputationalRegulatoryAssessmentScope"@en ;
- rdfs:comment "Jurisdiction, regulatory regime, entity type and time."@en .
 
 e:financialComputationalRegulatoryAssessmentRequirement a owl:ObjectProperty ;
  rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Proposition ;
@@ -662,6 +655,7 @@ e:financialComputationalRegulatoryAssessmentRequirement a owl:ObjectProperty ;
  rdfs:comment "Attributed regulatory expectation or requirement, not assumed applicable."@en .
 
 e:financialComputationalRegulatoryAssessmentEvidence a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:hasEvidence ;
  rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialComputationalRegulatoryAssessmentEvidence"@en ;
  rdfs:comment "Evidence relevant to regulatory review."@en .

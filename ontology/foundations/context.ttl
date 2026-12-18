@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.14> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.15> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -231,6 +231,10 @@ e:Minute a e:QuantityUnit ; e:unitDimension e:TimeDimension .
 
 # Alpha 8 bounded optimisation and probability profiles
 e:OptimisationProblem a owl:Class ; rdfs:label "OptimisationProblem"@en ; rdfs:comment "Specification of an objective, decision symbols and admissibility conditions."@en ; rdfs:subClassOf e:InformationContent .
+e:optimisationModel a owl:ObjectProperty ;
+  rdfs:domain e:OptimisationProblem ; rdfs:range e:ModelSpecification ;
+  rdfs:label "model specifying the optimisation problem"@en ;
+  rdfs:comment "Identifies the model used to specify the objective, decision variables and admissibility conditions for an optimisation problem."@en .
 e:ProbabilitySpace a owl:Class ; rdfs:label "ProbabilitySpace"@en ; rdfs:comment "Sample space, event sigma algebra and probability measure."@en ; rdfs:subClassOf e:MathematicalObject .
 e:FiniteProbabilitySpace a owl:Class ; rdfs:label "FiniteProbabilitySpace"@en ; rdfs:comment "Finite nonempty sample space with its full power set and explicit atomic masses."@en ; rdfs:subClassOf e:ProbabilitySpace .
 e:ProbabilityAtom a owl:Class ; rdfs:label "ProbabilityAtom"@en ; rdfs:comment "Mass assignment to one outcome in a finite probability space."@en ; rdfs:subClassOf e:InformationContent .
@@ -443,3 +447,23 @@ e:NumericalComputationReview a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
   rdfs:label "numerical computation review"@en ;
   rdfs:comment "Recorded review of a candidate computation with its method, scope, diagnostics and limitations. Numerical agreement alone cannot establish uniqueness, empirical validity or scientific endorsement."@en .
+
+e:numericalReviewCandidate a owl:ObjectProperty ;
+  rdfs:domain e:NumericalComputationReview ; rdfs:range e:InformationContent ;
+  rdfs:label "candidate examined in the numerical review"@en ;
+  rdfs:comment "Identifies the candidate information assessed in a numerical computation review. The link carries no finding about validity, convergence or execution."@en .
+
+e:numericalReviewSource a owl:ObjectProperty ;
+  rdfs:domain e:NumericalComputationReview ; rdfs:range e:SourceVersion ;
+  rdfs:label "source of the numerical review"@en ;
+  rdfs:comment "Identifies the versioned source to which the numerical review is attributed."@en .
+
+e:numericalReviewMethodDescription a owl:DatatypeProperty ;
+  rdfs:domain e:NumericalComputationReview ; rdfs:range xsd:string ;
+  rdfs:label "method described for the numerical review"@en ;
+  rdfs:comment "Text recording the procedures used to check the candidate computation."@en .
+
+e:numericalReviewLimitations a owl:DatatypeProperty ;
+  rdfs:domain e:NumericalComputationReview ; rdfs:range xsd:string ;
+  rdfs:label "reported limitations of the numerical review"@en ;
+  rdfs:comment "Text recording limits on the scope, precision or interpretation of the numerical checks."@en .

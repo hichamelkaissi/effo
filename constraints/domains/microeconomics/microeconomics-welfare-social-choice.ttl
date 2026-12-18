@@ -82,11 +82,11 @@ e:WelfareRuleSpecificationShape a sh:NodeShape ; sh:targetClass e:WelfareRuleSpe
  sh:property [ sh:path e:welfareRuleSpecificationSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
 e:WelfareRuleApplicationShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ; sh:nodeKind sh:IRI ;
- sh:property [ sh:path e:welfareRuleApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
  sh:property [ sh:path e:welfareRuleApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:WelfareRuleSpecification ] ;
- sh:property [ sh:path e:welfareRuleApplicationAssessment ; sh:minCount 1 ;  sh:class e:AssumptionAssessment ] ;
- sh:property [ sh:path e:welfareRuleApplicationConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
- sh:property [ sh:path e:welfareRuleApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ;  sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ruleApplicationCandidateConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
 
 e:SocialChoiceEvidenceAssessmentShape a sh:NodeShape ; sh:targetClass e:SocialChoiceEvidenceAssessment ; sh:nodeKind sh:IRI ;
@@ -169,44 +169,44 @@ e:WFModelAlignment11Shape a sh:NodeShape ; sh:targetClass e:SocialChoiceImpossib
 e:WFModelAlignment12Shape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE { $this e:welfareRuleApplicationModel ?model ; e:welfareRuleApplicationContext ?other . ?other e:evaluationModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?model ; e:ruleApplicationAssessmentContext ?other . ?other e:evaluationModel ?otherModel . FILTER(?model != ?otherModel) }""" ] .
 
 e:WFModelAlignment13Shape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related records must use the same model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE { $this e:welfareRuleApplicationModel ?model ; e:welfareRuleApplicationAssessment ?other . ?other e:modelAssumptionAssessment ?otherModel . FILTER(?model != ?otherModel) }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?model ; e:ruleApplicationPremiseAssessment ?other . ?other e:modelAssumptionAssessment ?otherModel . FILTER(?model != ?otherModel) }""" ] .
 
 e:WFUnregisteredAssessmentShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every assessed premise must be registered by its rule." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:welfareRuleApplicationRule ?r ; e:welfareRuleApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p } }""" ] .
+ SELECT $this WHERE { $this e:welfareRuleApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p } }""" ] .
 
 e:WFWrongConclusionShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion must equal registered conclusion." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:welfareRuleApplicationRule ?r ; e:welfareRuleApplicationConclusion ?p . ?r e:welfareRuleSpecificationConclusion ?q . FILTER(?q != ?p) }""" ] .
+ SELECT $this WHERE { $this e:welfareRuleApplicationRule ?r ; e:ruleApplicationCandidateConclusion ?p . ?r e:welfareRuleSpecificationConclusion ?q . FILTER(?q != ?p) }""" ] .
 
 e:WFMissingAdoptedPremiseShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied requires every premise to have an adopted assessment." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:welfareRuleApplicationRule ?r . ?r e:welfareRuleSpecificationPremise ?p . FILTER NOT EXISTS { $this e:welfareRuleApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:welfareRuleApplicationRule ?r . ?r e:welfareRuleSpecificationPremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
 
 e:WFSatisfiedRejectShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied applications may not contain rejected or unsettled assessments." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:welfareRuleApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
 
 e:WFViolatedNeedsRejectionShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violation requires explicitly rejected registered premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:welfareRuleApplicationRule ?r . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p . $this e:welfareRuleApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:welfareRuleApplicationRule ?r . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p . $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
 
 e:WFUnresolvedCannotRejectShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved cannot conceal a rejected premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:welfareRuleApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string . }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string . }""" ] .
 
 e:WFUnresolvedRequiresGapShape a sh:NodeShape ; sh:targetClass e:WelfareRuleApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires a missing or unadopted premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:welfareRuleApplicationRule ?r . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p . FILTER NOT EXISTS { $this e:welfareRuleApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:welfareRuleApplicationRule ?r . FILTER NOT EXISTS { ?r e:welfareRuleSpecificationPremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .

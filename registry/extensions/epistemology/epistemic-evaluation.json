@@ -1,7 +1,19 @@
 {
   "profile": "https://w3id.org/effo/ontology/domains/effo-integrated-epistemic",
-  "term_count": 29,
+  "term_count": 46,
   "terms": [
+    {
+      "iri": "https://w3id.org/effo/AssumptionAssessment",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "label": "AssumptionAssessment",
+      "comment": "Assessment of the applicability of a proposition to one model specification. It carries no assertion of empirical truth."
+    },
+    {
+      "iri": "https://w3id.org/effo/CandidateDefeaterRecord",
+      "type": "http://www.w3.org/2002/07/owl#Class",
+      "label": "candidate defeater record",
+      "comment": "Record of a proposed counterconsideration whose effectiveness requires evaluation."
+    },
     {
       "iri": "https://w3id.org/effo/ConditionalRuleApplicationAssessment",
       "type": "http://www.w3.org/2002/07/owl#Class",
@@ -69,9 +81,38 @@
       "comment": "Assessment of how a proposed payoff or strategy compares with a target under stated assumptions, states and tolerances."
     },
     {
+      "iri": "https://w3id.org/effo/assessedProposition",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "assessedProposition",
+      "comment": "The proposition whose use as a premise is assessed."
+    },
+    {
       "iri": "https://w3id.org/effo/assessmentCaveat",
       "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
       "comment": "A limitation of the evaluation (for example sampling, auxiliary hypotheses, source dependence or untested assumptions)."
+    },
+    {
+      "iri": "https://w3id.org/effo/assessmentSource",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "assessmentSource",
+      "comment": "The versioned source for the recorded assessment of an assumption."
+    },
+    {
+      "iri": "https://w3id.org/effo/assumptionDisposition",
+      "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "comment": "One of adopted, rejected, undecided. Validation uses SHACL sh:in; no OWL truth entailment."
+    },
+    {
+      "iri": "https://w3id.org/effo/candidateDefeaterChallengeKind",
+      "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "label": "candidate defeater challenge kind",
+      "comment": "Recorded distinction between rebutting the proposition and undercutting its warrant. The kind can be unspecified when the source leaves it open."
+    },
+    {
+      "iri": "https://w3id.org/effo/candidateDefeaterTargetProposition",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "proposition at issue in candidate defeater",
+      "comment": "Proposition at issue in the proposed challenge, either through a direct rebuttal or through a challenge to its warrant."
     },
     {
       "iri": "https://w3id.org/effo/defeaterTargetAssessment",
@@ -121,6 +162,18 @@
       "comment": "An evidence item participating in a recorded source dependence."
     },
     {
+      "iri": "https://w3id.org/effo/modelAssumptionAssessment",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "modelAssumptionAssessment",
+      "comment": "The model specification to which the assessed disposition applies."
+    },
+    {
+      "iri": "https://w3id.org/effo/modelAssumptionRecord",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "modelAssumptionRecord",
+      "comment": "The recorded scientific role of the assessed proposition in the specified model."
+    },
+    {
       "iri": "https://w3id.org/effo/novelCandidateConcept",
       "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
       "label": "novelCandidateConcept",
@@ -137,6 +190,54 @@
       "type": "http://www.w3.org/2002/07/owl#DatatypeProperty",
       "label": "premise applicability status",
       "comment": "Overall premise status in the assessment: assumptions-satisfied, assumptions-violated or unresolved. It expresses neither proof nor empirical confirmation."
+    },
+    {
+      "iri": "https://w3id.org/effo/revisionEarlierAssessment",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "revisionEarlierAssessment",
+      "comment": "Earlier attributable evaluation, not overwritten."
+    },
+    {
+      "iri": "https://w3id.org/effo/revisionLaterAssessment",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "revisionLaterAssessment",
+      "comment": "Later evaluation, without assuming improvement or truth."
+    },
+    {
+      "iri": "https://w3id.org/effo/revisionNewEvidence",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "revisionNewEvidence",
+      "comment": "Evidence newly considered or newly appraised when reconsidering the previous epistemic position."
+    },
+    {
+      "iri": "https://w3id.org/effo/ruleApplicationAssessmentContext",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "evaluates rule application in context",
+      "comment": "Identifies the standards and scope of the application assessment. The evaluation context and the setting described by the model have distinct roles."
+    },
+    {
+      "iri": "https://w3id.org/effo/ruleApplicationAssessmentModel",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "assesses rule application against model",
+      "comment": "Identifies the model specification against which the applicability of the rule and its premises is assessed."
+    },
+    {
+      "iri": "https://w3id.org/effo/ruleApplicationAssessmentRule",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "assesses application of rule",
+      "comment": "Identifies the rule under review without executing it or deriving its conclusion. Specialist assessments can impose narrower rule types."
+    },
+    {
+      "iri": "https://w3id.org/effo/ruleApplicationCandidateConclusion",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "reviews rule application candidate conclusion",
+      "comment": "Identifies the conditional or registered conclusion whose applicability is under review. The proposition remains attributed to its rule and model."
+    },
+    {
+      "iri": "https://w3id.org/effo/ruleApplicationPremiseAssessment",
+      "type": "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "label": "records rule application premise assessment",
+      "comment": "Links the review to an assessment of a registered premise for the same model. The premise record can report adoption, rejection or an undecided disposition without itself asserting adoption in a model application."
     },
     {
       "iri": "https://w3id.org/effo/transferBridgePremise",

@@ -149,7 +149,7 @@ def test_two_models_disagree_without_theorem_or_observation_inference():
 
 
 def test_missing_mandatory_rule_assessment_rejected():
-    assert not conforms(modified((F.standardApplication, E.consumerApplicationAssessment, F.assumeMatching)))
+    assert not conforms(modified((F.standardApplication, E.ruleApplicationPremiseAssessment, F.assumeMatching)))
 
 
 def test_new_rule_premise_without_assessment_rejected():
@@ -170,7 +170,7 @@ def test_conflicting_evaluations_block_satisfied_label():
         (F.conflicting, E.assessedProposition, F.regularDemand),
         (F.conflicting, E.assessmentSource, F.source),
         (F.conflicting, E.assumptionDisposition, Literal('rejected', datatype=XSD.string)),
-        (F.standardApplication, E.consumerApplicationAssessment, F.conflicting),
+        (F.standardApplication, E.ruleApplicationPremiseAssessment, F.conflicting),
     ])
     assert not conforms(data)
 
@@ -191,8 +191,8 @@ def test_missing_rule_required_premises_rejected():
 
 
 def test_inconsistent_rule_conclusion_rejected():
-    data = modified((F.standardApplication, E.consumerApplicationClaim, F.slutskyIdentity),
-                    add=[(F.standardApplication, E.consumerApplicationClaim, F.uncompensatedClaim)])
+    data = modified((F.standardApplication, E.ruleApplicationCandidateConclusion, F.slutskyIdentity),
+                    add=[(F.standardApplication, E.ruleApplicationCandidateConclusion, F.uncompensatedClaim)])
     assert not conforms(data)
 
 
@@ -227,8 +227,8 @@ def test_cross_model_slutsky_relation_rejected():
 
 
 def test_wrong_epistemic_context_rejected():
-    data = modified((F.standardApplication, E.consumerApplicationEpistemicContext, F.standardContext),
-                    add=[(F.standardApplication, E.consumerApplicationEpistemicContext, F.relaxedContext)])
+    data = modified((F.standardApplication, E.ruleApplicationAssessmentContext, F.standardContext),
+                    add=[(F.standardApplication, E.ruleApplicationAssessmentContext, F.relaxedContext)])
     assert not conforms(data)
 
 
@@ -299,7 +299,7 @@ def test_consumer_term_registry_matches_declared_vocabulary():
     g = graph(ONTOLOGY)
     terms = set().union(*(set(g.subjects(RDF.type,k)) for k in
                         [OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty]))
-    assert registry['term_count'] == len(registry['terms']) == len(terms) == 38
+    assert registry['term_count'] == len(registry['terms']) == len(terms) == 34
     assert {URIRef(row['iri']) for row in registry['terms']} == terms
     for row in registry['terms']:
         term=URIRef(row['iri'])

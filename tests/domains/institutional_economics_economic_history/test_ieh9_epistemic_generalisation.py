@@ -42,7 +42,6 @@ PROPERTIES={'institutionalKnowledgeGraphAlignmentAssessmentCandidate': ('Institu
                              'InstitutionalCrossContextTransferAssessment'),
  'institutionalGeneralisationComparisonContext': ('InstitutionalGeneralisationComparison', 'Context'),
  'institutionalGeneralisationComparisonEvidence': ('InstitutionalGeneralisationComparison', 'EvidenceItem'),
- 'institutionalGeneralisationComparisonReview': ('InstitutionalGeneralisationComparison', 'EpistemicEvaluationContext'),
  'institutionalNovelEvidenceIntegrationAssessmentDefeater': ('InstitutionalNovelEvidenceIntegrationAssessment', 'DefeaterAssessment'),
  'institutionalNovelEvidenceIntegrationAssessmentDependence': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceDependenceRecord'),
  'institutionalNovelEvidenceIntegrationAssessmentNewItem': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceItem'),

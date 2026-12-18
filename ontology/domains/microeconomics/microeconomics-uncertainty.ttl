@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty/0.1.0-alpha.4> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty/0.1.0-alpha.5> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-production> ;
  rdfs:label "EFFO Phase 3.4 choice under uncertainty"@en ;
  rdfs:comment "Model-indexed beliefs, acts, states, uncertainty, risk and conditional decision rules. Subjective belief, objective chance, epistemic justification, theorem applicability and observed outcomes are separate."@en .
@@ -240,17 +240,7 @@ e:uncertaintyRuleSource a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRu
 e:uncertaintyRuleFormula a owl:ObjectProperty ; rdfs:domain e:UncertaintyTheoryRule ; rdfs:range e:MathematicalNotation ;
  rdfs:label "uncertaintyRuleFormula"@en ; rdfs:comment "Written mathematical relation, not a machine-checked proof."@en .
 
-e:uncertaintyApplicationModel a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:ModelSpecification ;
- rdfs:label "uncertaintyApplicationModel"@en ; rdfs:comment "Model for this rule application."@en .
 
-e:uncertaintyApplicationRule a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:UncertaintyTheoryRule ;
+e:uncertaintyApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:UncertaintyTheoryRule ;
  rdfs:label "uncertaintyApplicationRule"@en ; rdfs:comment "Registered conditional rule being assessed."@en .
-
-e:uncertaintyApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:AssumptionAssessment ;
- rdfs:label "uncertaintyApplicationAssessment"@en ; rdfs:comment "Assessment of one explicitly registered premise."@en .
-
-e:uncertaintyApplicationClaim a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:Proposition ;
- rdfs:label "uncertaintyApplicationClaim"@en ; rdfs:comment "Conclusion proposition of the registered rule."@en .
-
-e:uncertaintyApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:UncertaintyRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
- rdfs:label "uncertaintyApplicationEpistemicContext"@en ; rdfs:comment "Context for evaluating premises and the claim."@en .

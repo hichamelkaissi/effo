@@ -28,7 +28,7 @@ def fallback_validate(g):
  E.GuardianInferenceChallenge: [('guardianChallengeWarrant',1,1)],
  E.GuardianRelianceRecord: [('guardianReliantAgent',1,1),('guardianReliedProposition',1,1),('guardianRelianceDescription',1,1)],
  E.GuardianEpistemicDisposition: [('guardianDispositionProposition',1,1),('guardianDispositionContext',1,1),('guardianDispositionStatus',1,1)],
- E.GuardianBeliefRevision: [('guardianRevisionEarlier',1,1),('guardianRevisionLater',1,1),('guardianRevisionEvidence',1,None),('guardianRevisionExplanation',1,1)],
+ E.GuardianBeliefRevision: [('guardianRevisionEarlier',1,1),('guardianRevisionLater',1,1),('revisionNewEvidence',1,None),('guardianRevisionExplanation',1,1)],
  }
  for klass,fields in paths.items():
   for node in g.subjects(RDF.type,klass):
@@ -113,7 +113,7 @@ def test_adversarial_shacl(scenario):
  elif scenario=='revision_same_status':g.set((X.revisedDisposition,E.guardianDispositionStatus,Literal('supported',datatype=XSD.string)))
  elif scenario=='revision_diff_proposition':g.set((X.revisedDisposition,E.guardianDispositionProposition,X.ratingStatement))
  elif scenario=='revision_diff_context':g.set((X.revisedDisposition,E.guardianDispositionContext,X.otherContext));g.add((X.otherContext,RDF.type,E.EpistemicEvaluationContext))
- elif scenario=='no_revision_evidence':g.remove((X.revision,E.guardianRevisionEvidence,None))
+ elif scenario=='no_revision_evidence':g.remove((X.revision,E.revisionNewEvidence,None))
  elif scenario=='no_provenance':g.remove((X.ratingAssertion,E.hasProvenance,None))
  elif scenario=='no_assertion_content':g.remove((X.ratingAssertion,E.assertsContent,None))
  elif scenario=='supported_no_evidence':g.set((X.resilienceWarrant,E.guardianWarrantDisposition,Literal('supported',datatype=XSD.string)));g.remove((X.resilienceWarrant,E.guardianWarrantEvidence,None))

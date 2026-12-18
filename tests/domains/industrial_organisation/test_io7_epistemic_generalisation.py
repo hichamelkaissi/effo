@@ -19,7 +19,7 @@ PROPERTIES=('industrialOrganisationInquiryAssessment','industrialHypothesisAsses
  'industrialHypothesisAssessmentEvidence','industrialHypothesisAssessmentContext','industrialHypothesisAssessmentSource','industrialHypothesisAssessmentDefeater',
  'industrialHypothesisAssessmentAlternative','industrialOrganisationInquiryReferencedEvidence','industrialEvidenceDisagreementAssessment',
  'industrialEvidenceDisagreementEvidence','industrialEvidenceDisagreementClaim','industrialTransferAssessmentAccount',
- 'industrialTransferAssessmentCandidateClaim','industrialTransferAssessmentDefeater','industrialDefeaterAccountDefeatsClaim',
+ 'industrialTransferAssessmentCandidateClaim','industrialTransferAssessmentDefeater',
  'industrialDefeaterAccountEvidence','industrialNovelCaseMappingInquiry','industrialNovelCaseMappingTargetAccount','industrialNovelCaseMappingClaim',
  'industrialEpistemicRevisionPrevious','industrialEpistemicRevisionUpdated','industrialEpistemicRevisionSource',
  'industrialInferenceCandidateAssessment','industrialInferenceCandidateContent')
@@ -156,7 +156,7 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
  g.add((n.transfer,E.transferSourceContext,n.consumerPaymentNetwork))
  g.add((n.transfer,E.transferTargetContext,n.energyCreditNetwork))
  g.add((n.transfer,E.industrialTransferAssessmentDefeater,n.defeater))
- g.add((n.defeater,E.industrialDefeaterAccountDefeatsClaim,n.unchangedDemandAssumption))
+ g.add((n.defeater,E.candidateDefeaterTargetProposition,n.unchangedDemandAssumption))
  g.add((n.newMechanism,E.industrialNovelCaseMappingInquiry,n.marketInquiry))
  g.add((n.newMechanism,E.industrialNovelCaseMappingTargetAccount,n.platformSubsidyHypothesis))
  g.add((n.revision,E.industrialEpistemicRevisionPrevious,n.inferenceA))

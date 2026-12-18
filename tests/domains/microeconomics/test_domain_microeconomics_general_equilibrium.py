@@ -69,8 +69,8 @@ def test_distinct_candidate_and_truth():
  (F.economy,E.exchangeEconomySpecificationModel),(F.economy,E.exchangeEconomySpecificationParticipants),
  (F.economy,E.exchangeEconomySpecificationCommoditySpace),(F.candidate,E.walrasianEquilibriumCandidatePrices),
  (F.candidate,E.walrasianEquilibriumCandidateEconomy),(F.candidate,E.walrasianEquilibriumCandidateAllocation),
- (F.rule,E.generalEquilibriumRuleSource),(F.application,E.generalEquilibriumRuleApplicationEpistemicContext),
- (F.application,E.generalEquilibriumRuleApplicationAssessment),(F.condition,E.equilibriumConditionAssessmentSource),
+ (F.rule,E.generalEquilibriumRuleSource),(F.application,E.ruleApplicationAssessmentContext),
+ (F.application,E.ruleApplicationPremiseAssessment),(F.condition,E.equilibriumConditionAssessmentSource),
  (F.efficiency,E.paretoEfficiencyAssessmentCriterion)])
 def test_required_field(node,predicate):
  g=graph(FIXTURE);g.remove((node,predicate,None));assert not conforms(g)
@@ -84,10 +84,10 @@ def test_cross_model_rejection(node,predicate):
  g=graph(FIXTURE);g.remove((node,predicate,None));g.add((node,predicate,F.countermodel));assert not conforms(g)
 
 def test_missing_rule_premise():
- g=graph(FIXTURE);g.remove((F.application,E.generalEquilibriumRuleApplicationAssessment,F.adoptConvexity));assert not conforms(g)
+ g=graph(FIXTURE);g.remove((F.application,E.ruleApplicationPremiseAssessment,F.adoptConvexity));assert not conforms(g)
 
 def test_wrong_rule_conclusion():
- g=graph(FIXTURE);g.remove((F.application,E.generalEquilibriumRuleApplicationClaim,F.existenceClaim));g.add((F.application,E.generalEquilibriumRuleApplicationClaim,F.allocationClaim));assert not conforms(g)
+ g=graph(FIXTURE);g.remove((F.application,E.ruleApplicationCandidateConclusion,F.existenceClaim));g.add((F.application,E.ruleApplicationCandidateConclusion,F.allocationClaim));assert not conforms(g)
 
 def test_unrelated_registered_assessment():
  g=graph(FIXTURE)
@@ -95,7 +95,7 @@ def test_unrelated_registered_assessment():
  g.add((F.otherAssessment,E.modelAssumptionAssessment,F.model))
  g.add((F.otherAssessment,E.assessedProposition,F.otherClaim))
  g.add((F.otherAssessment,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)))
- g.add((F.application,E.generalEquilibriumRuleApplicationAssessment,F.otherAssessment))
+ g.add((F.application,E.ruleApplicationPremiseAssessment,F.otherAssessment))
  assert not conforms(g)
 
 def test_rejected_assumption_not_satisfied():
@@ -111,8 +111,8 @@ def test_violation_requires_rejection():
 
 def test_unresolved_for_missing_premise():
  g=graph(FIXTURE)
- g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.rejectConvexity))
- g.add((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.counterAdoptContinuity))
+ g.remove((F.counterapplication,E.ruleApplicationPremiseAssessment,F.rejectConvexity))
+ g.add((F.counterapplication,E.ruleApplicationPremiseAssessment,F.counterAdoptContinuity))
  g.remove((F.counterapplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
  g.add((F.counterapplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
  assert conforms(g)

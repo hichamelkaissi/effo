@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/epistemic-game-theory> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/game-theory> ;
  rdfs:label "EFFO Phase 3.8 epistemic game theory"@en ;
  rdfs:comment "Finite model-relative epistemic operators, nested beliefs, common knowledge hypotheses and common prior claims; no automatic knowledge or veridicality."@en .
@@ -101,13 +101,9 @@ e:epistemicConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:Episte
 
 e:epistemicConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "epistemicConditionalRuleSource"@en ; rdfs:comment "Versioned theoretical source."@en .
 
-e:epistemicConditionalApplicationModel a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "epistemicConditionalApplicationModel"@en ; rdfs:comment "Model for theorem applicability."@en .
 
-e:epistemicConditionalApplicationRule a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicConditionalRule ; rdfs:label "epistemicConditionalApplicationRule"@en ; rdfs:comment "Epistemic rule being assessed."@en .
-
-e:epistemicConditionalApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "epistemicConditionalApplicationAssessment"@en ; rdfs:comment "Explicit disposition of one registered premise."@en .
-
-e:epistemicConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "epistemicConditionalApplicationContext"@en ; rdfs:comment "Context of application."@en .
+e:epistemicConditionalApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicConditionalRule ; rdfs:label "epistemicConditionalApplicationRule"@en ; rdfs:comment "Epistemic rule being assessed."@en .
 
 e:nestedEpistemicAttributionNestingDepth a owl:DatatypeProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range xsd:positiveInteger ; rdfs:label "nestedEpistemicAttributionNestingDepth"@en ; rdfs:comment "Finite operator nesting depth, not evidence of common knowledge."@en .
 

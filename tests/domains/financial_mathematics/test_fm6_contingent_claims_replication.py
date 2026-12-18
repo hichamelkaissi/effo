@@ -38,7 +38,7 @@ def test_cumulative_registry_tracks_phase_ownership(graphs,registry):
   classes.update(local_c);props.update(local_p)
  assert classes.issubset(set(registry['new_classes']))
  assert props.issubset(set(registry['new_object_properties']))
- assert len(classes)==98 and len(props)==357+len(list(graphs[-1].subjects(RDF.type,OWL.ObjectProperty)))
+ assert len(classes)==98 and len(props)==351+len(list(graphs[-1].subjects(RDF.type,OWL.ObjectProperty)))
 
 def test_declaration_integrity(graph):
  for c in graph.subjects(RDF.type,OWL.Class):
@@ -100,7 +100,7 @@ def test_competing_explanations_and_multiple_valuations():
 
 def test_regulation_is_version_and_context_scoped():
  x=Namespace('https://example.org/fm6/reg/')
- g=Graph();g.add((x.review,E.financialDerivativeRegulatoryReviewSource,x.emir_refit_2024));g.add((x.review,E.financialDerivativeRegulatoryReviewContext,x.eu_reporter))
+ g=Graph();g.add((x.review,E.financialDerivativeRegulatoryReviewSource,x.emir_refit_2024));g.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.eu_reporter))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in g
 
 def test_cross_domain_transfer_needs_bridge_and_evidence():

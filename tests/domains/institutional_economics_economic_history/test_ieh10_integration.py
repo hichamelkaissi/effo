@@ -74,7 +74,7 @@ def test_domain_signature_is_additive_with_no_punning_or_collision(domain_graphs
                 declarations[term].append((iri,kind))
     assert all(len(owners)==1 for owners in declarations.values()), {str(k):v for k,v in declarations.items() if len(v)!=1}
     assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==72
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==423
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==422
     assert not any(v[0][1]==OWL.DatatypeProperty for v in declarations.values())
 
 

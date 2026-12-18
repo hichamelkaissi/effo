@@ -16,7 +16,7 @@ def test_only_reviewed_reference_is_translated():
     assert canonical_iri(ROOT, NS + 'iefFlowOrigin') == URIRef(NS + 'describedFlowOrigin')
     assert canonical_iri(ROOT, NS + 'unknownFuturePredicate') == URIRef(NS + 'unknownFuturePredicate')
     v = NS + 'ontology/context/0.1.0-alpha.12'
-    assert str(migrated_version(ROOT, v)).endswith('/0.1.0-alpha.14')
+    assert migrated_version(ROOT, v) == URIRef(NS + 'ontology/context/0.1.0-alpha.15')
     assert migrated_version(ROOT, v + '-unreviewed') == URIRef(v + '-unreviewed')
 
 

@@ -129,7 +129,7 @@ def altered(case):
       'fragility-unapproved-status':(S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityStatus,Literal('real-bank-fragility')),
       'candidate-missing-source':(S.zero,E.financialNetworkStrategicCandidateSource,None),
       'assumption-missing-source':(S.assumption_2,E.financialNetworkStrategicAssumptionSource,None),
-      'review-missing-method':(S.review,E.financialNetworkStrategicComputationReviewMethod,None),
+      'review-missing-method':(S.review,E.numericalReviewMethodDescription,None),
       'param-missing-source':(S.param_a,E.financialNetworkStrategicBankParametersSource,None),
     }
     if case in changes:

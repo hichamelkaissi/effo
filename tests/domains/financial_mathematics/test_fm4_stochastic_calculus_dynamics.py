@@ -36,7 +36,7 @@ def test_all_four_vocabularies_match_cumulative_registry(graphs,reg):
   assert cs.isdisjoint(classes) and ps.isdisjoint(props)
   cs |= classes;ps |= props
  assert cs.issubset(reg['new_classes']) and ps.issubset(reg['new_object_properties'])
- assert len(cs)==64 and len(ps)==258
+ assert len(cs)==64 and len(ps)==254
 
 def test_local_vocabulary_and_annotations(g,graphs):
  cc={t for gg in graphs.values() for t in gg.subjects(RDF.type,OWL.Class)}
@@ -125,7 +125,7 @@ def test_regulatory_assessment_not_applicability_or_compliance(g):
  x=Namespace('https://example.org/fm4/regulation/')
  data=Graph();data.add((x.review,RDF.type,E.FinancialDynamicRegulatoryAssessment))
  data.add((x.review,E.financialDynamicRegulatoryAssessmentSource,x.sr26_2_2026))
- data.add((x.review,E.financialDynamicRegulatoryAssessmentContext,x.supervisory_scope))
+ data.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.supervisory_scope))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in data
 
 def test_advisory_shacl_only():

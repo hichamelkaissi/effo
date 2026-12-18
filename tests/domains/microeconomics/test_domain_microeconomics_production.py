@@ -103,7 +103,7 @@ def test_all_registered_terms_are_documented():
  (F.duality,E.productionDualityClaim),
  (F.rule,E.productionRuleSource),
  (F.validApplication,E.productionApplicationRule),
- (F.validApplication,E.productionApplicationEpistemicContext),
+ (F.validApplication,E.ruleApplicationAssessmentContext),
 ])
 def test_missing_required_fields_rejected(subject,predicate):
     data = graph(FIXTURE)
@@ -146,7 +146,7 @@ def test_mismatched_model_rejected(subject,predicate):
     assert not conforms(data)
 
 def test_premise_omission_rejected():
-    data = changed(remove=[(F.validApplication,E.productionApplicationAssessment,F.adoptDiff)])
+    data = changed(remove=[(F.validApplication,E.ruleApplicationPremiseAssessment,F.adoptDiff)])
     assert not conforms(data)
 
 def test_premise_rejection_cannot_be_satisfied():
@@ -163,14 +163,14 @@ def test_wrong_epistemic_model_rejected():
     assert not conforms(data)
 
 def test_unrelated_assumption_rejected():
-    data = changed(add=[(F.validApplication,E.productionApplicationAssessment,F.unrelated),
+    data = changed(add=[(F.validApplication,E.ruleApplicationPremiseAssessment,F.unrelated),
         (F.unrelated,RDF.type,E.AssumptionAssessment),(F.unrelated,E.modelAssumptionAssessment,F.standard),
         (F.unrelated,E.assessedProposition,F.someOtherClaim),(F.unrelated,E.assumptionDisposition,Literal('adopted',datatype=XSD.string))])
     assert not conforms(data)
 
 def test_wrong_conditional_conclusion_rejected():
-    data = changed(remove=[(F.validApplication,E.productionApplicationClaim,F.conditionalFactorClaim)],
-                   add=[(F.validApplication,E.productionApplicationClaim,F.profitClaim)])
+    data = changed(remove=[(F.validApplication,E.ruleApplicationCandidateConclusion,F.conditionalFactorClaim)],
+                   add=[(F.validApplication,E.ruleApplicationCandidateConclusion,F.profitClaim)])
     assert not conforms(data)
 
 def test_violation_requires_rejection():
@@ -185,7 +185,7 @@ def test_unresolved_requires_a_missing_or_undecided_premise():
 
 def test_unresolved_allowed_without_rejected_premises():
     data = graph(FIXTURE)
-    data.remove((F.nonconvexApplication,E.productionApplicationAssessment,F.rejectDiff))
+    data.remove((F.nonconvexApplication,E.ruleApplicationPremiseAssessment,F.rejectDiff))
     data.remove((F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
     data.add((F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
     assert conforms(data)

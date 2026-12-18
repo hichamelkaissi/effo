@@ -70,7 +70,7 @@ def test_registry_matches_new_vocabulary(g,register):
     for kind,key in [(OWL.Class,'classes'),(OWL.ObjectProperty,'object_properties'),(OWL.DatatypeProperty,'datatype_properties')]:
         actual=sorted(str(x)[len(str(E)):] for x in g.subjects(RDF.type,kind) if str(x).startswith(str(E)))
         assert actual==p[key]
-    assert len(p['classes'])==15 and len(p['object_properties'])==73 and not p['datatype_properties']
+    assert len(p['classes'])==15 and len(p['object_properties'])==70 and not p['datatype_properties']
     assert register['ontology_iris']['AFI10']==str(ONT)
 
 @pytest.mark.parametrize('leaf,ancestor',[
@@ -163,6 +163,19 @@ def test_rival_interpretations_and_contested_transfer(data):
     assert (EX.review,E.actuarialKGQualificationAssessmentDefeater,EX.reviewDefeater) in data
     assert (EX.transfer,RDF.type,E.ActuarialGeneralisationArgument) in data
     assert not list(data.triples((EX.transfer,OWL.sameAs,None)))
+
+
+def test_portability_reuses_directional_context_links(g):
+    extension = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+    schema = g + extension
+    assert ancestors(schema, E.ActuarialAssumptionPortabilityAssessment) >= {
+        E.ContextTransferAssessment,
+        E.EvidenceAssessment,
+    }
+    for predicate in (E.transferSourceContext, E.transferTargetContext):
+        assert (predicate, RDFS.domain, E.ContextTransferAssessment) in schema
+        assert (predicate, RDFS.range, E.Context) in schema
+    assert (E.actuarialAssumptionPortabilityAssessmentAssumption, RDFS.range, E.ActuarialAssumptionSet) in schema
 
 
 def test_factuality_and_regulatory_guards(g,data):

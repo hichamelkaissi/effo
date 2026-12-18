@@ -76,10 +76,10 @@ e:GlobalGameConditionalRulePhase38eShape a sh:NodeShape ; sh:targetClass e:Globa
  sh:property [ sh:path e:globalGameConditionalRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
 e:GlobalGameConditionalApplicationPhase38eShape a sh:NodeShape ; sh:targetClass e:GlobalGameConditionalApplication ;
- sh:property [ sh:path e:globalGameConditionalApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
- sh:property [ sh:path e:globalGameConditionalApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:globalGameConditionalApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GlobalGameConditionalRule ] ;
- sh:property [ sh:path e:globalGameConditionalApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
  sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
 e:StrategicComplementarityAssessmentggComplementarityStatusPhase38eEnum a sh:NodeShape ; sh:targetClass e:StrategicComplementarityAssessment ; sh:property [ sh:path e:strategicComplementarityAssessmentStatus ; sh:in ("checked-in-model"^^xsd:string "rejected"^^xsd:string "unresolved"^^xsd:string) ] .
@@ -118,19 +118,19 @@ e:GlobalGamesModelAlignment12 a sh:NodeShape ; sh:targetClass e:GlobalGameEquili
 
 e:GlobalGamesModelAlignment13 a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "Cross-model reference at globalGameSelectionAssessmentCandidate." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentModel ?model ; e:globalGameSelectionAssessmentCandidate ?target . FILTER NOT EXISTS { ?target e:globalGameEquilibriumCandidateModel ?model } }""" ] .
 
-e:GlobalGamesModelAlignment14 a sh:NodeShape ; sh:targetClass e:GlobalGameConditionalApplication ; sh:sparql [ sh:message "Cross-model reference at globalGameConditionalApplicationContext." ; sh:select """SELECT $this WHERE { $this e:globalGameConditionalApplicationModel ?model ; e:globalGameConditionalApplicationContext ?target . FILTER NOT EXISTS { ?target e:evaluationModel ?model } }""" ] .
+e:GlobalGamesModelAlignment14 a sh:NodeShape ; sh:targetClass e:GlobalGameConditionalApplication ; sh:sparql [ sh:message "Cross-model reference at ruleApplicationAssessmentContext." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?model ; e:ruleApplicationAssessmentContext ?target . FILTER NOT EXISTS { ?target e:evaluationModel ?model } }""" ] .
 
 e:GlobalGamesThresholdHolderAlignment a sh:NodeShape ; sh:targetClass e:ThresholdStrategyCandidate ; sh:sparql [ sh:message "Threshold strategy holder must be the private-signal recipient." ; sh:select """SELECT $this WHERE { $this e:thresholdStrategyCandidateParticipant ?p ; e:thresholdStrategyCandidateSignal ?sig . FILTER NOT EXISTS { ?sig e:privateSignalProcessParticipant ?p } }""" ] .
 
 e:GlobalGamesSelectionSameGame a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "Selection assessment candidate and game must be identified in the same model." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentCandidate ?cand ; e:globalGameSelectionAssessmentModel ?m . FILTER NOT EXISTS { ?cand e:globalGameEquilibriumCandidateModel ?m ; e:globalGameEquilibriumCandidateGame ?g . ?g e:globalGameSpecificationModel ?m } }""" ] .
 
 e:GlobalGamesConditionalEvaluation a sh:NodeShape ; sh:targetClass e:GlobalGameConditionalApplication ;
- sh:sparql [ sh:message "Assumption assessments must concern a registered premise of the rule in the model." ; sh:select """SELECT $this WHERE { $this e:globalGameConditionalApplicationModel ?m ; e:globalGameConditionalApplicationRule ?r ; e:globalGameConditionalApplicationAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:globalGameConditionalRulePremise ?p } }""" ] ;
- sh:sparql [ sh:message "Assumptions-satisfied requires an adopted assessment of every registered premise, and no rejected assessments." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationModel ?m ; e:globalGameConditionalApplicationRule ?r . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:globalGameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:globalGameConditionalApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:globalGameConditionalApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] .
+ sh:sparql [ sh:message "Assumption assessments must concern a registered premise of the rule in the model." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:globalGameConditionalApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:globalGameConditionalRulePremise ?p } }""" ] ;
+ sh:sparql [ sh:message "Assumptions-satisfied requires an adopted assessment of every registered premise, and no rejected assessments." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentModel ?m ; e:globalGameConditionalApplicationRule ?r . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:globalGameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] .
 
-e:GlobalGamesSelectionRequiresRule a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "A checked selection claim requires an explicit satisfied-premise conditional rule application in the same model." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentModel ?m ; e:globalGameSelectionAssessmentStatus ?s ; e:globalGameSelectionAssessmentClaim ?claim . FILTER(STR(?s) = "checked-in-model") FILTER NOT EXISTS { $this e:globalGameSelectionAssessmentApplication ?app . ?app a e:GlobalGameConditionalApplication ; e:globalGameConditionalApplicationModel ?m ; e:globalGameConditionalApplicationRule ?rule ; e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string . ?rule e:globalGameConditionalRuleConclusion ?claim } }""" ] .
+e:GlobalGamesSelectionRequiresRule a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "A checked selection claim requires an explicit satisfied-premise conditional rule application in the same model." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentModel ?m ; e:globalGameSelectionAssessmentStatus ?s ; e:globalGameSelectionAssessmentClaim ?claim . FILTER(STR(?s) = "checked-in-model") FILTER NOT EXISTS { $this e:globalGameSelectionAssessmentApplication ?app . ?app a e:GlobalGameConditionalApplication ; e:ruleApplicationAssessmentModel ?m ; e:globalGameConditionalApplicationRule ?rule ; e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string . ?rule e:globalGameConditionalRuleConclusion ?claim } }""" ] .
 
-e:GlobalGamesSelectionApplicationModelAlignment a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "Selection application must belong to the same model." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentModel ?m ; e:globalGameSelectionAssessmentApplication ?a . FILTER NOT EXISTS { ?a e:globalGameConditionalApplicationModel ?m } }""" ] .
+e:GlobalGamesSelectionApplicationModelAlignment a sh:NodeShape ; sh:targetClass e:GlobalGameSelectionAssessment ; sh:sparql [ sh:message "Selection application must belong to the same model." ; sh:select """SELECT $this WHERE { $this e:globalGameSelectionAssessmentModel ?m ; e:globalGameSelectionAssessmentApplication ?a . FILTER NOT EXISTS { ?a e:ruleApplicationAssessmentModel ?m } }""" ] .
 
 # Phase 3.9: coherent premise-status classification, independent of theorem truth.
 e:Phase39GGConditionalStatus a sh:NodeShape ;
@@ -139,30 +139,30 @@ e:Phase39GGConditionalStatus a sh:NodeShape ;
   sh:select """SELECT $this WHERE { $this e:globalGameConditionalApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:globalGameConditionalRulePremise ?premise } }""" ] ;
  sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
   sh:select """SELECT $this WHERE {
-   $this e:globalGameConditionalApplicationRule ?rule ; e:globalGameConditionalApplicationModel ?m ; e:globalGameConditionalApplicationAssessment ?a, ?b .
+   $this e:globalGameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
    ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
    ?rule e:globalGameConditionalRulePremise ?p . FILTER(?d1 != ?d2)
   }""" ] ;
  sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:globalGameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'assumptions-violated')
-   FILTER NOT EXISTS { ?rule e:globalGameConditionalRulePremise ?p . $this e:globalGameConditionalApplicationAssessment ?a .
+   FILTER NOT EXISTS { ?rule e:globalGameConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
      ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:globalGameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
    FILTER NOT EXISTS { ?rule e:globalGameConditionalRulePremise ?p .
-     FILTER NOT EXISTS { $this e:globalGameConditionalApplicationAssessment ?a .
+     FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a .
        ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:globalGameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:globalGameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
-   ?rule e:globalGameConditionalRulePremise ?p . $this e:globalGameConditionalApplicationAssessment ?a .
+   ?rule e:globalGameConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
   }""" ] .

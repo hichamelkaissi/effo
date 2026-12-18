@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-consumer> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-consumer/0.1.0-alpha.2> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-consumer/0.1.0-alpha.3> ;
   owl:imports <https://w3id.org/effo/ontology/domains/effo-integrated-epistemic> ;
   rdfs:label "EFFO Phase 3.2c consumer theory and conditional model applications"@en ;
   rdfs:comment "Model-indexed consumer optimisation and demand duality. Conditional statements are assertions ABOUT a model and its assessed premises, not unqualified truths or proved theorems. Contains the epistemology research profile transitively."@en .
@@ -89,16 +89,9 @@ e:consumerRuleSource a owl:ObjectProperty ; rdfs:domain e:ConsumerTheoryRule ; r
   rdfs:label "consumer rule source"@en ; rdfs:comment "Bibliographic source or reference version supporting the rule's formulation."@en .
 e:consumerRuleFormula a owl:ObjectProperty ; rdfs:domain e:ConsumerTheoryRule ; rdfs:range e:MathematicalNotation ;
   rdfs:label "consumer rule formula"@en ; rdfs:comment "Non-proving mathematical notation; derivative expressions require a future supported operator profile."@en .
-e:consumerApplicationModel a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:ModelSpecification ;
-  rdfs:label "consumer application model"@en ; rdfs:comment "Model against which rule premises are explicitly assessed."@en .
-e:consumerApplicationRule a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:ConsumerTheoryRule ;
+e:consumerApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:ConsumerTheoryRule ;
   rdfs:label "consumer application rule"@en ; rdfs:comment "Conditional rule being evaluated; not a proof step."@en .
-e:consumerApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:AssumptionAssessment ;
-  rdfs:label "consumer application assessment"@en ; rdfs:comment "Evidence of premise disposition in precisely this model; conflicting dispositions block satisfied status."@en .
-e:consumerApplicationClaim a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:Proposition ;
-  rdfs:label "consumer application claim"@en ; rdfs:comment "Conclusion that is conditionally attributed to this rule, without promoting it to truth."@en .
-e:consumerApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
-  rdfs:label "consumer application epistemic context"@en ; rdfs:comment "Records evaluation standards separately from the mathematical model."@en .
 
 
 # Theoretical constructs cannot be silently conflated with observed actions.

@@ -13,6 +13,8 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL, SH, XSD
 
+from scripts.ontology_consolidation_v1 import historical_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 I = Namespace('urn:effo:guardian-identification:phase8:')
 C = Namespace('urn:effo:guardian-consequences:phase7:')
@@ -231,7 +233,7 @@ def test_phase8_registry_fingerprints_historical_predecessors_and_release_gate()
                 'automatic_truth_promotion', 'release_ready'):
         assert contract[key] is False
     for path, digest in contract['sha256'].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest, path
 
 
 def real_shacl(graph):

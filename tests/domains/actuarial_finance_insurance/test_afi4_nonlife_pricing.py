@@ -92,7 +92,8 @@ def test_afi4_regulatory_applicability_distinct_from_compliance():
     rights = Graph().parse(ROOT / 'ontology/core/rights-obligations.ttl')
     assert (E.regulatoryAssessmentContext,RDFS.range,E.Context) in rights
     assert (E.regulatoryAssessmentClaim,RDFS.range,E.Proposition) in rights
-    assert (E.pricingRegulatoryApplicabilityAssessmentSource,RDFS.range,E.SourceVersion) in g
+    assert (E.regulatoryAssessmentSourceVersion,RDFS.domain,E.RegulatoryApplicabilityAssessment) in rights
+    assert (E.regulatoryAssessmentSourceVersion,RDFS.range,E.SourceVersion) in rights
     assert not list(g.triples((None,OWL.propertyChainAxiom,None)))
 
 def test_afi4_advisory_shacl_nonmandatory():

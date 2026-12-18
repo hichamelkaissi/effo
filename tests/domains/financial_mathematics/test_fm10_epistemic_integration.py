@@ -5,6 +5,7 @@ They do NOT constitute complete OWL DL consistency, SHACL execution or independe
 verification of the underlying mathematics.
 """
 from scripts.ontology_consolidation_v1 import migrated_version
+from scripts.testing_rdfs import bounded_positive_closure
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.collection import Collection
@@ -82,7 +83,7 @@ def test_exact_cumulative_register_with_no_duplicated_term_declarations(graphs,r
  assert found_c==set(reg['new_classes'])
  assert found_p==set(reg['new_object_properties'])
  assert len(found_c)==165
- assert len(found_p)==796
+ assert len(found_p)==780
 
 
 def test_term_metadata_and_information_only_typing(g):
@@ -175,7 +176,7 @@ def test_unfamiliar_financial_mechanism_not_forced_into_brownian_model():
 def test_portability_is_evidence_scoped_and_nonautomatic():
  x=Namespace('https://example.org/fm10/portability/');d=Graph()
  d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewAssumption,x.smooth_sample_paths))
- d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewTarget,x.jump_market))
+ d.add((x.review,E.transferTargetContext,x.jump_market))
  d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewEvidence,x.negative_findings))
  assert (x.smooth_sample_paths,RDF.type,E.UniversallyTrueAssumption) not in d
 
@@ -201,20 +202,40 @@ def test_simulation_not_empirical_confirmation_and_sources_not_independent():
 def test_epistemic_qualification_not_relabelled_as_knowledge():
  x=Namespace('https://example.org/fm10/epistemology/');d=Graph()
  d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewClaim,x.model_prediction))
- d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewEvaluationContext,x.epistemic_standard))
+ d.add((x.review,E.epistemicContext,x.epistemic_standard))
  d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewCounterassessment,x.failed_validation))
  assert (x.model_prediction,RDF.type,E.Knowledge) not in d
  assert (x.model_prediction,RDF.type,E.RealisedOutcomeRecord) not in d
 
 
-def test_regulatory_assessment_is_versioned_and_not_compliance():
- x=Namespace('https://example.org/fm10/regulation/');d=Graph()
- d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewSource,x.sr26_2_april_2026))
- d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewJurisdiction,x.us_bank_context))
- d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod,x.april_2026_onwards))
- d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewInstitution,x.supervised_bank))
- assert (x.supervised_bank,RDF.type,E.RegulatoryCompliance) not in d
- assert (x.review,RDF.type,E.LegalObligation) not in d
+def test_regulatory_assessment_is_versioned_and_not_compliance(graphs):
+    x = Namespace('https://example.org/fm10/regulation/')
+    data = Graph()
+    data.add((x.review, RDF.type, E.FinancialMathematicalRegulatoryApplicabilityReview))
+    data.add((x.review, E.regulatoryAssessmentSourceVersion, x.sr26_2_april_2026))
+    data.add((x.review, E.regulatoryAssessmentRule, x.rule))
+    data.add((x.review, E.regulatoryRuleApplicabilityAssessmentLegalText, x.rule_text))
+    data.add((x.review, E.regulatoryAssessmentContext, x.rule_scope))
+    data.add((x.review, E.regulatoryRuleApplicabilityAssessmentJurisdiction, x.legal_jurisdiction))
+    data.add((x.review, E.regulatoryRuleApplicabilityAssessmentValidity, x.rule_validity))
+    data.add((x.review, E.regulatoryAssessmentClaim, x.scoped_applicability))
+    data.add((x.review, E.financialMathematicalRegulatoryApplicabilityReviewJurisdiction, x.supervisory_perimeter))
+    data.add((x.review, E.financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod, x.source_effective_period))
+    data.add((x.review, E.financialMathematicalRegulatoryApplicabilityReviewProposition, x.candidate_interpretation))
+    data.add((x.review, E.financialMathematicalRegulatoryApplicabilityReviewInstitution, x.supervised_bank))
+    data.add((x.governance_review, E.financialMathematicalRegulatoryAssessmentContext, x.governance_scope))
+
+    rights = Graph().parse(ROOT / 'ontology/core/rights-obligations.ttl')
+    closure = bounded_positive_closure(rights + graphs['FM1'] + graphs['FM10'], data, subproperties=True)
+    assert (x.governance_review, RDF.type, E.FinancialMathematicalRegulatoryAssessment) in closure
+    assert (x.governance_review, RDF.type, E.RegulatoryApplicabilityAssessment) not in closure
+    assert (x.sr26_2_april_2026, RDF.type, E.SourceVersion) in closure
+    assert (x.sr26_2_april_2026, RDF.type, E.LegalRuleText) not in closure
+    assert (x.supervisory_perimeter, RDF.type, E.Jurisdiction) not in closure
+    assert (x.source_effective_period, RDF.type, E.TemporalContext) not in closure
+    assert set(closure.objects(x.review, E.regulatoryAssessmentClaim)) == {x.scoped_applicability}
+    assert (x.supervised_bank, RDF.type, E.RegulatoryCompliance) not in closure
+    assert (x.review, RDF.type, E.LegalObligation) not in closure
 
 
 def test_shapes_are_advisory_and_never_violation():

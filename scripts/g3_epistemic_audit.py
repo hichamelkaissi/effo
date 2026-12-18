@@ -140,7 +140,7 @@ def audit(g: Graph) -> dict:
                 problems.append(f'{r}: revision changes inquiry context')
             if _one(g, earlier, E.guardianDispositionStatus) == _one(g, later, E.guardianDispositionStatus):
                 problems.append(f'{r}: revision does not change recorded disposition status')
-        if not list(g.objects(r, E.guardianRevisionEvidence)) and not list(g.objects(r, E.guardianRevisionExplanation)):
+        if not list(g.objects(r, E.revisionNewEvidence)) and not list(g.objects(r, E.guardianRevisionExplanation)):
             problems.append(f'{r}: revision has no evidence or explanation')
     # The same assessment status can recur in a fresh record. Only a cycle
     # in record identity is invalid; competing branches remain permissible.

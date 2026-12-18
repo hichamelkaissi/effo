@@ -1,11 +1,11 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/core/economic-financial-core> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics/0.1.0-alpha.2> ;
+  owl:imports <https://w3id.org/effo/ontology/core/economic-financial-core>,
+              <https://w3id.org/effo/ontology/epistemic-evaluation> ;
   rdfs:comment "Phase 3.2a profile; model-specific descriptions, not universally valid economic postulates."@en .
 
 e:MicroeconomicModelSpecification a owl:Class ; rdfs:subClassOf e:ModelSpecification ; rdfs:label "MicroeconomicModelSpecification"@en ; rdfs:comment "A model-local microeconomic formulation; does not imply universal rationality or market clearing."@en .
@@ -13,7 +13,6 @@ e:ConsumptionSetDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
 e:BudgetFeasibilityDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "BudgetFeasibilityDescription"@en ; rdfs:comment "Model-local accessible alternatives under stated budget or other constraints; no universal linear budget assumed."@en .
 e:ConsumerChoiceProblem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ConsumerChoiceProblem"@en ; rdfs:comment "Specifies a decision situation, a model and the consumption and feasibility descriptions used."@en .
 e:DemandCorrespondenceDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DemandCorrespondenceDescription"@en ; rdfs:comment "Model-indexed correspondence of optimal or otherwise selected alternatives; not observed purchases and not assumed single-valued."@en .
-e:AssumptionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssumptionAssessment"@en ; rdfs:comment "Assessment of applicability of a proposition to one exact model specification; no truth assertion about real agents."@en .
 e:MicroeconomicPrediction a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MicroeconomicPrediction"@en ; rdfs:comment "Proposition claimed by a model, distinguished from observed choice and theorem validity."@en .
 e:ProductionTechnologyDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ProductionTechnologyDescription"@en ; rdfs:comment "Model-local technological possibility description, distinct from realised production."@en .
 e:CostFunctionDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CostFunctionDescription"@en ; rdfs:comment "Model-indexed cost mapping with explicitly stated technology and price context."@en .
@@ -25,10 +24,6 @@ e:microSituation a owl:ObjectProperty ; rdfs:domain e:ConsumerChoiceProblem ; rd
 e:consumptionPossibilities a owl:ObjectProperty ; rdfs:domain e:ConsumerChoiceProblem ; rdfs:range e:ConsumptionSetDescription ; rdfs:label "consumptionPossibilities"@en .
 e:budgetFeasibility a owl:ObjectProperty ; rdfs:domain e:ConsumerChoiceProblem ; rdfs:range e:BudgetFeasibilityDescription ; rdfs:label "budgetFeasibility"@en .
 e:microPreferences a owl:ObjectProperty ; rdfs:domain e:ConsumerChoiceProblem ; rdfs:range e:PreferenceRelationRecord ; rdfs:label "microPreferences"@en .
-e:modelAssumptionAssessment a owl:ObjectProperty ; rdfs:domain e:AssumptionAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "modelAssumptionAssessment"@en .
-e:assessedProposition a owl:ObjectProperty ; rdfs:domain e:AssumptionAssessment ; rdfs:range e:Proposition ; rdfs:label "assessedProposition"@en .
-e:assessmentSource a owl:ObjectProperty ; rdfs:domain e:AssumptionAssessment ; rdfs:range e:SourceVersion ; rdfs:label "assessmentSource"@en .
-e:modelAssumptionRecord a owl:ObjectProperty ; rdfs:domain e:AssumptionAssessment ; rdfs:range e:ScientificRoleAssignment ; rdfs:label "modelAssumptionRecord"@en .
 e:demandProblem a owl:ObjectProperty ; rdfs:domain e:DemandCorrespondenceDescription ; rdfs:range e:ConsumerChoiceProblem ; rdfs:label "demandProblem"@en .
 e:demandModel a owl:ObjectProperty ; rdfs:domain e:DemandCorrespondenceDescription ; rdfs:range e:ModelSpecification ; rdfs:label "demandModel"@en .
 e:demandClaim a owl:ObjectProperty ; rdfs:domain e:DemandCorrespondenceDescription ; rdfs:range e:Proposition ; rdfs:label "demandClaim"@en .
@@ -44,7 +39,6 @@ e:equilibriumCondition a owl:ObjectProperty ; rdfs:domain e:MarketEquilibriumDes
 e:resultModel a owl:ObjectProperty ; rdfs:domain e:MicroeconomicResult ; rdfs:range e:ModelSpecification ; rdfs:label "resultModel"@en .
 e:resultClaim a owl:ObjectProperty ; rdfs:domain e:MicroeconomicResult ; rdfs:range e:Proposition ; rdfs:label "resultClaim"@en .
 e:resultSource a owl:ObjectProperty ; rdfs:domain e:MicroeconomicResult ; rdfs:range e:SourceVersion ; rdfs:label "resultSource"@en .
-e:assumptionDisposition a owl:DatatypeProperty ; rdfs:domain e:AssumptionAssessment ; rdfs:range xsd:string ; rdfs:comment "One of adopted, rejected, undecided. Validation uses SHACL sh:in; no OWL truth entailment."@en .
 e:DemandCorrespondenceDescription owl:disjointWith e:ObservedChoiceRecord .
 e:MicroeconomicPrediction owl:disjointWith e:ObservedChoiceRecord .
 e:ProductionTechnologyDescription owl:disjointWith e:CostFunctionDescription .

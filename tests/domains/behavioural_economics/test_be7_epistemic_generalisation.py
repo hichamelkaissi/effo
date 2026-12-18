@@ -10,8 +10,8 @@ ROOT=Path(__file__).resolve().parents[3]
 FOLDER=ROOT/"ontology/domains/behavioural-economics"
 FILE=FOLDER/"behavioural-economics-epistemic-generalisation.ttl"
 PREV=["behavioural-economics-foundations.ttl","behavioural-economics-choice.ttl","behavioural-economics-cognition-beliefs.ttl","behavioural-economics-time-learning.ttl","behavioural-economics-social-strategic.ttl","behavioural-economics-finance-policy.ttl"]
-CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","BehaviouralEvidenceConflict":"EvidenceDisagreementRecord","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","BehaviouralDefeaterRecord":"InformationContent","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
-PROPERTIES={"caseObservation":"ObservedChoiceRecord","caseQuestion":"Proposition","caseCandidateAccount":"BehaviouralExplanationRecord","caseScope":"Context","caseSource":"SourceVersion","assessedCandidate":"BehaviouralExplanationRecord","assessmentCase":"BehaviouralInquiryCase","assessmentPremise":"Proposition","assessmentEvidenceItem":"EvidenceItem","assessmentFinding":"Proposition","conflictFirstFinding":"Proposition","conflictSecondFinding":"Proposition","conflictContext":"Context","transferSourceContext":"Context","transferTargetContext":"Context","transferCandidate":"BehaviouralExplanationRecord","transferBridgePremise":"Proposition","transferEvaluationClaim":"Proposition","novelMappedCase":"BehaviouralInquiryCase","novelCandidateConcept":"Entity","novelMappingClaim":"Proposition","defeaterTargetsClaim":"Proposition","defeaterEvidence":"EvidenceItem","revisionEarlierAssessment":"EvidenceAssessment","revisionLaterAssessment":"EvidenceAssessment","revisionNewEvidence":"EvidenceItem","generalisationCase":"BehaviouralInquiryCase","generalisationTransfer":"ContextTransferAssessment","caseCandidateEvidence":"EvidenceItem"}
+CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","BehaviouralEvidenceConflict":"EvidenceDisagreementRecord","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","BehaviouralDefeaterRecord":"CandidateDefeaterRecord","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
+PROPERTIES={"caseObservation":"ObservedChoiceRecord","caseQuestion":"Proposition","caseCandidateAccount":"BehaviouralExplanationRecord","caseScope":"Context","caseSource":"SourceVersion","assessedCandidate":"BehaviouralExplanationRecord","assessmentCase":"BehaviouralInquiryCase","assessmentPremise":"Proposition","assessmentEvidenceItem":"EvidenceItem","assessmentFinding":"Proposition","conflictFirstFinding":"Proposition","conflictSecondFinding":"Proposition","conflictContext":"Context","transferSourceContext":"Context","transferTargetContext":"Context","transferCandidate":"BehaviouralExplanationRecord","transferBridgePremise":"Proposition","transferEvaluationClaim":"Proposition","novelMappedCase":"BehaviouralInquiryCase","novelCandidateConcept":"Entity","novelMappingClaim":"Proposition","candidateDefeaterTargetProposition":"Proposition","defeaterEvidence":"EvidenceItem","revisionEarlierAssessment":"EvidenceAssessment","revisionLaterAssessment":"EvidenceAssessment","revisionNewEvidence":"EvidenceItem","generalisationCase":"BehaviouralInquiryCase","generalisationTransfer":"ContextTransferAssessment","caseCandidateEvidence":"EvidenceItem"}
 
 @pytest.fixture(scope="module")
 def g():
@@ -49,7 +49,7 @@ def test_version_iri(g):
 
 def test_exact_counts(g):
     assert len(set(g.subjects(RDF.type,OWL.Class)))==5
-    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==23
+    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==19
     assert len(set(g.subjects(RDF.type,OWL.DatatypeProperty)))==0
 
 @pytest.mark.parametrize("name,parent",CLASSES.items())
@@ -123,8 +123,8 @@ def test_conflicting_evidence_is_not_logical_negation():
 
 def test_defeater_is_not_falsity():
     G=Graph();d=E["be7_defeater_c"];claim=E["be7_claim_c"]
-    G.add((d,E.defeaterTargetsClaim,claim))
-    assert (d,E.defeaterTargetsClaim,claim) in G
+    G.add((d,E.candidateDefeaterTargetProposition,claim))
+    assert (d,E.candidateDefeaterTargetProposition,claim) in G
     assert not list(G.triples((claim,OWL.complementOf,None)))
 
 def test_revision_retains_both_assessments():

@@ -12,6 +12,7 @@ from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import OWL, RDF, SH, XSD
 
 from scripts.check_guardian_integration_phase10 import check, checked_file, MANIFEST, ROOT
+from scripts.ontology_consolidation_v1 import historical_bytes
 
 Z = Namespace('urn:effo:guardian-integration:phase10:')
 X = Namespace('urn:effo:guardian-review-phase5-fixture:')
@@ -214,7 +215,7 @@ def test_manifest_includes_all_frozen_phase_inputs():
     for record in config['phases'].values():
         for key in ('shapes', 'fixture'):
             path = record[key]
-            assert config['sha256'][path] == sha256((ROOT / path).read_bytes()).hexdigest()
+            assert config['sha256'][path] == sha256(historical_bytes(ROOT, path)).hexdigest()
     assert config['release_ready'] is False
     assert config['source_authority_grants_truth'] is False
     assert config['causal_effect_certified'] is False
