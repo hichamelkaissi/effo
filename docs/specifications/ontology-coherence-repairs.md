@@ -347,3 +347,21 @@ exactly the authorised migration rather than silently change a frozen digest.
 ## Versioned source consolidation (PR #15)
 
 The active ontology now retires `ief5AssessmentContext` in favour of `ief4AssessmentContext` and `afi3ExperienceContext` in favour of `afiExperienceContext`. Two entailed direct subclass axioms in the uncertainty module are removed, preserving their entailments through intermediate superclasses. Distinct relations retain their IRIs and domain/range semantics; ambiguous labels and duplicate definitions are clarified rather than deleted. All 36 edited ontology modules have new version IRIs, and exact pre-consolidation files are archived under `docs/validation/archive/ontology-consolidation-v1/`. Historical byte locks are checked against those exact bytes only when the live file matches its explicit migration pin. The active ontology must independently satisfy the duplicate-label, duplicate-definition, named-hierarchy and retirement regression gates. Matching signatures alone do not justify merging semantically distinct predicates. Historical A2 evaluation artefacts are retained; the live projection uses the canonical context predicate.
+
+### Canonical IEF relation reuse (consolidation step 2)
+
+Six specialised relations that carry only a named subproperty axiom and annotations
+are retired in favour of imported, already declared relations:
+`iefProductionComparisonItem` -> `iefComparisonItem`;
+`ief3SnapshotReferenceInstant` -> `iefPositionReferenceTime`;
+`ief4AssessmentAssumption` and `ief5AssessmentPremise` -> `iefMechanismPremise`;
+`ief4AssessmentModel` -> `iefModel`;
+`ief5AssessmentResult` -> `iefMechanismConclusion`.
+The subject's class and actual model/assessment context continue to supply the
+specialisation. Premise versus conclusion, reference versus counterpart area,
+and flow origin versus destination remain distinct. This is an explicit
+vocabulary migration, not a claim that the old unrestricted OWL property
+extensions were logically equivalent. Old releases remain reproducible from
+their exact pinned bytes. Affected fixtures and the snapshot time review path
+use the canonical predicates; obsolete declaration-count assertions are replaced
+with exact registry agreement or actual canonical-vocabulary competency checks.

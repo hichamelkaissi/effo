@@ -1,0 +1,42 @@
+# Hypothetical authored examples, never empirical reports.
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:ief3:example:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+h:statement a e:ExternalAccountStatementDescription ; e:ief3StatementComponent h:component .
+h:component a e:ExternalAccountComponentDescription ; e:ief3ComponentBalance h:net .
+h:net a e:ExternalBalanceDescription .
+h:opening a e:ExternalPositionSnapshotDescription ; e:ief3SnapshotReferenceInstant h:t0 .
+h:closing a e:ExternalPositionSnapshotDescription ; e:ief3SnapshotReferenceInstant h:t1 .
+h:val a e:ExternalValuationChangeDescription ; e:ief3ChangeFromPosition h:opening ; e:ief3ChangeToPosition h:closing .
+
+# Arithmetic only under the explicitly identified additive signed convention.
+h:reconciliation a e:ExternalStockFlowReconciliationDescription ;
+ e:ief3ReconciliationOpening h:opening ; e:ief3ReconciliationClosing h:closing ;
+ e:ief3ReconciliationScope h:areaA ; e:ief3ReconciliationPeriod h:period ;
+ e:ief3ReconciliationFramework h:framework ; e:ief3ReconciliationSource h:source ;
+ e:ief3ReconciliationContext h:hypothetical ;
+ e:ief3EquationConvention "signed_opening_plus_transactions_plus_valuation_plus_other_equals_closing_v1" ;
+ e:ief3UnitIdentifier "illustrative units" ;
+ e:ief3OpeningAmount "100"^^xsd:decimal ; e:ief3ClosingAmount "95"^^xsd:decimal ;
+ e:ief3TransactionAmount "-20"^^xsd:decimal ; e:ief3ValuationAmount "15"^^xsd:decimal ;
+ e:ief3OtherChangeAmount "0"^^xsd:decimal .
+h:discrepancy a e:ExternalStockFlowReconciliationDescription ;
+ e:ief3ReconciliationOpening h:opening ; e:ief3ReconciliationClosing h:closing ;
+ e:ief3ReconciliationScope h:areaA ; e:ief3ReconciliationPeriod h:period ;
+ e:ief3ReconciliationFramework h:framework ; e:ief3ReconciliationSource h:source ;
+ e:ief3ReconciliationContext h:hypothetical ;
+ e:ief3EquationConvention "signed_opening_plus_transactions_plus_valuation_plus_other_equals_closing_v1" ;
+ e:ief3UnitIdentifier "illustrative units" ;
+ e:ief3OpeningAmount "100"^^xsd:decimal ; e:ief3ClosingAmount "95"^^xsd:decimal ;
+ e:ief3TransactionAmount "-20"^^xsd:decimal ; e:ief3ValuationAmount "0"^^xsd:decimal ;
+ e:ief3OtherChangeAmount "0"^^xsd:decimal .
+h:incomplete a e:ExternalStockFlowReconciliationDescription ;
+ e:ief3ReconciliationOpening h:opening ; e:ief3ReconciliationClosing h:closing ;
+ e:ief3ReconciliationScope h:areaB ; e:ief3ReconciliationPeriod h:period ;
+ e:ief3ReconciliationFramework h:framework ; e:ief3ReconciliationSource h:source ;
+ e:ief3ReconciliationContext h:hypothetical ;
+ e:ief3EquationConvention "signed_opening_plus_transactions_plus_valuation_plus_other_equals_closing_v1" ;
+ e:ief3UnitIdentifier "illustrative units" ;
+ e:ief3OpeningAmount "100"^^xsd:decimal ; e:ief3ClosingAmount "95"^^xsd:decimal ;
+ e:ief3TransactionAmount "-20"^^xsd:decimal ; e:ief3ValuationAmount "15"^^xsd:decimal .

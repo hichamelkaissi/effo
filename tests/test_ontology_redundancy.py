@@ -62,10 +62,11 @@ def test_live_consolidation_removes_audited_redundancy():
     g = Graph()
     for path in sorted((ROOT / "ontology").rglob("*.ttl")):
         g.parse(path, format="turtle")
-    for retired, canonical in (
-        (E.ief5AssessmentContext, E.ief4AssessmentContext),
-        (E.afi3ExperienceContext, E.afiExperienceContext),
-    ):
+    import json
+    from rdflib import URIRef
+    migration = json.loads((ROOT / 'registry/governance/ontology-consolidation-v1.json').read_text())
+    for row in migration['retired_properties']:
+        retired, canonical = URIRef(row['iri']), URIRef(row['replacement'])
         assert not list(g.triples((retired, None, None)))
         assert not list(g.triples((None, retired, None)))
         assert not list(g.triples((None, None, retired)))
