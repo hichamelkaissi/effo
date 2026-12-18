@@ -35,8 +35,9 @@ def test_migrated_references_are_live_and_legacy_identifiers_are_absent():
             for triple in graph:
                 assert not set(triple).intersection(legacy), (path, triple)
             if folder == "ontology": union += graph
+    from scripts.ontology_consolidation_v1 import canonical_iri
     for row in spec["rows"]:
-        assert (URIRef(row["replacement"]), RDF.type, OWL[row["kind"]]) in union
+        assert (canonical_iri(ROOT, row["replacement"]), RDF.type, OWL[row["kind"]]) in union
 
 
 def test_non_turtle_fixtures_use_canonical_vocabulary():

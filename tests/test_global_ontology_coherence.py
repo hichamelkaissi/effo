@@ -40,8 +40,7 @@ def test_no_accidental_redeclarations_across_all_ontology_modules():
     assert result["class_datatype_conflicts"] == []
     assert result["unresolved_imports"] == []
     assert result["closure_declaration_review"] == []
-    assert {item["iri"] for item in result["historical_closure_exceptions"]} == {
-        str(E[name]) for name in ("EvidenceItem", "ModelSpecification", "SourceVersion")}
+    assert result["historical_closure_exceptions"] == []
 
 
 def test_duplicate_declaration_checker_rejects_same_iri_twice(tmp_path):
@@ -219,6 +218,7 @@ def test_a1_repaired_modules_import_canonical_dependencies():
 
 def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_path):
     from shutil import copyfile
+    from scripts.ontology_consolidation_v1 import historical_bytes
     paths = (
         "ontology/extensions/epistemology/epistemic-evaluation.ttl",
         "ontology/profiles/effo-epistemic-evaluation-context.ttl",
@@ -230,7 +230,10 @@ def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_p
     for path in paths:
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(ROOT / path, target)
+        if path == paths[0]:
+            target.write_bytes(historical_bytes(ROOT, path))
+        else:
+            copyfile(ROOT / path, target)
     assert len(audit(tmp_path)["historical_closure_exceptions"]) == 3
     profile = tmp_path / paths[1]
     original = profile.read_text(encoding="utf-8")

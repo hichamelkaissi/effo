@@ -34,7 +34,7 @@ def test_ontology_identity(g):
 
 def test_versions(g):
     ontology=URIRef(BASE+"behavioural-economics-finance-policy")
-    assert (ontology, OWL.versionIRI, URIRef(BASE+"behavioural-economics-finance-policy/0.1.0-alpha.1")) in g
+    assert (ontology, OWL.versionIRI, URIRef(BASE+"behavioural-economics-finance-policy/0.1.0-alpha.2")) in g
 
 @pytest.mark.parametrize("iri", [
     "behavioural-economics-social-strategic", "asset-pricing-payoffs", "corporate-finance-allocation", "banking-intermediation", "financial-institutions-regulation/institutional-functions"
@@ -55,8 +55,8 @@ def test_fir_dependency_resolves_to_local_ontology(g):
 
 
 def test_declared_counts(g):
-    assert len(set(g.subjects(RDF.type,OWL.Class)))==12
-    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==41
+    assert len(set(g.subjects(RDF.type,OWL.Class)))==11
+    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==38
     assert len(set(g.subjects(RDF.type,OWL.DatatypeProperty)))==0
 
 @pytest.mark.parametrize("name,parent", [
@@ -70,7 +70,6 @@ def test_declared_counts(g):
     ("BehaviouralInterventionSpecification","InformationContent"),
     ("InterventionEvaluationRecord","InformationContent"),
     ("ConsumerOutcomeAssessment","InformationContent"),
-    ("RegulatoryApplicabilityAssessment","InformationContent"),
     ("FinancialBehaviourModelComparison","BehaviouralModelComparison"),
 ])
 def test_parent(g,name,parent):
@@ -93,6 +92,8 @@ def test_parent(g,name,parent):
     ("financeComparisonAccount","FinancialBehaviourModelComparison","BehaviouralExplanationRecord"),
 ])
 def test_property_signature(g,name,domain,target):
+    if name == "regulatoryAssessmentRule":
+        g = Graph().parse(ROOT / "ontology/core/rights-obligations.ttl", format="turtle")
     assert (E[name], RDF.type,OWL.ObjectProperty) in g
     assert (E[name],RDFS.domain,E[domain]) in g
     assert (E[name],RDFS.range,E[target]) in g
@@ -111,6 +112,8 @@ def test_source_qualification(g):
 
 @pytest.mark.parametrize("predicate", ["financialDecisionClaim","marketAccountClaim","interventionObjective","interventionEvaluationClaim","consumerOutcomeClaim","regulatoryAssessmentClaim"])
 def test_claims_remain_propositions(g,predicate):
+    if predicate == "regulatoryAssessmentClaim":
+        g = Graph().parse(ROOT / "ontology/core/rights-obligations.ttl", format="turtle")
     assert (E[predicate],RDFS.range,E.Proposition) in g
 
 @pytest.mark.parametrize("not_inferred", ["RegulatoryViolation","ProvenMarketInefficiency","ConfirmedBehaviouralBias","InterventionSuccess","WelfareImprovement"])

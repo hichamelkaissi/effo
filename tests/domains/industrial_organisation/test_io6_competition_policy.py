@@ -22,7 +22,7 @@ def full_graph():
 CLASSES = ('CompetitionPolicyInquiry','MergerTransactionSpecification','MergerEffectsAssessment',
  'CompetitionTheoryOfHarm','MergerEfficiencyAccount','CompetitionRemedySpecification',
  'RemedyEffectivenessAssessment','CompetitionRegulatoryAssessment',
- 'CompetitionPolicyCounterfactual','RegulatoryRuleApplicabilityAssessment')
+ 'CompetitionPolicyCounterfactual')
 PROPS = ('competitionPolicyInquiryModel','competitionPolicyInquiryMarket','competitionPolicyInquiryEvidence','competitionPolicyInquiryTheory','competitionPolicyInquiryClaim',
  'mergerTransactionSpecificationParty','mergerTransactionSpecificationContext','mergerTransactionSpecificationClaim','mergerEffectsAssessmentAssessmentTransaction',
  'mergerEffectsAssessmentAssessmentMarket','mergerEffectsAssessmentAssessmentModel','mergerEffectsAssessmentAssessmentTheory',
@@ -31,8 +31,7 @@ PROPS = ('competitionPolicyInquiryModel','competitionPolicyInquiryMarket','compe
  'competitionRemedySpecificationTransaction','competitionRemedySpecificationClaim','competitionRemedySpecificationEvaluation','remedyEffectivenessAssessmentEvaluationClaim',
  'remedyEffectivenessAssessmentEvaluationEvidence','competitionRegulatoryAssessmentInquiry','competitionRegulatoryAssessmentRuleAssessment',
  'competitionRegulatoryAssessmentConclusion','competitionRegulatoryAssessmentEvidence','competitionPolicyCounterfactualModel',
- 'competitionPolicyCounterfactualClaim','competitionPolicyCounterfactualMarket','regulatoryRuleApplicabilityAssessmentLegalText',
- 'regulatoryRuleApplicabilityAssessmentJurisdiction','regulatoryRuleApplicabilityAssessmentValidity','regulatoryRuleApplicabilityAssessmentClaim')
+ 'competitionPolicyCounterfactualClaim','competitionPolicyCounterfactualMarket')
 
 @pytest.mark.parametrize('name',CLASSES)
 def test_class_registered_and_documented(graph,name):
@@ -87,11 +86,12 @@ def test_upstream_terms_are_reused(full_graph):
 
 
 def test_rule_scope_time_and_jurisdiction_are_separable(graph):
+    core=Graph().parse(BASE / "ontology/core/rights-obligations.ttl", format="turtle")
     for prop,ran in [('regulatoryRuleApplicabilityAssessmentLegalText','LegalRuleText'),
                      ('regulatoryRuleApplicabilityAssessmentJurisdiction','Jurisdiction'),
                      ('regulatoryRuleApplicabilityAssessmentValidity','TemporalContext')]:
-        assert (E[prop],RDFS.range,E[ran]) in graph
-    assert (E.competitionRegulatoryAssessmentRuleAssessment,RDFS.range,E.RegulatoryRuleApplicabilityAssessment) in graph
+        assert (E[prop],RDFS.range,E[ran]) in core
+    assert (E.competitionRegulatoryAssessmentRuleAssessment,RDFS.range,E.RegulatoryApplicabilityAssessment) in graph
 
 
 def test_unfamiliar_merger_can_support_competing_theories_and_remedies(full_graph):
@@ -122,11 +122,11 @@ def test_competing_eu_uk_legal_versions_can_coexist():
     g=Graph(); x=Namespace('https://example.org/io6-versions/')
     for rule,jur,time in ((x.UKRule,x.UK,x.September2026),(x.EURule,x.EU,x.January2027)):
         assessment=URIRef(str(rule)+'-assessment')
-        g.add((assessment,RDF.type,E.RegulatoryRuleApplicabilityAssessment))
+        g.add((assessment,RDF.type,E.RegulatoryApplicabilityAssessment))
         g.add((assessment,E.regulatoryRuleApplicabilityAssessmentLegalText,rule))
         g.add((assessment,E.regulatoryRuleApplicabilityAssessmentJurisdiction,jur))
         g.add((assessment,E.regulatoryRuleApplicabilityAssessmentValidity,time))
-    assert len(list(g.subjects(RDF.type,E.RegulatoryRuleApplicabilityAssessment)))==2
+    assert len(list(g.subjects(RDF.type,E.RegulatoryApplicabilityAssessment)))==2
     assert len(set(g.objects(None,E.regulatoryRuleApplicabilityAssessmentJurisdiction)))==2
     assert not list(g.triples((None,E.competitionRegulatoryAssessmentConclusion,None)))
 

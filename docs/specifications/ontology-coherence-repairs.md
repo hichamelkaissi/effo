@@ -413,3 +413,29 @@ The canonical names do not introduce broader OWL domains or unearned epistemic
 commitments. Ordinary semantic words, eponyms and established terminology are
 not development codes. Historical releases and mapping evidence are retained.
 This is a naming migration, not exhaustive conceptual redundancy adjudication.
+
+### Canonical class consolidation and standalone epistemic closure
+
+The behavioural and competition-policy declarations of regulatory applicability
+assessment describe the same kind of information content. The existing canonical
+`RegulatoryApplicabilityAssessment` and its six distinct relations are owned by
+the rights-and-obligations core, already in both specialist import closures.
+The duplicate `RegulatoryRuleApplicabilityAssessment` and its duplicate claim
+predicate are retired. Legal text, institutional rule, general context,
+jurisdiction and validity are not conflated, and the attributed claim is not a
+legal verdict, legal occurrence or finding of compliance. Exact RDF axiom
+isomorphism after the two identifier substitutions verifies preservation of the
+remaining logical axioms across the three modules.
+
+All eleven previously unlabelled active classes now carry meaningful labels.
+The epistemic-evaluation module directly imports its context dependency and
+no longer needs the historical standalone-closure exception for EvidenceItem,
+ModelSpecification or SourceVersion. Old exact module bytes are retained for
+historical evidence, including the negative controls for the prior exception.
+The live class-completeness regression requires every EFFO class to have a
+nonempty label and definition. The OWL evidence contract separately tracks the
+four statistical version identifiers already reported by the passing reasoner.
+
+Shared named signatures are candidate evidence, not equivalence. Distinct
+subjects of assessment, event versus information content and different
+conditional roles are not merged solely because their superclass matches.
