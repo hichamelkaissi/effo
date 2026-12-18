@@ -1,4 +1,5 @@
 """IO7: epistemic qualification and unseen industrial contexts, never truth promotion."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from collections import defaultdict
 import re
@@ -61,7 +62,7 @@ def test_single_import_and_version(schema):
  assert (base,RDF.type,OWL.Ontology) in schema
  assert set(schema.objects(base,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy')}
  assert PREVIOUS.exists()
- assert (base,OWL.versionIRI,URIRef(str(base)+'/0.1.0-alpha.2')) in schema
+ assert (base,OWL.versionIRI,migrated_version(ROOT, str(base)+'/0.1.0-alpha.2')) in schema
 
 def test_all_io1_to_io7_imports_form_one_chain(composite):
  expected=['foundations','market-structure','pricing-demand','dynamics',

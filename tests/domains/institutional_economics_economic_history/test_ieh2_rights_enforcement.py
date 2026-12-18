@@ -3,6 +3,7 @@
 Complete-checkout import test remains a mandatory test in the actual EFFO repo.
 It is intentionally deselected (not weakened/skipped) during ZIP-only staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -23,7 +24,7 @@ def schema(): return Graph().parse(FILE, format='turtle')
 
 def test_identity_version_and_exact_imports(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I, OWL.versionIRI, URIRef(str(I)+'/0.1.0-alpha.1')) in schema
+    assert (I, OWL.versionIRI, migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in schema
     assert set(schema.objects(I,OWL.imports))==IMPORTS
     assert len(set(schema.objects(I,OWL.imports)))==2
 

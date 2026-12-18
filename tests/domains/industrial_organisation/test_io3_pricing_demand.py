@@ -1,3 +1,4 @@
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, BNode
@@ -39,7 +40,7 @@ def test_metadata_and_import(graph):
     ontology=URIRef(BASE+'industrial-organisation-pricing-demand')
     assert (ontology,RDF.type,OWL.Ontology) in graph
     assert (ontology,OWL.imports,URIRef(BASE+'industrial-organisation-market-structure')) in graph
-    assert (ontology,OWL.versionIRI,URIRef(BASE+'industrial-organisation-pricing-demand/0.1.0-alpha.1')) in graph
+    assert (ontology,OWL.versionIRI,migrated_version(ROOT, BASE+'industrial-organisation-pricing-demand/0.1.0-alpha.1')) in graph
 
 def test_every_new_term_documented_and_nontrivial(graph):
     for kind in (OWL.Class,OWL.ObjectProperty):

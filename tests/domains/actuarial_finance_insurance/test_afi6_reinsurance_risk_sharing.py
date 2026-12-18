@@ -1,4 +1,5 @@
 """AFI6 ontology contracts: evidence-aware reinsurance reasoning and regression."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -20,7 +21,7 @@ def ancestors(g,c):
 
 def test_afi6_ontology_version_import():
  g=graph();assert (ONT,RDF.type,OWL.Ontology) in g
- assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in g
+ assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
  assert set(g.objects(ONT,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-claims-reserving')}
  assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-claims-reserving.ttl').exists()
 

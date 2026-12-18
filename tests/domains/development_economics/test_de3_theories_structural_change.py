@@ -1,4 +1,5 @@
 """DE3: ontology contract, inference, integration and unseen-development competency tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -19,7 +20,7 @@ def graph():
 
 def test_ontology_identity_version_and_import(graph):
     assert (O, RDF.type, OWL.Ontology) in graph
-    assert (O, OWL.versionIRI, URIRef(str(O) + '/0.1.0-alpha.1')) in graph
+    assert (O, OWL.versionIRI, migrated_version(ROOT, str(O) + '/0.1.0-alpha.1')) in graph
     assert (O, OWL.imports, URIRef('https://w3id.org/effo/ontology/domains/development-economics-poverty-inequality')) in graph
 
 @pytest.mark.parametrize('name,parent', sorted(EXPECTED_CLASSES.items()))

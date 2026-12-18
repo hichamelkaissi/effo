@@ -1,4 +1,5 @@
 """DE2: contract, cross-module reuse, positive RDFS inference and guarded unseen KG tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -25,7 +26,7 @@ def de1():
 
 def test_identity_version_and_direct_import(graph, de1):
     assert (ONT, RDF.type, OWL.Ontology) in graph
-    assert (ONT, OWL.versionIRI, URIRef(str(ONT) + "/0.1.0-alpha.1")) in graph
+    assert (ONT, OWL.versionIRI, migrated_version(ROOT, str(ONT) + "/0.1.0-alpha.1")) in graph
     imported = URIRef("https://w3id.org/effo/ontology/domains/development-economics-foundations")
     assert (ONT, OWL.imports, imported) in graph
     assert (imported, RDF.type, OWL.Ontology) in de1

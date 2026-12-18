@@ -11,7 +11,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, canonical_iri
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, SH
 
@@ -189,7 +189,7 @@ def validate(root: Path = ROOT) -> dict:
         default = read_graph(root, profile['default_shapes'], errors)
         opt_in = read_graph(root, profile['benchmark_shapes'], errors)
         target = E[profile['target']]
-        canonical = {E[name] for name in profile['required_only_when_opted_in']}
+        canonical = {canonical_iri(root, E[name]) for name in profile['required_only_when_opted_in']}
         leaked = min_count_paths(default, target) & canonical
         if leaked:
             errors.append(f'Benchmark-only completeness leaked into {profile["default_shapes"]}: '

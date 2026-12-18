@@ -3,6 +3,7 @@
 Synthetic fixtures demonstrate competency only. No bank, payment or legal discharge
 is established as an economic fact by successful SHACL validation.
 """
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 from hashlib import sha256
 import json
@@ -144,7 +145,7 @@ def test_ontology_has_reified_classes_without_payment_promotion():
     g = load(ONTO)
     root = E['ontology/domains/financial-network-topology']
     assert (root, OWL.versionIRI,
-            E['ontology/domains/financial-network-topology/0.1.0-alpha.2']) in g
+            E['ontology/domains/financial-network-topology/0.1.0-alpha.3']) in g
     assert set(g.objects(root, OWL.imports)) == {
         E['ontology/domains/financial-network-foundations']}
     assert len(list(g.subjects(RDF.type, OWL.Class))) == 11
@@ -261,7 +262,7 @@ def test_versioned_patch_manifest_preserves_expected_baseline():
     for path, digest in row['sha256'].items():
         if path.endswith('.md') or path == 'tests/test_domain_financial_network_settlement_phase3.py':
             continue  # Historical prose removed; retain byte checks on executable artefacts.
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest, path
 
 
 def test_real_pyshacl_accepts_synthetic_competency_fixture_and_phase2_stack():

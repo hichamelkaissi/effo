@@ -1,4 +1,5 @@
 """FM8 structural and epistemic competency tests; not proofs of optimisation theorems."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -18,7 +19,7 @@ def graphs(r):return [(k,Graph().parse(ROOT/r['phase_history'][k]['ontology_file
 def g(graphs):return graphs[-1][1]
 def test_ontology_and_version(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.2')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.2')) in g
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures')}
 def test_cumulative_registry_histories(graphs,r):
  cls=set();pr=set()

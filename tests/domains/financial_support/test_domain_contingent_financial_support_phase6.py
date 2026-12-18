@@ -5,6 +5,7 @@ facilities are represented. Real-pySHACL tests run in strict GitHub CI.
 """
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 from rdflib import Graph, Namespace, Literal
@@ -27,7 +28,7 @@ def test_minimal_reusable_ontology():
     iri = E["ontology/domains/contingent-financial-support"]
     assert set(graph.subjects(RDF.type, OWL.Ontology)) == {iri}
     assert set(graph.objects(iri, OWL.imports)) == {E["ontology/core/financial-instruments"]}
-    assert (iri, OWL.versionIRI, E["ontology/domains/contingent-financial-support/0.1.0-alpha.1"]) in graph
+    assert (iri, OWL.versionIRI, E["ontology/domains/contingent-financial-support/0.1.0-alpha.2"]) in graph
     classes = set(graph.subjects(RDF.type, OWL.Class))
     assert classes == {E.ContingentFinancialSupportSpecification,
                        E.FinancialSupportAvailabilityAssessment}
@@ -71,7 +72,7 @@ def test_source_integrity_and_policy():
     for file, digest in lock['sha256'].items():
         if file.endswith('.md') or file == 'tests/test_domain_contingent_financial_support_phase6.py':
             continue  # Historical prose removed; retain byte checks on executable artefacts.
-        assert sha256((ROOT/file).read_bytes()).hexdigest() == digest
+        assert sha256(historical_bytes(ROOT, file)).hexdigest() == digest
 
 
 def fictional_cases():

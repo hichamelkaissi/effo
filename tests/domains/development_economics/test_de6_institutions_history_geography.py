@@ -1,4 +1,5 @@
 """DE6 - institutional, governance, geographic and historical reasoning contracts."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -30,7 +31,7 @@ def declared(g,kind):
 
 def test_ontology_identity_import_version(graph,previous):
  assert (ONT,RDF.type,OWL.Ontology) in graph
- assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in graph
+ assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in graph
  assert (ONT,OWL.imports,URIRef('https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration')) in graph
  assert (URIRef('https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration'),RDF.type,OWL.Ontology) in previous[-1]
  assert list(graph.subjects(RDF.type,OWL.Ontology))==[ONT]

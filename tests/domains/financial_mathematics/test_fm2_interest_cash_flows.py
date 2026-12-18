@@ -1,5 +1,6 @@
 """Financial Mathematics FM2 competency tests and structural regression checks."""
 import json
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph,Namespace,URIRef
@@ -21,7 +22,7 @@ def reg(): return json.loads(REG.read_text())
 def test_ontology_metadata_import(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-foundations')}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in g
 
 def test_local_signature_and_registry(g,g1,reg):
  cs={str(x).removeprefix(str(E)) for x in g.subjects(RDF.type,OWL.Class)}

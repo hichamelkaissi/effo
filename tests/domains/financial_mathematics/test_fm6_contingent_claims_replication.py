@@ -1,4 +1,5 @@
 """FM6 competency tests: RDF contracts and qualified mathematical KG descriptions, not theorem proofs."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -21,7 +22,7 @@ def registry():return json.loads(REG.read_text())
 
 def test_ontology_identity_imports_and_version(graph):
  assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
  imports=set(graph.objects(I,OWL.imports))
  assert imports=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing'),URIRef('https://w3id.org/effo/ontology/domains/asset-pricing-payoffs'),URIRef('https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights')}
 

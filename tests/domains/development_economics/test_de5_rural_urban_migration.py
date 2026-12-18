@@ -1,4 +1,5 @@
 """DE5: additive structural integrity, positive RDFS entailments and epistemic KG checks."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
@@ -33,7 +34,7 @@ def declared(g, kind):
 
 def test_module_identity_version_import(graph,previous):
     assert (ONT, RDF.type, OWL.Ontology) in graph
-    assert (ONT, OWL.versionIRI, URIRef(str(ONT)+"/0.1.0-alpha.1")) in graph
+    assert (ONT, OWL.versionIRI, migrated_version(ROOT, str(ONT)+"/0.1.0-alpha.1")) in graph
     parent = URIRef("https://w3id.org/effo/ontology/domains/development-economics-human-capital-health-demography")
     assert (ONT, OWL.imports, parent) in graph
     assert (parent, RDF.type, OWL.Ontology) in previous[-1]

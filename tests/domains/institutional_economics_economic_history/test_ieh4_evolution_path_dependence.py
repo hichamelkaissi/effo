@@ -1,6 +1,7 @@
 """IEH4: historical evolution, alternative trajectories and epistemic limits.
 Full-checkout test intentionally active in EFFO; isolated ZIP-only staging deselects it.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -22,7 +23,7 @@ def schema(): return Graph().parse(FILE,format='turtle')
 
 def test_exact_ontology_identity_and_import(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in schema
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in schema
     assert set(schema.objects(I,OWL.imports))=={PRE}
 
 def test_exact_signature_and_additive_reuse(schema):

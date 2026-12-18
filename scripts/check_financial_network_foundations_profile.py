@@ -6,7 +6,7 @@ specialised-reasoning, accounting or Epistemic Guardian import closures.
 from hashlib import sha256
 import json
 from pathlib import Path
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from rdflib import Graph, OWL, RDF, RDFS, URIRef, SH
 
 from scripts.release_inventory import ontology_inventory
@@ -60,8 +60,8 @@ def check(root=ROOT):
     require(lock['consumer'] in entries and lock['module'] in entries, 'missing ontology declaration')
     require(entries[lock['module']]['path'] == CANONICAL and
             entries[lock['consumer']]['path'] == CONSUMER, 'moved ontology module')
-    require(entries[lock['module']]['version'] == lock['module']+'/'+lock['version'] and
-            entries[lock['consumer']]['version'] == lock['consumer']+'/0.1.0-alpha.1',
+    require(entries[lock['module']]['version'] == str(migrated_version(root, lock['module']+'/'+lock['version'])) and
+            entries[lock['consumer']]['version'] == str(migrated_version(root, lock['consumer']+'/0.1.0-alpha.1')),
             'ontology version identity changed')
     require(entries[lock['module']]['imports'] == lock['direct_imports']['module'] and
             entries[lock['consumer']]['imports'] == lock['direct_imports']['consumer'],

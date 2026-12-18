@@ -35,7 +35,7 @@ def test_minimal_semantics():
     g = parse(MODULE)
     assert set(g.subjects(RDF.type, OWL.Ontology)) == {IRI}
     assert set(g.objects(IRI, OWL.imports)) == {FOUNDATION}
-    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-evaluation/0.1.0-alpha.1']}
+    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-evaluation/0.1.0-alpha.2']}
     assert set(g.subjects(RDF.type, OWL.Class)) == {E.StatisticalEvaluation}
     assert set(g.subjects(RDF.type, OWL.ObjectProperty)) == set(PROPS)
     assert set(g.objects(E.StatisticalEvaluation, RDFS.subClassOf)) == {E.EvidenceAssessment, E.InformationContent}

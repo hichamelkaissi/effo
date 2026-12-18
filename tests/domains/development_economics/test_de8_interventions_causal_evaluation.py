@@ -1,4 +1,5 @@
 """DE8 regression: precise module signature, positive inference and guarded scientific evaluation."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
@@ -42,7 +43,7 @@ def closure_rdfs(g):
 
 def test_identity_version_import_chain(graph,prior_graph):
     assert (IRI,RDF.type,OWL.Ontology) in graph
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in graph
+    assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in graph
     assert (IRI,OWL.imports,UP) in graph
     assert (UP,RDF.type,OWL.Ontology) in prior_graph
     assert len(set(graph.subjects(RDF.type,OWL.Ontology)))==1

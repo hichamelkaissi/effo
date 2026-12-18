@@ -2,6 +2,7 @@
 Requires AFI1 previously unpacked at repository root. Full OWL 2 DL/HermiT CI is separate.
 """
 import json
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 import pytest
@@ -30,7 +31,7 @@ def test_metadata_import_and_af1_exists():
     g=graph(); assert AFI1.exists(), 'AFI1 must be uploaded before AFI2'
     assert (IRI,RDF.type,OWL.Ontology) in g
     assert (IRI,OWL.imports,URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations')) in g
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in g
+    assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
 
 def test_phase_registry_matches_exact_axiom_declarations():
     g=graph(); m=json.loads(REG.read_text()); a=m['phase_history']['AFI2']

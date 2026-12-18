@@ -1,4 +1,5 @@
 """DE1: source-based ontology contract with open-world and cross-domain guardrails."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -19,7 +20,7 @@ def graph():
 
 def test_identity_import_version(graph):
     assert (ONT, RDF.type, OWL.Ontology) in graph
-    assert (ONT, OWL.versionIRI, URIRef(str(ONT) + "/0.1.0-alpha.1")) in graph
+    assert (ONT, OWL.versionIRI, migrated_version(ROOT, str(ONT) + "/0.1.0-alpha.1")) in graph
     assert (ONT, OWL.imports, URIRef("https://w3id.org/effo/ontology/core/decisions")) in graph
 
 def test_source_declarations_match_contract(graph):

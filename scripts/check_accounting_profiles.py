@@ -156,7 +156,7 @@ def check_phase(phase: int, root: Path = ROOT) -> tuple[int, ...]:
         prior = set().union(*(v for iri, v in terms.items() if iri not in (new_domain, profile)))
         assert novel and novel.isdisjoint(prior), ('non-additive vocabulary', phase)
         assert len(novel) == EXPECTED_TERMS[phase]
-        graph = Graph().parse(root / modules[new_domain]['path'], format='turtle')
+        graph = historical_graph(root, modules[new_domain]['path'])
         for term in novel:
             node = URIRef(term)
             assert graph.value(node, RDFS.label) is not None, term

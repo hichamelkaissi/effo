@@ -4,6 +4,7 @@ Only synthetic ABox test nodes appear in fixtures. Not a financial knowledge gra
 """
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 from rdflib import Graph, Namespace, Literal
@@ -45,7 +46,7 @@ def partial_alternative():
 
 def test_strategic_ontology_imports_only_common_network_layer():
     g=parse(STRATEGIC)
-    assert (SR,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.2']) in g
+    assert (SR,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']) in g
     assert set(g.objects(SR,OWL.imports))=={TOPO}
     assert EN not in set(g.objects(SR,OWL.imports))
     assert (E.FinancialNetworkStrategicCandidate,OWL.disjointWith,E.FinancialNetworkENCandidate) not in g
@@ -61,7 +62,7 @@ def test_mechanical_ontology_unchanged_and_independent():
     assert set(g.objects(EN,OWL.imports))=={TOPO}
     lock=json.loads(LOCK.read_text(encoding='utf-8'))
     entry='ontology/domains/financial-networks/financial-network-clearing.ttl'
-    assert sha256(MECHANICAL.read_bytes()).hexdigest()==lock['preserved_sha256'][entry]
+    assert sha256(historical_bytes(ROOT, entry)).hexdigest()==lock['preserved_sha256'][entry]
 
 
 def test_source_archive_has_verifiable_original_version_and_manifest():
@@ -70,7 +71,7 @@ def test_source_archive_has_verifiable_original_version_and_manifest():
     assert lock['strategic_import_closure_count']==14
     assert lock['new_independent_head_count']==5
     for rel,hash_expected in lock['previous_phase5_artifacts_sha256'].items():
-        assert sha256((ROOT/rel).read_bytes()).hexdigest()==hash_expected
+        assert sha256(historical_bytes(ROOT, rel)).hexdigest()==hash_expected
     old_owl=(ROOT/'docs/validation/archive/financial-networks-phase5/strategic-repayment-0.1.0-alpha.1.ttl.txt').read_text()
     assert 'owl:imports <https://w3id.org/effo/ontology/domains/financial-network-clearing>' in old_owl
     assert '0.1.0-alpha.1' in old_owl

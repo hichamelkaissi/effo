@@ -1,6 +1,7 @@
 """IEH6: market, firm, state, mixed governance and coordination KG competency tests.
 Full EFFO checkout gate is mandatory in CI and deliberately excluded only in isolated ZIP staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -74,7 +75,7 @@ def graph():return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_and_canonical_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports))==IMPORTS
 
 def test_exact_ieh6_vocabulary_and_collision_free_addition(graph):

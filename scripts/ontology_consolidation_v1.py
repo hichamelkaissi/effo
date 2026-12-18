@@ -1,14 +1,48 @@
 """Exact, versioned migration of approved release assets; no broad hash exemption."""
 import hashlib
+from functools import lru_cache
 import json
 from pathlib import Path
-from rdflib import Graph
+from rdflib import Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "registry/governance/ontology-consolidation-v1.json"
 
 def git_blob(raw):
     return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+
+@lru_cache(maxsize=16)
+def _read_manifest(path, signature):
+    # Cache by file identity and metadata, not just by pathname. The mutation
+    # controls use temporary manifests and must never see stale results.
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return data
+
+
+def _manifest(path):
+    path = Path(path).resolve()
+    st = path.stat()
+    return _read_manifest(str(path), (st.st_dev, st.st_ino, st.st_size,
+                                     st.st_mtime_ns, st.st_ctime_ns))
+
+
+@lru_cache(maxsize=16)
+def _indexed_entries(path, signature):
+    data = _read_manifest(path, signature)
+    entries = {}
+    for row in data["entries"]:
+        if row["path"] in entries:
+            raise ValueError("Ambiguous approved migration: " + row["path"])
+        entries[row["path"]] = row
+    return entries
+
+
+def _entries(path):
+    path = Path(path).resolve()
+    st = path.stat()
+    return _indexed_entries(str(path), (st.st_dev, st.st_ino, st.st_size,
+                                       st.st_mtime_ns, st.st_ctime_ns))
+
 
 def historical_bytes(root, relative):
     """Resolve a historical lock only from the exact migrated live bytes.
@@ -21,13 +55,9 @@ def historical_bytes(root, relative):
     manifest = archive_root / REGISTRY
     if not manifest.is_file():
         return live
-    entries = json.loads(manifest.read_text(encoding="utf-8"))["entries"]
-    matches = [entry for entry in entries if entry["path"] == relative]
-    if not matches:
+    row = _entries(manifest).get(relative)
+    if row is None:
         return live
-    if len(matches) != 1:
-        raise ValueError("Ambiguous approved migration: " + relative)
-    row = matches[0]
     if git_blob(live) != row["new_git_blob"]:
         return live
     historical = (archive_root / row["historical"]).read_bytes()
@@ -50,3 +80,37 @@ def verify_migration(root=ROOT):
             if git_blob((root / path).read_bytes()) != row[key]:
                 raise ValueError("Unapproved migration bytes: " + path)
     return entries
+
+
+def canonical_iri(root, iri):
+    """Translate a historical vocabulary reference to its reviewed live IRI.
+
+    Only exact recorded identifiers are migrated; an unknown IRI is unchanged.
+    A graph is never rewritten to make an assertion pass.
+    """
+    root = Path(root).resolve()
+    manifest = root / REGISTRY
+    if not manifest.is_file():
+        manifest = ROOT / REGISTRY
+    data = _manifest(manifest)
+    mappings = {}
+    for key in ("retired_properties", "retired_classes", "renamed_properties", "renamed_datatype_properties"):
+        for row in data.get(key, []):
+            old, new = row["iri"], row["replacement"]
+            if old in mappings and mappings[old] != new:
+                raise ValueError("Conflicting canonical migration: " + old)
+            mappings[old] = new
+    return URIRef(mappings.get(str(iri), str(iri)))
+
+
+def migrated_version(root, version):
+    """Translate only an exact reviewed pre-migration version identifier."""
+    root = Path(root).resolve()
+    relative = "registry/governance/semantic-naming-v2.json"
+    manifest = root / relative
+    if not manifest.is_file():
+        manifest = ROOT / relative
+    if not manifest.is_file():
+        return URIRef(str(version))
+    versions = _manifest(manifest)["versions"]
+    return URIRef(versions.get(str(version), str(version)))

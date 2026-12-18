@@ -4,6 +4,7 @@ The sole full_repository_* gate needs the actual EFFO checkout. No network or w3
 redirect lookup is performed. The isolated archive is deliberately incomplete.
 """
 from collections import defaultdict
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -40,7 +41,7 @@ def graph(domain_graphs):
 
 def test_profile_identity_version_imports(profile):
     assert set(profile.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in profile
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in profile
     assert set(profile.objects(I,OWL.imports))==set(MODULES)
     assert len(MODULES)==9
 

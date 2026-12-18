@@ -5,6 +5,7 @@ is executed with RDFLib; all real pySHACL engine cases are mandatory in CI.
 """
 import json
 from hashlib import sha256
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 import shutil
 
@@ -299,7 +300,7 @@ def test_direct_profile_root_and_source_locks():
                  'automatic_default_inference','actual_payment_asserted','release_ready'):
         assert row[flag] is False
     for relative,digest in row['sha256'].items():
-        assert sha256((ROOT/relative).read_bytes()).hexdigest()==digest,relative
+        assert sha256(historical_bytes(ROOT, relative)).hexdigest()==digest,relative
     assert check()['closure_documents'] == 13
 
 

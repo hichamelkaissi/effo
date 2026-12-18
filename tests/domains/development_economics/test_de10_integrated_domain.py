@@ -4,6 +4,7 @@ The tests use source-controlled Turtle, not remote W3ID resolution or ZIP artefa
 One strictly enabled external-closure test needs the full EFFO repository checkout.
 """
 from collections import defaultdict
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
@@ -110,7 +111,7 @@ def test_integration_profile_identity_import_and_no_signature(graphs):
     g=graphs[PROFILE]
     assert set(g.subjects(RDF.type, OWL.Ontology))=={IRI}
     assert set(g.objects(IRI,OWL.imports))=={DE9}
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in g
+    assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
     for typ in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty,OWL.NamedIndividual):
         assert not set(g.subjects(RDF.type,typ))
     assert not list(g.triples((None, RDFS.domain, None)))
@@ -121,7 +122,7 @@ def test_each_required_module_has_exact_ontology_and_version(graphs,name,part):
     g=graphs[DIR/name]
     ontology=URIRef('https://w3id.org/effo/ontology/domains/'+part)
     assert set(g.subjects(RDF.type,OWL.Ontology))=={ontology}
-    assert (ontology, OWL.versionIRI, URIRef(str(ontology)+'/0.1.0-alpha.1')) in g
+    assert (ontology, OWL.versionIRI, migrated_version(ROOT, str(ontology)+'/0.1.0-alpha.1')) in g
     assert not list(g.subjects(RDF.type,OWL.NamedIndividual))
 
 def test_dependency_chain_and_external_imports(graphs):

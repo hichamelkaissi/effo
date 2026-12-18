@@ -6,6 +6,7 @@ actual payment execution, observed fragility, verified uniqueness or truth.
 from decimal import Decimal
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 import pytest
@@ -209,7 +210,7 @@ def test_versioned_ontology_and_no_semantic_promotion():
     g=load(ONT)
     root=E['ontology/domains/financial-network-strategic-repayment']
     assert (root,RDF.type,OWL.Ontology) in g
-    assert (root,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.2']) in g
+    assert (root,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']) in g
     assert set(g.objects(root,OWL.imports))=={E['ontology/domains/financial-network-topology']}
     assert len(set(g.subjects(RDF.type,OWL.Class)))==7
     for name in CLASSES:assert (E[name],RDF.type,OWL.Class) in g
@@ -339,7 +340,7 @@ def test_phase5_import_and_archived_phase4_governance_contract():
     assert lock['new_independent_head_count']==5
     assert lock['strategic_import_closure_count']==14
     for path,sha in lock['preserved_sha256'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==sha,path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest()==sha,path
     # Phase 6 archives the accepted Phase 5 alpha.2 live validator sources,
     # as Phase 5 already archived accepted Phase 4 versions. Never relock the past.
     phase6_archived_sources = {
@@ -357,10 +358,10 @@ def test_phase5_import_and_archived_phase4_governance_contract():
             source = ROOT / 'docs/validation/archive/contingent-financial-support-phase6/phase5-alpha2' / (path + '.txt')
         else:
             source = ROOT / path
-        assert sha256(source.read_bytes()).hexdigest()==sha,path
+        assert sha256(source.read_bytes() if source != ROOT / path else historical_bytes(ROOT, path)).hexdigest()==sha,path
     assert lock['version'] == '0.1.0-alpha.2'
     for path,expected_hash in lock['previous_phase5_artifacts_sha256'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==expected_hash,path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest()==expected_hash,path
     old=json.loads((ROOT/'docs/validation/financial-networks-clearing-phase4-lock.json').read_text())
     for path in lock['phase4_archived_sources']:
         copy=ROOT/'docs/validation/archive/financial-networks-phase4'/(path + '.txt' if path.endswith('.py') else path)

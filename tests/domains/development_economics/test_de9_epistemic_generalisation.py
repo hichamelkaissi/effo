@@ -1,4 +1,5 @@
 """DE9: schema, opt-in generalisation, epistemic non-entailment, cross-domain KG scenarios."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
@@ -42,7 +43,7 @@ def closure(g):
 
 def test_identity_version_and_imports(graph,prior):
  assert (IRI,RDF.type,OWL.Ontology) in graph
- assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in graph
+ assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in graph
  assert set(graph.objects(IRI,OWL.imports))=={UP,*[URIRef(x) for x in IMPORTS]}
  assert (UP,RDF.type,OWL.Ontology) in prior
  assert len(set(graph.subjects(RDF.type,OWL.Ontology)))==1

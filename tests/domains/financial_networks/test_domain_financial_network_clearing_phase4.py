@@ -6,6 +6,7 @@ payment is inferred. Real pySHACL is mandatory in CI; no mocks or skips.
 from decimal import Decimal
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 import pytest
@@ -138,7 +139,7 @@ PROPERTY_CASES = (
 def test_new_ontology_is_scoped_and_does_not_promote_reports_to_executed_payments():
     graph = load(MODULE)
     root = E['ontology/domains/financial-network-clearing']
-    assert (root, OWL.versionIRI, E['ontology/domains/financial-network-clearing/0.1.0-alpha.1']) in graph
+    assert (root, OWL.versionIRI, E['ontology/domains/financial-network-clearing/0.1.0-alpha.2']) in graph
     assert list(graph.objects(root, OWL.imports)) == [E['ontology/domains/financial-network-topology']]
     assert len(list(graph.subjects(RDF.type, OWL.Class))) == 6
     for name in CLASSES:
@@ -250,7 +251,7 @@ def test_release_manifest_source_bytes_and_historical_imports():
         source = (ROOT / 'docs/validation/archive/financial-networks-phase4' /
                   (path + '.txt' if path.endswith('.py') else path)
                   if path in original_phase4_sources else ROOT / path)
-        assert sha256(source.read_bytes()).hexdigest() == digest, path
+        assert sha256(source.read_bytes() if path in original_phase4_sources else historical_bytes(ROOT, path)).hexdigest() == digest, path
     assert lock['expected_total_owl_files']==60
     assert lock['clearing_closure_documents']==14
     assert lock['historical_closure_documents']==55

@@ -5,6 +5,7 @@ is mandatory in CI, never skipped or mocked. All numerical cases are theoretical
 """
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 import pytest
@@ -198,7 +199,7 @@ def test_phase1_manifest_fingerprints_and_nonendorsement_contract():
                 'source_authenticity_implies_truth', 'release_ready'):
         assert row[key] is False
     for path, digest in row['sha256'].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest, path
 
 
 def test_all_positive_theoretical_cases_satisfy_direct_sparql():

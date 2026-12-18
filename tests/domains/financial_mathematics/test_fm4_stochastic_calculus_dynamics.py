@@ -1,4 +1,5 @@
 """FM4 scoped stochastic-calculus competency tests, not proof of mathematical theorems."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -21,7 +22,7 @@ def reg():return json.loads(REG.read_text())
 
 def test_fm4_identity(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in g
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information')}
 
 def test_all_four_vocabularies_match_cumulative_registry(graphs,reg):

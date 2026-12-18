@@ -4,6 +4,7 @@ These tests execute targeted information-only OWL chains and RDF structural cont
 They do NOT constitute complete OWL DL consistency, SHACL execution or independent
 verification of the underlying mathematics.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.collection import Collection
@@ -33,7 +34,7 @@ def profile():return Graph().parse(PROFILE,format='turtle')
 
 def test_identity_imports_version_and_known_canonical_extensions(g,reg):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in g
  imports=set(g.objects(I,OWL.imports))
  assert imports=={
   URIRef(reg['phase_history']['FM9']['ontology_iri']),
@@ -44,7 +45,7 @@ def test_identity_imports_version_and_known_canonical_extensions(g,reg):
 
 def test_integrated_root_is_import_only(profile,reg):
  assert set(profile.subjects(RDF.type,OWL.Ontology))=={INDEX}
- assert (INDEX,OWL.versionIRI,URIRef(str(INDEX)+'/0.1.0-alpha.1')) in profile
+ assert (INDEX,OWL.versionIRI,migrated_version(ROOT, str(INDEX)+'/0.1.0-alpha.1')) in profile
  assert set(profile.objects(INDEX,OWL.imports))=={URIRef(reg['phase_history'][f'FM{i}']['ontology_iri']) for i in range(1,11)}
  for kind in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty,OWL.NamedIndividual):
   assert not list(profile.subjects(RDF.type,kind))

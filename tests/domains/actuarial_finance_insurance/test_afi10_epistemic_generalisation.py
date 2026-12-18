@@ -3,6 +3,7 @@
 The local reference evaluator exercises the specified 2-hop documentation chains;
 it is *not* an OWL 2 DL or HermiT reasoner and cannot certify complete consistency.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from collections import defaultdict
 import json
@@ -53,7 +54,7 @@ def info_chain_entailments(schema,data):
 
 def test_metadata_imports_and_distinct_ontology_name(g):
     assert set(g.subjects(RDF.type,OWL.Ontology))=={ONT}
-    assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in g
+    assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
     names=set(map(str,g.objects(ONT,OWL.imports)))
     assert names=={
       'https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging',

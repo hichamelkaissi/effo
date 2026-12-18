@@ -1,4 +1,5 @@
 """DE4: additive schema contract, local semantic closure and unfamiliar-KG competencies."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -31,7 +32,7 @@ def upstream():
 
 def test_identity_version_import_and_attribution(graph,upstream):
     assert (ONT,RDF.type,OWL.Ontology) in graph
-    assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in graph
+    assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in graph
     parent=URIRef('https://w3id.org/effo/ontology/domains/development-economics-theories-structural-change')
     assert (ONT,OWL.imports,parent) in graph
     assert (parent,RDF.type,OWL.Ontology) in upstream[2]

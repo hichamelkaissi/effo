@@ -1,6 +1,7 @@
 """IEH8: archival provenance, measurement revision and historical identification competencies.
 Full-repository import declaration gate stays enabled in CI; it is not a network request.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -71,7 +72,7 @@ def graph():return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports))==IMPORTS
 
 def test_ieh8_exact_signature_and_previous_modules_unchanged(graph):

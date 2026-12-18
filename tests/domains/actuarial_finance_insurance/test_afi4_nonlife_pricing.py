@@ -1,4 +1,5 @@
 """AFI4 vocabulary, structural competence, open-world and regression tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -22,7 +23,7 @@ def ancestors(g,subject):
 def test_afi4_metadata_and_import_closure_contract():
     g=graph()
     assert (IRI,RDF.type,OWL.Ontology) in g
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in g
+    assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
     assert set(g.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models')}
     assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-loss-models.ttl').exists()
 

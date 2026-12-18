@@ -1,6 +1,7 @@
 """IEH7: historical transformation, measurement comparability and unseen-mechanism competencies.
 The complete-repository import/OWL declaration gate runs in CI, not isolated ZIP staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -73,7 +74,7 @@ def graph(): return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_and_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology)) == {I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports)) == IMPORTS
 
 def test_exact_new_vocabulary_no_collision_with_earlier_ieh(graph):

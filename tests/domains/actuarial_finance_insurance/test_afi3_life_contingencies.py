@@ -1,4 +1,5 @@
 """AFI3 local RDF/OWL structural competency and epistemic boundary tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -23,7 +24,7 @@ def ancestors(g,subject):
 def test_afi3_metadata_imports_existing_foundations_only():
     g=graph()
     assert (URI,RDF.type,OWL.Ontology) in g
-    assert (URI,OWL.versionIRI,URIRef(str(URI)+'/0.1.0-alpha.2')) in g
+    assert (URI,OWL.versionIRI,migrated_version(ROOT, str(URI)+'/0.1.0-alpha.2')) in g
     assert set(g.objects(URI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations')}
     assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-foundations.ttl').exists()
 

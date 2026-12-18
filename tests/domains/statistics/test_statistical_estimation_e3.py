@@ -30,7 +30,7 @@ def test_minimal_module_and_no_truth_or_execution_rules():
     g = parse(MODULE)
     assert set(g.subjects(RDF.type, OWL.Ontology)) == {IRI}
     assert set(g.objects(IRI, OWL.imports)) == {DATA}
-    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-estimation/0.1.0-alpha.1']}
+    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-estimation/0.1.0-alpha.2']}
     assert set(g.subjects(RDF.type, OWL.Class)) == CLASSES
     assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 13
     assert not list(g.subjects(RDF.type, OWL.DatatypeProperty))

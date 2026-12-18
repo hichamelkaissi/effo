@@ -1,4 +1,5 @@
 """IO2 competency and epistemic boundary tests; no remote access required."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 import pytest
@@ -25,7 +26,7 @@ def prior():
 def test_versioned_import_identity(g):
     assert (O, RDF.type, OWL.Ontology) in g
     assert (O, OWL.imports, URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-foundations')) in g
-    assert (O, OWL.versionIRI, URIRef(str(O)+'/0.1.0-alpha.1')) in g
+    assert (O, OWL.versionIRI, migrated_version(ROOT, str(O)+'/0.1.0-alpha.1')) in g
 
 def test_all_new_terms_are_unique_and_additive(g,prior):
     assert {str(x).removeprefix(str(E)) for x in g.subjects(RDF.type, OWL.Class)} == CLASSES

@@ -1,5 +1,6 @@
 """AFI1 self-contained unit tests: import-graph presence is checked structurally;
 semantic tests use a minimal synthetic foundation, not a claim of complete closure."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -20,7 +21,7 @@ def load():
 def test_afi1_ontology_metadata_and_imports():
     g = load()
     assert (ONTO, RDF.type, OWL.Ontology) in g
-    assert (ONTO, OWL.versionIRI, URIRef(str(ONTO) + "/0.1.0-alpha.1")) in g
+    assert (ONTO, OWL.versionIRI, migrated_version(ROOT, str(ONTO) + "/0.1.0-alpha.1")) in g
     assert (ONTO, OWL.imports, URIRef("https://w3id.org/effo/ontology/core/decisions")) in g
     assert (ONTO, OWL.imports, URIRef("https://w3id.org/effo/ontology/core/financial-instruments")) in g
 

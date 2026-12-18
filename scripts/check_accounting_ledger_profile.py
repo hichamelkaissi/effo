@@ -50,7 +50,7 @@ def check():
     visit(ROOT_IRI)
     assert seen==set(edges)
     assert len(list((ROOT/"ontology").rglob("*.ttl")))>=40
-    reg=json.loads((ROOT/"registry/domains/accounting"/(NAME+".json")).read_text())
+    reg=json.loads(historical_bytes(ROOT, "registry/domains/accounting/"+NAME+".json").decode("utf-8"))
     assert current["term_count"]==reg["term_count"]==len(fresh)
     assert {v["iri"] for v in reg["terms"]}==fresh
     return 40,len(fresh)

@@ -3,6 +3,7 @@
 The full-repository import gate is mandatory in an EFFO checkout; isolated
 package staging explicitly deselects only that gate.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph,Namespace,URIRef
@@ -76,7 +77,7 @@ def schema(): return Graph().parse(FILE,format='turtle')
 
 def test_ontology_identity_version_and_exact_import(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in schema
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in schema
     assert set(schema.objects(I,OWL.imports))=={PRE}
 
 def test_exact_signature_and_no_prior_redeclarations(schema):

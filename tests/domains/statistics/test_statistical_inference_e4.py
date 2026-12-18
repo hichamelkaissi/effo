@@ -27,7 +27,7 @@ def test_minimal_ontology_and_epistemic_boundary():
     g = parse(MODULE)
     assert set(g.subjects(RDF.type,OWL.Ontology)) == {IRI}
     assert set(g.objects(IRI,OWL.imports)) == {FOUNDATION}
-    assert set(g.objects(IRI,OWL.versionIRI)) == {E['ontology/domains/statistical-inference/0.1.0-alpha.1']}
+    assert set(g.objects(IRI,OWL.versionIRI)) == {E['ontology/domains/statistical-inference/0.1.0-alpha.2']}
     assert set(g.subjects(RDF.type,OWL.Class)) == {E.StatisticalInferenceResult}
     assert len(set(g.subjects(RDF.type,OWL.ObjectProperty))) == 9
     assert not list(g.subjects(RDF.type,OWL.DatatypeProperty))

@@ -1,4 +1,5 @@
 """FM1 foundation competency and epistemic-guardrail tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -20,7 +21,7 @@ def reg(): return json.loads(REGISTER.read_text())
 def test_ontology_identity_and_minimal_import(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={IRI}
  assert set(g.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/core/decisions')}
- assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in g
+ assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
 
 def test_registry_matches_declarations_exactly(g,reg):
  cs={str(x).split('/')[-1] for x in g.subjects(RDF.type,OWL.Class)}
