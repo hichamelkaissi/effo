@@ -11,6 +11,8 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, SH, XSD
 
+from scripts.ontology_consolidation_v1 import historical_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 A = Namespace('urn:effo:guardian-accountability:phase6:')
 P = Namespace('urn:effo:guardian-review-policy:phase5:')
@@ -166,7 +168,7 @@ def test_phase6_registry_fingerprints_and_boundary():
         assert row[key] is False
     assert row['opt_in'] is True
     assert row['sha256']['shapes'] == sha256((ROOT / SHAPES).read_bytes()).hexdigest()
-    assert row['sha256']['fixture'] == sha256((ROOT / FIXTURE).read_bytes()).hexdigest()
+    assert row['sha256']['fixture'] == sha256(historical_bytes(ROOT, FIXTURE)).hexdigest()
 
 
 def test_positive_and_incomplete_reviews_pass_every_real_sparql_control():

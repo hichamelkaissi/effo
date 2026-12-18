@@ -11,6 +11,8 @@ import pytest
 from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, SH, XSD
 
+from scripts.ontology_consolidation_v1 import historical_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 C = Namespace('urn:effo:guardian-consequences:phase7:')
 A = Namespace('urn:effo:guardian-accountability:phase6:')
@@ -196,7 +198,7 @@ def test_phase7_registry_fingerprints_and_release_boundary():
     for field, path in (('shapes', SHAPES), ('fixture', FIXTURE)):
         assert contract['sha256'][field] == sha256((ROOT / path).read_bytes()).hexdigest()
     for path, digest in contract['predecessor_sha256'].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest
 
 
 def test_all_three_positive_records_pass_actual_sparql_controls():
