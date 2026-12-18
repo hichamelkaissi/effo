@@ -32,8 +32,11 @@ def test_retired_alias_preserves_common_vocabulary_consequences(module, retired,
         historical = ROOT / (ARCHIVE + path + ".txt")
         old.parse(historical if historical.is_file() else file, format="turtle")
         new.parse(file, format="turtle")
-    alias, parent = E[retired], E[canonical]
-    assert set(old.objects(alias, RDFS.subPropertyOf)) == {parent}
+    migration = json.loads((ROOT / "registry/governance/ontology-consolidation-v1.json").read_text())
+    renames = {URIRef(row["iri"]): URIRef(row["replacement"]) for row in migration.get("renamed_properties", [])}
+    alias, old_parent = E[retired], E[canonical]
+    parent = renames.get(old_parent, old_parent)
+    assert set(old.objects(alias, RDFS.subPropertyOf)) == {old_parent}
     assert not any(new.triples((alias, None, None)))
     assert (parent, RDF.type, OWL.ObjectProperty) in new
     before, after = Graph(), Graph()
@@ -41,7 +44,7 @@ def test_retired_alias_preserves_common_vocabulary_consequences(module, retired,
         g.add((D.record, RDF.type, E[kind]))
         g.add((D.record, p, D.value))
     retired_set = {E[case[1]] for case in CASES}
-    expected = {t for t in closure(old, before) if not retired_set.intersection(t)}
+    expected = {tuple(renames.get(node, node) for node in t) for t in closure(old, before) if not retired_set.intersection(t)}
     assert (D.record, parent, D.value) in expected
     assert set(closure(new, after)) == expected
     assert (D.record, E.applicationPremise, D.value) not in expected
@@ -52,13 +55,13 @@ def test_retired_alias_preserves_common_vocabulary_consequences(module, retired,
 def test_direction_and_epistemic_roles_still_distinct():
     schema = Graph().parse(ROOT / PREFIX / "international-relations-foundations.ttl", format="turtle")
     data = Graph()
-    data.add((D.mechanism, E.iefMechanismPremise, D.premise))
-    data.add((D.flow, E.iefFlowOrigin, D.origin))
-    data.add((D.relation, E.iefReferenceArea, D.area))
+    data.add((D.mechanism, E.externalMechanismPremise, D.premise))
+    data.add((D.flow, E.describedFlowOrigin, D.origin))
+    data.add((D.relation, E.referenceArea, D.area))
     result = closure(schema, data)
-    assert (D.mechanism, E.iefRelatedProposition, D.premise) in result
-    assert (D.flow, E.iefFlowParticipant, D.origin) in result
-    assert (D.relation, E.iefAreaInScope, D.area) in result
-    assert (D.mechanism, E.iefMechanismConclusion, D.premise) not in result
-    assert (D.flow, E.iefFlowDestination, D.origin) not in result
-    assert (D.relation, E.iefCounterpartArea, D.area) not in result
+    assert (D.mechanism, E.externalRelationProposition, D.premise) in result
+    assert (D.flow, E.describedFlowParticipant, D.origin) in result
+    assert (D.relation, E.externalRelationArea, D.area) in result
+    assert (D.mechanism, E.externalMechanismConclusion, D.premise) not in result
+    assert (D.flow, E.describedFlowDestination, D.origin) not in result
+    assert (D.relation, E.counterpartArea, D.area) not in result

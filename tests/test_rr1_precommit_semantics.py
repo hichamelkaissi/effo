@@ -10,12 +10,12 @@ from scripts.rr1_referent_acceptance import (
     comparison_metadata_diagnostic,
 )
 
-ABOUTNESS = {E.measurementSubject, E.valueSubject, E.iefSubject,
+ABOUTNESS = {E.measurementSubject, E.valueSubject, E.externalRelationSubject,
              E.ief5ExposureBearer, E.ief6DisturbanceSubject,
              E.ief6AdjustmentSubject, E.ief6InterventionTarget}
-ATTRIBUTION = {E.iefSource, E.ief5ViewSource, E.ief5LinkSource,
+ATTRIBUTION = {E.externalRelationSource, E.ief5ViewSource, E.ief5LinkSource,
                E.ief6HypothesisSource, E.ief6ScenarioSource}
-PROPOSITION = {E.iefRelatedProposition, E.ief6HypothesisPremise,
+PROPOSITION = {E.externalRelationProposition, E.ief6HypothesisPremise,
                E.ief6HypothesisConclusion}
 
 
@@ -69,7 +69,7 @@ def test_denotation_entails_aboutness_not_identity_or_world_fact():
 
 def test_source_and_premise_are_not_denotations():
     g=Graph()
-    g.add((H.note,E.iefSource,H.source))
+    g.add((H.note,E.externalRelationSource,H.source))
     g.add((H.hyp,E.ief6HypothesisPremise,H.claim))
     result=closure(schema(),g)
     assert (H.note,E.representationSource,H.source) in result

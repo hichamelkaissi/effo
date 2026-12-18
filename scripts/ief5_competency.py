@@ -95,8 +95,8 @@ def assess(root=ROOT):
         'mobility_is_hypothesis': (H.mobility, RDF.type, E.InternationalMechanismDescription),
         'view_is_information': (H.view, RDF.type, E.InformationContent),
         'links_are_information': (H.l1, RDF.type, E.InformationContent),
-        'premise_is_parent_premise': (H.mismatch, E.iefMechanismPremise, H.premise),
-        'result_is_parent_conclusion': (H.mismatch, E.iefMechanismConclusion, H.claimedResult),
+        'premise_is_parent_premise': (H.mismatch, E.externalMechanismPremise, H.premise),
+        'result_is_parent_conclusion': (H.mismatch, E.externalMechanismConclusion, H.claimedResult),
     }
     forbidden = {
         'no_actual_loan': (H.funding, RDF.type, E.Loan),

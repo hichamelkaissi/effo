@@ -65,7 +65,7 @@ def test_live_consolidation_removes_audited_redundancy():
     import json
     from rdflib import URIRef
     migration = json.loads((ROOT / 'registry/governance/ontology-consolidation-v1.json').read_text())
-    for row in migration['retired_properties']:
+    for row in migration['retired_properties'] + migration.get('renamed_properties', []):
         retired, canonical = URIRef(row['iri']), URIRef(row['replacement'])
         assert not list(g.triples((retired, None, None)))
         assert not list(g.triples((None, retired, None)))

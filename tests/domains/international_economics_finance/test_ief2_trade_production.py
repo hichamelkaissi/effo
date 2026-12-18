@@ -20,8 +20,8 @@ def test_schema_declaration_minimal_and_domains():
     assert len(set(SCHEMA.subjects(RDF.type,OWL.Class)))==7
     assert (E.iefProductionComparisonItem,RDF.type,OWL.ObjectProperty) not in SCHEMA
     foundation = Graph().parse(ROOT / BASE, format='turtle')
-    assert (E.iefComparisonItem,RDF.type,OWL.ObjectProperty) in foundation
-    assert (X.comparison,E.iefComparisonItem,X.areaA) in DATA_G
+    assert (E.crossAreaComparisonItem,RDF.type,OWL.ObjectProperty) in foundation
+    assert (X.comparison,E.crossAreaComparisonItem,X.areaA) in DATA_G
 
 
 def test_ief2_rdfs_entailments():
@@ -57,8 +57,8 @@ def test_direction_not_reversed_or_made_transitive():
 
 def test_comparative_advantage_not_inferred_from_item_identity():
     expanded=closure(SCHEMA, DATA_G)
-    assert (X.comparison,E.iefComparisonItem,X.areaA) in expanded
-    assert (X.comparison,E.iefRelatedProposition,X.comparativeAdvantageEstablished) not in expanded
+    assert (X.comparison,E.crossAreaComparisonItem,X.areaA) in expanded
+    assert (X.comparison,E.externalRelationProposition,X.comparativeAdvantageEstablished) not in expanded
     assert (X.assessment,RDF.type,E.ScientificResult) not in expanded
 
 

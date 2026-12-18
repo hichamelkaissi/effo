@@ -99,7 +99,7 @@ def assess(root=ROOT):
        'statement_is_external_account':(H.statement,RDF.type,E.ExternalAccountingDescription),
        'valuation_is_information':(H.val,RDF.type,E.InformationContent),
        'snapshot_is_position':(H.opening,RDF.type,E.ExternalPositionDescription),
-       'snapshot_has_generic_time':(H.opening,E.iefPositionReferenceTime,H.t0),
+       'snapshot_has_generic_time':(H.opening,E.externalPositionReferenceTime,H.t0),
        'valuation_is_change':(H.val,RDF.type,E.ExternalPositionChangeDescription),
        'net_is_external_balance':(H.net,RDF.type,E.ExternalAccountingDescription),
        'component_statement':(H.statement,E.ief3StatementComponent,H.component),

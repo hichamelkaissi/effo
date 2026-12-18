@@ -30,7 +30,7 @@ def test_new_class_subsumption(expanded):
     assert (H.val,RDF.type,E.ExternalPositionChangeDescription) in expanded
 
 def test_ief1_property_reuse(expanded):
-    assert (H.opening,E.iefPositionReferenceTime,H.t0) in expanded
+    assert (H.opening,E.externalPositionReferenceTime,H.t0) in expanded
 
 def test_no_real_world_individuals_in_schema():
     assert not list(schema.subjects(RDF.type,OWL.NamedIndividual))

@@ -379,3 +379,22 @@ canonical core shape validates the model, preference relation and mathematical
 mapping. A generic representation does not require a claim. The historic
 module is retained and its live successor versioned; source fixtures and
 bounded validation tests have been migrated.
+
+### Semantic canonical naming — first migration
+
+The IEF1 ontology no longer embeds the workstream code `ief` in its 21
+canonical property IRIs. The versioned register distinguishes pure renaming
+from semantic consolidation and records direct canonical replacements.
+The migration preserves every non-label/non-version axiom under the
+bijective IRI substitution, including the optional RR1 representational
+alignment and the scope of external-relation descriptions. For instance,
+`iefFlowOrigin` becomes `describedFlowOrigin` rather than a predicate
+asserting actual transfer; `iefMechanismPremise` becomes
+`externalMechanismPremise` rather than an adopted application premise.
+The semantic qualifiers reflect existing domains, not module numbering.
+No new generic class or property is minted in addition to the replacements.
+The archived historical vocabulary retains the original release bytes.
+Later consolidation may replace narrowly scoped relations with genuine
+foundational relations where competency and entailment evidence warrant it.
+Module file names and workflow codes are provenance/organisation and are
+not canonical entity names; they are unchanged.

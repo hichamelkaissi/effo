@@ -3,20 +3,20 @@
 @prefix h: <urn:effo:ief1:example:> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
-h:trade a e:InternationalTradeFlowDescription ; e:iefFlowOrigin h:producer ;
- e:iefFlowDestination h:consumer ; e:iefReferenceArea h:zoneA ;
- e:iefCounterpartArea h:zoneB ; e:iefContext h:contextA ; e:iefSource h:sourceA .
-h:position a e:ExternalPositionDescription ; e:iefPositionReferenceTime h:instant ;
- e:iefSource h:sourceB .
-h:account a e:ExternalAccountingDescription ; e:iefAccountingBasis h:convention ;
- e:iefContext h:contextB .
+h:trade a e:InternationalTradeFlowDescription ; e:describedFlowOrigin h:producer ;
+ e:describedFlowDestination h:consumer ; e:referenceArea h:zoneA ;
+ e:counterpartArea h:zoneB ; e:externalRelationContext h:contextA ; e:externalRelationSource h:sourceA .
+h:position a e:ExternalPositionDescription ; e:externalPositionReferenceTime h:instant ;
+ e:externalRelationSource h:sourceB .
+h:account a e:ExternalAccountingDescription ; e:externalAccountingBasis h:convention ;
+ e:externalRelationContext h:contextB .
 h:mechanism a e:InternationalMechanismDescription ;
- e:iefMechanismPremise h:premise ; e:iefMechanismConclusion h:conditionalResult ;
- e:iefModel h:model ; e:iefContext h:contextC .
-h:classification a e:CrossAreaClassificationRecord ; e:iefClassifiedRelation h:trade ;
- e:iefBoundaryCriterion h:residenceConvention .
+ e:externalMechanismPremise h:premise ; e:externalMechanismConclusion h:conditionalResult ;
+ e:externalRelationModel h:model ; e:externalRelationContext h:contextC .
+h:classification a e:CrossAreaClassificationRecord ; e:classifiedExternalRelation h:trade ;
+ e:boundaryCriterion h:residenceConvention .
 # Not a cross-border fact: no classification or concluded flow execution.
-h:unreviewed a e:InternationalFinancialFlowDescription ; e:iefReferenceArea h:zoneA ;
- e:iefCounterpartArea h:zoneA .
-h:healthcare a e:ExternalFlowDescription ; e:iefFlowOrigin h:facility ;
- e:iefFlowDestination h:regionalSupplyHub .
+h:unreviewed a e:InternationalFinancialFlowDescription ; e:referenceArea h:zoneA ;
+ e:counterpartArea h:zoneA .
+h:healthcare a e:ExternalFlowDescription ; e:describedFlowOrigin h:facility ;
+ e:describedFlowDestination h:regionalSupplyHub .
