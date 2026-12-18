@@ -365,3 +365,17 @@ extensions were logically equivalent. Old releases remain reproducible from
 their exact pinned bytes. Affected fixtures and the snapshot time review path
 use the canonical predicates; obsolete declaration-count assertions are replaced
 with exact registry agreement or actual canonical-vocabulary competency checks.
+
+### Core utility representation reuse (consolidation step 3)
+
+Retire `UtilityRepresentationDescription` in favour of the imported
+`UtilityRepresentation`. Reuse `utilityModel`, `utilityPreference` and
+`utilityFunction` rather than the three micro-theory-specific duplicates.
+The core already distinguishes a mathematical preference representation from
+an observed choice or the preference relation itself. The micro-theory claim
+is a separately attributed proposition, not proof of a representation theorem.
+Consequently its review shape targets the claim-bearing subject, while the
+canonical core shape validates the model, preference relation and mathematical
+mapping. A generic representation does not require a claim. The historic
+module is retained and its live successor versioned; source fixtures and
+bounded validation tests have been migrated.
