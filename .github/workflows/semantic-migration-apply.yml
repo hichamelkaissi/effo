@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          git cat-file -p HEAD | grep -Fx "parent 95ce860c8389a42e541d8c25e39570778f65ffdf"
+          git cat-file -p HEAD | grep -Fx "parent f283fd6e51697706154aa77fbb77a27d0ba3c490"
           gzip -dc .github/semantic-naming-v2.py.gz > "$RUNNER_TEMP/semantic_naming_v2.py"
           echo "d49f74e850a4104f5cd42a56f2b1658c0419b09f0d4088a452f7c2a2ff25d04b  $RUNNER_TEMP/semantic_naming_v2.py" | sha256sum -c -
           python "$RUNNER_TEMP/semantic_naming_v2.py" "$GITHUB_WORKSPACE"
@@ -37,7 +37,9 @@ jobs:
           python -c 'from scripts.ontology_consolidation_v1 import verify_migration; print("Verified exact migration pins:", len(verify_migration()))'
           mkdir -p scripts/migrations
           cp "$RUNNER_TEMP/semantic_naming_v2.py" scripts/migrations/semantic_naming_v2.py
-          rm .github/semantic-naming-v2.py.gz .github/workflows/semantic-migration-apply.yml
+          rm .github/semantic-naming-v2.py.gz
+          # Workflow changes are administered only by the connected repository tool.
+          git diff --exit-code -- .github/workflows
           git diff --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

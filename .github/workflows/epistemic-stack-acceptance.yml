@@ -129,11 +129,11 @@ jobs:
           shapes=Graph().parse('constraints/foundations/scoped-referent-review.ttl',format='turtle')
           good=Graph()
           good.add((x.r,RDF.type,e.ScopedReferentInterpretationRecord))
-          for p,o in ((e.rr2InterpretationRepresentation,x.description),
-                      (e.rr2InterpretationCandidateReferent,x.possibleReferent),
-                      (e.rr2InterpretationContext,x.context),
-                      (e.rr2InterpretationSource,x.sourceVersion),
-                      (e.rr2InterpretationProposition,x.hypothesis)):
+          for p,o in ((e.scopedReferentInterpretationRecordRepresentation,x.description),
+                      (e.scopedReferentInterpretationRecordCandidateReferent,x.possibleReferent),
+                      (e.scopedReferentInterpretationRecordContext,x.context),
+                      (e.scopedReferentInterpretationRecordSource,x.sourceVersion),
+                      (e.scopedReferentInterpretationRecordProposition,x.hypothesis)):
               good.add((x.r,p,o))
           conforms,report,_=validate(good,shacl_graph=shapes,allow_warnings=True)
           assert conforms and not list(report.subjects(RDF.type,SH.ValidationResult))
