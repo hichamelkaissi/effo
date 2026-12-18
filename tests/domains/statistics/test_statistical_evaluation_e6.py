@@ -2,6 +2,7 @@
 from hashlib import sha1
 from pathlib import Path
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 
 import pytest
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
@@ -102,7 +103,7 @@ def test_archived_e5_adapters_are_exact():
         assert raw != (ROOT/current_rel).read_bytes(), rel
     old = json.loads((ROOT/'docs/validation/archive/statistics-e6/pre-integration/docs/validation/owl-pass-contract.json.txt').read_bytes())
     new = json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_bytes())
-    assert new['expected_pass_entries'][:222] == old['expected_pass_entries']
+    assert new['expected_pass_entries'][:222] == migrated_owl_pass_entries(ROOT, old['expected_pass_entries'])
     assert new['question_controls'] == old['question_controls']
     assert new['requirement_controls'] == old['requirement_controls']
 

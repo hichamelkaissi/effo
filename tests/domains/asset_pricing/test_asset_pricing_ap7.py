@@ -1,6 +1,7 @@
 """AP7: bounded cross-domain competencies and review of optional asset-pricing modules."""
 from hashlib import sha1
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 from pathlib import Path
 
 import pytest
@@ -154,7 +155,7 @@ def test_ap7_preserves_ap6_evidence_and_records_adapter_baselines():
     old=json.loads((archive/'docs/validation/owl-pass-contract.json.txt').read_text())
     new=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
     entries=new['expected_pass_entries']
-    assert entries[:262]==old['expected_pass_entries'] and len(entries)==len(set(entries))>=266
+    assert entries[:262]==migrated_owl_pass_entries(ROOT, old['expected_pass_entries']) and len(entries)==len(set(entries))>=266
     assert new['question_controls']==old['question_controls']
     assert new['requirement_controls']==old['requirement_controls']
     java=ROOT/'tools/owl-validation/src/main/java/org/effo/validation'

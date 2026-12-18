@@ -1,6 +1,7 @@
 """AP6: cross-module empirical evaluation; no new ontology vocabulary."""
 from hashlib import sha1
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 from pathlib import Path
 
 import pytest
@@ -170,7 +171,7 @@ def test_ap6_preserves_previous_evidence_and_adapters():
     old=json.loads((archive/'docs/validation/owl-pass-contract.json.txt').read_text())
     new=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
     entries=new['expected_pass_entries']
-    assert entries[:258]==old['expected_pass_entries'] and len(entries)==len(set(entries))>=262
+    assert entries[:258]==migrated_owl_pass_entries(ROOT, old['expected_pass_entries']) and len(entries)==len(set(entries))>=262
     assert new['question_controls']==old['question_controls']
     assert new['requirement_controls']==old['requirement_controls']
     java=(ROOT/'tools/owl-validation/src/main/java/org/effo/validation/AssetPricingAP6Checks.java').read_text()

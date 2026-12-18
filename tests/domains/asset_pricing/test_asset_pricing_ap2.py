@@ -2,6 +2,7 @@
 from hashlib import sha1
 from pathlib import Path
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 
 import pytest
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, XSD
@@ -110,7 +111,7 @@ def test_previous_adapters_and_evidence_are_preserved():
         assert sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest() == h, rel
     old = json.loads((archive/'docs/validation/owl-pass-contract.json.txt').read_text())
     new = json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
-    assert new['expected_pass_entries'][:227] == old['expected_pass_entries']
+    assert new['expected_pass_entries'][:227] == migrated_owl_pass_entries(ROOT, old['expected_pass_entries'])
     assert len(new['expected_pass_entries']) == len(set(new['expected_pass_entries'])) >= 234
     assert sum(label.startswith('AP2: ') for label in new['expected_pass_entries']) == 7
     assert new['question_controls'] == old['question_controls']

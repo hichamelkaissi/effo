@@ -2,6 +2,7 @@
 import hashlib
 from functools import lru_cache
 import json
+import re
 from pathlib import Path
 from rdflib import Graph, URIRef
 
@@ -114,3 +115,14 @@ def migrated_version(root, version):
         return URIRef(str(version))
     versions = _manifest(manifest)["versions"]
     return URIRef(versions.get(str(version), str(version)))
+
+
+def migrated_owl_pass_entries(root, entries):
+    """Translate only registered ontology version IRIs in archived evidence labels.
+
+    Preserve the identity, order and wording of all competency checks. Unknown
+    version IRIs are unchanged and will still fail an exact comparison if stale.
+    """
+    return [re.sub(r"VersionIRI\(<([^>]+)>\)",
+                   lambda match: f"VersionIRI(<{migrated_version(root, match.group(1))}>)",
+                   entry) for entry in entries]
