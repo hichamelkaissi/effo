@@ -34,6 +34,9 @@ def test_regulatory_consolidation_preserves_non_annotation_axioms():
     for t in old:
         if t[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
             expected.add(tuple(canonical_iri(ROOT, rename.get(n, n)) if isinstance(n, URIRef) else n for n in t))
+    expected.add((E.regulatoryAssessmentSourceVersion, RDF.type, OWL.ObjectProperty))
+    expected.add((E.regulatoryAssessmentSourceVersion, RDFS.domain, E.RegulatoryApplicabilityAssessment))
+    expected.add((E.regulatoryAssessmentSourceVersion, RDFS.range, E.SourceVersion))
     for t in new:
         if t[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
             actual.add(t)
@@ -52,6 +55,7 @@ def test_canonical_assessment_is_reusable_without_specialist_modules():
     data.add((H.reviewA, E.regulatoryRuleApplicabilityAssessmentLegalText, H.text))
     data.add((H.reviewA, E.regulatoryRuleApplicabilityAssessmentJurisdiction, H.jurisdictionA))
     data.add((H.reviewB, E.regulatoryRuleApplicabilityAssessmentJurisdiction, H.jurisdictionB))
+    data.add((H.reviewB, E.regulatoryAssessmentSourceVersion, H.sourceVersion))
     result = closure(core, data)
     for record in (H.reviewA,H.reviewB):
         assert (record, RDF.type, E.RegulatoryApplicabilityAssessment) in result
@@ -62,6 +66,8 @@ def test_canonical_assessment_is_reusable_without_specialist_modules():
     assert (H.rule, RDF.type, E.InstitutionalRule) in result
     assert (H.text, RDF.type, E.LegalRuleText) in result
     assert (H.text, RDF.type, E.InstitutionalRule) not in result
+    assert (H.sourceVersion, RDF.type, E.SourceVersion) in result
+    assert (H.sourceVersion, RDF.type, E.LegalRuleText) not in result
     assert (H.reviewA, OWL.sameAs, H.reviewB) not in result
     assert (H.reviewA, E.regulatoryRuleApplicabilityAssessmentJurisdiction, H.jurisdictionB) not in result
 
