@@ -1,0 +1,69 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/banking-institutional-oversight> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/banking-institutional-oversight/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+    rdfs:label "EFFO contextual institutional oversight descriptions"@en ;
+    rdfs:comment "An optional reusable bridge between institutional rules, contextual applicability, governance, decisions, evidence and model claims. No bank status, supervisory powers, legal applicability, regulatory compliance, causal effectiveness, rule completeness or universal institutional regime is inferred. Usable in non-financial and unfamiliar domains."@en .
+
+e:InstitutionalOversightSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Institutional oversight specification"@en ;
+    rdfs:comment "An attributed and potentially incomplete description of monitoring, institutional oversight or rule-related governance in a particular context. The description is not the exercising authority, the actual institution, a legal determination, an enforcement action or a verified claim. It need not concern a bank or a formal regulator."@en .
+
+e:oversightSubject a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Oversight subject"@en ;
+    rdfs:comment "Entity or system discussed as subject of oversight. No economic-agent, legal-entity or licensed-bank status follows from this link."@en .
+
+e:oversightAuthority a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Attributed oversight authority or participant"@en ;
+    rdfs:comment "Actor, model participant, organisation or other entity attributed a role in the description; does not establish jurisdiction, legal powers or actual supervision."@en .
+
+e:oversightRule a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:InstitutionalRule ;
+    rdfs:label "Relevant institutional rule"@en ;
+    rdfs:comment "Institutional rule considered in the description. Mentioning a rule does not establish its legal status, applicability, satisfaction or enforceability."@en .
+
+e:oversightApplicability a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Separate applicability record"@en ;
+    rdfs:comment "Identified assessment or record of rule applicability, including institutional or legal applicability where applicable. This does not determine applicability or compliance by itself."@en .
+
+e:oversightGovernance a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Related governance description"@en ;
+    rdfs:comment "Optional contextual description of participants, incentives or governance structure, not proof of actual governance or effective oversight. Does not require importing a particular corporate-governance module."@en .
+
+e:oversightDecision a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:DecisionSituation ;
+    rdfs:label "Related decision situation"@en ;
+    rdfs:comment "Decision alternatives relevant to this oversight description; no unique authorised decision maker, selected alternative or execution follows."@en .
+
+e:oversightAssessment a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Attributed oversight assessment"@en ;
+    rdfs:comment "Evidence, methodological or other assessment associated with the description. An assessment's existence does not certify compliance or scientific truth."@en .
+
+e:oversightProposition a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Oversight-related proposition"@en ;
+    rdfs:comment "Attributed, possibly disputed proposition concerning applicability, governance, risk or an expected effect; not an entailed fact about reality."@en .
+
+e:oversightContext a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:Context ;
+    rdfs:label "Oversight context"@en ;
+    rdfs:comment "Context restricting the interpretation of this particular description; transfer to a different time, institution or setting is not automatic."@en .
+
+e:oversightSource a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Oversight source version"@en ;
+    rdfs:comment "Versioned documentary source of the description, not proof of the truth, completeness or authority of its claims."@en .
+
+e:oversightModel a owl:ObjectProperty ;
+    rdfs:domain e:InstitutionalOversightSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Oversight model or analytical frame"@en ;
+    rdfs:comment "Optional model relevant to this description; no preferred banking model, causal structure or standard of proof follows."@en .
