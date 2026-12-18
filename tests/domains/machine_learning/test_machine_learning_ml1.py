@@ -131,7 +131,7 @@ def test_no_closed_world_or_identity_axioms(schema):
 def test_imports_are_selective(schema):
     assert set(schema.subjects(RDF.type, OWL.Ontology)) == {ONTOLOGY}
     assert set(schema.objects(ONTOLOGY, OWL.imports)) == IMPORTED
-    assert (ONTOLOGY, OWL.versionIRI, E['ontology/domains/machine-learning-activities/0.1.0-alpha.1']) in schema
+    assert (ONTOLOGY, OWL.versionIRI, E['ontology/domains/machine-learning-activities/0.1.0-alpha.2']) in schema
 
 
 def test_schema_is_instance_free(schema):

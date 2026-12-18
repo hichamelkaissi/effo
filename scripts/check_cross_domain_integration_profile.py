@@ -3,6 +3,7 @@
 Structural validation is not a substitute for the independent Java OWL reasoner.
 """
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 from hashlib import sha256
 import json
 from rdflib import Graph, URIRef, RDF, OWL, RDFS
@@ -33,8 +34,8 @@ def check():
     for iri, record in modules.items():
         file = ROOT / record['path']
         assert file.is_file()
-        assert sha256(file.read_bytes()).hexdigest() == record['sha256']
-        graph = Graph().parse(file, format='turtle')
+        assert sha256(historical_bytes(ROOT, record['path'])).hexdigest() == record['sha256']
+        graph = historical_graph(ROOT, record['path'])
         node = URIRef(iri)
         assert list(graph.subjects(RDF.type, OWL.Ontology)) == [node]
         assert set(map(str, graph.objects(node, OWL.imports))) == set(record['imports'])

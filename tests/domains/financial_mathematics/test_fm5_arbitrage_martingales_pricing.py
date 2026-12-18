@@ -21,7 +21,7 @@ def registry():return json.loads(REG.read_text())
 
 def test_identity_and_internal_import(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.2')) in g
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics')}
 
 def test_registry_phase_ownership_and_cumulative_uniqueness(graphs,registry):

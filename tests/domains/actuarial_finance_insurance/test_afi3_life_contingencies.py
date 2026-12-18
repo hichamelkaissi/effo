@@ -23,7 +23,7 @@ def ancestors(g,subject):
 def test_afi3_metadata_imports_existing_foundations_only():
     g=graph()
     assert (URI,RDF.type,OWL.Ontology) in g
-    assert (URI,OWL.versionIRI,URIRef(str(URI)+'/0.1.0-alpha.1')) in g
+    assert (URI,OWL.versionIRI,URIRef(str(URI)+'/0.1.0-alpha.2')) in g
     assert set(g.objects(URI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations')}
     assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-foundations.ttl').exists()
 

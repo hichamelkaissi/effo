@@ -4,6 +4,7 @@ Alpha 11 foundation remains a byte-pinned historical release, while this
 profile explicitly integrates the epistemic module with Phase 3 economics.
 """
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 import hashlib
 import json
 from rdflib import Graph, RDF, OWL, RDFS, Namespace, URIRef
@@ -19,8 +20,8 @@ def test_integrated_profile_is_closed_and_byte_pinned():
     for uri, meta in lock['modules'].items():
         path=ROOT/meta['path']
         assert path.is_file()
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==meta['sha256']
-        g=Graph().parse(path,format='turtle')
+        assert hashlib.sha256(historical_bytes(ROOT, meta['path'])).hexdigest()==meta['sha256']
+        g=historical_graph(ROOT, meta['path'])
         ids=list(g.subjects(RDF.type,OWL.Ontology))
         assert len(ids)==1 and str(ids[0])==uri
         assert set(map(str,g.objects(ids[0],OWL.imports)))==set(meta['imports'])

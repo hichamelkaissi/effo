@@ -1,5 +1,6 @@
 """Frozen historical import-closure validation for the first accounting domain module."""
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 from hashlib import sha256
 import json
 from rdflib import Graph, RDF, RDFS, OWL, URIRef
@@ -23,8 +24,8 @@ def check():
     prior=set(); fresh=set(); edges={}
     for uri,meta in modules.items():
         path=ROOT/meta["path"]
-        assert path.is_file() and sha256(path.read_bytes()).hexdigest()==meta["sha256"],path
-        g=Graph().parse(path,format="turtle")
+        assert path.is_file() and sha256(historical_bytes(ROOT, meta["path"])).hexdigest()==meta["sha256"],path
+        g=historical_graph(ROOT, meta["path"])
         node=URIRef(uri)
         assert list(g.subjects(RDF.type,OWL.Ontology))==[node]
         assert str(g.value(node,OWL.versionIRI))==meta["version"]

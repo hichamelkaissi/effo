@@ -13,7 +13,7 @@ MODULE='ontology/core/value-money.ttl'
 LOCK='docs/specifications/core/value-money-dependency-lock-alpha1.json'
 def value_closure(root=ROOT):
     root=Path(root);base=verify(root)
-    actual=resolve(ontology_inventory(root,paths=[*foundation_paths(root),root/'ontology/core/agents.ttl',root/'ontology/core/resources.ttl',root/MODULE]),entry=str(E['ontology/core/value-money']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=[*foundation_paths(root),root/'ontology/core/agents.ttl',root/'ontology/core/resources.ttl',root/MODULE]),entry=str(E['ontology/core/value-money']))
     require(actual==json.loads((root/LOCK).read_text()),'Value closure lock mismatch')
     require({k:actual['modules'][k] for k in base['modules']}==base['modules'],'Foundation closure mismatch')
     return actual

@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 import shutil
 import xml.etree.ElementTree as ET
 
@@ -117,7 +118,7 @@ def test_b6_distribution_inventory():
     assert doc['original_material_licence']=='MIT' and (ROOT/'LICENSE').read_text().startswith('MIT License')
     assert doc['status']=='draft_not_release_authorisation' and not doc['release_ready']
     for path,digest in doc['fingerprints'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==digest
+        assert sha256(historical_bytes(ROOT, path)).hexdigest()==digest
     assert doc['python_direct_requirements']==(ROOT/'requirements-dev.txt').read_text().splitlines()
     ns={'m':'http://maven.apache.org/POM/4.0.0'}
     pom=ET.parse(ROOT/'tools/owl-validation/pom.xml')

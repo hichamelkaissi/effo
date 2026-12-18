@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, SH
@@ -117,7 +118,7 @@ def test_existing_38_owl_modules_remain_locked():
     for iri, record in lock["modules"].items():
         path = ROOT / record["path"]
         assert path.is_file(), iri
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"], iri
+        assert hashlib.sha256(historical_bytes(ROOT, record["path"])).hexdigest() == record["sha256"], iri
 
 
 def test_opt_in_bridge_is_not_an_owl_module_or_default_shacl_profile():

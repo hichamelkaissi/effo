@@ -24,7 +24,7 @@ def integrated_closure(root=ROOT):
     root = Path(root)
     base = decisions_closure(root)
     paths = [root / x['path'] for x in base['modules'].values()] + [root / MODULE]
-    actual = resolve(ontology_inventory(root, paths=paths), entry=ENTRY)
+    actual = resolve(ontology_inventory(root,historical=True, paths=paths), entry=ENTRY)
     require(actual == json.loads((root / LOCK).read_text()), 'Integrated dependency lock mismatch')
     require(len(actual['modules']) == 14 and all(actual['modules'][k] == v for k,v in base['modules'].items()), 'Changed child closure')
     require(set(actual['modules'][ENTRY]['imports']) == {str(E['ontology/core/'+m]) for m in MODULES}, 'Missing direct core import')

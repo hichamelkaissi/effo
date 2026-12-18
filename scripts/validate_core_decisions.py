@@ -17,7 +17,7 @@ PROFILE={'decisionMaker': ('DecisionSituation', 'EconomicAgent', 1, 1), 'decisio
 DATA={'forecastRateFraction': ('EconomicForecastRecord', 'decimal', 1, 1), 'outcomeRateFraction': ('RealisedOutcomeRecord', 'decimal', 1, 1)}
 def decisions_closure(root=ROOT):
     root=Path(root);base=measurement_closure(root)
-    actual=resolve(ontology_inventory(root,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/decisions']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/decisions']))
     require(actual==json.loads((root/LOCK).read_text()),'Decisions closure mismatch')
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual

@@ -72,7 +72,7 @@ def issuer_model_join(g,subject,context):
 
 def test_mec1_identity(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={IRI}
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in schema
+    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.2')) in schema
 
 def test_mec1_reuses_core(schema):
     assert set(schema.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/core/measurement')}

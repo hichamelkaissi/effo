@@ -3,6 +3,7 @@ from scripts.release_inventory import foundation_paths
 import json
 from hashlib import sha256
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 from rdflib import Graph, URIRef, RDF, RDFS, OWL
 from scripts.dependency_lock import verify
 from scripts.stage_annotation_candidate import stage
@@ -21,7 +22,7 @@ def test_alpha11_exact_staged_bytes(tmp_path):
     assert regenerated == json.loads(manifest.read_text())
     assert verify(ROOT)['modules'] == regenerated['closure']['modules']
     for entry in regenerated['closure']['modules'].values():
-        assert (ROOT/entry['path']).read_bytes() == (destination/entry['path']).read_bytes()
+        assert historical_bytes(ROOT, entry['path']) == (destination/entry['path']).read_bytes()
 
 
 def test_alpha11_controlled_individual_annotation_ownership():
@@ -44,7 +45,7 @@ def test_alpha11_controlled_individual_annotation_ownership():
 def test_alpha11_approval_not_inferred():
     approval = json.loads((ROOT/'docs/specifications/maintainer-approval-draft.json').read_text())
     for path,digest in approval['reviewed_input_sha256'].items():
-        assert sha256((ROOT/path).read_bytes()).hexdigest()==digest
+        assert sha256(historical_bytes(ROOT, path)).hexdigest()==digest
     assert approval['approved_by'] is None and approval['approved_at'] is None
     assert not approval['release_ready']
     assert all(row['status'] in ('pending','blocked') for row in approval['decisions'])

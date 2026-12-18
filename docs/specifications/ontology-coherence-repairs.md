@@ -343,3 +343,7 @@ The active query projection now has 17 canonical roles instead of 18 legacy
 predicate rows. The archived A2 registry preserves the historical experiment.
 Historical ontology bytes are retained separately; live validation must check
 exactly the authorised migration rather than silently change a frozen digest.
+
+## Versioned source consolidation (PR #15)
+
+The active ontology now retires `ief5AssessmentContext` in favour of `ief4AssessmentContext` and `afi3ExperienceContext` in favour of `afiExperienceContext`. Two entailed direct subclass axioms in the uncertainty module are removed, preserving their entailments through intermediate superclasses. Distinct relations retain their IRIs and domain/range semantics; ambiguous labels and duplicate definitions are clarified rather than deleted. All 36 edited ontology modules have new version IRIs, and exact pre-consolidation files are archived under `docs/validation/archive/ontology-consolidation-v1/`. Historical byte locks are checked against those exact bytes only when the live file matches its explicit migration pin. The active ontology must independently satisfy the duplicate-label, duplicate-definition, named-hierarchy and retirement regression gates. Matching signatures alone do not justify merging semantically distinct predicates. Historical A2 evaluation artefacts are retained; the live projection uses the canonical context predicate.

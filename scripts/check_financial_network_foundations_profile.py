@@ -6,6 +6,7 @@ specialised-reasoning, accounting or Epistemic Guardian import closures.
 from hashlib import sha256
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 from rdflib import Graph, OWL, RDF, RDFS, URIRef, SH
 
 from scripts.release_inventory import ontology_inventory
@@ -50,7 +51,7 @@ def check(root=ROOT):
     for name,digest in {**lock['sha256'], **lock['phase1_dependencies']}.items():
         file = root / name
         require(file.is_file(), 'missing source: ' + name)
-        require(sha256(file.read_bytes()).hexdigest() == digest, 'source bytes changed: ' + name)
+        require(sha256(historical_bytes(root, name)).hexdigest() == digest, 'source bytes changed: ' + name)
     historic = root / lock['historical_phase9_path']
     require(historic.is_file() and
             sha256(historic.read_bytes()).hexdigest() == lock['historical_phase9_sha256'],

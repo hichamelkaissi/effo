@@ -46,3 +46,30 @@ e:E rdfs:subClassOf e:F .
     assert any(set(g["iris"]) == {"https://w3id.org/effo/p","https://w3id.org/effo/q"}
                for g in r["same_named_signature_candidates"])
     assert not r["mutual_named_subsumption"]
+
+
+def test_live_consolidation_removes_audited_redundancy():
+    from rdflib import Graph, Namespace, RDF, RDFS, OWL
+    from scripts.ontology_consolidation_v1 import verify_migration
+    from scripts.check_ontology_coherence import audit as coherence
+    verify_migration(ROOT)
+    report = audit(ROOT)
+    assert report["same_kind_label_candidates"] == []
+    assert report["same_kind_definition_candidates"] == []
+    assert report["redundant_named_hierarchy_edges"] == []
+    assert coherence(ROOT)["shared_labels_review"] == []
+    E = Namespace("https://w3id.org/effo/")
+    g = Graph()
+    for path in sorted((ROOT / "ontology").rglob("*.ttl")):
+        g.parse(path, format="turtle")
+    for retired, canonical in (
+        (E.ief5AssessmentContext, E.ief4AssessmentContext),
+        (E.afi3ExperienceContext, E.afiExperienceContext),
+    ):
+        assert not list(g.triples((retired, None, None)))
+        assert not list(g.triples((None, retired, None)))
+        assert not list(g.triples((None, None, retired)))
+        assert (canonical, RDF.type, OWL.ObjectProperty) in g
+    for c in (E.SubjectiveProbabilitySpecification, E.SubjectiveExpectedUtilitySpecification):
+        assert (c, RDFS.subClassOf, E.InformationContent) not in g
+        assert E.InformationContent in set(g.transitive_objects(c, RDFS.subClassOf))

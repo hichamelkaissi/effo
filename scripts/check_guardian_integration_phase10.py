@@ -6,6 +6,7 @@ that any source, financial proposition, causal mechanism or release is trusted.
 from hashlib import sha256
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 
 from rdflib import Graph, OWL, RDF, SH, URIRef
 
@@ -38,7 +39,7 @@ def checked_file(root, relative, expected_sha):
     file = root / path
     require(file.is_file() and not file.is_symlink(), 'missing or symbolic-link input: ' + relative)
     require(file.resolve().is_relative_to(root), 'file escapes repository: ' + relative)
-    raw = file.read_bytes()
+    raw = historical_bytes(root, relative)
     require(sha256(raw).hexdigest() == expected_sha, 'source fingerprint mismatch: ' + relative)
     return raw
 

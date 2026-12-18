@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, SH
 
@@ -21,6 +22,13 @@ LOCK = 'docs/validation/architecture-baseline-lock-v2.json'
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def historical_sha256(root, relative):
+    try:
+        return hashlib.sha256(historical_bytes(root, relative)).hexdigest()
+    except (OSError, ValueError):
+        return None
 
 
 def read_graph(root: Path, rel: str, errors: list[str]) -> Graph:
@@ -89,13 +97,13 @@ def validate(root: Path = ROOT) -> dict:
         target = root / rel
         if not target.is_file():
             errors.append('Historical OWL module missing: ' + rel)
-        elif sha256(target) != digest:
+        elif historical_sha256(root, rel) != digest:
             errors.append('Historical OWL module modified: ' + rel)
     for rel, digest in sorted(spec.get('protected_governance_assets', {}).items()):
         target = root / rel
         if not target.is_file():
             errors.append('Governance asset missing: ' + rel)
-        elif sha256(target) != digest:
+        elif historical_sha256(root, rel) != digest:
             errors.append('Governance asset changed without architecture version bump: ' + rel)
 
     # All fourteen agreed specialist workstreams are an independently governed,

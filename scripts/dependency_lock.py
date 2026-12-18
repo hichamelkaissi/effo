@@ -48,7 +48,7 @@ def resolve(entries, *, entry=ENTRY):
 def verify(root, *, lock_path=LOCK):
     root = Path(root)
     expected = json.loads((root / lock_path).read_text(encoding='utf-8'))
-    actual = resolve(foundation_inventory(root))
+    actual = resolve(foundation_inventory(root, historical=lock_path == LOCK))
     if actual != expected:
         raise ValueError('Dependency lock mismatch; review version and bytes')
     return actual

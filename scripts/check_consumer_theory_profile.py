@@ -7,6 +7,7 @@ establish mathematical proof, OWL 2 DL satisfiability or empirical validity.
 import hashlib
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 import sys
 from rdflib import Graph, RDF, OWL, RDFS
 
@@ -48,9 +49,9 @@ def check():
         path = ROOT / meta['path']
         if not path.is_file():
             raise ValueError('Missing module: '+str(path))
-        if hashlib.sha256(path.read_bytes()).hexdigest() != meta['sha256']:
+        if hashlib.sha256(historical_bytes(ROOT, meta['path'])).hexdigest() != meta['sha256']:
             raise ValueError('Changed module bytes without updated profile: '+str(path))
-        graph = Graph().parse(path, format='turtle')
+        graph = historical_graph(ROOT, meta['path'])
         ids = list(graph.subjects(RDF.type, OWL.Ontology))
         if len(ids) != 1 or str(ids[0]) != uri:
             raise ValueError('Wrong ontology identity: '+uri)

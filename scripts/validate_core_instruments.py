@@ -18,7 +18,7 @@ LOCK='docs/specifications/core/financial-instruments-dependency-lock-alpha1.json
 def instruments_closure(root=ROOT):
     root=Path(root);base=activities_closure(root)
     paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]
-    actual=resolve(ontology_inventory(root,paths=paths),entry=str(E['ontology/core/financial-instruments']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=paths),entry=str(E['ontology/core/financial-instruments']))
     require(actual==json.loads((root/LOCK).read_text()),'Instrument closure mismatch')
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual

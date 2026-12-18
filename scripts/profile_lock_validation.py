@@ -7,6 +7,7 @@ satisfiability, economic validity or empirical truth.
 import hashlib
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 
 from rdflib import Graph, OWL, RDF, RDFS
 
@@ -58,9 +59,9 @@ def check_extension_profile(
     new_terms = set()
     for uri, info in modules.items():
         path = root / info["path"]
-        if hashlib.sha256(path.read_bytes()).hexdigest() != info["sha256"]:
+        if hashlib.sha256(historical_bytes(root, info["path"])).hexdigest() != info["sha256"]:
             raise ValueError("Byte pin mismatch: " + info["path"])
-        graph = Graph().parse(path, format="turtle")
+        graph = historical_graph(root, info["path"])
         identities = list(graph.subjects(RDF.type, OWL.Ontology))
         if len(identities) != 1 or str(identities[0]) != uri:
             raise ValueError("Ontology identity mismatch: " + uri)
