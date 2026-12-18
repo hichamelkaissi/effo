@@ -47,7 +47,7 @@ def test_ft3_exact_new_term_inventory_and_ancestry(documents):
     for cls in ft3c:
         parents=set(m.objects(cls,RDFS.subClassOf))
         assert len(parents)==1
-        assert all((x,RDF.type,OWL.Class) in (m+old) or x in {E.InformationContent,E.EvidenceAssessment,E.Occurrence,E.Proposition} for x in parents)
+        assert all((x,RDF.type,OWL.Class) in (m+old) or x in {E.InformationContent,E.EvidenceAssessment,E.Occurrence,E.Proposition,E.ContextTransferAssessment} for x in parents)
 
 def test_ft3_properties_resolve_and_are_non_ambiguous(documents):
     m,_,f,p=documents

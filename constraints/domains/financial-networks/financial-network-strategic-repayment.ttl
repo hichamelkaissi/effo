@@ -7,148 +7,148 @@
 @prefix s: <urn:effo:financial-networks:phase5:> .
 
 s:StrategicModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicRepaymentModel ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelSnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelAssumption ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicAssumption ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelParameters ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicBankParameters ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("scale-affine-precautionary-repayment"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSRModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelAssumption ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicAssumption ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelParameters ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicBankParameters ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("scale-affine-precautionary-repayment"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkStrategicRepaymentModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "Every named assumption needed for the conditional strategic model must be stated." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelAssumption ?a . ?a e:financialNetworkStrategicAssumptionSRAssumptionKind ?kind . } GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 7)""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelAssumption ?a . ?a e:financialNetworkStrategicAssumptionKind ?kind . } GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 7)""" ] ;
  sh:sparql [ sh:message "Every active debtor in the snapshot must have exactly one model parameter record." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelSnapshot ?snapshot . ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?debtor . FILTER NOT EXISTS { $this e:financialNetworkStrategicRepaymentModelSRModelParameters ?parameters . ?parameters e:financialNetworkStrategicBankParametersSRParamAgent ?debtor . } }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snapshot . ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?debtor . FILTER NOT EXISTS { $this e:financialNetworkStrategicRepaymentModelParameters ?parameters . ?parameters e:financialNetworkStrategicBankParametersAgent ?debtor . } }""" ] ;
  sh:sparql [ sh:message "A model must not have two distinct parameter records for one bank." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelParameters ?p, ?q . FILTER (?p != ?q) ?p e:financialNetworkStrategicBankParametersSRParamAgent ?bank . ?q e:financialNetworkStrategicBankParametersSRParamAgent ?bank . }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelParameters ?p, ?q . FILTER (?p != ?q) ?p e:financialNetworkStrategicBankParametersAgent ?bank . ?q e:financialNetworkStrategicBankParametersAgent ?bank . }""" ] ;
  sh:sparql [ sh:message "Model parameters must be for an actual active debtor in this scoped snapshot." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelParameters ?p ; e:financialNetworkStrategicRepaymentModelSRModelSnapshot ?snapshot . ?p e:financialNetworkStrategicBankParametersSRParamAgent ?bank . FILTER NOT EXISTS { ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?bank . } }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelParameters ?p ; e:financialNetworkStrategicRepaymentModelSnapshot ?snapshot . ?p e:financialNetworkStrategicBankParametersAgent ?bank . FILTER NOT EXISTS { ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?bank . } }""" ] ;
  sh:sparql [ sh:message "Strategic model must use the snapshot denomination without implicit conversion." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelSRModelUnit ?unit . ?snap e:financialNetworkSnapshotUnit ?other . FILTER (?unit != ?other) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelUnit ?unit . ?snap e:financialNetworkSnapshotUnit ?other . FILTER (?unit != ?other) }""" ] ;
  sh:sparql [ sh:message "Strategic model entries must match the declared denomination without implicit conversion." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelSRModelUnit ?unit . ?snap e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryCurrency ?other . FILTER (?unit != ?other) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelUnit ?unit . ?snap e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryCurrency ?other . FILTER (?unit != ?other) }""" ] ;
  sh:sparql [ sh:message "Every declared strategic model entry must belong to its stated settlement window." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSRModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelSRModelWindow ?window . ?snap e:financialNetworkSnapshotEntry ?entry . FILTER NOT EXISTS { ?entry e:financialNetworkLiabilityEntryWindow ?window } }""" ] .
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelWindow ?window . ?snap e:financialNetworkSnapshotEntry ?entry . FILTER NOT EXISTS { ?entry e:financialNetworkLiabilityEntryWindow ?window } }""" ] .
 
 s:StrategicAssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicAssumption ;
- sh:property [ sh:path e:financialNetworkStrategicAssumptionSRAssumptionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicAssumptionSRAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("complete-information"^^xsd:string "simultaneous-early-choice"^^xsd:string "scale-family-finite-mean"^^xsd:string "proportional-liabilities"^^xsd:string "interim-reserve-before-final-settlement"^^xsd:string "separately-pledged-late-interest"^^xsd:string "nonrecycling-terminal-principal"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicAssumptionSRAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+ sh:property [ sh:path e:financialNetworkStrategicAssumptionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("complete-information"^^xsd:string "simultaneous-early-choice"^^xsd:string "scale-family-finite-mean"^^xsd:string "proportional-liabilities"^^xsd:string "interim-reserve-before-final-settlement"^^xsd:string "separately-pledged-late-interest"^^xsd:string "nonrecycling-terminal-principal"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkStrategicAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 s:StrategicParametersShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicBankParameters ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamOutsideCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamOutgoingTotal ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamIncomingClaims ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamOmega ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamPsi ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamChi ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamDelta ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamCriticalQuantile ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamBaselineReserve ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamConfidenceResponse ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicBankParametersSRParamShockLaw ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersOutsideCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersOutgoingTotal ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersIncomingClaims ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersOmega ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersPsi ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersChi ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersDelta ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersCriticalQuantile ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersBaselineReserve ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersConfidenceResponse ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicBankParametersShockLaw ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "The baseline reserve h must equal omega times the critical quantile c." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersSRParamOmega ?omega ; e:financialNetworkStrategicBankParametersSRParamCriticalQuantile ?c ; e:financialNetworkStrategicBankParametersSRParamBaselineReserve ?h . FILTER (?h != ?omega * ?c) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersOmega ?omega ; e:financialNetworkStrategicBankParametersCriticalQuantile ?c ; e:financialNetworkStrategicBankParametersBaselineReserve ?h . FILTER (?h != ?omega * ?c) }""" ] ;
  sh:sparql [ sh:message "Confidence reserve response nu must equal psi times critical quantile c." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersSRParamPsi ?psi ; e:financialNetworkStrategicBankParametersSRParamCriticalQuantile ?c ; e:financialNetworkStrategicBankParametersSRParamConfidenceResponse ?nu . FILTER (?nu != ?psi * ?c) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersPsi ?psi ; e:financialNetworkStrategicBankParametersCriticalQuantile ?c ; e:financialNetworkStrategicBankParametersConfidenceResponse ?nu . FILTER (?nu != ?psi * ?c) }""" ] ;
  sh:sparql [ sh:message "Under Assumption 2 the quantile is zero exactly when delta is at least chi." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersSRParamChi ?chi ; e:financialNetworkStrategicBankParametersSRParamDelta ?delta ; e:financialNetworkStrategicBankParametersSRParamCriticalQuantile ?c . FILTER ((?delta >= ?chi && ?c != 0) || (?delta < ?chi && ?c <= 0)) }""" ] .
+SELECT $this WHERE { $this e:financialNetworkStrategicBankParametersChi ?chi ; e:financialNetworkStrategicBankParametersDelta ?delta ; e:financialNetworkStrategicBankParametersCriticalQuantile ?c . FILTER ((?delta >= ?chi && ?c != 0) || (?delta < ?chi && ?c <= 0)) }""" ] .
 
 s:StrategicCandidateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicCandidate ;
- sh:property [ sh:path e:financialNetworkStrategicCandidateSRCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicCandidateSRCandidateSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicCandidateSRCandidateDecision ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicNodeDecision ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicCandidateSRCandidateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("hypothetical-feasible"^^xsd:string "assessed-model-best-response"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicCandidateSRCandidateSelection ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("unselected"^^xsd:string "zero-profile"^^xsd:string "full-profile"^^xsd:string "least-claimed"^^xsd:string "greatest-claimed"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkStrategicCandidateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicCandidateSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicCandidateDecision ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicNodeDecision ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicCandidateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("hypothetical-feasible"^^xsd:string "assessed-model-best-response"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkStrategicCandidateSelection ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("unselected"^^xsd:string "zero-profile"^^xsd:string "full-profile"^^xsd:string "least-claimed"^^xsd:string "greatest-claimed"^^xsd:string) ] ;
  sh:sparql [ sh:message "Each active model debtor requires exactly one position in the candidate." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicCandidateSRCandidateModel ?model . ?model e:financialNetworkStrategicRepaymentModelSRModelParameters ?p . FILTER NOT EXISTS { $this e:financialNetworkStrategicCandidateSRCandidateDecision ?position . ?position e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p . } }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicCandidateModel ?model . ?model e:financialNetworkStrategicRepaymentModelParameters ?p . FILTER NOT EXISTS { $this e:financialNetworkStrategicCandidateDecision ?position . ?position e:financialNetworkStrategicNodeDecisionParameters ?p . } }""" ] ;
  sh:sparql [ sh:message "A candidate must not contain two positions for the same debtor." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicCandidateSRCandidateDecision ?a, ?b . FILTER (?a != ?b) ?a e:financialNetworkStrategicNodeDecisionSRDecisionAgent ?bank . ?b e:financialNetworkStrategicNodeDecisionSRDecisionAgent ?bank . }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicCandidateDecision ?a, ?b . FILTER (?a != ?b) ?a e:financialNetworkStrategicNodeDecisionAgent ?bank . ?b e:financialNetworkStrategicNodeDecisionAgent ?bank . }""" ] ;
  sh:sparql [ sh:message "Candidate positions must link back and refer to parameters in the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicCandidateSRCandidateModel ?model ; e:financialNetworkStrategicCandidateSRCandidateDecision ?position . FILTER NOT EXISTS { ?position e:financialNetworkStrategicNodeDecisionSRDecisionCandidate $this ; e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p . ?model e:financialNetworkStrategicRepaymentModelSRModelParameters ?p . } }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicCandidateModel ?model ; e:financialNetworkStrategicCandidateDecision ?position . FILTER NOT EXISTS { ?position e:financialNetworkStrategicNodeDecisionCandidate $this ; e:financialNetworkStrategicNodeDecisionParameters ?p . ?model e:financialNetworkStrategicRepaymentModelParameters ?p . } }""" ] ;
  sh:sparql [ sh:message "A strategic candidate must never be asserted identical to a payment or EN candidate." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } UNION { $this a e:PaymentActivity } UNION { $this a e:FinancialNetworkENCandidate } }""" ] .
 
 s:StrategicDecisionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicNodeDecision ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionParameters ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicBankParameters ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionFraction ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionIncoming ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionAvailable ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionTargetReserve ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionEarlyPayment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionRetainedCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkStrategicNodeDecisionSRDecisionWithholding ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionParameters ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicBankParameters ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionFraction ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionIncoming ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionAvailable ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionFeasibleMaximum ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionTargetReserve ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionEarlyPayment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionRetainedCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicNodeDecisionWithholding ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
  sh:sparql [ sh:message "Repayment fraction is limited to one, and node agent must equal parameter agent." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionFraction ?s ; e:financialNetworkStrategicNodeDecisionSRDecisionAgent ?a ; e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p . FILTER (?s > 1 || NOT EXISTS { ?p e:financialNetworkStrategicBankParametersSRParamAgent ?a }) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionFraction ?s ; e:financialNetworkStrategicNodeDecisionAgent ?a ; e:financialNetworkStrategicNodeDecisionParameters ?p . FILTER (?s > 1 || NOT EXISTS { ?p e:financialNetworkStrategicBankParametersAgent ?a }) }""" ] ;
  sh:sparql [ sh:message "Incoming receipts must not exceed the modelled bilateral claims." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionIncoming ?incoming ; e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p . ?p e:financialNetworkStrategicBankParametersSRParamIncomingClaims ?bar . FILTER (?incoming > ?bar) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionIncoming ?incoming ; e:financialNetworkStrategicNodeDecisionParameters ?p . ?p e:financialNetworkStrategicBankParametersIncomingClaims ?bar . FILTER (?incoming > ?bar) }""" ] ;
  sh:sparql [ sh:message "Available cash is the positive part of signed net outside liquidity plus incoming receipts." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionSRDecisionIncoming ?z ; e:financialNetworkStrategicNodeDecisionSRDecisionAvailable ?available . ?p e:financialNetworkStrategicBankParametersSRParamOutsideCash ?e . BIND (IF(?e+?z > 0, ?e+?z, 0) AS ?expected) FILTER (?available != ?expected) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionIncoming ?z ; e:financialNetworkStrategicNodeDecisionAvailable ?available . ?p e:financialNetworkStrategicBankParametersOutsideCash ?e . BIND (IF(?e+?z > 0, ?e+?z, 0) AS ?expected) FILTER (?available != ?expected) }""" ] ;
  sh:sparql [ sh:message "Mechanical maximum equals min(outgoing total, available cash)." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionSRDecisionAvailable ?available ; e:financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum ?max . ?p e:financialNetworkStrategicBankParametersSRParamOutgoingTotal ?due . BIND (IF(?due < ?available, ?due, ?available) AS ?expected) FILTER (?max != ?expected) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionAvailable ?available ; e:financialNetworkStrategicNodeDecisionFeasibleMaximum ?max . ?p e:financialNetworkStrategicBankParametersOutgoingTotal ?due . BIND (IF(?due < ?available, ?due, ?available) AS ?expected) FILTER (?max != ?expected) }""" ] ;
  sh:sparql [ sh:message "Reserve target must be h plus nu times missing contractual receipts." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionSRDecisionIncoming ?incoming ; e:financialNetworkStrategicNodeDecisionSRDecisionTargetReserve ?target . ?p e:financialNetworkStrategicBankParametersSRParamBaselineReserve ?h ; e:financialNetworkStrategicBankParametersSRParamConfidenceResponse ?nu ; e:financialNetworkStrategicBankParametersSRParamIncomingClaims ?claims . FILTER (?target != ?h + ?nu * (?claims - ?incoming)) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionIncoming ?incoming ; e:financialNetworkStrategicNodeDecisionTargetReserve ?target . ?p e:financialNetworkStrategicBankParametersBaselineReserve ?h ; e:financialNetworkStrategicBankParametersConfidenceResponse ?nu ; e:financialNetworkStrategicBankParametersIncomingClaims ?claims . FILTER (?target != ?h + ?nu * (?claims - ?incoming)) }""" ] ;
  sh:sparql [ sh:message "Payment must equal its fraction times outgoing obligations and stay feasible." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionSRDecisionFraction ?fraction ; e:financialNetworkStrategicNodeDecisionSRDecisionEarlyPayment ?payment ; e:financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum ?max . ?p e:financialNetworkStrategicBankParametersSRParamOutgoingTotal ?due . FILTER (?payment != ?due * ?fraction || ?payment > ?max) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionFraction ?fraction ; e:financialNetworkStrategicNodeDecisionEarlyPayment ?payment ; e:financialNetworkStrategicNodeDecisionFeasibleMaximum ?max . ?p e:financialNetworkStrategicBankParametersOutgoingTotal ?due . FILTER (?payment != ?due * ?fraction || ?payment > ?max) }""" ] ;
  sh:sparql [ sh:message "Retained cash and the strategic withholding wedge must agree with payment arithmetic." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionAvailable ?available ; e:financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum ?max ; e:financialNetworkStrategicNodeDecisionSRDecisionEarlyPayment ?paid ; e:financialNetworkStrategicNodeDecisionSRDecisionRetainedCash ?held ; e:financialNetworkStrategicNodeDecisionSRDecisionWithholding ?w . FILTER (?held != ?available - ?paid || ?w != ?max - ?paid) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionAvailable ?available ; e:financialNetworkStrategicNodeDecisionFeasibleMaximum ?max ; e:financialNetworkStrategicNodeDecisionEarlyPayment ?paid ; e:financialNetworkStrategicNodeDecisionRetainedCash ?held ; e:financialNetworkStrategicNodeDecisionWithholding ?w . FILTER (?held != ?available - ?paid || ?w != ?max - ?paid) }""" ] ;
  sh:sparql [ sh:message "An assessed best response must match the conditional clipped optimal reserve rule." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionSRDecisionCandidate ?candidate ; e:financialNetworkStrategicNodeDecisionSRDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionSRDecisionIncoming ?z ; e:financialNetworkStrategicNodeDecisionSRDecisionTargetReserve ?target ; e:financialNetworkStrategicNodeDecisionSRDecisionEarlyPayment ?paid . ?candidate e:financialNetworkStrategicCandidateSRCandidateStatus ?status . FILTER(STR(?status) = "assessed-model-best-response") ?p e:financialNetworkStrategicBankParametersSRParamOutsideCash ?e ; e:financialNetworkStrategicBankParametersSRParamOutgoingTotal ?due . BIND (IF(?e+?z-?target > 0, ?e+?z-?target, 0) AS ?interior) BIND (IF(?interior < ?due, ?interior, ?due) AS ?expected) FILTER (?paid != ?expected) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionCandidate ?candidate ; e:financialNetworkStrategicNodeDecisionParameters ?p ; e:financialNetworkStrategicNodeDecisionIncoming ?z ; e:financialNetworkStrategicNodeDecisionTargetReserve ?target ; e:financialNetworkStrategicNodeDecisionEarlyPayment ?paid . ?candidate e:financialNetworkStrategicCandidateStatus ?status . FILTER(STR(?status) = "assessed-model-best-response") ?p e:financialNetworkStrategicBankParametersOutsideCash ?e ; e:financialNetworkStrategicBankParametersOutgoingTotal ?due . BIND (IF(?e+?z-?target > 0, ?e+?z-?target, 0) AS ?interior) BIND (IF(?interior < ?due, ?interior, ?due) AS ?expected) FILTER (?paid != ?expected) }""" ] ;
  sh:sparql [ sh:message "A strategic decision is not a payment occurrence or an identity assertion." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
 
 s:StrategicReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicComputationReview ;
- sh:property [ sh:path e:financialNetworkStrategicComputationReviewSRReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicComputationReviewSRReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicComputationReviewSRReviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkStrategicComputationReviewSRReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("not-reviewed"^^xsd:string "numerically-checked"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicComputationReviewSRReviewLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+ sh:property [ sh:path e:financialNetworkStrategicComputationReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicComputationReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkStrategicComputationReviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkStrategicComputationReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("not-reviewed"^^xsd:string "numerically-checked"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkStrategicComputationReviewLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 s:LatentFragilityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLatentFragilityAssessment ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityZeroCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityFullCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilitySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityGammaZero ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("conditional-coexistence-claimed"^^xsd:string "conditions-not-established"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentSRFragilityLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityZeroCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityFullCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilitySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityGammaZero ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("conditional-coexistence-claimed"^^xsd:string "conditions-not-established"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "Fragility candidates must be distinct and use the same specified model." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentSRFragilityModel ?model ; e:financialNetworkLatentFragilityAssessmentSRFragilityZeroCandidate ?zero ; e:financialNetworkLatentFragilityAssessmentSRFragilityFullCandidate ?full . FILTER (?zero = ?full || NOT EXISTS { ?zero e:financialNetworkStrategicCandidateSRCandidateModel ?model . ?full e:financialNetworkStrategicCandidateSRCandidateModel ?model . }) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentFragilityModel ?model ; e:financialNetworkLatentFragilityAssessmentFragilityZeroCandidate ?zero ; e:financialNetworkLatentFragilityAssessmentFragilityFullCandidate ?full . FILTER (?zero = ?full || NOT EXISTS { ?zero e:financialNetworkStrategicCandidateModel ?model . ?full e:financialNetworkStrategicCandidateModel ?model . }) }""" ] ;
  sh:sparql [ sh:message "The alleged zero candidate must contain zero fractions for all its positions." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentSRFragilityZeroCandidate ?zero . ?zero e:financialNetworkStrategicCandidateSRCandidateDecision ?d . ?d e:financialNetworkStrategicNodeDecisionSRDecisionFraction ?f . FILTER (?f != 0) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentFragilityZeroCandidate ?zero . ?zero e:financialNetworkStrategicCandidateDecision ?d . ?d e:financialNetworkStrategicNodeDecisionFraction ?f . FILTER (?f != 0) }""" ] ;
  sh:sparql [ sh:message "The alleged full candidate must contain unit fractions for all active debtors." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentSRFragilityFullCandidate ?full . ?full e:financialNetworkStrategicCandidateSRCandidateDecision ?d . ?d e:financialNetworkStrategicNodeDecisionSRDecisionFraction ?f . FILTER (?f != 1) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentFragilityFullCandidate ?full . ?full e:financialNetworkStrategicCandidateDecision ?d . ?d e:financialNetworkStrategicNodeDecisionFraction ?f . FILTER (?f != 1) }""" ] ;
  sh:sparql [ sh:message "An assessed fragility record is not a realised loss or a payment occurrence." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { { $this a e:FinancialLossEvent } UNION { $this a e:PaymentActivity } UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .

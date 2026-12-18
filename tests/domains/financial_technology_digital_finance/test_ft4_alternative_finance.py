@@ -39,7 +39,7 @@ def test_ft4_reuse_existing_financial_core(graph):
  assert (E.LoanPerformanceAssessment,RDFS.subClassOf,E.EvidenceAssessment) in graph
  assert (E.loanServicingObligation,RDFS.range,E.EconomicObligation) in graph
  assert (E.fundingArrangementPlatform,RDFS.range,E.Entity) in graph
- assert (E.AlternativeFinanceGeneralisationAssessment,RDFS.subClassOf,E.EvidenceAssessment) in graph
+ assert (E.AlternativeFinanceGeneralisationAssessment,RDFS.subClassOf,E.ContextTransferAssessment) in graph
 
 def test_ft4_claim_does_not_create_transaction_or_credit(graph):
  # Demonstrate that a claim-only example is not silently typed as real payment or debt.

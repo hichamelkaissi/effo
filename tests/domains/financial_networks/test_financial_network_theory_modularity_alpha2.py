@@ -4,7 +4,7 @@ Only synthetic ABox test nodes appear in fixtures. Not a financial knowledge gra
 """
 from hashlib import sha256
 import json
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from pathlib import Path
 
 from rdflib import Graph, Namespace, Literal
@@ -35,18 +35,18 @@ def partial_alternative():
                        (N.candidate,E.FinancialNetworkStrategicCandidate),
                        (N.agent,E.EconomicAgent), (N.source,E.SourceVersion)):
         g.add((node,RDF.type,cls))
-    g.add((N.parameters,E.financialNetworkStrategicBankParametersSRParamAgent,N.agent))
-    g.add((N.parameters,E.financialNetworkStrategicBankParametersSRParamSource,N.source))
-    g.add((N.parameters,E.financialNetworkStrategicBankParametersSRParamShockLaw,Literal('unverified heavy-tailed alternative',datatype=XSD.string)))
-    g.add((N.parameters,E.financialNetworkStrategicBankParametersSRParamOutsideCash,Literal('-2',datatype=XSD.decimal)))
-    g.add((N.candidate,E.financialNetworkStrategicCandidateSRCandidateModel,N.model))
-    g.add((N.candidate,E.financialNetworkStrategicCandidateSRCandidateStatus,Literal('hypothetical-feasible',datatype=XSD.string)))
+    g.add((N.parameters,E.financialNetworkStrategicBankParametersAgent,N.agent))
+    g.add((N.parameters,E.financialNetworkStrategicBankParametersSource,N.source))
+    g.add((N.parameters,E.financialNetworkStrategicBankParametersShockLaw,Literal('unverified heavy-tailed alternative',datatype=XSD.string)))
+    g.add((N.parameters,E.financialNetworkStrategicBankParametersOutsideCash,Literal('-2',datatype=XSD.decimal)))
+    g.add((N.candidate,E.financialNetworkStrategicCandidateModel,N.model))
+    g.add((N.candidate,E.financialNetworkStrategicCandidateStatus,Literal('hypothetical-feasible',datatype=XSD.string)))
     return g
 
 
 def test_strategic_ontology_imports_only_common_network_layer():
     g=parse(STRATEGIC)
-    assert (SR,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']) in g
+    assert (SR,OWL.versionIRI,migrated_version(ROOT, str(E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']))) in g
     assert set(g.objects(SR,OWL.imports))=={TOPO}
     assert EN not in set(g.objects(SR,OWL.imports))
     assert (E.FinancialNetworkStrategicCandidate,OWL.disjointWith,E.FinancialNetworkENCandidate) not in g
@@ -118,7 +118,7 @@ def test_pyshacl_light_profile_preserves_payment_and_type_guards():
     valid,_,report=validate(data_graph=g,shacl_graph=parse(LIGHT),inference='none',advanced=True)
     assert not valid,str(report)
     g=partial_alternative()
-    g.set((N.parameters,E.financialNetworkStrategicBankParametersSRParamShockLaw,Literal('2',datatype=XSD.decimal)))
+    g.set((N.parameters,E.financialNetworkStrategicBankParametersShockLaw,Literal('2',datatype=XSD.decimal)))
     valid,_,report=validate(data_graph=g,shacl_graph=parse(LIGHT),inference='none',advanced=True)
     assert not valid,str(report)
 

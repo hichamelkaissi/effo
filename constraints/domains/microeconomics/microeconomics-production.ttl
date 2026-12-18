@@ -80,7 +80,7 @@ e:ProductionRuleApplicationShape a sh:NodeShape ; sh:targetClass e:ProductionRul
   sh:property [sh:path e:productionApplicationEpistemicContext; sh:minCount 1; sh:maxCount 1; sh:class e:EpistemicEvaluationContext] .
 
 e:ProductionRuleApplicationStatusShape a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
- sh:property [ sh:path e:productionApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ;
    sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
 
 e:ProductionTechnologyModelConsistency a sh:NodeShape ; sh:targetClass e:ProductionTechnologySpecification ;
@@ -156,25 +156,25 @@ e:ProductionApplicationConclusionConsistency a sh:NodeShape ; sh:targetClass e:P
 e:ProductionSatisfiedMustHaveAllPremises a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint ; sh:message "All registered premises require an adopted assessment from this model to claim assumptions-satisfied." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r . ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }"""] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r . ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }"""] .
 
 e:ProductionSatisfiedRejectsNonAdopted a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint ; sh:message "Cannot report assumptions-satisfied while a required premise is rejected or undecided." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition ?d . FILTER (?d != "adopted"^^xsd:string) }"""] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition ?d . FILTER (?d != "adopted"^^xsd:string) }"""] .
 
 e:ProductionViolatedNeedsRejection a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint ; sh:message "A violated status requires an explicitly rejected required premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:productionApplicationStatus "assumptions-violated"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }"""] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }"""] .
 
 e:ProductionUnresolvedCannotHaveRejection a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint ; sh:message "An unresolved status cannot hide a rejected premise; use assumptions-violated." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:productionApplicationStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string }"""] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r ; e:productionApplicationAssessment ?a . ?r e:productionRuleRequires ?needed . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string }"""] .
 
 e:ProductionUnresolvedMustHaveGap a sh:NodeShape ; sh:targetClass e:ProductionRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint ; sh:message "Unresolved status requires at least one required premise not explicitly adopted." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:productionApplicationStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }"""] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:productionApplicationRule ?r . FILTER NOT EXISTS { ?r e:productionRuleRequires ?needed . FILTER NOT EXISTS { $this e:productionApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }"""] .
 

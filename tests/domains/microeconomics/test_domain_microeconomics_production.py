@@ -81,7 +81,7 @@ def test_fixture_has_standard_and_nonconvex_models():
     data = graph(FIXTURE)
     assert conforms(data)
     assert (F.nonconvexTechnology, E.productionTechnologyModel, F.nonconvex) in data
-    assert (F.nonconvexApplication, E.productionApplicationStatus,
+    assert (F.nonconvexApplication, E.premiseApplicabilityStatus,
             Literal('assumptions-violated', datatype=XSD.string)) in data
 
 def test_all_registered_terms_are_documented():
@@ -174,20 +174,20 @@ def test_wrong_conditional_conclusion_rejected():
     assert not conforms(data)
 
 def test_violation_requires_rejection():
-    data = changed(remove=[(F.nonconvexApplication,E.productionApplicationStatus,Literal('assumptions-violated',datatype=XSD.string))],
-                   add=[(F.nonconvexApplication,E.productionApplicationStatus,Literal('unresolved',datatype=XSD.string))])
+    data = changed(remove=[(F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string))],
+                   add=[(F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string))])
     assert not conforms(data)
 
 def test_unresolved_requires_a_missing_or_undecided_premise():
-    data = changed(remove=[(F.validApplication,E.productionApplicationStatus,Literal('assumptions-satisfied',datatype=XSD.string))],
-                   add=[(F.validApplication,E.productionApplicationStatus,Literal('unresolved',datatype=XSD.string))])
+    data = changed(remove=[(F.validApplication,E.premiseApplicabilityStatus,Literal('assumptions-satisfied',datatype=XSD.string))],
+                   add=[(F.validApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string))])
     assert not conforms(data)
 
 def test_unresolved_allowed_without_rejected_premises():
     data = graph(FIXTURE)
     data.remove((F.nonconvexApplication,E.productionApplicationAssessment,F.rejectDiff))
-    data.remove((F.nonconvexApplication,E.productionApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
-    data.add((F.nonconvexApplication,E.productionApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+    data.remove((F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
+    data.add((F.nonconvexApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
     assert conforms(data)
 
 def test_conditional_shephard_lemma_cobb_douglas_exact_fraction():

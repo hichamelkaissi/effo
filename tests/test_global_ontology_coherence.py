@@ -542,7 +542,7 @@ def _a35_import_closure(index, entry):
     ("behavioural-economics", "behavioural-economics", "transferBridgePremise", "ContextTransferAssessment"),
     ("development-economics", "development-economics", "developmentConditionalReasoningAccountPremise", "DevelopmentConditionalReasoningAccount"),
     ("financial-mathematics", "financial-mathematics", "financialMathematicalInferenceWarrantReviewPremise", "FinancialMathematicalInferenceWarrantReview"),
-    ("institutional-economics-economic-history", "institutional-economic-history", "institutionalCrossContextTransferAssessmentPremise", "InstitutionalCrossContextTransferAssessment"),
+    ("institutional-economics-economic-history", "institutional-economic-history", "transferBridgePremise", "ContextTransferAssessment"),
     ("industrial-organisation", "industrial-organisation", "industrialTransferAssessmentCandidateClaim", "IndustrialTransferAssessment"),
 ])
 def test_a35_specialised_claims_do_not_become_adopted_premises(

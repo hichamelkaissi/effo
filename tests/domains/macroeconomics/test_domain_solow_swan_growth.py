@@ -53,8 +53,8 @@ def local_validate(g):
   if any((a,E.macroStructuralAssumptionModel,g.value(cl,E.macroTheoreticalClaimModel)) not in g for a in g.objects(cl,E.macroTheoreticalClaimPremise)):return False
  for transfer in g.subjects(RDF.type,E.SolowEmpiricalTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'solow'):return False
-  for warrant in g.objects(transfer,E.solowTransferWarrant):
-   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.solowTransferClaim)) not in g:return False
+  for warrant in g.objects(transfer,E.empiricalTransferWarrant):
+   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.empiricalTransferPremise)) not in g:return False
  return True
 def conforms(g):
  try:from pyshacl import validate
@@ -67,18 +67,18 @@ def test_model_is_a_model_not_an_observation():
  o=load(ONTO)
  assert (E.SolowSwanModel,RDFS.subClassOf,E.MacroeconomicModelCase) in o
  assert (E.SolowComparativeStaticClaim,RDFS.subClassOf,E.MacroTheoreticalClaim) in o
- assert (E.SolowEmpiricalTransferAssessment,RDFS.subClassOf,E.InformationContent) in o
+ assert (E.SolowEmpiricalTransferAssessment,RDFS.subClassOf,E.ContextTransferAssessment) in o
  assert not list(o.triples((None,OWL.equivalentClass,None)))
 def test_empirical_convergence_is_not_inferred():
- g=fixture();assert str(g.value(S.transfer,E.solowTransferStatus))=='unresolved'
- assert (S.transfer,E.solowTransferEvidence,None) not in g
+ g=fixture();assert str(g.value(S.transfer,E.empiricalTransferStatus))=='unresolved'
+ assert (S.transfer,E.hasEvidence,None) not in g
  assert str(g.value(S.transferWarrant,E.guardianWarrantDisposition))=='unresolved'
  assert (S.model,RDF.type,E.MacroeconomicAggregate) not in g
 @pytest.mark.parametrize('node,p',[
  ('model','macroeconomicModelCaseSource'),('model','macroeconomicModelCaseFamily'),('model','solowProduction'),('model','solowDynamics'),('model','solowParameter'),
  ('production','solowProductionExpression'),('production','solowAssumptionDescription'),('dynamics','solowEquation'),
  ('steady','macroEquilibriumCandidateModel'),('conditionalClaim','macroTheoreticalClaimPremise'),('conditionalClaim','macroTheoreticalClaimSource'),
- ('conditionalClaim','solowClaimScope'),('transfer','solowTransferLimitations'),('transfer','solowTransferContext'),
+ ('conditionalClaim','solowClaimScope'),('transfer','assessmentCaveat'),('transfer','epistemicContext'),
  ('transferWarrant','guardianWarrantPremise'),('calibration','solowCalibrationSource')])
 def test_required_fields(node,p):
  g=fixture()
@@ -97,14 +97,14 @@ def test_adversarial(change):
  if change=='wrong_dynamics_model':g.set((S.dynamics,E.solowModelOfDynamics,S.otherModel));g.add((S.otherModel,RDF.type,E.SolowSwanModel))
  if change=='wrong_parameter_model':g.set((S.savingRate,E.solowModelOfParameter,S.otherModel));g.add((S.otherModel,RDF.type,E.SolowSwanModel))
  if change=='wrong_claim_model':g.set((S.conditionalClaim,E.macroTheoreticalClaimModel,S.otherModel));g.add((S.otherModel,RDF.type,E.SolowSwanModel))
- if change=='false_empirical_support':g.set((S.transfer,E.solowTransferStatus,Literal('supported',datatype=XSD.string)))
+ if change=='false_empirical_support':g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)))
  if change=='unsupported_warrant':g.set((S.transferWarrant,E.guardianWarrantPremise,S.otherClaim))
  if change=='unqualified_candidate':g.set((S.steady,E.solowCandidateStatus,Literal('proven-true',datatype=XSD.string)))
  if change=='unqualified_claim':g.set((S.conditionalClaim,E.macroTheoreticalClaimKind,Literal('empirically-proven',datatype=XSD.string)))
- if change=='missing_empirical_warrant':g.remove((S.transfer,E.solowTransferWarrant,None));g.set((S.transfer,E.solowTransferStatus,Literal('supported',datatype=XSD.string)))
+ if change=='missing_empirical_warrant':g.remove((S.transfer,E.empiricalTransferWarrant,None));g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)))
  assert not conforms(g),change
 @pytest.mark.skipif(__import__('importlib').util.find_spec('pyshacl') is None,reason='pySHACL not locally installed')
 def test_real_pyshacl_cross_model_and_warrant():
  assert conforms(fixture())
  g=fixture();g.set((S.production,E.solowModelOfFunction,S.otherModel));assert not conforms(g)
- g=fixture();g.set((S.transfer,E.solowTransferStatus,Literal('supported',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)));assert not conforms(g)

@@ -15,3 +15,39 @@ e:EvidenceDependenceRecordShape a sh:NodeShape ; sh:targetClass e:EvidenceDepend
 e:DefeaterAssessmentShape a sh:NodeShape ; sh:targetClass e:DefeaterAssessment ;
  sh:property [ sh:path e:defeaterTargetAssessment ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EvidenceAssessment ] ;
  sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
+
+e:PremiseApplicabilityStatusShape a sh:NodeShape ; sh:targetSubjectsOf e:premiseApplicabilityStatus ;
+ sh:property [ sh:path e:premiseApplicabilityStatus ; sh:maxCount 1 ; sh:datatype xsd:string ;
+   sh:in ( "assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string ) ] .
+
+e:EmpiricalTransferAdoptionShape a sh:NodeShape ; sh:targetSubjectsOf e:empiricalTransferStatus ;
+ sh:property [ sh:path e:empiricalTransferStatus ; sh:maxCount 1 ; sh:datatype xsd:string ;
+   sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
+ sh:sparql [ a sh:SPARQLConstraint ;
+   sh:message "Supported empirical transfer requires matching evidence, context, target and warranted premises, including any recorded bridge conditions." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX adopt: <urn:effo:empirical-adoption:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT $this WHERE {
+  $this e:empiricalTransferStatus "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this adopt:targetProposition ?target ; e:epistemicContext ?ctx ;
+          e:empiricalTransferPremise ?premise ; e:empiricalTransferWarrant ?w ;
+          e:hasEvidence ?ev .
+    ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
+       e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
+       e:guardianWarrantDisposition "supported"^^xsd:string .
+    ?ev a e:EvidenceItem ; e:evidenceSource ?source .
+    FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
+    FILTER NOT EXISTS { $this adopt:targetProposition ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { $this e:epistemicContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS { $this e:empiricalTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS {
+      $this (e:empiricalTransferPremise|e:transferBridgePremise) ?required .
+      FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?required }
+    }
+  }
+}""" ] .

@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.1> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.2> ;
  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy> ;
  rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
  rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
@@ -31,29 +31,14 @@ e:CandidateTheoryAssessment a owl:Class ;
  rdfs:comment "Attributed and potentially provisional evaluation of a candidate behavioural explanation against specified evidence, assumptions and methods; not a truth declaration."@en .
 
 e:BehaviouralEvidenceConflict a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
+ rdfs:subClassOf e:EvidenceDisagreementRecord ;
  rdfs:label "BehaviouralEvidenceConflict"@en ;
  rdfs:comment "Record of potentially incompatible evidential interpretations or findings; conflict requires explicit description and does not itself refute either account."@en .
-
-e:ContextTransferAssessment a owl:Class ;
- rdfs:subClassOf e:EvidenceAssessment ;
- rdfs:label "ContextTransferAssessment"@en ;
- rdfs:comment "Assessment of whether an interpretation or model result can carry to a different population, setting, period or discipline subject to explicit bridge premises."@en .
-
-e:NovelCaseMapping a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "NovelCaseMapping"@en ;
- rdfs:comment "Provisional mapping of an unfamiliar concept, mechanism or case to reusable ontology structures without asserting identity or theory acceptance."@en .
 
 e:BehaviouralDefeaterRecord a owl:Class ;
  rdfs:subClassOf e:InformationContent ;
  rdfs:label "BehaviouralDefeaterRecord"@en ;
  rdfs:comment "Reported counterconsideration or potential defeater applying to a claim in a declared evaluation context, not an automatic falsification."@en .
-
-e:EpistemicRevisionRecord a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "EpistemicRevisionRecord"@en ;
- rdfs:comment "Versionable account of changes to a scientific assessment, including the evidence prompting reconsideration; not a retroactive rewriting of facts."@en .
 
 e:BehaviouralGeneralisationComparison a owl:Class ;
  rdfs:subClassOf e:BehaviouralModelComparison ;
@@ -125,45 +110,15 @@ e:conflictContext a owl:ObjectProperty ;
  rdfs:label "conflictContext"@en ;
  rdfs:comment "Scope in which the evidential tension is assessed."@en .
 
-e:transferSourceContext a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Context ;
- rdfs:label "transferSourceContext"@en ;
- rdfs:comment "Context from which transfer is considered."@en .
-
-e:transferTargetContext a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Context ;
- rdfs:label "transferTargetContext"@en ;
- rdfs:comment "Context into which transfer is considered."@en .
-
 e:transferCandidate a owl:ObjectProperty ;
  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:BehaviouralExplanationRecord ;
  rdfs:label "transferCandidate"@en ;
  rdfs:comment "Model-relative account being considered for transfer."@en .
 
-e:transferBridgePremise a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "transferBridgePremise"@en ;
- rdfs:comment "Proposed bridge condition for transfer; presence does not prove that it holds."@en .
-
-e:transferEvaluationClaim a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "transferEvaluationClaim"@en ;
- rdfs:comment "Claim evaluating a transfer under specific assumptions."@en .
-
 e:novelMappedCase a owl:ObjectProperty ;
  rdfs:domain e:NovelCaseMapping ; rdfs:range e:BehaviouralInquiryCase ;
  rdfs:label "novelMappedCase"@en ;
  rdfs:comment "The unfamiliar case for which a correspondence is proposed."@en .
-
-e:novelCandidateConcept a owl:ObjectProperty ;
- rdfs:domain e:NovelCaseMapping ; rdfs:range e:Entity ;
- rdfs:label "novelCandidateConcept"@en ;
- rdfs:comment "Candidate concept or new resource, not automatically classified as any established theory."@en .
-
-e:novelMappingClaim a owl:ObjectProperty ;
- rdfs:domain e:NovelCaseMapping ; rdfs:range e:Proposition ;
- rdfs:label "novelMappingClaim"@en ;
- rdfs:comment "Claim specifying proposed structural correspondence and its limitations."@en .
 
 e:defeaterTargetsClaim a owl:ObjectProperty ;
  rdfs:domain e:BehaviouralDefeaterRecord ; rdfs:range e:Proposition ;

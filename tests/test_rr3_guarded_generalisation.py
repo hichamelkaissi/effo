@@ -235,7 +235,7 @@ def test_generic_g5_wrong_context_blocks_review():
 
 def test_generic_g5_wrong_nominated_rule_application_blocks():
     d,g,pattern=generic()
-    g.set((G.genericReview,E.scopedGeneralisationAssessmentSourceG5Application,G.bioUse))
+    g.set((G.genericReview,E.scopedGeneralisationAssessmentSourceStructuralApplication,G.bioUse))
     x=evaluate(d,g,pattern_graph=pattern)['assessments'][0]
     assert x['status']=='review_required'
 

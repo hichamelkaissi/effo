@@ -36,7 +36,7 @@ def test_registry_phase_ownership_and_cumulative_uniqueness(graphs,registry):
   assert not seen_c.intersection(cc) and not seen_p.intersection(pp)
   seen_c.update(cc);seen_p.update(pp)
  assert seen_c.issubset(registry['new_classes']) and seen_p.issubset(registry['new_object_properties'])
- assert len(seen_c)==82 and len(seen_p)==259+100
+ assert len(seen_c)==82 and len(seen_p)==357
 
 def test_declarations_well_formed(g):
  for cls in g.subjects(RDF.type,OWL.Class):

@@ -51,7 +51,7 @@ def test_ft9_all_terms_defined_and_no_duplicates(g):
 def test_ft9_unfamiliar_service_infers_broad_types(g):
  assert E.InformationContent in ancestors(g,E.CyberRiskScenarioAccount)
  assert E.DigitalFinancialArrangementAccount in ancestors(g,E.TechnologyComplianceArrangementAccount)
- assert E.EvidenceAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
+ assert E.ContextTransferAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
  assert (E.riskTransferTarget,RDFS.range,E.Entity) in g
  assert (E.riskTransferCondition,RDFS.range,E.Proposition) in g
 
@@ -85,7 +85,7 @@ def test_ft9_resilience_assessment_not_resilience_certification(g):
 def test_ft9_interoperable_incident_reporting_and_transfer(g):
  assert (E.incidentReportFormat,RDFS.range,E.InformationContent) in g
  assert (E.riskTransferEvidence,RDFS.range,E.InformationContent) in g
- assert E.EvidenceAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
+ assert E.ContextTransferAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
 
 def test_ft9_no_global_truth_promotion(g):
  forbidden={OWL.equivalentClass,OWL.sameAs,OWL.hasKey,OWL.equivalentProperty,OWL.inverseOf,OWL.propertyChainAxiom}

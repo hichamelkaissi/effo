@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics> ;
  rdfs:label "EFFO FM5 arbitrage, martingales and pricing theory"@en ;
  rdfs:comment "Optional interpretation of pricing theorems and models, candidate arbitrage conditions, strategies, numeraires, martingale measures, incompleteness, valuation bounds and cross-domain transfer. Conditional mathematical results never establish executable arbitrage, real-world prices, actual transactions or universally applicable market assumptions."@en ;
@@ -61,7 +61,7 @@ e:FinancialMarketCompletenessAssessment a owl:Class ;
  rdfs:comment "Conditional assessment of which contingent claims may be replicated, spanned or hedged in a nominated model; no universal completeness or uniqueness."@en .
 
 e:FinancialReplicationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment, e:PayoffReplicationAssessment ;
  rdfs:label "FinancialReplicationAssessment"@en ;
  rdfs:comment "Evidence-qualified comparison of a candidate strategy payoff with a specified target under a model; equality, execution and successful hedge are not automatic."@en .
 
@@ -594,9 +594,3 @@ e:financialPricingGeneralisationAssessmentChallenge a owl:ObjectProperty ;
  rdfs:domain e:FinancialPricingGeneralisationAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialPricingGeneralisationAssessmentChallenge"@en ;
  rdfs:comment "Counterexample or failure of analogy."@en .
-
-e:financialPricingGeneralisationAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingGeneralisationAssessment ; rdfs:range e:Context ;
- rdfs:label "financialPricingGeneralisationAssessmentContext"@en ;
- rdfs:comment "Source/target comparison scope."@en .
-

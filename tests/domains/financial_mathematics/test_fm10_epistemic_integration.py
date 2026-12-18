@@ -82,7 +82,7 @@ def test_exact_cumulative_register_with_no_duplicated_term_declarations(graphs,r
  assert found_c==set(reg['new_classes'])
  assert found_p==set(reg['new_object_properties'])
  assert len(found_c)==165
- assert len(found_p)==800
+ assert len(found_p)==796
 
 
 def test_term_metadata_and_information_only_typing(g):

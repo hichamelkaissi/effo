@@ -5,7 +5,7 @@ facilities are represented. Real-pySHACL tests run in strict GitHub CI.
 """
 from hashlib import sha256
 import json
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from pathlib import Path
 
 from rdflib import Graph, Namespace, Literal
@@ -28,7 +28,7 @@ def test_minimal_reusable_ontology():
     iri = E["ontology/domains/contingent-financial-support"]
     assert set(graph.subjects(RDF.type, OWL.Ontology)) == {iri}
     assert set(graph.objects(iri, OWL.imports)) == {E["ontology/core/financial-instruments"]}
-    assert (iri, OWL.versionIRI, E["ontology/domains/contingent-financial-support/0.1.0-alpha.2"]) in graph
+    assert (iri, OWL.versionIRI, migrated_version(ROOT, str(E["ontology/domains/contingent-financial-support/0.1.0-alpha.2"]))) in graph
     classes = set(graph.subjects(RDF.type, OWL.Class))
     assert classes == {E.ContingentFinancialSupportSpecification,
                        E.FinancialSupportAvailabilityAssessment}
@@ -93,9 +93,9 @@ def fictional_cases():
     g.add((F.standby_line, E.contingentFinancialSupportSpecificationNominalValueRecord, F.amount))
     # Another type of contingent support, not necessarily a bank or network.
     g.add((F.public_guarantee, E.contingentFinancialSupportSpecificationSource, F.source))
-    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentOf, F.public_guarantee))
-    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentModel, F.model))
-    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentSource, F.source))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentOf, F.public_guarantee))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentModel, F.model))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentSource, F.source))
     return g
 
 
@@ -105,7 +105,7 @@ def test_fixture_distinguishes_claimed_support_from_actual_payment():
         assert (item, RDF.type, E.PaymentActivity) not in g
         assert (item, RDF.type, E.EconomicAgreement) not in g
     assert (F.standby_line, E.contingentFinancialSupportSpecificationSource, F.source) in g
-    assert (F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentOf, F.public_guarantee) in g
+    assert (F.reported_availability, E.financialSupportAvailabilityAssessmentOf, F.public_guarantee) in g
 
 
 def test_pyshacl_accepts_two_unrelated_fictional_use_cases():

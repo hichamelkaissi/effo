@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> ;
  rdfs:label "EFFO Phase 3.6 welfare economics and social choice"@en ;
  rdfs:comment "Model-scoped social welfare, aggregation and conditional impossibility claims; normative assumptions and empirical confirmation are never inferred from mathematical feasibility or Pareto efficiency."@en .
@@ -41,7 +41,7 @@ e:SocialChoiceImpossibilityClaim a owl:Class ; rdfs:subClassOf e:InformationCont
 
 e:WelfareRuleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareRuleSpecification"@en ; rdfs:comment "A registered normative or social choice conditional rule with explicit premises and source."@en .
 
-e:WelfareRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareRuleApplication"@en ; rdfs:comment "A model-specific evaluation of whether all registered premises are adopted, rejected or unresolved."@en .
+e:WelfareRuleApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "WelfareRuleApplication"@en ; rdfs:comment "A model-specific evaluation of whether all registered premises are adopted, rejected or unresolved."@en .
 
 e:SocialChoiceEvidenceAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceEvidenceAssessment"@en ; rdfs:comment "An epistemic assessment of support for claims about real collective decisions, not a mathematical derivation."@en .
 
@@ -129,7 +129,7 @@ e:socialChoiceAxiomSpecificationSource a owl:ObjectProperty ; rdfs:domain e:Soci
 
 e:socialChoiceImpossibilityClaimModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:ModelSpecification ; rdfs:label "socialChoiceImpossibilityClaimModel"@en ; rdfs:comment "Model and admissible domains for impossibility claim."@en .
 
-e:socialChoiceImpossibilityClaimClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:Proposition ; rdfs:label "socialChoiceImpossibilityClaimClaim"@en ; rdfs:comment "Formal incompatibility proposition, not a certified proof."@en .
+e:socialChoiceImpossibilityProposition a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:Proposition ; rdfs:label "socialChoiceImpossibilityProposition"@en ; rdfs:comment "Formal incompatibility proposition, not a certified proof."@en .
 
 e:socialChoiceImpossibilityClaimAxiom a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:SocialChoiceAxiomSpecification ; rdfs:label "socialChoiceImpossibilityClaimAxiom"@en ; rdfs:comment "Assumptions entering the impossibility claim."@en .
 
@@ -154,5 +154,3 @@ e:socialChoiceEvidenceAssessmentModel a owl:ObjectProperty ; rdfs:domain e:Socia
 e:socialChoiceEvidenceAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:Proposition ; rdfs:label "socialChoiceEvidenceAssessmentClaim"@en ; rdfs:comment "Empirically directed claim whose evidential status is assessed."@en .
 
 e:socialChoiceEvidenceAssessmentSource a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:SourceVersion ; rdfs:label "socialChoiceEvidenceAssessmentSource"@en ; rdfs:comment "Source for the asserted evidence."@en .
-
-e:welfareRuleApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range <http://www.w3.org/2001/XMLSchema#string> ; rdfs:label "welfareRuleApplicationStatus"@en ; rdfs:comment "Applicability status of all recorded premises; this is not a proof or evidence of truth."@en .

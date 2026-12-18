@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-network-clearing> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-network-topology> ;
  rdfs:label "EFFO mechanical financial-network clearing theory (conditional)"@en ;
  rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en .
@@ -32,7 +32,7 @@ e:FinancialNetworkENNodePayment a owl:Class ; rdfs:subClassOf e:InformationConte
 e:FinancialNetworkENRelativeWeight a owl:Class ; rdfs:subClassOf e:InformationContent ;
  rdfs:label "FinancialNetworkENRelativeWeight"@en ;
  rdfs:comment "Scoped relative liability Pi_ij=L_ij/pbar_i with debtor-to-creditor direction; a mathematical parameter, not an observed transaction."@en .
-e:FinancialNetworkENComputationReview a owl:Class ; rdfs:subClassOf e:InformationContent ;
+e:FinancialNetworkENComputationReview a owl:Class ; rdfs:subClassOf e:NumericalComputationReview ;
  rdfs:label "FinancialNetworkENComputationReview"@en ;
  rdfs:comment "Source-attributed numerical review claim, not an OWL entailment of uniqueness, execution, insolvency or empirical validity."@en .
 
@@ -47,12 +47,12 @@ e:financialNetworkENCandidateSource a owl:ObjectProperty ; rdfs:domain e:Financi
 e:financialNetworkENCandidatePosition a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range e:FinancialNetworkENNodePayment .
 e:financialNetworkENNodePaymentPositionCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range e:FinancialNetworkENCandidate .
 e:financialNetworkENNodePaymentPositionAgent a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range e:EconomicAgent .
-e:financialNetworkENRelativeWeightWeightModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkENModel .
-e:financialNetworkENRelativeWeightWeightEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkLiabilityEntry .
-e:financialNetworkENRelativeWeightWeightDebtor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
-e:financialNetworkENRelativeWeightWeightCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
-e:financialNetworkENComputationReviewReviewCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
-e:financialNetworkENComputationReviewReviewSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:SourceVersion .
+e:financialNetworkENRelativeWeightModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkENModel .
+e:financialNetworkENRelativeWeightEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:financialNetworkENRelativeWeightDebtor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
+e:financialNetworkENRelativeWeightCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
+e:financialNetworkENComputationReviewCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
+e:financialNetworkENComputationReviewSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:SourceVersion .
 
 e:financialNetworkENModelUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
 e:financialNetworkENModelMechanism a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
@@ -64,8 +64,8 @@ e:financialNetworkENNodePaymentPositionOutsideCash a owl:DatatypeProperty ; rdfs
 e:financialNetworkENNodePaymentPositionOutgoingTotal a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionIncomingComputed a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionProposedPayment a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
-e:financialNetworkENRelativeWeightWeightValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range xsd:decimal .
-e:financialNetworkENComputationReviewReviewMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
-e:financialNetworkENComputationReviewReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
-e:financialNetworkENComputationReviewReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:decimal .
-e:financialNetworkENComputationReviewReviewLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
+e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range xsd:decimal .
+e:financialNetworkENComputationReviewMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
+e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
+e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:decimal .
+e:financialNetworkENComputationReviewLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .

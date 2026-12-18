@@ -28,9 +28,9 @@ PROPS = {'industryEvolutionSpecificationModel','industryEvolutionSpecificationSc
          'strategicInvestmentSpecificationAgent','strategicInvestmentSpecificationModel','strategicInvestmentSpecificationClaim',
          'strategicInvestmentSpecificationGame','innovationCompetitionAccountModel','innovationCompetitionAccountClaim',
          'innovationCompetitionAccountEvidence','technologyAdoptionAccountClaim','technologyAdoptionAccountModel',
-         'capacityAdjustmentAccountClaim','capacityAdjustmentAccountAgent','dynamicCompetitionScenarioScenarioModel',
-         'dynamicCompetitionScenarioScenarioEvolution','dynamicCompetitionScenarioScenarioTransition',
-         'dynamicCompetitionScenarioScenarioClaim','industrialDynamicsMechanismAccountClaim','industrialDynamicsMechanismAccountEvidence',
+         'capacityAdjustmentAccountClaim','capacityAdjustmentAccountAgent','dynamicCompetitionScenarioModel',
+         'dynamicCompetitionScenarioEvolution','dynamicCompetitionScenarioTransition',
+         'dynamicCompetitionScenarioClaim','industrialDynamicsMechanismAccountClaim','industrialDynamicsMechanismAccountEvidence',
          'industrialDynamicsMechanismAccountRival','industrialDynamicsMechanismAccountContext'}
 
 def load(filename):
@@ -86,9 +86,9 @@ def make_novel_case():
       (x.entryPath, E.marketEntryExitAssessmentTransitionClaim, x.entryClaim),
       (x.entryPath, E.marketEntryExitAssessmentTransitionEvidence, x.sourceVersionEvidence),
       (x.fallbackPath, RDF.type, E.DynamicCompetitionScenario),
-      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioEvolution, x.newIndustry),
-      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioTransition, x.entryPath),
-      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioClaim, x.counterfactual),
+      (x.fallbackPath, E.dynamicCompetitionScenarioEvolution, x.newIndustry),
+      (x.fallbackPath, E.dynamicCompetitionScenarioTransition, x.entryPath),
+      (x.fallbackPath, E.dynamicCompetitionScenarioClaim, x.counterfactual),
       (x.p1, RDF.type, E.Proposition),
       (x.p2, RDF.type, E.Proposition),
       (x.entryClaim, RDF.type, E.Proposition),
@@ -124,7 +124,7 @@ def test_inventory_exact(graph):
 def test_imports_previous_stage(graph):
     o=URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics')
     assert (o,OWL.imports,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand')) in graph
-    assert (o,OWL.versionIRI,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics/0.1.0-alpha.2')) in graph
+    assert (o,OWL.versionIRI,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics/0.1.0-alpha.3')) in graph
 
 
 def test_existing_terms_not_redeclared(graph,combined):
@@ -148,7 +148,7 @@ def test_novel_case_multiple_scopes_rival_mechanisms(combined):
     assert scopes == {x.scopeA,x.scopeB}
     assert rivals == {x.learningDrivenEntry,x.capacityDrivenExit}
     assert (x.learningDrivenEntry,E.industrialDynamicsMechanismAccountRival,x.capacityDrivenExit) in g
-    assert (x.fallbackPath,E.dynamicCompetitionScenarioScenarioClaim,x.counterfactual) in g
+    assert (x.fallbackPath,E.dynamicCompetitionScenarioClaim,x.counterfactual) in g
 
 
 def test_novel_case_does_not_assert_real_world_outcomes(combined):
@@ -166,7 +166,7 @@ def test_novel_case_does_not_assert_real_world_outcomes(combined):
 def test_nonconvergent_industry_paths_can_coexist():
     x,g=make_novel_case()
     g.add((x.alternativePath,RDF.type,E.DynamicCompetitionScenario))
-    g.add((x.alternativePath,E.dynamicCompetitionScenarioScenarioClaim,x.differentCounterfactual))
+    g.add((x.alternativePath,E.dynamicCompetitionScenarioClaim,x.differentCounterfactual))
     assert len(list(g.subjects(RDF.type,E.DynamicCompetitionScenario)))==2
     assert len(set(g.objects(x.newIndustry,E.industryEvolutionSpecificationMechanism)))==2
 

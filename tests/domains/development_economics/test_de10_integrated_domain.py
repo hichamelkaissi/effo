@@ -43,6 +43,8 @@ EXTERNAL_IMPORTS = {
 }
 # Exact source locations verified against upstream EFFO at DE10 release preparation.
 EXTERNAL_CLASSES = {
+ 'ContextTransferAssessment':'ontology/extensions/epistemology/epistemic-evaluation.ttl',
+ 'EpistemicRevisionRecord':'ontology/extensions/epistemology/epistemic-evaluation.ttl',
  'CausalIdentificationArgument':'ontology/domains/statistics/causal-identification.ttl',
  'Context':'ontology/foundations/entity.ttl',
  'ContingentFinancialSupportSpecification':'ontology/domains/financial-support/contingent-financial-support.ttl',

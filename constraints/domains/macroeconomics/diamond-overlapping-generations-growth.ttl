@@ -50,31 +50,31 @@ e:DiamondClaimShape a sh:NodeShape ; sh:targetClass e:DiamondConditionalClaim ;
  sh:sparql [ sh:message "Theoretical claim and all its premises must belong to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diamondConditionalClaimModel ?m ; e:macroTheoreticalClaimModel ?n . FILTER (?m != ?n) }""" ] ;
  sh:sparql [ sh:message "A Diamond claim cannot borrow an assumption from another model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diamondConditionalClaimModel ?m ; e:diamondConditionalClaimAssumption ?a . FILTER NOT EXISTS { ?a e:macroStructuralAssumptionModel ?m } }""" ] .
 e:DiamondTransferShape a sh:NodeShape ; sh:targetClass e:DiamondEmpiricalTransfer ;
- sh:property [ sh:path e:diamondEmpiricalTransferClaim ; sh:minCount 1 ; sh:class e:DiamondConditionalClaim ] ;
- sh:property [ sh:path e:diamondEmpiricalTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
- sh:property [ sh:path e:diamondEmpiricalTransferLimitations ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:empiricalTransferPremise ; sh:minCount 1 ; sh:class e:DiamondConditionalClaim ] ;
+ sh:property [ sh:path e:empiricalTransferStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] ;
+ sh:property [ sh:path e:assessmentCaveat ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:sparql [ sh:message "Supported transfer needs independent empirical evidence and a warrant with the exact theoretical premise." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX adopt: <urn:effo:empirical-adoption:>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT $this WHERE {
-  $this e:diamondEmpiricalTransferStatus "supported"^^xsd:string .
+  $this e:empiricalTransferStatus "supported"^^xsd:string .
   FILTER NOT EXISTS {
-    $this adopt:targetProposition ?target ; adopt:inquiry ?ctx ;
-          e:diamondEmpiricalTransferClaim ?premise ; e:diamondEmpiricalTransferWarrant ?w ;
-          e:diamondEmpiricalTransferEvidence ?ev .
+    $this adopt:targetProposition ?target ; e:epistemicContext ?ctx ;
+          e:empiricalTransferPremise ?premise ; e:empiricalTransferWarrant ?w ;
+          e:hasEvidence ?ev .
     ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
        e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
        e:guardianWarrantDisposition "supported"^^xsd:string .
     ?ev a e:EvidenceItem ; e:evidenceSource ?source .
     FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
     FILTER NOT EXISTS { $this adopt:targetProposition ?other . FILTER (?other != ?target) }
-    FILTER NOT EXISTS { $this adopt:inquiry ?other . FILTER (?other != ?ctx) }
-    FILTER NOT EXISTS { $this e:diamondEmpiricalTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { $this e:epistemicContext ?other . FILTER (?other != ?ctx) }
+    FILTER NOT EXISTS { $this e:empiricalTransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }
     FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
     FILTER NOT EXISTS { ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
     FILTER NOT EXISTS { ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }
     FILTER NOT EXISTS {
-      $this e:diamondEmpiricalTransferClaim ?required .
+      $this (e:empiricalTransferPremise|e:transferBridgePremise) ?required .
       FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?required }
     }
   }

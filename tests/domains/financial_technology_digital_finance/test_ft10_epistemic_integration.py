@@ -35,14 +35,14 @@ def test_ft10_imports_and_exact_entry(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in entry
 
 def test_ft10_full_register_stage_invariants(g,reg,all_g):
- expect=[(20,15),(26,23),(21,25),(22,32),(22,37),(24,45),(23,48),(23,48),(24,53),(18,44)]
+ expect=[(20,15),(26,23),(21,25),(22,32),(22,37),(24,45),(23,48),(23,48),(24,53),(18,41)]
  assert reg['stage']=='FT10' and reg['version']=='0.1.0-alpha.10'
  for i,(c,p) in enumerate(expect,1):
   key=f'FT{i}'
   assert reg['stage_counts'][key]=={'classes':c,'properties':p}
   assert sum(x['introduced_in']==key for x in reg['classes'])==c
   assert sum(x['introduced_in']==key for x in reg['object_properties'])==p
- assert len(reg['classes'])==223 and len(reg['object_properties'])==370
+ assert len(reg['classes'])==223 and len(reg['object_properties'])==367
  for k in ('classes','object_properties','datatype_properties'):
   assert len({x['iri'] for x in reg[k]})==len(reg[k])
  assert set(x['iri'] for x in reg['classes']).isdisjoint(x['iri'] for x in reg['object_properties'])
@@ -72,8 +72,10 @@ def test_ft10_distinguishes_claim_inference_and_observation(g):
  assert (E.digitalGraphStatementClaim,RDFS.range,E.Proposition) in g
 
 def test_ft10_qualified_regulation_and_transfer(g):
- assert (E.digitalRegulatoryJurisdiction,RDFS.range,E.Jurisdiction) in g
- assert (E.digitalRegulatoryContext,RDFS.range,E.Context) in g
+ rights = Graph().parse(ROOT / 'ontology/core/rights-obligations.ttl')
+ assert (E.DigitalFinanceRegulatoryApplicabilityAssessment,RDFS.subClassOf,E.RegulatoryApplicabilityAssessment) in g
+ assert (E.regulatoryRuleApplicabilityAssessmentJurisdiction,RDFS.range,E.Jurisdiction) in rights
+ assert (E.regulatoryAssessmentContext,RDFS.range,E.Context) in rights
  assert (E.digitalTransferDefeater,RDFS.range,E.InformationContent) in g
  assert (E.digitalTransferBoundaryCondition,RDFS.range,E.Proposition) in g
  assert not list(g.triples((None,OWL.sameAs,None)))

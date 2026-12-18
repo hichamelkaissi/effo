@@ -147,8 +147,8 @@ def test_unaccounted_premise(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('rule,premise,app,status,assessment', [
-    (T.epistemicRule, E.epistemicConditionalRulePremise, T.epistemicApplication, E.epistemicConditionalApplicationStatus, E.epistemicConditionalApplicationAssessment),
-    (T.informationRule, E.gameInformationConditionalRulePremise, T.informationApplication, E.gameInformationConditionalApplicationStatus, E.gameInformationConditionalApplicationAssessment)
+    (T.epistemicRule, E.epistemicConditionalRulePremise, T.epistemicApplication, E.premiseApplicabilityStatus, E.epistemicConditionalApplicationAssessment),
+    (T.informationRule, E.gameInformationConditionalRulePremise, T.informationApplication, E.premiseApplicabilityStatus, E.gameInformationConditionalApplicationAssessment)
 ])
 def test_missing_registered_premise(rule,premise,app,status,assessment):
     g = fixture()
@@ -168,7 +168,7 @@ def test_rejected_premise_disallows_satisfied():
     g=fixture()
     g.set((T.epistemicAssessment, E.assumptionDisposition, Literal('rejected', datatype=XSD.string)))
     assert not conforms(g)
-    g.set((T.epistemicApplication, E.epistemicConditionalApplicationStatus, Literal('assumptions-violated', datatype=XSD.string)))
+    g.set((T.epistemicApplication, E.premiseApplicabilityStatus, Literal('assumptions-violated', datatype=XSD.string)))
     assert conforms(g)
 
 def test_model_belief_does_not_imply_actual_knowledge():

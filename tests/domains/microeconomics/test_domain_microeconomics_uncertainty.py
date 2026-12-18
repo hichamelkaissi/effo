@@ -109,10 +109,10 @@ def test_unrelated_premise_assessment():
     g=changed(add=[(F.validApplication,E.uncertaintyApplicationAssessment,F.extra),(F.extra,RDF.type,E.AssumptionAssessment),(F.extra,E.modelAssumptionAssessment,F.euModel),(F.extra,E.assessedProposition,F.otherClaim),(F.extra,E.assumptionDisposition,Literal('adopted',datatype=XSD.string))]);assert not conforms(g)
 
 def test_violation_needs_rejection():
-    g=changed(remove=[(F.alternativeApplication,E.uncertaintyApplicationStatus,Literal('assumptions-violated',datatype=XSD.string))],add=[(F.alternativeApplication,E.uncertaintyApplicationStatus,Literal('unresolved',datatype=XSD.string))]);assert not conforms(g)
+    g=changed(remove=[(F.alternativeApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string))],add=[(F.alternativeApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string))]);assert not conforms(g)
 
 def test_unresolved_with_missing_premise():
-    g=graph(FIXTURE);g.remove((F.alternativeApplication,E.uncertaintyApplicationAssessment,F.rejectIndependence));g.remove((F.alternativeApplication,E.uncertaintyApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)));g.add((F.alternativeApplication,E.uncertaintyApplicationStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(g)
+    g=graph(FIXTURE);g.remove((F.alternativeApplication,E.uncertaintyApplicationAssessment,F.rejectIndependence));g.remove((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)));g.add((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(g)
 
 def test_registry_documented():
     g=graph(ONTOLOGY)

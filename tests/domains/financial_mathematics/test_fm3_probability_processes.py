@@ -35,7 +35,7 @@ def test_registry_all_three_phases(graphs,reg):
   assert not cs.intersection(current_c)
   assert not ps.intersection(current_p)
   cs |=current_c;ps |=current_p
- assert len(cs)==46 and len(ps)==178
+ assert len(cs)==46 and len(ps)==177
  assert cs==set().union(*(set(reg['phase_history'][n]['new_classes']) for n in PATHS))
  assert ps==set().union(*(set(reg['phase_history'][n]['new_object_properties']) for n in PATHS))
 
@@ -134,7 +134,7 @@ def test_competing_models_and_model_risk(g):
  data=Graph()
  for model in (x.model_a,x.model_b,x.new_paper_model):
   data.add((x.comparison,E.financialUncertaintyComparisonAccountCandidate,model))
- data.add((x.assessment,E.financialStochasticModelAssessmentAssessmentChallenge,x.non_stationarity_challenge))
+ data.add((x.assessment,E.financialStochasticModelAssessmentChallenge,x.non_stationarity_challenge))
  assert len(list(data.objects(x.comparison,E.financialUncertaintyComparisonAccountCandidate)))==3
  assert not list(g.triples((E.financialUncertaintyComparisonAccountCandidate,RDF.type,OWL.FunctionalProperty)))
 

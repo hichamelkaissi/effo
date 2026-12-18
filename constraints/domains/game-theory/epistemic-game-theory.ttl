@@ -95,18 +95,18 @@ e:AlignmentEpistemicgametheory7 a sh:NodeShape ; sh:targetClass e:EpistemicCondi
  sh:select """SELECT $this WHERE { $this e:epistemicConditionalApplicationModel ?m ; e:epistemicConditionalApplicationContext ?target . FILTER NOT EXISTS { ?target e:evaluationModel ?m } }""" ] .
 
 e:ApplicationStatusEpistemicgametheory a sh:NodeShape ; sh:targetClass e:EpistemicConditionalApplication ;
- sh:property [ sh:path e:epistemicConditionalApplicationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] ;
+ sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] ;
  sh:sparql [ sh:message "No unregistered premise assessments or cross-model assessments." ; sh:select """SELECT $this WHERE {
  $this e:epistemicConditionalApplicationRule ?r ; e:epistemicConditionalApplicationModel ?m ; e:epistemicConditionalApplicationAssessment ?a .
  FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:epistemicConditionalRulePremise ?p }
  }""" ] ;
  sh:sparql [ sh:message "Satisfied status requires all and only assessed, adopted premises." ; sh:select """SELECT $this WHERE {
- $this e:epistemicConditionalApplicationStatus ?status ; e:epistemicConditionalApplicationRule ?r ; e:epistemicConditionalApplicationModel ?m . FILTER(STR(?status) = 'assumptions-satisfied')
+ $this e:premiseApplicabilityStatus ?status ; e:epistemicConditionalApplicationRule ?r ; e:epistemicConditionalApplicationModel ?m . FILTER(STR(?status) = 'assumptions-satisfied')
  { ?r e:epistemicConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:epistemicConditionalApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = 'adopted') } }
  UNION { $this e:epistemicConditionalApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != 'adopted') }
  }""" ] ;
  sh:sparql [ sh:message "Violated status requires a rejected registered premise." ; sh:select """SELECT $this WHERE {
- $this e:epistemicConditionalApplicationStatus ?status ; e:epistemicConditionalApplicationRule ?r . FILTER(STR(?status) = 'assumptions-violated')
+ $this e:premiseApplicabilityStatus ?status ; e:epistemicConditionalApplicationRule ?r . FILTER(STR(?status) = 'assumptions-violated')
  FILTER NOT EXISTS { $this e:epistemicConditionalApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:epistemicConditionalRulePremise ?p . FILTER(STR(?d) = 'rejected') }
  }""" ] .
 
@@ -124,14 +124,14 @@ e:Phase39EGTConditionalStatus a sh:NodeShape ;
   }""" ] ;
  sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
   sh:select """SELECT $this WHERE {
-   $this e:epistemicConditionalApplicationStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
    FILTER(STR(?status) = 'assumptions-violated')
    FILTER NOT EXISTS { ?rule e:epistemicConditionalRulePremise ?p . $this e:epistemicConditionalApplicationAssessment ?a .
      ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
   sh:select """SELECT $this WHERE {
-   $this e:epistemicConditionalApplicationStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
    FILTER(STR(?status) = 'unresolved')
    FILTER NOT EXISTS { ?rule e:epistemicConditionalRulePremise ?p .
      FILTER NOT EXISTS { $this e:epistemicConditionalApplicationAssessment ?a .
@@ -139,7 +139,7 @@ e:Phase39EGTConditionalStatus a sh:NodeShape ;
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
   sh:select """SELECT $this WHERE {
-   $this e:epistemicConditionalApplicationStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:epistemicConditionalApplicationRule ?rule ; e:epistemicConditionalApplicationModel ?m .
    FILTER(STR(?status) = 'unresolved')
    ?rule e:epistemicConditionalRulePremise ?p . $this e:epistemicConditionalApplicationAssessment ?a .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .

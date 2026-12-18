@@ -202,7 +202,8 @@ def test_a23_representation_extension_exact_reviewed_signatures():
         assert set(source.objects(p, RDFS.range)) == {E[entry["range"]]}
         assert set(target.objects(q, RDFS.domain)) == {E.InformationContent}
         assert set(target.objects(q, RDFS.range)) == {E[entry["range"]]}
-        hierarchy = source + load("ontology/domains/international-economics-finance/international-relations-foundations.ttl")
+        hierarchy = (source + load("ontology/extensions/epistemology/epistemic-evaluation.ttl")
+                     + load("ontology/domains/international-economics-finance/international-relations-foundations.ttl"))
         assert sub_class_of(hierarchy, E[entry["domain"]], E.InformationContent)
     for entry in spec["excluded"]:
         assert (E[entry["source"]], RDFS.subPropertyOf, E[entry["target"]]) not in bridge
@@ -216,7 +217,7 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     bridge = load(spec["bridge_file"])
     d = Namespace("urn:effo:a2:unseen:")
     graph = Graph()
-    graph.add((d.transfer, E.industrialTransferAssessmentPremise, d.premise))
+    graph.add((d.transfer, E.transferBridgePremise, d.premise))
     graph.add((d.transfer, E.industrialTransferAssessmentCandidateClaim, d.conclusion))
     graph.add((d.revision, E.industrialEpistemicRevisionSource, d.source))
     graph.add((d.mechanism, E.internationalMechanismDescriptionAssessmentSource, d.source))
@@ -231,7 +232,7 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     DeductiveClosure(RDFS_Semantics).expand(graph)
     assert set(graph.objects(d.transfer, E.representationProposition)) == {d.premise, d.conclusion}
     assert set(graph.subjects(E.representationSource, d.source)) == {d.revision, d.mechanism}
-    assert (d.transfer, E.industrialTransferAssessmentPremise, d.conclusion) not in graph
+    assert (d.transfer, E.transferBridgePremise, d.conclusion) not in graph
     assert (d.other, E.industrialTransferAssessmentCandidateClaim, d.otherClaim) not in graph
     assert (d.assessment, E.representationProposition, d.unverified) not in graph
     assert (d.assessment, RDF.type, E.InformationContent) not in graph
@@ -259,8 +260,8 @@ def test_a23_cross_domain_projection_preserves_original_roles():
     spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
     d = Namespace("urn:effo:a2:unseen-projection:")
     data = Graph()
-    data.add((d.transfer, E.industrialTransferAssessmentSourceContext, d.origin))
-    data.add((d.transfer, E.industrialTransferAssessmentTargetContext, d.destination))
+    data.add((d.transfer, E.transferSourceContext, d.origin))
+    data.add((d.transfer, E.transferTargetContext, d.destination))
     data.add((d.composition, E.scopedMechanismCompositionContext, d.destination))
     data.add((d.step, E.conditionalCompositionStepModel, d.model))
     data.add((d.assessment, E.industrialHypothesisAssessmentEvidence, d.evidence))
@@ -274,12 +275,12 @@ def test_a23_cross_domain_projection_preserves_original_roles():
     results = {(row.record, row.predicate, row.value, str(row.role))
                for row in data.query(query)}
     assert results == {
-        (d.transfer, E.industrialTransferAssessmentSourceContext, d.origin, "transfer origin"),
-        (d.transfer, E.industrialTransferAssessmentTargetContext, d.destination, "transfer destination"),
+        (d.transfer, E.transferSourceContext, d.origin, "transfer origin"),
+        (d.transfer, E.transferTargetContext, d.destination, "transfer destination"),
         (d.composition, E.scopedMechanismCompositionContext, d.destination, "composition review scope"),
     }
     assert set(data) == before
-    assert (d.transfer, E.industrialTransferAssessmentSourceContext, d.destination) not in data
+    assert (d.transfer, E.transferSourceContext, d.destination) not in data
     assert (d.assessment, E.hasEvidence, d.evidence) not in data
 
 

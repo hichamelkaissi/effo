@@ -30,7 +30,7 @@ def test_cumulative_vocabulary_ownership(graphs,r):
   seen_c|=c;seen_p|=p
  assert seen_c==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,10))) and seen_p==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,10)))
  assert len(seen_c)==153
- assert len(seen_p)==749
+ assert len(seen_p)==745
  assert all(f'FM{i}' in r['phase_history'] for i in range(1,10))
 def test_annotated_owl_conservative(g):
  for ty in (OWL.Class,OWL.ObjectProperty):

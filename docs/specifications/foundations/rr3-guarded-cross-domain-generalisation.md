@@ -37,7 +37,7 @@ No `owl:sameAs`, `owl:equivalentClass`, `owl:equivalentProperty`, `owl:propertyC
 
 ## 3. Operational gates
 
-The `scripts.rr3_guarded_generalisation` read-only diagnostic accepts RR2 *named-graph* TriG input and a **separate** Turtle review graph. The default cases use RR2's synthetic cross-domain descriptive-edge G5 preview, but `--pattern-input` accepts any independently authored finite G5 rule/application/fact graph (including wholly non-financial predicates). Source and target rule applications may be explicitly nominated using `scopedGeneralisationAssessmentSourceG5Application` and `scopedGeneralisationAssessmentTargetG5Application`.
+The `scripts.rr3_guarded_generalisation` read-only diagnostic accepts RR2 *named-graph* TriG input and a **separate** Turtle review graph. The default cases use RR2's synthetic cross-domain descriptive-edge G5 preview, but `--pattern-input` accepts any independently authored finite G5 rule/application/fact graph (including wholly non-financial predicates). Source and target rule applications may be explicitly nominated using `scopedGeneralisationAssessmentSourceStructuralApplication` and `scopedGeneralisationAssessmentTargetStructuralApplication`.
 
 **Structural gate (G5):** each RR2 interpretation must be unique across named graphs, have unambiguous required fields, and have a G5 structural candidate supported by application-local fact witnesses. No match may combine facts from different G5 model applications or different contexts. Ambiguous unselected matches are rejected.
 

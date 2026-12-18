@@ -5,6 +5,7 @@ Every test executes in strict CI; no conditional skips or historical pass reuse.
 import json
 from hashlib import sha256
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 
 import pytest
 from rdflib import Graph, OWL, RDF, RDFS, URIRef
@@ -109,7 +110,7 @@ def test_focused_export_matches_byte_locked_guardian_and_has_eight_documents(tmp
     assert (root / SOURCE).read_bytes() == before
     assert export['closure_document_count_including_export'] == 8
     assert set(x['path'] for x in export['import_closure'].values()) == REQUIRED_PATHS
-    assert export['historical_source_sha256'] == sha256(before).hexdigest()
+    assert export['historical_source_sha256'] == sha256(historical_bytes(root, SOURCE)).hexdigest()
     assert export['release_ready'] is False
     assert export['assertions_accepted_as_true'] is False
     assert export['previous_test_results_reused'] is False
@@ -135,7 +136,7 @@ def test_focused_export_keeps_every_source_vocabulary_axiom(tmp_path):
     root = _root(tmp_path)
     build(tmp_path/'export', root)
     from scripts.build_guardian_focused_distribution import _ontology_metadata
-    original = Graph().parse(root / SOURCE, format='turtle')
+    original = historical_graph(root, SOURCE)
     derived = Graph().parse(tmp_path/'export'/OUTPUT_NAME, format='turtle')
     a = original - _ontology_metadata(original, URIRef(ORIGINAL_IRI))
     b = derived - _ontology_metadata(derived, URIRef(EXPORT_IRI))

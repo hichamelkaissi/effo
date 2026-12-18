@@ -56,7 +56,7 @@ e:ConsumerRuleApplicationShape a sh:NodeShape ; sh:targetClass e:ConsumerRuleApp
  sh:property [sh:path e:consumerApplicationAssessment; sh:minCount 1; sh:class e:AssumptionAssessment];
  sh:property [sh:path e:consumerApplicationClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
  sh:property [sh:path e:consumerApplicationEpistemicContext; sh:minCount 1; sh:maxCount 1; sh:class e:EpistemicEvaluationContext];
- sh:property [sh:path e:consumerApplicationStatus; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string;
+ sh:property [sh:path e:premiseApplicabilityStatus; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string;
               sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string)] .
 
 # Model-identity checks, deliberately structural rather than deductive.
@@ -93,20 +93,20 @@ e:ConsumerApplicationConclusionConsistency a sh:NodeShape ; sh:targetClass e:Con
 e:ConsumerApplicationSatisfiedPremiseCompleteness a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-satisfied application must explicitly adopt EVERY required rule proposition in the same model.";
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
-   $this e:consumerApplicationStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?rule ; e:consumerApplicationModel ?model .
+   $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?rule ; e:consumerApplicationModel ?model .
    ?rule e:consumerRuleRequires ?needed .
    FILTER NOT EXISTS { $this e:consumerApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:modelAssumptionAssessment ?model ; e:assumptionDisposition "adopted"^^xsd:string . }
  }"""] .
 e:ConsumerApplicationSatisfiedPremiseNoContradiction a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-satisfied application cannot contain a rejected or undecided assessment of a required premise.";
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
-   $this e:consumerApplicationStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?r ; e:consumerApplicationAssessment ?a .
+   $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?r ; e:consumerApplicationAssessment ?a .
    ?r e:consumerRuleRequires ?required . ?a e:assessedProposition ?required ; e:assumptionDisposition ?disposition .
    FILTER(?disposition != "adopted"^^xsd:string)
  }"""] .
 e:ConsumerApplicationViolatedRequiresRejection a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
  sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-violated record requires a rejected assessment of at least one required premise.";
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
-   $this e:consumerApplicationStatus "assumptions-violated"^^xsd:string ; e:consumerApplicationRule ?r .
+   $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:consumerApplicationRule ?r .
    FILTER NOT EXISTS { ?r e:consumerRuleRequires ?required . $this e:consumerApplicationAssessment ?a . ?a e:assessedProposition ?required ; e:assumptionDisposition "rejected"^^xsd:string . }
  }"""] .

@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/solow-swan-growth> ;
  rdfs:label "EFFO Phase 4.3b: Ramsey-Cass-Koopmans growth theory"@en ;
  rdfs:comment "Model-indexed infinite-horizon growth theory: necessary Euler and boundary conditions, feasibility and empirical inference are separate; no source is accorded automatic truth."@en .
@@ -31,7 +31,7 @@ e:RamseyOptimalityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent 
 
 e:RamseyComparativeStaticClaim a owl:Class ; rdfs:subClassOf e:MacroTheoreticalClaim ; rdfs:label "RamseyComparativeStaticClaim"@en ; rdfs:comment "A source-qualified, assumption-dependent in-model comparative-static proposition."@en .
 
-e:RamseyEmpiricalTransferAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyEmpiricalTransferAssessment"@en ; rdfs:comment "An assessment of whether a Ramsey theoretical result can be applied to specific empirical evidence."@en .
+e:RamseyEmpiricalTransferAssessment a owl:Class ; rdfs:subClassOf e:ContextTransferAssessment ; rdfs:label "RamseyEmpiricalTransferAssessment"@en ; rdfs:comment "An assessment of whether a Ramsey theoretical result can be applied to specific empirical evidence."@en .
 
 e:RamseySolowComparison a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseySolowComparison"@en ; rdfs:comment "A comparison of model specifications, particularly exogenous saving versus optimised consumption, not an equivalence statement."@en .
 
@@ -79,14 +79,6 @@ e:ramseyCandidateModel a owl:ObjectProperty ; rdfs:domain e:RamseyBalancedGrowth
 
 e:ramseyClaimCandidate a owl:ObjectProperty ; rdfs:domain e:RamseyComparativeStaticClaim ; rdfs:range e:RamseyBalancedGrowthCandidate ; rdfs:label "ramseyClaimCandidate"@en ; rdfs:comment "Candidate equilibria addressed by the theoretical result."@en .
 
-e:ramseyTransferClaim a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:RamseyComparativeStaticClaim ; rdfs:label "ramseyTransferClaim"@en ; rdfs:comment "The theoretical proposition proposed for empirical use."@en .
-
-e:ramseyTransferEvidence a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "ramseyTransferEvidence"@en ; rdfs:comment "Direct empirical evidence relevant to the proposed transfer."@en .
-
-e:ramseyTransferWarrant a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "ramseyTransferWarrant"@en ; rdfs:comment "Inference warrant linking theoretical premise and empirical conclusion."@en .
-
-e:ramseyTransferContext a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "ramseyTransferContext"@en ; rdfs:comment "Context for evaluating external validity."@en .
-
 e:ramseyComparisonRamsey a owl:ObjectProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyComparisonRamsey"@en ; rdfs:comment "Ramsey specification being compared."@en .
 
 e:ramseyComparisonSolow a owl:ObjectProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range e:SolowSwanModel ; rdfs:label "ramseyComparisonSolow"@en ; rdfs:comment "Solow specification being compared."@en .
@@ -110,10 +102,6 @@ e:ramseyParameterName a owl:DatatypeProperty ; rdfs:domain e:RamseyParameter ; r
 e:ramseyOptimalityStatus a owl:DatatypeProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyOptimalityStatus"@en ; rdfs:comment "An epistemic checking status, not an objectively established truth value."@en .
 
 e:ramseyOptimalityLimitations a owl:DatatypeProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyOptimalityLimitations"@en ; rdfs:comment "Limitations of a reported optimality assessment."@en .
-
-e:ramseyTransferStatus a owl:DatatypeProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyTransferStatus"@en ; rdfs:comment "Current qualified empirical transfer assessment."@en .
-
-e:ramseyTransferLimitations a owl:DatatypeProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyTransferLimitations"@en ; rdfs:comment "Limitations and threats to empirical transfer."@en .
 
 e:ramseyComparisonScope a owl:DatatypeProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range xsd:string ; rdfs:label "ramseyComparisonScope"@en ; rdfs:comment "The precise modelling difference and validity conditions of comparison."@en .
 

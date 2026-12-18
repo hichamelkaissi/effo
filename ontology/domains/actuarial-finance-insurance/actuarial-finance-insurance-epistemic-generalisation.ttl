@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation/0.1.0-alpha.2> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation/0.1.0-alpha.3> ;
   owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging>,
               <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies>,
               <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
@@ -78,7 +78,7 @@ e:ActuarialKGQualificationAssessment a owl:Class ;
   rdfs:comment "Evaluation of whether a proposed KG representation is supported, caveated, contested or unsuitable in an identified context; no automatic publication."@en .
 
 e:ActuarialRegulatoryScopeAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:subClassOf e:EvidenceAssessment, e:RegulatoryApplicabilityAssessment ;
   rdfs:label "ActuarialRegulatoryScopeAssessment"@en ;
   rdfs:comment "Review of a cited legal, supervisory or accounting rule under stated jurisdiction, version, date and factual context; not a compliance determination."@en .
 
@@ -231,16 +231,6 @@ e:actuarialAssumptionPortabilityAssessmentClaim a owl:ObjectProperty ;
   rdfs:domain e:ActuarialAssumptionPortabilityAssessment ; rdfs:range e:Proposition ;
   rdfs:label "actuarialAssumptionPortabilityAssessmentClaim"@en ;
   rdfs:comment "Proposition concerning scope or transportability being assessed."@en .
-
-e:actuarialDefeaterReviewTarget a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialDefeaterReview ; rdfs:range e:EvidenceAssessment ;
-  rdfs:label "actuarialDefeaterReviewTarget"@en ;
-  rdfs:comment "Assessment challenged or undercut by this defeater."@en .
-
-e:actuarialDefeaterReviewEvidence a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialDefeaterReview ; rdfs:range e:EvidenceItem ;
-  rdfs:label "actuarialDefeaterReviewEvidence"@en ;
-  rdfs:comment "Evidence cited by the challenge, not proof of its conclusion."@en .
 
 e:actuarialDefeaterReviewClaim a owl:ObjectProperty ;
   rdfs:domain e:ActuarialDefeaterReview ; rdfs:range e:Proposition ;
@@ -411,16 +401,6 @@ e:actuarialRegulatoryScopeAssessmentSource a owl:ObjectProperty ;
   rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:SourceVersion ;
   rdfs:label "actuarialRegulatoryScopeAssessmentSource"@en ;
   rdfs:comment "Version of the applicable source text, not necessarily current law."@en .
-
-e:actuarialRegulatoryScopeAssessmentJurisdiction a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:Jurisdiction ;
-  rdfs:label "actuarialRegulatoryScopeAssessmentJurisdiction"@en ;
-  rdfs:comment "Jurisdiction being assessed; not an automatic claim of applicability."@en .
-
-e:actuarialRegulatoryScopeAssessmentPeriod a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:TemporalContext ;
-  rdfs:label "actuarialRegulatoryScopeAssessmentPeriod"@en ;
-  rdfs:comment "Temporal scope for applicability of the relevant rule."@en .
 
 e:actuarialRegulatoryScopeAssessmentQuestion a owl:ObjectProperty ;
   rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:Proposition ;
