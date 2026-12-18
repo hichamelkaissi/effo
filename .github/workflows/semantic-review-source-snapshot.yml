@@ -1,0 +1,35 @@
+name: Temporary semantic review source snapshot
+on:
+  push:
+    branches: [fix/effo-cross-domain-semantic-consolidation]
+    paths: ['.github/workflows/semantic-review-source-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: fff8297ed98b1098da58b4b483965d3317699217
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Bundle the pinned repository revision
+        run: |
+          git branch effo-audit-base HEAD
+          git bundle create "$RUNNER_TEMP/effo-audit-base.bundle" effo-audit-base
+      - uses: actions/upload-artifact@v6
+        with:
+          name: effo-audit-base
+          path: ${{ runner.temp }}/effo-audit-base.bundle
+          retention-days: 1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download pinned Python validation dependencies
+        run: python -m pip download --only-binary=:all: -r requirements-ci.txt -d "$RUNNER_TEMP/effo-audit-wheels"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: effo-audit-wheels
+          path: ${{ runner.temp }}/effo-audit-wheels/
+          retention-days: 1
