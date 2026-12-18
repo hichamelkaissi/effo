@@ -330,3 +330,16 @@ minimisation certificate: anonymous restriction equivalence, reasoner-only
 equivalence, alternate profiles and human conceptual adjudication remain
 outside this bounded scan. No KG development is added. Review actual
 findings before interpreting successful CI as absence of semantic redundancy.
+
+## Ontology consolidation v1 — active vocabulary correction
+
+Remove the two directly redundant InformationContent superclass axioms from the
+uncertainty ontology; the intermediate ProbabilityMeasureSpecification and
+ExpectedUtilitySpecification paths retain the same entailments. IEF5 now reuses
+IEF4's assessment-context relation instead of declaring a second property with
+the identical domain, range and scope role. The old IRI is retired from the
+active TBox and the migration registry records the canonical replacement.
+The active query projection now has 17 canonical roles instead of 18 legacy
+predicate rows. The archived A2 registry preserves the historical experiment.
+Historical ontology bytes are retained separately; live validation must check
+exactly the authorised migration rather than silently change a frozen digest.

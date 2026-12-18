@@ -251,7 +251,7 @@ def test_a23_role_preserving_query_families_match_declared_ranges():
             assert set(source.objects(p, RDFS.range)) == {E[family["range"]]}
             assert member["role"]
             assert not list(bridge.triples((p, RDFS.subPropertyOf, None)))
-    assert len(seen) == 18
+    assert len(seen) == 17
 
 
 def test_a23_cross_domain_projection_preserves_original_roles():
@@ -329,10 +329,10 @@ def test_a24_comparative_ablation_all_reviewed_predicates():
                  + values + " } ?record ?predicate ?value . }")
         result.update((row.record, row.predicate, row.value, str(row.role)) for row in aligned.query(query))
     assert result == projected
-    assert len(result) == 18
+    assert len(result) == 17
     assert set(aligned) == before_query
     assert set(data) == original
-    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 18 role-tagged query rows")
+    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 17 canonical role-tagged query rows (post-consolidation)")
 
 
 def test_a24_alignment_does_not_change_paper_conditional_closure():

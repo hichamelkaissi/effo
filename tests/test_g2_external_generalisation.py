@@ -436,8 +436,9 @@ def test_a24_frozen_release():
     assert A24["baseline_commit"] == "b808de24af9c352d7c4f01bdf3d449a732c35cca"
     paths = set(A24["frozen_files"])
     assert {p.relative_to(ROOT).as_posix() for p in (ROOT / "ontology").rglob("*.ttl")} <= paths
+    from scripts.ontology_consolidation_v1 import historical_bytes
     for rel, expected in A24["frozen_files"].items():
-        raw = (ROOT / rel).read_bytes()
+        raw = historical_bytes(ROOT, rel)
         assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected, rel
 
 

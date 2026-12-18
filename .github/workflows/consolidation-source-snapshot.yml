@@ -1,12 +1,12 @@
 name: Temporary consolidation source snapshot
 on:
-  push:
-    branches: [fix/ontology-redundancy-consolidation]
-    paths: ['.github/workflows/consolidation-source-snapshot.yml']
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
   snapshot:
+    if: github.head_ref == 'fix/ontology-redundancy-consolidation'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
