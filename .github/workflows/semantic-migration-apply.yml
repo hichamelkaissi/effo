@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
-          test "$(git rev-parse HEAD^)" = "f294fe7ceb919b9b82a28e0479013dcadd4eb32d" || test "$(git show -s --format=%P HEAD)" = "f294fe7ceb919b9b82a28e0479013dcadd4eb32d"
+          git cat-file -p HEAD | grep -Fx "parent 95ce860c8389a42e541d8c25e39570778f65ffdf"
           gzip -dc .github/semantic-naming-v2.py.gz > "$RUNNER_TEMP/semantic_naming_v2.py"
           echo "d49f74e850a4104f5cd42a56f2b1658c0419b09f0d4088a452f7c2a2ff25d04b  $RUNNER_TEMP/semantic_naming_v2.py" | sha256sum -c -
           python "$RUNNER_TEMP/semantic_naming_v2.py" "$GITHUB_WORKSPACE"
