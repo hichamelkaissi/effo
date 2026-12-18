@@ -1,0 +1,45 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/environmental-climate-economics-valuation-welfare> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-valuation-welfare/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-foundations>,
+             <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice>,
+             <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations> ;
+ rdfs:label "EFFO environmental valuation and intergenerational welfare (EC4)"@en ;
+ rdfs:comment "Opt-in bridge for monetary and non-monetary environmental evaluation, contextual welfare and intergenerational comparisons. No universal discount rate, commensurability, compensation, market price, normative endorsement or empirical truth follows. Methods, assumptions, criteria and evidence may be rival, partial or revised."@en ;
+ rdfs:seeAlso <https://doi.org/10.4324/9781003213734-5>,
+              <https://www.gov.uk/government/publications/green-book-supplementary-guidance-discounting>,
+              <http://data.europa.eu/eli/reg/2024/3024/oj> .
+
+e:EnvironmentalValuationAccount a owl:Class ;
+ rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+ rdfs:label "Environmental valuation account"@en ;
+ rdfs:comment "Scoped account of the appraisal of environmental contributions, changes, losses or alternatives. May combine monetary, physical, qualitative or otherwise incomparable dimensions; not itself a monetary valuation, observed price, transaction or welfare verdict. Existing environmental referent, context, proposition and source fields qualify the account."@en ;
+ owl:disjointWith e:EconomicValueRecord .
+
+e:IntergenerationalWelfareAccount a owl:Class ;
+ rdfs:subClassOf e:EnvironmentalValuationAccount, e:WelfareEvaluationSpecification ;
+ rdfs:label "Intergenerational welfare account"@en ;
+ rdfs:comment "Environmental welfare evaluation concerning consequences across generations or time horizons, under stated evaluative criteria. Does not imply equal or unequal weighting, a discounting rule, comparable utility, actual compensation or a uniquely justified policy. Uses existing welfare model, criterion, alternative and claim fields."@en .
+
+e:environmentalValuationResult a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalValuationAccount ; rdfs:range e:EconomicValueRecord ;
+ rdfs:label "has environmental valuation result"@en ;
+ rdfs:comment "Separately identified economic value record considered in an environmental appraisal, possibly monetary or non-monetary. No correctness, commensurability or market exchange is implied; absence does not mean zero value."@en .
+
+e:environmentalValuationTimeConvention a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalValuationAccount ; rdfs:range e:FinancialTimeValueConvention ;
+ rdfs:label "has environmental valuation time convention"@en ;
+ rdfs:comment "Optional convention for time weighting or discounting economic values, including competing or conditional schedules. No specific functional form, rate, applicability or normative warrant follows."@en .
+
+e:environmentalValuationEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalValuationAccount ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has environmental valuation evidence assessment"@en ;
+ rdfs:comment "Separate evaluation of evidence for a method, estimate or claim; its presence does not establish validity, support or transferability."@en .
+
+e:intergenerationalWelfareReferent a owl:ObjectProperty ;
+ rdfs:domain e:IntergenerationalWelfareAccount ; rdfs:range e:Entity ;
+ rdfs:label "has welfare generation referent"@en ;
+ rdfs:comment "Population, cohort or model representation considered in the appraisal, including future or hypothetical referents. No existence of particular future persons, distributional outcome or preference attribution is entailed."@en .

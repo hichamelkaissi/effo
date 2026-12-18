@@ -1,0 +1,47 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/environmental-climate-economics-externalities-collective-action> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-externalities-collective-action/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-foundations>,
+              <https://w3id.org/effo/ontology/domains/public-economics/collective-provision-assessments>,
+              <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-rights-enforcement> ;
+  rdfs:label "EFFO environmental and climate economics: externalities and collective action (EC2)"@en ;
+  rdfs:comment "Opt-in bridge to collective provision and institutional rights. Rivalry, exclusion, market failure, free riding, liability, efficiency and policy effectiveness remain qualified propositions; no legal or causal conclusion is entailed merely by an account."@en ;
+  rdfs:seeAlso
+    <https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32004L0035>,
+    <https://unfccc.int/most-requested/key-aspects-of-the-paris-agreement> .
+
+e:EnvironmentalCollectiveProvisionAccount a owl:Class ;
+  rdfs:subClassOf e:EnvironmentEconomyInteractionAccount, e:CollectiveProvisionAssessmentSpecification ;
+  rdfs:label "Environmental collective provision account"@en ;
+  rdfs:comment "Scoped appraisal of environmental interactions involving collective provision, shared resources, spillovers or allocation alternatives. Neither actual provision nor public-good status follows."@en .
+
+e:EnvironmentalExternalityAccount a owl:Class ;
+  rdfs:subClassOf e:EnvironmentalCollectiveProvisionAccount ;
+  rdfs:label "Environmental externality account"@en ;
+  rdfs:comment "Account examining a possible or reported environmental spillover not fully mediated by the relevant allocation mechanism, with affected parties and allocation scope represented using existing provision fields. Neither the sign, magnitude, causal validity, market failure nor liability is established by classification."@en .
+
+e:EnvironmentalInternalisationAccount a owl:Class ;
+  rdfs:subClassOf e:EnvironmentalCollectiveProvisionAccount ;
+  rdfs:label "Environmental internalisation account"@en ;
+  rdfs:comment "Account examining an arrangement intended or claimed to incorporate environmental spillovers into decisions or allocation. May concern bargaining, community governance, liability, pricing or an unfamiliar mechanism; no implementation, completeness or efficacy is implied."@en .
+
+e:environmentalProvisionRightsArrangement a owl:ObjectProperty ;
+  rdfs:domain e:EnvironmentalCollectiveProvisionAccount ;
+  rdfs:range e:InstitutionalRightsArrangementAccount ;
+  rdfs:label "has environmental provision rights arrangement"@en ;
+  rdfs:comment "Related account of rights, access or obligations, not proof of ownership or legal applicability."@en .
+
+e:environmentalInternalisationMechanism a owl:ObjectProperty ;
+  rdfs:domain e:EnvironmentalInternalisationAccount ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "has environmental internalisation mechanism"@en ;
+  rdfs:comment "Candidate or reported mechanism for incorporating spillovers into decisions, without implying effectiveness or causal validity."@en .
+
+e:environmentalInternalisationTarget a owl:ObjectProperty ;
+  rdfs:domain e:EnvironmentalInternalisationAccount ;
+  rdfs:range e:EnvironmentalExternalityAccount ;
+  rdfs:label "has environmental internalisation target"@en ;
+  rdfs:comment "Externality account addressed by an internalisation account; the target is a representation, not proof of a realised externality or its removal."@en .

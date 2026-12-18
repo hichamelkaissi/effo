@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/environmental-climate-economics-resource-dynamics> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-resource-dynamics/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-foundations> ;
+ rdfs:label "EFFO natural resource dynamics and sustainability (EC3)"@en ;
+ rdfs:comment "Contextual resource availability, extraction, renewal and sustainability. No universal optimal extraction rule, fixed renewal classification, substitutability or sustainability conclusion is asserted."@en ;
+ rdfs:seeAlso <https://doi.org/10.4324/9781003213734-6>, <https://doi.org/10.4324/9781003213734-7>, <https://doi.org/10.4324/9781003213734-21>, <https://doi.org/10.4324/9781003213734-22>, <https://seea.un.org/en/methodology/seea-central-framework>, <http://data.europa.eu/eli/reg/2024/1991/oj> .
+
+e:NaturalResourceExtraction a owl:Class ;
+ rdfs:subClassOf e:EconomicActivity ;
+ rdfs:label "Natural resource extraction"@en ;
+ rdfs:comment "Actual economic withdrawal or harvesting of a natural resource, without presuming net depletion, ownership, legality or sale."@en .
+
+e:ResourceRegeneration a owl:Class ;
+ rdfs:subClassOf e:Process ;
+ rdfs:label "Resource regeneration"@en ;
+ rdfs:comment "Actual process restoring or replenishing resource availability, naturally or with assistance; does not establish sufficiency relative to withdrawals."@en .
+
+e:ResourceDynamicsAccount a owl:Class ;
+ rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+ rdfs:label "Resource dynamics account"@en ;
+ rdfs:comment "Scoped description of availability, scarcity, withdrawals, replenishment, discoveries or substitution, including observed, hypothetical and counterfactual trajectories. Physical and economic scarcity may differ."@en .
+
+e:ResourceSustainabilityAccount a owl:Class ;
+ rdfs:subClassOf e:ResourceDynamicsAccount ;
+ rdfs:label "Resource sustainability account"@en ;
+ rdfs:comment "Resource dynamics account examining persistence or adequacy under a stated criterion and horizon. Neither satisfaction of the criterion nor a universally preferred sustainability concept follows."@en .
+
+e:extractedNaturalResource a owl:ObjectProperty ;
+ rdfs:domain e:NaturalResourceExtraction ; rdfs:range e:NaturalResource ;
+ rdfs:label "has extracted natural resource"@en ;
+ rdfs:comment "Natural resource withdrawn by an actual extraction activity, distinct from output goods and rights."@en .
+
+e:regeneratedResource a owl:ObjectProperty ;
+ rdfs:domain e:ResourceRegeneration ; rdfs:range e:NaturalResource ;
+ rdfs:label "has regenerated natural resource"@en ;
+ rdfs:comment "Natural resource replenished by the process, without asserting a rate or long-term adequacy."@en .
+
+e:resourceDynamicsModel a owl:ObjectProperty ;
+ rdfs:domain e:ResourceDynamicsAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "has resource dynamics model"@en ;
+ rdfs:comment "Model used to describe resource dynamics, without implying predictive validity or optimality."@en .
+
+e:resourceSustainabilityCriterion a owl:ObjectProperty ;
+ rdfs:domain e:ResourceSustainabilityAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has resource sustainability criterion"@en ;
+ rdfs:comment "Explicit criterion being considered, including weak or strong sustainability, not a conclusion that it holds."@en .
+
+e:ResourceDynamicsAccount owl:disjointWith e:NaturalResourceExtraction, e:ResourceRegeneration .

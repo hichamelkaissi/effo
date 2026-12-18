@@ -1,0 +1,52 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/environmental-climate-economics-policy-market-mechanisms> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-policy-market-mechanisms/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-externalities-collective-action> ;
+ rdfs:label "EFFO environmental and climate economics: policy and market mechanisms (EC6)"@en ;
+ rdfs:comment "Optional policy and environmental-unit descriptions. Taxes, standards, subsidies, bargaining, tradable allowances and crediting arrangements are composable examples, not a closed taxonomy. No implementation, legal applicability, additionality, price, fungibility, compliance or realised mitigation follows from a description."@en ;
+ rdfs:seeAlso <https://eur-lex.europa.eu/eli/dir/2003/87/oj>, <https://unfccc.int/process-and-meetings/the-paris-agreement/article6>, <https://unfccc.int/sites/default/files/resource/Article_6.2_Reference_Manual.pdf> .
+
+e:EnvironmentalPolicyInstrumentAccount a owl:Class ;
+ rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+ rdfs:label "Environmental policy instrument account"@en ;
+ rdfs:comment "Contextual description of a proposed, reported or counterfactual instrument intended to influence environmental interactions. May be public, private or collective; does not imply adoption, enforcement, fiscal character, internalisation or efficacy."@en .
+
+e:EnvironmentalUnitAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Environmental unit account"@en ;
+ rdfs:comment "Scoped description of a unit or unit type used in an environmental allocation, crediting, tracking or compliance arrangement. Distinguishes the description from a physical quantity, entitlement, recorded transaction, or actual environmental outcome. Does not imply issuance, tradability, equivalence, additionality or validity."@en .
+
+e:environmentalPolicyRuleAccount a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalPolicyInstrumentAccount ; rdfs:range e:InstitutionalRuleInterpretationAccount ;
+ rdfs:label "has environmental policy rule account"@en ;
+ rdfs:comment "Related interpretation of a rule; no applicability or compliance is inferred."@en .
+
+e:environmentalPolicyArrangement a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalPolicyInstrumentAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "has environmental policy arrangement"@en ;
+ rdfs:comment "Related fiscal, collective provision, rights, market, or other arrangement description; no particular arrangement type or execution follows."@en .
+
+e:environmentalPolicyUnitAccount a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalPolicyInstrumentAccount ; rdfs:range e:EnvironmentalUnitAccount ;
+ rdfs:label "has environmental policy unit account"@en ;
+ rdfs:comment "Unit description considered under an instrument; does not establish issuance or use."@en .
+
+e:environmentalUnitReferent a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalUnitAccount ; rdfs:range e:Entity ;
+ rdfs:label "has environmental unit referent"@en ;
+ rdfs:comment "Referenced unit, entitlement, identifier or other subject, without automatically asserting its legal or physical type."@en .
+
+e:environmentalUnitBasisClaim a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalUnitAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has environmental unit basis claim"@en ;
+ rdfs:comment "Qualified proposition about quantification, baseline, eligibility, authorisation, lifecycle, adjustment or integrity; no assertion of truth or physical mitigation follows."@en .
+
+e:environmentalUnitContext a owl:ObjectProperty ;
+ rdfs:domain e:EnvironmentalUnitAccount ; rdfs:range e:Context ;
+ rdfs:label "has environmental unit context"@en ;
+ rdfs:comment "Framework, vintage, jurisdiction or other interpretation scope; no interchangeability across contexts follows."@en .
+
+e:EnvironmentalUnitAccount owl:disjointWith e:Occurrence, e:QuantityValue, e:EconomicRight .
