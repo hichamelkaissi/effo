@@ -1,0 +1,33 @@
+@prefix a: <urn:effo:model-revision-adoption:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# An agent applies this marker to an impact it adopts. Ordinary impact records
+# remain available for attribution, including an author's unsupported assessment.
+a:AdoptedRevisionImpactShape a sh:NodeShape ;
+  sh:targetClass a:AdoptedRevisionImpact ;
+  sh:class e:EconomicModelChangeImpact ;
+  sh:property [ sh:path a:revision ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicModelRevision ] ;
+  sh:property [ sh:path a:context ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+  sh:property [ sh:path e:emrImpactClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+  sh:property [ sh:path e:emrImpactStatus ; sh:maxCount 1 ; sh:hasValue "supported"^^xsd:string ] ;
+  sh:sparql [
+    sh:message "Adoption requires a sourced warrant for this claim in the inquiry about the revised child model." ;
+    sh:select """PREFIX a: <urn:effo:model-revision-adoption:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  FILTER NOT EXISTS {
+    $this a:revision ?revision ; a:context ?ctx ; e:emrImpactClaim ?claim ; a:warrant ?w .
+    ?revision e:emrChangeImpact $this ; e:emrChildModel ?model .
+    ?ctx e:evaluationModel ?model .
+    ?w a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim ;
+       e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^xsd:string ;
+       e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev .
+    ?premise a e:Proposition . FILTER(?premise != ?claim)
+    ?ev a e:EvidenceItem ; e:evidenceSource ?source . ?source a e:SourceVersion .
+    FILTER NOT EXISTS { ?w e:guardianWarrantDisposition ?other . FILTER(?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { $this a:openDefeater/e:guardianChallengeWarrant ?w }
+  }
+}""" ] .

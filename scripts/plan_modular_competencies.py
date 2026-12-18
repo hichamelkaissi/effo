@@ -45,27 +45,27 @@ class Case:
     links: tuple
 
 
-WELFARE = Link('evaluation', 'wfEvaluationAlternative', 'alternative',
+WELFARE = Link('evaluation', 'welfareEvaluationSpecificationAlternative', 'alternative',
                'WelfareEvaluationSpecification', 'SocialAlternativeSpecification', 'InformationContent')
-PLAYER = Link('participant', 'gtActualAgent', 'agent',
+PLAYER = Link('participant', 'gameParticipantAttributionActualAgent', 'agent',
               'GameParticipantAttribution', 'EconomicAgent', 'InformationContent')
-MACRO_MODEL = Link('macro', 'mmSource', 'source',
+MACRO_MODEL = Link('macro', 'macroeconomicModelCaseSource', 'source',
                    'MacroeconomicModelCase', 'SourceVersion', 'ModelSpecification')
-ACCOUNT = Link('mapping', 'accMappingSource', 'source',
+ACCOUNT = Link('mapping', 'accountingTaxonomyMappingSource', 'source',
                'AccountingTaxonomyMapping', 'SourceVersion', 'InformationContent')
-DEBTOR = Link('entry', 'fnEntryDebtor', 'agent',
+DEBTOR = Link('entry', 'financialNetworkLiabilityEntryDebtor', 'agent',
               'FinancialNetworkLiabilityEntry', 'EconomicAgent', 'InformationContent', 'PaymentActivity')
-NETWORK_SOURCE = Link('entry', 'fnEntrySource', 'source',
+NETWORK_SOURCE = Link('entry', 'financialNetworkLiabilityEntrySource', 'source',
                       'FinancialNetworkLiabilityEntry', 'SourceVersion', 'InformationContent', 'PaymentActivity')
-EN = Link('mechanical', 'fnENCandidateModel', 'en-model',
+EN = Link('mechanical', 'financialNetworkENCandidateModel', 'en-model',
           'FinancialNetworkENCandidate', 'FinancialNetworkENModel', 'InformationContent', 'PaymentActivity', True)
-SR = Link('strategic', 'fnSRCandidateModel', 'sr-model',
+SR = Link('strategic', 'financialNetworkStrategicCandidateSRCandidateModel', 'sr-model',
           'FinancialNetworkStrategicCandidate', 'FinancialNetworkStrategicRepaymentModel', 'InformationContent', 'PaymentActivity', True)
-DECISION = Link('decision', 'fnSRDecisionAgent', 'agent',
+DECISION = Link('decision', 'financialNetworkStrategicNodeDecisionSRDecisionAgent', 'agent',
                 'FinancialNetworkStrategicNodeDecision', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)
-FACILITY = Link('facility', 'cfSupportBeneficiary', 'agent',
+FACILITY = Link('facility', 'contingentFinancialSupportSpecificationBeneficiary', 'agent',
                 'ContingentFinancialSupportSpecification', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)
-FACILITY_SOURCE = Link('facility', 'cfSupportSource', 'source',
+FACILITY_SOURCE = Link('facility', 'contingentFinancialSupportSpecificationSource', 'source',
                        'ContingentFinancialSupportSpecification', 'SourceVersion', 'InformationContent', 'PaymentActivity', True)
 
 # The older economics chain has declared prerequisites (e.g. game imports
@@ -93,27 +93,27 @@ LEGACY_CASES = (
 STAT_DATA = D + 'statistical-data'
 STAT_ESTIMATION = D + 'statistical-estimation'
 EPISTEMIC = NS + 'ontology/epistemic-evaluation'
-DATUM = Link('datum', 'statDatumVariable', 'variable', 'StatisticalDatum',
+DATUM = Link('datum', 'statisticalDatumVariable', 'variable', 'StatisticalDatum',
              'StatisticalVariable', 'InformationContent', 'Occurrence')
-SAMPLE = Link('sample', 'statSamplePopulation', 'population', 'StatisticalSample',
+SAMPLE = Link('sample', 'statisticalSamplePopulation', 'population', 'StatisticalSample',
               'StatisticalPopulation', 'Entity', 'StatisticalDataset')
-STAT_MODEL = Link('model', 'statModelVariable', 'variable', 'StatisticalModelSpecification',
+STAT_MODEL = Link('model', 'statisticalModelSpecificationVariable', 'variable', 'StatisticalModelSpecification',
                   'StatisticalVariable', 'ModelSpecification', 'Occurrence', True)
-ESTIMAND = Link('target', 'statEstimandPopulation', 'population', 'StatisticalEstimand',
+ESTIMAND = Link('target', 'statisticalEstimandPopulation', 'population', 'StatisticalEstimand',
                 'StatisticalPopulation', 'InformationContent', 'Occurrence', True)
-ESTIMATOR = Link('estimator', 'statEstimatorRule', 'rule', 'StatisticalEstimator',
+ESTIMATOR = Link('estimator', 'statisticalEstimatorRule', 'rule', 'StatisticalEstimator',
                  'MathematicalFunction', 'InformationContent', 'Occurrence', True)
-ESTIMATE = Link('estimate', 'statEstimateEstimand', 'target', 'StatisticalEstimate',
+ESTIMATE = Link('estimate', 'statisticalEstimateEstimand', 'target', 'StatisticalEstimate',
                 'StatisticalEstimand', 'InformationContent', 'Occurrence')
-ESTIMATE_RUN = Link('estimate', 'statEstimateApplication', 'run', 'StatisticalEstimate',
+ESTIMATE_RUN = Link('estimate', 'statisticalEstimateApplication', 'run', 'StatisticalEstimate',
                     'ModelApplication', 'InformationContent', 'Occurrence')
-PROCEDURE = Link('procedure', 'statInferenceEstimator', 'estimator', 'StatisticalInference',
+PROCEDURE = Link('procedure', 'statisticalInferenceEstimator', 'estimator', 'StatisticalInference',
                  'StatisticalEstimator', 'InformationContent', 'Occurrence')
-ESTIMATE_NOT_TARGET = Link('estimate', 'statEstimateEstimand', 'target', 'StatisticalEstimate',
+ESTIMATE_NOT_TARGET = Link('estimate', 'statisticalEstimateEstimand', 'target', 'StatisticalEstimate',
                            'StatisticalEstimand', 'InformationContent', 'StatisticalEstimand')
-ESTIMATE_SOURCE = Link('estimate', 'statEstimateSource', 'source', 'StatisticalEstimate',
+ESTIMATE_SOURCE = Link('estimate', 'statisticalEstimateSource', 'source', 'StatisticalEstimate',
                        'SourceVersion', 'InformationContent', 'AssertionRecord')
-PROCEDURE_NOT_RUN = Link('procedure', 'statInferenceEstimator', 'estimator', 'StatisticalInference',
+PROCEDURE_NOT_RUN = Link('procedure', 'statisticalInferenceEstimator', 'estimator', 'StatisticalInference',
                          'StatisticalEstimator', 'InformationContent', 'ModelApplication')
 STATS = (DATUM, SAMPLE, STAT_MODEL, ESTIMAND, ESTIMATOR, ESTIMATE, ESTIMATE_RUN, PROCEDURE,
          ESTIMATE_NOT_TARGET, ESTIMATE_SOURCE, PROCEDURE_NOT_RUN)
@@ -129,23 +129,23 @@ E3_CASES = tuple(Case(c.name, c.roots, c.excluded + (STAT_DATA, STAT_ESTIMATION)
 # E4: method-neutral inference. The existing HermiT harness checks both
 # positive typing and absence of inappropriate type entailments.
 STAT_INFERENCE = D + 'statistical-inference'
-RESULT = Link('result', 'statResultProcedure', 'procedure', 'StatisticalInferenceResult',
+RESULT = Link('result', 'statisticalInferenceResultProcedure', 'procedure', 'StatisticalInferenceResult',
               'StatisticalInference', 'InformationContent', 'Occurrence', True)
-RESULT_SOURCE = Link('result', 'statResultSource', 'source', 'StatisticalInferenceResult',
+RESULT_SOURCE = Link('result', 'statisticalInferenceResultSource', 'source', 'StatisticalInferenceResult',
                      'SourceVersion', 'InformationContent', 'Proposition')
-RESULT_ASSERTION = Link('result', 'statResultAssertion', 'assertion', 'StatisticalInferenceResult',
+RESULT_ASSERTION = Link('result', 'statisticalInferenceResultAssertion', 'assertion', 'StatisticalInferenceResult',
                         'AssertionRecord', 'InformationContent', 'AssertionRecord')
-RESULT_REPRESENTATION = Link('result', 'statResultRepresentation', 'estimate', 'StatisticalInferenceResult',
+RESULT_REPRESENTATION = Link('result', 'statisticalInferenceResultRepresentation', 'estimate', 'StatisticalInferenceResult',
                              'InformationContent', 'InformationContent', 'EvidenceAssessment')
-RESULT_APPLICATION = Link('result', 'statResultApplication', 'run', 'StatisticalInferenceResult',
+RESULT_APPLICATION = Link('result', 'statisticalInferenceResultApplication', 'run', 'StatisticalInferenceResult',
                           'ModelApplication', 'InformationContent', 'ModelApplication')
-UNCERTAINTY_SOURCE = Link('uncertainty', 'statUncertaintySource', 'source', 'UncertaintyDescription',
+UNCERTAINTY_SOURCE = Link('uncertainty', 'uncertaintyDescriptionSource', 'source', 'UncertaintyDescription',
                           'SourceVersion', 'InformationContent', 'AssertionRecord')
-HYPOTHESIS = Link('procedure', 'statInferenceHypothesis', 'hypothesis', 'StatisticalInference',
+HYPOTHESIS = Link('procedure', 'statisticalInferenceHypothesis', 'hypothesis', 'StatisticalInference',
                   'Proposition', 'InformationContent', 'ModelApplication')
-UNCERTAINTY = Link('uncertainty', 'statUncertaintyProcedure', 'procedure', 'UncertaintyDescription',
+UNCERTAINTY = Link('uncertainty', 'uncertaintyDescriptionProcedure', 'procedure', 'UncertaintyDescription',
                    'StatisticalInference', 'InformationContent', 'EvidenceAssessment')
-UNCERTAINTY_TARGET = Link('uncertainty', 'statUncertaintyRepresentation', 'uncertainty-output',
+UNCERTAINTY_TARGET = Link('uncertainty', 'uncertaintyDescriptionRepresentation', 'uncertainty-output',
                           'UncertaintyDescription', 'InformationContent', 'InformationContent', 'Proposition')
 ASSERTION_CONTENT = Link('assertion', 'assertsContent', 'hypothesis', 'AssertionRecord',
                          'Proposition', 'InformationContent', 'Occurrence')
@@ -177,11 +177,11 @@ E5_CASES = tuple(Case(c.name,c.roots,c.excluded+(STAT_IDENTIFICATION,),c.links) 
 
 STAT_EVALUATION = D + 'statistical-evaluation'
 EVAL_LINKS = (
-    Link('assessment','statEvaluationCriterion','criterion','StatisticalEvaluation','InformationContent','EvidenceAssessment','Occurrence',True),
-    Link('assessment','statEvaluationDataset','dataset','StatisticalEvaluation','StatisticalDataset','InformationContent','Proposition'),
-    Link('assessment','statEvaluationCondition','condition','StatisticalEvaluation','Proposition','EvidenceAssessment','Proposition'),
-    Link('assessment','statEvaluationReference','benchmark','StatisticalEvaluation','Entity','EvidenceAssessment','ModelSpecification'),
-    Link('assessment','statEvaluationConclusionRecord','evaluation-assertion','StatisticalEvaluation','AssertionRecord','InformationContent','AssertionRecord'),
+    Link('assessment','statisticalEvaluationCriterion','criterion','StatisticalEvaluation','InformationContent','EvidenceAssessment','Occurrence',True),
+    Link('assessment','statisticalEvaluationDataset','dataset','StatisticalEvaluation','StatisticalDataset','InformationContent','Proposition'),
+    Link('assessment','statisticalEvaluationCondition','condition','StatisticalEvaluation','Proposition','EvidenceAssessment','Proposition'),
+    Link('assessment','statisticalEvaluationReference','benchmark','StatisticalEvaluation','Entity','EvidenceAssessment','ModelSpecification'),
+    Link('assessment','statisticalEvaluationConclusionRecord','evaluation-assertion','StatisticalEvaluation','AssertionRecord','InformationContent','AssertionRecord'),
     Link('assessment','assessmentMethod','evaluation-method','EvidenceAssessment','AssessmentMethod','Entity','Proposition'),
     Link('assessment','hasEvidence','evidence','EvidenceAssessment','EvidenceItem','Entity','Proposition'),
     Link('evaluation-assertion','assertsContent','evaluation-proposition','AssertionRecord','Proposition','InformationContent','Occurrence'),

@@ -1,4 +1,5 @@
 """FM3 regression and open-world competency tests; synthetic KG examples are not real data."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -20,7 +21,7 @@ def reg(): return json.loads(REG.read_text())
 
 def test_metadata_and_import(g,graphs):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in g
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows')}
 
 def test_registry_all_three_phases(graphs,reg):
@@ -68,10 +69,10 @@ def test_non_markovian_and_unfamiliar_process_kg(g):
  x=Namespace('https://example.org/fm3/nonmarkov/')
  data=Graph()
  data.add((x.process,RDF.type,E.FinancialStochasticProcessAccount))
- data.add((x.process,E.fm3ProcessIndex,x.non_linear_partial_order))
- data.add((x.process,E.fm3ProcessDependence,x.long_memory_dependence))
- data.add((x.process,E.fm3ProcessAssumption,x.unverified_regularisation))
- assert (x.process,E.fm3ProcessIndex,x.non_linear_partial_order) in data
+ data.add((x.process,E.financialStochasticProcessAccountIndex,x.non_linear_partial_order))
+ data.add((x.process,E.financialStochasticProcessAccountDependence,x.long_memory_dependence))
+ data.add((x.process,E.financialStochasticProcessAccountAssumption,x.unverified_regularisation))
+ assert (x.process,E.financialStochasticProcessAccountIndex,x.non_linear_partial_order) in data
  assert (x.process,RDF.type,E.MarkovProcess) not in data
  assert (x.process,RDF.type,E.BrownianMotion) not in data
 
@@ -79,27 +80,27 @@ def test_imprecise_uncertainty_without_complete_distribution(g):
  x=Namespace('https://example.org/fm3/imprecise/')
  data=Graph()
  data.add((x.family,RDF.type,E.FinancialDistributionAccount))
- data.add((x.family,E.fm3DistributionRepresentation,x.credal_set))
- data.add((x.framework,E.fm3FrameworkMeasure,x.lower_probability_capacity))
- assert len(list(data.objects(x.family,E.fm3DistributionRepresentation)))==1
- assert not list(g.triples((E.fm3FrameworkMeasure,RDF.type,OWL.FunctionalProperty)))
+ data.add((x.family,E.financialDistributionAccountRepresentation,x.credal_set))
+ data.add((x.framework,E.financialProbabilityFrameworkAccountMeasure,x.lower_probability_capacity))
+ assert len(list(data.objects(x.family,E.financialDistributionAccountRepresentation)))==1
+ assert not list(g.triples((E.financialProbabilityFrameworkAccountMeasure,RDF.type,OWL.FunctionalProperty)))
 
 def test_dependence_is_not_independence_or_causality(g):
  x=Namespace('https://example.org/fm3/dependence/')
  data=Graph()
- data.add((x.dependence,E.fm3DependenceMember,x.q1))
- data.add((x.dependence,E.fm3DependenceMember,x.q2))
- data.add((x.dependence,E.fm3DependenceClaim,x.unverified_claim))
- assert len(list(data.objects(x.dependence,E.fm3DependenceMember)))==2
+ data.add((x.dependence,E.financialDependenceAccountMember,x.q1))
+ data.add((x.dependence,E.financialDependenceAccountMember,x.q2))
+ data.add((x.dependence,E.financialDependenceAccountClaim,x.unverified_claim))
+ assert len(list(data.objects(x.dependence,E.financialDependenceAccountMember)))==2
  assert (x.q1,E.causes,x.q2) not in data
- assert not list(g.triples((E.fm3DependenceMember,OWL.propertyChainAxiom,None)))
+ assert not list(g.triples((E.financialDependenceAccountMember,OWL.propertyChainAxiom,None)))
 
 def test_observed_path_distinct_from_simulation(g):
  x=Namespace('https://example.org/fm3/paths/')
  data=Graph()
  data.add((x.observation,RDF.type,E.FinancialPathObservationAccount))
  data.add((x.simulation,RDF.type,E.FinancialProcessSimulationAccount))
- data.add((x.simulation,E.fm3SimulationResult,x.synthetic_path))
+ data.add((x.simulation,E.financialProcessSimulationAccountResult,x.synthetic_path))
  assert (x.synthetic_path,RDF.type,E.RealisedOutcomeRecord) not in data
  assert (x.simulation,RDF.type,E.Occurrence) not in data
 
@@ -107,8 +108,8 @@ def test_measure_change_not_automatic_risk_neutral(g):
  x=Namespace('https://example.org/fm3/change/')
  data=Graph()
  data.add((x.map,RDF.type,E.FinancialMeasureTransformationAccount))
- data.add((x.map,E.fm3MeasureTransformSource,x.uncertainty_a))
- data.add((x.map,E.fm3MeasureTransformTarget,x.uncertainty_b))
+ data.add((x.map,E.financialMeasureTransformationAccountTransformSource,x.uncertainty_a))
+ data.add((x.map,E.financialMeasureTransformationAccountTransformTarget,x.uncertainty_b))
  assert (x.uncertainty_a,OWL.sameAs,x.uncertainty_b) not in data
  assert (x.map,RDF.type,E.ArbitrageFreeMarket) not in data
 
@@ -116,26 +117,26 @@ def test_information_assessment_not_agent_knowledge(g):
  x=Namespace('https://example.org/fm3/conditioning/')
  data=Graph()
  data.add((x.assessment,RDF.type,E.FinancialConditionalAssessment))
- data.add((x.assessment,E.fm3ConditionalInformation,x.partial_data))
- data.add((x.assessment,E.fm3ConditionalResult,x.candidate_expectation))
+ data.add((x.assessment,E.financialConditionalAssessmentInformation,x.partial_data))
+ data.add((x.assessment,E.financialConditionalAssessmentResult,x.candidate_expectation))
  assert (x.partial_data,RDF.type,E.Knowledge) not in data
  assert (x.candidate_expectation,RDF.type,E.ObservedChoiceRecord) not in data
 
 def test_stopping_rule_not_performed_action(g):
  x=Namespace('https://example.org/fm3/stopping/')
  data=Graph()
- data.add((x.rule,E.fm3StoppingCondition,x.threshold_proposition))
+ data.add((x.rule,E.financialStoppingRuleAccountCondition,x.threshold_proposition))
  assert (x.rule,RDF.type,E.PaymentActivity) not in data
- assert not list(g.triples((E.fm3StoppingCondition,OWL.someValuesFrom,None)))
+ assert not list(g.triples((E.financialStoppingRuleAccountCondition,OWL.someValuesFrom,None)))
 
 def test_competing_models_and_model_risk(g):
  x=Namespace('https://example.org/fm3/novel/')
  data=Graph()
  for model in (x.model_a,x.model_b,x.new_paper_model):
-  data.add((x.comparison,E.fm3UncertaintyComparisonCandidate,model))
- data.add((x.assessment,E.fm3StochasticAssessmentChallenge,x.non_stationarity_challenge))
- assert len(list(data.objects(x.comparison,E.fm3UncertaintyComparisonCandidate)))==3
- assert not list(g.triples((E.fm3UncertaintyComparisonCandidate,RDF.type,OWL.FunctionalProperty)))
+  data.add((x.comparison,E.financialUncertaintyComparisonAccountCandidate,model))
+ data.add((x.assessment,E.financialStochasticModelAssessmentAssessmentChallenge,x.non_stationarity_challenge))
+ assert len(list(data.objects(x.comparison,E.financialUncertaintyComparisonAccountCandidate)))==3
+ assert not list(g.triples((E.financialUncertaintyComparisonAccountCandidate,RDF.type,OWL.FunctionalProperty)))
 
 def test_shacl_advisory_only():
  sg=Graph().parse(SHAPES,format='turtle')

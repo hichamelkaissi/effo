@@ -26,7 +26,7 @@ def assignments(g,records,nodes):
     out={}
     for a in records:
         typed(g,a,E.InterventionAssignment); v=one(g,a,E.assignmentVariable)
-        if v not in nodes or v in out or one(g,v,E.mathSort)!=R: raise ValueError('invalid assignment variable')
+        if v not in nodes or v in out or one(g,v,E.mathematicalSymbolSort)!=R: raise ValueError('invalid assignment variable')
         out[v]=number(g,a,E.assignmentNumber)
     return out
 

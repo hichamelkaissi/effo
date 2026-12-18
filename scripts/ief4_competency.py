@@ -35,10 +35,10 @@ def positive_decimal(value):
 
 
 def quotation(g, item):
-    base, counter = one(g, item, E.ief4BaseUnit), one(g, item, E.ief4CounterUnit)
-    context, time = one(g, item, E.ief4QuoteContext), one(g, item, E.ief4QuoteTime)
-    rate = positive_decimal(one(g, item, E.ief4NumericRate))
-    kind, horizon = one(g, item, E.ief4RateKind), one(g, item, E.ief4SettlementHorizon)
+    base, counter = one(g, item, E.exchangeQuotationDescriptionBaseUnit), one(g, item, E.exchangeQuotationDescriptionCounterUnit)
+    context, time = one(g, item, E.exchangeQuotationDescriptionQuoteContext), one(g, item, E.exchangeQuotationDescriptionQuoteTime)
+    rate = positive_decimal(one(g, item, E.exchangeQuotationDescriptionNumericRate))
+    kind, horizon = one(g, item, E.exchangeQuotationDescriptionRateKind), one(g, item, E.exchangeQuotationDescriptionSettlementHorizon)
     if not all(isinstance(x, URIRef) for x in (base, counter, context, time)) or base == counter or rate is None or not isinstance(kind, Literal):
         return None
     return dict(iri=str(item), base=base, counter=counter, context=context,
@@ -46,7 +46,7 @@ def quotation(g, item):
 
 
 def conditional_assessment(g, a):
-    kind, convention, context, condition = [one(g, a, p) for p in (E.ief4ComparisonKind,E.ief4CalculationConvention,E.ief4AssessmentContext,E.ief4ModelCondition)]
+    kind, convention, context, condition = [one(g, a, p) for p in (E.internationalMechanismDescriptionComparisonKind,E.internationalMechanismDescriptionCalculationConvention,E.internationalMechanismDescriptionAssessmentContext,E.internationalMechanismDescriptionModelCondition)]
     name = str(kind) if isinstance(kind, Literal) else ''
     if not isinstance(context, URIRef) or not isinstance(condition, Literal):
         return {'status':'not_evaluable','reason':'missing contextual/model qualification'}
@@ -56,7 +56,7 @@ def conditional_assessment(g, a):
     if name == 'exchange-path':
         # RDF predicates are unordered. Explicitly supplied path sequence is required by caller.
         return {'status':'not_evaluable','reason':'unordered RDF leg set cannot establish executable ordered path'}
-    qs = [quotation(g, q) for q in g.objects(a,E.ief4AssessmentQuote)]
+    qs = [quotation(g, q) for q in g.objects(a,E.internationalMechanismDescriptionAssessmentQuote)]
     if any(x is None for x in qs):
         return {'status':'not_evaluable','reason':'incomplete or ambiguous quotation'}
     if name == 'covered-interest':
@@ -76,7 +76,7 @@ def conditional_assessment(g, a):
     if len(qs)!=sum(specs.values()) or {q['kind'] for q in qs} != set(specs) or any(q['context'] != context for q in qs):
         return {'status':'not_evaluable','reason':'quote kind or context mismatch'}
     spot = next(q for q in qs if q['kind']=='spot')
-    horizon_value = one(g,a,E.ief4AssessmentHorizon)
+    horizon_value = one(g,a,E.internationalMechanismDescriptionAssessmentHorizon)
     if not isinstance(horizon_value, Literal) or not str(horizon_value):
         return {'status':'not_evaluable','reason':'missing model horizon'}
     if name != 'purchasing-power':
@@ -88,7 +88,7 @@ def conditional_assessment(g, a):
         if spot['horizon'] != str(horizon_value):
             return {'status':'not_evaluable','reason':'mismatched price comparison horizon'}
         lhs = spot['rate']
-    rhs = positive_decimal(one(g,a,E.ief4ComparableRatio))
+    rhs = positive_decimal(one(g,a,E.internationalMechanismDescriptionComparableRatio))
     if rhs is None:
         return {'status':'not_evaluable','reason':'missing positive comparable ratio'}
     # Caller-supplied rhs is a model input. Arithmetic equality is NOT a proposition of world fact.

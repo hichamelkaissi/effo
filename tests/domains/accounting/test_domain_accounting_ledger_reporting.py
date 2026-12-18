@@ -37,11 +37,11 @@ def test_exact_39_module_lock_and_vocabulary():
 
 def test_open_ended_account_names_and_framework_scoping():
     g=graph()
-    assert (A.incomeAccount,E.accAccountIdentifier,Literal('new-research-income-category',datatype=XSD.string)) in g
-    assert (A.entry,E.accEntryFramework,A.framework) in g
-    assert (A.entry,E.accEntryUnderlyingOccurrence,None) not in g
-    assert (A.statement,E.accStatementPeriod,A.period) in g
-    assert (A.statement,E.accStatementSource,A.source) in g
+    assert (A.incomeAccount,E.accountingLedgerAccountIdentifier,Literal('new-research-income-category',datatype=XSD.string)) in g
+    assert (A.entry,E.accountingJournalEntryFramework,A.framework) in g
+    assert (A.entry,E.accountingJournalEntryUnderlyingOccurrence,None) not in g
+    assert (A.statement,E.accountingFinancialStatementPeriod,A.period) in g
+    assert (A.statement,E.accountingFinancialStatementSource,A.source) in g
     # The ledger records information; it does not assert a particular firm's transactions occurred.
     assert (A.entry,RDF.type,E.Occurrence) not in g
 
@@ -54,11 +54,11 @@ def test_real_shacl_positive():
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 @pytest.mark.parametrize('node,pred',[
-    ('entry','accEntryFramework'),('entry','accEntrySource'),('entry','accEntryPosting'),
-    ('postingA','accPostingAccount'),('postingA','accPostingAmount'),
-    ('statement','accStatementFramework'),('statement','accStatementPeriod'),
-    ('statement','accStatementSource'),('statement','accStatementLine'),
-    ('line','accLineCaption')])
+    ('entry','accountingJournalEntryFramework'),('entry','accountingJournalEntrySource'),('entry','accountingJournalEntryPosting'),
+    ('postingA','accountingPostingAccount'),('postingA','accountingPostingAmount'),
+    ('statement','accountingFinancialStatementFramework'),('statement','accountingFinancialStatementPeriod'),
+    ('statement','accountingFinancialStatementSource'),('statement','accountingFinancialStatementLine'),
+    ('line','accountingStatementLineCaption')])
 def test_required_record_fields(node,pred):
     g=graph();g.remove((A[node],E[pred],None));ok,report=validate(g)
     assert not ok,(node,pred,report)
@@ -66,12 +66,12 @@ def test_required_record_fields(node,pred):
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 def test_arbitrary_additional_account_is_permitted():
     g=graph();g.add((A.unfamiliar,RDF.type,E.AccountingLedgerAccount));
-    g.add((A.unfamiliar,E.accAccountIdentifier,Literal('innovative-reporting-classification',datatype=XSD.string)))
+    g.add((A.unfamiliar,E.accountingLedgerAccountIdentifier,Literal('innovative-reporting-classification',datatype=XSD.string)))
     ok,report=validate(g);assert ok,report
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 def test_invalid_posting_direction_literal_datatype():
-    g=graph();g.set((A.postingA,E.accPostingDirection,Literal(123)))
+    g=graph();g.set((A.postingA,E.accountingPostingDirection,Literal(123)))
     ok,report=validate(g);assert not ok,report
 
 
@@ -120,6 +120,6 @@ def test_accounting_fixture_conforms_with_foundation_measurement_shapes():
 def test_qualitative_statement_line_needs_no_monetary_measurement():
     """Narrative disclosure items are allowed; quantified figures use the existing monetary-measurement terms."""
     g=graph()
-    g.remove((A.line,E.accLineMeasurement,None))
+    g.remove((A.line,E.accountingStatementLineMeasurement,None))
     ok,report=validate(g)
     assert ok,report

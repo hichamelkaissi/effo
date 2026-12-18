@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models/0.1.0-alpha.1> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models/0.1.0-alpha.2> ;
   owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations> ;
   rdfs:label "EFFO actuarial finance and insurance loss models (AFI2)"@en ;
   rdfs:comment "Opt-in frequency, severity, exposure, observation, censoring, aggregation, dependence, tail, calibration and risk-functional modelling. Preserves model and referent separation, explicit observation mechanisms and assumptions, competing theories, and open-world extension to unknown loss structures. The ontology declares no universal distributions, default independence, regulatory thresholds or justified empirical result."@en ;
@@ -93,295 +93,295 @@ e:LossRiskMeasureAssessment a owl:Class ;
   rdfs:label "LossRiskMeasureAssessment"@en ;
   rdfs:comment "Context-sensitive assessment of a risk functional or loss measurement, not an automatically applicable regulatory capital requirement."@en .
 
-e:afi2ExposureSubject a owl:ObjectProperty ;
+e:lossExposureAccountSubject a owl:ObjectProperty ;
   rdfs:domain e:LossExposureAccount ;
   rdfs:range e:Entity ;
-  rdfs:label "afi2ExposureSubject"@en ;
+  rdfs:label "lossExposureAccountSubject"@en ;
   rdfs:comment "Unit, population, contract portfolio or other subject represented in this exposure account."@en .
 
-e:afi2ExposureMeasurement a owl:ObjectProperty ;
+e:lossExposureAccountMeasurement a owl:ObjectProperty ;
   rdfs:domain e:LossExposureAccount ;
   rdfs:range e:EconomicMeasurementRecord ;
-  rdfs:label "afi2ExposureMeasurement"@en ;
+  rdfs:label "lossExposureAccountMeasurement"@en ;
   rdfs:comment "Referenced exposure measurement; its units and valuation basis remain explicit."@en .
 
-e:afi2ExposureContext a owl:ObjectProperty ;
+e:lossExposureAccountContext a owl:ObjectProperty ;
   rdfs:domain e:LossExposureAccount ;
   rdfs:range e:Context ;
-  rdfs:label "afi2ExposureContext"@en ;
+  rdfs:label "lossExposureAccountContext"@en ;
   rdfs:comment "Exposure observation window, population and jurisdictional or contractual scope."@en .
 
-e:afi2ExposureSource a owl:ObjectProperty ;
+e:lossExposureAccountSource a owl:ObjectProperty ;
   rdfs:domain e:LossExposureAccount ;
   rdfs:range e:SourceVersion ;
-  rdfs:label "afi2ExposureSource"@en ;
+  rdfs:label "lossExposureAccountSource"@en ;
   rdfs:comment "Source version of the account, not proof of exposure."@en .
 
-e:afi2VariableContingency a owl:ObjectProperty ;
+e:lossVariableSpecificationContingency a owl:ObjectProperty ;
   rdfs:domain e:LossVariableSpecification ;
   rdfs:range e:InsuredContingencySpecification ;
-  rdfs:label "afi2VariableContingency"@en ;
+  rdfs:label "lossVariableSpecificationContingency"@en ;
   rdfs:comment "Contingency referred to by the modelled variable; no assertion it occurred."@en .
 
-e:afi2VariableContext a owl:ObjectProperty ;
+e:lossVariableSpecificationContext a owl:ObjectProperty ;
   rdfs:domain e:LossVariableSpecification ;
   rdfs:range e:Context ;
-  rdfs:label "afi2VariableContext"@en ;
+  rdfs:label "lossVariableSpecificationContext"@en ;
   rdfs:comment "Scope and horizon of the modelled loss variable."@en .
 
-e:afi2VariableMeasurement a owl:ObjectProperty ;
+e:lossVariableSpecificationMeasurement a owl:ObjectProperty ;
   rdfs:domain e:LossVariableSpecification ;
   rdfs:range e:EconomicMeasurementRecord ;
-  rdfs:label "afi2VariableMeasurement"@en ;
+  rdfs:label "lossVariableSpecificationMeasurement"@en ;
   rdfs:comment "Declared variable measurement basis, not necessarily an actual observation."@en .
 
-e:afi2ModelLossVariable a owl:ObjectProperty ;
+e:actuarialLossModelAccountLossVariable a owl:ObjectProperty ;
   rdfs:domain e:ActuarialLossModelAccount ;
   rdfs:range e:LossVariableSpecification ;
-  rdfs:label "afi2ModelLossVariable"@en ;
+  rdfs:label "actuarialLossModelAccountLossVariable"@en ;
   rdfs:comment "Variable represented by a loss model."@en .
 
-e:afi2ModelExposure a owl:ObjectProperty ;
+e:actuarialLossModelAccountExposure a owl:ObjectProperty ;
   rdfs:domain e:ActuarialLossModelAccount ;
   rdfs:range e:LossExposureAccount ;
-  rdfs:label "afi2ModelExposure"@en ;
+  rdfs:label "actuarialLossModelAccountExposure"@en ;
   rdfs:comment "Exposure basis of a model, not an automatic risk-adjusted premium."@en .
 
-e:afi2ModelAssumptions a owl:ObjectProperty ;
+e:actuarialLossModelAccountAssumptions a owl:ObjectProperty ;
   rdfs:domain e:ActuarialLossModelAccount ;
   rdfs:range e:ActuarialAssumptionSet ;
-  rdfs:label "afi2ModelAssumptions"@en ;
+  rdfs:label "actuarialLossModelAccountAssumptions"@en ;
   rdfs:comment "Model-local assumptions, including rival or incompatible assumptions."@en .
 
-e:afi2ModelSource a owl:ObjectProperty ;
+e:actuarialLossModelAccountSource a owl:ObjectProperty ;
   rdfs:domain e:ActuarialLossModelAccount ;
   rdfs:range e:SourceVersion ;
-  rdfs:label "afi2ModelSource"@en ;
+  rdfs:label "actuarialLossModelAccountSource"@en ;
   rdfs:comment "Source version supporting the model description."@en .
 
-e:afi2ModelContext a owl:ObjectProperty ;
+e:actuarialLossModelAccountContext a owl:ObjectProperty ;
   rdfs:domain e:ActuarialLossModelAccount ;
   rdfs:range e:Context ;
-  rdfs:label "afi2ModelContext"@en ;
+  rdfs:label "actuarialLossModelAccountContext"@en ;
   rdfs:comment "Time, business segment, scenario or other validity scope of a model."@en .
 
-e:afi2FrequencyObservation a owl:ObjectProperty ;
+e:claimFrequencyModelAccountObservation a owl:ObjectProperty ;
   rdfs:domain e:ClaimFrequencyModelAccount ;
   rdfs:range e:LossObservationAccount ;
-  rdfs:label "afi2FrequencyObservation"@en ;
+  rdfs:label "claimFrequencyModelAccountObservation"@en ;
   rdfs:comment "Observation account considered for claim counts; does not determine fit."@en .
 
-e:afi2SeverityObservation a owl:ObjectProperty ;
+e:claimSeverityModelAccountObservation a owl:ObjectProperty ;
   rdfs:domain e:ClaimSeverityModelAccount ;
   rdfs:range e:LossObservationAccount ;
-  rdfs:label "afi2SeverityObservation"@en ;
+  rdfs:label "claimSeverityModelAccountObservation"@en ;
   rdfs:comment "Observation account considered for magnitudes; reporting selection may matter."@en .
 
-e:afi2AggregateFrequencyModel a owl:ObjectProperty ;
+e:aggregateLossModelAccountFrequencyModel a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:ClaimFrequencyModelAccount ;
-  rdfs:label "afi2AggregateFrequencyModel"@en ;
+  rdfs:label "aggregateLossModelAccountFrequencyModel"@en ;
   rdfs:comment "Candidate frequency component, if separately modelled."@en .
 
-e:afi2AggregateSeverityModel a owl:ObjectProperty ;
+e:aggregateLossModelAccountSeverityModel a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:ClaimSeverityModelAccount ;
-  rdfs:label "afi2AggregateSeverityModel"@en ;
+  rdfs:label "aggregateLossModelAccountSeverityModel"@en ;
   rdfs:comment "Candidate severity component, if separately modelled."@en .
 
-e:afi2AggregateSpecification a owl:ObjectProperty ;
+e:aggregateLossModelAccountSpecification a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:LossAggregationSpecification ;
-  rdfs:label "afi2AggregateSpecification"@en ;
+  rdfs:label "aggregateLossModelAccountSpecification"@en ;
   rdfs:comment "Selected aggregation mechanism, including nonstandard or unknown mechanisms."@en .
 
-e:afi2AggregateDependence a owl:ObjectProperty ;
+e:aggregateLossModelAccountDependence a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:LossDependenceSpecification ;
-  rdfs:label "afi2AggregateDependence"@en ;
+  rdfs:label "aggregateLossModelAccountDependence"@en ;
   rdfs:comment "Explicit candidate dependence mechanism; its absence does not entail independence."@en .
 
-e:afi2AggregateCoverageAdjustment a owl:ObjectProperty ;
+e:aggregateLossModelAccountCoverageAdjustment a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:LossCoverageAdjustmentSpecification ;
-  rdfs:label "afi2AggregateCoverageAdjustment"@en ;
+  rdfs:label "aggregateLossModelAccountCoverageAdjustment"@en ;
   rdfs:comment "Optional coverage transformation applied in an aggregate model."@en .
 
-e:afi2AggregationComponent a owl:ObjectProperty ;
+e:lossAggregationSpecificationComponent a owl:ObjectProperty ;
   rdfs:domain e:LossAggregationSpecification ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2AggregationComponent"@en ;
+  rdfs:label "lossAggregationSpecificationComponent"@en ;
   rdfs:comment "Reusable representation of a model component without requiring a particular decomposition."@en .
 
-e:afi2AggregationAssumption a owl:ObjectProperty ;
+e:lossAggregationSpecificationAssumption a owl:ObjectProperty ;
   rdfs:domain e:LossAggregationSpecification ;
   rdfs:range e:ActuarialAssumptionSet ;
-  rdfs:label "afi2AggregationAssumption"@en ;
+  rdfs:label "lossAggregationSpecificationAssumption"@en ;
   rdfs:comment "Assumptions for aggregation; not a default independence condition."@en .
 
-e:afi2DependenceAssumption a owl:ObjectProperty ;
+e:lossDependenceSpecificationAssumption a owl:ObjectProperty ;
   rdfs:domain e:LossDependenceSpecification ;
   rdfs:range e:ActuarialAssumptionSet ;
-  rdfs:label "afi2DependenceAssumption"@en ;
+  rdfs:label "lossDependenceSpecificationAssumption"@en ;
   rdfs:comment "Explicit dependence assumption, including conditional independence as an attributed assumption."@en .
 
-e:afi2DependenceEvidence a owl:ObjectProperty ;
+e:lossDependenceSpecificationEvidence a owl:ObjectProperty ;
   rdfs:domain e:LossDependenceSpecification ;
   rdfs:range e:EvidenceItem ;
-  rdfs:label "afi2DependenceEvidence"@en ;
+  rdfs:label "lossDependenceSpecificationEvidence"@en ;
   rdfs:comment "Evidence relevant to dependence; association does not establish causation."@en .
 
-e:afi2ObservationSubject a owl:ObjectProperty ;
+e:lossObservationAccountSubject a owl:ObjectProperty ;
   rdfs:domain e:LossObservationAccount ;
   rdfs:range e:Entity ;
-  rdfs:label "afi2ObservationSubject"@en ;
+  rdfs:label "lossObservationAccountSubject"@en ;
   rdfs:comment "Subject described by the observation account."@en .
 
-e:afi2ObservationMeasurement a owl:ObjectProperty ;
+e:lossObservationAccountMeasurement a owl:ObjectProperty ;
   rdfs:domain e:LossObservationAccount ;
   rdfs:range e:EconomicMeasurementRecord ;
-  rdfs:label "afi2ObservationMeasurement"@en ;
+  rdfs:label "lossObservationAccountMeasurement"@en ;
   rdfs:comment "An attributed measurement, which may be partial or biased."@en .
 
-e:afi2ObservationMechanism a owl:ObjectProperty ;
+e:lossObservationAccountMechanism a owl:ObjectProperty ;
   rdfs:domain e:LossObservationAccount ;
   rdfs:range e:LossObservationMechanismSpecification ;
-  rdfs:label "afi2ObservationMechanism"@en ;
+  rdfs:label "lossObservationAccountMechanism"@en ;
   rdfs:comment "How records arose, including claims reporting, censoring or truncation."@en .
 
-e:afi2ObservationSource a owl:ObjectProperty ;
+e:lossObservationAccountSource a owl:ObjectProperty ;
   rdfs:domain e:LossObservationAccount ;
   rdfs:range e:SourceVersion ;
-  rdfs:label "afi2ObservationSource"@en ;
+  rdfs:label "lossObservationAccountSource"@en ;
   rdfs:comment "Versioned source for observation account."@en .
 
-e:afi2ObservationContext a owl:ObjectProperty ;
+e:lossObservationAccountContext a owl:ObjectProperty ;
   rdfs:domain e:LossObservationAccount ;
   rdfs:range e:Context ;
-  rdfs:label "afi2ObservationContext"@en ;
+  rdfs:label "lossObservationAccountContext"@en ;
   rdfs:comment "Observation window and sampling context."@en .
 
-e:afi2MechanismAssumption a owl:ObjectProperty ;
+e:lossObservationMechanismSpecificationAssumption a owl:ObjectProperty ;
   rdfs:domain e:LossObservationMechanismSpecification ;
   rdfs:range e:ActuarialAssumptionSet ;
-  rdfs:label "afi2MechanismAssumption"@en ;
+  rdfs:label "lossObservationMechanismSpecificationAssumption"@en ;
   rdfs:comment "Assumptions about selection, reporting, truncation or censoring."@en .
 
-e:afi2AdjustmentCoverage a owl:ObjectProperty ;
+e:lossCoverageAdjustmentSpecificationCoverage a owl:ObjectProperty ;
   rdfs:domain e:LossCoverageAdjustmentSpecification ;
   rdfs:range e:InsuranceCoverageSpecification ;
-  rdfs:label "afi2AdjustmentCoverage"@en ;
+  rdfs:label "lossCoverageAdjustmentSpecificationCoverage"@en ;
   rdfs:comment "Coverage description associated with this transformation; not an adjudication of contractual terms."@en .
 
-e:afi2AdjustmentAssumption a owl:ObjectProperty ;
+e:lossCoverageAdjustmentSpecificationAssumption a owl:ObjectProperty ;
   rdfs:domain e:LossCoverageAdjustmentSpecification ;
   rdfs:range e:ActuarialAssumptionSet ;
-  rdfs:label "afi2AdjustmentAssumption"@en ;
+  rdfs:label "lossCoverageAdjustmentSpecificationAssumption"@en ;
   rdfs:comment "Modelled coverage transformation assumptions."@en .
 
-e:afi2TailModel a owl:ObjectProperty ;
+e:lossTailAssessmentModel a owl:ObjectProperty ;
   rdfs:domain e:LossTailAssessment ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2TailModel"@en ;
+  rdfs:label "lossTailAssessmentModel"@en ;
   rdfs:comment "Model whose tail is examined; not a realised extreme loss."@en .
 
-e:afi2TailEvidence a owl:ObjectProperty ;
+e:lossTailAssessmentEvidence a owl:ObjectProperty ;
   rdfs:domain e:LossTailAssessment ;
   rdfs:range e:EvidenceItem ;
-  rdfs:label "afi2TailEvidence"@en ;
+  rdfs:label "lossTailAssessmentEvidence"@en ;
   rdfs:comment "Relevant evidence for tail extrapolation or diagnostic analysis."@en .
 
-e:afi2TailClaim a owl:ObjectProperty ;
+e:lossTailAssessmentClaim a owl:ObjectProperty ;
   rdfs:domain e:LossTailAssessment ;
   rdfs:range e:Proposition ;
-  rdfs:label "afi2TailClaim"@en ;
+  rdfs:label "lossTailAssessmentClaim"@en ;
   rdfs:comment "Qualified tail proposition under review."@en .
 
-e:afi2CalibrationModel a owl:ObjectProperty ;
+e:lossModelCalibrationAssessmentModel a owl:ObjectProperty ;
   rdfs:domain e:LossModelCalibrationAssessment ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2CalibrationModel"@en ;
+  rdfs:label "lossModelCalibrationAssessmentModel"@en ;
   rdfs:comment "Model to which a calibration applies."@en .
 
-e:afi2CalibrationObservation a owl:ObjectProperty ;
+e:lossModelCalibrationAssessmentObservation a owl:ObjectProperty ;
   rdfs:domain e:LossModelCalibrationAssessment ;
   rdfs:range e:LossObservationAccount ;
-  rdfs:label "afi2CalibrationObservation"@en ;
+  rdfs:label "lossModelCalibrationAssessmentObservation"@en ;
   rdfs:comment "Observation accounts informing calibration."@en .
 
-e:afi2CalibrationMethod a owl:ObjectProperty ;
+e:lossModelCalibrationAssessmentMethod a owl:ObjectProperty ;
   rdfs:domain e:LossModelCalibrationAssessment ;
   rdfs:range e:AssessmentMethod ;
-  rdfs:label "afi2CalibrationMethod"@en ;
+  rdfs:label "lossModelCalibrationAssessmentMethod"@en ;
   rdfs:comment "Method employed, without implying model identifiability or validity."@en .
 
-e:afi2AdequacyModel a owl:ObjectProperty ;
+e:lossModelAdequacyAssessmentModel a owl:ObjectProperty ;
   rdfs:domain e:LossModelAdequacyAssessment ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2AdequacyModel"@en ;
+  rdfs:label "lossModelAdequacyAssessmentModel"@en ;
   rdfs:comment "Model undergoing diagnostic evaluation."@en .
 
-e:afi2AdequacyEvidence a owl:ObjectProperty ;
+e:lossModelAdequacyAssessmentEvidence a owl:ObjectProperty ;
   rdfs:domain e:LossModelAdequacyAssessment ;
   rdfs:range e:EvidenceItem ;
-  rdfs:label "afi2AdequacyEvidence"@en ;
+  rdfs:label "lossModelAdequacyAssessmentEvidence"@en ;
   rdfs:comment "Evidence that may support or undermine adequacy."@en .
 
-e:afi2AdequacyClaim a owl:ObjectProperty ;
+e:lossModelAdequacyAssessmentClaim a owl:ObjectProperty ;
   rdfs:domain e:LossModelAdequacyAssessment ;
   rdfs:range e:Proposition ;
-  rdfs:label "afi2AdequacyClaim"@en ;
+  rdfs:label "lossModelAdequacyAssessmentClaim"@en ;
   rdfs:comment "Claim assessed; not entailed as true by the assessment."@en .
 
-e:afi2ComparisonCandidate a owl:ObjectProperty ;
+e:lossModelComparisonAccountCandidate a owl:ObjectProperty ;
   rdfs:domain e:LossModelComparisonAccount ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2ComparisonCandidate"@en ;
+  rdfs:label "lossModelComparisonAccountCandidate"@en ;
   rdfs:comment "Any rival loss model, whether known or previously unseen."@en .
 
-e:afi2ComparisonContext a owl:ObjectProperty ;
+e:lossModelComparisonAccountContext a owl:ObjectProperty ;
   rdfs:domain e:LossModelComparisonAccount ;
   rdfs:range e:Context ;
-  rdfs:label "afi2ComparisonContext"@en ;
+  rdfs:label "lossModelComparisonAccountContext"@en ;
   rdfs:comment "Context in which models are compared."@en .
 
-e:afi2ComparisonEvidence a owl:ObjectProperty ;
+e:lossModelComparisonAccountEvidence a owl:ObjectProperty ;
   rdfs:domain e:LossModelComparisonAccount ;
   rdfs:range e:EvidenceItem ;
-  rdfs:label "afi2ComparisonEvidence"@en ;
+  rdfs:label "lossModelComparisonAccountEvidence"@en ;
   rdfs:comment "Evidence used to compare models, not necessarily decisive."@en .
 
-e:afi2RiskMeasureModel a owl:ObjectProperty ;
+e:lossRiskMeasureAssessmentModel a owl:ObjectProperty ;
   rdfs:domain e:LossRiskMeasureAssessment ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2RiskMeasureModel"@en ;
+  rdfs:label "lossRiskMeasureAssessmentModel"@en ;
   rdfs:comment "Model for which a risk functional is assessed."@en .
 
-e:afi2RiskMeasureQuantity a owl:ObjectProperty ;
+e:lossRiskMeasureAssessmentQuantity a owl:ObjectProperty ;
   rdfs:domain e:LossRiskMeasureAssessment ;
   rdfs:range e:EconomicMeasurementRecord ;
-  rdfs:label "afi2RiskMeasureQuantity"@en ;
+  rdfs:label "lossRiskMeasureAssessmentQuantity"@en ;
   rdfs:comment "Qualified numerical or symbolic result; financial units and scope stay distinct."@en .
 
-e:afi2RiskMeasureMethod a owl:ObjectProperty ;
+e:lossRiskMeasureAssessmentMethod a owl:ObjectProperty ;
   rdfs:domain e:LossRiskMeasureAssessment ;
   rdfs:range e:AssessmentMethod ;
-  rdfs:label "afi2RiskMeasureMethod"@en ;
+  rdfs:label "lossRiskMeasureAssessmentMethod"@en ;
   rdfs:comment "Declared measurement method; a VaR or expected shortfall is not imposed."@en .
 
-e:afi2RiskMeasureContext a owl:ObjectProperty ;
+e:lossRiskMeasureAssessmentContext a owl:ObjectProperty ;
   rdfs:domain e:LossRiskMeasureAssessment ;
   rdfs:range e:Context ;
-  rdfs:label "afi2RiskMeasureContext"@en ;
+  rdfs:label "lossRiskMeasureAssessmentContext"@en ;
   rdfs:comment "Scenario, confidence level, time horizon, regulatory context or other scope."@en .
 
 # Controlled semantic generalisation without forcing a frequency-severity structure.
-e:afi2AggregateFrequencyModel rdfs:subPropertyOf e:afi2AggregationComponentModel .
-e:afi2AggregateSeverityModel rdfs:subPropertyOf e:afi2AggregationComponentModel .
-e:afi2AggregationComponentModel a owl:ObjectProperty ;
+e:aggregateLossModelAccountFrequencyModel rdfs:subPropertyOf e:aggregateLossModelAccountAggregationComponentModel .
+e:aggregateLossModelAccountSeverityModel rdfs:subPropertyOf e:aggregateLossModelAccountAggregationComponentModel .
+e:aggregateLossModelAccountAggregationComponentModel a owl:ObjectProperty ;
   rdfs:domain e:AggregateLossModelAccount ;
   rdfs:range e:ActuarialLossModelAccount ;
-  rdfs:label "afi2AggregationComponentModel"@en ;
+  rdfs:label "aggregateLossModelAccountAggregationComponentModel"@en ;
   rdfs:comment "Candidate component in an aggregate model; linking a model never asserts independence or numerical convolution."@en .
 
 # Safe negative category boundary: a model account is information, not an observed occurrence.

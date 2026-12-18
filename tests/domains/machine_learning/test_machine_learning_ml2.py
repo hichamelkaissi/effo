@@ -176,9 +176,9 @@ def test_supervised_feature_label_target_are_distinct(finance):
 
 def test_supervised_evaluation_retains_independent_source(finance):
     assert query(finance, '''SELECT ?inputSource ?labelsSource ?evalSource WHERE {
-      ?run e:learningTask ?task ; e:learningEvaluation/e:statEvaluationDataset/e:statDatasetSource ?evalSource .
-      ?task e:taskInformation/e:statDatasetSource ?inputSource ;
-            e:taskFeedback/e:statDatasetSource ?labelsSource .
+      ?run e:learningTask ?task ; e:learningEvaluation/e:statisticalEvaluationDataset/e:statisticalDatasetSource ?evalSource .
+      ?task e:taskInformation/e:statisticalDatasetSource ?inputSource ;
+            e:taskFeedback/e:statisticalDatasetSource ?labelsSource .
     }''', run=F.creditRun) == {(F.featuresSource, F.labelsSource, F.holdoutSource)}
 
 
@@ -228,7 +228,7 @@ def test_model_comparison_is_conditional_not_model_identity(finance):
 def test_self_supervised_signal_explicitly_derived_from_input(finance):
     assert query(finance, '''SELECT ?input ?signal WHERE {
        ?task e:taskInformation ?input ; e:taskFeedback ?signal .
-       ?signal e:statDatasetDerivedFrom ?input .
+       ?signal e:statisticalDatasetDerivedFrom ?input .
     }''', task=F.selfSupTask) == {(F.transactionSequences, F.derivedTokens)}
 
 
@@ -376,7 +376,7 @@ def test_unexecuted_task_must_not_be_assumed_to_have_a_run(novel):
 
 def test_unseen_claim_never_materialises_unscoped_causal_fact(novel):
     assert (U.interpretationRecord, E.assertsContent, U.apparentFit) in novel
-    assert (U.plumeReview, E.statEvaluationCondition, U.proposedConstraint) in novel
+    assert (U.plumeReview, E.statisticalEvaluationCondition, U.proposedConstraint) in novel
     assert (U.proposedConstraint, RDF.type, E.Proposition) in novel
     assert (U.plumeRun, RDF.type, E.PaymentActivity) not in novel
 

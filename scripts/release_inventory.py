@@ -4,6 +4,7 @@ An inventory entry is not independent evidence of licence or semantic approval.
 """
 from hashlib import sha256
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 from rdflib import RDF, OWL
 from scripts.rdf_graph_cache import parse_turtle
 from scripts.validate_expressions import iri
@@ -16,15 +17,17 @@ def foundation_paths(root):
                   if p.relative_to(base).parts[0] not in {"core", "domains", "extensions", "profiles"})
 
 
-def foundation_inventory(root):
-    return ontology_inventory(root, paths=foundation_paths(root))
+def foundation_inventory(root, *, historical=False):
+    return ontology_inventory(root, paths=foundation_paths(root), historical=historical)
 
 
-def ontology_inventory(root, *, paths=None):
+def ontology_inventory(root, *, paths=None, historical=False):
     root = Path(root)
     entries = {}
     for path in sorted((root / 'ontology').rglob('*.ttl') if paths is None else paths):
-        g = parse_turtle(path)
+        relative = path.relative_to(root).as_posix()
+        raw = historical_bytes(root, relative) if historical else path.read_bytes()
+        g = historical_graph(root, relative) if historical else parse_turtle(path)
         ids = list(g.subjects(RDF.type, OWL.Ontology))
         if len(ids) != 1 or not iri(ids[0]) or str(ids[0]) in entries:
             raise ValueError(f'Invalid or duplicate ontology identifier: {path}')
@@ -39,7 +42,7 @@ def ontology_inventory(root, *, paths=None):
         if not all(iri(x) for x in imports):
             raise ValueError(f'Invalid import identifier: {path}')
         entries[str(identifier)] = {'path': path.relative_to(root).as_posix(),
-            'version': str(versions[0]), 'sha256': sha256(path.read_bytes()).hexdigest(),
+            'version': str(versions[0]), 'sha256': sha256(raw).hexdigest(),
             'imports': sorted(str(x) for x in imports)}
     if not entries:
         raise ValueError('Empty ontology inventory')

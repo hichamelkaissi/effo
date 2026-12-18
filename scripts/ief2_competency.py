@@ -28,13 +28,13 @@ def assess(root: Path = ROOT):
       'sourcing-structure': (X.sourcing, RDF.type, E.ProductionStructureDescription),
       'trade-mechanism': (X.assessment, RDF.type, E.InternationalMechanismDescription),
       'comparison-superclass': (X.comparison, RDF.type, E.InternationalRelativeComparisonDescription),
-      'comparative-parent': (X.comparison, E.iefComparisonItem, X.areaA),
+      'comparative-parent': (X.comparison, E.crossAreaComparisonItem, X.areaA),
       'dependency-information': (X.dependency, RDF.type, E.InformationContent),
       'stage-information': (X.stage1, RDF.type, E.InformationContent),
       'care-structure': (X.careNetwork, RDF.type, E.ProductionStructureDescription),
       'care-input-entity': (X.medicalSupplies, RDF.type, E.Entity),
-      'mechanism-premise-reference': (X.assessment, E.iefRelatedProposition, X.assumedTechnology),
-      'mechanism-conclusion-reference': (X.assessment, E.iefRelatedProposition, X.conditionalSpecialisation),
+      'mechanism-premise-reference': (X.assessment, E.externalRelationProposition, X.assumedTechnology),
+      'mechanism-conclusion-reference': (X.assessment, E.externalRelationProposition, X.conditionalSpecialisation),
     }
     forbidden = {
       'no-realised-process': (X.stage1, RDF.type, E.ProductionActivity),

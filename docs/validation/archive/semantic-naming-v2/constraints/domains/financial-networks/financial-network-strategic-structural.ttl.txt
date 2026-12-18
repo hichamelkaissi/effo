@@ -1,0 +1,47 @@
+# EFFO strategic repayment: OPTIONAL representation / structural checking.
+# Incompleteness is not falsity, and alternate shock laws are not errors.
+# For a COMPLETE conditional equilibrium audit, explicitly load the separate
+# financial-network-strategic-repayment.ttl constraint profile instead.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix s: <urn:effo:financial-network:strategic:structural:> .
+
+s:ModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicRepaymentModel ;
+  sh:property [ sh:path e:fnSRModelSnapshot ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ] ;
+  sh:property [ sh:path e:fnSRModelWindow ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+  sh:property [ sh:path e:fnSRModelSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:fnSRModelUnit ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:fnSRModelMechanism ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:AssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicAssumption ;
+  sh:property [ sh:path e:fnSRAssumptionSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:fnSRAssumptionKind ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:ParameterShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicBankParameters ;
+  sh:property [ sh:path e:fnSRParamAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+  sh:property [ sh:path e:fnSRParamSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:fnSRParamOutsideCash ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path e:fnSRParamShockLaw ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:fnSRParamBaselineReserve ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+s:CandidateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicCandidate ;
+  sh:not [ sh:class e:PaymentActivity ] ;
+  sh:property [ sh:path e:fnSRCandidateModel ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ] ;
+  sh:property [ sh:path e:fnSRCandidateSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:fnSRCandidateStatus ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:DecisionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicNodeDecision ;
+  sh:not [ sh:class e:PaymentActivity ] ;
+  sh:property [ sh:path e:fnSRDecisionAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+  sh:property [ sh:path e:fnSRDecisionFraction ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path e:fnSRDecisionEarlyPayment ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+s:ReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicComputationReview ;
+  sh:property [ sh:path e:fnSRReviewCandidate ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ] ;
+  sh:property [ sh:path e:fnSRReviewSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+s:FragilityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLatentFragilityAssessment ;
+  sh:not [ sh:class e:FinancialLossEvent ] ;
+  sh:property [ sh:path e:fnSRFragilityModel ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ] ;
+  sh:property [ sh:path e:fnSRFragilityGammaZero ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .

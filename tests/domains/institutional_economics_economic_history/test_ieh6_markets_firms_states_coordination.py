@@ -1,6 +1,7 @@
 """IEH6: market, firm, state, mixed governance and coordination KG competency tests.
 Full EFFO checkout gate is mandatory in CI and deliberately excluded only in isolated ZIP staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -18,63 +19,63 @@ CLASSES={'InstitutionalBoundaryInteractionAssessment': 'EvidenceAssessment',
  'InstitutionalMarketCoordinationAccount': 'InformationContent',
  'InstitutionalPublicAuthorityAccount': 'InformationContent',
  'InstitutionalPublicPrivateArrangementAccount': 'InformationContent'}
-PROPERTIES={'ieh6BoundaryAuthority': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalPublicAuthorityAccount'),
- 'ieh6BoundaryClaim': ('InstitutionalBoundaryInteractionAssessment', 'Proposition'),
- 'ieh6BoundaryContext': ('InstitutionalBoundaryInteractionAssessment', 'Context'),
- 'ieh6BoundaryFirm': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalFirmOrganisationAccount'),
- 'ieh6BoundaryMarket': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalMarketCoordinationAccount'),
- 'ieh6BoundarySource': ('InstitutionalBoundaryInteractionAssessment', 'SourceVersion'),
- 'ieh6ComparisonAlternative': ('InstitutionalCoordinationMechanismComparison',
+PROPERTIES={'institutionalBoundaryInteractionAssessmentAuthority': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalPublicAuthorityAccount'),
+ 'institutionalBoundaryInteractionAssessmentClaim': ('InstitutionalBoundaryInteractionAssessment', 'Proposition'),
+ 'institutionalBoundaryInteractionAssessmentContext': ('InstitutionalBoundaryInteractionAssessment', 'Context'),
+ 'institutionalBoundaryInteractionAssessmentFirm': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalFirmOrganisationAccount'),
+ 'institutionalBoundaryInteractionAssessmentMarket': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalMarketCoordinationAccount'),
+ 'institutionalBoundaryInteractionAssessmentSource': ('InstitutionalBoundaryInteractionAssessment', 'SourceVersion'),
+ 'institutionalCoordinationMechanismComparisonAlternative': ('InstitutionalCoordinationMechanismComparison',
                                'InstitutionalCoordinationSubstitutionAssessment'),
- 'ieh6ComparisonClaim': ('InstitutionalCoordinationMechanismComparison', 'Proposition'),
- 'ieh6ComparisonComplementarity': ('InstitutionalCoordinationMechanismComparison',
+ 'institutionalCoordinationMechanismComparisonClaim': ('InstitutionalCoordinationMechanismComparison', 'Proposition'),
+ 'institutionalCoordinationMechanismComparisonComplementarity': ('InstitutionalCoordinationMechanismComparison',
                                    'InstitutionalCoordinationComplementarityAssessment'),
- 'ieh6ComparisonMarket': ('InstitutionalCoordinationMechanismComparison', 'InstitutionalMarketCoordinationAccount'),
- 'ieh6ComparisonMixed': ('InstitutionalCoordinationMechanismComparison',
+ 'institutionalCoordinationMechanismComparisonMarket': ('InstitutionalCoordinationMechanismComparison', 'InstitutionalMarketCoordinationAccount'),
+ 'institutionalCoordinationMechanismComparisonMixed': ('InstitutionalCoordinationMechanismComparison',
                          'InstitutionalPublicPrivateArrangementAccount'),
- 'ieh6ComparisonSource': ('InstitutionalCoordinationMechanismComparison', 'SourceVersion'),
- 'ieh6ComplementarityClaim': ('InstitutionalCoordinationComplementarityAssessment', 'Proposition'),
- 'ieh6ComplementarityContext': ('InstitutionalCoordinationComplementarityAssessment', 'Context'),
- 'ieh6ComplementarityEvidence': ('InstitutionalCoordinationComplementarityAssessment', 'EvidenceItem'),
- 'ieh6ComplementarityFirst': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
- 'ieh6ComplementarityMechanism': ('InstitutionalCoordinationComplementarityAssessment', 'EconomicMechanismRecord'),
- 'ieh6ComplementaritySecond': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
- 'ieh6FirmClaim': ('InstitutionalFirmOrganisationAccount', 'Proposition'),
- 'ieh6FirmContext': ('InstitutionalFirmOrganisationAccount', 'Context'),
- 'ieh6FirmGovernance': ('InstitutionalFirmOrganisationAccount', 'GovernanceArrangementSpecification'),
- 'ieh6FirmOrganisation': ('InstitutionalFirmOrganisationAccount', 'Entity'),
- 'ieh6FirmRule': ('InstitutionalFirmOrganisationAccount', 'InstitutionalRule'),
- 'ieh6FirmTransaction': ('InstitutionalFirmOrganisationAccount', 'InstitutionalTransactionAccount'),
- 'ieh6MarketActor': ('InstitutionalMarketCoordinationAccount', 'Entity'),
- 'ieh6MarketClaim': ('InstitutionalMarketCoordinationAccount', 'Proposition'),
- 'ieh6MarketConduct': ('InstitutionalMarketCoordinationAccount', 'IndustrialConductAccount'),
- 'ieh6MarketRule': ('InstitutionalMarketCoordinationAccount', 'InstitutionalRule'),
- 'ieh6MarketScope': ('InstitutionalMarketCoordinationAccount', 'MarketScopeAssessment'),
- 'ieh6MarketSource': ('InstitutionalMarketCoordinationAccount', 'SourceVersion'),
- 'ieh6MixedActor': ('InstitutionalPublicPrivateArrangementAccount', 'Entity'),
- 'ieh6MixedClaim': ('InstitutionalPublicPrivateArrangementAccount', 'Proposition'),
- 'ieh6MixedFinance': ('InstitutionalPublicPrivateArrangementAccount', 'PublicFinanceArrangementSpecification'),
- 'ieh6MixedGovernance': ('InstitutionalPublicPrivateArrangementAccount', 'GovernanceArrangementSpecification'),
- 'ieh6MixedRelationship': ('InstitutionalPublicPrivateArrangementAccount', 'VerticalRelationshipSpecification'),
- 'ieh6MixedSource': ('InstitutionalPublicPrivateArrangementAccount', 'SourceVersion'),
- 'ieh6PublicAuthoritySubject': ('InstitutionalPublicAuthorityAccount', 'Entity'),
- 'ieh6PublicClaim': ('InstitutionalPublicAuthorityAccount', 'Proposition'),
- 'ieh6PublicFinance': ('InstitutionalPublicAuthorityAccount', 'PublicFinanceArrangementSpecification'),
- 'ieh6PublicProvision': ('InstitutionalPublicAuthorityAccount', 'CollectiveProvisionAssessmentSpecification'),
- 'ieh6PublicRule': ('InstitutionalPublicAuthorityAccount', 'InstitutionalRule'),
- 'ieh6PublicSource': ('InstitutionalPublicAuthorityAccount', 'SourceVersion'),
- 'ieh6SubstitutionClaim': ('InstitutionalCoordinationSubstitutionAssessment', 'Proposition'),
- 'ieh6SubstitutionContext': ('InstitutionalCoordinationSubstitutionAssessment', 'Context'),
- 'ieh6SubstitutionEvidence': ('InstitutionalCoordinationSubstitutionAssessment', 'EvidenceItem'),
- 'ieh6SubstitutionFirst': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent'),
- 'ieh6SubstitutionMechanism': ('InstitutionalCoordinationSubstitutionAssessment', 'EconomicMechanismRecord'),
- 'ieh6SubstitutionSecond': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent')}
+ 'institutionalCoordinationMechanismComparisonSource': ('InstitutionalCoordinationMechanismComparison', 'SourceVersion'),
+ 'institutionalCoordinationComplementarityAssessmentClaim': ('InstitutionalCoordinationComplementarityAssessment', 'Proposition'),
+ 'institutionalCoordinationComplementarityAssessmentContext': ('InstitutionalCoordinationComplementarityAssessment', 'Context'),
+ 'institutionalCoordinationComplementarityAssessmentEvidence': ('InstitutionalCoordinationComplementarityAssessment', 'EvidenceItem'),
+ 'institutionalCoordinationComplementarityAssessmentFirst': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
+ 'institutionalCoordinationComplementarityAssessmentMechanism': ('InstitutionalCoordinationComplementarityAssessment', 'EconomicMechanismRecord'),
+ 'institutionalCoordinationComplementarityAssessmentSecond': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
+ 'institutionalFirmOrganisationAccountClaim': ('InstitutionalFirmOrganisationAccount', 'Proposition'),
+ 'institutionalFirmOrganisationAccountContext': ('InstitutionalFirmOrganisationAccount', 'Context'),
+ 'institutionalFirmOrganisationAccountGovernance': ('InstitutionalFirmOrganisationAccount', 'GovernanceArrangementSpecification'),
+ 'institutionalFirmOrganisationAccountOrganisation': ('InstitutionalFirmOrganisationAccount', 'Entity'),
+ 'institutionalFirmOrganisationAccountRule': ('InstitutionalFirmOrganisationAccount', 'InstitutionalRule'),
+ 'institutionalFirmOrganisationAccountTransaction': ('InstitutionalFirmOrganisationAccount', 'InstitutionalTransactionAccount'),
+ 'institutionalMarketCoordinationAccountActor': ('InstitutionalMarketCoordinationAccount', 'Entity'),
+ 'institutionalMarketCoordinationAccountClaim': ('InstitutionalMarketCoordinationAccount', 'Proposition'),
+ 'institutionalMarketCoordinationAccountConduct': ('InstitutionalMarketCoordinationAccount', 'IndustrialConductAccount'),
+ 'institutionalMarketCoordinationAccountRule': ('InstitutionalMarketCoordinationAccount', 'InstitutionalRule'),
+ 'institutionalMarketCoordinationAccountScope': ('InstitutionalMarketCoordinationAccount', 'MarketScopeAssessment'),
+ 'institutionalMarketCoordinationAccountSource': ('InstitutionalMarketCoordinationAccount', 'SourceVersion'),
+ 'institutionalPublicPrivateArrangementAccountMixedActor': ('InstitutionalPublicPrivateArrangementAccount', 'Entity'),
+ 'institutionalPublicPrivateArrangementAccountMixedClaim': ('InstitutionalPublicPrivateArrangementAccount', 'Proposition'),
+ 'institutionalPublicPrivateArrangementAccountMixedFinance': ('InstitutionalPublicPrivateArrangementAccount', 'PublicFinanceArrangementSpecification'),
+ 'institutionalPublicPrivateArrangementAccountMixedGovernance': ('InstitutionalPublicPrivateArrangementAccount', 'GovernanceArrangementSpecification'),
+ 'institutionalPublicPrivateArrangementAccountMixedRelationship': ('InstitutionalPublicPrivateArrangementAccount', 'VerticalRelationshipSpecification'),
+ 'institutionalPublicPrivateArrangementAccountMixedSource': ('InstitutionalPublicPrivateArrangementAccount', 'SourceVersion'),
+ 'institutionalPublicAuthorityAccountSubject': ('InstitutionalPublicAuthorityAccount', 'Entity'),
+ 'institutionalPublicAuthorityAccountClaim': ('InstitutionalPublicAuthorityAccount', 'Proposition'),
+ 'institutionalPublicAuthorityAccountFinance': ('InstitutionalPublicAuthorityAccount', 'PublicFinanceArrangementSpecification'),
+ 'institutionalPublicAuthorityAccountProvision': ('InstitutionalPublicAuthorityAccount', 'CollectiveProvisionAssessmentSpecification'),
+ 'institutionalPublicAuthorityAccountRule': ('InstitutionalPublicAuthorityAccount', 'InstitutionalRule'),
+ 'institutionalPublicAuthorityAccountSource': ('InstitutionalPublicAuthorityAccount', 'SourceVersion'),
+ 'institutionalCoordinationSubstitutionAssessmentClaim': ('InstitutionalCoordinationSubstitutionAssessment', 'Proposition'),
+ 'institutionalCoordinationSubstitutionAssessmentContext': ('InstitutionalCoordinationSubstitutionAssessment', 'Context'),
+ 'institutionalCoordinationSubstitutionAssessmentEvidence': ('InstitutionalCoordinationSubstitutionAssessment', 'EvidenceItem'),
+ 'institutionalCoordinationSubstitutionAssessmentFirst': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent'),
+ 'institutionalCoordinationSubstitutionAssessmentMechanism': ('InstitutionalCoordinationSubstitutionAssessment', 'EconomicMechanismRecord'),
+ 'institutionalCoordinationSubstitutionAssessmentSecond': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent')}
 @pytest.fixture(scope='module')
 def graph():return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_and_canonical_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports))==IMPORTS
 
 def test_exact_ieh6_vocabulary_and_collision_free_addition(graph):
@@ -129,17 +130,17 @@ def test_unseen_institutional_coordination_kg_preserves_plurality(graph,case):
     g=Graph()
     for subj,cl in ((n.market,E.InstitutionalMarketCoordinationAccount),(n.firm,E.InstitutionalFirmOrganisationAccount),(n.authority,E.InstitutionalPublicAuthorityAccount),(n.mixed,E.InstitutionalPublicPrivateArrangementAccount),(n.comp,E.InstitutionalCoordinationComplementarityAssessment),(n.sub,E.InstitutionalCoordinationSubstitutionAssessment),(n.compare,E.InstitutionalCoordinationMechanismComparison)):
         g.add((subj,RDF.type,cl))
-    for p,o in ((E.ieh6ComparisonMarket,n.market),(E.ieh6ComparisonMixed,n.mixed),(E.ieh6ComparisonComplementarity,n.comp),(E.ieh6ComparisonAlternative,n.sub),(E.ieh6ComparisonClaim,n.claimA),(E.ieh6ComparisonClaim,n.claimB),(E.ieh6ComparisonSource,n.sourceA),(E.ieh6ComparisonSource,n.sourceB)):
+    for p,o in ((E.institutionalCoordinationMechanismComparisonMarket,n.market),(E.institutionalCoordinationMechanismComparisonMixed,n.mixed),(E.institutionalCoordinationMechanismComparisonComplementarity,n.comp),(E.institutionalCoordinationMechanismComparisonAlternative,n.sub),(E.institutionalCoordinationMechanismComparisonClaim,n.claimA),(E.institutionalCoordinationMechanismComparisonClaim,n.claimB),(E.institutionalCoordinationMechanismComparisonSource,n.sourceA),(E.institutionalCoordinationMechanismComparisonSource,n.sourceB)):
         g.add((n.compare,p,o))
-    g.add((n.mixed,E.ieh6MixedActor,n.hypotheticalActor))
-    assert len(set(g.objects(n.compare,E.ieh6ComparisonClaim)))==2
-    assert len(set(g.objects(n.compare,E.ieh6ComparisonSource)))==2
+    g.add((n.mixed,E.institutionalPublicPrivateArrangementAccountMixedActor,n.hypotheticalActor))
+    assert len(set(g.objects(n.compare,E.institutionalCoordinationMechanismComparisonClaim)))==2
+    assert len(set(g.objects(n.compare,E.institutionalCoordinationMechanismComparisonSource)))==2
     for x in (E.Organisation,E.EconomicAgent,E.LegalApplicabilityRecord,E.RealisedOutcomeRecord):
         assert (n.hypotheticalActor,RDF.type,x) not in g
     assert not list(g.triples((None,OWL.sameAs,None)))
 
 def test_positive_rdfs_typing_from_source_qualified_claim(graph):
-    s=URIRef('urn:ieh6:assessment');o=URIRef('urn:ieh6:claim');p=E.ieh6ComplementarityClaim
+    s=URIRef('urn:ieh6:assessment');o=URIRef('urn:ieh6:claim');p=E.institutionalCoordinationComplementarityAssessmentClaim
     g=Graph();[g.add(x) for x in graph];g.add((s,p,o))
     for _ in range(4):
         inferred=set()
@@ -159,9 +160,9 @@ def test_positive_rdfs_typing_from_source_qualified_claim(graph):
 def test_conflicting_sector_and_ownership_classifications_can_coexist(graph):
     n=Namespace('urn:ieh6:classification:'); g=Graph()
     for claim in (n.publicClaim,n.privateClaim,n.communityClaim,n.unclassifiedClaim):
-        g.add((n.assessment,E.ieh6BoundaryClaim,claim))
-    assert len(set(g.objects(n.assessment,E.ieh6BoundaryClaim)))==4
-    assert (E.ieh6BoundaryClaim,RDF.type,OWL.FunctionalProperty) not in graph
+        g.add((n.assessment,E.institutionalBoundaryInteractionAssessmentClaim,claim))
+    assert len(set(g.objects(n.assessment,E.institutionalBoundaryInteractionAssessmentClaim)))==4
+    assert (E.institutionalBoundaryInteractionAssessmentClaim,RDF.type,OWL.FunctionalProperty) not in graph
     assert not list(graph.triples((None,OWL.disjointWith,None)))
 
 def test_ieh6_full_repository_import_closure_and_external_declarations():

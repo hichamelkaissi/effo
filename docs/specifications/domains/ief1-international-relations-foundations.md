@@ -28,7 +28,7 @@ International economic questions combine boundaries, residence, goods/services/f
 | Mechanisms | `InternationalMechanismDescription` | Explicit model premises/conclusions, not causal certification |
 | Accounting | `ExternalAccountingDescription` | Edition- and convention-dependent external accounts |
 
-Reusable typed edges include `iefAreaInScope`, its subproperties `iefReferenceArea`/`iefCounterpartArea`, `iefFlowParticipant` with origin/destination subproperties, explicit model, source, context, proposition, accounting basis and reference-time links. These edges support extensible KG integration without conflating area, agent, residence, source or model.
+Reusable typed edges include `externalRelationArea`, its subproperties `referenceArea`/`counterpartArea`, `describedFlowParticipant` with origin/destination subproperties, explicit model, source, context, proposition, accounting basis and reference-time links. These edges support extensible KG integration without conflating area, agent, residence, source or model.
 
 ## Source-grounded design rationale (not axioms reproduced from books)
 
@@ -45,9 +45,9 @@ The books inform **competency questions and distinctions**, not universal assert
 ## IEF1 competency contract
 
 1. Given a hypothetical `InternationalTradeFlowDescription`, infer `ExternalFlowDescription` and `InformationContent`, **not** a completed economic occurrence.
-2. Given explicitly oriented `iefFlowOrigin`/`iefFlowDestination`, infer `iefFlowParticipant`, **not** their inverses or seller/buyer roles.
-3. Given `iefReferenceArea` and `iefCounterpartArea`, infer both as `iefAreaInScope`, **not** `owl:differentFrom`, sovereign status or proof of an international border.
-4. Given a model's premise and conditional conclusion, infer they are `iefRelatedProposition` objects, **not** model-adopted premises or established scientific results.
+2. Given explicitly oriented `describedFlowOrigin`/`describedFlowDestination`, infer `describedFlowParticipant`, **not** their inverses or seller/buyer roles.
+3. Given `referenceArea` and `counterpartArea`, infer both as `externalRelationArea`, **not** `owl:differentFrom`, sovereign status or proof of an international border.
+4. Given a model's premise and conditional conclusion, infer they are `externalRelationProposition` objects, **not** model-adopted premises or established scientific results.
 5. Preserve external position vs flow, and accounting basis vs identity. Do not infer numerical balances or current account equality without applicable conventions and solver/checks.
 6. Apply generic `ExternalFlowDescription` to a synthetic health-logistics case without misclassifying it as international trade or a financial instrument. An additional explicitly *proposed* G5 rule must match both a trade-origin/destination pattern and a healthcare-origin/destination pattern; removing one premise blocks the relevant candidate. No new real-world relationship is asserted.
 7. If a classification record lacks its relation or boundary criterion, emit **optional SHACL warnings**, not OWL inconsistency or automatic data repair.

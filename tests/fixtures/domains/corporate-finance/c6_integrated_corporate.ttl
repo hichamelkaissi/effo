@@ -73,30 +73,30 @@ c:scenario a e:ValuationScenarioSpecification ;
 c:reportingPeriod a e:TemporalContext .
 c:reportedMeasurement a e:MonetaryMeasurement ; e:measurementSubject c:issuer .
 c:statementLine a e:AccountingStatementLine ;
-    e:accLineMeasurement c:reportedMeasurement .
+    e:accountingStatementLineMeasurement c:reportedMeasurement .
 c:statement a e:AccountingFinancialStatement ;
-    e:accStatementLine c:statementLine ; e:accStatementPeriod c:reportingPeriod ;
-    e:accStatementSource c:targetSource .
+    e:accountingFinancialStatementLine c:statementLine ; e:accountingFinancialStatementPeriod c:reportingPeriod ;
+    e:accountingFinancialStatementSource c:targetSource .
 
 # Attributed network liability is not an executed payment or a realised default.
 c:liabilityEntry a e:FinancialNetworkLiabilityEntry ;
-    e:fnEntryDebtor c:issuer ;
-    e:fnEntryCreditor c:bank ;
-    e:fnEntryObligation c:issuerObligation ;
-    e:fnEntryClaim c:bankClaim ;
-    e:fnEntrySource c:targetSource .
+    e:financialNetworkLiabilityEntryDebtor c:issuer ;
+    e:financialNetworkLiabilityEntryCreditor c:bank ;
+    e:financialNetworkLiabilityEntryObligation c:issuerObligation ;
+    e:financialNetworkLiabilityEntryClaim c:bankClaim ;
+    e:financialNetworkLiabilityEntrySource c:targetSource .
 c:networkSnapshot a e:FinancialNetworkSnapshot ;
-    e:fnSnapshotMember c:issuer, c:bank ;
-    e:fnSnapshotEntry c:liabilityEntry ;
-    e:fnSnapshotSource c:targetSource .
+    e:financialNetworkSnapshotMember c:issuer, c:bank ;
+    e:financialNetworkSnapshotEntry c:liabilityEntry ;
+    e:financialNetworkSnapshotSource c:targetSource .
 
 # A game describes strategies and incentive hypotheses, not observed behaviour.
 c:game a e:GameSpecification ;
-    e:gtGameClaim c:incentiveClaim ;
-    e:gtGameParticipant c:managerAttribution .
+    e:gameSpecificationClaim c:incentiveClaim ;
+    e:gameSpecificationParticipant c:managerAttribution .
 c:managerAttribution a e:GameParticipantAttribution ;
-    e:gtActualAgent c:manager ;
-    e:gtParticipantClaim c:incentiveClaim .
+    e:gameParticipantAttributionActualAgent c:manager ;
+    e:gameParticipantAttributionClaim c:incentiveClaim .
 
 # The original conclusion remains attributable; its cross-context warrant is
 # challenged, while an independent target-context warrant is supported.

@@ -1,5 +1,6 @@
 """AFI1 self-contained unit tests: import-graph presence is checked structurally;
 semantic tests use a minimal synthetic foundation, not a claim of complete closure."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -20,7 +21,7 @@ def load():
 def test_afi1_ontology_metadata_and_imports():
     g = load()
     assert (ONTO, RDF.type, OWL.Ontology) in g
-    assert (ONTO, OWL.versionIRI, URIRef(str(ONTO) + "/0.1.0-alpha.1")) in g
+    assert (ONTO, OWL.versionIRI, migrated_version(ROOT, str(ONTO) + "/0.1.0-alpha.1")) in g
     assert (ONTO, OWL.imports, URIRef("https://w3id.org/effo/ontology/core/decisions")) in g
     assert (ONTO, OWL.imports, URIRef("https://w3id.org/effo/ontology/core/financial-instruments")) in g
 
@@ -70,10 +71,10 @@ def test_afi1_assessment_is_not_a_world_level_insurance_contract():
 
 def test_afi1_open_world_multiple_models_no_forced_endorsement():
     g = load()
-    assert (E.afiModelAssumptions, RDFS.domain, E.ActuarialModelAccount) in g
-    assert (E.afiAssumptionProposition, RDFS.range, E.Proposition) in g
-    assert (E.afiRiskTransferClaim, RDFS.range, E.Proposition) in g
-    assert not list(g.triples((E.afiRiskTransferClaim, RDF.type, OWL.FunctionalProperty)))
+    assert (E.actuarialModelAccountAssumptions, RDFS.domain, E.ActuarialModelAccount) in g
+    assert (E.actuarialAssumptionSetProposition, RDFS.range, E.Proposition) in g
+    assert (E.insuranceRiskTransferAssessmentClaim, RDFS.range, E.Proposition) in g
+    assert not list(g.triples((E.insuranceRiskTransferAssessmentClaim, RDF.type, OWL.FunctionalProperty)))
 
 
 def test_afi1_rdf_roundtrip_and_no_replacement_of_core():

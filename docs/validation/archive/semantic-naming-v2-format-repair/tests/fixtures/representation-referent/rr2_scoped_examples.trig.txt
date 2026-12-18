@@ -1,0 +1,69 @@
+# Entirely authored synthetic examples. No external observations, events, or KG facts.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:rr2:example:> .
+@prefix g: <urn:effo:rr2:graph:> .
+g:finance {
+ x:loanLink a e:ScopedNetworkLinkDescription ;
+   e:ief5LinkFrom x:bank ; e:ief5LinkTo x:fund ; e:ief5LinkContext x:financeContext .
+ x:loanInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:loanLink ;
+   e:rr2InterpretationCandidateReferent x:potentialFundingRelation ;
+   e:rr2InterpretationContext x:financeContext ;
+   e:rr2InterpretationSource x:financeSourceV1 ;
+   e:rr2InterpretationProposition x:financeHypothesis ;
+   e:rr2InterpretationModel x:financeModel .
+}
+g:healthcare {
+ x:careLink a e:ScopedNetworkLinkDescription ;
+   e:ief5LinkFrom x:hospital ; e:ief5LinkTo x:medicalSupplier ; e:ief5LinkContext x:careContext .
+ x:careInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:careLink ;
+   e:rr2InterpretationCandidateReferent x:possibleSupplyRelation ;
+   e:rr2InterpretationContext x:careContext ;
+   e:rr2InterpretationSource x:careSource ;
+   e:rr2InterpretationProposition x:careClaim .
+}
+g:biology {
+ x:bioLink a e:ScopedNetworkLinkDescription ;
+   e:ief5LinkFrom x:proteinA ; e:ief5LinkTo x:proteinB ; e:ief5LinkContext x:bioContext .
+ x:bioInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:bioLink ;
+   e:rr2InterpretationCandidateReferent x:hypotheticalInteraction ;
+   e:rr2InterpretationContext x:bioContext ;
+   e:rr2InterpretationSource x:bioSource ;
+   e:rr2InterpretationProposition x:bioClaim .
+}
+g:contested {
+ x:disputedLink a e:ScopedNetworkLinkDescription ;
+   e:ief5LinkFrom x:unitA ; e:ief5LinkTo x:unitB ; e:ief5LinkContext x:disputedContext .
+ x:firstInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:disputedLink ;
+   e:rr2InterpretationCandidateReferent x:alternativeRelationOne ;
+   e:rr2InterpretationContext x:disputedContext ;
+   e:rr2InterpretationSource x:disputedSource ;
+   e:rr2InterpretationProposition x:disputedClaim ;
+   e:rr2CompetingInterpretation x:secondInterpretation .
+ x:secondInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:disputedLink ;
+   e:rr2InterpretationCandidateReferent x:alternativeRelationTwo ;
+   e:rr2InterpretationContext x:disputedContext ;
+   e:rr2InterpretationSource x:disputedSource ;
+   e:rr2InterpretationProposition x:disputedClaim .
+}
+g:context-review {
+ x:mismatchedLink a e:ScopedNetworkLinkDescription ;
+   e:ief5LinkFrom x:a ; e:ief5LinkTo x:b ; e:ief5LinkContext x:oldModelContext .
+ x:mismatchedInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:mismatchedLink ;
+   e:rr2InterpretationCandidateReferent x:mismatchedRef ;
+   e:rr2InterpretationContext x:newModelContext ;
+   e:rr2InterpretationSource x:changedSource ;
+   e:rr2InterpretationProposition x:claimedChange .
+}
+g:incomplete {
+ x:missingSourceInterpretation a e:ScopedReferentInterpretationRecord ;
+   e:rr2InterpretationRepresentation x:orphanDescription ;
+   e:rr2InterpretationCandidateReferent x:orphanReferent ;
+   e:rr2InterpretationContext x:orphanContext ;
+   e:rr2InterpretationProposition x:orphanClaim .
+}

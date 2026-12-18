@@ -1,4 +1,5 @@
 """FM6 competency tests: RDF contracts and qualified mathematical KG descriptions, not theorem proofs."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -21,7 +22,7 @@ def registry():return json.loads(REG.read_text())
 
 def test_ontology_identity_imports_and_version(graph):
  assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
  imports=set(graph.objects(I,OWL.imports))
  assert imports=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing'),URIRef('https://w3id.org/effo/ontology/domains/asset-pricing-payoffs'),URIRef('https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights')}
 
@@ -55,59 +56,59 @@ def test_no_unconditional_factual_or_identity_axioms(graph):
   assert not list(graph.subjects(RDF.type,ty))
 
 def test_payoff_reuses_existing_economic_semantics(graph):
- assert (E.fm6ClaimPayoff,RDFS.range,E.PayoffSpecification) in graph
- assert (E.fm6OptionalityRight,RDFS.range,E.ElectiveContractualRight) in graph
- assert (E.fm6SettlementFlow,RDFS.range,E.ContractualCashFlow) in graph
+ assert (E.financialContingentClaimModelAccountPayoff,RDFS.range,E.PayoffSpecification) in graph
+ assert (E.financialOptionalityAssessmentRight,RDFS.range,E.ElectiveContractualRight) in graph
+ assert (E.financialSettlementMechanismAccountFlow,RDFS.range,E.ContractualCashFlow) in graph
 
 def test_claim_model_does_not_assert_cash_payment():
  x=Namespace('https://example.org/fm6/new-product/')
- g=Graph();g.add((x.claim,RDF.type,E.FinancialContingentClaimModelAccount));g.add((x.claim,E.fm6ClaimPayoff,x.payoff))
+ g=Graph();g.add((x.claim,RDF.type,E.FinancialContingentClaimModelAccount));g.add((x.claim,E.financialContingentClaimModelAccountPayoff,x.payoff))
  assert (x.payoff,RDF.type,E.PaymentActivity) not in g
  assert (x.claim,RDF.type,E.DerivativeInstrument) not in g
 
 def test_exercise_policy_is_not_legal_right_or_observed_exercise():
  x=Namespace('https://example.org/fm6/exercise/')
- g=Graph();g.add((x.policy,E.fm6ExerciseRule,x.conditional_rule));g.add((x.policy,E.fm6ExerciseEligibility,x.unverified_condition))
+ g=Graph();g.add((x.policy,E.financialExercisePolicyAccountRule,x.conditional_rule));g.add((x.policy,E.financialExercisePolicyAccountEligibility,x.unverified_condition))
  assert (x.policy,RDF.type,E.ElectiveContractualRight) not in g
  assert (x.policy,RDF.type,E.PaymentActivity) not in g
 
 def test_rebalancing_not_executed_hedge():
  x=Namespace('https://example.org/fm6/hedge/')
- g=Graph();g.add((x.hedge,E.fm6HedgeRebalancing,x.schedule));g.add((x.schedule,E.fm6RebalancingConstraint,x.illiquid_market))
+ g=Graph();g.add((x.hedge,E.financialHedgingPolicyAccountHedgeRebalancing,x.schedule));g.add((x.schedule,E.financialHedgeRebalancingAccountConstraint,x.illiquid_market))
  assert (x.schedule,RDF.type,E.PaymentActivity) not in g
  assert (x.hedge,RDF.type,E.RealisedOutcomeRecord) not in g
 
 def test_hedge_error_and_feasibility_do_not_imply_replication():
  x=Namespace('https://example.org/fm6/replication/')
- g=Graph();g.add((x.assessment,E.fm6ErrorMeasure,x.partial_hedge));g.add((x.feasibility,E.fm6FeasibilityChallenge,x.funding_constraint))
+ g=Graph();g.add((x.assessment,E.financialHedgeErrorAssessmentMeasure,x.partial_hedge));g.add((x.feasibility,E.financialReplicationFeasibilityAssessmentChallenge,x.funding_constraint))
  assert (x.assessment,RDF.type,E.ConfirmedReplication) not in g
  assert (x.feasibility,RDF.type,E.RegulatoryCompliance) not in g
 
 def test_novel_path_dependent_payment_works_without_taxonomy_extension():
  x=Namespace('https://example.org/fm6/unseen/')
- g=Graph();g.add((x.mapping,RDF.type,E.FinancialPayoffMappingAccount));g.add((x.mapping,E.fm6MappingPath,x.non_markov_memory))
- g.add((x.mapping,E.fm6MappingCondition,x.institutional_trigger))
- assert len(set(g.objects(x.mapping,E.fm6MappingPath)))==1
+ g=Graph();g.add((x.mapping,RDF.type,E.FinancialPayoffMappingAccount));g.add((x.mapping,E.financialPayoffMappingAccountPath,x.non_markov_memory))
+ g.add((x.mapping,E.financialPayoffMappingAccountCondition,x.institutional_trigger))
+ assert len(set(g.objects(x.mapping,E.financialPayoffMappingAccountPath)))==1
  assert (x.non_markov_memory,RDF.type,E.BrownianMotion) not in g
 
 def test_competing_explanations_and_multiple_valuations():
  x=Namespace('https://example.org/fm6/valuations/')
  g=Graph()
- for method in (x.preference_valuation,x.robust_valuation,x.unseen):g.add((x.claim,E.fm6ClaimValuation,method))
- assert len(set(g.objects(x.claim,E.fm6ClaimValuation)))==3
+ for method in (x.preference_valuation,x.robust_valuation,x.unseen):g.add((x.claim,E.financialContingentClaimModelAccountValuation,method))
+ assert len(set(g.objects(x.claim,E.financialContingentClaimModelAccountValuation)))==3
  assert not list(g.triples((x.claim,E.marketPrice,None)))
 
 def test_regulation_is_version_and_context_scoped():
  x=Namespace('https://example.org/fm6/reg/')
- g=Graph();g.add((x.review,E.fm6RegulatorySource,x.emir_refit_2024));g.add((x.review,E.fm6RegulatoryContext,x.eu_reporter))
+ g=Graph();g.add((x.review,E.financialDerivativeRegulatoryReviewSource,x.emir_refit_2024));g.add((x.review,E.financialDerivativeRegulatoryReviewContext,x.eu_reporter))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in g
 
 def test_cross_domain_transfer_needs_bridge_and_evidence():
  x=Namespace('https://example.org/fm6/generalisation/')
- g=Graph();g.add((x.review,E.fm6TransferSource,x.credit_derivative));g.add((x.review,E.fm6TransferTarget,x.non_financial_contingency))
- g.add((x.review,E.fm6TransferChallenge,x.non_tradeable_target))
+ g=Graph();g.add((x.review,E.financialClaimTransferAssessmentSource,x.credit_derivative));g.add((x.review,E.financialClaimTransferAssessmentTarget,x.non_financial_contingency))
+ g.add((x.review,E.financialClaimTransferAssessmentChallenge,x.non_tradeable_target))
  assert (x.credit_derivative,OWL.sameAs,x.non_financial_contingency) not in g
- assert not list(g.triples((x.review,E.fm6TransferBridge,None)))
+ assert not list(g.triples((x.review,E.financialClaimTransferAssessmentBridge,None)))
 
 def test_shacl_shapes_advisory_not_closed_world_rejection():
  shapes=Graph().parse(SHAPE,format='turtle'); nodes=set(shapes.subjects(RDF.type,SH.NodeShape))

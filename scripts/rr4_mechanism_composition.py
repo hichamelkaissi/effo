@@ -62,7 +62,7 @@ def schema_check(root=ROOT):
         errors.append('unexpected RR4 classes')
     if len(set(g.subjects(RDF.type, OWL.ObjectProperty))) != 15:
         errors.append('unexpected RR4 object-property count')
-    if set(g.subjects(RDF.type, OWL.DatatypeProperty)) != {E.rr4DiagnosticStatus}:
+    if set(g.subjects(RDF.type, OWL.DatatypeProperty)) != {E.scopedMechanismCompositionDiagnosticStatus}:
         errors.append('unexpected RR4 datatype-property count')
     for kind in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty):
         for t in g.subjects(RDF.type, kind):
@@ -74,7 +74,7 @@ def schema_check(root=ROOT):
             errors.append('unsafe global axiom: ' + str(forbidden))
     if list(g.subjects(RDF.type, OWL.NamedIndividual)):
         errors.append('RR4 TBox has application individuals')
-    for prop in (E.rr4StepConclusion, E.rr4StepPremise, E.rr4CompositionGoal):
+    for prop in (E.conditionalCompositionStepConclusion, E.conditionalCompositionStepPremise, E.scopedMechanismCompositionGoal):
         if (prop, RDFS.subPropertyOf, E.representationProposition) not in g:
             errors.append('missing safe proposition interface: ' + str(prop))
     for prop in (E.representationDenotes, E.relationParticipantFrom,
@@ -114,15 +114,15 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
     outputs = []
     for identity in ids:
         reasons = []
-        ctx = _unique_uri(compositions, identity, E.rr4CompositionContext)
-        src = _unique_uri(compositions, identity, E.rr4CompositionSource)
-        goal = _unique_uri(compositions, identity, E.rr4CompositionGoal)
-        seeds = _uris(compositions, identity, E.rr4SeedPremise)
-        alternatives = _uris(compositions, identity, E.rr4AlternativeExplanation)
-        composition_models = set(compositions.objects(identity, E.rr4CompositionModel))
+        ctx = _unique_uri(compositions, identity, E.scopedMechanismCompositionContext)
+        src = _unique_uri(compositions, identity, E.scopedMechanismCompositionSource)
+        goal = _unique_uri(compositions, identity, E.scopedMechanismCompositionGoal)
+        seeds = _uris(compositions, identity, E.scopedMechanismCompositionSeedPremise)
+        alternatives = _uris(compositions, identity, E.scopedMechanismCompositionAlternativeExplanation)
+        composition_models = set(compositions.objects(identity, E.scopedMechanismCompositionModel))
         if composition_models and (len(composition_models) != 1 or not all(isinstance(x, URIRef) for x in composition_models)):
             reasons.append('ambiguous composition model')
-        steps = _uris(compositions, identity, E.rr4CompositionStep)
+        steps = _uris(compositions, identity, E.scopedMechanismCompositionStep)
         if not isinstance(identity, URIRef):
             reasons.append('composition requires a stable IRI')
         if ctx is None or src is None or goal is None:
@@ -136,20 +136,20 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
             errors = []
             if (step, RDF.type, E.ConditionalCompositionStep) not in compositions:
                 errors.append('untyped conditional composition step')
-            review_iri = _unique_uri(compositions, step, E.rr4StepRR3Assessment)
-            direct_warrant = _unique_uri(compositions, step, E.rr4StepWarrant)
-            direct_warrant_values = set(compositions.objects(step, E.rr4StepWarrant))
-            rr3_link_values = set(compositions.objects(step, E.rr4StepRR3Assessment))
+            review_iri = _unique_uri(compositions, step, E.conditionalCompositionStepGeneralisationAssessment)
+            direct_warrant = _unique_uri(compositions, step, E.conditionalCompositionStepWarrant)
+            direct_warrant_values = set(compositions.objects(step, E.conditionalCompositionStepWarrant))
+            rr3_link_values = set(compositions.objects(step, E.conditionalCompositionStepGeneralisationAssessment))
             if (bool(direct_warrant_values) == bool(rr3_link_values) or
                     (direct_warrant_values and direct_warrant is None)):
                 errors.append('select exactly one unique RR3 assessment or direct Guardian warrant')
-            step_ctx = _unique_uri(compositions, step, E.rr4StepContext)
-            step_src = _unique_uri(compositions, step, E.rr4StepSource)
-            step_conclusion = _unique_uri(compositions, step, E.rr4StepConclusion)
-            premises = _uris(compositions, step, E.rr4StepPremise)
-            parents = _uris(compositions, step, E.rr4StepDependsOn)
-            model = _unique_uri(compositions, step, E.rr4StepModel)
-            model_values = set(compositions.objects(step, E.rr4StepModel))
+            step_ctx = _unique_uri(compositions, step, E.conditionalCompositionStepContext)
+            step_src = _unique_uri(compositions, step, E.conditionalCompositionStepSource)
+            step_conclusion = _unique_uri(compositions, step, E.conditionalCompositionStepConclusion)
+            premises = _uris(compositions, step, E.conditionalCompositionStepPremise)
+            parents = _uris(compositions, step, E.conditionalCompositionStepDependsOn)
+            model = _unique_uri(compositions, step, E.conditionalCompositionStepModel)
+            model_values = set(compositions.objects(step, E.conditionalCompositionStepModel))
             if model_values and model is None:
                 errors.append('ambiguous or invalid step model')
             if (any(v is None for v in (step_ctx, step_src, step_conclusion))
@@ -172,13 +172,13 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
                     errors.append('RR3 evaluation context differs')
                 if qualified['fields'].get('candidate_conclusion') != str(step_conclusion):
                     errors.append('step conclusion differs from RR3 proposal')
-                rr3_source = _unique_uri(reviews, review_iri, E.rr3ReviewSource)
+                rr3_source = _unique_uri(reviews, review_iri, E.scopedGeneralisationAssessmentReviewSource)
                 if rr3_source != step_src:
                     errors.append('step source differs from RR3 review attribution')
-                rr3_premises = _uris(reviews, review_iri, E.rr3ProposedPremise)
+                rr3_premises = _uris(reviews, review_iri, E.scopedGeneralisationAssessmentProposedPremise)
                 if rr3_premises is None or rr3_premises != premises:
                     errors.append('step antecedents differ from RR3 reviewed premises')
-                rr3_model = _unique_uri(reviews, review_iri, E.rr3ReviewModel)
+                rr3_model = _unique_uri(reviews, review_iri, E.scopedGeneralisationAssessmentReviewModel)
                 if model is not None and rr3_model != model:
                     errors.append('step model differs from RR3 review model')
             warrant = URIRef(qualified['warrant']) if qualified is not None and qualified.get('warrant') else direct_warrant
@@ -210,7 +210,7 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
             recorded_disposition = next(iter(disposition_values)) if len(disposition_values) == 1 and all(isinstance(x, Literal) for x in disposition_values) else None
             recorded_conclusion = _unique_uri(warrant_graph, warrant, E.guardianWarrantConclusion) if warrant else None
             recorded_context = _unique_uri(warrant_graph, warrant, E.guardianWarrantContext) if warrant else None
-            recorded_rr3_conclusion = _unique_uri(reviews, review_iri, E.rr3CandidateConclusion) if review_iri else None
+            recorded_rr3_conclusion = _unique_uri(reviews, review_iri, E.scopedGeneralisationAssessmentCandidateConclusion) if review_iri else None
             records[step] = {
                 'step': str(step), 'rr3_review': str(review_iri) if review_iri else None,
                 'declared_type': (step, RDF.type, E.ConditionalCompositionStep) in compositions,
@@ -335,38 +335,38 @@ def qualified_view(report: dict) -> Dataset:
     for row in report['compositions']:
         s = URIRef(row['composition'])
         graph.add((s, RDF.type, E.ScopedMechanismComposition))
-        for k, predicate in [('context', E.rr4CompositionContext),
-                             ('source', E.rr4CompositionSource),
-                             ('goal', E.rr4CompositionGoal),
-                             ('model', E.rr4CompositionModel)]:
+        for k, predicate in [('context', E.scopedMechanismCompositionContext),
+                             ('source', E.scopedMechanismCompositionSource),
+                             ('goal', E.scopedMechanismCompositionGoal),
+                             ('model', E.scopedMechanismCompositionModel)]:
             if row[k]:
                 graph.add((s, predicate, URIRef(row[k])))
-        graph.add((s, E.rr4DiagnosticStatus, Literal(row['status'])))
+        graph.add((s, E.scopedMechanismCompositionDiagnosticStatus, Literal(row['status'])))
         for seed in row['hypothetical_seeds']:
-            graph.add((s, E.rr4SeedPremise, URIRef(seed)))
+            graph.add((s, E.scopedMechanismCompositionSeedPremise, URIRef(seed)))
         for alternative in row['alternatives']:
-            graph.add((s, E.rr4AlternativeExplanation, URIRef(alternative)))
+            graph.add((s, E.scopedMechanismCompositionAlternativeExplanation, URIRef(alternative)))
         for parent in row['steps']:
             p = URIRef(parent['step'])
-            graph.add((s, E.rr4CompositionStep, p))
+            graph.add((s, E.scopedMechanismCompositionStep, p))
             if parent['declared_type']:
                 graph.add((p, RDF.type, E.ConditionalCompositionStep))
-            for field, pred in [('rr3_review', E.rr4StepRR3Assessment),
-                                ('context', E.rr4StepContext),
-                                ('source', E.rr4StepSource),
-                                ('conclusion', E.rr4StepConclusion),
-                                ('model', E.rr4StepModel)]:
+            for field, pred in [('rr3_review', E.conditionalCompositionStepGeneralisationAssessment),
+                                ('context', E.conditionalCompositionStepContext),
+                                ('source', E.conditionalCompositionStepSource),
+                                ('conclusion', E.conditionalCompositionStepConclusion),
+                                ('model', E.conditionalCompositionStepModel)]:
                 if parent[field]:
                     graph.add((p, pred, URIRef(parent[field])))
             if parent['warrant']:
                 warrant_node = URIRef(parent['warrant'])
                 if parent['rr3_review']:
                     review_node = URIRef(parent['rr3_review'])
-                    graph.add((review_node, E.rr3ReviewWarrant, warrant_node))
+                    graph.add((review_node, E.scopedGeneralisationAssessmentReviewWarrant, warrant_node))
                     if parent['recorded_rr3_conclusion']:
-                        graph.add((review_node, E.rr3CandidateConclusion, URIRef(parent['recorded_rr3_conclusion'])))
+                        graph.add((review_node, E.scopedGeneralisationAssessmentCandidateConclusion, URIRef(parent['recorded_rr3_conclusion'])))
                 else:
-                    graph.add((p, E.rr4StepWarrant, warrant_node))
+                    graph.add((p, E.conditionalCompositionStepWarrant, warrant_node))
                 graph.add((warrant_node, RDF.type, E.GuardianInferenceWarrant))
                 if parent['recorded_warrant_conclusion']:
                     graph.add((warrant_node, E.guardianWarrantConclusion, URIRef(parent['recorded_warrant_conclusion'])))
@@ -378,12 +378,12 @@ def qualified_view(report: dict) -> Dataset:
                     graph.add((warrant_node, E.guardianWarrantPremise, URIRef(premise)))
                 for evidence in parent['warrant_evidence']:
                     graph.add((warrant_node, E.guardianWarrantEvidence, URIRef(evidence)))
-                for key, predicate in [('source_g5_rule_application', E.rr3SourceG5Application),
-                                        ('target_g5_rule_application', E.rr3TargetG5Application)]:
+                for key, predicate in [('source_g5_rule_application', E.scopedGeneralisationAssessmentSourceG5Application),
+                                        ('target_g5_rule_application', E.scopedGeneralisationAssessmentTargetG5Application)]:
                     if parent[key] and parent['rr3_review']:
                         graph.add((URIRef(parent['rr3_review']), predicate, URIRef(parent[key])))
-            for name, pred in [('premises', E.rr4StepPremise),
-                               ('depends_on', E.rr4StepDependsOn)]:
+            for name, pred in [('premises', E.conditionalCompositionStepPremise),
+                               ('depends_on', E.conditionalCompositionStepDependsOn)]:
                 for o in parent[name]:
                     graph.add((p, pred, URIRef(o)))
     return output

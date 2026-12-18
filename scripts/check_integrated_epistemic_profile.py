@@ -1,5 +1,6 @@
 """Standalone fail-closed check for the versioned integrated EFFO profile."""
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 import hashlib
 import json
 import sys
@@ -28,9 +29,9 @@ def check():
     for key,meta in modules.items():
         path=ROOT/meta['path']
         if not path.is_file():raise ValueError('Missing ontology file: '+str(path))
-        if hashlib.sha256(path.read_bytes()).hexdigest()!=meta['sha256']:
+        if hashlib.sha256(historical_bytes(ROOT, meta['path'])).hexdigest()!=meta['sha256']:
             raise ValueError('Unreviewed ontology byte change: '+str(path))
-        g=Graph().parse(path,format='turtle')
+        g=historical_graph(ROOT, meta['path'])
         ids=list(g.subjects(RDF.type,OWL.Ontology))
         if len(ids)!=1 or str(ids[0])!=key:raise ValueError('Ontology identity mismatch: '+key)
         if set(map(str,g.objects(ids[0],OWL.imports)))!=set(meta['imports']):

@@ -5,7 +5,7 @@
 
 <https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition>
  a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition/0.1.0-alpha.1> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation> ;
  rdfs:label "EFFO RR4: scoped conditional mechanism composition"@en ;
  rdfs:comment "Optional open-world ontology of proposed mechanism-composition records. A step is a reviewed scientific claim, not an executed process; one stage's conclusion can be explicitly nominated as another's premise without becoming a fact. No global causal law, transitivity, premise adoption, cross-context transport or automatic world-graph materialisation is asserted. Applicability, dependency and warrant checking occur in a separately bounded engine."@en .
@@ -18,41 +18,41 @@ e:ScopedMechanismComposition a owl:Class ;
 e:ConditionalCompositionStep a owl:Class ;
  rdfs:subClassOf e:InformationContent ;
  rdfs:label "conditional composition step"@en ;
- rdfs:comment "A particular proposed use of an RR3-reviewed inference with explicit local inputs, output, context and upstream steps. Not a source event, automatic logical truth, or independently confirmed scientific discovery."@en .
+ rdfs:comment "A particular proposed use of a guarded generalisation inference with explicit local inputs, output, context and upstream steps. Not a source event, automatic logical truth, or independently confirmed scientific discovery."@en .
 
-e:rr4CompositionStep a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:ConditionalCompositionStep ;
+e:scopedMechanismCompositionStep a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:ConditionalCompositionStep ;
  rdfs:label "named composition step"@en ; rdfs:comment "Membership in this composition, not adoption or execution of the proposed step."@en .
-e:rr4CompositionContext a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Context ;
+e:scopedMechanismCompositionContext a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Context ;
  rdfs:label "composition review context"@en ; rdfs:comment "Common review question/scope. Context equivalence is not assumed or globally asserted."@en .
-e:rr4CompositionSource a owl:ObjectProperty ; rdfs:subPropertyOf e:representationSource ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:SourceVersion ;
+e:scopedMechanismCompositionSource a owl:ObjectProperty ; rdfs:subPropertyOf e:representationSource ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:SourceVersion ;
  rdfs:label "composition attribution"@en ; rdfs:comment "Attribution of this composition, not an independent validation of its components."@en .
-e:rr4CompositionModel a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:ModelSpecification ;
- rdfs:label "composition model"@en ; rdfs:comment "Optional model framing the composition; not automatically shared by each component."@en .
-e:rr4CompositionGoal a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
+e:scopedMechanismCompositionModel a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:ModelSpecification ;
+ rdfs:label "mechanism composition model"@en ; rdfs:comment "Optional model framing the composition; not automatically shared by each component."@en .
+e:scopedMechanismCompositionGoal a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
  rdfs:label "requested conditional conclusion"@en ; rdfs:comment "Question to be assessed, not a globally asserted or independently verified conclusion."@en .
-e:rr4SeedPremise a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
+e:scopedMechanismCompositionSeedPremise a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
  rdfs:label "explicit hypothetical seed premise"@en ; rdfs:comment "Assumption nominated for conditional analysis in this composition only, never an observed fact or unconditional truth."@en .
-e:rr4AlternativeExplanation a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
+e:scopedMechanismCompositionAlternativeExplanation a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ScopedMechanismComposition ; rdfs:range e:Proposition ;
  rdfs:label "competing explanation under review"@en ; rdfs:comment "Alternative must remain inspectable, not silently rejected or assumed contradictory."@en .
-e:rr4StepRR3Assessment a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ScopedGeneralisationAssessment ;
- rdfs:label "specific upstream RR3 assessment"@en ; rdfs:comment "Optional RR3-backed route: exact guarded review whose candidate conclusion is proposed for reuse. Alternative direct-warrant route is independently audited; never silently adopt both."@en .
-e:rr4StepWarrant a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:InformationContent ;
+e:conditionalCompositionStepGeneralisationAssessment a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ScopedGeneralisationAssessment ;
+ rdfs:label "specific upstream scoped generalisation assessment"@en ; rdfs:comment "Optional generalisation-backed route: exact guarded review whose candidate conclusion is proposed for reuse. Alternative direct-warrant route is independently audited; never silently adopt both."@en .
+e:conditionalCompositionStepWarrant a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:InformationContent ;
  rdfs:label "directly reviewed conditional inference warrant"@en ;
- rdfs:comment "Optional alternative to rr4StepRR3Assessment: a specific GuardianInferenceWarrant with exactly matched antecedents and conclusion in the step context. Does not imply truth, scientific acceptance, or event occurrence."@en .
-e:rr4StepContext a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Context ;
- rdfs:label "step evaluation context"@en ; rdfs:comment "Explicit context for this step, independently matched with the source RR3 review and composition."@en .
-e:rr4StepSource a owl:ObjectProperty ; rdfs:subPropertyOf e:representationSource ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:SourceVersion ;
+ rdfs:comment "Optional alternative to conditionalCompositionStepGeneralisationAssessment: a specific GuardianInferenceWarrant with exactly matched antecedents and conclusion in the step context. Does not imply truth, scientific acceptance, or event occurrence."@en .
+e:conditionalCompositionStepContext a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Context ;
+ rdfs:label "step evaluation context"@en ; rdfs:comment "Explicit context for this step, independently matched with the source generalisation review and composition."@en .
+e:conditionalCompositionStepSource a owl:ObjectProperty ; rdfs:subPropertyOf e:representationSource ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:SourceVersion ;
  rdfs:label "step attribution source"@en ; rdfs:comment "Source of the proposed step's reviewed interpretation, not empirical authentication of the claim."@en .
-e:rr4StepModel a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ModelSpecification ;
+e:conditionalCompositionStepModel a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ModelSpecification ;
  rdfs:label "step model specification"@en ; rdfs:comment "Optional model used in a component; a model's empirical adequacy is not entailed."@en .
-e:rr4StepPremise a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Proposition ;
+e:conditionalCompositionStepPremise a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Proposition ;
  rdfs:label "explicit conditional step premise"@en ; rdfs:comment "Named proposition required as an antecedent; no input is a world fact merely because it is listed here."@en .
-e:rr4StepConclusion a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Proposition ;
- rdfs:label "proposed step conclusion"@en ; rdfs:comment "The proposition being tested, identical to the selected RR3 candidate conclusion; it is never automatically adopted."@en .
-e:rr4StepDependsOn a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ConditionalCompositionStep ;
+e:conditionalCompositionStepConclusion a owl:ObjectProperty ; rdfs:subPropertyOf e:representationProposition ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:Proposition ;
+ rdfs:label "proposed step conclusion"@en ; rdfs:comment "The proposition being tested, identical to the selected generalisation candidate conclusion; it is never automatically adopted."@en .
+e:conditionalCompositionStepDependsOn a owl:ObjectProperty ; rdfs:domain e:ConditionalCompositionStep ; rdfs:range e:ConditionalCompositionStep ;
  rdfs:label "explicit antecedent-producing step"@en ; rdfs:comment "Identifies a concrete proposed earlier step whose conclusion supplies a selected premise, never a causal or transitive edge between the referents."@en .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-e:rr4DiagnosticStatus a owl:DatatypeProperty ;
+e:scopedMechanismCompositionDiagnosticStatus a owl:DatatypeProperty ;
  rdfs:domain e:ScopedMechanismComposition ; rdfs:range xsd:string ;
  rdfs:label "reported composition assessment status"@en ;
  rdfs:comment "Application-generated workflow status, not OWL entailment of scientific validity, empirical existence or truth."@en .

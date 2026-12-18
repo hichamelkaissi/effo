@@ -159,15 +159,15 @@ def test_13_multiple_provenance_sources_are_allowed():
 
 def test_14_missing_interpretation_referent_requires_review():
     ds,contract=fresh()
-    ds.graph(P.interpretations).remove((F.financialInterpretation,E.rr2InterpretationCandidateReferent,F.hypotheticalFundingRelation))
+    ds.graph(P.interpretations).remove((F.financialInterpretation,E.scopedReferentInterpretationRecordCandidateReferent,F.hypotheticalFundingRelation))
     r=audit_dataset(ds,contract)
     assert r['status']=='review_required'
-    assert any('rr2InterpretationCandidateReferent' in x for x in problems(r))
+    assert any('scopedReferentInterpretationRecordCandidateReferent' in x for x in problems(r))
 
 
 def test_15_ambiguous_interpretation_referent_requires_review_not_identity_inference():
     ds,contract=fresh()
-    ds.graph(P.interpretations).add((F.financialInterpretation,E.rr2InterpretationCandidateReferent,F.anotherProposal))
+    ds.graph(P.interpretations).add((F.financialInterpretation,E.scopedReferentInterpretationRecordCandidateReferent,F.anotherProposal))
     r=audit_dataset(ds,contract)
     assert r['status']=='review_required'
     assert not list(ds.quads((F.anotherProposal, OWL.sameAs, None, None)))
@@ -191,7 +191,7 @@ def test_17_proposed_conditional_cannot_silently_adopt_model_premise():
 
 def test_18_wrong_context_requires_explicit_bridge_review():
     ds,contract=fresh()
-    ds.graph(P.conditionals).set((F.step,E.rr4StepContext,F.otherContext))
+    ds.graph(P.conditionals).set((F.step,E.conditionalCompositionStepContext,F.otherContext))
     r=audit_dataset(ds,contract)
     assert r['status']=='review_required'
     assert 'cross_context_step_needs_reviewed_bridge' in problems(r)
@@ -199,10 +199,10 @@ def test_18_wrong_context_requires_explicit_bridge_review():
 
 def test_19_missing_or_two_step_review_routes_requires_review():
     ds,contract=fresh()
-    ds.graph(P.conditionals).add((F.step,E.rr4StepWarrant,F.otherWarrant))
+    ds.graph(P.conditionals).add((F.step,E.conditionalCompositionStepWarrant,F.otherWarrant))
     assert 'step_ambiguous_or_missing_review_route' in problems(audit_dataset(ds,contract))
-    ds.graph(P.conditionals).remove((F.step,E.rr4StepWarrant,F.otherWarrant))
-    ds.graph(P.conditionals).remove((F.step,E.rr4StepRR3Assessment,F.separatelyReviewedAnalogy))
+    ds.graph(P.conditionals).remove((F.step,E.conditionalCompositionStepWarrant,F.otherWarrant))
+    ds.graph(P.conditionals).remove((F.step,E.conditionalCompositionStepGeneralisationAssessment,F.separatelyReviewedAnalogy))
     assert 'step_ambiguous_or_missing_review_route' in problems(audit_dataset(ds,contract))
 
 
@@ -344,7 +344,7 @@ def test_35_rr4_export_cannot_discard_its_source_attribution():
     ds=qualified_view(r)
     g=next(g for g in ds.graphs() if len(g))
     row=r['compositions'][0]
-    g.remove((URIRef(row['composition']),E.rr4CompositionSource,URIRef(row['source'])))
+    g.remove((URIRef(row['composition']),E.scopedMechanismCompositionSource,URIRef(row['source'])))
     assert audit_rr4_view(r,ds)['status']=='blocked'
 
 
@@ -427,10 +427,10 @@ def test_42_rr5_does_not_require_ief_financial_vocabulary_for_new_domains():
     ds,contract=fresh()
     g=ds.graph(P.interpretations)
     g.add((U.oceanInterpretation,RDF.type,E.ScopedReferentInterpretationRecord))
-    for p,o in ((E.rr2InterpretationRepresentation,U.oceanTemperatureHypothesis),
-                (E.rr2InterpretationCandidateReferent,U.iceShelfState),
-                (E.rr2InterpretationSource,U.scientificReportV3),
-                (E.rr2InterpretationContext,U.iceSheetScenario)):
+    for p,o in ((E.scopedReferentInterpretationRecordRepresentation,U.oceanTemperatureHypothesis),
+                (E.scopedReferentInterpretationRecordCandidateReferent,U.iceShelfState),
+                (E.scopedReferentInterpretationRecordSource,U.scientificReportV3),
+                (E.scopedReferentInterpretationRecordContext,U.iceSheetScenario)):
         g.add((U.oceanInterpretation,p,o))
     r=audit_dataset(ds,contract)
     assert r['status']=='passed',r['issues']
@@ -519,9 +519,9 @@ def _a43_copy_partition(ds, contract, role, source):
 @pytest.mark.parametrize("role,source,record,field,new_value", [
     ("attributions", P.attributions, F.financialAssertion, E.assertsContent, U.other_claim),
     ("interpretations", P.interpretations, F.financialInterpretation,
-     E.rr2InterpretationCandidateReferent, U.other_referent),
+     E.scopedReferentInterpretationRecordCandidateReferent, U.other_referent),
     ("reviews", P.reviews, F.initialReview, E.guardianDispositionStatus, Literal("withdrawn")),
-    ("conditionals", P.conditionals, F.step, E.rr4StepConclusion, U.other_conclusion),
+    ("conditionals", P.conditionals, F.step, E.conditionalCompositionStepConclusion, U.other_conclusion),
 ])
 def test_a43_cross_partition_conflicting_record_identity(role, source, record, field, new_value):
     ds, contract = fresh()

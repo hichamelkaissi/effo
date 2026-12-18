@@ -27,38 +27,38 @@ b7:case a e:InformationContent ;
 # Financial position -> measurement -> reported statement line. The report is
 # not the position, nor is the presentation sufficient to certify its accuracy.
 b7:statement a e:AccountingFinancialStatement ;
-    e:accStatementSource b1:researchReport ;
-    e:accStatementPeriod b1:reportDate ;
-    e:accStatementLine b7:depositLine .
+    e:accountingFinancialStatementSource b1:researchReport ;
+    e:accountingFinancialStatementPeriod b1:reportDate ;
+    e:accountingFinancialStatementLine b7:depositLine .
 b7:depositLine a e:AccountingStatementLine ;
-    e:accLineMeasurement b1:reportedDepositStock .
+    e:accountingStatementLineMeasurement b1:reportedDepositStock .
 
 # A statistical framework is specified rather than presumed to be implemented.
 b7:statisticalFramework a e:NationalAccountingFramework .
 b7:financialSector a e:InstitutionalAccountingSector ;
-    e:naSectorFramework b7:statisticalFramework .
+    e:institutionalAccountingSectorFramework b7:statisticalFramework .
 b7:statisticalUnit a e:InstitutionalAccountingUnit ;
-    e:naUnitFramework b7:statisticalFramework ;
-    e:naUnitSector b7:financialSector .
+    e:institutionalAccountingUnitFramework b7:statisticalFramework ;
+    e:institutionalAccountingUnitSector b7:financialSector .
 b7:observationInstant a e:StatisticalReferenceInstant .
 b7:sectorBalance a e:SectorBalanceSheet ;
-    e:naSector b7:financialSector ;
-    e:naFramework b7:statisticalFramework ;
-    e:naBalanceInstant b7:observationInstant .
+    e:nationalAccountSector b7:financialSector ;
+    e:nationalAccountFramework b7:statisticalFramework ;
+    e:sectorBalanceSheetInstant b7:observationInstant .
 
 # A modelled/attributed liability entry may describe a network connection.
 # Its legal direction differs from any proposed propagation of distress.
 b7:networkSnapshot a e:FinancialNetworkSnapshot ;
-    e:fnSnapshotMember b1:mutual, b1:enterprise ;
-    e:fnSnapshotEntry b7:networkEntry ;
-    e:fnSnapshotSource b1:researchReport ;
-    e:fnSnapshotModel b2:balanceSheetModel .
+    e:financialNetworkSnapshotMember b1:mutual, b1:enterprise ;
+    e:financialNetworkSnapshotEntry b7:networkEntry ;
+    e:financialNetworkSnapshotSource b1:researchReport ;
+    e:financialNetworkSnapshotModel b2:balanceSheetModel .
 b7:networkEntry a e:FinancialNetworkLiabilityEntry ;
-    e:fnEntryDebtor b1:enterprise ;
-    e:fnEntryCreditor b1:mutual ;
-    e:fnEntryObligation b1:loanObligation ;
-    e:fnEntryClaim b1:loanClaim ;
-    e:fnEntrySource b1:researchReport .
+    e:financialNetworkLiabilityEntryDebtor b1:enterprise ;
+    e:financialNetworkLiabilityEntryCreditor b1:mutual ;
+    e:financialNetworkLiabilityEntryObligation b1:loanObligation ;
+    e:financialNetworkLiabilityEntryClaim b1:loanClaim ;
+    e:financialNetworkLiabilityEntrySource b1:researchReport .
 
 # A further claim is explicitly sourced, assessed and open to revision.
 b7:attributedClaim a e:Proposition ;

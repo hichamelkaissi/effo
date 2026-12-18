@@ -1,4 +1,5 @@
 """DE5: additive structural integrity, positive RDFS entailments and epistemic KG checks."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
@@ -13,7 +14,7 @@ PREVIOUS = [DIR / "development-economics-foundations.ttl",
             DIR / "development-economics-human-capital-health-demography.ttl"]
 ONT = URIRef("https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration")
 CLASSES = {'DevelopmentAgrarianSystemAccount': 'InformationContent', 'DevelopmentLandAccessAssessment': 'DevelopmentConstraintAssessment', 'DevelopmentRuralLivelihoodAccount': 'DevelopmentSituationAccount', 'DevelopmentAgriculturalTransitionAccount': 'DevelopmentStructuralTransformation', 'DevelopmentSettlementSystemAccount': 'InformationContent', 'DevelopmentUrbanisationAssessment': 'DevelopmentOutcomeAssessment', 'DevelopmentMigrationPathwayAccount': 'DevelopmentPathwaySpecification', 'DevelopmentSpatialMechanismComparison': 'DevelopmentMechanismComparison'}
-PROPERTIES = {'de5AgrarianSubject': ('DevelopmentAgrarianSystemAccount', 'Entity'), 'de5AgrarianProduction': ('DevelopmentAgrarianSystemAccount', 'ProductionStructureDescription'), 'de5AgrarianInstitution': ('DevelopmentAgrarianSystemAccount', 'InformationContent'), 'de5AgrarianContext': ('DevelopmentAgrarianSystemAccount', 'Context'), 'de5AgrarianSource': ('DevelopmentAgrarianSystemAccount', 'SourceVersion'), 'de5LandSubject': ('DevelopmentLandAccessAssessment', 'Entity'), 'de5LandRuleAccount': ('DevelopmentLandAccessAssessment', 'InformationContent'), 'de5LandClaim': ('DevelopmentLandAccessAssessment', 'Proposition'), 'de5LandEvidence': ('DevelopmentLandAccessAssessment', 'EvidenceItem'), 'de5LandContext': ('DevelopmentLandAccessAssessment', 'Context'), 'de5LivelihoodActivity': ('DevelopmentRuralLivelihoodAccount', 'InformationContent'), 'de5LivelihoodSituation': ('DevelopmentRuralLivelihoodAccount', 'DevelopmentSituationAccount'), 'de5LivelihoodAssessment': ('DevelopmentRuralLivelihoodAccount', 'DevelopmentOutcomeAssessment'), 'de5LivelihoodContext': ('DevelopmentRuralLivelihoodAccount', 'Context'), 'de5TransitionAgrarian': ('DevelopmentAgriculturalTransitionAccount', 'DevelopmentAgrarianSystemAccount'), 'de5TransitionMechanism': ('DevelopmentAgriculturalTransitionAccount', 'EconomicMechanismRecord'), 'de5TransitionSector': ('DevelopmentAgriculturalTransitionAccount', 'DevelopmentSectorTransition'), 'de5TransitionClaim': ('DevelopmentAgriculturalTransitionAccount', 'Proposition'), 'de5TransitionContext': ('DevelopmentAgriculturalTransitionAccount', 'Context'), 'de5SettlementSubject': ('DevelopmentSettlementSystemAccount', 'Entity'), 'de5SettlementStandard': ('DevelopmentSettlementSystemAccount', 'InformationContent'), 'de5SettlementMeasurement': ('DevelopmentSettlementSystemAccount', 'EconomicMeasurementRecord'), 'de5SettlementContext': ('DevelopmentSettlementSystemAccount', 'Context'), 'de5UrbanSettlement': ('DevelopmentUrbanisationAssessment', 'DevelopmentSettlementSystemAccount'), 'de5UrbanIndicator': ('DevelopmentUrbanisationAssessment', 'DevelopmentIndicatorSpecification'), 'de5UrbanClaim': ('DevelopmentUrbanisationAssessment', 'Proposition'), 'de5UrbanEvidence': ('DevelopmentUrbanisationAssessment', 'EvidenceItem'), 'de5MigrationOrigin': ('DevelopmentMigrationPathwayAccount', 'Context'), 'de5MigrationDestination': ('DevelopmentMigrationPathwayAccount', 'Context'), 'de5MigrationDecision': ('DevelopmentMigrationPathwayAccount', 'LabourMobilityDecisionSpecification'), 'de5MigrationEpisode': ('DevelopmentMigrationPathwayAccount', 'LabourMigrationEpisode'), 'de5MigrationClaim': ('DevelopmentMigrationPathwayAccount', 'Proposition'), 'de5MigrationContext': ('DevelopmentMigrationPathwayAccount', 'Context'), 'de5SpatialComparisonAccount': ('DevelopmentSpatialMechanismComparison', 'InformationContent'), 'de5SpatialComparisonEvidence': ('DevelopmentSpatialMechanismComparison', 'EvidenceItem'), 'de5SpatialComparisonClaim': ('DevelopmentSpatialMechanismComparison', 'Proposition'), 'de5SpatialComparisonContext': ('DevelopmentSpatialMechanismComparison', 'Context')}
+PROPERTIES = {'developmentAgrarianSystemAccountSubject': ('DevelopmentAgrarianSystemAccount', 'Entity'), 'developmentAgrarianSystemAccountProduction': ('DevelopmentAgrarianSystemAccount', 'ProductionStructureDescription'), 'developmentAgrarianSystemAccountInstitution': ('DevelopmentAgrarianSystemAccount', 'InformationContent'), 'developmentAgrarianSystemAccountContext': ('DevelopmentAgrarianSystemAccount', 'Context'), 'developmentAgrarianSystemAccountSource': ('DevelopmentAgrarianSystemAccount', 'SourceVersion'), 'developmentLandAccessAssessmentSubject': ('DevelopmentLandAccessAssessment', 'Entity'), 'developmentLandAccessAssessmentRuleAccount': ('DevelopmentLandAccessAssessment', 'InformationContent'), 'developmentLandAccessAssessmentClaim': ('DevelopmentLandAccessAssessment', 'Proposition'), 'developmentLandAccessAssessmentEvidence': ('DevelopmentLandAccessAssessment', 'EvidenceItem'), 'developmentLandAccessAssessmentContext': ('DevelopmentLandAccessAssessment', 'Context'), 'developmentRuralLivelihoodAccountActivity': ('DevelopmentRuralLivelihoodAccount', 'InformationContent'), 'developmentRuralLivelihoodAccountSituation': ('DevelopmentRuralLivelihoodAccount', 'DevelopmentSituationAccount'), 'developmentRuralLivelihoodAccountAssessment': ('DevelopmentRuralLivelihoodAccount', 'DevelopmentOutcomeAssessment'), 'developmentRuralLivelihoodAccountContext': ('DevelopmentRuralLivelihoodAccount', 'Context'), 'developmentAgriculturalTransitionAccountAgrarian': ('DevelopmentAgriculturalTransitionAccount', 'DevelopmentAgrarianSystemAccount'), 'developmentAgriculturalTransitionAccountMechanism': ('DevelopmentAgriculturalTransitionAccount', 'EconomicMechanismRecord'), 'developmentAgriculturalTransitionAccountSector': ('DevelopmentAgriculturalTransitionAccount', 'DevelopmentSectorTransition'), 'developmentAgriculturalTransitionAccountClaim': ('DevelopmentAgriculturalTransitionAccount', 'Proposition'), 'developmentAgriculturalTransitionAccountContext': ('DevelopmentAgriculturalTransitionAccount', 'Context'), 'developmentSettlementSystemAccountSubject': ('DevelopmentSettlementSystemAccount', 'Entity'), 'developmentSettlementSystemAccountStandard': ('DevelopmentSettlementSystemAccount', 'InformationContent'), 'developmentSettlementSystemAccountMeasurement': ('DevelopmentSettlementSystemAccount', 'EconomicMeasurementRecord'), 'developmentSettlementSystemAccountContext': ('DevelopmentSettlementSystemAccount', 'Context'), 'developmentUrbanisationAssessmentUrbanSettlement': ('DevelopmentUrbanisationAssessment', 'DevelopmentSettlementSystemAccount'), 'developmentUrbanisationAssessmentUrbanIndicator': ('DevelopmentUrbanisationAssessment', 'DevelopmentIndicatorSpecification'), 'developmentUrbanisationAssessmentUrbanClaim': ('DevelopmentUrbanisationAssessment', 'Proposition'), 'developmentUrbanisationAssessmentUrbanEvidence': ('DevelopmentUrbanisationAssessment', 'EvidenceItem'), 'developmentMigrationPathwayAccountOrigin': ('DevelopmentMigrationPathwayAccount', 'Context'), 'developmentMigrationPathwayAccountDestination': ('DevelopmentMigrationPathwayAccount', 'Context'), 'developmentMigrationPathwayAccountDecision': ('DevelopmentMigrationPathwayAccount', 'LabourMobilityDecisionSpecification'), 'developmentMigrationPathwayAccountEpisode': ('DevelopmentMigrationPathwayAccount', 'LabourMigrationEpisode'), 'developmentMigrationPathwayAccountClaim': ('DevelopmentMigrationPathwayAccount', 'Proposition'), 'developmentMigrationPathwayAccountContext': ('DevelopmentMigrationPathwayAccount', 'Context'), 'developmentSpatialMechanismComparisonComparisonAccount': ('DevelopmentSpatialMechanismComparison', 'InformationContent'), 'developmentSpatialMechanismComparisonComparisonEvidence': ('DevelopmentSpatialMechanismComparison', 'EvidenceItem'), 'developmentSpatialMechanismComparisonComparisonClaim': ('DevelopmentSpatialMechanismComparison', 'Proposition'), 'developmentSpatialMechanismComparisonComparisonContext': ('DevelopmentSpatialMechanismComparison', 'Context')}
 
 @pytest.fixture(scope="module")
 def graph():
@@ -33,7 +34,7 @@ def declared(g, kind):
 
 def test_module_identity_version_import(graph,previous):
     assert (ONT, RDF.type, OWL.Ontology) in graph
-    assert (ONT, OWL.versionIRI, URIRef(str(ONT)+"/0.1.0-alpha.1")) in graph
+    assert (ONT, OWL.versionIRI, migrated_version(ROOT, str(ONT)+"/0.1.0-alpha.1")) in graph
     parent = URIRef("https://w3id.org/effo/ontology/domains/development-economics-human-capital-health-demography")
     assert (ONT, OWL.imports, parent) in graph
     assert (parent, RDF.type, OWL.Ontology) in previous[-1]
@@ -91,10 +92,10 @@ def test_external_reuse_resolves_in_full_repository(graph):
 
 def test_positive_schema_inference_is_not_truth_inference(graph):
     ex=Namespace('urn:effo:de5:entail:')
-    triples=[(ex.pathway,E.de5MigrationOrigin,ex.origin),
-             (ex.pathway,E.de5MigrationEpisode,ex.movement),
-             (ex.farming,E.de5AgrarianProduction,ex.productive_system),
-             (ex.urban,E.de5UrbanSettlement,ex.settlement)]
+    triples=[(ex.pathway,E.developmentMigrationPathwayAccountOrigin,ex.origin),
+             (ex.pathway,E.developmentMigrationPathwayAccountEpisode,ex.movement),
+             (ex.farming,E.developmentAgrarianSystemAccountProduction,ex.productive_system),
+             (ex.urban,E.developmentUrbanisationAssessmentUrbanSettlement,ex.settlement)]
     inferred=Graph()
     for s,p,o in triples:
         inferred.add((s,p,o))
@@ -110,30 +111,30 @@ def test_positive_schema_inference_is_not_truth_inference(graph):
 def test_unseen_periurban_hybrid_livelihoods(graph):
     ex=Namespace('urn:effo:de5:unseen:');kg=Graph();kg+=graph
     for activity in (ex.rooftop_farming,ex.remote_digital_services,ex.water_recycling):
-        kg.add((ex.livelihood,E.de5LivelihoodActivity,activity))
-    kg.add((ex.livelihood,E.de5LivelihoodContext,ex.uncertain_settlement_zone))
-    kg.add((ex.settlement,E.de5SettlementStandard,ex.new_spatial_taxonomy))
-    assert len(set(kg.objects(ex.livelihood,E.de5LivelihoodActivity))) == 3
+        kg.add((ex.livelihood,E.developmentRuralLivelihoodAccountActivity,activity))
+    kg.add((ex.livelihood,E.developmentRuralLivelihoodAccountContext,ex.uncertain_settlement_zone))
+    kg.add((ex.settlement,E.developmentSettlementSystemAccountStandard,ex.new_spatial_taxonomy))
+    assert len(set(kg.objects(ex.livelihood,E.developmentRuralLivelihoodAccountActivity))) == 3
     assert (ex.livelihood,RDF.type,E.DevelopmentRuralLivelihoodAccount) not in kg  # RDFLib parse is not inference
     assert not list(kg.triples((None,E.hasRuralStatus,None)))
 
 def test_migration_options_do_not_require_actual_episode(graph):
     ex=Namespace('urn:effo:de5:migrate:');kg=Graph();kg+=graph
     kg.add((ex.option,RDF.type,E.DevelopmentMigrationPathwayAccount))
-    kg.add((ex.option,E.de5MigrationOrigin,ex.home))
-    kg.add((ex.option,E.de5MigrationDestination,ex.region))
-    kg.add((ex.option,E.de5MigrationClaim,ex.counterfactual_return))
-    assert not list(kg.objects(ex.option,E.de5MigrationEpisode))
+    kg.add((ex.option,E.developmentMigrationPathwayAccountOrigin,ex.home))
+    kg.add((ex.option,E.developmentMigrationPathwayAccountDestination,ex.region))
+    kg.add((ex.option,E.developmentMigrationPathwayAccountClaim,ex.counterfactual_return))
+    assert not list(kg.objects(ex.option,E.developmentMigrationPathwayAccountEpisode))
     assert not list(kg.triples((None,E.automaticWageGain,None)))
 
 def test_competing_land_claims_and_spatial_mechanisms(graph):
     ex=Namespace('urn:effo:de5:rival:');kg=Graph();kg+=graph
     for claim in (ex.customary_tenure,ex.statute_based_tenure):
-        kg.add((ex.access,E.de5LandClaim,claim))
+        kg.add((ex.access,E.developmentLandAccessAssessmentClaim,claim))
     for alternative in (ex.transport_access,ex.agricultural_productivity,ex.water_security):
-        kg.add((ex.review,E.de5SpatialComparisonAccount,alternative))
-    assert len(set(kg.objects(ex.access,E.de5LandClaim)))==2
-    assert len(set(kg.objects(ex.review,E.de5SpatialComparisonAccount)))==3
+        kg.add((ex.review,E.developmentSpatialMechanismComparisonComparisonAccount,alternative))
+    assert len(set(kg.objects(ex.access,E.developmentLandAccessAssessmentClaim)))==2
+    assert len(set(kg.objects(ex.review,E.developmentSpatialMechanismComparisonComparisonAccount)))==3
     assert not list(kg.triples((None,OWL.sameAs,None)))
     assert not list(kg.triples((None,E.legallyEntitled,None)))
 

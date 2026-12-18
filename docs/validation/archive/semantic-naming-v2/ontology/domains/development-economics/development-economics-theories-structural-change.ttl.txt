@@ -1,0 +1,199 @@
+# DE3: competing theories, structural change and coordination - optional schema only.
+# No universal growth stage, equilibrium existence, optimal policy, causal effect or factual KG assertion.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/development-economics-theories-structural-change> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-theories-structural-change/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/development-economics-poverty-inequality> ;
+  rdfs:label "EFFO development economics: theories, structural change and coordination (DE3)"@en ;
+  rdfs:comment "Optional DE3 accounts of classic and unfamiliar development theories, transformations, sector transitions, interdependent decisions, candidate equilibria, diagnostics and rival mechanisms. The ontology records contestable model-relative propositions rather than asserting Lewis dynamics, big-push success, a growth trap, inevitable convergence, effective interventions or empirical truth."@en ;
+  rdfs:seeAlso <https://www.worldbank.org/en/publication/wdr2024>,
+               <https://search.worldcat.org/isbn/9781292291154>,
+               <https://search.worldcat.org/isbn/9780444535382> .
+
+e:DevelopmentTheoryAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "DevelopmentTheoryAccount"@en ;
+  rdfs:comment "An attributed account of a development theory, model family or explanation, possibly historical, contested or novel; neither empirical truth nor universal validity follows."@en .
+
+e:DevelopmentStructuralTransformation a owl:Class ;
+  rdfs:subClassOf e:DevelopmentPathwaySpecification ;
+  rdfs:label "DevelopmentStructuralTransformation"@en ;
+  rdfs:comment "A proposed, observed-as-reported or hypothetical reconfiguration of economic or social structure, with direction, mechanisms and outcomes requiring independent specification."@en .
+
+e:DevelopmentSectorTransition a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "DevelopmentSectorTransition"@en ;
+  rdfs:comment "A model-relative description of change in activities, employment, production, technology or organisation among specified sectors or other partitions; no predetermined direction or welfare gain."@en .
+
+e:DevelopmentCoordinationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "DevelopmentCoordinationAccount"@en ;
+  rdfs:comment "A candidate account of interactions, complementarities and mutually dependent decisions that may matter to a development mechanism; no coordination failure is inferred."@en .
+
+e:DevelopmentEquilibriumAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "DevelopmentEquilibriumAccount"@en ;
+  rdfs:comment "A representation or comparison of candidate development equilibria under a named model and assumptions; neither existence, multiplicity nor stability is automatic."@en .
+
+e:DevelopmentDiagnosticAssessment a owl:Class ;
+  rdfs:subClassOf e:DevelopmentConstraintAssessment ;
+  rdfs:label "DevelopmentDiagnosticAssessment"@en ;
+  rdfs:comment "An evidence-dependent inquiry into possible binding constraints, complementary frictions or alternative explanations; an identified candidate is not proved binding or causal."@en .
+
+e:DevelopmentMechanismComparison a owl:Class ;
+  rdfs:subClassOf e:DevelopmentComparisonRecord ;
+  rdfs:label "DevelopmentMechanismComparison"@en ;
+  rdfs:comment "A source- and context-qualified comparison among rival structural or coordination accounts, with potentially incompatible premises and predictions."@en .
+
+e:de3TheoryModel a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentTheoryAccount ;
+  rdfs:range e:ModelSpecification ;
+  rdfs:label "de3TheoryModel"@en ;
+  rdfs:comment "Specific formal or informal model specification under discussion, not a validated description of the world."@en .
+
+e:de3TheoryClaim a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentTheoryAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "de3TheoryClaim"@en ;
+  rdfs:comment "A proposition asserted, conjectured or attributed to the theory; no automatic endorsement."@en .
+
+e:de3TheorySource a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentTheoryAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "de3TheorySource"@en ;
+  rdfs:comment "Source version documenting the attributed theory or its interpretation."@en .
+
+e:de3TheoryContext a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentTheoryAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "de3TheoryContext"@en ;
+  rdfs:comment "Societal, temporal, institutional or model scope under which the theory is considered."@en .
+
+e:de3TheoryPathway a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentTheoryAccount ;
+  rdfs:range e:DevelopmentPathwaySpecification ;
+  rdfs:label "de3TheoryPathway"@en ;
+  rdfs:comment "Pathway described by the theory, not an actual or inevitable development sequence."@en .
+
+e:de3TransformationSituation a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentStructuralTransformation ;
+  rdfs:range e:DevelopmentSituationAccount ;
+  rdfs:label "de3TransformationSituation"@en ;
+  rdfs:comment "Contextual situation whose structure is under consideration."@en .
+
+e:de3TransformationTransition a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentStructuralTransformation ;
+  rdfs:range e:DevelopmentSectorTransition ;
+  rdfs:label "de3TransformationTransition"@en ;
+  rdfs:comment "One of the potentially overlapping sector or activity transitions under consideration."@en .
+
+e:de3TransformationMechanism a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentStructuralTransformation ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "de3TransformationMechanism"@en ;
+  rdfs:comment "Hypothesised or modelled mechanism; no automatic causal assertion."@en .
+
+e:de3TransitionFrom a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentSectorTransition ;
+  rdfs:range e:Entity ;
+  rdfs:label "de3TransitionFrom"@en ;
+  rdfs:comment "Sector, activity, organisation or other partition serving as a source reference in the transition account."@en .
+
+e:de3TransitionTo a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentSectorTransition ;
+  rdfs:range e:Entity ;
+  rdfs:label "de3TransitionTo"@en ;
+  rdfs:comment "Sector, activity, organisation or other partition serving as a destination reference, without assuming realised movement."@en .
+
+e:de3TransitionMeasure a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentSectorTransition ;
+  rdfs:range e:EconomicMeasurementRecord ;
+  rdfs:label "de3TransitionMeasure"@en ;
+  rdfs:comment "Qualified measurements describing a transition, without assuming comparable units or causation."@en .
+
+e:de3TransitionContext a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentSectorTransition ;
+  rdfs:range e:Context ;
+  rdfs:label "de3TransitionContext"@en ;
+  rdfs:comment "Reference period, classification system and institutional setting of the transition."@en .
+
+e:de3CoordinationParticipant a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentCoordinationAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "de3CoordinationParticipant"@en ;
+  rdfs:comment "Actor or representation whose decisions may be interdependent; does not assert observed coordination."@en .
+
+e:de3CoordinationMechanism a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentCoordinationAccount ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "de3CoordinationMechanism"@en ;
+  rdfs:comment "Modelled strategic or technological complementarity, not a universally operative mechanism."@en .
+
+e:de3CoordinationClaim a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentCoordinationAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "de3CoordinationClaim"@en ;
+  rdfs:comment "Qualified candidate coordination or complementarity claim."@en .
+
+e:de3EquilibriumModel a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentEquilibriumAccount ;
+  rdfs:range e:ModelSpecification ;
+  rdfs:label "de3EquilibriumModel"@en ;
+  rdfs:comment "Model in which equilibrium candidates are defined."@en .
+
+e:de3EquilibriumClaim a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentEquilibriumAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "de3EquilibriumClaim"@en ;
+  rdfs:comment "Conditional claim concerning equilibrium, multiplicity, stability or transition, without theorem validation."@en .
+
+e:de3EquilibriumContext a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentEquilibriumAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "de3EquilibriumContext"@en ;
+  rdfs:comment "Assumptions, institutions and conditions in which equilibrium interpretation is meaningful."@en .
+
+e:de3DiagnosticCandidate a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentDiagnosticAssessment ;
+  rdfs:range e:DevelopmentCoordinationAccount ;
+  rdfs:label "de3DiagnosticCandidate"@en ;
+  rdfs:comment "Candidate coordination mechanism being evaluated, not automatically identified as binding."@en .
+
+e:de3DiagnosticEvidence a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentDiagnosticAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "de3DiagnosticEvidence"@en ;
+  rdfs:comment "Evidence supporting, limiting or challenging a proposed development diagnosis."@en .
+
+e:de3DiagnosticClaim a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentDiagnosticAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "de3DiagnosticClaim"@en ;
+  rdfs:comment "Precise hypothesis of a constraint, alternative or diagnostic conclusion under evaluation."@en .
+
+e:de3ComparisonTheory a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentMechanismComparison ;
+  rdfs:range e:DevelopmentTheoryAccount ;
+  rdfs:label "de3ComparisonTheory"@en ;
+  rdfs:comment "A rival, complementary or otherwise relevant theory being compared."@en .
+
+e:de3ComparisonClaim a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentMechanismComparison ;
+  rdfs:range e:Proposition ;
+  rdfs:label "de3ComparisonClaim"@en ;
+  rdfs:comment "Explicit proposition about differences, analogies or compatibility across models."@en .
+
+e:de3ComparisonContext a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentMechanismComparison ;
+  rdfs:range e:Context ;
+  rdfs:label "de3ComparisonContext"@en ;
+  rdfs:comment "Scope, assumptions and transfer conditions for the comparison."@en .
+
+e:de3ComparisonEvidence a owl:ObjectProperty ;
+  rdfs:domain e:DevelopmentMechanismComparison ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "de3ComparisonEvidence"@en ;
+  rdfs:comment "Evidence relevant to accepting or contesting competing accounts."@en .

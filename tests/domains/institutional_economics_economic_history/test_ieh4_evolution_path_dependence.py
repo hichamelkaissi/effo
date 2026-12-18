@@ -1,6 +1,7 @@
 """IEH4: historical evolution, alternative trajectories and epistemic limits.
 Full-checkout test intentionally active in EFFO; isolated ZIP-only staging deselects it.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -15,14 +16,14 @@ N='https://w3id.org/effo/ontology/'
 I=URIRef(N+'domains/institutional-economics-economic-history-evolution-path-dependence')
 PRE=URIRef(N+'domains/institutional-economics-economic-history-transaction-costs-contracts-organisation')
 PARENTS={'InstitutionalHistoricalSequenceAccount': 'InformationContent', 'InstitutionalTransitionAssessment': 'EvidenceAssessment', 'InstitutionalPersistenceAssessment': 'EvidenceAssessment', 'InstitutionalPathDependenceAssessment': 'EvidenceAssessment', 'InstitutionalCriticalJunctureAssessment': 'EvidenceAssessment', 'InstitutionalFeedbackMechanismAccount': 'InformationContent', 'InstitutionalHistoricalContingencyAssessment': 'EvidenceAssessment', 'InstitutionalTrajectoryComparison': 'InformationContent'}
-PROPERTIES={'ieh4SequenceEarlier': ('InstitutionalHistoricalSequenceAccount', 'HistoricalEconomicEpisodeAccount'), 'ieh4SequenceLater': ('InstitutionalHistoricalSequenceAccount', 'HistoricalEconomicEpisodeAccount'), 'ieh4SequenceTime': ('InstitutionalHistoricalSequenceAccount', 'TemporalContext'), 'ieh4SequenceSource': ('InstitutionalHistoricalSequenceAccount', 'SourceVersion'), 'ieh4SequenceClaim': ('InstitutionalHistoricalSequenceAccount', 'Proposition'), 'ieh4SequenceEvidence': ('InstitutionalHistoricalSequenceAccount', 'EvidenceItem'), 'ieh4TransitionBefore': ('InstitutionalTransitionAssessment', 'InstitutionalConfigurationAccount'), 'ieh4TransitionAfter': ('InstitutionalTransitionAssessment', 'InstitutionalConfigurationAccount'), 'ieh4TransitionAccount': ('InstitutionalTransitionAssessment', 'InstitutionalContinuityChangeAccount'), 'ieh4TransitionMechanism': ('InstitutionalTransitionAssessment', 'EconomicMechanismRecord'), 'ieh4TransitionContext': ('InstitutionalTransitionAssessment', 'Context'), 'ieh4TransitionClaim': ('InstitutionalTransitionAssessment', 'Proposition'), 'ieh4PersistenceConfiguration': ('InstitutionalPersistenceAssessment', 'InstitutionalConfigurationAccount'), 'ieh4PersistenceEarlierTime': ('InstitutionalPersistenceAssessment', 'TemporalContext'), 'ieh4PersistenceLaterTime': ('InstitutionalPersistenceAssessment', 'TemporalContext'), 'ieh4PersistenceEvidence': ('InstitutionalPersistenceAssessment', 'EvidenceItem'), 'ieh4PersistenceClaim': ('InstitutionalPersistenceAssessment', 'Proposition'), 'ieh4PersistenceSource': ('InstitutionalPersistenceAssessment', 'SourceVersion'), 'ieh4PathEarlier': ('InstitutionalPathDependenceAssessment', 'InstitutionalConfigurationAccount'), 'ieh4PathLater': ('InstitutionalPathDependenceAssessment', 'InstitutionalConfigurationAccount'), 'ieh4PathMechanism': ('InstitutionalPathDependenceAssessment', 'EconomicMechanismRecord'), 'ieh4PathModel': ('InstitutionalPathDependenceAssessment', 'ModelSpecification'), 'ieh4PathEvidence': ('InstitutionalPathDependenceAssessment', 'EvidenceItem'), 'ieh4PathClaim': ('InstitutionalPathDependenceAssessment', 'Proposition'), 'ieh4JunctureEpisode': ('InstitutionalCriticalJunctureAssessment', 'HistoricalEconomicEpisodeAccount'), 'ieh4JunctureAlternative': ('InstitutionalCriticalJunctureAssessment', 'HistoricalInterpretationAccount'), 'ieh4JunctureMechanism': ('InstitutionalCriticalJunctureAssessment', 'EconomicMechanismRecord'), 'ieh4JunctureClaim': ('InstitutionalCriticalJunctureAssessment', 'Proposition'), 'ieh4JunctureEvidence': ('InstitutionalCriticalJunctureAssessment', 'EvidenceItem'), 'ieh4JunctureContext': ('InstitutionalCriticalJunctureAssessment', 'Context'), 'ieh4FeedbackActor': ('InstitutionalFeedbackMechanismAccount', 'EconomicAgent'), 'ieh4FeedbackPractice': ('InstitutionalFeedbackMechanismAccount', 'InstitutionalPracticeAccount'), 'ieh4FeedbackMechanism': ('InstitutionalFeedbackMechanismAccount', 'EconomicMechanismRecord'), 'ieh4FeedbackPath': ('InstitutionalFeedbackMechanismAccount', 'InstitutionalPathDependenceAssessment'), 'ieh4FeedbackClaim': ('InstitutionalFeedbackMechanismAccount', 'Proposition'), 'ieh4FeedbackContext': ('InstitutionalFeedbackMechanismAccount', 'Context'), 'ieh4ContingencyCondition': ('InstitutionalHistoricalContingencyAssessment', 'Proposition'), 'ieh4ContingencyEpisode': ('InstitutionalHistoricalContingencyAssessment', 'HistoricalEconomicEpisodeAccount'), 'ieh4ContingencyAlternative': ('InstitutionalHistoricalContingencyAssessment', 'InstitutionalHistoricalSequenceAccount'), 'ieh4ContingencyEvidence': ('InstitutionalHistoricalContingencyAssessment', 'EvidenceItem'), 'ieh4ContingencyModel': ('InstitutionalHistoricalContingencyAssessment', 'ModelSpecification'), 'ieh4ContingencyContext': ('InstitutionalHistoricalContingencyAssessment', 'Context'), 'ieh4ComparisonPath': ('InstitutionalTrajectoryComparison', 'InstitutionalHistoricalSequenceAccount'), 'ieh4ComparisonAlternativePath': ('InstitutionalTrajectoryComparison', 'InstitutionalHistoricalSequenceAccount'), 'ieh4ComparisonInterpretation': ('InstitutionalTrajectoryComparison', 'HistoricalInterpretationAccount'), 'ieh4ComparisonEvidence': ('InstitutionalTrajectoryComparison', 'EvidenceItem'), 'ieh4ComparisonMethod': ('InstitutionalTrajectoryComparison', 'AssessmentMethod'), 'ieh4ComparisonContext': ('InstitutionalTrajectoryComparison', 'Context')}
+PROPERTIES={'institutionalHistoricalSequenceAccountEarlier': ('InstitutionalHistoricalSequenceAccount', 'HistoricalEconomicEpisodeAccount'), 'institutionalHistoricalSequenceAccountLater': ('InstitutionalHistoricalSequenceAccount', 'HistoricalEconomicEpisodeAccount'), 'institutionalHistoricalSequenceAccountTime': ('InstitutionalHistoricalSequenceAccount', 'TemporalContext'), 'institutionalHistoricalSequenceAccountSource': ('InstitutionalHistoricalSequenceAccount', 'SourceVersion'), 'institutionalHistoricalSequenceAccountClaim': ('InstitutionalHistoricalSequenceAccount', 'Proposition'), 'institutionalHistoricalSequenceAccountEvidence': ('InstitutionalHistoricalSequenceAccount', 'EvidenceItem'), 'institutionalTransitionAssessmentBefore': ('InstitutionalTransitionAssessment', 'InstitutionalConfigurationAccount'), 'institutionalTransitionAssessmentAfter': ('InstitutionalTransitionAssessment', 'InstitutionalConfigurationAccount'), 'institutionalTransitionAssessmentAccount': ('InstitutionalTransitionAssessment', 'InstitutionalContinuityChangeAccount'), 'institutionalTransitionAssessmentMechanism': ('InstitutionalTransitionAssessment', 'EconomicMechanismRecord'), 'institutionalTransitionAssessmentContext': ('InstitutionalTransitionAssessment', 'Context'), 'institutionalTransitionAssessmentClaim': ('InstitutionalTransitionAssessment', 'Proposition'), 'institutionalPersistenceAssessmentConfiguration': ('InstitutionalPersistenceAssessment', 'InstitutionalConfigurationAccount'), 'institutionalPersistenceAssessmentEarlierTime': ('InstitutionalPersistenceAssessment', 'TemporalContext'), 'institutionalPersistenceAssessmentLaterTime': ('InstitutionalPersistenceAssessment', 'TemporalContext'), 'institutionalPersistenceAssessmentEvidence': ('InstitutionalPersistenceAssessment', 'EvidenceItem'), 'institutionalPersistenceAssessmentClaim': ('InstitutionalPersistenceAssessment', 'Proposition'), 'institutionalPersistenceAssessmentSource': ('InstitutionalPersistenceAssessment', 'SourceVersion'), 'institutionalPathDependenceAssessmentEarlier': ('InstitutionalPathDependenceAssessment', 'InstitutionalConfigurationAccount'), 'institutionalPathDependenceAssessmentLater': ('InstitutionalPathDependenceAssessment', 'InstitutionalConfigurationAccount'), 'institutionalPathDependenceAssessmentMechanism': ('InstitutionalPathDependenceAssessment', 'EconomicMechanismRecord'), 'institutionalPathDependenceAssessmentModel': ('InstitutionalPathDependenceAssessment', 'ModelSpecification'), 'institutionalPathDependenceAssessmentEvidence': ('InstitutionalPathDependenceAssessment', 'EvidenceItem'), 'institutionalPathDependenceAssessmentClaim': ('InstitutionalPathDependenceAssessment', 'Proposition'), 'institutionalCriticalJunctureAssessmentEpisode': ('InstitutionalCriticalJunctureAssessment', 'HistoricalEconomicEpisodeAccount'), 'institutionalCriticalJunctureAssessmentAlternative': ('InstitutionalCriticalJunctureAssessment', 'HistoricalInterpretationAccount'), 'institutionalCriticalJunctureAssessmentMechanism': ('InstitutionalCriticalJunctureAssessment', 'EconomicMechanismRecord'), 'institutionalCriticalJunctureAssessmentClaim': ('InstitutionalCriticalJunctureAssessment', 'Proposition'), 'institutionalCriticalJunctureAssessmentEvidence': ('InstitutionalCriticalJunctureAssessment', 'EvidenceItem'), 'institutionalCriticalJunctureAssessmentContext': ('InstitutionalCriticalJunctureAssessment', 'Context'), 'institutionalFeedbackMechanismAccountActor': ('InstitutionalFeedbackMechanismAccount', 'EconomicAgent'), 'institutionalFeedbackMechanismAccountPractice': ('InstitutionalFeedbackMechanismAccount', 'InstitutionalPracticeAccount'), 'institutionalFeedbackMechanismAccountMechanism': ('InstitutionalFeedbackMechanismAccount', 'EconomicMechanismRecord'), 'institutionalFeedbackMechanismAccountPath': ('InstitutionalFeedbackMechanismAccount', 'InstitutionalPathDependenceAssessment'), 'institutionalFeedbackMechanismAccountClaim': ('InstitutionalFeedbackMechanismAccount', 'Proposition'), 'institutionalFeedbackMechanismAccountContext': ('InstitutionalFeedbackMechanismAccount', 'Context'), 'institutionalHistoricalContingencyAssessmentCondition': ('InstitutionalHistoricalContingencyAssessment', 'Proposition'), 'institutionalHistoricalContingencyAssessmentEpisode': ('InstitutionalHistoricalContingencyAssessment', 'HistoricalEconomicEpisodeAccount'), 'institutionalHistoricalContingencyAssessmentAlternative': ('InstitutionalHistoricalContingencyAssessment', 'InstitutionalHistoricalSequenceAccount'), 'institutionalHistoricalContingencyAssessmentEvidence': ('InstitutionalHistoricalContingencyAssessment', 'EvidenceItem'), 'institutionalHistoricalContingencyAssessmentModel': ('InstitutionalHistoricalContingencyAssessment', 'ModelSpecification'), 'institutionalHistoricalContingencyAssessmentContext': ('InstitutionalHistoricalContingencyAssessment', 'Context'), 'institutionalTrajectoryComparisonPath': ('InstitutionalTrajectoryComparison', 'InstitutionalHistoricalSequenceAccount'), 'institutionalTrajectoryComparisonAlternativePath': ('InstitutionalTrajectoryComparison', 'InstitutionalHistoricalSequenceAccount'), 'institutionalTrajectoryComparisonInterpretation': ('InstitutionalTrajectoryComparison', 'HistoricalInterpretationAccount'), 'institutionalTrajectoryComparisonEvidence': ('InstitutionalTrajectoryComparison', 'EvidenceItem'), 'institutionalTrajectoryComparisonMethod': ('InstitutionalTrajectoryComparison', 'AssessmentMethod'), 'institutionalTrajectoryComparisonContext': ('InstitutionalTrajectoryComparison', 'Context')}
 
 @pytest.fixture(scope='module')
 def schema(): return Graph().parse(FILE,format='turtle')
 
 def test_exact_ontology_identity_and_import(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in schema
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in schema
     assert set(schema.objects(I,OWL.imports))=={PRE}
 
 def test_exact_signature_and_additive_reuse(schema):
@@ -100,18 +101,18 @@ def test_rival_historical_paths_and_unseen_mechanisms(schema,case):
                 (n.juncture,E.InstitutionalCriticalJunctureAssessment),
                 (n.contingency,E.InstitutionalHistoricalContingencyAssessment)):
         g.add((s,RDF.type,c))
-    for p,v in ((E.ieh4ComparisonPath,n.sequenceA),
-                (E.ieh4ComparisonAlternativePath,n.sequenceB),
-                (E.ieh4ComparisonInterpretation,n.rivalA),
-                (E.ieh4ComparisonInterpretation,n.rivalB),
-                (E.ieh4ComparisonEvidence,n.sourceA),
-                (E.ieh4ComparisonEvidence,n.sourceB)):
+    for p,v in ((E.institutionalTrajectoryComparisonPath,n.sequenceA),
+                (E.institutionalTrajectoryComparisonAlternativePath,n.sequenceB),
+                (E.institutionalTrajectoryComparisonInterpretation,n.rivalA),
+                (E.institutionalTrajectoryComparisonInterpretation,n.rivalB),
+                (E.institutionalTrajectoryComparisonEvidence,n.sourceA),
+                (E.institutionalTrajectoryComparisonEvidence,n.sourceB)):
         g.add((n.comparison,p,v))
-    g.add((n.sequenceA,E.ieh4SequenceEarlier,n.episodeA))
-    g.add((n.sequenceA,E.ieh4SequenceLater,n.episodeB))
-    g.add((n.contingency,E.ieh4ContingencyAlternative,n.sequenceB))
-    assert len(set(g.objects(n.comparison,E.ieh4ComparisonInterpretation)))==2
-    assert len(set(g.objects(n.comparison,E.ieh4ComparisonEvidence)))==2
+    g.add((n.sequenceA,E.institutionalHistoricalSequenceAccountEarlier,n.episodeA))
+    g.add((n.sequenceA,E.institutionalHistoricalSequenceAccountLater,n.episodeB))
+    g.add((n.contingency,E.institutionalHistoricalContingencyAssessmentAlternative,n.sequenceB))
+    assert len(set(g.objects(n.comparison,E.institutionalTrajectoryComparisonInterpretation)))==2
+    assert len(set(g.objects(n.comparison,E.institutionalTrajectoryComparisonEvidence)))==2
     assert (n.episodeA,RDF.type,E.Event) not in g
     assert (n.episodeB,RDF.type,E.Event) not in g
     assert (n.sequenceB,RDF.type,E.RealisedOutcomeRecord) not in g
@@ -121,7 +122,7 @@ def test_positive_rdfs_domain_range_subclass_inference(schema):
     # Limited, explicit RDFS demonstration (not a proof of non-entailment under OWL).
     a=URIRef('urn:ieh4:synthetic:assessment')
     b=URIRef('urn:ieh4:synthetic:hypothesis')
-    p=E.ieh4PathClaim
+    p=E.institutionalPathDependenceAssessmentClaim
     g=Graph()
     for x in schema: g.add(x)
     g.add((a,p,b))
@@ -144,14 +145,14 @@ def test_multiple_and_reflexive_temporal_descriptions_allowed(schema):
     # No unique predecessor, total order or OWL restriction on chronology.
     n=Namespace('urn:ieh4:temporal:')
     g=Graph()
-    for p,o in ((E.ieh4SequenceEarlier,n.episodeA),
-                (E.ieh4SequenceEarlier,n.episodeB),
-                (E.ieh4SequenceLater,n.episodeC),
-                (E.ieh4SequenceLater,n.episodeA)):
+    for p,o in ((E.institutionalHistoricalSequenceAccountEarlier,n.episodeA),
+                (E.institutionalHistoricalSequenceAccountEarlier,n.episodeB),
+                (E.institutionalHistoricalSequenceAccountLater,n.episodeC),
+                (E.institutionalHistoricalSequenceAccountLater,n.episodeA)):
         g.add((n.account,p,o))
-    assert len(set(g.objects(n.account,E.ieh4SequenceEarlier)))==2
-    assert len(set(g.objects(n.account,E.ieh4SequenceLater)))==2
-    assert (E.ieh4SequenceEarlier,RDF.type,OWL.FunctionalProperty) not in schema
+    assert len(set(g.objects(n.account,E.institutionalHistoricalSequenceAccountEarlier)))==2
+    assert len(set(g.objects(n.account,E.institutionalHistoricalSequenceAccountLater)))==2
+    assert (E.institutionalHistoricalSequenceAccountEarlier,RDF.type,OWL.FunctionalProperty) not in schema
     assert not list(schema.triples((None,OWL.disjointWith,None)))
 
 def test_actual_full_checkout_import_closure_and_classes():

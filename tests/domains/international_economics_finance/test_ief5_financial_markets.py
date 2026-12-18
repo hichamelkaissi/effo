@@ -69,32 +69,32 @@ def test_two_independent_views(graphs):
 
 def test_path_is_direction_sensitive(graphs):
     _,data=graphs
-    data.set((H.l2,E.ief5LinkFrom,H.other))
+    data.set((H.l2,E.scopedNetworkLinkDescriptionFrom,H.other))
     r=two_step_candidates(data)
     assert len(r)==1 and r[0]['view']==str(H.careView)
 
 
 def test_missing_premise_fails_closed(graphs):
     _,data=graphs
-    data.remove((H.l2,E.ief5LinkTo,H.fundC))
+    data.remove((H.l2,E.scopedNetworkLinkDescriptionTo,H.fundC))
     assert len(two_step_candidates(data))==1
 
 
 def test_context_leak_prevented(graphs):
     _,data=graphs
-    data.set((H.l2,E.ief5LinkContext,H.careCtx))
+    data.set((H.l2,E.scopedNetworkLinkDescriptionContext,H.careCtx))
     assert len(two_step_candidates(data))==1
 
 
 def test_ambiguous_direction_fails_closed(graphs):
     _,data=graphs
-    data.add((H.l2,E.ief5LinkFrom,H.alternativeOrigin))
+    data.add((H.l2,E.scopedNetworkLinkDescriptionFrom,H.alternativeOrigin))
     assert len(two_step_candidates(data))==1
 
 
 def test_ambiguous_view_context_fails_closed(graphs):
     _,data=graphs
-    data.add((H.view,E.ief5ViewContext,H.careCtx))
+    data.add((H.view,E.scopedNetworkViewDescriptionContext,H.careCtx))
     assert len(two_step_candidates(data))==1
 
 

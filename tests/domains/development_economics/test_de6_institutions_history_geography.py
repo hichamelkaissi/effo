@@ -1,4 +1,5 @@
 """DE6 - institutional, governance, geographic and historical reasoning contracts."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -14,7 +15,7 @@ PREVIOUS = [DIR / x for x in (
  'development-economics-rural-urban-migration.ttl')]
 ONT = URIRef('https://w3id.org/effo/ontology/domains/development-economics-institutions-history-geography')
 CLASSES = {'DevelopmentInstitutionalArrangementAccount': 'InformationContent', 'DevelopmentGovernanceAssessment': 'DevelopmentOutcomeAssessment', 'DevelopmentPoliticalEconomyAccount': 'DevelopmentTheoryAccount', 'DevelopmentGeographicConditionAccount': 'DevelopmentSituationAccount', 'DevelopmentHistoricalTransmissionAccount': 'InformationContent', 'DevelopmentInstitutionalChangeAccount': 'DevelopmentPathwaySpecification', 'DevelopmentHistoricalCausalAssessment': 'DevelopmentDiagnosticAssessment', 'DevelopmentInstitutionalGeographicComparison': 'DevelopmentMechanismComparison'}
-PROPERTIES = {'de6InstitutionSubject': ('DevelopmentInstitutionalArrangementAccount', 'Entity'), 'de6InstitutionRule': ('DevelopmentInstitutionalArrangementAccount', 'InstitutionalRule'), 'de6InstitutionFunction': ('DevelopmentInstitutionalArrangementAccount', 'InstitutionalFunctionSpecification'), 'de6InstitutionClaim': ('DevelopmentInstitutionalArrangementAccount', 'Proposition'), 'de6InstitutionContext': ('DevelopmentInstitutionalArrangementAccount', 'Context'), 'de6InstitutionSource': ('DevelopmentInstitutionalArrangementAccount', 'SourceVersion'), 'de6GovernanceArrangement': ('DevelopmentGovernanceAssessment', 'DevelopmentInstitutionalArrangementAccount'), 'de6GovernanceIndicator': ('DevelopmentGovernanceAssessment', 'DevelopmentIndicatorSpecification'), 'de6GovernanceMeasurement': ('DevelopmentGovernanceAssessment', 'EconomicMeasurementRecord'), 'de6GovernanceEvidence': ('DevelopmentGovernanceAssessment', 'EvidenceItem'), 'de6GovernanceClaim': ('DevelopmentGovernanceAssessment', 'Proposition'), 'de6GovernanceContext': ('DevelopmentGovernanceAssessment', 'Context'), 'de6PoliticalInstitution': ('DevelopmentPoliticalEconomyAccount', 'DevelopmentInstitutionalArrangementAccount'), 'de6PoliticalActor': ('DevelopmentPoliticalEconomyAccount', 'Entity'), 'de6PoliticalMechanism': ('DevelopmentPoliticalEconomyAccount', 'EconomicMechanismRecord'), 'de6PoliticalClaim': ('DevelopmentPoliticalEconomyAccount', 'Proposition'), 'de6PoliticalModel': ('DevelopmentPoliticalEconomyAccount', 'ModelSpecification'), 'de6GeographicSubject': ('DevelopmentGeographicConditionAccount', 'Entity'), 'de6GeographicCondition': ('DevelopmentGeographicConditionAccount', 'InformationContent'), 'de6GeographicMeasurement': ('DevelopmentGeographicConditionAccount', 'EconomicMeasurementRecord'), 'de6GeographicContext': ('DevelopmentGeographicConditionAccount', 'Context'), 'de6GeographicClaim': ('DevelopmentGeographicConditionAccount', 'Proposition'), 'de6HistoricalEarlier': ('DevelopmentHistoricalTransmissionAccount', 'Context'), 'de6HistoricalLater': ('DevelopmentHistoricalTransmissionAccount', 'Context'), 'de6HistoricalAntecedent': ('DevelopmentHistoricalTransmissionAccount', 'InformationContent'), 'de6HistoricalMechanism': ('DevelopmentHistoricalTransmissionAccount', 'EconomicMechanismRecord'), 'de6HistoricalClaim': ('DevelopmentHistoricalTransmissionAccount', 'Proposition'), 'de6HistoricalSource': ('DevelopmentHistoricalTransmissionAccount', 'SourceVersion'), 'de6ChangeInitial': ('DevelopmentInstitutionalChangeAccount', 'DevelopmentInstitutionalArrangementAccount'), 'de6ChangeProposed': ('DevelopmentInstitutionalChangeAccount', 'DevelopmentInstitutionalArrangementAccount'), 'de6ChangeMechanism': ('DevelopmentInstitutionalChangeAccount', 'EconomicMechanismRecord'), 'de6ChangeRule': ('DevelopmentInstitutionalChangeAccount', 'InstitutionalRule'), 'de6ChangeContext': ('DevelopmentInstitutionalChangeAccount', 'Context'), 'de6ChangeClaim': ('DevelopmentInstitutionalChangeAccount', 'Proposition'), 'de6CausalHistoricalAccount': ('DevelopmentHistoricalCausalAssessment', 'DevelopmentHistoricalTransmissionAccount'), 'de6CausalAlternative': ('DevelopmentHistoricalCausalAssessment', 'InformationContent'), 'de6CausalEvidence': ('DevelopmentHistoricalCausalAssessment', 'EvidenceItem'), 'de6CausalModel': ('DevelopmentHistoricalCausalAssessment', 'ModelSpecification'), 'de6CausalClaim': ('DevelopmentHistoricalCausalAssessment', 'Proposition'), 'de6ComparisonCandidate': ('DevelopmentInstitutionalGeographicComparison', 'InformationContent'), 'de6ComparisonEvidence': ('DevelopmentInstitutionalGeographicComparison', 'EvidenceItem'), 'de6ComparisonContext': ('DevelopmentInstitutionalGeographicComparison', 'Context'), 'de6ComparisonClaim': ('DevelopmentInstitutionalGeographicComparison', 'Proposition')}
+PROPERTIES = {'developmentInstitutionalArrangementAccountInstitutionSubject': ('DevelopmentInstitutionalArrangementAccount', 'Entity'), 'developmentInstitutionalArrangementAccountInstitutionRule': ('DevelopmentInstitutionalArrangementAccount', 'InstitutionalRule'), 'developmentInstitutionalArrangementAccountInstitutionFunction': ('DevelopmentInstitutionalArrangementAccount', 'InstitutionalFunctionSpecification'), 'developmentInstitutionalArrangementAccountInstitutionClaim': ('DevelopmentInstitutionalArrangementAccount', 'Proposition'), 'developmentInstitutionalArrangementAccountInstitutionContext': ('DevelopmentInstitutionalArrangementAccount', 'Context'), 'developmentInstitutionalArrangementAccountInstitutionSource': ('DevelopmentInstitutionalArrangementAccount', 'SourceVersion'), 'developmentGovernanceAssessmentArrangement': ('DevelopmentGovernanceAssessment', 'DevelopmentInstitutionalArrangementAccount'), 'developmentGovernanceAssessmentIndicator': ('DevelopmentGovernanceAssessment', 'DevelopmentIndicatorSpecification'), 'developmentGovernanceAssessmentMeasurement': ('DevelopmentGovernanceAssessment', 'EconomicMeasurementRecord'), 'developmentGovernanceAssessmentEvidence': ('DevelopmentGovernanceAssessment', 'EvidenceItem'), 'developmentGovernanceAssessmentClaim': ('DevelopmentGovernanceAssessment', 'Proposition'), 'developmentGovernanceAssessmentContext': ('DevelopmentGovernanceAssessment', 'Context'), 'developmentPoliticalEconomyAccountInstitution': ('DevelopmentPoliticalEconomyAccount', 'DevelopmentInstitutionalArrangementAccount'), 'developmentPoliticalEconomyAccountActor': ('DevelopmentPoliticalEconomyAccount', 'Entity'), 'developmentPoliticalEconomyAccountMechanism': ('DevelopmentPoliticalEconomyAccount', 'EconomicMechanismRecord'), 'developmentPoliticalEconomyAccountClaim': ('DevelopmentPoliticalEconomyAccount', 'Proposition'), 'developmentPoliticalEconomyAccountModel': ('DevelopmentPoliticalEconomyAccount', 'ModelSpecification'), 'developmentGeographicConditionAccountSubject': ('DevelopmentGeographicConditionAccount', 'Entity'), 'developmentGeographicConditionAccountCondition': ('DevelopmentGeographicConditionAccount', 'InformationContent'), 'developmentGeographicConditionAccountMeasurement': ('DevelopmentGeographicConditionAccount', 'EconomicMeasurementRecord'), 'developmentGeographicConditionAccountContext': ('DevelopmentGeographicConditionAccount', 'Context'), 'developmentGeographicConditionAccountClaim': ('DevelopmentGeographicConditionAccount', 'Proposition'), 'developmentHistoricalTransmissionAccountEarlier': ('DevelopmentHistoricalTransmissionAccount', 'Context'), 'developmentHistoricalTransmissionAccountLater': ('DevelopmentHistoricalTransmissionAccount', 'Context'), 'developmentHistoricalTransmissionAccountAntecedent': ('DevelopmentHistoricalTransmissionAccount', 'InformationContent'), 'developmentHistoricalTransmissionAccountMechanism': ('DevelopmentHistoricalTransmissionAccount', 'EconomicMechanismRecord'), 'developmentHistoricalTransmissionAccountClaim': ('DevelopmentHistoricalTransmissionAccount', 'Proposition'), 'developmentHistoricalTransmissionAccountSource': ('DevelopmentHistoricalTransmissionAccount', 'SourceVersion'), 'developmentInstitutionalChangeAccountInitial': ('DevelopmentInstitutionalChangeAccount', 'DevelopmentInstitutionalArrangementAccount'), 'developmentInstitutionalChangeAccountProposed': ('DevelopmentInstitutionalChangeAccount', 'DevelopmentInstitutionalArrangementAccount'), 'developmentInstitutionalChangeAccountMechanism': ('DevelopmentInstitutionalChangeAccount', 'EconomicMechanismRecord'), 'developmentInstitutionalChangeAccountRule': ('DevelopmentInstitutionalChangeAccount', 'InstitutionalRule'), 'developmentInstitutionalChangeAccountContext': ('DevelopmentInstitutionalChangeAccount', 'Context'), 'developmentInstitutionalChangeAccountClaim': ('DevelopmentInstitutionalChangeAccount', 'Proposition'), 'developmentHistoricalCausalAssessmentHistoricalAccount': ('DevelopmentHistoricalCausalAssessment', 'DevelopmentHistoricalTransmissionAccount'), 'developmentHistoricalCausalAssessmentAlternative': ('DevelopmentHistoricalCausalAssessment', 'InformationContent'), 'developmentHistoricalCausalAssessmentEvidence': ('DevelopmentHistoricalCausalAssessment', 'EvidenceItem'), 'developmentHistoricalCausalAssessmentModel': ('DevelopmentHistoricalCausalAssessment', 'ModelSpecification'), 'developmentHistoricalCausalAssessmentClaim': ('DevelopmentHistoricalCausalAssessment', 'Proposition'), 'developmentInstitutionalGeographicComparisonCandidate': ('DevelopmentInstitutionalGeographicComparison', 'InformationContent'), 'developmentInstitutionalGeographicComparisonEvidence': ('DevelopmentInstitutionalGeographicComparison', 'EvidenceItem'), 'developmentInstitutionalGeographicComparisonContext': ('DevelopmentInstitutionalGeographicComparison', 'Context'), 'developmentInstitutionalGeographicComparisonClaim': ('DevelopmentInstitutionalGeographicComparison', 'Proposition')}
 
 @pytest.fixture(scope='module')
 def graph():
@@ -30,7 +31,7 @@ def declared(g,kind):
 
 def test_ontology_identity_import_version(graph,previous):
  assert (ONT,RDF.type,OWL.Ontology) in graph
- assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in graph
+ assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in graph
  assert (ONT,OWL.imports,URIRef('https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration')) in graph
  assert (URIRef('https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration'),RDF.type,OWL.Ontology) in previous[-1]
  assert list(graph.subjects(RDF.type,OWL.Ontology))==[ONT]
@@ -95,10 +96,10 @@ def test_owl_dl_and_epistemic_safeguards(graph):
 
 def test_positive_rdfs_schema_entailment_without_causal_inference(graph):
  ex=Namespace('urn:effo:de6:rdfs:')
- assertions=[(ex.assessment,E.de6GovernanceIndicator,ex['index']),
-             (ex.history,E.de6HistoricalMechanism,ex.candidate_mechanism),
-             (ex.institution,E.de6InstitutionRule,ex.rule),
-             (ex.comparison,E.de6ComparisonCandidate,ex.unknown_model)]
+ assertions=[(ex.assessment,E.developmentGovernanceAssessmentIndicator,ex['index']),
+             (ex.history,E.developmentHistoricalTransmissionAccountMechanism,ex.candidate_mechanism),
+             (ex.institution,E.developmentInstitutionalArrangementAccountInstitutionRule,ex.rule),
+             (ex.comparison,E.developmentInstitutionalGeographicComparisonCandidate,ex.unknown_model)]
  inferred=Graph()
  for s,p,o in assertions:
   inferred.add((s,p,o))
@@ -117,34 +118,34 @@ def test_unseen_institutional_hybrid_and_rival_theories(graph):
  kg=Graph();kg+=graph
  kg.add((ex.account,RDF.type,E.DevelopmentInstitutionalArrangementAccount))
  for q in (ex.customary_water_committee,ex.digital_mutual_aid,ex.crossborder_cooperative):
-  kg.add((ex.account,E.de6InstitutionSubject,q))
+  kg.add((ex.account,E.developmentInstitutionalArrangementAccountInstitutionSubject,q))
  for theory in (ex.coordination_mechanism,ex.ecological_shock_mechanism,ex.network_effect_mechanism):
-  kg.add((ex.comparison,E.de6ComparisonCandidate,theory))
- assert len(list(kg.objects(ex.account,E.de6InstitutionSubject)))==3
- assert len(list(kg.objects(ex.comparison,E.de6ComparisonCandidate)))==3
+  kg.add((ex.comparison,E.developmentInstitutionalGeographicComparisonCandidate,theory))
+ assert len(list(kg.objects(ex.account,E.developmentInstitutionalArrangementAccountInstitutionSubject)))==3
+ assert len(list(kg.objects(ex.comparison,E.developmentInstitutionalGeographicComparisonCandidate)))==3
  assert not list(kg.triples((None,E.hasConfirmedInstitutionalEffect,None)))
 
 def test_competing_historical_explanations_not_conflated(graph):
  ex=Namespace('urn:effo:de6:history:')
  kg=Graph();kg+=graph
- kg.add((ex.transmission,E.de6HistoricalEarlier,ex.early_period))
- kg.add((ex.transmission,E.de6HistoricalLater,ex.later_period))
- kg.add((ex.transmission,E.de6HistoricalMechanism,ex.institutional_persistence))
+ kg.add((ex.transmission,E.developmentHistoricalTransmissionAccountEarlier,ex.early_period))
+ kg.add((ex.transmission,E.developmentHistoricalTransmissionAccountLater,ex.later_period))
+ kg.add((ex.transmission,E.developmentHistoricalTransmissionAccountMechanism,ex.institutional_persistence))
  for alternative in (ex.geography,ex.technology,ex.political_reorganisation):
-  kg.add((ex.causal,E.de6CausalAlternative,alternative))
- kg.add((ex.causal,E.de6CausalHistoricalAccount,ex.transmission))
- assert len(list(kg.objects(ex.causal,E.de6CausalAlternative)))==3
+  kg.add((ex.causal,E.developmentHistoricalCausalAssessmentAlternative,alternative))
+ kg.add((ex.causal,E.developmentHistoricalCausalAssessmentHistoricalAccount,ex.transmission))
+ assert len(list(kg.objects(ex.causal,E.developmentHistoricalCausalAssessmentAlternative)))==3
  assert not list(kg.triples((ex.early_period,E.caused,ex.later_period)))
 
 def test_governance_measurement_versioning_and_non_determinism(graph):
  ex=Namespace('urn:effo:de6:wgi:')
  kg=Graph();kg+=graph
- kg.add((ex.assessment_2024,E.de6GovernanceIndicator,ex.old_indicator))
- kg.add((ex.assessment_2026,E.de6GovernanceIndicator,ex.revised_indicator))
- kg.add((ex.assessment_2024,E.de6GovernanceEvidence,ex.survey))
- kg.add((ex.assessment_2026,E.de6GovernanceEvidence,ex.survey))
- kg.add((ex.geography,E.de6GeographicCondition,ex.mountainous_isolation))
- kg.add((ex.geography,E.de6GeographicClaim,ex.qualified_proposition))
+ kg.add((ex.assessment_2024,E.developmentGovernanceAssessmentIndicator,ex.old_indicator))
+ kg.add((ex.assessment_2026,E.developmentGovernanceAssessmentIndicator,ex.revised_indicator))
+ kg.add((ex.assessment_2024,E.developmentGovernanceAssessmentEvidence,ex.survey))
+ kg.add((ex.assessment_2026,E.developmentGovernanceAssessmentEvidence,ex.survey))
+ kg.add((ex.geography,E.developmentGeographicConditionAccountCondition,ex.mountainous_isolation))
+ kg.add((ex.geography,E.developmentGeographicConditionAccountClaim,ex.qualified_proposition))
  assert ex.old_indicator!=ex.revised_indicator
  assert not list(kg.triples((None,E.isObjectivelyGoodGovernance,None)))
  assert not list(kg.triples((None,E.isGeographicallyPredestined,None)))
@@ -152,8 +153,8 @@ def test_governance_measurement_versioning_and_non_determinism(graph):
 def test_historical_and_reform_accounts_are_not_real_world_events(graph):
  ex=Namespace('urn:effo:de6:policy:')
  kg=Graph();kg+=graph
- kg.add((ex.reform,E.de6ChangeInitial,ex.old_rules))
- kg.add((ex.reform,E.de6ChangeProposed,ex.new_rules))
- kg.add((ex.reform,E.de6ChangeClaim,ex.hypothesis))
+ kg.add((ex.reform,E.developmentInstitutionalChangeAccountInitial,ex.old_rules))
+ kg.add((ex.reform,E.developmentInstitutionalChangeAccountProposed,ex.new_rules))
+ kg.add((ex.reform,E.developmentInstitutionalChangeAccountClaim,ex.hypothesis))
  assert not list(kg.triples((None,E.implementedPolicy,None)))
  assert not list(kg.triples((None,E.establishedWelfareGain,None)))

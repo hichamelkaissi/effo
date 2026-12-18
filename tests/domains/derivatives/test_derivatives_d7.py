@@ -131,9 +131,9 @@ SELECT ?i ?flow ?entry ?v ?m WHERE {
  ?a e:arrangementPerformancePlan ?plan ; e:agreementObligation ?duty .
  ?plan e:performancePlanComponent ?flow .
  ?flow e:cashFlowInstrument ?i ; e:cashFlowObligation ?duty .
- ?entry e:fnEntryScheduledFlow ?flow ; e:fnEntryObligation ?duty .
+ ?entry e:financialNetworkLiabilityEntryScheduledFlow ?flow ; e:financialNetworkLiabilityEntryObligation ?duty .
  ?scenario e:liquidityScenarioFlow ?flow ; e:liquidityScenarioModel ?m ;
-   e:liquidityScenarioAssessment/e:fnAssessmentEntry ?entry .
+   e:liquidityScenarioAssessment/e:financialNetworkExposureAssessmentEntry ?entry .
  ?v e:valueSubject ?i ; e:valuationSpecification ?m ; e:valuationPayoff ?payoff .
  ?payoff e:payoffSubject ?i .
 }'''
@@ -323,10 +323,10 @@ def test_cross_domain_joins_preserve_distinct_objects(finance):
 
 
 def test_funding_stress_direction_not_identical_to_claim_direction(finance):
-    assert (F.networkEntry, E.fnEntryDebtor, F.bankA) in finance
-    assert (F.networkEntry, E.fnEntryCreditor, F.bankB) in finance
-    assert (F.stressIdea, E.fnStressFrom, F.bankB) in finance
-    assert (F.stressIdea, E.fnStressTo, F.bankA) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntryDebtor, F.bankA) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntryCreditor, F.bankB) in finance
+    assert (F.stressIdea, E.financialNetworkStressTransmissionHypothesisFrom, F.bankB) in finance
+    assert (F.stressIdea, E.financialNetworkStressTransmissionHypothesisTo, F.bankA) in finance
 
 
 def test_finance_competing_models_join(finance):
@@ -428,7 +428,7 @@ def test_synthesis_does_not_collapse_assumptions_into_observations(unseen):
 
 def test_model_uncertainty_has_specific_target(unseen):
     assert (N.uncertainty, E.uncertaintyTarget, N.newEstimate) in unseen
-    assert (N.uncertainty, E.statUncertaintySource, N.paperVersionTwo) in unseen
+    assert (N.uncertainty, E.uncertaintyDescriptionSource, N.paperVersionTwo) in unseen
     assert (N.newEstimate, RDF.type, E.TransactionPriceRecord) not in unseen
 
 
@@ -446,7 +446,7 @@ def test_positive_spatially_separate_reviews(full, shapes, review, shape):
 @pytest.mark.parametrize('subject,pred,object_,expected', [
     (F.hedge, E.instrumentAgreement, F.unrelatedInstrument, 1),
     (F.dueFlow, E.cashFlowObligation, F.unrelatedDuty, 1),
-    (F.networkEntry, E.fnEntryObligation, F.unrelatedDuty, 2),
+    (F.networkEntry, E.financialNetworkLiabilityEntryObligation, F.unrelatedDuty, 2),
     (F.liquidityCase, E.liquidityScenarioModel, F.baseModel, 2),
     (F.valueStress, E.valuationSpecification, F.baseModel, 3),
     (F.valueStress, E.valueContext, F.otherContext, 3),

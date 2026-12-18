@@ -961,7 +961,7 @@ public final class SpecialisedProfileChecks {
             {"joint-pricing", "pricingRepresentation", "joint-relation"},
             {"joint-payoff", "payoffRepresentation", "joint-relation"},
             {"joint-return", "returnRepresentation", "joint-relation"},
-            {"joint-result", "statResultRepresentation", "joint-relation"},
+            {"joint-result", "statisticalInferenceResultRepresentation", "joint-relation"},
             {"joint-relation", "intertemporalSubject", "joint-payoff"}
         };
         for (String[] a : jointLinks) m.addAxiom(union,

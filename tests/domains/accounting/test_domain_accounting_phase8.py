@@ -36,24 +36,24 @@ def test_queries_parse_and_positive_data():
   for q in queries(path,shape):parseQuery(q)
   assert not fails(data,path,shape,subject)
 def test_wrong_statement_line_rejected():
- data=graph(FIX);data.remove((X.statement,E.accStatementLine,X.line))
+ data=graph(FIX);data.remove((X.statement,E.accountingFinancialStatementLine,X.line))
  assert fails(data,BASE,'AccountingTaxonomyMappingShape',X.mapping)
 def test_wrong_framework_rejected():
- data=graph(FIX);data.set((X.mapping,E.accMappingFramework,X.otherFramework))
+ data=graph(FIX);data.set((X.mapping,E.accountingTaxonomyMappingFramework,X.otherFramework))
  assert fails(data,BASE,'AccountingTaxonomyMappingShape',X.mapping)
 def test_wrong_mapping_period_rejected():
- data=graph(FIX);data.set((X.mapping,E.accMappingPeriod,X.otherPeriod))
+ data=graph(FIX);data.set((X.mapping,E.accountingTaxonomyMappingPeriod,X.otherPeriod))
  assert fails(data,BASE,'AccountingTaggedFactShape',X.fact)
 def test_missing_monetary_unit_only_optional():
  data=graph(FIX);data.remove((X.amount,E.quantityUnit,E.GBP))
  assert fails(data,OPTIONAL,'MonetaryTaggedFactExampleShape',X.fact)
  assert not fails(data,BASE,'AccountingTaggedFactShape',X.fact)
 def test_unknown_taxonomy_identifier_allowed_in_generic_model():
- data=graph(FIX);data.set((X.release,E.accTaxonomyIdentifier,Literal('unknown-new-taxonomy',datatype=XSD.string)))
+ data=graph(FIX);data.set((X.release,E.accountingTaxonomyReleaseIdentifier,Literal('unknown-new-taxonomy',datatype=XSD.string)))
  assert not fails(data,BASE,'AccountingTaxonomyMappingShape',X.mapping)
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL required')
 def test_real_pyshacl_positive_and_negative():
  data=graph(FIX)
  assert real_validation(data,True)[0]
- data.remove((X.mapping,E.accMappingSource,X.reportSource))
+ data.remove((X.mapping,E.accountingTaxonomyMappingSource,X.reportSource))
  assert not real_validation(data,False)[0]

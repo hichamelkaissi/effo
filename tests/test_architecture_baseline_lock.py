@@ -46,7 +46,7 @@ def test_optional_mapping_is_not_a_source_of_theorem_or_truth_entailments():
     assert not list(bridge.triples((None, OWL.equivalentClass, None)))
     assert not list(bridge.triples((None, OWL.equivalentProperty, None)))
     assert not list(bridge.triples((None, OWL.sameAs, None)))
-    assert (E.mmFamily, RDFS.subPropertyOf, E.memberOfFamily) not in bridge
+    assert (E.macroeconomicModelCaseFamily, RDFS.subPropertyOf, E.memberOfFamily) not in bridge
     assert (E.GameEquilibriumCandidate, RDFS.subClassOf, E.ModelEquilibriumSolution) not in bridge
     assert (E.GuardianInferenceWarrant, RDFS.subClassOf, E.AssertionRecord) not in bridge
 

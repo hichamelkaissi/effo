@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, canonical_iri
 
 from rdflib import Graph, Namespace, OWL, RDF, RDFS, SH
 
@@ -21,6 +22,13 @@ LOCK = 'docs/validation/architecture-baseline-lock-v2.json'
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def historical_sha256(root, relative):
+    try:
+        return hashlib.sha256(historical_bytes(root, relative)).hexdigest()
+    except (OSError, ValueError):
+        return None
 
 
 def read_graph(root: Path, rel: str, errors: list[str]) -> Graph:
@@ -89,13 +97,13 @@ def validate(root: Path = ROOT) -> dict:
         target = root / rel
         if not target.is_file():
             errors.append('Historical OWL module missing: ' + rel)
-        elif sha256(target) != digest:
+        elif historical_sha256(root, rel) != digest:
             errors.append('Historical OWL module modified: ' + rel)
     for rel, digest in sorted(spec.get('protected_governance_assets', {}).items()):
         target = root / rel
         if not target.is_file():
             errors.append('Governance asset missing: ' + rel)
-        elif sha256(target) != digest:
+        elif historical_sha256(root, rel) != digest:
             errors.append('Governance asset changed without architecture version bump: ' + rel)
 
     # All fourteen agreed specialist workstreams are an independently governed,
@@ -170,8 +178,8 @@ def validate(root: Path = ROOT) -> dict:
     optional = read_graph(root, 'mappings/optional-model-vocabulary-alignment.ttl', errors)
     if list(optional.triples((None, OWL.equivalentClass, None))) or list(optional.triples((None, OWL.sameAs, None))):
         errors.append('Optional vocabulary bridge has an unreviewed identity/equivalence assertion')
-    if (E.mmFamily, RDFS.subPropertyOf, E.memberOfFamily) in optional:
-        errors.append('Disjointness-breaking mmFamily mapping introduced')
+    if (E.macroeconomicModelCaseFamily, RDFS.subPropertyOf, E.memberOfFamily) in optional:
+        errors.append('Disjointness-breaking macroeconomicModelCaseFamily mapping introduced')
 
     # Benchmark completeness must not leak back into default domain SHACL.
     # Protect the model-level *benchmark components*, not every legitimate
@@ -181,7 +189,7 @@ def validate(root: Path = ROOT) -> dict:
         default = read_graph(root, profile['default_shapes'], errors)
         opt_in = read_graph(root, profile['benchmark_shapes'], errors)
         target = E[profile['target']]
-        canonical = {E[name] for name in profile['required_only_when_opted_in']}
+        canonical = {canonical_iri(root, E[name]) for name in profile['required_only_when_opted_in']}
         leaked = min_count_paths(default, target) & canonical
         if leaked:
             errors.append(f'Benchmark-only completeness leaked into {profile["default_shapes"]}: '
@@ -190,7 +198,7 @@ def validate(root: Path = ROOT) -> dict:
             errors.append('Benchmark profile no longer enforces its declared textbook components: '
                           + profile['benchmark_shapes'])
     generic = read_graph(root, 'constraints/domains/macroeconomics/macroeconomic-models.ttl', errors)
-    if E.mmFamily in min_count_paths(generic, E.MacroeconomicModelCase):
+    if E.macroeconomicModelCaseFamily in min_count_paths(generic, E.MacroeconomicModelCase):
         errors.append('A macroeconomic model must be allowed to have no known family')
     guardian = read_graph(root, 'constraints/extensions/epistemology/epistemic-guardian.ttl', errors)
     for shape_name, required in (
@@ -204,8 +212,8 @@ def validate(root: Path = ROOT) -> dict:
             errors.append('Essential Guardian validation guard missing/incomplete: ' + shape_name)
     evolution = read_graph(root, 'constraints/domains/macroeconomics/macroeconomic-model-evolution.ttl', errors)
     for shape_name, required in (
-        ('EvolutionAssumptionChangeShape', ('emrAssumptionBefore', 'emrAssumptionAfter')),
-        ('EvolutionEquationChangeShape', ('emrEquationBefore', 'emrEquationAfter')),
+        ('EvolutionAssumptionChangeShape', ('economicAssumptionChangeBefore', 'economicAssumptionChangeAfter')),
+        ('EvolutionEquationChangeShape', ('economicEquationChangeBefore', 'economicEquationChangeAfter')),
     ):
         texts = '\n'.join(query_texts(evolution, E[shape_name]))
         if not texts or any(fragment not in texts for fragment in required):

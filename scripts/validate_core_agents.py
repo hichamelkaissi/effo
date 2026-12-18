@@ -18,7 +18,7 @@ LOCK = 'docs/specifications/core/agents-dependency-lock-alpha1.json'
 def agents_closure(root=ROOT):
     root = Path(root)
     foundation = verify(root)
-    entries = ontology_inventory(root, paths=[*foundation_paths(root), root/MODULE])
+    entries = ontology_inventory(root,historical=True, paths=[*foundation_paths(root), root/MODULE])
     actual = resolve(entries, entry=ENTRY)
     require(actual == json.loads((root/LOCK).read_text()), 'Core agents lock mismatch')
     require({k: actual['modules'][k] for k in foundation['modules']} == foundation['modules'],

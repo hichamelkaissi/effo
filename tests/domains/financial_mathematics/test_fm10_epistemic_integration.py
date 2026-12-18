@@ -4,6 +4,7 @@ These tests execute targeted information-only OWL chains and RDF structural cont
 They do NOT constitute complete OWL DL consistency, SHACL execution or independent
 verification of the underlying mathematics.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.collection import Collection
@@ -33,7 +34,7 @@ def profile():return Graph().parse(PROFILE,format='turtle')
 
 def test_identity_imports_version_and_known_canonical_extensions(g,reg):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in g
  imports=set(g.objects(I,OWL.imports))
  assert imports=={
   URIRef(reg['phase_history']['FM9']['ontology_iri']),
@@ -44,7 +45,7 @@ def test_identity_imports_version_and_known_canonical_extensions(g,reg):
 
 def test_integrated_root_is_import_only(profile,reg):
  assert set(profile.subjects(RDF.type,OWL.Ontology))=={INDEX}
- assert (INDEX,OWL.versionIRI,URIRef(str(INDEX)+'/0.1.0-alpha.1')) in profile
+ assert (INDEX,OWL.versionIRI,migrated_version(ROOT, str(INDEX)+'/0.1.0-alpha.1')) in profile
  assert set(profile.objects(INDEX,OWL.imports))=={URIRef(reg['phase_history'][f'FM{i}']['ontology_iri']) for i in range(1,11)}
  for kind in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty,OWL.NamedIndividual):
   assert not list(profile.subjects(RDF.type,kind))
@@ -97,9 +98,9 @@ def test_term_metadata_and_information_only_typing(g):
 
 def test_only_three_nonrecursive_index_navigation_chains(g):
  expected={
-  E.fm10IndexSource:(E.fm10IndexAttribution,E.fm10AttributionSource),
-  E.fm10IndexProposition:(E.fm10IndexAttribution,E.fm10AttributionClaim),
-  E.fm10IndexDefeater:(E.fm10IndexAssessment,E.fm10AssessmentDefeater)}
+  E.financialMathematicalKnowledgeGraphIndexSource:(E.financialMathematicalKnowledgeGraphIndexAttribution,E.financialMathematicalClaimAttributionSource),
+  E.financialMathematicalKnowledgeGraphIndexProposition:(E.financialMathematicalKnowledgeGraphIndexAttribution,E.financialMathematicalClaimAttributionClaim),
+  E.financialMathematicalKnowledgeGraphIndexDefeater:(E.financialMathematicalKnowledgeGraphIndexAssessment,E.financialMathematicalValidationAssessmentDefeater)}
  actual={}
  for subject,head in g.subject_objects(OWL.propertyChainAxiom):
   actual[subject]=tuple(Collection(g,head))
@@ -122,41 +123,41 @@ def _index_infer(schema,data):
 
 def test_new_unseen_paper_index_retrieves_attributed_claim_and_version(g):
  x=Namespace('https://example.org/fm10/paper-new/');d=Graph()
- d.add((x['index'],E.fm10IndexAttribution,x.attribution))
- d.add((x.attribution,E.fm10AttributionClaim,x.unfamiliar_theorem))
- d.add((x.attribution,E.fm10AttributionSource,x.preprint_revision))
+ d.add((x['index'],E.financialMathematicalKnowledgeGraphIndexAttribution,x.attribution))
+ d.add((x.attribution,E.financialMathematicalClaimAttributionClaim,x.unfamiliar_theorem))
+ d.add((x.attribution,E.financialMathematicalClaimAttributionSource,x.preprint_revision))
  inferred=_index_infer(g,d)
- assert (x['index'],E.fm10IndexSource,x.preprint_revision) in inferred
- assert (x['index'],E.fm10IndexProposition,x.unfamiliar_theorem) in inferred
+ assert (x['index'],E.financialMathematicalKnowledgeGraphIndexSource,x.preprint_revision) in inferred
+ assert (x['index'],E.financialMathematicalKnowledgeGraphIndexProposition,x.unfamiliar_theorem) in inferred
  assert (x.unfamiliar_theorem,RDF.type,E.VerifiedKnowledge) not in inferred
  assert (x.preprint_revision,RDF.type,E.EmpiricalObservation) not in inferred
 
 
 def test_candidate_defeater_navigable_not_true_refutation(g):
  x=Namespace('https://example.org/fm10/counterexample/');d=Graph()
- d.add((x['index'],E.fm10IndexAssessment,x.review))
- d.add((x.review,E.fm10AssessmentDefeater,x.possible_counterexample))
+ d.add((x['index'],E.financialMathematicalKnowledgeGraphIndexAssessment,x.review))
+ d.add((x.review,E.financialMathematicalValidationAssessmentDefeater,x.possible_counterexample))
  inferred=_index_infer(g,d)
- assert (x['index'],E.fm10IndexDefeater,x.possible_counterexample) in inferred
+ assert (x['index'],E.financialMathematicalKnowledgeGraphIndexDefeater,x.possible_counterexample) in inferred
  assert (x.possible_counterexample,RDF.type,E.EstablishedRefutation) not in inferred
 
 
 def test_competing_claims_and_evidence_can_coexist(g):
  x=Namespace('https://example.org/fm10/disputed/');d=Graph()
  for attr,claim,source in [(x.one,x.claim_A,x.source_A),(x.two,x.claim_B,x.source_B)]:
-  d.add((x['index'],E.fm10IndexAttribution,attr));d.add((attr,E.fm10AttributionClaim,claim));d.add((attr,E.fm10AttributionSource,source))
+  d.add((x['index'],E.financialMathematicalKnowledgeGraphIndexAttribution,attr));d.add((attr,E.financialMathematicalClaimAttributionClaim,claim));d.add((attr,E.financialMathematicalClaimAttributionSource,source))
  inferred=_index_infer(g,d)
- assert {o for s,p,o in inferred if s==x['index'] and p==E.fm10IndexProposition}=={x.claim_A,x.claim_B}
+ assert {o for s,p,o in inferred if s==x['index'] and p==E.financialMathematicalKnowledgeGraphIndexProposition}=={x.claim_A,x.claim_B}
  assert not list(d.triples((None,OWL.sameAs,None)))
 
 
 def test_cross_domain_generalisation_preserves_source_target_as_distinct():
  x=Namespace('https://example.org/fm10/crossdomain/');d=Graph()
  d.add((x.review,RDF.type,E.FinancialMathematicalTransferReview))
- d.add((x.review,E.fm10TransferSource,x.financial_contagion))
- d.add((x.review,E.fm10TransferTarget,x.ecological_diffusion))
- d.add((x.review,E.fm10TransferBridge,x.conditional_bridge))
- d.add((x.review,E.fm10TransferCounterexample,x.disanalogy))
+ d.add((x.review,E.financialMathematicalTransferReviewSource,x.financial_contagion))
+ d.add((x.review,E.financialMathematicalTransferReviewTarget,x.ecological_diffusion))
+ d.add((x.review,E.financialMathematicalTransferReviewBridge,x.conditional_bridge))
+ d.add((x.review,E.financialMathematicalTransferReviewCounterexample,x.disanalogy))
  assert x.financial_contagion!=x.ecological_diffusion
  assert not list(d.triples((None,OWL.sameAs,None)))
  assert (x.ecological_diffusion,RDF.type,E.FinancialInstrument) not in d
@@ -165,53 +166,53 @@ def test_cross_domain_generalisation_preserves_source_target_as_distinct():
 def test_unfamiliar_financial_mechanism_not_forced_into_brownian_model():
  x=Namespace('https://example.org/fm10/novel-model/');d=Graph()
  d.add((x.model,RDF.type,E.FinancialMathematicalModelAccount))
- d.add((x.review,E.fm10ComparisonCandidate,x.model))
- d.add((x.review,E.fm10ComparisonClaim,x.unknown_equation))
+ d.add((x.review,E.financialMathematicalCompetingInterpretationAssessmentComparisonCandidate,x.model))
+ d.add((x.review,E.financialMathematicalCompetingInterpretationAssessmentComparisonClaim,x.unknown_equation))
  assert (x.model,RDF.type,E.BrownianMotion) not in d
  assert (x.model,RDF.type,E.FinancialStochasticProcessAccount) not in d
 
 
 def test_portability_is_evidence_scoped_and_nonautomatic():
  x=Namespace('https://example.org/fm10/portability/');d=Graph()
- d.add((x.review,E.fm10PortabilityAssumption,x.smooth_sample_paths))
- d.add((x.review,E.fm10PortabilityTarget,x.jump_market))
- d.add((x.review,E.fm10PortabilityEvidence,x.negative_findings))
+ d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewAssumption,x.smooth_sample_paths))
+ d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewTarget,x.jump_market))
+ d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewEvidence,x.negative_findings))
  assert (x.smooth_sample_paths,RDF.type,E.UniversallyTrueAssumption) not in d
 
 
 def test_inference_rule_link_does_not_execute_it():
  x=Namespace('https://example.org/fm10/inference/');d=Graph()
- d.add((x.review,E.fm10WarrantRule,x.proposed_rule))
- d.add((x.review,E.fm10WarrantPremise,x.disputed_premise))
- d.add((x.review,E.fm10WarrantConclusion,x.candidate_price))
+ d.add((x.review,E.financialMathematicalInferenceWarrantReviewRule,x.proposed_rule))
+ d.add((x.review,E.financialMathematicalInferenceWarrantReviewPremise,x.disputed_premise))
+ d.add((x.review,E.financialMathematicalInferenceWarrantReviewConclusion,x.candidate_price))
  assert not list(d.triples((x.candidate_price,RDF.type,E.RealisedOutcomeRecord)))
  assert not list(d.triples((x.candidate_price,RDF.type,E.PaymentActivity)))
 
 
 def test_simulation_not_empirical_confirmation_and_sources_not_independent():
  x=Namespace('https://example.org/fm10/dependence/');d=Graph()
- d.add((x.audit,E.fm10DependenceSource,x.study_one))
- d.add((x.audit,E.fm10DependenceSource,x.study_two))
- d.add((x.audit,E.fm10DependenceBasis,x.common_codebase))
+ d.add((x.audit,E.financialMathematicalEvidenceDependenceAssessmentSource,x.study_one))
+ d.add((x.audit,E.financialMathematicalEvidenceDependenceAssessmentSource,x.study_two))
+ d.add((x.audit,E.financialMathematicalEvidenceDependenceAssessmentBasis,x.common_codebase))
  assert (x.audit,RDF.type,E.IndependentConfirmation) not in d
  assert (x.common_codebase,RDF.type,E.RealisedOutcomeRecord) not in d
 
 
 def test_epistemic_qualification_not_relabelled_as_knowledge():
  x=Namespace('https://example.org/fm10/epistemology/');d=Graph()
- d.add((x.review,E.fm10KnowledgeClaim,x.model_prediction))
- d.add((x.review,E.fm10KnowledgeEvaluationContext,x.epistemic_standard))
- d.add((x.review,E.fm10KnowledgeCounterassessment,x.failed_validation))
+ d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewClaim,x.model_prediction))
+ d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewEvaluationContext,x.epistemic_standard))
+ d.add((x.review,E.financialMathematicalKnowledgeQualificationReviewCounterassessment,x.failed_validation))
  assert (x.model_prediction,RDF.type,E.Knowledge) not in d
  assert (x.model_prediction,RDF.type,E.RealisedOutcomeRecord) not in d
 
 
 def test_regulatory_assessment_is_versioned_and_not_compliance():
  x=Namespace('https://example.org/fm10/regulation/');d=Graph()
- d.add((x.review,E.fm10RegulatorySource,x.sr26_2_april_2026))
- d.add((x.review,E.fm10RegulatoryJurisdiction,x.us_bank_context))
- d.add((x.review,E.fm10RegulatoryEffectivePeriod,x.april_2026_onwards))
- d.add((x.review,E.fm10RegulatoryInstitution,x.supervised_bank))
+ d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewSource,x.sr26_2_april_2026))
+ d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewJurisdiction,x.us_bank_context))
+ d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod,x.april_2026_onwards))
+ d.add((x.review,E.financialMathematicalRegulatoryApplicabilityReviewInstitution,x.supervised_bank))
  assert (x.supervised_bank,RDF.type,E.RegulatoryCompliance) not in d
  assert (x.review,RDF.type,E.LegalObligation) not in d
 

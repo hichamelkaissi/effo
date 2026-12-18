@@ -1,0 +1,167 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/game-theory/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic examples; the cited papers motivate concepts, not the example parameters.
+f:model a e:ModelSpecification .
+f:alternativeModel a e:ModelSpecification .
+f:actualBank a e:EconomicAgent .
+f:modelBank a e:ModelAgentRepresentation .
+f:source a e:SourceVersion .
+f:context a e:EpistemicEvaluationContext .
+f:premiseOptimisation a e:Proposition .
+f:premiseFeasibility a e:Proposition .
+f:conclusion a e:Proposition .
+f:payoffClaim a e:Proposition .
+f:gameClaim a e:Proposition .
+f:strategyClaim a e:Proposition .
+f:infoClaim a e:Proposition .
+f:beliefClaim a e:Proposition .
+f:higherClaim a e:Proposition .
+f:feasibleClaim a e:Proposition .
+f:conceptClaim a e:Proposition .
+f:responseClaim a e:Proposition .
+f:financeClaim a e:Proposition .
+f:outcomeClaim a e:Proposition .
+f:benchmarkClaim a e:Proposition .
+f:signalClaim a e:Proposition .
+f:typeClaim a e:Proposition .
+f:commonKnowledgeClaim a e:Proposition .
+f:complementarityClaim a e:Proposition .
+f:sourceClaim a e:Proposition .
+f:deviationClaim a e:Proposition .
+f:modelBank e:representedInSpecification f:model .
+f:context e:evaluationModel f:model ; e:evaluationQuestion "Does the conditional strategic prediction apply?"^^xsd:string .
+
+f:actualParticipant a e:GameParticipantAttribution ;
+ e:gtParticipantModel f:model ;
+ e:gtActualAgent f:actualBank ;
+ e:gtParticipantClaim f:gameClaim .
+
+f:modelParticipant a e:GameParticipantAttribution ;
+ e:gtParticipantModel f:model ;
+ e:gtModelAgent f:modelBank ;
+ e:gtParticipantClaim f:gameClaim .
+
+f:information a e:GameInformationStructure ;
+ e:gtInformationModel f:model ;
+ e:gtInformationClaim f:infoClaim .
+
+f:game a e:GameSpecification, e:GeneralisedNashGame ;
+ e:gtGameModel f:model ;
+ e:gtGameParticipant f:modelParticipant, f:actualParticipant ;
+ e:gtGameInformation f:information ;
+ e:gtGameClaim f:gameClaim .
+
+f:strategy a e:GameStrategySpecification ;
+ e:gtStrategyModel f:model ;
+ e:gtStrategyAgent f:modelParticipant ;
+ e:gtStrategyClaim f:strategyClaim .
+
+f:profile a e:GameStrategyProfile ;
+ e:gtProfileModel f:model ;
+ e:gtProfileStrategy f:strategy .
+
+f:payoff a e:GamePayoffSpecification ;
+ e:gtPayoffModel f:model ;
+ e:gtPayoffAgent f:modelParticipant ;
+ e:gtPayoffClaim f:payoffClaim .
+
+f:feasible a e:GameFeasibleCorrespondence ;
+ e:gtFeasibleModel f:model ;
+ e:gtFeasibleAgent f:modelParticipant ;
+ e:gtFeasibleClaim f:feasibleClaim .
+
+f:belief a e:GameBeliefAttribution ;
+ e:gtBeliefModel f:model ;
+ e:gtBeliefAgent f:modelParticipant ;
+ e:gtBeliefClaim f:beliefClaim ;
+ e:gtBeliefSource f:source .
+
+f:higherBelief a e:HigherOrderBeliefSpecification ;
+ e:gtHigherBeliefModel f:model ;
+ e:gtHigherBeliefAbout f:belief ;
+ e:gtHigherBeliefHolder f:modelParticipant ;
+ e:gtHigherBeliefClaim f:higherClaim ;
+ e:gtBeliefOrder "2"^^xsd:positiveInteger .
+
+f:commonKnowledge a e:CommonKnowledgeCondition ;
+ e:gtCommonKnowledgeModel f:model ;
+ e:gtCommonKnowledgeClaim f:commonKnowledgeClaim .
+
+f:gameType a e:GameTypeSpecification ;
+ e:gtTypeModel f:model ;
+ e:gtTypeAgent f:modelParticipant ;
+ e:gtTypeBelief f:belief .
+
+f:signal a e:GameSignalSpecification ;
+ e:gtSignalModel f:model ;
+ e:gtSignalInformation f:information ;
+ e:gtSignalClaim f:signalClaim .
+
+f:solution a e:GameSolutionConcept ;
+ e:gtSolutionModel f:model ;
+ e:gtSolutionClaim f:conceptClaim .
+
+f:candidate a e:GameEquilibriumCandidate ;
+ e:gtCandidateModel f:model ;
+ e:gtCandidateProfile f:profile ;
+ e:gtCandidateConcept f:solution .
+
+f:bestResponse a e:GameBestResponseAssessment ;
+ e:gtBestResponseModel f:model ;
+ e:gtBestResponseCandidate f:candidate ;
+ e:gtBestResponseAgent f:modelParticipant ;
+ e:gtBestResponseFeasible f:feasible ;
+ e:gtBestResponseClaim f:responseClaim .
+
+f:deviation a e:GameDeviationAssessment ;
+ e:gtDeviationModel f:model ;
+ e:gtDeviationCandidate f:candidate ;
+ e:gtDeviationAgent f:modelParticipant ;
+ e:gtDeviationClaim f:deviationClaim .
+
+f:equilibrium a e:GameEquilibriumAssessment ;
+ e:gtEquilibriumModel f:model ;
+ e:gtEquilibriumCandidate f:candidate ;
+ e:gtEquilibriumContext f:context ;
+ e:gtEquilibriumStatus "unresolved"^^xsd:string .
+
+f:rule a e:GameConditionalRule ;
+ e:gtRulePremise f:premiseOptimisation, f:premiseFeasibility ;
+ e:gtRuleConclusion f:conclusion ;
+ e:gtRuleSource f:source .
+
+f:application a e:GameConditionalApplication ;
+ e:gtApplicationModel f:model ;
+ e:gtApplicationRule f:rule ;
+ e:gtApplicationAssessment f:assessOptimisation, f:assessFeasibility ;
+ e:gtApplicationConclusion f:conclusion ;
+ e:gtApplicationContext f:context ;
+ e:gtApplicationStatus "assumptions-satisfied"^^xsd:string .
+
+f:complementarity a e:GameStrategicComplementaritySpecification ;
+ e:gtComplementarityModel f:model ;
+ e:gtComplementarityClaim f:complementarityClaim .
+
+f:financial a e:GameFinancialInteractionSpecification ;
+ e:gtFinancialModel f:model ;
+ e:gtFinancialGame f:game ;
+ e:gtFinancialClaim f:financeClaim .
+
+f:benchmark a e:GameClearingBenchmark ;
+ e:gtBenchmarkModel f:model ;
+ e:gtBenchmarkClaim f:benchmarkClaim .
+
+f:outcome a e:GameFinancialCoordinationOutcome ;
+ e:gtOutcomeModel f:model ;
+ e:gtOutcomeGame f:financial ;
+ e:gtOutcomeCandidate f:candidate ;
+ e:gtOutcomeClaim f:outcomeClaim .
+
+f:sourceAssessment a e:GameSourceAssessment ;
+ e:gtSourceModel f:model ;
+ e:gtSourceClaim f:sourceClaim ;
+ e:gtSourceReference f:source .
+f:assessOptimisation a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseOptimisation ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assessFeasibility a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseFeasibility ; e:assumptionDisposition "adopted"^^xsd:string .

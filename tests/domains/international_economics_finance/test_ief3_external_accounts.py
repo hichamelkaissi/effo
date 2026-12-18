@@ -30,7 +30,7 @@ def test_new_class_subsumption(expanded):
     assert (H.val,RDF.type,E.ExternalPositionChangeDescription) in expanded
 
 def test_ief1_property_reuse(expanded):
-    assert (H.opening,E.iefPositionReferenceTime,H.t0) in expanded
+    assert (H.opening,E.externalPositionReferenceTime,H.t0) in expanded
 
 def test_no_real_world_individuals_in_schema():
     assert not list(schema.subjects(RDF.type,OWL.NamedIndividual))
@@ -61,11 +61,11 @@ def test_missing_not_zero():
 @pytest.mark.parametrize(
     "case,operation,predicate,value",
     [
-        ("unknown_convention_fails_closed", "set", E.ief3EquationConvention, Literal("unknown")),
-        ("mixed_conventions_fail_closed", "add", E.ief3EquationConvention, Literal("alternative")),
-        ("context_required", "remove", E.ief3ReconciliationContext, None),
-        ("non_decimal_amount_fails_closed", "set", E.ief3ValuationAmount, Literal("15")),
-        ("double_valuations_fail_closed", "add", E.ief3ValuationAmount, Literal("20", datatype=XSD.decimal)),
+        ("unknown_convention_fails_closed", "set", E.externalStockFlowReconciliationDescriptionEquationConvention, Literal("unknown")),
+        ("mixed_conventions_fail_closed", "add", E.externalStockFlowReconciliationDescriptionEquationConvention, Literal("alternative")),
+        ("context_required", "remove", E.externalStockFlowReconciliationDescriptionContext, None),
+        ("non_decimal_amount_fails_closed", "set", E.externalStockFlowReconciliationDescriptionValuationAmount, Literal("15")),
+        ("double_valuations_fail_closed", "add", E.externalStockFlowReconciliationDescriptionValuationAmount, Literal("20", datatype=XSD.decimal)),
     ],
     ids=["unknown-convention", "mixed-conventions", "missing-context", "nondecimal-amount", "duplicate-valuations"],
 )

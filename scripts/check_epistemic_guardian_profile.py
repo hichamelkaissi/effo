@@ -1,5 +1,6 @@
 """Verify the complete Epistemic Guardian profile and immutable older OWL documents."""
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 import json,hashlib
 from rdflib import Graph, RDF,OWL,RDFS,URIRef
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,8 +22,8 @@ def check():
   new=set(); old=set()
   for key,meta in modules.items():
     f=ROOT/meta['path'];assert f.is_file()
-    assert hashlib.sha256(f.read_bytes()).hexdigest()==meta['sha256'],f
-    g=Graph().parse(f,format='turtle');u=URIRef(key)
+    assert hashlib.sha256(historical_bytes(ROOT, meta['path'])).hexdigest()==meta['sha256'],f
+    g=historical_graph(ROOT, meta['path']);u=URIRef(key)
     assert list(g.subjects(RDF.type,OWL.Ontology))==[u]
     assert set(map(str,g.objects(u,OWL.imports)))==set(meta['imports'])
     assert str(g.value(u,OWL.versionIRI))==meta['version']

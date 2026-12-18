@@ -1,0 +1,265 @@
+# EFFO AFI1: Actuarial Finance and Insurance foundations.
+# This file belongs at ontology/domains/actuarial-finance-insurance/ and is opt-in.
+# Descriptions, assessments and models do not by themselves constitute a contract,
+# an insured event, an executed claim payment, or a verified regulatory judgement.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/core/decisions>, <https://w3id.org/effo/ontology/core/financial-instruments> ;
+  rdfs:label "EFFO actuarial finance and insurance foundations (AFI1)"@en ;
+  rdfs:comment "Open-world accounts of insurance arrangements, insured contingencies, risks, actuarial models, assumptions, valuations, experience and rival mechanisms. Reuses EFFO's economic core and epistemic distinctions. Neither theoretical pricing, actuarial projection, policy description nor regulatory classification automatically establishes a legal obligation, observed event, recognised liability, factual probability, causal relationship or regulatory compliance."@en ;
+  rdfs:seeAlso <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/>,
+               <https://www.eiopa.europa.eu/rulebook/solvency-ii-single-rulebook/article-2160_en>,
+               <https://www.iais.org/>,
+               <https://doi.org/10.1017/9781108784184> .
+
+e:ActuarialInsuranceInquiry a owl:Class ;
+  rdfs:subClassOf e:ScientificInvestigation ;
+  rdfs:label "ActuarialInsuranceInquiry"@en ;
+  rdfs:comment "Investigation of an insurance, pension, risk-transfer or actuarial-finance question without assuming a uniquely valid model or established outcome."@en .
+
+e:InsuranceArrangementAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceArrangementAccount"@en ;
+  rdfs:comment "Source-qualified account of insurance or analogous risk-sharing arrangements; not itself an issued contract or a legal determination."@en .
+
+e:InsuranceCoverageSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceCoverageSpecification"@en ;
+  rdfs:comment "Representation of cover, exclusions, limitations and conditions; description alone neither creates cover nor verifies entitlement."@en .
+
+e:InsuredContingencySpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuredContingencySpecification"@en ;
+  rdfs:comment "Description of an uncertain event or state relevant to a contingent benefit, including novel or non-traditional contingencies."@en .
+
+e:InsuranceRiskTransferAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "InsuranceRiskTransferAssessment"@en ;
+  rdfs:comment "Qualified assessment of whether and how risk is transferred or shared under a specified account, model and context."@en .
+
+e:ActuarialModelAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialModelAccount"@en ;
+  rdfs:comment "Versioned account of a stochastic, deterministic, statistical or hybrid actuarial model, distinguishing its assumptions and predictions from observations."@en .
+
+e:ActuarialAssumptionSet a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialAssumptionSet"@en ;
+  rdfs:comment "Set or description of assumptions used for an actuarial analysis, without asserting that they hold in the world."@en .
+
+e:ActuarialValuationAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "ActuarialValuationAssessment"@en ;
+  rdfs:comment "Method- and context-qualified appraisal of a projected or measured economic quantity; not an automatically recognised accounting balance or regulatory capital figure."@en .
+
+e:InsuranceExperienceAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceExperienceAccount"@en ;
+  rdfs:comment "Attributed representation of observed, estimated, censored or reported insurance experience and its limitations."@en .
+
+e:InsuranceContractInterpretation a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceContractInterpretation"@en ;
+  rdfs:comment "Interpretation of insurance contractual or regulatory meaning in an explicit legal, accounting or modelling scope; no automatic enforceability finding."@en .
+
+e:ActuarialMechanismComparison a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialMechanismComparison"@en ;
+  rdfs:comment "Context-qualified comparison of competing risk pooling, pricing, reserving, valuation or other actuarial mechanisms, allowing unforeseen alternatives."@en .
+
+e:afiInquiryQuestion a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialInsuranceInquiry ;
+  rdfs:range e:Proposition ;
+  rdfs:label "afiInquiryQuestion"@en ;
+  rdfs:comment "Proposition under investigation, not an endorsed assertion."@en .
+
+e:afiInquirySubject a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialInsuranceInquiry ;
+  rdfs:range e:Entity ;
+  rdfs:label "afiInquirySubject"@en ;
+  rdfs:comment "Insured, entity, population, market or other subject of enquiry, without fixing its type."@en .
+
+e:afiInquiryContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialInsuranceInquiry ;
+  rdfs:range e:Context ;
+  rdfs:label "afiInquiryContext"@en ;
+  rdfs:comment "Scope of the investigation."@en .
+
+e:afiInquirySource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialInsuranceInquiry ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "afiInquirySource"@en ;
+  rdfs:comment "Versioned reference informing the enquiry."@en .
+
+e:afiArrangementSubject a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceArrangementAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "afiArrangementSubject"@en ;
+  rdfs:comment "Object represented by an arrangement account, not proof an agreement exists."@en .
+
+e:afiArrangementParties a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceArrangementAccount ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "afiArrangementParties"@en ;
+  rdfs:comment "Party mentioned in the account, without presuming actual consent or legal status."@en .
+
+e:afiArrangementCoverage a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceArrangementAccount ;
+  rdfs:range e:InsuranceCoverageSpecification ;
+  rdfs:label "afiArrangementCoverage"@en ;
+  rdfs:comment "Described coverage provision, without asserting its legal effect."@en .
+
+e:afiArrangementSource a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceArrangementAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "afiArrangementSource"@en ;
+  rdfs:comment "Source version for the arrangement account."@en .
+
+e:afiCoverageContingency a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceCoverageSpecification ;
+  rdfs:range e:InsuredContingencySpecification ;
+  rdfs:label "afiCoverageContingency"@en ;
+  rdfs:comment "Condition reported as relevant to contingent protection or benefits."@en .
+
+e:afiCoverageTerms a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceCoverageSpecification ;
+  rdfs:range e:InformationContent ;
+  rdfs:label "afiCoverageTerms"@en ;
+  rdfs:comment "Represented terms, including conditional or incomplete terms."@en .
+
+e:afiCoverageContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceCoverageSpecification ;
+  rdfs:range e:Context ;
+  rdfs:label "afiCoverageContext"@en ;
+  rdfs:comment "Jurisdiction, time or other applicability context."@en .
+
+e:afiRiskTransferArrangement a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskTransferAssessment ;
+  rdfs:range e:InsuranceArrangementAccount ;
+  rdfs:label "afiRiskTransferArrangement"@en ;
+  rdfs:comment "Arrangement whose potential risk transfer is evaluated."@en .
+
+e:afiRiskTransferClaim a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskTransferAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "afiRiskTransferClaim"@en ;
+  rdfs:comment "Proposition about transfer, sharing or retention assessed under a stated criterion."@en .
+
+e:afiRiskTransferEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskTransferAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "afiRiskTransferEvidence"@en ;
+  rdfs:comment "Evidence considered, which need not support the proposition."@en .
+
+e:afiModelAssumptions a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialModelAccount ;
+  rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "afiModelAssumptions"@en ;
+  rdfs:comment "Explicit assumption set for a model version, without truth endorsement."@en .
+
+e:afiModelSource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialModelAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "afiModelSource"@en ;
+  rdfs:comment "Attributable model description source."@en .
+
+e:afiModelContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialModelAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "afiModelContext"@en ;
+  rdfs:comment "Population, valuation time, market or other scope of a model."@en .
+
+e:afiModelTarget a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialModelAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "afiModelTarget"@en ;
+  rdfs:comment "Phenomenon or quantity represented by the model, not its measured result."@en .
+
+e:afiAssumptionProposition a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialAssumptionSet ;
+  rdfs:range e:Proposition ;
+  rdfs:label "afiAssumptionProposition"@en ;
+  rdfs:comment "Assumption treated as premise, not as established empirical fact."@en .
+
+e:afiValuationModel a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialValuationAssessment ;
+  rdfs:range e:ActuarialModelAccount ;
+  rdfs:label "afiValuationModel"@en ;
+  rdfs:comment "Model used in an assessment, not guaranteed correct."@en .
+
+e:afiValuationQuantity a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialValuationAssessment ;
+  rdfs:range e:QuantityValue ;
+  rdfs:label "afiValuationQuantity"@en ;
+  rdfs:comment "Explicit quantity record; units, currency and interpretation remain independently qualified."@en .
+
+e:afiValuationContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialValuationAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "afiValuationContext"@en ;
+  rdfs:comment "Measurement and valuation context."@en .
+
+e:afiValuationEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialValuationAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "afiValuationEvidence"@en ;
+  rdfs:comment "Evidence informing or contesting valuation."@en .
+
+e:afiExperienceSource a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceExperienceAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "afiExperienceSource"@en ;
+  rdfs:comment "Source version underlying reported experience."@en .
+
+e:afiExperienceMeasurement a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceExperienceAccount ;
+  rdfs:range e:EconomicMeasurementRecord ;
+  rdfs:label "afiExperienceMeasurement"@en ;
+  rdfs:comment "Measurement associated with experience, not an unqualified true rate."@en .
+
+e:afiExperienceContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceExperienceAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "afiExperienceContext"@en ;
+  rdfs:comment "Observation period, population or collection circumstances."@en .
+
+e:afiInterpretationArrangement a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceContractInterpretation ;
+  rdfs:range e:InsuranceArrangementAccount ;
+  rdfs:label "afiInterpretationArrangement"@en ;
+  rdfs:comment "Account being interpreted; no world-level legal conclusion."@en .
+
+e:afiInterpretationClaim a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceContractInterpretation ;
+  rdfs:range e:Proposition ;
+  rdfs:label "afiInterpretationClaim"@en ;
+  rdfs:comment "Contestable interpretation of terms, classification or obligations."@en .
+
+e:afiInterpretationContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceContractInterpretation ;
+  rdfs:range e:Context ;
+  rdfs:label "afiInterpretationContext"@en ;
+  rdfs:comment "Applicable legal, reporting, prudential or other frame of interpretation."@en .
+
+e:afiComparisonCandidate a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismComparison ;
+  rdfs:range e:InformationContent ;
+  rdfs:label "afiComparisonCandidate"@en ;
+  rdfs:comment "Mechanism or explanation considered; candidate need not be endorsed."@en .
+
+e:afiComparisonEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismComparison ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "afiComparisonEvidence"@en ;
+  rdfs:comment "Evidence used to assess or discriminate alternatives."@en .
+
+e:afiComparisonContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismComparison ;
+  rdfs:range e:Context ;
+  rdfs:label "afiComparisonContext"@en ;
+  rdfs:comment "Scope of comparison, preventing context-free generalisation."@en .
+

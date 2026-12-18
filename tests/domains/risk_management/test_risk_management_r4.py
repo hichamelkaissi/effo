@@ -82,7 +82,7 @@ def test_financial_multidomain(finance):
     q="""SELECT ?stress ?risk ?liability ?funding WHERE {
      ?stress <https://w3id.org/effo/stressAnalysisSubject> ?bank ; <https://w3id.org/effo/stressAnalysisRisk> ?risk .
      ?risk <https://w3id.org/effo/riskScenario> ?funding .
-     ?liability <https://w3id.org/effo/fnEntryDebtor> ?bank . }"""
+     ?liability <https://w3id.org/effo/financialNetworkLiabilityEntryDebtor> ?bank . }"""
     rows=list(finance.query(q))
     assert (F.stressA,F.risk,F.liability,F.funding) in rows
 

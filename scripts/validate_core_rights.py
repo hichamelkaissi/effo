@@ -14,7 +14,7 @@ MODULE='ontology/core/rights-obligations.ttl'
 LOCK='docs/specifications/core/rights-obligations-dependency-lock-alpha1.json'
 def rights_closure(root=ROOT):
     root=Path(root)
-    actual=resolve(ontology_inventory(root,paths=[*foundation_paths(root),root/'ontology/core/agents.ttl',root/'ontology/core/resources.ttl',root/MODULE]),entry=str(E['ontology/core/rights-obligations']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=[*foundation_paths(root),root/'ontology/core/agents.ttl',root/'ontology/core/resources.ttl',root/MODULE]),entry=str(E['ontology/core/rights-obligations']))
     require(actual==json.loads((root/LOCK).read_text()),'Rights dependency lock mismatch')
     for base in (agents_closure(root),resources_closure(root)):
         require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')

@@ -62,14 +62,14 @@ def fixture(case):
         node(name, cls)
     # No class assertion for estimator: OWL must infer it from the property range.
     for s, p, o in (
-        ('dataset', 'statDatasetDatum', 'datum'), ('dataset', 'statDatasetDatum', 'missing'),
-        ('datum', 'statDatumVariable', 'variable'), ('missing', 'statDatumVariable', 'variable'),
-        ('datum', 'statDatumUnit', 'unit'), ('missing', 'statDatumUnit', 'unit'),
-        ('procedure', 'inferenceDataset', 'dataset'), ('procedure', 'statInferenceEstimand', 'target'),
-        ('procedure', 'statInferenceEstimator', 'estimator'), ('procedure', 'statInferenceHypothesis', 'hypothesis'),
-        ('estimate', 'estimateProcedure', 'procedure'), ('estimate', 'statEstimateEstimand', 'target'),
-        ('result', 'statResultProcedure', 'procedure'), ('result', 'statResultRepresentation', 'estimate'),
-        ('uncertainty', 'statUncertaintyProcedure', 'procedure'), ('uncertainty', 'uncertaintyTarget', 'estimate'),
+        ('dataset', 'statisticalDatasetDatum', 'datum'), ('dataset', 'statisticalDatasetDatum', 'missing'),
+        ('datum', 'statisticalDatumVariable', 'variable'), ('missing', 'statisticalDatumVariable', 'variable'),
+        ('datum', 'statisticalDatumUnit', 'unit'), ('missing', 'statisticalDatumUnit', 'unit'),
+        ('procedure', 'inferenceDataset', 'dataset'), ('procedure', 'statisticalInferenceEstimand', 'target'),
+        ('procedure', 'statisticalInferenceEstimator', 'estimator'), ('procedure', 'statisticalInferenceHypothesis', 'hypothesis'),
+        ('estimate', 'estimateProcedure', 'procedure'), ('estimate', 'statisticalEstimateEstimand', 'target'),
+        ('result', 'statisticalInferenceResultProcedure', 'procedure'), ('result', 'statisticalInferenceResultRepresentation', 'estimate'),
+        ('uncertainty', 'uncertaintyDescriptionProcedure', 'procedure'), ('uncertainty', 'uncertaintyTarget', 'estimate'),
         ('identification', 'identificationTarget', 'target'),
         ('identification', 'identificationAssumption', 'assumption'),
         ('identification', 'identificationConclusion', 'identification-record'),
@@ -79,10 +79,10 @@ def fixture(case):
         ('atomic', 'predicateDesignator', 'designator'), ('atomic', 'objectResource', 'reported-run'),
     ):
         link(s, p, o)
-    g.add((n.datum, E.statDatumLiteral, Literal(0)))
+    g.add((n.datum, E.statisticalDatumLiteral, Literal(0)))
     # A paper claims an application took place. This is quoted content, not an
-    # asserted statResultApplication triple, nor evidence of an actual run.
-    g.add((n.designator, E.predicateIRI, Literal(str(E.statResultApplication), datatype=XSD.anyURI)))
+    # asserted statisticalInferenceResultApplication triple, nor evidence of an actual run.
+    g.add((n.designator, E.predicateIRI, Literal(str(E.statisticalInferenceResultApplication), datatype=XSD.anyURI)))
     g.add((n.designator, E.predicateMode, E.ObjectMode))
     g.add((n.designator, E.direction, E.Forward))
     for suffix, stance in (('a', E.Affirmed), ('b', E.Denied)):
@@ -91,10 +91,10 @@ def fixture(case):
         link(record, 'assertsContent', 'claim')
         g.add((n[record], E.stance, stance))
         link(record, 'hasProvenance', provenance); link(provenance, 'sourceVersion', source)
-        link('result', 'statResultAssertion', record)
+        link('result', 'statisticalInferenceResultAssertion', record)
         for p, o in (('assessmentTarget', 'estimator'), ('assessmentMethod', 'evaluator'),
-                     ('statEvaluationCriterion', 'criterion'), ('statEvaluationDataset', 'dataset'),
-                     ('statEvaluationConclusionRecord', record), ('hasEvidence', 'shared-evidence')):
+                     ('statisticalEvaluationCriterion', 'criterion'), ('statisticalEvaluationDataset', 'dataset'),
+                     ('statisticalEvaluationConclusionRecord', record), ('hasEvidence', 'shared-evidence')):
             link('evaluation-' + suffix, p, o)
     # Explicitly distinguish reports, but leave identity of their sources open.
     g.add((n['record-a'], OWL.differentFrom, n['record-b']))
@@ -109,12 +109,12 @@ def fixture(case):
                           ('design', 'SamplingDesign'), ('model', 'StatisticalModelSpecification'),
                           ('observed-run', 'ModelApplication'), ('observed-result', 'StatisticalInferenceResult')):
             node(name, cls)
-        for s,p,o in (('sample','statSamplePopulation','population'), ('sample','statSampleDesign','design'),
-                      ('dataset','statDatasetSample','sample'), ('target','statEstimandPopulation','population'),
-                      ('model','statModelVariable','variable'), ('procedure','statInferenceSpecification','model'),
-                      ('observed-run','statApplicationInference','procedure'),
-                      ('observed-result','statResultApplication','observed-run'),
-                      ('liability-entry','fnEntryDebtor','unit')):
+        for s,p,o in (('sample','statisticalSamplePopulation','population'), ('sample','statisticalSampleDesign','design'),
+                      ('dataset','statisticalDatasetSample','sample'), ('target','statisticalEstimandPopulation','population'),
+                      ('model','statisticalModelSpecificationVariable','variable'), ('procedure','statisticalInferenceSpecification','model'),
+                      ('observed-run','modelApplicationInference','procedure'),
+                      ('observed-result','statisticalInferenceResultApplication','observed-run'),
+                      ('liability-entry','financialNetworkLiabilityEntryDebtor','unit')):
             link(s,p,o)
     elif case == 'equipment-reliability':
         # An external application may define its own method class. The EFFO
@@ -122,8 +122,8 @@ def fixture(case):
         g.add((n.NovelReliabilityEstimator, RDF.type, OWL.Class))
         g.add((n.NovelReliabilityEstimator, RDFS.subClassOf, E.StatisticalEstimator))
         g.add((n.estimator, RDF.type, n.NovelReliabilityEstimator))
-        node('simulation', 'Occurrence'); link('datum','statDatumGeneration','simulation')
-        node('derived-data','StatisticalDataset'); link('derived-data','statDatasetDerivedFrom','dataset')
+        node('simulation', 'Occurrence'); link('datum','statisticalDatumGeneration','simulation')
+        node('derived-data','StatisticalDataset'); link('derived-data','statisticalDatasetDerivedFrom','dataset')
     elif case == 'labour-policy':
         # Competing non-graphical identification arguments for the same target.
         node('alternative-identification','CausalIdentificationArgument')

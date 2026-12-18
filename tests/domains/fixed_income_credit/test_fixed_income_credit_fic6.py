@@ -67,12 +67,12 @@ SELECT ?bond ?duty ?flow ?review ?network ?scenario ?valuation ?statement WHERE 
   ?flow e:cashFlowInstrument ?bond ; e:cashFlowObligation ?duty .
   ?review a e:ObligationPerformanceAssessment ; e:assessmentTarget ?duty ; e:performanceCashFlow ?flow ; e:performanceExposure ?exposure .
   ?exposure e:exposurePosition ?position .
-  ?network a e:FinancialNetworkLiabilityEntry ; e:fnEntryObligation ?duty ; e:fnEntryScheduledFlow ?flow .
+  ?network a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryObligation ?duty ; e:financialNetworkLiabilityEntryScheduledFlow ?flow .
   ?scenario a e:FundingLiquidityScenarioSpecification ; e:liquidityScenarioFlow ?flow .
   ?valuation a e:ValuationRecord ; e:valueSubject ?bond ; e:valuationPayoff ?payoff .
   ?payoff e:payoffSubject ?bond ; e:payoffContractualFlow ?flow .
-  ?statement a e:AccountingFinancialStatement ; e:accStatementLine ?line .
-  ?line e:accLineMeasurement ?measurement .
+  ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementLine ?line .
+  ?line e:accountingStatementLineMeasurement ?measurement .
   ?measurement e:measurementSubject ?position .
   ?position e:positionInstrument ?bond .
 }'''
@@ -97,16 +97,16 @@ SELECT ?bond ?source WHERE {
 
 SOURCED_REPORTS = '''PREFIX e: <https://w3id.org/effo/>
 SELECT ?report ?source WHERE {
-  ?report a e:AccountingFinancialStatement ; e:accStatementSource ?source ; e:accStatementLine ?line .
+  ?report a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?source ; e:accountingFinancialStatementLine ?line .
   ?composition a e:PositionCompositionSpecification ; e:positionCompositionSource ?source ;
                e:positionCompositionMeasurement ?measurement .
-  ?line e:accLineMeasurement ?measurement .
+  ?line e:accountingStatementLineMeasurement ?measurement .
 }'''
 
 SOURCED_NETWORK = '''PREFIX e: <https://w3id.org/effo/>
 SELECT ?snapshot ?edge ?source WHERE {
-  ?snapshot a e:FinancialNetworkSnapshot ; e:fnSnapshotEntry ?edge ; e:fnSnapshotSource ?source .
-  ?edge a e:FinancialNetworkLiabilityEntry ; e:fnEntrySource ?source .
+  ?snapshot a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotEntry ?edge ; e:financialNetworkSnapshotSource ?source .
+  ?edge a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntrySource ?source .
 }'''
 
 UNSEEN_MODELS = '''PREFIX e: <https://w3id.org/effo/>
@@ -204,12 +204,12 @@ def test_integrated_credit_query_has_expected_single_join(finance):
     (F.couponFlow,E.cashFlowObligation,F.couponDuty),
     (F.assessment,E.assessmentTarget,F.couponDuty),
     (F.assessment,E.performanceCashFlow,F.couponFlow),
-    (F.networkEntry,E.fnEntryObligation,F.couponDuty),
-    (F.networkEntry,E.fnEntryScheduledFlow,F.couponFlow),
+    (F.networkEntry,E.financialNetworkLiabilityEntryObligation,F.couponDuty),
+    (F.networkEntry,E.financialNetworkLiabilityEntryScheduledFlow,F.couponFlow),
     (F.liquidityScenario,E.liquidityScenarioFlow,F.couponFlow),
     (F.valuation,E.valuationPayoff,F.payoff),
     (F.payoff,E.payoffContractualFlow,F.couponFlow),
-    (F.statementLine,E.accLineMeasurement,F.positionMeasurement),
+    (F.statementLine,E.accountingStatementLineMeasurement,F.positionMeasurement),
     (F.positionMeasurement,E.measurementSubject,F.position),
     (F.position,E.positionInstrument,F.bond),
 ])
@@ -256,10 +256,10 @@ def test_model_and_price_sources_have_exact_multidomain_join(finance):
     (F.termStructure,E.termStructureSource,F.researchSource,SOURCED_MODELS),
     (F.corporateScenario,E.scenarioSource,F.researchSource,SOURCED_MODELS),
     (F.liquidityScenario,E.liquidityScenarioSource,F.researchSource,SOURCED_MODELS),
-    (F.statement,E.accStatementSource,F.filingSource,SOURCED_REPORTS),
+    (F.statement,E.accountingFinancialStatementSource,F.filingSource,SOURCED_REPORTS),
     (F.composition,E.positionCompositionSource,F.filingSource,SOURCED_REPORTS),
-    (F.networkEntry,E.fnEntrySource,F.networkSource,SOURCED_NETWORK),
-    (F.networkSnapshot,E.fnSnapshotSource,F.networkSource,SOURCED_NETWORK),
+    (F.networkEntry,E.financialNetworkLiabilityEntrySource,F.networkSource,SOURCED_NETWORK),
+    (F.networkSnapshot,E.financialNetworkSnapshotSource,F.networkSource,SOURCED_NETWORK),
 ])
 def test_source_mutation_breaks_corresponding_query(finance,subject,predicate,obj,query):
     altered=copy_graph(finance)

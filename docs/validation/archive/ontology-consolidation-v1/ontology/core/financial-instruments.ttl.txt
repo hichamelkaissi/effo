@@ -1,0 +1,92 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/core/financial-instruments> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/core/financial-instruments/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/core/rights-obligations>, <https://w3id.org/effo/ontology/core/value-money>, <https://w3id.org/effo/ontology/core/activities> .
+e:FinancialInstrument a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "FinancialInstrument"@en ; rdfs:comment "Identified financial arrangement or instrument, distinct from its agreement, positions and cash flows."@en .
+e:DebtInstrument a owl:Class ; rdfs:subClassOf e:FinancialInstrument ; rdfs:label "DebtInstrument"@en ; rdfs:comment "Instrument explicitly classified as establishing debt financing."@en .
+e:LoanInstrument a owl:Class ; rdfs:subClassOf e:DebtInstrument ; rdfs:label "LoanInstrument"@en ; rdfs:comment "Instrument recording a loan financing arrangement."@en .
+e:BondInstrument a owl:Class ; rdfs:subClassOf e:DebtInstrument ; rdfs:label "BondInstrument"@en ; rdfs:comment "Instrument explicitly classified as a bond."@en .
+e:DepositInstrument a owl:Class ; rdfs:subClassOf e:DebtInstrument ; rdfs:label "DepositInstrument"@en ; rdfs:comment "Instrument explicitly classified as a deposit debt arrangement."@en .
+e:EquityInstrument a owl:Class ; rdfs:subClassOf e:FinancialInstrument ; rdfs:label "EquityInstrument"@en ; rdfs:comment "Instrument representing an equity interest under specified terms."@en .
+e:DerivativeInstrument a owl:Class ; rdfs:subClassOf e:FinancialInstrument ; rdfs:label "DerivativeInstrument"@en ; rdfs:comment "Instrument with contractual outcomes dependent on specified underlying conditions or reference variables."@en .
+e:FinancialPosition a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "FinancialPosition"@en ; rdfs:comment "Identified agent-relative financial position in an instrument under a specified context and temporal qualification."@en .
+e:FinancialAssetPosition a owl:Class ; rdfs:subClassOf e:FinancialPosition ; rdfs:label "FinancialAssetPosition"@en ; rdfs:comment "Position explicitly identified as a financial asset of its holder under the stated basis."@en .
+e:FinancialLiabilityPosition a owl:Class ; rdfs:subClassOf e:FinancialPosition ; rdfs:label "FinancialLiabilityPosition"@en ; rdfs:comment "Position explicitly identified as a financial liability of its bearer under the stated basis."@en .
+e:InstrumentTerms a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "InstrumentTerms"@en ; rdfs:comment "Identified version of financial instrument terms, distinct from the instrument and its agreement."@en .
+e:ContractualCashFlow a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ContractualCashFlow"@en ; rdfs:comment "Description of a contractual monetary flow, not its actual execution."@en .
+e:ScheduledCashFlow a owl:Class ; rdfs:subClassOf e:ContractualCashFlow ; rdfs:label "ScheduledCashFlow"@en ; rdfs:comment "Contractual monetary flow with a specified due instant and stated amount."@en .
+e:ContingentCashFlow a owl:Class ; rdfs:subClassOf e:ContractualCashFlow ; rdfs:label "ContingentCashFlow"@en ; rdfs:comment "Contractual flow conditional on explicitly represented content."@en .
+e:FinancialExposureRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialExposureRecord"@en ; rdfs:comment "Context-qualified record of financial exposure, distinct from a loss or loss probability."@en .
+e:VulnerabilityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "VulnerabilityAssessment"@en ; rdfs:comment "Method-qualified assessment of susceptibility to adverse outcomes."@en .
+e:FinancialLossEvent a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "FinancialLossEvent"@en ; rdfs:comment "Recorded actual occurrence involving financial loss, distinct from its measured magnitude."@en .
+e:PotentialLossEstimate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PotentialLossEstimate"@en ; rdfs:comment "Method-qualified estimate of a possible monetary loss."@en .
+e:FinancialRiskEstimate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialRiskEstimate"@en ; rdfs:comment "Method-qualified estimate of the probability of a specified adverse outcome in this bounded profile."@en .
+e:RealisedLossRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RealisedLossRecord"@en ; rdfs:comment "Monetary measurement of loss associated with an actual financial loss event."@en .
+e:instrumentAgreement a owl:ObjectProperty ; rdfs:domain e:FinancialInstrument ; rdfs:range e:EconomicAgreement ; rdfs:label "instrumentAgreement"@en ; rdfs:comment "Explicit instrumentAgreement association between FinancialInstrument and EconomicAgreement; no automatic performance or economic conclusion."@en .
+e:instrumentTerms a owl:ObjectProperty ; rdfs:domain e:FinancialInstrument ; rdfs:range e:InstrumentTerms ; rdfs:label "instrumentTerms"@en ; rdfs:comment "Explicit instrumentTerms association between FinancialInstrument and InstrumentTerms; no automatic performance or economic conclusion."@en .
+e:instrumentMaturity a owl:ObjectProperty ; rdfs:domain e:FinancialInstrument ; rdfs:range e:TemporalContext ; rdfs:label "instrumentMaturity"@en ; rdfs:comment "Explicit instrumentMaturity association between FinancialInstrument and TemporalContext; no automatic performance or economic conclusion."@en .
+e:positionInstrument a owl:ObjectProperty ; rdfs:domain e:FinancialPosition ; rdfs:range e:FinancialInstrument ; rdfs:label "positionInstrument"@en ; rdfs:comment "Explicit positionInstrument association between FinancialPosition and FinancialInstrument; no automatic performance or economic conclusion."@en .
+e:positionBearer a owl:ObjectProperty ; rdfs:domain e:FinancialPosition ; rdfs:range e:EconomicAgent ; rdfs:label "positionBearer"@en ; rdfs:comment "Explicit positionBearer association between FinancialPosition and EconomicAgent; no automatic performance or economic conclusion."@en .
+e:positionContext a owl:ObjectProperty ; rdfs:domain e:FinancialPosition ; rdfs:range e:Context ; rdfs:label "positionContext"@en ; rdfs:comment "Explicit positionContext association between FinancialPosition and Context; no automatic performance or economic conclusion."@en .
+e:positionValidity a owl:ObjectProperty ; rdfs:domain e:FinancialPosition ; rdfs:range e:TemporalContext ; rdfs:label "positionValidity"@en ; rdfs:comment "Explicit positionValidity association between FinancialPosition and TemporalContext; no automatic performance or economic conclusion."@en .
+e:positionClaim a owl:ObjectProperty ; rdfs:domain e:FinancialAssetPosition ; rdfs:range e:DirectedClaim ; rdfs:label "positionClaim"@en ; rdfs:comment "Explicit positionClaim association between FinancialAssetPosition and DirectedClaim; no automatic performance or economic conclusion."@en .
+e:positionObligation a owl:ObjectProperty ; rdfs:domain e:FinancialLiabilityPosition ; rdfs:range e:EconomicObligation ; rdfs:label "positionObligation"@en ; rdfs:comment "Explicit positionObligation association between FinancialLiabilityPosition and EconomicObligation; no automatic performance or economic conclusion."@en .
+e:cashFlowTerms a owl:ObjectProperty ; rdfs:domain e:ContractualCashFlow ; rdfs:range e:InstrumentTerms ; rdfs:label "cashFlowTerms"@en ; rdfs:comment "Explicit cashFlowTerms association between ContractualCashFlow and InstrumentTerms; no automatic performance or economic conclusion."@en .
+e:cashFlowInstrument a owl:ObjectProperty ; rdfs:domain e:ContractualCashFlow ; rdfs:range e:FinancialInstrument ; rdfs:label "cashFlowInstrument"@en ; rdfs:comment "Explicit cashFlowInstrument association between ContractualCashFlow and FinancialInstrument; no automatic performance or economic conclusion."@en .
+e:cashFlowPayer a owl:ObjectProperty ; rdfs:domain e:ContractualCashFlow ; rdfs:range e:EconomicAgent ; rdfs:label "cashFlowPayer"@en ; rdfs:comment "Explicit cashFlowPayer association between ContractualCashFlow and EconomicAgent; no automatic performance or economic conclusion."@en .
+e:cashFlowPayee a owl:ObjectProperty ; rdfs:domain e:ContractualCashFlow ; rdfs:range e:EconomicAgent ; rdfs:label "cashFlowPayee"@en ; rdfs:comment "Explicit cashFlowPayee association between ContractualCashFlow and EconomicAgent; no automatic performance or economic conclusion."@en .
+e:cashFlowAmount a owl:ObjectProperty ; rdfs:domain e:ScheduledCashFlow ; rdfs:range e:QuantityValue ; rdfs:label "cashFlowAmount"@en ; rdfs:comment "Explicit cashFlowAmount association between ScheduledCashFlow and QuantityValue; no automatic performance or economic conclusion."@en .
+e:cashFlowDue a owl:ObjectProperty ; rdfs:domain e:ScheduledCashFlow ; rdfs:range e:TemporalContext ; rdfs:label "cashFlowDue"@en ; rdfs:comment "Explicit cashFlowDue association between ScheduledCashFlow and TemporalContext; no automatic performance or economic conclusion."@en .
+e:cashFlowCondition a owl:ObjectProperty ; rdfs:domain e:ContingentCashFlow ; rdfs:range e:Proposition ; rdfs:label "cashFlowCondition"@en ; rdfs:comment "Explicit cashFlowCondition association between ContingentCashFlow and Proposition; no automatic performance or economic conclusion."@en .
+e:cashFlowRelatedPayment a owl:ObjectProperty ; rdfs:domain e:ContractualCashFlow ; rdfs:range e:PaymentActivity ; rdfs:label "cashFlowRelatedPayment"@en ; rdfs:comment "Explicit cashFlowRelatedPayment association between ContractualCashFlow and PaymentActivity; no automatic performance or economic conclusion."@en .
+e:exposurePosition a owl:ObjectProperty ; rdfs:domain e:FinancialExposureRecord ; rdfs:range e:FinancialPosition ; rdfs:label "exposurePosition"@en ; rdfs:comment "Explicit exposurePosition association between FinancialExposureRecord and FinancialPosition; no automatic performance or economic conclusion."@en .
+e:exposureAmount a owl:ObjectProperty ; rdfs:domain e:FinancialExposureRecord ; rdfs:range e:QuantityValue ; rdfs:label "exposureAmount"@en ; rdfs:comment "Explicit exposureAmount association between FinancialExposureRecord and QuantityValue; no automatic performance or economic conclusion."@en .
+e:exposureTime a owl:ObjectProperty ; rdfs:domain e:FinancialExposureRecord ; rdfs:range e:TemporalContext ; rdfs:label "exposureTime"@en ; rdfs:comment "Explicit exposureTime association between FinancialExposureRecord and TemporalContext; no automatic performance or economic conclusion."@en .
+e:exposureContext a owl:ObjectProperty ; rdfs:domain e:FinancialExposureRecord ; rdfs:range e:Context ; rdfs:label "exposureContext"@en ; rdfs:comment "Explicit exposureContext association between FinancialExposureRecord and Context; no automatic performance or economic conclusion."@en .
+e:vulnerabilityTarget a owl:ObjectProperty ; rdfs:domain e:VulnerabilityAssessment ; rdfs:range e:FinancialPosition ; rdfs:label "vulnerabilityTarget"@en ; rdfs:comment "Explicit vulnerabilityTarget association between VulnerabilityAssessment and FinancialPosition; no automatic performance or economic conclusion."@en .
+e:vulnerabilityMethod a owl:ObjectProperty ; rdfs:domain e:VulnerabilityAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "vulnerabilityMethod"@en ; rdfs:comment "Explicit vulnerabilityMethod association between VulnerabilityAssessment and AssessmentMethod; no automatic performance or economic conclusion."@en .
+e:vulnerabilityConclusion a owl:ObjectProperty ; rdfs:domain e:VulnerabilityAssessment ; rdfs:range e:Proposition ; rdfs:label "vulnerabilityConclusion"@en ; rdfs:comment "Explicit vulnerabilityConclusion association between VulnerabilityAssessment and Proposition; no automatic performance or economic conclusion."@en .
+e:lossEventPosition a owl:ObjectProperty ; rdfs:domain e:FinancialLossEvent ; rdfs:range e:FinancialPosition ; rdfs:label "lossEventPosition"@en ; rdfs:comment "Explicit lossEventPosition association between FinancialLossEvent and FinancialPosition; no automatic performance or economic conclusion."@en .
+e:lossEventTime a owl:ObjectProperty ; rdfs:domain e:FinancialLossEvent ; rdfs:range e:TemporalContext ; rdfs:label "lossEventTime"@en ; rdfs:comment "Explicit lossEventTime association between FinancialLossEvent and TemporalContext; no automatic performance or economic conclusion."@en .
+e:lossEventContext a owl:ObjectProperty ; rdfs:domain e:FinancialLossEvent ; rdfs:range e:Context ; rdfs:label "lossEventContext"@en ; rdfs:comment "Explicit lossEventContext association between FinancialLossEvent and Context; no automatic performance or economic conclusion."@en .
+e:potentialLossExposure a owl:ObjectProperty ; rdfs:domain e:PotentialLossEstimate ; rdfs:range e:FinancialExposureRecord ; rdfs:label "potentialLossExposure"@en ; rdfs:comment "Explicit potentialLossExposure association between PotentialLossEstimate and FinancialExposureRecord; no automatic performance or economic conclusion."@en .
+e:potentialLossAmount a owl:ObjectProperty ; rdfs:domain e:PotentialLossEstimate ; rdfs:range e:QuantityValue ; rdfs:label "potentialLossAmount"@en ; rdfs:comment "Explicit potentialLossAmount association between PotentialLossEstimate and QuantityValue; no automatic performance or economic conclusion."@en .
+e:potentialLossMethod a owl:ObjectProperty ; rdfs:domain e:PotentialLossEstimate ; rdfs:range e:AssessmentMethod ; rdfs:label "potentialLossMethod"@en ; rdfs:comment "Explicit potentialLossMethod association between PotentialLossEstimate and AssessmentMethod; no automatic performance or economic conclusion."@en .
+e:riskExposure a owl:ObjectProperty ; rdfs:domain e:FinancialRiskEstimate ; rdfs:range e:FinancialExposureRecord ; rdfs:label "riskExposure"@en ; rdfs:comment "Explicit riskExposure association between FinancialRiskEstimate and FinancialExposureRecord; no automatic performance or economic conclusion."@en .
+e:riskProbability a owl:ObjectProperty ; rdfs:domain e:FinancialRiskEstimate ; rdfs:range e:QuantityValue ; rdfs:label "riskProbability"@en ; rdfs:comment "Explicit riskProbability association between FinancialRiskEstimate and QuantityValue; no automatic performance or economic conclusion."@en .
+e:riskMethod a owl:ObjectProperty ; rdfs:domain e:FinancialRiskEstimate ; rdfs:range e:AssessmentMethod ; rdfs:label "riskMethod"@en ; rdfs:comment "Explicit riskMethod association between FinancialRiskEstimate and AssessmentMethod; no automatic performance or economic conclusion."@en .
+e:riskOutcome a owl:ObjectProperty ; rdfs:domain e:FinancialRiskEstimate ; rdfs:range e:Proposition ; rdfs:label "riskOutcome"@en ; rdfs:comment "Explicit riskOutcome association between FinancialRiskEstimate and Proposition; no automatic performance or economic conclusion."@en .
+e:riskHorizon a owl:ObjectProperty ; rdfs:domain e:FinancialRiskEstimate ; rdfs:range e:TemporalContext ; rdfs:label "riskHorizon"@en ; rdfs:comment "Explicit riskHorizon association between FinancialRiskEstimate and TemporalContext; no automatic performance or economic conclusion."@en .
+e:realisedLossEvent a owl:ObjectProperty ; rdfs:domain e:RealisedLossRecord ; rdfs:range e:FinancialLossEvent ; rdfs:label "realisedLossEvent"@en ; rdfs:comment "Explicit realisedLossEvent association between RealisedLossRecord and FinancialLossEvent; no automatic performance or economic conclusion."@en .
+e:realisedLossAmount a owl:ObjectProperty ; rdfs:domain e:RealisedLossRecord ; rdfs:range e:QuantityValue ; rdfs:label "realisedLossAmount"@en ; rdfs:comment "Explicit realisedLossAmount association between RealisedLossRecord and QuantityValue; no automatic performance or economic conclusion."@en .
+e:FinancialInstrument owl:disjointWith e:EconomicAgreement .
+e:FinancialInstrument owl:disjointWith e:InstrumentTerms .
+e:FinancialInstrument owl:disjointWith e:FinancialPosition .
+e:FinancialInstrument owl:disjointWith e:ContractualCashFlow .
+e:FinancialInstrument owl:disjointWith e:EconomicValueRecord .
+e:FinancialInstrument owl:disjointWith e:PaymentActivity .
+e:FinancialInstrument owl:disjointWith e:EconomicRight .
+e:FinancialInstrument owl:disjointWith e:EconomicObligation .
+e:FinancialPosition owl:disjointWith e:InstrumentTerms .
+e:FinancialPosition owl:disjointWith e:ContractualCashFlow .
+e:FinancialPosition owl:disjointWith e:EconomicValueRecord .
+e:FinancialPosition owl:disjointWith e:PaymentActivity .
+e:ContractualCashFlow owl:disjointWith e:PaymentActivity .
+e:InstrumentTerms owl:disjointWith e:ContractualCashFlow .
+e:FinancialLossEvent owl:disjointWith e:PotentialLossEstimate .
+e:FinancialLossEvent owl:disjointWith e:RealisedLossRecord .
+e:FinancialExposureRecord owl:disjointWith e:VulnerabilityAssessment .
+e:FinancialExposureRecord owl:disjointWith e:PotentialLossEstimate .
+e:FinancialExposureRecord owl:disjointWith e:FinancialRiskEstimate .
+e:FinancialExposureRecord owl:disjointWith e:RealisedLossRecord .
+e:FinancialExposureRecord owl:disjointWith e:UncertaintyDescription .
+e:VulnerabilityAssessment owl:disjointWith e:PotentialLossEstimate .
+e:VulnerabilityAssessment owl:disjointWith e:FinancialRiskEstimate .
+e:VulnerabilityAssessment owl:disjointWith e:RealisedLossRecord .
+e:VulnerabilityAssessment owl:disjointWith e:UncertaintyDescription .
+e:PotentialLossEstimate owl:disjointWith e:FinancialRiskEstimate .
+e:PotentialLossEstimate owl:disjointWith e:RealisedLossRecord .
+e:PotentialLossEstimate owl:disjointWith e:UncertaintyDescription .
+e:FinancialRiskEstimate owl:disjointWith e:RealisedLossRecord .
+e:FinancialRiskEstimate owl:disjointWith e:UncertaintyDescription .
+e:RealisedLossRecord owl:disjointWith e:UncertaintyDescription .

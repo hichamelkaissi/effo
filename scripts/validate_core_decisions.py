@@ -17,7 +17,7 @@ PROFILE={'decisionMaker': ('DecisionSituation', 'EconomicAgent', 1, 1), 'decisio
 DATA={'forecastRateFraction': ('EconomicForecastRecord', 'decimal', 1, 1), 'outcomeRateFraction': ('RealisedOutcomeRecord', 'decimal', 1, 1)}
 def decisions_closure(root=ROOT):
     root=Path(root);base=measurement_closure(root)
-    actual=resolve(ontology_inventory(root,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/decisions']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/decisions']))
     require(actual==json.loads((root/LOCK).read_text()),'Decisions closure mismatch')
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual
@@ -57,7 +57,7 @@ def validate(g,*,root=ROOT):
             require(len(set(g.subjects(E.preferenceComparison,pair)))==1,'Comparison must have one relation owner')
     for n in nodes(E.UtilityRepresentation):
         fn=val(n,'utilityFunction')
-        for p in ('mathDomain','mathCodomain'):require(member(val(fn,p),E.MathematicalSet),'Named function domain and codomain required')
+        for p in ('mathematicalFunctionDomain','mathematicalFunctionCodomain'):require(member(val(fn,p),E.MathematicalSet),'Named function domain and codomain required')
     for n in nodes(E.ObservedChoiceRecord):
         s=val(n,'choiceSituation');require(set(g.objects(n,E.selectedAlternative))<=set(g.objects(s,E.feasibleAlternative)),'Selected alternative outside scope')
     for n in nodes(E.IncentiveDescription):

@@ -4,6 +4,7 @@ The sole full_repository_* gate needs the actual EFFO checkout. No network or w3
 redirect lookup is performed. The isolated archive is deliberately incomplete.
 """
 from collections import defaultdict
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -40,7 +41,7 @@ def graph(domain_graphs):
 
 def test_profile_identity_version_imports(profile):
     assert set(profile.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in profile
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in profile
     assert set(profile.objects(I,OWL.imports))==set(MODULES)
     assert len(MODULES)==9
 
@@ -106,12 +107,12 @@ def test_local_references_to_domain_classes_are_declared(graph,domain_graphs):
 
 
 @pytest.mark.parametrize('domain,range_,predicate', (
-    ('InstitutionalRuleInterpretationAccount','InstitutionalConfigurationAccount','ieh2RuleAccountConfiguration'),
-    ('InstitutionalTransactionAccount','EconomicAgreement','ieh3TransactionAgreement'),
-    ('InstitutionalTransitionAssessment','InstitutionalConfigurationAccount','ieh4TransitionBefore'),
-    ('InstitutionalPowerMechanismComparison','InstitutionalPowerConfigurationAccount','ieh5ComparisonPower'),
-    ('HistoricalCausalIdentificationAssessment','HistoricalSelectionBiasAssessment','ieh8CausalThreat'),
-    ('InstitutionalCrossContextTransferAssessment','InstitutionalNovelMechanismAccount','ieh9TransferMechanism'),
+    ('InstitutionalRuleInterpretationAccount','InstitutionalConfigurationAccount','institutionalRuleInterpretationAccountAccountConfiguration'),
+    ('InstitutionalTransactionAccount','EconomicAgreement','institutionalTransactionAccountAgreement'),
+    ('InstitutionalTransitionAssessment','InstitutionalConfigurationAccount','institutionalTransitionAssessmentBefore'),
+    ('InstitutionalPowerMechanismComparison','InstitutionalPowerConfigurationAccount','institutionalPowerMechanismComparisonPower'),
+    ('HistoricalCausalIdentificationAssessment','HistoricalSelectionBiasAssessment','historicalCausalIdentificationAssessmentThreat'),
+    ('InstitutionalCrossContextTransferAssessment','InstitutionalNovelMechanismAccount','institutionalCrossContextTransferAssessmentMechanism'),
 ))
 def test_declared_cross_phase_property_contract(graph,domain,range_,predicate):
     assert (E[domain],RDF.type,OWL.Class) in graph
@@ -148,18 +149,18 @@ def _rdfs_infer_types(g, assertions):
 def test_unseen_scenarios_allow_rival_claims_without_auto_truth(graph,scenario):
     ex=Namespace('urn:ieh10:'+scenario+':')
     triples=[
-      (ex.account,E.ieh1ConfigurationClaim,ex.institutionalHypothesis),
-      (ex.sequence,E.ieh4SequenceEarlier,ex.earlierEpisode),
-      (ex.review,E.ieh8CausalClaim,ex.causalHypothesis),
-      (ex.review,E.ieh8CausalThreat,ex.selectionThreat),
-      (ex.newMechanism,E.ieh9NovelMechanismTheory,ex.newTheory),
-      (ex.transfer,E.ieh9TransferOrigin,ex.pastContext),
-      (ex.transfer,E.ieh9TransferTarget,ex.futureContext),
-      (ex.transfer,E.ieh9TransferPremise,ex.assumption),
-      (ex.compare,E.ieh9ComparisonAlternative,ex.rivalOne),
-      (ex.compare,E.ieh9ComparisonAlternative,ex.rivalTwo),
-      (ex.align,E.ieh9AlignmentCandidate,ex.possibleReferent),
-      (ex.align,E.ieh9AlignmentExpression,ex.sourceExpression),
+      (ex.account,E.institutionalConfigurationAccountClaim,ex.institutionalHypothesis),
+      (ex.sequence,E.institutionalHistoricalSequenceAccountEarlier,ex.earlierEpisode),
+      (ex.review,E.historicalCausalIdentificationAssessmentClaim,ex.causalHypothesis),
+      (ex.review,E.historicalCausalIdentificationAssessmentThreat,ex.selectionThreat),
+      (ex.newMechanism,E.institutionalNovelMechanismAccountTheory,ex.newTheory),
+      (ex.transfer,E.institutionalCrossContextTransferAssessmentOrigin,ex.pastContext),
+      (ex.transfer,E.institutionalCrossContextTransferAssessmentTarget,ex.futureContext),
+      (ex.transfer,E.institutionalCrossContextTransferAssessmentPremise,ex.assumption),
+      (ex.compare,E.institutionalGeneralisationComparisonAlternative,ex.rivalOne),
+      (ex.compare,E.institutionalGeneralisationComparisonAlternative,ex.rivalTwo),
+      (ex.align,E.institutionalKnowledgeGraphAlignmentAssessmentCandidate,ex.possibleReferent),
+      (ex.align,E.institutionalKnowledgeGraphAlignmentAssessmentExpression,ex.sourceExpression),
     ]
     result=_rdfs_infer_types(graph,triples)
     assert (ex.account,RDF.type,E.InstitutionalConfigurationAccount) in result
@@ -168,7 +169,7 @@ def test_unseen_scenarios_allow_rival_claims_without_auto_truth(graph,scenario):
     assert (ex.align,RDF.type,E.InstitutionalKnowledgeGraphAlignmentAssessment) in result
     assert (ex.newTheory,RDF.type,E.Proposition) in result
     assert (ex.selectionThreat,RDF.type,E.HistoricalSelectionBiasAssessment) in result
-    assert len(set(result.objects(ex.compare,E.ieh9ComparisonAlternative)))==2
+    assert len(set(result.objects(ex.compare,E.institutionalGeneralisationComparisonAlternative)))==2
     for claimed in (ex.causalHypothesis,ex.earlierEpisode,ex.rivalOne,ex.possibleReferent):
         for unwanted in (E.Event,E.Occurrence,E.RealisedOutcomeRecord,E.LegalEnforceabilityAssessment):
             assert (claimed,RDF.type,unwanted) not in result
@@ -179,13 +180,13 @@ def test_unseen_scenarios_allow_rival_claims_without_auto_truth(graph,scenario):
 def test_provenance_and_defeaters_are_preserved_without_causal_assertion(graph):
     ex=Namespace('urn:ieh10:archival:')
     triples=[
-      (ex.archival,E.ieh8ArchiveRecord,ex.sourceVersion),
-      (ex.archival,E.ieh8ArchiveClaim,ex.reportedClaim),
-      (ex.synthesis,E.ieh8SynthesisDependence,ex.sharedSource),
-      (ex.revision,E.ieh9EvidencePriorSynthesis,ex.synthesis),
-      (ex.revision,E.ieh9EvidenceNewItem,ex.newEvidence),
-      (ex.challenge,E.ieh9ChallengeClaim,ex.reportedClaim),
-      (ex.challenge,E.ieh9ChallengeDefeater,ex.defeater),
+      (ex.archival,E.historicalArchivalSourceAccountArchiveRecord,ex.sourceVersion),
+      (ex.archival,E.historicalArchivalSourceAccountArchiveClaim,ex.reportedClaim),
+      (ex.synthesis,E.historicalEvidenceSynthesisDependence,ex.sharedSource),
+      (ex.revision,E.institutionalNovelEvidenceIntegrationAssessmentPriorSynthesis,ex.synthesis),
+      (ex.revision,E.institutionalNovelEvidenceIntegrationAssessmentNewItem,ex.newEvidence),
+      (ex.challenge,E.institutionalEpistemicChallengeAssessmentClaim,ex.reportedClaim),
+      (ex.challenge,E.institutionalEpistemicChallengeAssessmentDefeater,ex.defeater),
     ]
     result=_rdfs_infer_types(graph,triples)
     assert (ex.sourceVersion,RDF.type,E.SourceVersion) in result

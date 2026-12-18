@@ -100,5 +100,5 @@ def test_diamond_model_association_query_matches_both_control_cases():
     g = _load('tests/fixtures/domains/diamond_olg_positive.ttl')
     diamond = Namespace('urn:effo:diamond-demo/')
     assert list(g.query(query, initBindings={'this': diamond.model})) == []
-    g.set((diamond.euler, E.diaEulerModel, diamond.novelModel))
+    g.set((diamond.euler, E.diamondEulerConditionModel, diamond.novelModel))
     assert list(g.query(query, initBindings={'this': diamond.model}))

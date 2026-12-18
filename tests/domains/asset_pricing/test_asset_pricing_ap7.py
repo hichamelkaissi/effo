@@ -1,6 +1,7 @@
 """AP7: bounded cross-domain competencies and review of optional asset-pricing modules."""
 from hashlib import sha1
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 from pathlib import Path
 
 import pytest
@@ -49,12 +50,12 @@ def test_financial_network_valuation_estimation_join():
     g,n = fixture('finance')
     q = '''SELECT ?entry ?bank ?creditor ?payoff ?valuation ?estimate ?source WHERE {
       ?portfolio e:portfolioComponent/e:allocationSubject ?entry .
-      ?entry e:fnEntryDebtor ?bank ; e:fnEntryCreditor ?creditor ; e:fnEntryScheduledFlow ?flow ; e:fnEntrySource ?source .
+      ?entry e:financialNetworkLiabilityEntryDebtor ?bank ; e:financialNetworkLiabilityEntryCreditor ?creditor ; e:financialNetworkLiabilityEntryScheduledFlow ?flow ; e:financialNetworkLiabilityEntrySource ?source .
       ?payoff e:payoffSubject ?entry ; e:payoffContractualFlow ?flow .
       ?valuation e:valuationPayoff ?payoff ; e:valuationSpecification ?model .
       ?model e:specificationComponent ?temporal .
       ?temporal e:intertemporalSubject ?payoff ; e:intertemporalInformationBasis ?source .
-      ?estimate e:statEstimateEstimand/e:statEstimandDefinition ?return .
+      ?estimate e:statisticalEstimateEstimand/e:statisticalEstimandDefinition ?return .
       ?return e:returnSubject ?portfolio .
     }'''
     assert list(map(tuple,g.query(q,initNs={'e':E}))) == [(n.entry,n.bank,n.counterparty,n.payoff,n.valuation,n.estimate,n.source)]
@@ -65,7 +66,7 @@ def test_financial_network_valuation_estimation_join():
 def test_competing_attributed_evaluations_and_local_defeater():
     g,n = fixture('finance')
     q = '''SELECT ?evaluation ?report ?stance ?source WHERE {
-      ?evaluation e:statEvaluationConclusionRecord ?report .
+      ?evaluation e:statisticalEvaluationConclusionRecord ?report .
       ?report e:assertsContent ?claim ; e:stance ?stance ; e:hasProvenance/e:sourceVersion ?source .
     }'''
     assert set(map(tuple,g.query(q,initNs={'e':E}))) == {
@@ -80,7 +81,7 @@ def test_nonfinancial_transition_and_missing_target():
     g,n = fixture('engineering')
     assert (n.NovelTransition,RDFS.subClassOf,E.IntertemporalRelationSpecification) in g
     assert (n.relation,E.intertemporalOrigin,n['index']) in g
-    assert (n.estimand,E.statEstimandDefinition,n.relation) in g
+    assert (n.estimand,E.statisticalEstimandDefinition,n.relation) in g
     assert not list(g.objects(n.relation,E.intertemporalTarget))
     assert not list(g.objects(n.source,E.hasAvailability))
     # This is an explicit-graph check, not a proof of non-entailment.
@@ -154,7 +155,7 @@ def test_ap7_preserves_ap6_evidence_and_records_adapter_baselines():
     old=json.loads((archive/'docs/validation/owl-pass-contract.json.txt').read_text())
     new=json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_text())
     entries=new['expected_pass_entries']
-    assert entries[:262]==old['expected_pass_entries'] and len(entries)==len(set(entries))>=266
+    assert entries[:262]==migrated_owl_pass_entries(ROOT, old['expected_pass_entries']) and len(entries)==len(set(entries))>=266
     assert new['question_controls']==old['question_controls']
     assert new['requirement_controls']==old['requirement_controls']
     java=ROOT/'tools/owl-validation/src/main/java/org/effo/validation'

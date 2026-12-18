@@ -7,60 +7,60 @@
 @prefix s: <urn:effo:financial-networks:phase2:> .
 
 s:FinancialNetworkSnapshotShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkSnapshot ;
- sh:property [ sh:path f:fnSnapshotModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSnapshotSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSnapshotMember ; sh:minCount 2 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSnapshotEntry ; sh:minCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSnapshotAsOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
- sh:property [ sh:path f:fnSnapshotUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path f:fnSnapshotLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotMember ; sh:minCount 2 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotEntry ; sh:minCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotAsOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path f:financialNetworkSnapshotLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "A network entry must have both debtor and creditor explicitly included in its attributed snapshot." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSnapshotEntry ?entry .
- FILTER NOT EXISTS { $this f:fnSnapshotMember ?debtor, ?creditor .
- ?entry f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor . }
+ $this f:financialNetworkSnapshotEntry ?entry .
+ FILTER NOT EXISTS { $this f:financialNetworkSnapshotMember ?debtor, ?creditor .
+ ?entry f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor . }
 }""" ] ;
  sh:sparql [ sh:message "A one-unit snapshot cannot silently mix denominations or monetary scales across its entries." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSnapshotEntry ?entry ; f:fnSnapshotUnit ?unit .
- FILTER NOT EXISTS { ?entry f:fnEntryCurrency ?unit }
+ $this f:financialNetworkSnapshotEntry ?entry ; f:financialNetworkSnapshotUnit ?unit .
+ FILTER NOT EXISTS { ?entry f:financialNetworkLiabilityEntryCurrency ?unit }
 }""" ] ;
  sh:sparql [ sh:message "A network snapshot cannot silently duplicate an identical obligation and settlement window as distinct liability entries." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSnapshotEntry ?a, ?b . FILTER(?a != ?b)
- ?a f:fnEntryObligation ?ob ; f:fnEntryWindow ?w .
- ?b f:fnEntryObligation ?ob ; f:fnEntryWindow ?w .
+ $this f:financialNetworkSnapshotEntry ?a, ?b . FILTER(?a != ?b)
+ ?a f:financialNetworkLiabilityEntryObligation ?ob ; f:financialNetworkLiabilityEntryWindow ?w .
+ ?b f:financialNetworkLiabilityEntryObligation ?ob ; f:financialNetworkLiabilityEntryWindow ?w .
 }""" ] .
 
 s:FinancialNetworkLiabilityEntryShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkLiabilityEntry ;
- sh:property [ sh:path f:fnEntryDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryObligation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialDebtObligation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:DirectedClaim ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryScheduledFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ScheduledCashFlow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntrySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkSettlementWindow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnEntryNominalAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path f:fnEntryCurrency ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path f:fnEntryStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "reported"^^xsd:string "disputed"^^xsd:string "model-assumed"^^xsd:string ) ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryObligation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialDebtObligation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:DirectedClaim ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryScheduledFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ScheduledCashFlow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntrySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkSettlementWindow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryNominalAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryCurrency ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path f:financialNetworkLiabilityEntryStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "reported"^^xsd:string "disputed"^^xsd:string "model-assumed"^^xsd:string ) ] ;
  sh:sparql [ sh:message "Liability entry direction must match the explicitly attributed debtor obligation, not silently reverse it." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor ; f:fnEntryObligation ?debt .
+ $this f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor ; f:financialNetworkLiabilityEntryObligation ?debt .
  FILTER(?debtor = ?creditor || NOT EXISTS { ?debt a f:FinancialDebtObligation ; f:obligor ?debtor })
 }""" ] ;
  sh:sparql [ sh:message "The linked creditor claim must refer to this debtor and the identical obligation." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor ; f:fnEntryObligation ?debt ; f:fnEntryClaim ?claim .
+ $this f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor ; f:financialNetworkLiabilityEntryObligation ?debt ; f:financialNetworkLiabilityEntryClaim ?claim .
  FILTER NOT EXISTS { ?claim a f:DirectedClaim ; f:rightHolder ?creditor ;
  f:claimCounterparty ?debtor ; f:correspondingObligation ?debt . }
 }""" ] ;
@@ -68,14 +68,14 @@ SELECT $this WHERE {
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor ; f:fnEntryScheduledFlow ?flow .
+ $this f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor ; f:financialNetworkLiabilityEntryScheduledFlow ?flow .
  FILTER NOT EXISTS { ?flow a f:ScheduledCashFlow ; f:cashFlowPayer ?debtor ; f:cashFlowPayee ?creditor }
 }""" ] ;
  sh:sparql [ sh:message "A liability entry must have strictly positive nominal amount and non-empty declared denomination." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnEntryNominalAmount ?amount ; f:fnEntryCurrency ?unit .
+ $this f:financialNetworkLiabilityEntryNominalAmount ?amount ; f:financialNetworkLiabilityEntryCurrency ?unit .
  FILTER(?amount <= 0 || STRLEN(STR(?unit)) = 0)
 }""" ] ;
  sh:sparql [ sh:message "A liability information entry must not be asserted identical to an actual payment, financial loss or debt itself." ; sh:select """PREFIX f: <https://w3id.org/effo/>
@@ -88,42 +88,42 @@ SELECT $this WHERE {
 }""" ] .
 
 s:FinancialNetworkSettlementWindowShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkSettlementWindow ;
- sh:property [ sh:path f:fnWindowSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnWindowOpen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
- sh:property [ sh:path f:fnWindowEarlyCutoff ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
- sh:property [ sh:path f:fnWindowFinalCutoff ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path f:financialNetworkSettlementWindowSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSettlementWindowOpen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path f:financialNetworkSettlementWindowEarlyCutoff ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+ sh:property [ sh:path f:financialNetworkSettlementWindowFinalCutoff ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
  sh:sparql [ sh:message "Opening, early and final settlement cut-offs must be chronologically ordered." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnWindowOpen ?start ; f:fnWindowEarlyCutoff ?early ; f:fnWindowFinalCutoff ?final .
+ $this f:financialNetworkSettlementWindowOpen ?start ; f:financialNetworkSettlementWindowEarlyCutoff ?early ; f:financialNetworkSettlementWindowFinalCutoff ?final .
  FILTER(?start > ?early || ?early >= ?final)
 }""" ] .
 
 s:FinancialNetworkSettlementRecordShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkSettlementRecord ;
- sh:property [ sh:path f:fnSettlementPayment ; sh:class f:PaymentActivity ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSettlementEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSettlementWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkSettlementWindow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSettlementSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnSettlementEarlyPaid ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path f:fnSettlementDeferred ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path f:fnSettlementFinalPaid ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path f:fnSettlementDefault ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
- sh:property [ sh:path f:fnSettlementStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string "source-reported"^^xsd:string ) ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordPayment ; sh:class f:PaymentActivity ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkSettlementWindow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordEarlyPaid ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordDeferred ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordFinalPaid ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordDefault ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path f:financialNetworkSettlementRecordStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string "source-reported"^^xsd:string ) ] ;
  sh:sparql [ sh:message "Settlement record must refer to the settlement window of the same bilateral liability entry." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSettlementEntry ?entry ; f:fnSettlementWindow ?w .
- FILTER NOT EXISTS { ?entry f:fnEntryWindow ?w }
+ $this f:financialNetworkSettlementRecordEntry ?entry ; f:financialNetworkSettlementRecordWindow ?w .
+ FILTER NOT EXISTS { ?entry f:financialNetworkLiabilityEntryWindow ?w }
 }""" ] ;
  sh:sparql [ sh:message "Early paid plus early deferred must equal attributed principal; final principal paid plus final default must also equal it, all nonnegative." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSettlementEntry ?entry ; f:fnSettlementEarlyPaid ?early ; f:fnSettlementDeferred ?deferred ;
- f:fnSettlementFinalPaid ?final ; f:fnSettlementDefault ?default .
- ?entry f:fnEntryNominalAmount ?due .
+ $this f:financialNetworkSettlementRecordEntry ?entry ; f:financialNetworkSettlementRecordEarlyPaid ?early ; f:financialNetworkSettlementRecordDeferred ?deferred ;
+ f:financialNetworkSettlementRecordFinalPaid ?final ; f:financialNetworkSettlementRecordDefault ?default .
+ ?entry f:financialNetworkLiabilityEntryNominalAmount ?due .
  FILTER(?early < 0 || ?deferred < 0 || ?final < 0 || ?default < 0 ||
  (?early + ?deferred != ?due) || (?final + ?default != ?due) || ?final < ?early || ?default > ?deferred)
 }""" ] ;
@@ -139,16 +139,16 @@ SELECT $this WHERE {
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnSettlementPayment ?payment ; f:fnSettlementEntry ?entry .
- ?entry f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor ; f:fnEntryObligation ?obligation .
+ $this f:financialNetworkSettlementRecordPayment ?payment ; f:financialNetworkSettlementRecordEntry ?entry .
+ ?entry f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor ; f:financialNetworkLiabilityEntryObligation ?obligation .
  FILTER NOT EXISTS { ?payment a f:PaymentActivity ; f:paymentFrom ?debtor ; f:paymentTo ?creditor ; f:paymentRelatedObligation ?obligation . }
 }""" ] .
 
 s:FinancialNetworkExposureAssessmentShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkExposureAssessment ;
- sh:property [ sh:path f:fnAssessmentEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnAssessmentExposure ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialExposureRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnAssessmentSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnAssessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "source-reported"^^xsd:string "model-assumed"^^xsd:string "contested"^^xsd:string ) ] ;
+ sh:property [ sh:path f:financialNetworkExposureAssessmentEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkExposureAssessmentExposure ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialExposureRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkExposureAssessmentSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkExposureAssessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "source-reported"^^xsd:string "model-assumed"^^xsd:string "contested"^^xsd:string ) ] ;
  sh:sparql [ sh:message "An attributed exposure assessment may not be identified with a realised loss event or actual debt payment." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -158,19 +158,19 @@ SELECT $this WHERE {
 }""" ] .
 
 s:FinancialNetworkStressTransmissionHypothesisShape a sh:NodeShape ; sh:targetClass f:FinancialNetworkStressTransmissionHypothesis ;
- sh:property [ sh:path f:fnStressEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnStressFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnStressTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnStressModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnStressSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path f:fnStressChannel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "credit"^^xsd:string "funding"^^xsd:string "collateral"^^xsd:string "market-price"^^xsd:string "information"^^xsd:string "other"^^xsd:string ) ] ;
- sh:property [ sh:path f:fnStressLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:FinancialNetworkLiabilityEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class f:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisChannel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "credit"^^xsd:string "funding"^^xsd:string "collateral"^^xsd:string "market-price"^^xsd:string "information"^^xsd:string "other"^^xsd:string ) ] ;
+ sh:property [ sh:path f:financialNetworkStressTransmissionHypothesisLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "Stress channel endpoints must be distinct and drawn from the implicated liability entry, without assuming liability and transmission directions coincide." ; sh:select """PREFIX f: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
- $this f:fnStressEntry ?entry ; f:fnStressFrom ?from ; f:fnStressTo ?to .
- FILTER(?from = ?to || NOT EXISTS { ?entry f:fnEntryDebtor ?debtor ; f:fnEntryCreditor ?creditor .
+ $this f:financialNetworkStressTransmissionHypothesisEntry ?entry ; f:financialNetworkStressTransmissionHypothesisFrom ?from ; f:financialNetworkStressTransmissionHypothesisTo ?to .
+ FILTER(?from = ?to || NOT EXISTS { ?entry f:financialNetworkLiabilityEntryDebtor ?debtor ; f:financialNetworkLiabilityEntryCreditor ?creditor .
  FILTER((?from = ?debtor && ?to = ?creditor) || (?from = ?creditor && ?to = ?debtor)) })
 }""" ] ;
  sh:sparql [ sh:message "A hypothetical stress channel must not be treated as a financial loss, actual contagion or identity relation." ; sh:select """PREFIX f: <https://w3id.org/effo/>

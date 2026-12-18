@@ -52,10 +52,10 @@ def local_validate(g):
    if any((node,b,m) not in g for node in g.objects(x,f)):return False
   if str(g.value(x,E.ramseyOptimalityStatus))=='fully-reviewed' and not g.value(x,E.ramseyOptimalityDerivation):return False
   for d in g.objects(x,E.ramseyOptimalityDerivation):
-   if not any((cl,E.mmClaimModel,m) in g for cl in g.objects(d,E.mmDerivationClaim)):return False
+   if not any((cl,E.macroTheoreticalClaimModel,m) in g for cl in g.objects(d,E.macroModelDerivationAssessmentClaim)):return False
  for x in g.subjects(RDF.type,E.RamseyComparativeStaticClaim):
-  m=g.value(x,E.mmClaimModel)
-  if any((a,E.mmAssumptionModel,m) not in g for a in g.objects(x,E.mmClaimPremise)):return False
+  m=g.value(x,E.macroTheoreticalClaimModel)
+  if any((a,E.macroStructuralAssumptionModel,m) not in g for a in g.objects(x,E.macroTheoreticalClaimPremise)):return False
  for transfer in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'ramsey'):return False
   for warrant in g.objects(transfer,E.ramseyTransferWarrant):
@@ -79,11 +79,11 @@ def test_necessary_not_sufficient():
  assert (E.RamseyComparativeStaticClaim,RDFS.subClassOf,E.MacroTheoreticalClaim) in o
  assert not list(o.triples((None,OWL.equivalentClass,None)))
 @pytest.mark.parametrize('node,predicate',[
- ('model','mmSource'),('model','mmFamily'),('model','ramseyHousehold'),('model','ramseyFirm'),('model','ramseyEuler'),('model','ramseyBoundary'),('model','ramseyEquation'),('model','ramseyFeasibility'),
+ ('model','macroeconomicModelCaseSource'),('model','macroeconomicModelCaseFamily'),('model','ramseyHousehold'),('model','ramseyFirm'),('model','ramseyEuler'),('model','ramseyBoundary'),('model','ramseyEquation'),('model','ramseyFeasibility'),
  ('household','ramseyHouseholdObjective'),('household','ramseyPreference'),('preferences','ramseyPreferenceText'),
  ('euler','ramseyEulerText'),('resource','ramseyEquationText'),('tvc','ramseyBoundaryText'),
  ('optimality','ramseyOptimalityEuler'),('optimality','ramseyOptimalityBoundary'),('optimality','ramseyOptimalityFeasibility'),
- ('claim','mmClaimPremise'),('claim','mmClaimSource'),('transfer','ramseyTransferContext')
+ ('claim','macroTheoreticalClaimPremise'),('claim','macroTheoreticalClaimSource'),('transfer','ramseyTransferContext')
 ])
 def test_missing_required(node,predicate):
  g=fixture();g.remove((S[node],E[predicate],None));assert not conforms(g)
@@ -94,7 +94,7 @@ def test_adversarial(change):
  g=fixture()
  if change=='cross_model_euler':g.set((S.euler,E.ramseyModelOfEuler,S.otherModel))
  if change=='cross_model_tvc':g.set((S.tvc,E.ramseyModelOfBoundary,S.otherModel))
- if change=='cross_model_claim':g.set((S.claim,E.mmClaimModel,S.otherModel))
+ if change=='cross_model_claim':g.set((S.claim,E.macroTheoreticalClaimModel,S.otherModel))
  if change=='unsupported_optimum':g.set((S.optimality,E.ramseyOptimalityStatus,Literal('fully-reviewed',datatype=XSD.string)))
  if change=='unverified_derivation':
   g.add((S.optimality,E.ramseyOptimalityDerivation,S.fakeReview));g.add((S.fakeReview,RDF.type,E.MacroModelDerivationAssessment))

@@ -9,6 +9,7 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes
 
 from rdflib import Graph, OWL, RDF, RDFS, URIRef
 from rdflib.compare import isomorphic
@@ -46,7 +47,7 @@ def _read_document(root, entry):
     path = root / entry['path']
     if not path.is_file():
         raise ValueError(f'Missing locked Guardian dependency: {entry["path"]}')
-    data = path.read_bytes()
+    data = historical_bytes(root, entry['path'])
     if _sha(data) != entry['sha256']:
         raise ValueError(f'Guardian dependency fingerprint mismatch: {entry["path"]}')
     g = Graph().parse(data=data.decode('utf-8'), format='turtle')

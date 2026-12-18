@@ -1,4 +1,5 @@
 """AFI4 vocabulary, structural competence, open-world and regression tests."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
@@ -22,7 +23,7 @@ def ancestors(g,subject):
 def test_afi4_metadata_and_import_closure_contract():
     g=graph()
     assert (IRI,RDF.type,OWL.Ontology) in g
-    assert (IRI,OWL.versionIRI,URIRef(str(IRI)+'/0.1.0-alpha.1')) in g
+    assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
     assert set(g.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models')}
     assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-loss-models.ttl').exists()
 
@@ -64,29 +65,29 @@ def test_afi4_price_vs_offer_vs_payment_semantics():
 
 def test_afi4_multiple_candidate_models_and_ratings():
     g=graph(); x=Namespace('urn:synthetic:afi4:')
-    for m in (x.novelMechanism,x.historicalModel):g.add((m,RDF.type,E.NonLifePricingModelAccount));g.add((x.comparison,E.afi4ComparisonCandidate,m))
+    for m in (x.novelMechanism,x.historicalModel):g.add((m,RDF.type,E.NonLifePricingModelAccount));g.add((x.comparison,E.pricingMechanismComparisonAccountCandidate,m))
     g.add((x.comparison,RDF.type,E.PricingMechanismComparisonAccount))
-    assert len(set(g.objects(x.comparison,E.afi4ComparisonCandidate)))==2
+    assert len(set(g.objects(x.comparison,E.pricingMechanismComparisonAccountCandidate)))==2
     assert not (x.novelMechanism,RDF.type,E.PaymentActivity) in g
 
 def test_afi4_credibility_not_a_fixed_estimator_or_functional_weight():
     g=graph()
-    assert (E.afi4CredibilityMethodInput,RDFS.range,E.InformationContent) in g
-    assert (E.afi4CredibilityMethodInput,RDF.type,OWL.FunctionalProperty) not in g
+    assert (E.credibilityMethodSpecificationInput,RDFS.range,E.InformationContent) in g
+    assert (E.credibilityMethodSpecificationInput,RDF.type,OWL.FunctionalProperty) not in g
     assert not list(g.triples((None,OWL.hasKey,None)))
     assert not list(g.triples((None,OWL.allValuesFrom,None)))
 
 def test_afi4_underwriting_no_automatic_acceptance():
     g=graph()
-    assert (E.afi4UnderwritingProposition,RDFS.range,E.Proposition) in g
-    assert (E.afi4UnderwritingEvidence,RDFS.range,E.EvidenceItem) in g
+    assert (E.underwritingDecisionAccountProposition,RDFS.range,E.Proposition) in g
+    assert (E.underwritingDecisionAccountEvidence,RDFS.range,E.EvidenceItem) in g
     assert not list(g.triples((E.UnderwritingDecisionAccount,OWL.equivalentClass,None)))
 
 def test_afi4_regulatory_applicability_distinct_from_compliance():
     g=graph()
-    assert (E.afi4RegulatoryContext,RDFS.range,E.Context) in g
-    assert (E.afi4RegulatoryClaim,RDFS.range,E.Proposition) in g
-    assert (E.afi4RegulatorySource,RDFS.range,E.SourceVersion) in g
+    assert (E.pricingRegulatoryApplicabilityAssessmentContext,RDFS.range,E.Context) in g
+    assert (E.pricingRegulatoryApplicabilityAssessmentClaim,RDFS.range,E.Proposition) in g
+    assert (E.pricingRegulatoryApplicabilityAssessmentSource,RDFS.range,E.SourceVersion) in g
     assert not list(g.triples((None,OWL.propertyChainAxiom,None)))
 
 def test_afi4_advisory_shacl_nonmandatory():

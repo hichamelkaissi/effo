@@ -51,27 +51,27 @@ def basic_check(g):
                 if allowed and any(v not in list(__import__('rdflib').collection.Collection(s,allowed)) for v in vals):return False
     # Model-edition, assessment and stock coherence rules authored as SHACL-SPARQL.
     for a in instances(E.NationalAccount):
-        for f in g.objects(a,E.naFramework):
-            if not any((s,E.naSectorFramework,f) in g for s in g.objects(a,E.naSector)):return False
+        for f in g.objects(a,E.nationalAccountFramework):
+            if not any((s,E.institutionalAccountingSectorFramework,f) in g for s in g.objects(a,E.nationalAccountSector)):return False
     for a in instances(E.ProductionAccount):
-        for f in g.objects(a,E.naFramework):
-            if not any((s,E.naSectorFramework,f) in g for s in g.objects(a,E.naSector)):return False
+        for f in g.objects(a,E.nationalAccountFramework):
+            if not any((s,E.institutionalAccountingSectorFramework,f) in g for s in g.objects(a,E.nationalAccountSector)):return False
     for a in g.subjects(RDF.type,E.InstitutionalAccountingUnit):
-        for f in g.objects(a,E.naUnitFramework):
-            if not any((s,E.naSectorFramework,f) in g for s in g.objects(a,E.naUnitSector)):return False
+        for f in g.objects(a,E.institutionalAccountingUnitFramework):
+            if not any((s,E.institutionalAccountingSectorFramework,f) in g for s in g.objects(a,E.institutionalAccountingUnitSector)):return False
     for a in g.subjects(RDF.type,E.NationalAccountingStock):
-        f=g.value(a,E.naStockFramework);t=g.value(a,E.naStockInstant)
-        for m in g.objects(a,E.naStockMeasure):
-            if (m,E.naMeasureFramework,f) not in g or (m,E.naMeasureInstant,t) not in g:return False
-        for s in g.objects(a,E.naStockHolder):
-            if (s,E.naSectorFramework,f) not in g:return False
+        f=g.value(a,E.nationalAccountingStockFramework);t=g.value(a,E.nationalAccountingStockInstant)
+        for m in g.objects(a,E.nationalAccountingStockMeasure):
+            if (m,E.statisticalMeasureFramework,f) not in g or (m,E.statisticalMeasureInstant,t) not in g:return False
+        for s in g.objects(a,E.nationalAccountingStockHolder):
+            if (s,E.institutionalAccountingSectorFramework,f) not in g:return False
     for a in instances(E.AccountingIdentityAssessment):
-        for i in g.objects(a,E.naAssessmentIdentity):
-            if (i,E.naIdentityFramework,g.value(a,E.naAssessmentFramework)) not in g:return False
+        for i in g.objects(a,E.accountingIdentityAssessmentIdentity):
+            if (i,E.accountingIdentitySpecificationFramework,g.value(a,E.accountingIdentityAssessmentFramework)) not in g:return False
     for a in g.subjects(RDF.type,E.AccountingStandardCorrespondence):
-        if g.value(a,E.naCorrespondenceSource)==g.value(a,E.naCorrespondenceTarget):return False
+        if g.value(a,E.accountingStandardCorrespondenceSource)==g.value(a,E.accountingStandardCorrespondenceTarget):return False
     for a in instances(E.StatisticalMeasure):
-        if bool(list(g.objects(a,E.naMeasurePeriod)))==bool(list(g.objects(a,E.naMeasureInstant))):return False
+        if bool(list(g.objects(a,E.statisticalMeasurePeriod)))==bool(list(g.objects(a,E.statisticalMeasureInstant))):return False
     return True
 
 def conforms(g):
@@ -89,35 +89,35 @@ def test_distinct_standard_versions():
     assert T.sna2025!=T.uk2026
 
 def test_bad_measure_status_rejected():
-    g=fixture();g.set((T.nominalOutput,E.naMeasurementStatus,Literal('empirically-proven',datatype=XSD.string)))
+    g=fixture();g.set((T.nominalOutput,E.statisticalMeasureMeasurementStatus,Literal('empirically-proven',datatype=XSD.string)))
     assert not conforms(g)
 
 def test_missing_account_edition_rejected():
-    g=fixture();g.remove((T.productAccount,E.naFramework,None));assert not conforms(g)
+    g=fixture();g.remove((T.productAccount,E.nationalAccountFramework,None));assert not conforms(g)
 
 def test_wrong_sector_edition_rejected():
-    g=fixture();g.set((T.productAccount,E.naFramework,T.sna2025));assert not conforms(g)
+    g=fixture();g.set((T.productAccount,E.nationalAccountFramework,T.sna2025));assert not conforms(g)
 
 def test_wrong_institutional_unit_sector_rejected():
-    g=fixture();g.set((T.household,E.naUnitFramework,T.sna2025));assert not conforms(g)
+    g=fixture();g.set((T.household,E.institutionalAccountingUnitFramework,T.sna2025));assert not conforms(g)
 
 def test_stock_flow_date_type_rejected():
-    g=fixture();g.add((T.assetsMeasure,E.naMeasurePeriod,T.period));assert not conforms(g)
+    g=fixture();g.add((T.assetsMeasure,E.statisticalMeasurePeriod,T.period));assert not conforms(g)
 
 def test_stock_measure_wrong_framework_rejected():
-    g=fixture();g.set((T.assetsMeasure,E.naMeasureFramework,T.sna2025));assert not conforms(g)
+    g=fixture();g.set((T.assetsMeasure,E.statisticalMeasureFramework,T.sna2025));assert not conforms(g)
 
 def test_identity_cross_standard_rejected():
-    g=fixture();g.set((T.assessment,E.naAssessmentFramework,T.sna2025));assert not conforms(g)
+    g=fixture();g.set((T.assessment,E.accountingIdentityAssessmentFramework,T.sna2025));assert not conforms(g)
 
 def test_self_correspondence_rejected():
-    g=fixture();g.set((T.correspondence,E.naCorrespondenceTarget,T.sna2025));assert not conforms(g)
+    g=fixture();g.set((T.correspondence,E.accountingStandardCorrespondenceTarget,T.sna2025));assert not conforms(g)
 
 def test_measure_requires_unit():
-    g=fixture();g.remove((T.nominalOutput,E.naMeasureUnit,None));assert not conforms(g)
+    g=fixture();g.remove((T.nominalOutput,E.statisticalMeasureUnit,None));assert not conforms(g)
 
 def test_measure_requires_time():
-    g=fixture();g.remove((T.nominalOutput,E.naMeasurePeriod,None));assert not conforms(g)
+    g=fixture();g.remove((T.nominalOutput,E.statisticalMeasurePeriod,None));assert not conforms(g)
 
 def test_owl_metadata_no_missing_term_definitions():
     g=Graph().parse(ONTO,format='turtle')

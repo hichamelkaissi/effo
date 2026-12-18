@@ -29,14 +29,14 @@ def test_financial_flow_inferred_without_claiming_payment_occurrence(expanded):
 
 
 def test_origin_destination_have_generic_superproperties(expanded):
-    assert (H.trade,E.iefFlowParticipant,H.producer) in expanded
-    assert (H.trade,E.iefFlowParticipant,H.consumer) in expanded
-    assert (H.trade,E.iefAreaInScope,H.zoneA) in expanded
-    assert (H.trade,E.iefAreaInScope,H.zoneB) in expanded
+    assert (H.trade,E.describedFlowParticipant,H.producer) in expanded
+    assert (H.trade,E.describedFlowParticipant,H.consumer) in expanded
+    assert (H.trade,E.externalRelationArea,H.zoneA) in expanded
+    assert (H.trade,E.externalRelationArea,H.zoneB) in expanded
 
 
 def test_broad_structural_reuse_with_nonfinancial_case(expanded):
-    assert (H.healthcare,E.iefFlowParticipant,H.facility) in expanded
+    assert (H.healthcare,E.describedFlowParticipant,H.facility) in expanded
     assert (H.healthcare,RDF.type,E.ExternalFlowDescription) in expanded
     assert (H.healthcare,RDF.type,E.InternationalTradeFlowDescription) not in expanded
 
@@ -48,14 +48,14 @@ def test_cross_area_not_entailed_by_two_identifiers(expanded):
 
 
 def test_conditional_propositions_are_not_adopted(expanded):
-    assert (H.mechanism,E.iefRelatedProposition,H.premise) in expanded
-    assert (H.mechanism,E.iefRelatedProposition,H.conditionalResult) in expanded
+    assert (H.mechanism,E.externalRelationProposition,H.premise) in expanded
+    assert (H.mechanism,E.externalRelationProposition,H.conditionalResult) in expanded
     assert (H.mechanism,E.applicationPremise,H.premise) not in expanded
     assert (H.mechanism,RDF.type,E.ScientificResult) not in expanded
 
 
 def test_accounting_basis_is_explicit_not_universal_identity():
-    assert (H.account,E.iefAccountingBasis,H.convention) in EXAMPLE
+    assert (H.account,E.externalAccountingBasis,H.convention) in EXAMPLE
     assert not list(SCHEMA.triples((None,RDF.type,OWL.AllDifferent)))
     assert not list(SCHEMA.triples((None,OWL.hasKey,None)))
 
@@ -87,8 +87,8 @@ def test_assessment_passes_positive_and_forbidden_contract():
 
 
 def test_reversed_relation_does_not_appear(expanded):
-    assert (H.producer,E.iefFlowOrigin,H.trade) not in expanded
-    assert (H.consumer,E.iefFlowDestination,H.trade) not in expanded
+    assert (H.producer,E.describedFlowOrigin,H.trade) not in expanded
+    assert (H.consumer,E.describedFlowDestination,H.trade) not in expanded
 
 
 def test_no_universal_trade_direction_or_parity_law(expanded):

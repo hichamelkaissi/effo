@@ -1,4 +1,5 @@
 """AFI6 ontology contracts: evidence-aware reinsurance reasoning and regression."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -20,7 +21,7 @@ def ancestors(g,c):
 
 def test_afi6_ontology_version_import():
  g=graph();assert (ONT,RDF.type,OWL.Ontology) in g
- assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in g
+ assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
  assert set(g.objects(ONT,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-claims-reserving')}
  assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-claims-reserving.ttl').exists()
 
@@ -72,13 +73,13 @@ def test_afi6_explicit_nonidentity(cls,disjoint):
 def test_afi6_unknown_hybrid_mechanism_and_knowledge_graph():
  g=graph();data=Graph();x=E['hypotheticalNovelHybrid']
  for t in [(x,RDF.type,E.AlternativeRiskSharingMechanismAccount),
-           (x,E.afi6ArrangementSource,E.paperVersion2026),
-           (x,E.afi6AlternativeReference,E.arbitraryUnseenMechanism),
-           (x,E.afi6ArrangementClaim,E.transferClaim),
+           (x,E.riskSharingArrangementAccountSource,E.paperVersion2026),
+           (x,E.alternativeRiskSharingMechanismAccountReference,E.arbitraryUnseenMechanism),
+           (x,E.riskSharingArrangementAccountClaim,E.transferClaim),
            (E.transferChallenge,RDF.type,E.RiskSharingMechanismChallenge),
-           (E.transferChallenge,E.afi6ChallengeTarget,x),
-           (E.transferChallenge,E.afi6ChallengeClaim,E.contestedClaim)]:data.add(t)
- assert (x,E.afi6ArrangementClaim,E.transferClaim) in data
+           (E.transferChallenge,E.riskSharingMechanismChallengeTarget,x),
+           (E.transferChallenge,E.riskSharingMechanismChallengeClaim,E.contestedClaim)]:data.add(t)
+ assert (x,E.riskSharingArrangementAccountClaim,E.transferClaim) in data
  assert E.InsuranceArrangementAccount in ancestors(g,E.AlternativeRiskSharingMechanismAccount)
  assert (x,RDF.type,E.EconomicAgreement) not in data
  assert (x,RDF.type,E.PaymentActivity) not in data
@@ -87,7 +88,7 @@ def test_afi6_unknown_hybrid_mechanism_and_knowledge_graph():
 def test_afi6_recoverable_not_a_payment_or_regulatory_certificate():
  g=graph();data=Graph();x=E['scenarioRecoverable']
  data.add((x,RDF.type,E.ReinsuranceRecoverableAssessment))
- data.add((x,E.afi6RecoverableEstimate,E.hypotheticalSum))
+ data.add((x,E.reinsuranceRecoverableAssessmentEstimate,E.hypotheticalSum))
  assert (x,RDF.type,E.PaymentActivity) not in data
  assert (x,RDF.type,E.FinancialAssetPosition) not in data
  assert not list(g.subjects(OWL.equivalentClass,E.PaymentActivity))

@@ -24,7 +24,7 @@ An exchange quotation is a ratio of explicitly specified units. This is reusable
 ## Numerical comparison contract
 - `counter-per-base`: one base unit corresponds to `rate` counter units; no automatic inversion of prices.
 - Explicit spot and forward/expected observations must match base unit, counter unit, context and observation time.
-- `ief4ComparableRatio` is a supplied positive, comparable **ratio under the chosen horizon**, not proof of a traded return. The assessment horizon must be explicit and match the forward or expectation horizon, or the spot valuation horizon in the price-parity demonstration.
+- `internationalMechanismDescriptionComparableRatio` is a supplied positive, comparable **ratio under the chosen horizon**, not proof of a traded return. The assessment horizon must be explicit and match the forward or expectation horizon, or the spot valuation horizon in the price-parity demonstration.
 - CIP example: `F/S` compared to declared gross-return ratio, with direction fixed. UIP example substitutes an expected future rate but does not assert that forward equals expectation.
 - PPP example compares the quote with an application-supplied price-level ratio, conditional on matching basket and price basis.
 - An application-provided **ordered** exchange path can be multiplied, but un-ordered RDF edges never establish sequence. The output explicitly reports no executable arbitrage.

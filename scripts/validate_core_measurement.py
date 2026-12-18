@@ -19,7 +19,7 @@ PROFILE={'measurementSubject': ('EconomicMeasurementRecord', 'Entity', 1, 1), 'm
 DATA={'rateCalendarMonths': ('RateMeasurement', 'positiveInteger', 1, 1), 'rateMagnitude': ('RateMeasurement', 'decimal', 1, 1), 'ratioMagnitude': ('RatioMeasurement', 'decimal', 1, 1)}
 def measurement_closure(root=ROOT):
     root=Path(root);base=instruments_closure(root)
-    actual=resolve(ontology_inventory(root,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/measurement']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=[root/x['path'] for x in base['modules'].values()]+[root/MODULE]),entry=str(E['ontology/core/measurement']))
     require(actual==json.loads((root/LOCK).read_text()),'Measurement closure mismatch')
     require(all(actual['modules'][k]==v for k,v in base['modules'].items()),'Dependency changed')
     return actual

@@ -65,7 +65,7 @@ def test_opt_in_rejects_invalid_but_generic_does_not(quantity,value,shape,subjec
 
 def test_generic_rejects_incompatible_statement_context():
  data=graph(FIX)
- data.set((X.lease,E.accAdvancedPeriod,X.wrongPeriod))
+ data.set((X.lease,E.advancedAccountingPeriod,X.wrongPeriod))
  assert fails(data,BASE,'AccountingLeaseAssessmentShape',X.lease)
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='Real pySHACL required')

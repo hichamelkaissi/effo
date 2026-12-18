@@ -113,7 +113,7 @@ final class AssetPricingAP7Checks {
             check(r, f.type("forecast","RealisedOutcomeRecord"), false);
             check(r, f.type("payoff","PaymentActivity"), false);
             check(r, f.type("valuation","PriceRecord"), false);
-            check(r, f.link("entry","fnEntryDebtor","counterparty"), false);
+            check(r, f.link("entry","financialNetworkLiabilityEntryDebtor","counterparty"), false);
             check(r, f.link("flow","cashFlowRelatedPayment","payment"), false);
             check(r, f.neg("flow","cashFlowRelatedPayment","payment"), false);
             check(r, f.type("payment","PaymentActivity"), false);

@@ -61,11 +61,11 @@ def test_no_shortcut():
     assert (E.SignallingCandidateOutcome,RDFS.subClassOf,E.GameEquilibrium) not in g
     assert (E.PrivateTypeSpecification,RDFS.subClassOf,E.EconomicAgent) not in g
 
-@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.ssTypeHolder),(F.sender,E.ssSenderParticipant),(F.receiver,E.ssReceiverParticipant),(F.signal,E.ssSignalModel),(F.cost,E.ssCostType),(F.senderStrategy,E.ssStrategyType),(F.receiverResponse,E.ssResponseSignal),(F.menu,E.ssMenuContract),(F.ic,E.ssICClaim),(F.participation,E.ssParticipationClaim),(F.outcome,E.ssOutcomeBelief),(F.rule,E.ssRulePremise),(F.application,E.ssApplicationAssessment)])
+@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.privateTypeSpecificationHolder),(F.sender,E.senderRoleAttributionParticipant),(F.receiver,E.receiverRoleAttributionParticipant),(F.signal,E.signalChoiceModel),(F.cost,E.signalCostSpecificationType),(F.senderStrategy,E.senderTypeContingentStrategyType),(F.receiverResponse,E.receiverResponseRuleSignal),(F.menu,E.screeningMenuContract),(F.ic,E.incentiveCompatibilityConditionICClaim),(F.participation,E.participationConditionClaim),(F.outcome,E.signallingCandidateOutcomeBelief),(F.rule,E.signallingConditionalRulePremise),(F.application,E.signallingConditionalApplicationAssessment)])
 def test_required_property(node,predicate):
     g=fixture();g.remove((node,predicate,None));assert not conforms(g)
 
-@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.ssTypeHolder),(F.sender,E.ssSenderParticipant),(F.receiver,E.ssReceiverParticipant),(F.cost,E.ssCostSignal),(F.senderStrategy,E.ssStrategyType),(F.receiverResponse,E.ssResponseSignal),(F.menu,E.ssMenuContract),(F.outcome,E.ssOutcomeSenderStrategy),(F.outcome,E.ssOutcomeBelief)])
+@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.privateTypeSpecificationHolder),(F.sender,E.senderRoleAttributionParticipant),(F.receiver,E.receiverRoleAttributionParticipant),(F.cost,E.signalCostSpecificationSignal),(F.senderStrategy,E.senderTypeContingentStrategyType),(F.receiverResponse,E.receiverResponseRuleSignal),(F.menu,E.screeningMenuContract),(F.outcome,E.signallingCandidateOutcomeSenderStrategy),(F.outcome,E.signallingCandidateOutcomeBelief)])
 def test_cross_model_rejected(node,predicate):
     g=fixture();target=next(g.objects(node,predicate));g.remove((target,None,None)); g.add((target,RDF.type, next(g.objects(target,RDF.type), E.InformationContent))); assert not conforms(g)
 
@@ -73,10 +73,10 @@ def test_assumptions_not_satisfied_without_adoption():
     g=fixture();g.set((F.assessment,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(g)
 
 def test_assumptions_not_satisfied_with_missing_premise():
-    g=fixture(); g.add((F.rule,E.ssRulePremise,F.extraPremise));assert not conforms(g)
+    g=fixture(); g.add((F.rule,E.signallingConditionalRulePremise,F.extraPremise));assert not conforms(g)
 
 def test_bad_outcome_status():
-    g=fixture();g.set((F.outcome,E.ssOutcomeStatus,Literal('equilibrium-proved',datatype=XSD.string)));assert not conforms(g)
+    g=fixture();g.set((F.outcome,E.signallingCandidateOutcomeStatus,Literal('equilibrium-proved',datatype=XSD.string)));assert not conforms(g)
 
 @pytest.mark.skipif(not HAS_PYSHACL,reason='Full pySHACL not installed locally')
 def test_pyshacl_positive():assert conforms(fixture())

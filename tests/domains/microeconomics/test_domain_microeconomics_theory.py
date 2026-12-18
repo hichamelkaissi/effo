@@ -12,10 +12,22 @@ FIXTURE=ROOT/'tests/fixtures/domains/microeconomics_theory_positive.ttl'
 def load(file):return Graph().parse(file,format='turtle')
 def check(g):
     s=load(SHAPES)
+    # Use the canonical core utility shape rather than duplicating its fields.
+    core_shapes=load(ROOT/'constraints/core/decisions.ttl')
+    utility_shape=E.CoreUtilityRepresentationShape
+    for triple in core_shapes.triples((utility_shape,None,None)):
+        s.add(triple)
+    for prop in core_shapes.objects(utility_shape,SH.property):
+        for triple in core_shapes.triples((prop,None,None)):
+            s.add(triple)
     for shape in s.subjects(RDF.type,SH.NodeShape):
         cls=s.value(shape,SH.targetClass)
-        if cls is None: continue
-        for instance in g.subjects(RDF.type,cls):
+        targets=set(g.subjects(RDF.type,cls)) if cls is not None else set()
+        for pred in s.objects(shape,SH.targetSubjectsOf):
+            targets.update(g.subjects(pred,None))
+        for instance in targets:
+            expected=s.value(shape,SH['class'])
+            if expected is not None and (instance,RDF.type,expected) not in g:raise ValueError('class')
             for constraint in s.objects(shape,SH.property):
                 path=s.value(constraint,SH.path)
                 values=list(g.objects(instance,path))
@@ -48,13 +60,15 @@ def check(g):
         if str(g.value(a,E.theoryApplicabilityStatus))=='supported':
             for premise in g.objects(application,E.theoremApplicationPremise):
                 if str(g.value(premise,E.assumptionDisposition))!='adopted':raise ValueError('unsupported premise')
-    for a,b in load(ONTOLOGY).subject_objects(OWL.disjointWith):
+    ontology=load(ONTOLOGY)+load(ROOT/'ontology/core/decisions.ttl')
+    for a,b in ontology.subject_objects(OWL.disjointWith):
         if set(g.subjects(RDF.type,a)) & set(g.subjects(RDF.type,b)):raise ValueError('disjoint')
     return True
 
 def test_parse_ontology_and_shapes():
     o=load(ONTOLOGY);s=load(SHAPES)
-    assert len(list(o.subjects(RDF.type,OWL.Class)))==7
+    assert (E.UtilityRepresentationDescription,RDF.type,OWL.Class) not in o
+    assert (E.UtilityRepresentation,RDF.type,OWL.Class) in load(ROOT/'ontology/core/decisions.ttl')
     assert len(list(s.subjects(RDF.type,SH.NodeShape)))>=14
     assert (E.PreferenceRelationRecord,RDFS.subClassOf,E.PreferenceAxiomProfile) not in o
     assert not list(o.triples((E.PreferenceRelationRecord,OWL.equivalentClass,None)))
@@ -99,3 +113,17 @@ def test_model_mismatch_for_applicability_rejected():
 def test_demand_theory_is_not_observed_choice():
     g=load(FIXTURE);g.add((F.utility,RDF.type,E.ObservedChoiceRecord))
     with pytest.raises(ValueError,match='disjoint'):check(g)
+
+
+def test_utility_representation_reuses_core_without_mandatory_claim():
+    g=load(FIXTURE)
+    g.remove((F.utility,E.utilityRepresentationClaim,None))
+    assert check(g)
+    g.remove((F.utility,E.utilityFunction,None))
+    with pytest.raises(ValueError,match='cardinality'):check(g)
+
+
+def test_utility_claim_is_attributed_not_a_theorem_or_preference_relation():
+    g=load(FIXTURE)
+    g.add((F.pref,E.utilityRepresentationClaim,F.statement))
+    with pytest.raises(ValueError,match='class'):check(g)

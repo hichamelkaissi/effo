@@ -27,7 +27,7 @@ def test_minimal_ontology_and_epistemic_boundary():
     g = parse(MODULE)
     assert set(g.subjects(RDF.type,OWL.Ontology)) == {IRI}
     assert set(g.objects(IRI,OWL.imports)) == {FOUNDATION}
-    assert set(g.objects(IRI,OWL.versionIRI)) == {E['ontology/domains/statistical-inference/0.1.0-alpha.1']}
+    assert set(g.objects(IRI,OWL.versionIRI)) == {E['ontology/domains/statistical-inference/0.1.0-alpha.2']}
     assert set(g.subjects(RDF.type,OWL.Class)) == {E.StatisticalInferenceResult}
     assert len(set(g.subjects(RDF.type,OWL.ObjectProperty))) == 9
     assert not list(g.subjects(RDF.type,OWL.DatatypeProperty))
@@ -115,19 +115,19 @@ def fixture(topic):
                          ('assertion','AssertionRecord'),('output','InformationContent'),
                          ('uncertainty','UncertaintyDescription'),('uncertainty-output','InformationContent'),
                          ('assessment','EvidenceAssessment'),('evidence','EvidenceItem')]:typ(name+'-'+k,cls)
-        for s,p,o in [('procedure-'+k,'statInferenceHypothesis','hypothesis'),
+        for s,p,o in [('procedure-'+k,'statisticalInferenceHypothesis','hypothesis'),
                       ('procedure-'+k,'inferenceDataset','dataset'),('procedure-'+k,'inferenceMethod','new-method'),
-                      ('result-'+k,'statResultProcedure','procedure-'+k),('result-'+k,'statResultAssertion','assertion-'+k),
-                      ('assertion-'+k,'assertsContent','hypothesis'),('result-'+k,'statResultRepresentation','output-'+k),
-                      ('result-'+k,'statResultSource','source-'+k),('uncertainty-'+k,'uncertaintyTarget','result-'+k),
-                      ('uncertainty-'+k,'statUncertaintyProcedure','procedure-'+k),
-                      ('uncertainty-'+k,'statUncertaintyRepresentation','uncertainty-output-'+k),
-                      ('uncertainty-'+k,'statUncertaintySource','source-'+k),
+                      ('result-'+k,'statisticalInferenceResultProcedure','procedure-'+k),('result-'+k,'statisticalInferenceResultAssertion','assertion-'+k),
+                      ('assertion-'+k,'assertsContent','hypothesis'),('result-'+k,'statisticalInferenceResultRepresentation','output-'+k),
+                      ('result-'+k,'statisticalInferenceResultSource','source-'+k),('uncertainty-'+k,'uncertaintyTarget','result-'+k),
+                      ('uncertainty-'+k,'uncertaintyDescriptionProcedure','procedure-'+k),
+                      ('uncertainty-'+k,'uncertaintyDescriptionRepresentation','uncertainty-output-'+k),
+                      ('uncertainty-'+k,'uncertaintyDescriptionSource','source-'+k),
                       ('assessment-'+k,'assessmentTarget','result-'+k),('assessment-'+k,'hasEvidence','evidence-'+k),
                       ('evidence-'+k,'evidenceSource','source-a')]:link(s,p,o)
     # Open, source-local result designations; no universal truth or method enumeration.
     link('assertion-a','stance','reported-support');link('assertion-b','stance','reported-challenge')
-    link('result-a','statResultApplication','run-a')
+    link('result-a','statisticalInferenceResultApplication','run-a')
     return g,n
 
 
@@ -136,19 +136,19 @@ def test_unseen_method_competing_reports_and_shared_evidence(topic):
     g,n=fixture(topic);before=set(g)
     rows=list(g.query('''PREFIX e: <https://w3id.org/effo/>
       SELECT ?result ?stance ?source ?uncertainty ?run ?evidenceSource WHERE {
-        ?result e:statResultProcedure ?procedure ; e:statResultAssertion ?assertion ; e:statResultSource ?source .
-        ?procedure e:statInferenceHypothesis ?hypothesis ; e:inferenceMethod ?method .
+        ?result e:statisticalInferenceResultProcedure ?procedure ; e:statisticalInferenceResultAssertion ?assertion ; e:statisticalInferenceResultSource ?source .
+        ?procedure e:statisticalInferenceHypothesis ?hypothesis ; e:inferenceMethod ?method .
         ?assertion e:assertsContent ?hypothesis ; e:stance ?stance .
-        ?uncertainty e:uncertaintyTarget ?result ; e:statUncertaintyProcedure ?procedure .
+        ?uncertainty e:uncertaintyTarget ?result ; e:uncertaintyDescriptionProcedure ?procedure .
         ?assessment e:assessmentTarget ?result ; e:hasEvidence/e:evidenceSource ?evidenceSource .
-        OPTIONAL { ?result e:statResultApplication ?run }
+        OPTIONAL { ?result e:statisticalInferenceResultApplication ?run }
       }''',initBindings={'hypothesis':n('hypothesis'),'method':n('new-method')}))
     assert set(map(tuple,rows))=={
         (n('result-a'),n('reported-support'),n('source-a'),n('uncertainty-a'),n('run-a'),n('source-a')),
         (n('result-b'),n('reported-challenge'),n('source-b'),n('uncertainty-b'),None,n('source-a'))}
     assert not list(g.triples((None,OWL.sameAs,None)))
     assert not list(g.subjects(RDF.type,OWL.Class))
-    assert not list(g.objects(n('unknown'),E.statResultProcedure))
+    assert not list(g.objects(n('unknown'),E.statisticalInferenceResultProcedure))
     assert set(g)==before
     # Retrieval of recorded claims is not truth verification or formal non-entailment.
 
@@ -160,11 +160,11 @@ def test_pyshacl_optional_profile(case):
     if case=='partial':
         g=Graph();g.add((n('unknown'),RDF.type,E.StatisticalInferenceResult))
         g.add((n('u'),RDF.type,E.UncertaintyDescription))
-    elif case=='wrong-hypothesis':g.set((n('procedure-a'),E.statInferenceHypothesis,n('dataset')))
-    elif case=='wrong-source':g.set((n('result-a'),E.statResultSource,Literal('publisher')))
-    elif case=='wrong-uncertainty':g.set((n('uncertainty-a'),E.statUncertaintyRepresentation,n('run-a')))
+    elif case=='wrong-hypothesis':g.set((n('procedure-a'),E.statisticalInferenceHypothesis,n('dataset')))
+    elif case=='wrong-source':g.set((n('result-a'),E.statisticalInferenceResultSource,Literal('publisher')))
+    elif case=='wrong-uncertainty':g.set((n('uncertainty-a'),E.uncertaintyDescriptionRepresentation,n('run-a')))
     elif case=='result-as-occurrence':g.add((n('result-a'),RDF.type,E.Occurrence))
-    elif case=='wrong-application':g.set((n('result-a'),E.statResultApplication,n('procedure-a')))
+    elif case=='wrong-application':g.set((n('result-a'),E.statisticalInferenceResultApplication,n('procedure-a')))
     before=set(g)
     ok,_,report=validate(g,shacl_graph=parse(SHAPES),inference='none',advanced=False)
     assert bool(ok)==(case in ('complete','partial')),str(report)

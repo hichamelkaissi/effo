@@ -140,7 +140,7 @@ def test_rr1_one_way_alignment_profile_is_not_mistaken_for_import_only(tmp_path)
     _write_ontology(tmp_path, 'ontology/profiles/effo-representation-referent-integration.ttl',
                     base + 'rr1-profile')
     g = Graph().parse(profile, format='turtle')
-    g.add((URIRef('https://w3id.org/effo/iefSubject'), RDFS.subPropertyOf,
+    g.add((URIRef('https://w3id.org/effo/externalRelationSubject'), RDFS.subPropertyOf,
            URIRef('https://w3id.org/effo/representationAbout')))
     g.serialize(profile, format='turtle')
     assert inspect(tmp_path)['ontology_documents'] == 6

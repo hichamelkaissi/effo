@@ -46,8 +46,8 @@ SELECT DISTINCT ?review ?fiscal ?position ?oversight ?choice ?alternative ?evalu
  ?position a e:FiscalPositionAssessmentSpecification ; e:fiscalPositionFiscalAccount ?fiscal ; e:fiscalPositionContext ?context .
  ?oversight a e:InstitutionalOversightSpecification ; e:oversightDecision ?choice ; e:oversightRule ?rule ; e:oversightContext ?context .
  ?choice a e:DecisionSituation ; e:decisionScope ?context .
- ?evaluation a e:WelfareEvaluationSpecification ; e:wfEvaluationAlternative ?alternative ; e:wfEvaluationModel ?model .
- ?alternative e:wfAlternativeModel ?model .
+ ?evaluation a e:WelfareEvaluationSpecification ; e:welfareEvaluationSpecificationAlternative ?alternative ; e:welfareEvaluationSpecificationModel ?model .
+ ?alternative e:socialAlternativeSpecificationModel ?model .
 }"""
 def joined(g,context):return {tuple(r) for r in g.query(QUERY,initBindings={'context':context})}
 def test_pet6_ontology_identity(schema):
@@ -115,9 +115,9 @@ def test_pet6_orphan_not_joined(fin):
  (F.oversight,E.oversightRule,F.budget_rule),
  (F.oversight,E.oversightContext,F.uk_review_2026),
  (F.budget_choice,E.decisionScope,F.uk_review_2026),
- (F.appraisal,E.wfEvaluationAlternative,F.alternative_a),
- (F.appraisal,E.wfEvaluationModel,F.appraisal_model),
- (F.alternative_a,E.wfAlternativeModel,F.appraisal_model),
+ (F.appraisal,E.welfareEvaluationSpecificationAlternative,F.alternative_a),
+ (F.appraisal,E.welfareEvaluationSpecificationModel,F.appraisal_model),
+ (F.alternative_a,E.socialAlternativeSpecificationModel,F.appraisal_model),
 ])
 def test_pet6_mutation_required_financial_join(fin,s,p,o):
  assert not joined(without(fin,(s,p,o)),F.uk_review_2026)
@@ -128,8 +128,8 @@ def test_pet6_mismatched_oversight(fin):
  assert not joined(g,F.uk_review_2026)
 
 def test_pet6_mismatched_welfare(fin):
- g=without(fin,(F.appraisal,E.wfEvaluationAlternative,F.alternative_a))
- g.add((F.appraisal,E.wfEvaluationAlternative,F.unlisted_alternative))
+ g=without(fin,(F.appraisal,E.welfareEvaluationSpecificationAlternative,F.alternative_a))
+ g.add((F.appraisal,E.welfareEvaluationSpecificationAlternative,F.unlisted_alternative))
  assert not joined(g,F.uk_review_2026)
 
 def test_pet6_mismatched_position(fin):
@@ -149,8 +149,8 @@ def test_pet6_mismatched_oversight_rule(fin):
  assert not joined(g,F.uk_review_2026)
 
 def test_pet6_mismatched_appraisal_model(fin):
- g=without(fin,(F.appraisal,E.wfEvaluationModel,F.appraisal_model))
- g.add((F.appraisal,E.wfEvaluationModel,F.other_model))
+ g=without(fin,(F.appraisal,E.welfareEvaluationSpecificationModel,F.appraisal_model))
+ g.add((F.appraisal,E.welfareEvaluationSpecificationModel,F.other_model))
  assert not joined(g,F.uk_review_2026)
 
 def test_pet6_stated_rule_not_legal_authorisation(fin):

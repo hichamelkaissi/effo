@@ -3,6 +3,7 @@
 Complete-checkout import test remains a mandatory test in the actual EFFO repo.
 It is intentionally deselected (not weakened/skipped) during ZIP-only staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef
@@ -16,14 +17,14 @@ N='https://w3id.org/effo/ontology/'
 I=URIRef(N+'domains/institutional-economics-economic-history-rights-enforcement')
 IMPORTS={URIRef(N+'domains/institutional-economics-economic-history-foundations'),URIRef(N+'core/rights-obligations')}
 CLASS_PARENTS={'InstitutionalRuleInterpretationAccount': 'InformationContent', 'InstitutionalRightsArrangementAccount': 'InformationContent', 'InstitutionalEntitlementAssessment': 'EvidenceAssessment', 'InstitutionalEnforcementArrangementAccount': 'InformationContent', 'InstitutionalComplianceAssessment': 'EvidenceAssessment', 'InstitutionalLegitimacyAssessment': 'EvidenceAssessment', 'InstitutionalRightsDisputeAccount': 'InformationContent', 'InstitutionalRuleMechanismComparison': 'InformationContent'}
-PROPERTIES={'ieh2RuleAccountConfiguration': ['InstitutionalRuleInterpretationAccount', 'InstitutionalConfigurationAccount'], 'ieh2RuleAccountRule': ['InstitutionalRuleInterpretationAccount', 'InstitutionalRule'], 'ieh2RuleAccountApplicability': ['InstitutionalRuleInterpretationAccount', 'InstitutionalApplicability'], 'ieh2RuleAccountClaim': ['InstitutionalRuleInterpretationAccount', 'Proposition'], 'ieh2RuleAccountContext': ['InstitutionalRuleInterpretationAccount', 'Context'], 'ieh2RuleAccountSource': ['InstitutionalRuleInterpretationAccount', 'SourceVersion'], 'ieh2RightsArrangementRight': ['InstitutionalRightsArrangementAccount', 'EconomicRight'], 'ieh2RightsArrangementObligation': ['InstitutionalRightsArrangementAccount', 'EconomicObligation'], 'ieh2RightsArrangementAgreement': ['InstitutionalRightsArrangementAccount', 'EconomicAgreement'], 'ieh2RightsArrangementActor': ['InstitutionalRightsArrangementAccount', 'EconomicAgent'], 'ieh2RightsArrangementRule': ['InstitutionalRightsArrangementAccount', 'InstitutionalRule'], 'ieh2RightsArrangementClaim': ['InstitutionalRightsArrangementAccount', 'Proposition'], 'ieh2RightsArrangementContext': ['InstitutionalRightsArrangementAccount', 'Context'], 'ieh2EntitlementArrangement': ['InstitutionalEntitlementAssessment', 'InstitutionalRightsArrangementAccount'], 'ieh2EntitlementRight': ['InstitutionalEntitlementAssessment', 'EconomicRight'], 'ieh2EntitlementLegalApplicability': ['InstitutionalEntitlementAssessment', 'LegalApplicabilityRecord'], 'ieh2EntitlementEvidence': ['InstitutionalEntitlementAssessment', 'EvidenceItem'], 'ieh2EntitlementClaim': ['InstitutionalEntitlementAssessment', 'Proposition'], 'ieh2EntitlementContext': ['InstitutionalEntitlementAssessment', 'Context'], 'ieh2EnforcementRuleAccount': ['InstitutionalEnforcementArrangementAccount', 'InstitutionalRuleInterpretationAccount'], 'ieh2EnforcementActor': ['InstitutionalEnforcementArrangementAccount', 'EconomicAgent'], 'ieh2EnforcementMechanism': ['InstitutionalEnforcementArrangementAccount', 'EconomicMechanismRecord'], 'ieh2EnforcementAgreement': ['InstitutionalEnforcementArrangementAccount', 'EconomicAgreement'], 'ieh2EnforcementClaim': ['InstitutionalEnforcementArrangementAccount', 'Proposition'], 'ieh2EnforcementSource': ['InstitutionalEnforcementArrangementAccount', 'SourceVersion'], 'ieh2EnforcementContext': ['InstitutionalEnforcementArrangementAccount', 'Context'], 'ieh2ComplianceRule': ['InstitutionalComplianceAssessment', 'InstitutionalRule'], 'ieh2ComplianceActor': ['InstitutionalComplianceAssessment', 'EconomicAgent'], 'ieh2ComplianceArrangement': ['InstitutionalComplianceAssessment', 'InstitutionalEnforcementArrangementAccount'], 'ieh2ComplianceEvidence': ['InstitutionalComplianceAssessment', 'EvidenceItem'], 'ieh2ComplianceClaim': ['InstitutionalComplianceAssessment', 'Proposition'], 'ieh2ComplianceContext': ['InstitutionalComplianceAssessment', 'Context'], 'ieh2LegitimacyArrangement': ['InstitutionalLegitimacyAssessment', 'InstitutionalRightsArrangementAccount'], 'ieh2LegitimacyActor': ['InstitutionalLegitimacyAssessment', 'EconomicAgent'], 'ieh2LegitimacyEvidence': ['InstitutionalLegitimacyAssessment', 'EvidenceItem'], 'ieh2LegitimacyClaim': ['InstitutionalLegitimacyAssessment', 'Proposition'], 'ieh2LegitimacyContext': ['InstitutionalLegitimacyAssessment', 'Context'], 'ieh2DisputeRight': ['InstitutionalRightsDisputeAccount', 'EconomicRight'], 'ieh2DisputeInterpretation': ['InstitutionalRightsDisputeAccount', 'InstitutionalRuleInterpretationAccount'], 'ieh2DisputeClaim': ['InstitutionalRightsDisputeAccount', 'Proposition'], 'ieh2DisputeSource': ['InstitutionalRightsDisputeAccount', 'SourceVersion'], 'ieh2DisputeContext': ['InstitutionalRightsDisputeAccount', 'Context'], 'ieh2ComparisonAccount': ['InstitutionalRuleMechanismComparison', 'InstitutionalRightsArrangementAccount'], 'ieh2ComparisonMechanism': ['InstitutionalRuleMechanismComparison', 'InstitutionalEnforcementArrangementAccount'], 'ieh2ComparisonClaim': ['InstitutionalRuleMechanismComparison', 'Proposition'], 'ieh2ComparisonEvidence': ['InstitutionalRuleMechanismComparison', 'EvidenceItem'], 'ieh2ComparisonContext': ['InstitutionalRuleMechanismComparison', 'Context']}
+PROPERTIES={'institutionalRuleInterpretationAccountAccountConfiguration': ['InstitutionalRuleInterpretationAccount', 'InstitutionalConfigurationAccount'], 'institutionalRuleInterpretationAccountAccountRule': ['InstitutionalRuleInterpretationAccount', 'InstitutionalRule'], 'institutionalRuleInterpretationAccountAccountApplicability': ['InstitutionalRuleInterpretationAccount', 'InstitutionalApplicability'], 'institutionalRuleInterpretationAccountAccountClaim': ['InstitutionalRuleInterpretationAccount', 'Proposition'], 'institutionalRuleInterpretationAccountAccountContext': ['InstitutionalRuleInterpretationAccount', 'Context'], 'institutionalRuleInterpretationAccountAccountSource': ['InstitutionalRuleInterpretationAccount', 'SourceVersion'], 'institutionalRightsArrangementAccountRight': ['InstitutionalRightsArrangementAccount', 'EconomicRight'], 'institutionalRightsArrangementAccountObligation': ['InstitutionalRightsArrangementAccount', 'EconomicObligation'], 'institutionalRightsArrangementAccountAgreement': ['InstitutionalRightsArrangementAccount', 'EconomicAgreement'], 'institutionalRightsArrangementAccountActor': ['InstitutionalRightsArrangementAccount', 'EconomicAgent'], 'institutionalRightsArrangementAccountRule': ['InstitutionalRightsArrangementAccount', 'InstitutionalRule'], 'institutionalRightsArrangementAccountClaim': ['InstitutionalRightsArrangementAccount', 'Proposition'], 'institutionalRightsArrangementAccountContext': ['InstitutionalRightsArrangementAccount', 'Context'], 'institutionalEntitlementAssessmentArrangement': ['InstitutionalEntitlementAssessment', 'InstitutionalRightsArrangementAccount'], 'institutionalEntitlementAssessmentRight': ['InstitutionalEntitlementAssessment', 'EconomicRight'], 'institutionalEntitlementAssessmentLegalApplicability': ['InstitutionalEntitlementAssessment', 'LegalApplicabilityRecord'], 'institutionalEntitlementAssessmentEvidence': ['InstitutionalEntitlementAssessment', 'EvidenceItem'], 'institutionalEntitlementAssessmentClaim': ['InstitutionalEntitlementAssessment', 'Proposition'], 'institutionalEntitlementAssessmentContext': ['InstitutionalEntitlementAssessment', 'Context'], 'institutionalEnforcementArrangementAccountRuleAccount': ['InstitutionalEnforcementArrangementAccount', 'InstitutionalRuleInterpretationAccount'], 'institutionalEnforcementArrangementAccountActor': ['InstitutionalEnforcementArrangementAccount', 'EconomicAgent'], 'institutionalEnforcementArrangementAccountMechanism': ['InstitutionalEnforcementArrangementAccount', 'EconomicMechanismRecord'], 'institutionalEnforcementArrangementAccountAgreement': ['InstitutionalEnforcementArrangementAccount', 'EconomicAgreement'], 'institutionalEnforcementArrangementAccountClaim': ['InstitutionalEnforcementArrangementAccount', 'Proposition'], 'institutionalEnforcementArrangementAccountSource': ['InstitutionalEnforcementArrangementAccount', 'SourceVersion'], 'institutionalEnforcementArrangementAccountContext': ['InstitutionalEnforcementArrangementAccount', 'Context'], 'institutionalComplianceAssessmentRule': ['InstitutionalComplianceAssessment', 'InstitutionalRule'], 'institutionalComplianceAssessmentActor': ['InstitutionalComplianceAssessment', 'EconomicAgent'], 'institutionalComplianceAssessmentArrangement': ['InstitutionalComplianceAssessment', 'InstitutionalEnforcementArrangementAccount'], 'institutionalComplianceAssessmentEvidence': ['InstitutionalComplianceAssessment', 'EvidenceItem'], 'institutionalComplianceAssessmentClaim': ['InstitutionalComplianceAssessment', 'Proposition'], 'institutionalComplianceAssessmentContext': ['InstitutionalComplianceAssessment', 'Context'], 'institutionalLegitimacyAssessmentArrangement': ['InstitutionalLegitimacyAssessment', 'InstitutionalRightsArrangementAccount'], 'institutionalLegitimacyAssessmentActor': ['InstitutionalLegitimacyAssessment', 'EconomicAgent'], 'institutionalLegitimacyAssessmentEvidence': ['InstitutionalLegitimacyAssessment', 'EvidenceItem'], 'institutionalLegitimacyAssessmentClaim': ['InstitutionalLegitimacyAssessment', 'Proposition'], 'institutionalLegitimacyAssessmentContext': ['InstitutionalLegitimacyAssessment', 'Context'], 'institutionalRightsDisputeAccountRight': ['InstitutionalRightsDisputeAccount', 'EconomicRight'], 'institutionalRightsDisputeAccountInterpretation': ['InstitutionalRightsDisputeAccount', 'InstitutionalRuleInterpretationAccount'], 'institutionalRightsDisputeAccountClaim': ['InstitutionalRightsDisputeAccount', 'Proposition'], 'institutionalRightsDisputeAccountSource': ['InstitutionalRightsDisputeAccount', 'SourceVersion'], 'institutionalRightsDisputeAccountContext': ['InstitutionalRightsDisputeAccount', 'Context'], 'institutionalRuleMechanismComparisonAccount': ['InstitutionalRuleMechanismComparison', 'InstitutionalRightsArrangementAccount'], 'institutionalRuleMechanismComparisonMechanism': ['InstitutionalRuleMechanismComparison', 'InstitutionalEnforcementArrangementAccount'], 'institutionalRuleMechanismComparisonClaim': ['InstitutionalRuleMechanismComparison', 'Proposition'], 'institutionalRuleMechanismComparisonEvidence': ['InstitutionalRuleMechanismComparison', 'EvidenceItem'], 'institutionalRuleMechanismComparisonContext': ['InstitutionalRuleMechanismComparison', 'Context']}
 
 @pytest.fixture(scope='module')
 def schema(): return Graph().parse(FILE, format='turtle')
 
 def test_identity_version_and_exact_imports(schema):
     assert set(schema.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I, OWL.versionIRI, URIRef(str(I)+'/0.1.0-alpha.1')) in schema
+    assert (I, OWL.versionIRI, migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in schema
     assert set(schema.objects(I,OWL.imports))==IMPORTS
     assert len(set(schema.objects(I,OWL.imports)))==2
 
@@ -109,7 +110,7 @@ def test_positive_domain_range_and_parent_reasoning(schema):
     a,b=URIRef('urn:ieh2:synthetic:record'),URIRef('urn:ieh2:synthetic:target')
     g=Graph()
     for t in schema:g.add(t)
-    g.add((a,E.ieh2ComplianceEvidence,b))
+    g.add((a,E.institutionalComplianceAssessmentEvidence,b))
     inferred=_closure(g)
     assert (a,RDF.type,E.InstitutionalComplianceAssessment) in inferred
     assert (b,RDF.type,E.EvidenceItem) in inferred
@@ -130,14 +131,14 @@ def test_unseen_mechanisms_and_contested_claims(schema,kind):
                       (ex.compliance,E.InstitutionalComplianceAssessment),
                       (ex.legitimacy,E.InstitutionalLegitimacyAssessment)]:
         g.add((subj,RDF.type,cls))
-    g.add((ex.rights,E.ieh2RightsArrangementRight,ex.possibleRight))
-    g.add((ex.rights,E.ieh2RightsArrangementClaim,ex.claimOne))
-    g.add((ex.dispute,E.ieh2DisputeInterpretation,ex.interpretationA))
-    g.add((ex.dispute,E.ieh2DisputeInterpretation,ex.interpretationB))
-    g.add((ex.privateOrder,E.ieh2EnforcementMechanism,ex.possibleMechanism))
-    g.add((ex.compliance,E.ieh2ComplianceClaim,ex.claimTwo))
-    g.add((ex.legitimacy,E.ieh2LegitimacyClaim,ex.claimThree))
-    assert len(set(g.objects(ex.dispute,E.ieh2DisputeInterpretation)))==2
+    g.add((ex.rights,E.institutionalRightsArrangementAccountRight,ex.possibleRight))
+    g.add((ex.rights,E.institutionalRightsArrangementAccountClaim,ex.claimOne))
+    g.add((ex.dispute,E.institutionalRightsDisputeAccountInterpretation,ex.interpretationA))
+    g.add((ex.dispute,E.institutionalRightsDisputeAccountInterpretation,ex.interpretationB))
+    g.add((ex.privateOrder,E.institutionalEnforcementArrangementAccountMechanism,ex.possibleMechanism))
+    g.add((ex.compliance,E.institutionalComplianceAssessmentClaim,ex.claimTwo))
+    g.add((ex.legitimacy,E.institutionalLegitimacyAssessmentClaim,ex.claimThree))
+    assert len(set(g.objects(ex.dispute,E.institutionalRightsDisputeAccountInterpretation)))==2
     inferred=_closure(g+schema)
     assert (ex.rights,RDF.type,E.InstitutionalRightsArrangementAccount) in inferred
     assert (ex.compliance,RDF.type,E.EvidenceAssessment) in inferred
@@ -152,9 +153,9 @@ def test_legal_effectiveness_distinctions(schema):
     ex=Namespace('urn:effo:ieh2:priority:')
     g=Graph()
     for t in schema:g.add(t)
-    for p,o in ((E.ieh2RightsArrangementRight,ex.security),
-                (E.ieh2RightsArrangementAgreement,ex.agreement),
-                (E.ieh2RightsArrangementClaim,ex.claim)):
+    for p,o in ((E.institutionalRightsArrangementAccountRight,ex.security),
+                (E.institutionalRightsArrangementAccountAgreement,ex.agreement),
+                (E.institutionalRightsArrangementAccountClaim,ex.claim)):
         g.add((ex.arrangement,p,o))
     inferred=_closure(g)
     assert (ex.security,RDF.type,E.EconomicRight) in inferred

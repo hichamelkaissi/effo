@@ -10,8 +10,8 @@ a:AdoptedRevisionImpactShape a sh:NodeShape ;
   sh:class e:EconomicModelChangeImpact ;
   sh:property [ sh:path a:revision ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicModelRevision ] ;
   sh:property [ sh:path a:context ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
-  sh:property [ sh:path e:emrImpactClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
-  sh:property [ sh:path e:emrImpactStatus ; sh:maxCount 1 ; sh:hasValue "supported"^^xsd:string ] ;
+  sh:property [ sh:path e:economicModelChangeImpactClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+  sh:property [ sh:path e:economicModelChangeImpactStatus ; sh:maxCount 1 ; sh:hasValue "supported"^^xsd:string ] ;
   sh:sparql [
     sh:message "Adoption requires a sourced warrant for this claim in the inquiry about the revised child model." ;
     sh:select """PREFIX a: <urn:effo:model-revision-adoption:>
@@ -19,8 +19,8 @@ PREFIX e: <https://w3id.org/effo/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT $this WHERE {
   FILTER NOT EXISTS {
-    $this a:revision ?revision ; a:context ?ctx ; e:emrImpactClaim ?claim ; a:warrant ?w .
-    ?revision e:emrChangeImpact $this ; e:emrChildModel ?model .
+    $this a:revision ?revision ; a:context ?ctx ; e:economicModelChangeImpactClaim ?claim ; a:warrant ?w .
+    ?revision e:economicModelRevisionChangeImpact $this ; e:economicModelRevisionChildModel ?model .
     ?ctx e:evaluationModel ?model .
     ?w a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim ;
        e:guardianWarrantContext ?ctx ; e:guardianWarrantDisposition "supported"^^xsd:string ;

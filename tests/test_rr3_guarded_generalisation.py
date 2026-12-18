@@ -44,7 +44,7 @@ def test_single_optional_rr3_extension_and_exact_import():
     assert set(g.subjects(RDF.type,OWL.Class))=={E.ScopedGeneralisationAssessment}
     assert (E.ScopedGeneralisationAssessment,RDFS.subClassOf,E.InformationContent) in g
     assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==13
-    assert set(g.subjects(RDF.type,OWL.DatatypeProperty))=={E.rr3DiagnosticStatus}
+    assert set(g.subjects(RDF.type,OWL.DatatypeProperty))=={E.scopedGeneralisationAssessmentDiagnosticStatus}
     assert len(set(g.subjects(RDF.type,OWL.NamedIndividual)))==0
 
 
@@ -61,13 +61,13 @@ def test_class_properties_documented_with_conservative_ranges():
     for kind in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty):
         for term in g.subjects(RDF.type,kind):
             assert g.value(term,RDFS.label) and g.value(term,RDFS.comment)
-    assert (E.rr3TargetInterpretation,RDFS.range,E.ScopedReferentInterpretationRecord) in g
-    assert (E.rr3CandidateConclusion,RDFS.range,E.Proposition) in g
+    assert (E.scopedGeneralisationAssessmentTargetInterpretation,RDFS.range,E.ScopedReferentInterpretationRecord) in g
+    assert (E.scopedGeneralisationAssessmentCandidateConclusion,RDFS.range,E.Proposition) in g
 
 
 def test_rr3_aboutness_subproperty_does_not_validate_claims():
     schema=Graph().parse(ROOT/MODULE,format='turtle')
-    data=Graph();data.add((R.financeToBiology,E.rr3CandidateConclusion,R.targetClaimBio))
+    data=Graph();data.add((R.financeToBiology,E.scopedGeneralisationAssessmentCandidateConclusion,R.targetClaimBio))
     c=closure(schema,data)
     assert (R.financeToBiology,E.representationProposition,R.targetClaimBio) in c
     assert (R.financeToBiology,RDF.type,E.ScopedGeneralisationAssessment) in c
@@ -149,7 +149,7 @@ def test_missing_warrant_evidence_downgrades_and_audits():
 
 
 def test_missing_assumption_in_warrant_downgrades():
-    d,g=inputs();g.add((R.financeToBiology,E.rr3ProposedPremise,R.newAssumption))
+    d,g=inputs();g.add((R.financeToBiology,E.scopedGeneralisationAssessmentProposedPremise,R.newAssumption))
     x=case('financeToBiology',evaluate(d,g))
     assert x['status']=='structural_candidate'
     assert any('assumptions' in q for q in x['review_reasons'])
@@ -170,21 +170,21 @@ def test_mismatched_warrant_conclusion_downgrades():
 
 
 def test_multiple_warrant_selections_do_not_choose_one():
-    d,g=inputs();g.add((R.financeToBiology,E.rr3ReviewWarrant,R.warrantFinance))
+    d,g=inputs();g.add((R.financeToBiology,E.scopedGeneralisationAssessmentReviewWarrant,R.warrantFinance))
     x=case('financeToBiology',evaluate(d,g))
     assert x['status']=='review_required'
     assert 'ambiguous warrant selection' in x['review_reasons']
 
 
 def test_missing_required_field_does_not_assume_falsehood():
-    d,g=inputs();g.remove((R.financeToBiology,E.rr3TargetContext,X.bioContext))
+    d,g=inputs();g.remove((R.financeToBiology,E.scopedGeneralisationAssessmentTargetContext,X.bioContext))
     x=case('financeToBiology',evaluate(d,g))
     assert x['status']=='review_required'
     assert 'target_context missing, ambiguous or non-IRI' in x['review_reasons']
 
 
 def test_unknown_interpretation_iri_cannot_be_transferred():
-    d,g=inputs();g.set((R.financeToBiology,E.rr3TargetInterpretation,R.unknownInterpretation))
+    d,g=inputs();g.set((R.financeToBiology,E.scopedGeneralisationAssessmentTargetInterpretation,R.unknownInterpretation))
     x=case('financeToBiology',evaluate(d,g))
     assert x['status']=='review_required'
     assert any('not uniquely identified' in q for q in x['review_reasons'])
@@ -201,7 +201,7 @@ def test_duplicate_interpretation_identifier_across_graphs_is_ambiguous():
 
 def test_premise_withdrawal_recomputes_not_owl_negation():
     d,g=inputs()
-    d.graph(GF.biology).remove((X.bioLink,E.ief5LinkTo,X.proteinB))
+    d.graph(GF.biology).remove((X.bioLink,E.scopedNetworkLinkDescriptionTo,X.proteinB))
     x=case('financeToBiology',evaluate(d,g))
     assert x['status']=='review_required'
     assert any('structural match' in q or 'incomplete' in q for q in x['review_reasons'])
@@ -209,7 +209,7 @@ def test_premise_withdrawal_recomputes_not_owl_negation():
 
 def test_generic_g5_no_ief5_predicate_dependency():
     d,g,pattern=generic()
-    assert not any(p in (E.ief5LinkFrom,E.ief5LinkTo) for _,_,p in pattern.triples((None,Namespace('urn:effo:g5:').predicate,None)))
+    assert not any(p in (E.scopedNetworkLinkDescriptionFrom,E.scopedNetworkLinkDescriptionTo) for _,_,p in pattern.triples((None,Namespace('urn:effo:g5:').predicate,None)))
     r=evaluate(d,g,pattern_graph=pattern)
     assert r['status']=='passed'
     assert r['g5_pattern_mode']=='independently_authored_G5'
@@ -235,7 +235,7 @@ def test_generic_g5_wrong_context_blocks_review():
 
 def test_generic_g5_wrong_nominated_rule_application_blocks():
     d,g,pattern=generic()
-    g.set((G.genericReview,E.rr3SourceG5Application,G.bioUse))
+    g.set((G.genericReview,E.scopedGeneralisationAssessmentSourceG5Application,G.bioUse))
     x=evaluate(d,g,pattern_graph=pattern)['assessments'][0]
     assert x['status']=='review_required'
 
@@ -252,7 +252,7 @@ def test_qualified_export_contains_only_assessment_records():
     assert not list(graph.triples((None,E.relationParticipantFrom,None)))
     assert not list(graph.triples((None,RDF.type,E.PaymentActivity)))
     assert not list(graph.triples((None,RDF.type,E.ScientificResult)))
-    assert (R.financeToBiology,E.rr3DiagnosticStatus,Literal('guarded_candidate')) in graph
+    assert (R.financeToBiology,E.scopedGeneralisationAssessmentDiagnosticStatus,Literal('guarded_candidate')) in graph
 
 
 def test_optional_shacl_is_advisory_even_nested():
@@ -295,6 +295,6 @@ def test_qualified_json_export_never_contains_asserted_mechanism():
     r=report()
     data=qualified_view(r)
     for graph in data.graphs():
-        assert not list(graph.triples((None,E.ief5LinkFrom,None)))
+        assert not list(graph.triples((None,E.scopedNetworkLinkDescriptionFrom,None)))
         assert not list(graph.triples((None,E.applicationPremise,None)))
         assert not list(graph.triples((None,E.guardianWarrantDisposition,None)))

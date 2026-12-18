@@ -3,6 +3,7 @@
 The local reference evaluator exercises the specified 2-hop documentation chains;
 it is *not* an OWL 2 DL or HermiT reasoner and cannot certify complete consistency.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from collections import defaultdict
 import json
@@ -53,7 +54,7 @@ def info_chain_entailments(schema,data):
 
 def test_metadata_imports_and_distinct_ontology_name(g):
     assert set(g.subjects(RDF.type,OWL.Ontology))=={ONT}
-    assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in g
+    assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
     names=set(map(str,g.objects(ONT,OWL.imports)))
     assert names=={
       'https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging',
@@ -116,9 +117,9 @@ def test_property_chains_only_index_source_proposition_and_defeater(g):
     for superp,_,head in g.triples((None,OWL.propertyChainAxiom,None)):
         observed[str(superp).split('/')[-1]]=[str(x).split('/')[-1] for x in Collection(g,head)]
     assert observed=={
-      'afi10CaseIndexedProposition':['afi10CaseCandidateStatement','afi10StatementProposition'],
-      'afi10CaseIndexedSource':['afi10CaseCandidateStatement','afi10StatementSource'],
-      'afi10CaseIndexedDefeater':['afi10CaseAssessment','afi10QualificationDefeater'],
+      'actuarialReasoningDossierCaseIndexedProposition':['actuarialReasoningDossierCaseCandidateStatement','actuarialCandidateKGStatementProposition'],
+      'actuarialReasoningDossierCaseIndexedSource':['actuarialReasoningDossierCaseCandidateStatement','actuarialCandidateKGStatementSource'],
+      'actuarialReasoningDossierCaseIndexedDefeater':['actuarialReasoningDossierCaseAssessment','actuarialKGQualificationAssessmentDefeater'],
     }
     forbidden={OWL.sameAs,OWL.equivalentClass,OWL.hasKey,OWL.oneOf,OWL.allValuesFrom,OWL.someValuesFrom}
     assert not [(s,p,o) for s,p,o in g if p in forbidden]
@@ -126,9 +127,9 @@ def test_property_chains_only_index_source_proposition_and_defeater(g):
 
 def test_information_only_forward_chain_inference(g,data):
     entailed=info_chain_entailments(g,data)
-    assert (EX.caseA,E.afi10CaseIndexedProposition,EX.projectedLiquidityShortfall) in entailed
-    assert (EX.caseA,E.afi10CaseIndexedSource,EX.source2026v1) in entailed
-    assert (EX.caseA,E.afi10CaseIndexedDefeater,EX.reviewDefeater) in entailed
+    assert (EX.caseA,E.actuarialReasoningDossierCaseIndexedProposition,EX.projectedLiquidityShortfall) in entailed
+    assert (EX.caseA,E.actuarialReasoningDossierCaseIndexedSource,EX.source2026v1) in entailed
+    assert (EX.caseA,E.actuarialReasoningDossierCaseIndexedDefeater,EX.reviewDefeater) in entailed
     assert len(entailed)==3
     # Neither case indices nor observation/source citations entail real economic events.
     forbidden={E.PaymentActivity,E.FinancialLossEvent,E.ConfirmedRegulatoryCompliance}
@@ -144,17 +145,17 @@ def test_unseen_multidomain_case_remains_a_candidate(data):
       (E.ActuarialMechanismHypothesisAccount,EX.unfamiliarMechanism),
     ]:
         assert (obj,RDF.type,cls) in data
-    assert (EX.unfamiliarMechanism,E.afi10MechanismModel,EX.hybridValuationModel) in data
-    assert (EX.candidateKG,E.afi10StatementProposition,EX.projectedLiquidityShortfall) in data
+    assert (EX.unfamiliarMechanism,E.actuarialMechanismHypothesisAccountModel,EX.hybridValuationModel) in data
+    assert (EX.candidateKG,E.actuarialCandidateKGStatementProposition,EX.projectedLiquidityShortfall) in data
     assert not list(data.triples((EX.projectedLiquidityShortfall,RDF.type,E.FinancialLossEvent)))
 
 
 def test_rival_interpretations_and_contested_transfer(data):
-    assert (EX.altInterpretation,E.afi10InterpretationContext,EX['2026PilotContext']) in data
-    assert (EX.claimedBenefit,E.afi10InterpretationContext,EX.counterfactualContext) in data
-    assert (EX.transfer,E.afi10GeneralisationWarrant,EX.transferWarrant) in data
-    assert (EX.transfer,E.afi10GeneralisationChallenge,EX.challenger) in data
-    assert (EX.review,E.afi10QualificationDefeater,EX.reviewDefeater) in data
+    assert (EX.altInterpretation,E.actuarialClaimInterpretationAccountContext,EX['2026PilotContext']) in data
+    assert (EX.claimedBenefit,E.actuarialClaimInterpretationAccountContext,EX.counterfactualContext) in data
+    assert (EX.transfer,E.actuarialGeneralisationArgumentWarrant,EX.transferWarrant) in data
+    assert (EX.transfer,E.actuarialGeneralisationArgumentChallenge,EX.challenger) in data
+    assert (EX.review,E.actuarialKGQualificationAssessmentDefeater,EX.reviewDefeater) in data
     assert (EX.transfer,RDF.type,E.ActuarialGeneralisationArgument) in data
     assert not list(data.triples((EX.transfer,OWL.sameAs,None)))
 
@@ -171,9 +172,9 @@ def test_sparql_retrieves_source_qualified_claim(g,data):
     rows=list(data.query('''PREFIX e: <https://w3id.org/effo/>
       SELECT ?claim ?source ?context WHERE {
       ?candidate a e:ActuarialCandidateKGStatement ;
-                 e:afi10StatementProposition ?claim ;
-                 e:afi10StatementSource ?source ;
-                 e:afi10StatementContext ?context .
+                 e:actuarialCandidateKGStatementProposition ?claim ;
+                 e:actuarialCandidateKGStatementSource ?source ;
+                 e:actuarialCandidateKGStatementContext ?context .
       }'''))
     assert rows==[(EX.projectedLiquidityShortfall,EX.source2026v1,EX.counterfactualContext)]
 

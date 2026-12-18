@@ -113,7 +113,7 @@ def test_cq63_no_unreviewed_external_import():
 
 def test_cq69_version_byte_identity():
     from scripts.release_inventory import ontology_inventory, require_same_version_bytes
-    previous=json.loads((ROOT/'docs/validation/ontology-inventory-alpha9.json').read_text()); current=foundation_inventory(ROOT)
+    previous=json.loads((ROOT/'docs/validation/ontology-inventory-alpha9.json').read_text()); current=foundation_inventory(ROOT, historical=True)
     assert set(previous)==set(current)  # Alpha 9 baseline only
     require_same_version_bytes(previous,current)
     require_same_version_bytes(json.loads((ROOT/'docs/validation/ontology-inventory-alpha10.json').read_text()),current)

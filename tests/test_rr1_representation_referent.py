@@ -49,10 +49,10 @@ def test_no_truth_or_identity_promoting_global_axioms():
 
 def test_no_descriptive_edges_mapped_to_actual_relation_properties():
     _,profile=schema()
-    for p in (E.ief5LinkFrom,E.ief5LinkTo,E.iefDependencyUpstream,E.iefDependencyDownstream):
+    for p in (E.scopedNetworkLinkDescriptionFrom,E.scopedNetworkLinkDescriptionTo,E.productionDependencyDescriptionUpstream,E.productionDependencyDescriptionDownstream):
         assert (p,RDFS.subPropertyOf,E.relationParticipantFrom) not in profile
         assert (p,RDFS.subPropertyOf,E.relationParticipantTo) not in profile
-    assert (E.iefSubject,RDFS.subPropertyOf,E.representationAbout) in profile
+    assert (E.externalRelationSubject,RDFS.subPropertyOf,E.representationAbout) in profile
     assert (E.representsActualAgent,RDFS.subPropertyOf,E.representationDenotes) in profile
 
 
@@ -107,7 +107,7 @@ def test_identified_relation_does_not_imply_transfer_or_causation():
 def test_remove_evidence_source_removes_attribution_only():
     b,p=schema()
     sources=Graph().parse(ROOT/DESCRIPTIONS,format='turtle')
-    sources.remove((H.paymentNarrative,E.iefSource,H.sourceVersionA))
+    sources.remove((H.paymentNarrative,E.externalRelationSource,H.sourceVersionA))
     result=closure(b+p,sources)
     assert (H.paymentNarrative,E.representationSource,H.sourceVersionA) not in result
     assert (H.paymentNarrative,E.representationAbout,H.institutionA) in result

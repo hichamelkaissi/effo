@@ -1,6 +1,7 @@
 """IEH7: historical transformation, measurement comparability and unseen-mechanism competencies.
 The complete-repository import/OWL declaration gate runs in CI, not isolated ZIP staging.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -19,61 +20,61 @@ CLASSES={'HistoricalDistributionalChangeAssessment': 'EvidenceAssessment',
  'HistoricalTechnologyTransitionAccount': 'InformationContent',
  'HistoricalTradeIntegrationAssessment': 'EvidenceAssessment',
  'LongRunEconomicTrajectoryComparison': 'InstitutionalTrajectoryComparison'}
-PROPERTIES={'ieh7DistributionClaim': ('HistoricalDistributionalChangeAssessment', 'Proposition'),
- 'ieh7DistributionContext': ('HistoricalDistributionalChangeAssessment', 'Context'),
- 'ieh7DistributionEvidence': ('HistoricalDistributionalChangeAssessment', 'EvidenceItem'),
- 'ieh7DistributionMeasure': ('HistoricalDistributionalChangeAssessment', 'StatisticalMeasure'),
- 'ieh7DistributionMethod': ('HistoricalDistributionalChangeAssessment', 'AssessmentMethod'),
- 'ieh7DistributionSource': ('HistoricalDistributionalChangeAssessment', 'SourceVersion'),
- 'ieh7FinancialClaim': ('HistoricalMonetaryFinancialEvolutionAccount', 'Proposition'),
- 'ieh7FinancialInstitution': ('HistoricalMonetaryFinancialEvolutionAccount', 'InstitutionalConfigurationAccount'),
- 'ieh7FinancialMechanism': ('HistoricalMonetaryFinancialEvolutionAccount', 'EconomicMechanismRecord'),
- 'ieh7FinancialSequence': ('HistoricalMonetaryFinancialEvolutionAccount', 'InstitutionalHistoricalSequenceAccount'),
- 'ieh7FinancialSource': ('HistoricalMonetaryFinancialEvolutionAccount', 'SourceVersion'),
- 'ieh7IndustryChange': ('HistoricalIndustrialisationAssessment', 'IndustryEvolutionSpecification'),
- 'ieh7IndustryClaim': ('HistoricalIndustrialisationAssessment', 'Proposition'),
- 'ieh7IndustryContext': ('HistoricalIndustrialisationAssessment', 'Context'),
- 'ieh7IndustryEvidence': ('HistoricalIndustrialisationAssessment', 'EvidenceItem'),
- 'ieh7IndustryMeasure': ('HistoricalIndustrialisationAssessment', 'StatisticalMeasure'),
- 'ieh7IndustryMethod': ('HistoricalIndustrialisationAssessment', 'AssessmentMethod'),
- 'ieh7MeasurementClaim': ('HistoricalEconomicMeasurementComparison', 'Proposition'),
- 'ieh7MeasurementEarlier': ('HistoricalEconomicMeasurementComparison', 'StatisticalMeasure'),
- 'ieh7MeasurementFramework': ('HistoricalEconomicMeasurementComparison', 'NationalAccountingFramework'),
- 'ieh7MeasurementLater': ('HistoricalEconomicMeasurementComparison', 'StatisticalMeasure'),
- 'ieh7MeasurementMethod': ('HistoricalEconomicMeasurementComparison', 'StatisticalCompilationMethod'),
- 'ieh7MeasurementSource': ('HistoricalEconomicMeasurementComparison', 'SourceVersion'),
- 'ieh7MonetaryArrangement': ('HistoricalMonetaryFinancialEvolutionAccount', 'MonetaryArrangementSpecification'),
- 'ieh7StructuralClaim': ('HistoricalStructuralTransformationAccount', 'Proposition'),
- 'ieh7StructuralEpisode': ('HistoricalStructuralTransformationAccount', 'HistoricalEconomicEpisodeAccount'),
- 'ieh7StructuralLabour': ('HistoricalStructuralTransformationAccount', 'LabourStructuralTransformationDescription'),
- 'ieh7StructuralProduction': ('HistoricalStructuralTransformationAccount', 'ProductionStructureDescription'),
- 'ieh7StructuralSource': ('HistoricalStructuralTransformationAccount', 'SourceVersion'),
- 'ieh7StructuralTransition': ('HistoricalStructuralTransformationAccount', 'DevelopmentStructuralTransformation'),
- 'ieh7TechnologyClaim': ('HistoricalTechnologyTransitionAccount', 'Proposition'),
- 'ieh7TechnologyContext': ('HistoricalTechnologyTransitionAccount', 'Context'),
- 'ieh7TechnologyIndustry': ('HistoricalTechnologyTransitionAccount', 'IndustryEvolutionSpecification'),
- 'ieh7TechnologyInstitution': ('HistoricalTechnologyTransitionAccount', 'InstitutionalConfigurationAccount'),
- 'ieh7TechnologyMechanism': ('HistoricalTechnologyTransitionAccount', 'EconomicMechanismRecord'),
- 'ieh7TechnologySource': ('HistoricalTechnologyTransitionAccount', 'SourceVersion'),
- 'ieh7TradeClaim': ('HistoricalTradeIntegrationAssessment', 'Proposition'),
- 'ieh7TradeComparison': ('HistoricalTradeIntegrationAssessment', 'TradeProductionComparison'),
- 'ieh7TradeContext': ('HistoricalTradeIntegrationAssessment', 'Context'),
- 'ieh7TradeEvidence': ('HistoricalTradeIntegrationAssessment', 'EvidenceItem'),
- 'ieh7TradeMechanism': ('HistoricalTradeIntegrationAssessment', 'EconomicMechanismRecord'),
- 'ieh7TradeProduction': ('HistoricalTradeIntegrationAssessment', 'ProductionStructureDescription'),
- 'ieh7TrajectoryClaim': ('LongRunEconomicTrajectoryComparison', 'Proposition'),
- 'ieh7TrajectoryEarlier': ('LongRunEconomicTrajectoryComparison', 'HistoricalEconomicEpisodeAccount'),
- 'ieh7TrajectoryEvidence': ('LongRunEconomicTrajectoryComparison', 'EvidenceItem'),
- 'ieh7TrajectoryLater': ('LongRunEconomicTrajectoryComparison', 'HistoricalEconomicEpisodeAccount'),
- 'ieh7TrajectoryMechanism': ('LongRunEconomicTrajectoryComparison', 'EconomicMechanismRecord'),
- 'ieh7TrajectoryStructural': ('LongRunEconomicTrajectoryComparison', 'HistoricalStructuralTransformationAccount')}
+PROPERTIES={'historicalDistributionalChangeAssessmentDistributionClaim': ('HistoricalDistributionalChangeAssessment', 'Proposition'),
+ 'historicalDistributionalChangeAssessmentDistributionContext': ('HistoricalDistributionalChangeAssessment', 'Context'),
+ 'historicalDistributionalChangeAssessmentDistributionEvidence': ('HistoricalDistributionalChangeAssessment', 'EvidenceItem'),
+ 'historicalDistributionalChangeAssessmentDistributionMeasure': ('HistoricalDistributionalChangeAssessment', 'StatisticalMeasure'),
+ 'historicalDistributionalChangeAssessmentDistributionMethod': ('HistoricalDistributionalChangeAssessment', 'AssessmentMethod'),
+ 'historicalDistributionalChangeAssessmentDistributionSource': ('HistoricalDistributionalChangeAssessment', 'SourceVersion'),
+ 'historicalMonetaryFinancialEvolutionAccountClaim': ('HistoricalMonetaryFinancialEvolutionAccount', 'Proposition'),
+ 'historicalMonetaryFinancialEvolutionAccountInstitution': ('HistoricalMonetaryFinancialEvolutionAccount', 'InstitutionalConfigurationAccount'),
+ 'historicalMonetaryFinancialEvolutionAccountMechanism': ('HistoricalMonetaryFinancialEvolutionAccount', 'EconomicMechanismRecord'),
+ 'historicalMonetaryFinancialEvolutionAccountSequence': ('HistoricalMonetaryFinancialEvolutionAccount', 'InstitutionalHistoricalSequenceAccount'),
+ 'historicalMonetaryFinancialEvolutionAccountSource': ('HistoricalMonetaryFinancialEvolutionAccount', 'SourceVersion'),
+ 'historicalIndustrialisationAssessmentIndustryChange': ('HistoricalIndustrialisationAssessment', 'IndustryEvolutionSpecification'),
+ 'historicalIndustrialisationAssessmentIndustryClaim': ('HistoricalIndustrialisationAssessment', 'Proposition'),
+ 'historicalIndustrialisationAssessmentIndustryContext': ('HistoricalIndustrialisationAssessment', 'Context'),
+ 'historicalIndustrialisationAssessmentIndustryEvidence': ('HistoricalIndustrialisationAssessment', 'EvidenceItem'),
+ 'historicalIndustrialisationAssessmentIndustryMeasure': ('HistoricalIndustrialisationAssessment', 'StatisticalMeasure'),
+ 'historicalIndustrialisationAssessmentIndustryMethod': ('HistoricalIndustrialisationAssessment', 'AssessmentMethod'),
+ 'historicalEconomicMeasurementComparisonClaim': ('HistoricalEconomicMeasurementComparison', 'Proposition'),
+ 'historicalEconomicMeasurementComparisonEarlier': ('HistoricalEconomicMeasurementComparison', 'StatisticalMeasure'),
+ 'historicalEconomicMeasurementComparisonFramework': ('HistoricalEconomicMeasurementComparison', 'NationalAccountingFramework'),
+ 'historicalEconomicMeasurementComparisonLater': ('HistoricalEconomicMeasurementComparison', 'StatisticalMeasure'),
+ 'historicalEconomicMeasurementComparisonMethod': ('HistoricalEconomicMeasurementComparison', 'StatisticalCompilationMethod'),
+ 'historicalEconomicMeasurementComparisonSource': ('HistoricalEconomicMeasurementComparison', 'SourceVersion'),
+ 'historicalMonetaryFinancialEvolutionAccountArrangement': ('HistoricalMonetaryFinancialEvolutionAccount', 'MonetaryArrangementSpecification'),
+ 'historicalStructuralTransformationAccountClaim': ('HistoricalStructuralTransformationAccount', 'Proposition'),
+ 'historicalStructuralTransformationAccountEpisode': ('HistoricalStructuralTransformationAccount', 'HistoricalEconomicEpisodeAccount'),
+ 'historicalStructuralTransformationAccountLabour': ('HistoricalStructuralTransformationAccount', 'LabourStructuralTransformationDescription'),
+ 'historicalStructuralTransformationAccountProduction': ('HistoricalStructuralTransformationAccount', 'ProductionStructureDescription'),
+ 'historicalStructuralTransformationAccountSource': ('HistoricalStructuralTransformationAccount', 'SourceVersion'),
+ 'historicalStructuralTransformationAccountTransition': ('HistoricalStructuralTransformationAccount', 'DevelopmentStructuralTransformation'),
+ 'historicalTechnologyTransitionAccountClaim': ('HistoricalTechnologyTransitionAccount', 'Proposition'),
+ 'historicalTechnologyTransitionAccountContext': ('HistoricalTechnologyTransitionAccount', 'Context'),
+ 'historicalTechnologyTransitionAccountIndustry': ('HistoricalTechnologyTransitionAccount', 'IndustryEvolutionSpecification'),
+ 'historicalTechnologyTransitionAccountInstitution': ('HistoricalTechnologyTransitionAccount', 'InstitutionalConfigurationAccount'),
+ 'historicalTechnologyTransitionAccountMechanism': ('HistoricalTechnologyTransitionAccount', 'EconomicMechanismRecord'),
+ 'historicalTechnologyTransitionAccountSource': ('HistoricalTechnologyTransitionAccount', 'SourceVersion'),
+ 'historicalTradeIntegrationAssessmentClaim': ('HistoricalTradeIntegrationAssessment', 'Proposition'),
+ 'historicalTradeIntegrationAssessmentComparison': ('HistoricalTradeIntegrationAssessment', 'TradeProductionComparison'),
+ 'historicalTradeIntegrationAssessmentContext': ('HistoricalTradeIntegrationAssessment', 'Context'),
+ 'historicalTradeIntegrationAssessmentEvidence': ('HistoricalTradeIntegrationAssessment', 'EvidenceItem'),
+ 'historicalTradeIntegrationAssessmentMechanism': ('HistoricalTradeIntegrationAssessment', 'EconomicMechanismRecord'),
+ 'historicalTradeIntegrationAssessmentProduction': ('HistoricalTradeIntegrationAssessment', 'ProductionStructureDescription'),
+ 'longRunEconomicTrajectoryComparisonClaim': ('LongRunEconomicTrajectoryComparison', 'Proposition'),
+ 'longRunEconomicTrajectoryComparisonEarlier': ('LongRunEconomicTrajectoryComparison', 'HistoricalEconomicEpisodeAccount'),
+ 'longRunEconomicTrajectoryComparisonEvidence': ('LongRunEconomicTrajectoryComparison', 'EvidenceItem'),
+ 'longRunEconomicTrajectoryComparisonLater': ('LongRunEconomicTrajectoryComparison', 'HistoricalEconomicEpisodeAccount'),
+ 'longRunEconomicTrajectoryComparisonMechanism': ('LongRunEconomicTrajectoryComparison', 'EconomicMechanismRecord'),
+ 'longRunEconomicTrajectoryComparisonStructural': ('LongRunEconomicTrajectoryComparison', 'HistoricalStructuralTransformationAccount')}
 
 @pytest.fixture(scope='module')
 def graph(): return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_and_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology)) == {I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports)) == IMPORTS
 
 def test_exact_new_vocabulary_no_collision_with_earlier_ieh(graph):
@@ -139,20 +140,20 @@ def test_unseen_and_rival_growth_mechanisms_are_representable(graph,scenario):
     g.add((n.industrialisation,RDF.type,E.HistoricalIndustrialisationAssessment))
     g.add((n.trade,RDF.type,E.HistoricalTradeIntegrationAssessment))
     g.add((n.measurement,RDF.type,E.HistoricalEconomicMeasurementComparison))
-    for pred,obj in ((E.ieh7TrajectoryMechanism,n.mechanismOne),
-                     (E.ieh7TrajectoryMechanism,n.mechanismTwo),
-                     (E.ieh7TrajectoryClaim,n.rivalClaimOne),
-                     (E.ieh7TrajectoryClaim,n.rivalClaimTwo),
-                     (E.ieh7TrajectoryEvidence,n.incompleteEvidence)):
+    for pred,obj in ((E.longRunEconomicTrajectoryComparisonMechanism,n.mechanismOne),
+                     (E.longRunEconomicTrajectoryComparisonMechanism,n.mechanismTwo),
+                     (E.longRunEconomicTrajectoryComparisonClaim,n.rivalClaimOne),
+                     (E.longRunEconomicTrajectoryComparisonClaim,n.rivalClaimTwo),
+                     (E.longRunEconomicTrajectoryComparisonEvidence,n.incompleteEvidence)):
         g.add((n.trajectory,pred,obj))
-    for pred,obj in ((E.ieh7MeasurementEarlier,n.historicalMeasure),
-                     (E.ieh7MeasurementLater,n.revisedMeasure),
-                     (E.ieh7MeasurementFramework,n.statisticalStandard)):
+    for pred,obj in ((E.historicalEconomicMeasurementComparisonEarlier,n.historicalMeasure),
+                     (E.historicalEconomicMeasurementComparisonLater,n.revisedMeasure),
+                     (E.historicalEconomicMeasurementComparisonFramework,n.statisticalStandard)):
         g.add((n.measurement,pred,obj))
-    assert len(set(g.objects(n.trajectory,E.ieh7TrajectoryMechanism)))==2
-    assert len(set(g.objects(n.trajectory,E.ieh7TrajectoryClaim)))==2
-    assert len(set(g.objects(n.measurement,E.ieh7MeasurementEarlier)))==1
-    assert len(set(g.objects(n.measurement,E.ieh7MeasurementLater)))==1
+    assert len(set(g.objects(n.trajectory,E.longRunEconomicTrajectoryComparisonMechanism)))==2
+    assert len(set(g.objects(n.trajectory,E.longRunEconomicTrajectoryComparisonClaim)))==2
+    assert len(set(g.objects(n.measurement,E.historicalEconomicMeasurementComparisonEarlier)))==1
+    assert len(set(g.objects(n.measurement,E.historicalEconomicMeasurementComparisonLater)))==1
     for prohibited in (E.RealisedOutcomeRecord,E.EconomicAgent,E.GameEquilibriumCandidate,E.LegalApplicabilityRecord):
         assert not list(g.subjects(RDF.type,prohibited))
     assert not list(g.triples((None,OWL.sameAs,None)))
@@ -161,7 +162,7 @@ def test_positive_typing_of_historical_measurement_and_superclass(graph):
     n=Namespace('urn:effo:ieh7:type:')
     g=Graph()
     g += graph
-    g.add((n.comparison,E.ieh7MeasurementClaim,n.uncertainClaim))
+    g.add((n.comparison,E.historicalEconomicMeasurementComparisonClaim,n.uncertainClaim))
     for _ in range(4):
         add=set()
         for subject,predicate,obj in list(g):
@@ -179,12 +180,12 @@ def test_positive_typing_of_historical_measurement_and_superclass(graph):
 
 def test_statistical_revisions_remain_distinct_from_historical_economy(graph):
     n=Namespace('urn:effo:ieh7:revision:');g=Graph()
-    g.add((n.compare,E.ieh7MeasurementEarlier,n.reconstruction1980))
-    g.add((n.compare,E.ieh7MeasurementLater,n.reconstruction2025))
-    g.add((n.compare,E.ieh7MeasurementClaim,n.incomparabilityClaim))
+    g.add((n.compare,E.historicalEconomicMeasurementComparisonEarlier,n.reconstruction1980))
+    g.add((n.compare,E.historicalEconomicMeasurementComparisonLater,n.reconstruction2025))
+    g.add((n.compare,E.historicalEconomicMeasurementComparisonClaim,n.incomparabilityClaim))
     assert n.reconstruction1980 != n.reconstruction2025
-    assert len(list(g.objects(n.compare,E.ieh7MeasurementEarlier)))==1
-    assert (E.ieh7MeasurementEarlier,RDF.type,OWL.FunctionalProperty) not in graph
+    assert len(list(g.objects(n.compare,E.historicalEconomicMeasurementComparisonEarlier)))==1
+    assert (E.historicalEconomicMeasurementComparisonEarlier,RDF.type,OWL.FunctionalProperty) not in graph
     assert not list(g.triples((None,OWL.sameAs,None)))
 
 def test_full_repository_import_closure_and_external_declarations():

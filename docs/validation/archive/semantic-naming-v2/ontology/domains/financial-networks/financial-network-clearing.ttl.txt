@@ -1,0 +1,71 @@
+# EFFO Financial Networks Phase 4: conditional Eisenberg-Noe clearing ontology.
+# Model-scoped terms only. Declared payments are neither executed nor legally discharged.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-network-clearing> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-network-topology> ;
+ rdfs:label "EFFO mechanical financial-network clearing theory (conditional)"@en ;
+ rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en .
+
+# The theory/model is distinct from its numerical candidates, attributed results, and occurrences.
+e:FinancialNetworkENModel a owl:Class ; rdfs:subClassOf e:ModelSpecification ;
+ rdfs:subClassOf [ a owl:Restriction ; owl:onProperty e:fnENModelSnapshot ; owl:someValuesFrom e:FinancialNetworkSnapshot ] ;
+ rdfs:label "FinancialNetworkENModel"@en ;
+ rdfs:comment "Specified proportional, simultaneous, limited-liability Eisenberg-Noe payment-clearing theory on a declared liability snapshot; assumptions are not global truths."@en .
+e:FinancialNetworkENAssumption a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkENAssumption"@en ;
+ rdfs:comment "Explicit contextual assumption of an EN model; its presence is not empirical corroboration."@en .
+e:FinancialNetworkENCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:subClassOf [ a owl:Restriction ; owl:onProperty e:fnENCandidateModel ; owl:someValuesFrom e:FinancialNetworkENModel ] ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "FinancialNetworkENCandidate"@en ;
+ rdfs:comment "Proposed payment vector, not an actual payment, a certified fixed point or a Nash equilibrium."@en .
+e:FinancialNetworkENNodePayment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:subClassOf [ a owl:Restriction ; owl:onProperty e:fnENPositionCandidate ; owl:someValuesFrom e:FinancialNetworkENCandidate ] ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "FinancialNetworkENNodePayment"@en ;
+ rdfs:comment "One model bank's candidate payment and attributed resources in a named vector, not a payment occurrence or discharge."@en .
+e:FinancialNetworkENRelativeWeight a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkENRelativeWeight"@en ;
+ rdfs:comment "Scoped relative liability Pi_ij=L_ij/pbar_i with debtor-to-creditor direction; a mathematical parameter, not an observed transaction."@en .
+e:FinancialNetworkENComputationReview a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkENComputationReview"@en ;
+ rdfs:comment "Source-attributed numerical review claim, not an OWL entailment of uniqueness, execution, insolvency or empirical validity."@en .
+
+# OWL domain/range restrictions refer only to information or model roles and do not create a payment act.
+e:fnENModelSnapshot a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range e:FinancialNetworkSnapshot .
+e:fnENModelWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnENModelSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range e:SourceVersion .
+e:fnENModelAssumption a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range e:FinancialNetworkENAssumption .
+e:fnENAssumptionSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENAssumption ; rdfs:range e:SourceVersion .
+e:fnENCandidateModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range e:FinancialNetworkENModel .
+e:fnENCandidateSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range e:SourceVersion .
+e:fnENCandidatePosition a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range e:FinancialNetworkENNodePayment .
+e:fnENPositionCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range e:FinancialNetworkENCandidate .
+e:fnENPositionAgent a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range e:EconomicAgent .
+e:fnENWeightModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkENModel .
+e:fnENWeightEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkLiabilityEntry .
+e:fnENWeightDebtor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
+e:fnENWeightCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
+e:fnENReviewCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
+e:fnENReviewSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:SourceVersion .
+
+e:fnENModelUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
+e:fnENMechanism a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
+e:fnENModelLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
+e:fnENAssumptionKind a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENAssumption ; rdfs:range xsd:string .
+e:fnENAssumptionScope a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENAssumption ; rdfs:range xsd:string .
+e:fnENCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range xsd:string .
+e:fnENPositionOutsideCash a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
+e:fnENPositionOutgoingTotal a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
+e:fnENPositionIncomingComputed a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
+e:fnENPositionProposedPayment a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
+e:fnENWeightValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range xsd:decimal .
+e:fnENReviewMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
+e:fnENReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
+e:fnENReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:decimal .
+e:fnENReviewLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .

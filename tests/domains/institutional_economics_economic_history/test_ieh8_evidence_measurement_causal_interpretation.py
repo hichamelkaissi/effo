@@ -1,6 +1,7 @@
 """IEH8: archival provenance, measurement revision and historical identification competencies.
 Full-repository import declaration gate stays enabled in CI; it is not a network request.
 """
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL
@@ -18,60 +19,60 @@ CLASSES={'HistoricalArchivalSourceAccount': 'InformationContent',
  'HistoricalMeasurementReconstructionAccount': 'InformationContent',
  'HistoricalRecordCoverageAssessment': 'EvidenceAssessment',
  'HistoricalSelectionBiasAssessment': 'EvidenceAssessment'}
-PROPERTIES={'ieh8ArchiveClaim': ('HistoricalArchivalSourceAccount', 'Proposition'),
- 'ieh8ArchiveContext': ('HistoricalArchivalSourceAccount', 'Context'),
- 'ieh8ArchiveEpisode': ('HistoricalArchivalSourceAccount', 'HistoricalEconomicEpisodeAccount'),
- 'ieh8ArchiveEvidence': ('HistoricalArchivalSourceAccount', 'EvidenceItem'),
- 'ieh8ArchiveProvenance': ('HistoricalArchivalSourceAccount', 'ProvenanceRecord'),
- 'ieh8ArchiveRecord': ('HistoricalArchivalSourceAccount', 'SourceVersion'),
- 'ieh8BiasClaim': ('HistoricalSelectionBiasAssessment', 'Proposition'),
- 'ieh8BiasDependence': ('HistoricalSelectionBiasAssessment', 'EvidenceDependenceRecord'),
- 'ieh8BiasEvidence': ('HistoricalSelectionBiasAssessment', 'EvidenceItem'),
- 'ieh8BiasMechanism': ('HistoricalSelectionBiasAssessment', 'EconomicMechanismRecord'),
- 'ieh8BiasPopulation': ('HistoricalSelectionBiasAssessment', 'StatisticalPopulation'),
- 'ieh8BiasSample': ('HistoricalSelectionBiasAssessment', 'StatisticalSample'),
- 'ieh8CausalArgument': ('HistoricalCausalIdentificationAssessment', 'CausalIdentificationArgument'),
- 'ieh8CausalClaim': ('HistoricalCausalIdentificationAssessment', 'Proposition'),
- 'ieh8CausalContext': ('HistoricalCausalIdentificationAssessment', 'Context'),
- 'ieh8CausalEvidence': ('HistoricalCausalIdentificationAssessment', 'EvidenceItem'),
- 'ieh8CausalMechanism': ('HistoricalCausalIdentificationAssessment', 'EconomicMechanismRecord'),
- 'ieh8CausalThreat': ('HistoricalCausalIdentificationAssessment', 'HistoricalSelectionBiasAssessment'),
- 'ieh8ComparabilityClaim': ('HistoricalComparabilityAssessment', 'Proposition'),
- 'ieh8ComparabilityEarlier': ('HistoricalComparabilityAssessment', 'StatisticalMeasure'),
- 'ieh8ComparabilityEvidence': ('HistoricalComparabilityAssessment', 'EvidenceItem'),
- 'ieh8ComparabilityFramework': ('HistoricalComparabilityAssessment', 'NationalAccountingFramework'),
- 'ieh8ComparabilityLater': ('HistoricalComparabilityAssessment', 'StatisticalMeasure'),
- 'ieh8ComparabilityMethod': ('HistoricalComparabilityAssessment', 'AssessmentMethod'),
- 'ieh8CounterfactualClaim': ('HistoricalCounterfactualAssessment', 'Proposition'),
- 'ieh8CounterfactualContext': ('HistoricalCounterfactualAssessment', 'Context'),
- 'ieh8CounterfactualEpisode': ('HistoricalCounterfactualAssessment', 'HistoricalEconomicEpisodeAccount'),
- 'ieh8CounterfactualEvidence': ('HistoricalCounterfactualAssessment', 'EvidenceItem'),
- 'ieh8CounterfactualMechanism': ('HistoricalCounterfactualAssessment', 'EconomicMechanismRecord'),
- 'ieh8CounterfactualModel': ('HistoricalCounterfactualAssessment', 'ModelSpecification'),
- 'ieh8CoverageClaim': ('HistoricalRecordCoverageAssessment', 'Proposition'),
- 'ieh8CoverageContext': ('HistoricalRecordCoverageAssessment', 'Context'),
- 'ieh8CoverageDesign': ('HistoricalRecordCoverageAssessment', 'SamplingDesign'),
- 'ieh8CoveragePopulation': ('HistoricalRecordCoverageAssessment', 'StatisticalPopulation'),
- 'ieh8CoverageSample': ('HistoricalRecordCoverageAssessment', 'StatisticalSample'),
- 'ieh8CoverageSource': ('HistoricalRecordCoverageAssessment', 'SourceVersion'),
- 'ieh8ReconstructionClaim': ('HistoricalMeasurementReconstructionAccount', 'Proposition'),
- 'ieh8ReconstructionContext': ('HistoricalMeasurementReconstructionAccount', 'Context'),
- 'ieh8ReconstructionMeasure': ('HistoricalMeasurementReconstructionAccount', 'StatisticalMeasure'),
- 'ieh8ReconstructionMethod': ('HistoricalMeasurementReconstructionAccount', 'StatisticalCompilationMethod'),
- 'ieh8ReconstructionOriginal': ('HistoricalMeasurementReconstructionAccount', 'SourceVersion'),
- 'ieh8ReconstructionRevision': ('HistoricalMeasurementReconstructionAccount', 'SourceVersion'),
- 'ieh8SynthesisArchive': ('HistoricalEvidenceSynthesis', 'HistoricalArchivalSourceAccount'),
- 'ieh8SynthesisCausal': ('HistoricalEvidenceSynthesis', 'HistoricalCausalIdentificationAssessment'),
- 'ieh8SynthesisClaim': ('HistoricalEvidenceSynthesis', 'Proposition'),
- 'ieh8SynthesisDependence': ('HistoricalEvidenceSynthesis', 'EvidenceDependenceRecord'),
- 'ieh8SynthesisMeasure': ('HistoricalEvidenceSynthesis', 'HistoricalMeasurementReconstructionAccount'),
- 'ieh8SynthesisMethod': ('HistoricalEvidenceSynthesis', 'AssessmentMethod')}
+PROPERTIES={'historicalArchivalSourceAccountArchiveClaim': ('HistoricalArchivalSourceAccount', 'Proposition'),
+ 'historicalArchivalSourceAccountArchiveContext': ('HistoricalArchivalSourceAccount', 'Context'),
+ 'historicalArchivalSourceAccountArchiveEpisode': ('HistoricalArchivalSourceAccount', 'HistoricalEconomicEpisodeAccount'),
+ 'historicalArchivalSourceAccountArchiveEvidence': ('HistoricalArchivalSourceAccount', 'EvidenceItem'),
+ 'historicalArchivalSourceAccountArchiveProvenance': ('HistoricalArchivalSourceAccount', 'ProvenanceRecord'),
+ 'historicalArchivalSourceAccountArchiveRecord': ('HistoricalArchivalSourceAccount', 'SourceVersion'),
+ 'historicalSelectionBiasAssessmentClaim': ('HistoricalSelectionBiasAssessment', 'Proposition'),
+ 'historicalSelectionBiasAssessmentDependence': ('HistoricalSelectionBiasAssessment', 'EvidenceDependenceRecord'),
+ 'historicalSelectionBiasAssessmentEvidence': ('HistoricalSelectionBiasAssessment', 'EvidenceItem'),
+ 'historicalSelectionBiasAssessmentMechanism': ('HistoricalSelectionBiasAssessment', 'EconomicMechanismRecord'),
+ 'historicalSelectionBiasAssessmentPopulation': ('HistoricalSelectionBiasAssessment', 'StatisticalPopulation'),
+ 'historicalSelectionBiasAssessmentSample': ('HistoricalSelectionBiasAssessment', 'StatisticalSample'),
+ 'historicalCausalIdentificationAssessmentArgument': ('HistoricalCausalIdentificationAssessment', 'CausalIdentificationArgument'),
+ 'historicalCausalIdentificationAssessmentClaim': ('HistoricalCausalIdentificationAssessment', 'Proposition'),
+ 'historicalCausalIdentificationAssessmentContext': ('HistoricalCausalIdentificationAssessment', 'Context'),
+ 'historicalCausalIdentificationAssessmentEvidence': ('HistoricalCausalIdentificationAssessment', 'EvidenceItem'),
+ 'historicalCausalIdentificationAssessmentMechanism': ('HistoricalCausalIdentificationAssessment', 'EconomicMechanismRecord'),
+ 'historicalCausalIdentificationAssessmentThreat': ('HistoricalCausalIdentificationAssessment', 'HistoricalSelectionBiasAssessment'),
+ 'historicalComparabilityAssessmentClaim': ('HistoricalComparabilityAssessment', 'Proposition'),
+ 'historicalComparabilityAssessmentEarlier': ('HistoricalComparabilityAssessment', 'StatisticalMeasure'),
+ 'historicalComparabilityAssessmentEvidence': ('HistoricalComparabilityAssessment', 'EvidenceItem'),
+ 'historicalComparabilityAssessmentFramework': ('HistoricalComparabilityAssessment', 'NationalAccountingFramework'),
+ 'historicalComparabilityAssessmentLater': ('HistoricalComparabilityAssessment', 'StatisticalMeasure'),
+ 'historicalComparabilityAssessmentMethod': ('HistoricalComparabilityAssessment', 'AssessmentMethod'),
+ 'historicalCounterfactualAssessmentClaim': ('HistoricalCounterfactualAssessment', 'Proposition'),
+ 'historicalCounterfactualAssessmentContext': ('HistoricalCounterfactualAssessment', 'Context'),
+ 'historicalCounterfactualAssessmentEpisode': ('HistoricalCounterfactualAssessment', 'HistoricalEconomicEpisodeAccount'),
+ 'historicalCounterfactualAssessmentEvidence': ('HistoricalCounterfactualAssessment', 'EvidenceItem'),
+ 'historicalCounterfactualAssessmentMechanism': ('HistoricalCounterfactualAssessment', 'EconomicMechanismRecord'),
+ 'historicalCounterfactualAssessmentModel': ('HistoricalCounterfactualAssessment', 'ModelSpecification'),
+ 'historicalRecordCoverageAssessmentClaim': ('HistoricalRecordCoverageAssessment', 'Proposition'),
+ 'historicalRecordCoverageAssessmentContext': ('HistoricalRecordCoverageAssessment', 'Context'),
+ 'historicalRecordCoverageAssessmentDesign': ('HistoricalRecordCoverageAssessment', 'SamplingDesign'),
+ 'historicalRecordCoverageAssessmentPopulation': ('HistoricalRecordCoverageAssessment', 'StatisticalPopulation'),
+ 'historicalRecordCoverageAssessmentSample': ('HistoricalRecordCoverageAssessment', 'StatisticalSample'),
+ 'historicalRecordCoverageAssessmentSource': ('HistoricalRecordCoverageAssessment', 'SourceVersion'),
+ 'historicalMeasurementReconstructionAccountClaim': ('HistoricalMeasurementReconstructionAccount', 'Proposition'),
+ 'historicalMeasurementReconstructionAccountContext': ('HistoricalMeasurementReconstructionAccount', 'Context'),
+ 'historicalMeasurementReconstructionAccountMeasure': ('HistoricalMeasurementReconstructionAccount', 'StatisticalMeasure'),
+ 'historicalMeasurementReconstructionAccountMethod': ('HistoricalMeasurementReconstructionAccount', 'StatisticalCompilationMethod'),
+ 'historicalMeasurementReconstructionAccountOriginal': ('HistoricalMeasurementReconstructionAccount', 'SourceVersion'),
+ 'historicalMeasurementReconstructionAccountRevision': ('HistoricalMeasurementReconstructionAccount', 'SourceVersion'),
+ 'historicalEvidenceSynthesisArchive': ('HistoricalEvidenceSynthesis', 'HistoricalArchivalSourceAccount'),
+ 'historicalEvidenceSynthesisCausal': ('HistoricalEvidenceSynthesis', 'HistoricalCausalIdentificationAssessment'),
+ 'historicalEvidenceSynthesisClaim': ('HistoricalEvidenceSynthesis', 'Proposition'),
+ 'historicalEvidenceSynthesisDependence': ('HistoricalEvidenceSynthesis', 'EvidenceDependenceRecord'),
+ 'historicalEvidenceSynthesisMeasure': ('HistoricalEvidenceSynthesis', 'HistoricalMeasurementReconstructionAccount'),
+ 'historicalEvidenceSynthesisMethod': ('HistoricalEvidenceSynthesis', 'AssessmentMethod')}
 @pytest.fixture(scope='module')
 def graph():return Graph().parse(F,format='turtle')
 
 def test_ontology_identity_version_imports(graph):
     assert set(graph.subjects(RDF.type,OWL.Ontology))=={I}
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports))==IMPORTS
 
 def test_ieh8_exact_signature_and_previous_modules_unchanged(graph):
@@ -131,22 +132,22 @@ def test_unseen_sources_and_rival_historical_explanations_are_representable(grap
     g.add((n.bias,RDF.type,E.HistoricalSelectionBiasAssessment))
     g.add((n.causal,RDF.type,E.HistoricalCausalIdentificationAssessment))
     g.add((n.synthesis,RDF.type,E.HistoricalEvidenceSynthesis))
-    for prop,val in ((E.ieh8SynthesisClaim,n.claimA),(E.ieh8SynthesisClaim,n.claimB),
-                     (E.ieh8SynthesisArchive,n.archive),(E.ieh8SynthesisCausal,n.causal)):
+    for prop,val in ((E.historicalEvidenceSynthesisClaim,n.claimA),(E.historicalEvidenceSynthesisClaim,n.claimB),
+                     (E.historicalEvidenceSynthesisArchive,n.archive),(E.historicalEvidenceSynthesisCausal,n.causal)):
         g.add((n.synthesis,prop,val))
-    for prop,val in ((E.ieh8CausalMechanism,n.mechanismA),(E.ieh8CausalMechanism,n.mechanismB),
-                     (E.ieh8CausalThreat,n.bias),(E.ieh8CausalClaim,n.claimA)):
+    for prop,val in ((E.historicalCausalIdentificationAssessmentMechanism,n.mechanismA),(E.historicalCausalIdentificationAssessmentMechanism,n.mechanismB),
+                     (E.historicalCausalIdentificationAssessmentThreat,n.bias),(E.historicalCausalIdentificationAssessmentClaim,n.claimA)):
         g.add((n.causal,prop,val))
-    assert len(set(g.objects(n.synthesis,E.ieh8SynthesisClaim)))==2
-    assert len(set(g.objects(n.causal,E.ieh8CausalMechanism)))==2
+    assert len(set(g.objects(n.synthesis,E.historicalEvidenceSynthesisClaim)))==2
+    assert len(set(g.objects(n.causal,E.historicalCausalIdentificationAssessmentMechanism)))==2
     for forbidden in (E.Event,E.RealisedOutcomeRecord,E.EconomicAgent,E.LegalEnforceabilityAssessment):
         assert not list(g.subjects(RDF.type,forbidden))
     assert not list(g.triples((None,OWL.sameAs,None)))
 
 def test_positive_rdfs_typing_preserves_claim_referent_distinction(graph):
     n=Namespace('urn:effo:ieh8:inference:');g=Graph();g+=graph
-    g.add((n.appraisal,E.ieh8CausalClaim,n.disputedProposition))
-    g.add((n.appraisal,E.ieh8CausalThreat,n.selectionConcern))
+    g.add((n.appraisal,E.historicalCausalIdentificationAssessmentClaim,n.disputedProposition))
+    g.add((n.appraisal,E.historicalCausalIdentificationAssessmentThreat,n.selectionConcern))
     for _ in range(5):
         additions=set()
         for s,p,v in list(g):
@@ -166,21 +167,21 @@ def test_positive_rdfs_typing_preserves_claim_referent_distinction(graph):
 
 def test_record_nonappearance_is_not_event_nonexistence(graph):
     n=Namespace('urn:effo:ieh8:missing:');g=Graph()
-    g.add((n.coverage,E.ieh8CoverageClaim,n.claimNoLedgerEntries))
-    g.add((n.coverage,E.ieh8CoveragePopulation,n.merchants))
+    g.add((n.coverage,E.historicalRecordCoverageAssessmentClaim,n.claimNoLedgerEntries))
+    g.add((n.coverage,E.historicalRecordCoverageAssessmentPopulation,n.merchants))
     assert not list(g.triples((n.unrecordedTransaction,None,None)))
     assert not list(g.triples((None,OWL.complementOf,None)))
-    assert (E.ieh8CoverageClaim,RDF.type,OWL.FunctionalProperty) not in graph
+    assert (E.historicalRecordCoverageAssessmentClaim,RDF.type,OWL.FunctionalProperty) not in graph
 
 def test_revision_and_historical_counterfactual_are_not_observed_outcomes(graph):
     n=Namespace('urn:effo:ieh8:revision:');g=Graph()
-    g.add((n.reconstruction,E.ieh8ReconstructionOriginal,n.archiveEditionOne))
-    g.add((n.reconstruction,E.ieh8ReconstructionRevision,n.archiveEditionTwo))
-    g.add((n.counterfactual,E.ieh8CounterfactualClaim,n.alternativeHistory))
+    g.add((n.reconstruction,E.historicalMeasurementReconstructionAccountOriginal,n.archiveEditionOne))
+    g.add((n.reconstruction,E.historicalMeasurementReconstructionAccountRevision,n.archiveEditionTwo))
+    g.add((n.counterfactual,E.historicalCounterfactualAssessmentClaim,n.alternativeHistory))
     assert n.archiveEditionOne!=n.archiveEditionTwo
     assert not list(g.triples((None,OWL.sameAs,None)))
     assert not list(g.subjects(RDF.type,E.Event))
-    assert (E.ieh8CounterfactualClaim,RDF.type,OWL.FunctionalProperty) not in graph
+    assert (E.historicalCounterfactualAssessmentClaim,RDF.type,OWL.FunctionalProperty) not in graph
 
 def test_complete_repository_owl_import_closure_and_declarations():
     from scripts.inspect_ontology_modules import inventory,plan

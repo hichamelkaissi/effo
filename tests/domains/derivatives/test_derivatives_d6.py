@@ -139,12 +139,12 @@ SELECT ?instrument ?flow ?entry ?scenario ?stress ?source WHERE {
   ?agreement e:arrangementPerformancePlan ?plan ; e:agreementObligation ?obligation .
   ?plan e:performancePlanComponent ?flow .
   ?flow e:cashFlowInstrument ?instrument ; e:cashFlowObligation ?obligation .
-  ?entry e:fnEntryScheduledFlow ?flow ; e:fnEntryObligation ?obligation ;
-         e:fnEntrySource ?source .
-  ?assessment e:fnAssessmentEntry ?entry ; e:fnAssessmentExposure ?exposure .
+  ?entry e:financialNetworkLiabilityEntryScheduledFlow ?flow ; e:financialNetworkLiabilityEntryObligation ?obligation ;
+         e:financialNetworkLiabilityEntrySource ?source .
+  ?assessment e:financialNetworkExposureAssessmentEntry ?entry ; e:financialNetworkExposureAssessmentExposure ?exposure .
   ?scenario e:liquidityScenarioFlow ?flow ; e:liquidityScenarioAssessment ?assessment ;
             e:liquidityScenarioModel ?model ; e:liquidityScenarioSource ?source .
-  ?stress e:fnStressEntry ?entry ; e:fnStressModel ?model ; e:fnStressSource ?source .
+  ?stress e:financialNetworkStressTransmissionHypothesisEntry ?entry ; e:financialNetworkStressTransmissionHypothesisModel ?model ; e:financialNetworkStressTransmissionHypothesisSource ?source .
 }'''
     return {tuple(row) for row in g.query(q)}
 
@@ -234,8 +234,8 @@ def test_reused_ontology_declares_needed_semantics(schema):
                  'ValuationScenarioSpecification', 'GameBeliefAttribution'):
         assert (E[term], RDF.type, OWL.Class) in schema, term
     for term in ('instrumentAgreement', 'arrangementPerformancePlan', 'performancePlanComponent',
-                 'cashFlowObligation', 'fnEntryScheduledFlow', 'fnStressModel',
-                 'liquidityScenarioAssessment', 'scenarioValuation', 'gtBeliefClaim',
+                 'cashFlowObligation', 'financialNetworkLiabilityEntryScheduledFlow', 'financialNetworkStressTransmissionHypothesisModel',
+                 'liquidityScenarioAssessment', 'scenarioValuation', 'gameBeliefAttributionClaim',
                  'hasEvidence', 'comparisonBaseline', 'valuationSpecification'):
         assert (E[term], RDF.type, OWL.ObjectProperty) in schema, term
 
@@ -247,21 +247,21 @@ def test_financial_join_across_independent_domains(finance):
 
 def test_financial_join_respects_obligation_identity(finance):
     assert (F.dueFlow, E.cashFlowObligation, F.payDuty) in finance
-    assert (F.networkEntry, E.fnEntryObligation, F.payDuty) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntryObligation, F.payDuty) in finance
     assert (F.swapAgreement, E.agreementObligation, F.payDuty) in finance
 
 
 def test_stress_direction_not_same_as_liability_direction(finance):
-    assert (F.networkEntry, E.fnEntryDebtor, F.bankA) in finance
-    assert (F.networkEntry, E.fnEntryCreditor, F.bankB) in finance
-    assert (F.stressIdea, E.fnStressFrom, F.bankB) in finance
-    assert (F.stressIdea, E.fnStressTo, F.bankA) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntryDebtor, F.bankA) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntryCreditor, F.bankB) in finance
+    assert (F.stressIdea, E.financialNetworkStressTransmissionHypothesisFrom, F.bankB) in finance
+    assert (F.stressIdea, E.financialNetworkStressTransmissionHypothesisTo, F.bankA) in finance
 
 
 def test_banking_and_network_source_alignment(finance):
     assert (F.liquidityCase, E.liquidityScenarioSource, F.networkMemo) in finance
-    assert (F.networkAssessment, E.fnAssessmentSource, F.networkMemo) in finance
-    assert (F.networkEntry, E.fnEntrySource, F.networkMemo) in finance
+    assert (F.networkAssessment, E.financialNetworkExposureAssessmentSource, F.networkMemo) in finance
+    assert (F.networkEntry, E.financialNetworkLiabilityEntrySource, F.networkMemo) in finance
     assert F.modelMemo != F.networkMemo
 
 
@@ -272,9 +272,9 @@ def test_corporate_scenario_join_uses_same_valuation_and_payoff(finance):
 
 
 def test_strategic_belief_is_model_indexed_not_observed(finance):
-    assert (F.beliefAttribution, E.gtBeliefModel, F.stressModel) in finance
-    assert (F.beliefAttribution, E.gtBeliefClaim, F.beliefClaim) in finance
-    assert (F.beliefAttribution, E.gtBeliefSource, F.networkMemo) in finance
+    assert (F.beliefAttribution, E.gameBeliefAttributionModel, F.stressModel) in finance
+    assert (F.beliefAttribution, E.gameBeliefAttributionClaim, F.beliefClaim) in finance
+    assert (F.beliefAttribution, E.gameBeliefAttributionSource, F.networkMemo) in finance
     assert not list(finance.subjects(RDF.type, E.ObservedChoiceRecord))
 
 
@@ -411,34 +411,34 @@ def test_corrupt_contractual_plan_breaks_review(finance, shapes):
 
 def test_corrupt_obligation_breaks_review(finance, shapes):
     changed = clone(finance)
-    changed.set((F.networkEntry, E.fnEntryObligation, F.otherDuty))
+    changed.set((F.networkEntry, E.financialNetworkLiabilityEntryObligation, F.otherDuty))
     assert 2 in violations(changed, shapes, F.reviewNetwork, R.InstrumentNetworkReviewShape)
     assert not finance_path_rows(changed)
 
 
 def test_wrong_network_source_breaks_review(finance, shapes):
     changed = clone(finance)
-    changed.set((F.networkEntry, E.fnEntrySource, F.unrelatedSource))
+    changed.set((F.networkEntry, E.financialNetworkLiabilityEntrySource, F.unrelatedSource))
     assert 2 in violations(changed, shapes, F.reviewNetwork, R.InstrumentNetworkReviewShape)
 
 
 def test_wrong_network_exposure_breaks_review(finance, shapes):
     changed = clone(finance)
-    changed.set((F.networkAssessment, E.fnAssessmentExposure, F.unrelatedExposure))
+    changed.set((F.networkAssessment, E.financialNetworkExposureAssessmentExposure, F.unrelatedExposure))
     assert 2 in violations(changed, shapes, F.reviewNetwork, R.InstrumentNetworkReviewShape)
 
 
 def test_wrong_stress_model_breaks_review(finance, shapes):
     changed = clone(finance)
-    changed.set((F.stressIdea, E.fnStressModel, F.baseModel))
+    changed.set((F.stressIdea, E.financialNetworkStressTransmissionHypothesisModel, F.baseModel))
     assert 3 in violations(changed, shapes, F.reviewNetwork, R.InstrumentNetworkReviewShape)
     assert not finance_path_rows(changed)
 
 
 def test_reversed_stress_direction_does_not_break_structural_review(finance, shapes):
     changed = clone(finance)
-    changed.set((F.stressIdea, E.fnStressFrom, F.bankA))
-    changed.set((F.stressIdea, E.fnStressTo, F.bankB))
+    changed.set((F.stressIdea, E.financialNetworkStressTransmissionHypothesisFrom, F.bankA))
+    changed.set((F.stressIdea, E.financialNetworkStressTransmissionHypothesisTo, F.bankB))
     assert violations(changed, shapes, F.reviewNetwork, R.InstrumentNetworkReviewShape) == set()
 
 
@@ -510,7 +510,7 @@ def test_pyshacl_positive_optional(shapes, finance, unseen):
 def test_pyshacl_negative_optional(shapes, finance):
     validator = pytest.importorskip('pyshacl')
     changed = clone(finance)
-    changed.set((F.networkEntry, E.fnEntryObligation, F.unrelatedDuty))
+    changed.set((F.networkEntry, E.financialNetworkLiabilityEntryObligation, F.unrelatedDuty))
     conforms, _, _ = validator.validate(changed, shacl_graph=shapes,
                                         inference='none', advanced=True)
     assert not conforms

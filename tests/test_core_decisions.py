@@ -79,7 +79,7 @@ def mutate(g,defect):
     elif defect=='preference_outside':g.set((F.pair,E.weaklyPreferredAlternative,F.outside))
     elif defect=='incentive_outside':g.set((F.incentive,E.incentiveAlternative,F.outside))
     elif defect=='missing_function':g.remove((F.utility,E.utilityFunction,None))
-    elif defect=='missing_domain':g.remove((F.fun,E.mathDomain,None))
+    elif defect=='missing_domain':g.remove((F.fun,E.mathematicalFunctionDomain,None))
     elif defect=='forecast_as_outcome':g.add((F.forecast,RDF.type,E.RealisedOutcomeRecord))
     elif defect=='future_input':g.set((F.inputAvail,E.availabilityTime,F.observed))
     elif defect=='unknown_input':g.remove((F.inputSource,E.hasAvailability,None))

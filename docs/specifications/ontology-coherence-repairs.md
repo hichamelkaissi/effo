@@ -124,7 +124,7 @@ Consumers explicitly load the mapping with the appropriate source and target
 ontology closures; it is not automatically imported. Five proposition-reference
 and two source-attribution mappings preserve the specialist predicates and
 do not imply truth, proof, identity, execution or evidential independence.
-io7AssessmentClaim and io7AssessmentSource are deliberately excluded: their
+industrialHypothesisAssessmentClaim and industrialHypothesisAssessmentSource are deliberately excluded: their
 domain is an EvidenceAssessment subclass, and EvidenceAssessment is not
 established as a subclass of InformationContent. Matching ranges alone cannot
 justify importing the representation domain. Tests verify exact mapping
@@ -330,3 +330,112 @@ minimisation certificate: anonymous restriction equivalence, reasoner-only
 equivalence, alternate profiles and human conceptual adjudication remain
 outside this bounded scan. No KG development is added. Review actual
 findings before interpreting successful CI as absence of semantic redundancy.
+
+## Ontology consolidation v1 — active vocabulary correction
+
+Remove the two directly redundant InformationContent superclass axioms from the
+uncertainty ontology; the intermediate ProbabilityMeasureSpecification and
+ExpectedUtilitySpecification paths retain the same entailments. IEF5 now reuses
+IEF4's assessment-context relation instead of declaring a second property with
+the identical domain, range and scope role. The old IRI is retired from the
+active TBox and the migration registry records the canonical replacement.
+The active query projection now has 17 canonical roles instead of 18 legacy
+predicate rows. The archived A2 registry preserves the historical experiment.
+Historical ontology bytes are retained separately; live validation must check
+exactly the authorised migration rather than silently change a frozen digest.
+
+## Versioned source consolidation (PR #15)
+
+The active ontology now retires `ief5AssessmentContext` in favour of `internationalMechanismDescriptionAssessmentContext` and `afi3ExperienceContext` in favour of `insuranceExperienceAccountContext`. Two entailed direct subclass axioms in the uncertainty module are removed, preserving their entailments through intermediate superclasses. Distinct relations retain their IRIs and domain/range semantics; ambiguous labels and duplicate definitions are clarified rather than deleted. All 36 edited ontology modules have new version IRIs, and exact pre-consolidation files are archived under `docs/validation/archive/ontology-consolidation-v1/`. Historical byte locks are checked against those exact bytes only when the live file matches its explicit migration pin. The active ontology must independently satisfy the duplicate-label, duplicate-definition, named-hierarchy and retirement regression gates. Matching signatures alone do not justify merging semantically distinct predicates. Historical A2 evaluation artefacts are retained; the live projection uses the canonical context predicate.
+
+### Canonical IEF relation reuse (consolidation step 2)
+
+Six specialised relations that carry only a named subproperty axiom and annotations
+are retired in favour of imported, already declared relations:
+`iefProductionComparisonItem` -> `iefComparisonItem`;
+`ief3SnapshotReferenceInstant` -> `iefPositionReferenceTime`;
+`ief4AssessmentAssumption` and `ief5AssessmentPremise` -> `iefMechanismPremise`;
+`ief4AssessmentModel` -> `iefModel`;
+`ief5AssessmentResult` -> `iefMechanismConclusion`.
+The subject's class and actual model/assessment context continue to supply the
+specialisation. Premise versus conclusion, reference versus counterpart area,
+and flow origin versus destination remain distinct. This is an explicit
+vocabulary migration, not a claim that the old unrestricted OWL property
+extensions were logically equivalent. Old releases remain reproducible from
+their exact pinned bytes. Affected fixtures and the snapshot time review path
+use the canonical predicates; obsolete declaration-count assertions are replaced
+with exact registry agreement or actual canonical-vocabulary competency checks.
+
+### Core utility representation reuse (consolidation step 3)
+
+Retire `UtilityRepresentationDescription` in favour of the imported
+`UtilityRepresentation`. Reuse `utilityModel`, `utilityPreference` and
+`utilityFunction` rather than the three micro-theory-specific duplicates.
+The core already distinguishes a mathematical preference representation from
+an observed choice or the preference relation itself. The micro-theory claim
+is a separately attributed proposition, not proof of a representation theorem.
+Consequently its review shape targets the claim-bearing subject, while the
+canonical core shape validates the model, preference relation and mathematical
+mapping. A generic representation does not require a claim. The historic
+module is retained and its live successor versioned; source fixtures and
+bounded validation tests have been migrated.
+
+### Semantic canonical naming — first migration
+
+The IEF1 ontology no longer embeds the workstream code `ief` in its 21
+canonical property IRIs. The versioned register distinguishes pure renaming
+from semantic consolidation and records direct canonical replacements.
+The migration preserves every non-label/non-version axiom under the
+bijective IRI substitution, including the optional RR1 representational
+alignment and the scope of external-relation descriptions. For instance,
+`iefFlowOrigin` becomes `describedFlowOrigin` rather than a predicate
+asserting actual transfer; `iefMechanismPremise` becomes
+`externalMechanismPremise` rather than an adopted application premise.
+The semantic qualifiers reflect existing domains, not module numbering.
+No new generic class or property is minted in addition to the replacements.
+The archived historical vocabulary retains the original release bytes.
+Later consolidation may replace narrowly scoped relations with genuine
+foundational relations where competency and entailment evidence warrant it.
+Module file names and workflow codes are provenance/organisation and are
+not canonical entity names; they are unchanged.
+
+### Repository-wide semantic identifier migration
+
+The active ontology was checked across 240 modules. All 3601
+remaining identifiers matching the explicit workstream/stage-code policy were
+migrated using their actual declared or inherited domain and relation role.
+Two repeated game-signal model/proposition relations were consolidated into
+existing game-theory vocabulary; their old information-structures declarations
+and now-reflexive optional subproperty axioms were removed. All other changes
+are one-to-one identifier substitutions. Exact RDF comparison excludes only
+labels, comments and version IRIs, and accounts for those two explicit merges.
+The canonical names do not introduce broader OWL domains or unearned epistemic
+commitments. Ordinary semantic words, eponyms and established terminology are
+not development codes. Historical releases and mapping evidence are retained.
+This is a naming migration, not exhaustive conceptual redundancy adjudication.
+
+### Canonical class consolidation and standalone epistemic closure
+
+The behavioural and competition-policy declarations of regulatory applicability
+assessment describe the same kind of information content. The existing canonical
+`RegulatoryApplicabilityAssessment` and its six distinct relations are owned by
+the rights-and-obligations core, already in both specialist import closures.
+The duplicate `RegulatoryRuleApplicabilityAssessment` and its duplicate claim
+predicate are retired. Legal text, institutional rule, general context,
+jurisdiction and validity are not conflated, and the attributed claim is not a
+legal verdict, legal occurrence or finding of compliance. Exact RDF axiom
+isomorphism after the two identifier substitutions verifies preservation of the
+remaining logical axioms across the three modules.
+
+All eleven previously unlabelled active classes now carry meaningful labels.
+The epistemic-evaluation module directly imports its context dependency and
+no longer needs the historical standalone-closure exception for EvidenceItem,
+ModelSpecification or SourceVersion. Old exact module bytes are retained for
+historical evidence, including the negative controls for the prior exception.
+The live class-completeness regression requires every EFFO class to have a
+nonempty label and definition. The OWL evidence contract separately tracks the
+four statistical version identifiers already reported by the passing reasoner.
+
+Shared named signatures are candidate evidence, not equivalence. Distinct
+subjects of assessment, event versus information content and different
+conditional roles are not merged solely because their superclass matches.

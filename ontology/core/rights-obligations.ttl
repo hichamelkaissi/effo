@@ -2,7 +2,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/core/rights-obligations> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/core/rights-obligations/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/resources> .
+<https://w3id.org/effo/ontology/core/rights-obligations> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/core/rights-obligations/0.1.0-alpha.3> ; owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/resources> .
 e:EconomicRight a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "EconomicRight"@en ; rdfs:comment "Identifiable entitlement under a specified institutional arrangement."@en .
 e:OwnershipRight a owl:Class ; rdfs:subClassOf e:EconomicRight ; rdfs:label "OwnershipRight"@en ; rdfs:comment "Recorded ownership entitlement, not a determination of legal title."@en .
 e:BeneficialInterest a owl:Class ; rdfs:subClassOf e:EconomicRight ; rdfs:label "BeneficialInterest"@en ; rdfs:comment "Entitlement to specified benefits of a resource."@en .
@@ -28,7 +28,7 @@ e:obligationValidity a owl:ObjectProperty ; rdfs:domain e:EconomicObligation ; r
 e:agreementParty a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:range e:EconomicAgent ; rdfs:label "agreementParty"@en ; rdfs:comment "Explicit agreementParty link from a EconomicAgreement to a EconomicAgent in the bounded record profile."@en .
 e:agreementClaim a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:range e:DirectedClaim ; rdfs:label "agreementClaim"@en ; rdfs:comment "Explicit agreementClaim link from a EconomicAgreement to a DirectedClaim in the bounded record profile."@en .
 e:agreementObligation a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:range e:EconomicObligation ; rdfs:label "agreementObligation"@en ; rdfs:comment "Explicit agreementObligation link from a EconomicAgreement to a EconomicObligation in the bounded record profile."@en .
-e:agreementDocument a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:range e:AgreementDocument ; rdfs:label "agreementDocument"@en ; rdfs:comment "Explicit agreementDocument link from a EconomicAgreement to a AgreementDocument in the bounded record profile."@en .
+e:agreementDocument a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:range e:AgreementDocument ; rdfs:label "has recorded agreement document"@en ; rdfs:comment "Explicit agreementDocument link from a EconomicAgreement to a AgreementDocument in the bounded record profile."@en .
 e:holdingAgent a owl:ObjectProperty ; rdfs:domain e:ResourceHoldingRecord ; rdfs:range e:EconomicAgent ; rdfs:label "holdingAgent"@en ; rdfs:comment "Explicit holdingAgent link from a ResourceHoldingRecord to a EconomicAgent in the bounded record profile."@en .
 e:holdingResource a owl:ObjectProperty ; rdfs:domain e:ResourceHoldingRecord ; rdfs:range e:EconomicResource ; rdfs:label "holdingResource"@en ; rdfs:comment "Explicit holdingResource link from a ResourceHoldingRecord to a EconomicResource in the bounded record profile."@en .
 e:holdingKind a owl:ObjectProperty ; rdfs:domain e:ResourceHoldingRecord ; rdfs:range e:ResourceHoldingKind ; rdfs:label "holdingKind"@en ; rdfs:comment "Explicit holdingKind link from a ResourceHoldingRecord to a ResourceHoldingKind in the bounded record profile."@en .
@@ -38,7 +38,7 @@ e:applicableLegalRule a owl:ObjectProperty ; rdfs:domain e:LegalApplicabilityRec
 e:applicableJurisdiction a owl:ObjectProperty ; rdfs:domain e:LegalApplicabilityRecord ; rdfs:range e:Jurisdiction ; rdfs:label "applicableJurisdiction"@en ; rdfs:comment "Explicit applicableJurisdiction link from a LegalApplicabilityRecord to a Jurisdiction in the bounded record profile."@en .
 e:legalApplicabilityValidity a owl:ObjectProperty ; rdfs:domain e:LegalApplicabilityRecord ; rdfs:range e:TemporalContext ; rdfs:label "legalApplicabilityValidity"@en ; rdfs:comment "Explicit legalApplicabilityValidity link from a LegalApplicabilityRecord to a TemporalContext in the bounded record profile."@en .
 e:legalExceptionStatus a owl:ObjectProperty ; rdfs:domain e:LegalApplicabilityRecord ; rdfs:range e:ExceptionStatus ; rdfs:label "legalExceptionStatus"@en ; rdfs:comment "Explicit legalExceptionStatus link from a LegalApplicabilityRecord to a ExceptionStatus in the bounded record profile."@en .
-e:legalRuleText a owl:ObjectProperty ; rdfs:domain e:LegalRule ; rdfs:range e:LegalRuleText ; rdfs:label "legalRuleText"@en ; rdfs:comment "Explicit legalRuleText link from a LegalRule to a LegalRuleText in the bounded record profile."@en .
+e:legalRuleText a owl:ObjectProperty ; rdfs:domain e:LegalRule ; rdfs:range e:LegalRuleText ; rdfs:label "has legal rule text"@en ; rdfs:comment "Explicit legalRuleText link from a LegalRule to a LegalRuleText in the bounded record profile."@en .
 e:PossessionHolding a owl:NamedIndividual, e:ResourceHoldingKind ; rdfs:label "PossessionHolding"@en ; rdfs:comment "Controlled designation PossessionHolding for ResourceHoldingKind records."@en .
 e:CustodyHolding a owl:NamedIndividual, e:ResourceHoldingKind ; rdfs:label "CustodyHolding"@en ; rdfs:comment "Controlled designation CustodyHolding for ResourceHoldingKind records."@en .
 e:ControlHolding a owl:NamedIndividual, e:ResourceHoldingKind ; rdfs:label "ControlHolding"@en ; rdfs:comment "Controlled designation ControlHolding for ResourceHoldingKind records."@en .
@@ -60,7 +60,7 @@ e:agreementTerms a owl:ObjectProperty ; rdfs:domain e:EconomicAgreement ; rdfs:r
 e:assessedAgreement a owl:ObjectProperty ; rdfs:domain e:LegalEnforceabilityAssessment ; rdfs:range e:EconomicAgreement ; rdfs:label "assessedAgreement"@en ; rdfs:comment "Agreement whose enforceability is being assessed."@en .
 e:assessmentJurisdiction a owl:ObjectProperty ; rdfs:domain e:LegalEnforceabilityAssessment ; rdfs:range e:Jurisdiction ; rdfs:label "assessmentJurisdiction"@en ; rdfs:comment "Jurisdiction to which this recorded assessment is limited."@en .
 e:enforceabilityValidity a owl:ObjectProperty ; rdfs:domain e:LegalEnforceabilityAssessment ; rdfs:range e:TemporalContext ; rdfs:label "enforceabilityValidity"@en ; rdfs:comment "Temporal qualification of this assessment, not of the agreement as a whole."@en .
-e:enforceabilityStatus a owl:ObjectProperty ; rdfs:domain e:LegalEnforceabilityAssessment ; rdfs:range e:EnforceabilityStatus ; rdfs:label "enforceabilityStatus"@en ; rdfs:comment "Explicit conclusion of the recorded assessment, not a derived legal judgment."@en .
+e:enforceabilityStatus a owl:ObjectProperty ; rdfs:domain e:LegalEnforceabilityAssessment ; rdfs:range e:EnforceabilityStatus ; rdfs:label "records enforceability status"@en ; rdfs:comment "Explicit conclusion of the recorded assessment, not a derived legal judgment."@en .
 e:RecordedEnforceable a owl:NamedIndividual, e:EnforceabilityStatus ; rdfs:label "RecordedEnforceable"@en ; rdfs:comment "Explicit recorded assessment that the agreement is enforceable within the stated scope."@en .
 e:RecordedNotEnforceable a owl:NamedIndividual, e:EnforceabilityStatus ; rdfs:label "RecordedNotEnforceable"@en ; rdfs:comment "Explicit recorded assessment that the agreement is not enforceable within the stated scope."@en .
 e:EnforceabilityUndetermined a owl:NamedIndividual, e:EnforceabilityStatus ; rdfs:label "EnforceabilityUndetermined"@en ; rdfs:comment "Recorded assessment leaves enforceability undetermined within the stated scope."@en .
@@ -69,3 +69,42 @@ e:EnforceabilityUndetermined a owl:NamedIndividual, e:EnforceabilityStatus ; rdf
 [] a owl:AllDifferent ; owl:distinctMembers (e:ExceptionApplies e:ExceptionDoesNotApply e:ExceptionUnknown) .
 [] a owl:AllDifferent ; owl:distinctMembers (e:RecordedEnforceable e:RecordedNotEnforceable e:EnforceabilityUndetermined) .
 e:LegalEnforceabilityAssessment owl:disjointWith e:EconomicAgreement, e:AgreementDocument, e:LegalApplicabilityRecord .
+
+# Shared applicability assessment vocabulary: information content, not a legal occurrence.
+e:RegulatoryApplicabilityAssessment a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "regulatory applicability assessment"@en ;
+  rdfs:comment "Attributed assessment of whether a specified rule or guidance applies to conduct in a stated jurisdiction, period or procedural context; neither a legal verdict nor an assertion of compliance or breach."@en .
+
+e:regulatoryAssessmentRule a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "regulatoryAssessmentRule"@en ;
+  rdfs:comment "Rule or guidance considered in an assessment."@en .
+
+e:regulatoryAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "regulatoryAssessmentContext"@en ;
+  rdfs:comment "Jurisdictional and temporal context of a regulatory assessment."@en .
+
+e:regulatoryAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "regulatoryAssessmentClaim"@en ;
+  rdfs:comment "Qualified claim concerning applicability, not automated legal interpretation."@en .
+
+e:regulatoryRuleApplicabilityAssessmentLegalText a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:LegalRuleText ;
+  rdfs:label "regulatory assessment legal text"@en ;
+  rdfs:comment "Versioned legal or guidance text evaluated for applicability."@en .
+
+e:regulatoryRuleApplicabilityAssessmentJurisdiction a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Jurisdiction ;
+  rdfs:label "regulatory assessment jurisdiction"@en ;
+  rdfs:comment "Legal jurisdiction being assessed; never inferred globally."@en .
+
+e:regulatoryRuleApplicabilityAssessmentValidity a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:TemporalContext ;
+  rdfs:label "regulatory assessment validity"@en ;
+  rdfs:comment "Temporal interval or procedural qualification assessed for the rule."@en .

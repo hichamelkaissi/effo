@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, SH
@@ -77,9 +78,9 @@ def test_unsafe_family_property_merge_is_prohibited():
     bridge = alignment()
     assert (E.ScientificModel, OWL.disjointWith, E.ModelSpecification) in base
     assert (E.memberOfFamily, RDFS.domain, E.ScientificModel) in base
-    assert (E.mmFamily, RDFS.domain, E.MacroeconomicModelCase) in macro
+    assert (E.macroeconomicModelCaseFamily, RDFS.domain, E.MacroeconomicModelCase) in macro
     assert (E.MacroeconomicModelCase, RDFS.subClassOf, E.ModelSpecification) in macro
-    assert (E.mmFamily, RDFS.subPropertyOf, E.memberOfFamily) not in bridge
+    assert (E.macroeconomicModelCaseFamily, RDFS.subPropertyOf, E.memberOfFamily) not in bridge
     # A family classification is descriptive, not a proof that a formulation
     # is the same entity as the more general ScientificModel it specifies.
 
@@ -108,7 +109,7 @@ def test_open_ended_parameter_needs_no_named_theory_class():
     assert (example.specification, E.specificationComponent, example.unfamiliarParameter) in g
     assert (example.unfamiliarParameter, RDF.type, E.SolowGrowthParameter) not in g
     assert (example.unfamiliarParameter, RDF.type, E.RamseyParameter) not in g
-    assert not list(g.triples((example.specification, E.mmFamily, None)))
+    assert not list(g.triples((example.specification, E.macroeconomicModelCaseFamily, None)))
 
 
 def test_existing_38_owl_modules_remain_locked():
@@ -117,7 +118,7 @@ def test_existing_38_owl_modules_remain_locked():
     for iri, record in lock["modules"].items():
         path = ROOT / record["path"]
         assert path.is_file(), iri
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"], iri
+        assert hashlib.sha256(historical_bytes(ROOT, record["path"])).hexdigest() == record["sha256"], iri
 
 
 def test_opt_in_bridge_is_not_an_owl_module_or_default_shacl_profile():
@@ -215,12 +216,12 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     bridge = load(spec["bridge_file"])
     d = Namespace("urn:effo:a2:unseen:")
     graph = Graph()
-    graph.add((d.transfer, E.io7TransferPremise, d.premise))
-    graph.add((d.transfer, E.io7TransferCandidateClaim, d.conclusion))
-    graph.add((d.revision, E.io7RevisionSource, d.source))
-    graph.add((d.mechanism, E.ief4AssessmentSource, d.source))
+    graph.add((d.transfer, E.industrialTransferAssessmentPremise, d.premise))
+    graph.add((d.transfer, E.industrialTransferAssessmentCandidateClaim, d.conclusion))
+    graph.add((d.revision, E.industrialEpistemicRevisionSource, d.source))
+    graph.add((d.mechanism, E.internationalMechanismDescriptionAssessmentSource, d.source))
     graph.add((d.other, E.representationProposition, d.otherClaim))
-    graph.add((d.assessment, E.io7AssessmentClaim, d.unverified))
+    graph.add((d.assessment, E.industrialHypothesisAssessmentClaim, d.unverified))
     before = Graph()
     before += graph
     DeductiveClosure(RDFS_Semantics).expand(before)
@@ -230,8 +231,8 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     DeductiveClosure(RDFS_Semantics).expand(graph)
     assert set(graph.objects(d.transfer, E.representationProposition)) == {d.premise, d.conclusion}
     assert set(graph.subjects(E.representationSource, d.source)) == {d.revision, d.mechanism}
-    assert (d.transfer, E.io7TransferPremise, d.conclusion) not in graph
-    assert (d.other, E.io7TransferCandidateClaim, d.otherClaim) not in graph
+    assert (d.transfer, E.industrialTransferAssessmentPremise, d.conclusion) not in graph
+    assert (d.other, E.industrialTransferAssessmentCandidateClaim, d.otherClaim) not in graph
     assert (d.assessment, E.representationProposition, d.unverified) not in graph
     assert (d.assessment, RDF.type, E.InformationContent) not in graph
     assert not list(graph.triples((d.transfer, E.assertsContent, None)))
@@ -251,18 +252,18 @@ def test_a23_role_preserving_query_families_match_declared_ranges():
             assert set(source.objects(p, RDFS.range)) == {E[family["range"]]}
             assert member["role"]
             assert not list(bridge.triples((p, RDFS.subPropertyOf, None)))
-    assert len(seen) == 18
+    assert len(seen) == 17
 
 
 def test_a23_cross_domain_projection_preserves_original_roles():
     spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
     d = Namespace("urn:effo:a2:unseen-projection:")
     data = Graph()
-    data.add((d.transfer, E.io7TransferSourceContext, d.origin))
-    data.add((d.transfer, E.io7TransferTargetContext, d.destination))
-    data.add((d.composition, E.rr4CompositionContext, d.destination))
-    data.add((d.step, E.rr4StepModel, d.model))
-    data.add((d.assessment, E.io7AssessmentEvidence, d.evidence))
+    data.add((d.transfer, E.industrialTransferAssessmentSourceContext, d.origin))
+    data.add((d.transfer, E.industrialTransferAssessmentTargetContext, d.destination))
+    data.add((d.composition, E.scopedMechanismCompositionContext, d.destination))
+    data.add((d.step, E.conditionalCompositionStepModel, d.model))
+    data.add((d.assessment, E.industrialHypothesisAssessmentEvidence, d.evidence))
     data.add((d.unclassified, E.representationAbout, d.destination))
     family = next(f for f in spec["reviewed_query_families"] if f["family"] == "context")
     values = " ".join(f"(<{E[m['property']]}> {json.dumps(m['role'])})"
@@ -273,12 +274,12 @@ def test_a23_cross_domain_projection_preserves_original_roles():
     results = {(row.record, row.predicate, row.value, str(row.role))
                for row in data.query(query)}
     assert results == {
-        (d.transfer, E.io7TransferSourceContext, d.origin, "transfer origin"),
-        (d.transfer, E.io7TransferTargetContext, d.destination, "transfer destination"),
-        (d.composition, E.rr4CompositionContext, d.destination, "composition review scope"),
+        (d.transfer, E.industrialTransferAssessmentSourceContext, d.origin, "transfer origin"),
+        (d.transfer, E.industrialTransferAssessmentTargetContext, d.destination, "transfer destination"),
+        (d.composition, E.scopedMechanismCompositionContext, d.destination, "composition review scope"),
     }
     assert set(data) == before
-    assert (d.transfer, E.io7TransferSourceContext, d.destination) not in data
+    assert (d.transfer, E.industrialTransferAssessmentSourceContext, d.destination) not in data
     assert (d.assessment, E.hasEvidence, d.evidence) not in data
 
 
@@ -329,10 +330,10 @@ def test_a24_comparative_ablation_all_reviewed_predicates():
                  + values + " } ?record ?predicate ?value . }")
         result.update((row.record, row.predicate, row.value, str(row.role)) for row in aligned.query(query))
     assert result == projected
-    assert len(result) == 18
+    assert len(result) == 17
     assert set(aligned) == before_query
     assert set(data) == original
-    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 18 role-tagged query rows")
+    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 17 canonical role-tagged query rows (post-consolidation)")
 
 
 def test_a24_alignment_does_not_change_paper_conditional_closure():

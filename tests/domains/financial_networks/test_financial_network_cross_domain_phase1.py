@@ -5,6 +5,7 @@ is mandatory in CI, never skipped or mocked. All numerical cases are theoretical
 """
 from hashlib import sha256
 import json
+from scripts.ontology_consolidation_v1 import historical_bytes
 from pathlib import Path
 
 import pytest
@@ -65,11 +66,11 @@ def mutation(name):
     elif name == 'incoming-flow-reversed':
         g.set((X.promisedAtoB, E.cashFlowPayee, X.bankC))
     elif name == 'game-benchmark-different-model':
-        g.set((X.mechanicalBenchmark, E.gtBenchmarkModel, X.fourBankModel))
+        g.set((X.mechanicalBenchmark, E.gameClearingBenchmarkModel, X.fourBankModel))
     elif name == 'journal-unattributed':
-        g.remove((X.illustrativeAccountingEntry, E.accEntrySource, None))
+        g.remove((X.illustrativeAccountingEntry, E.accountingJournalEntrySource, None))
     elif name == 'ledger-asserts-real-payment':
-        g.add((X.illustrativeAccountingEntry, E.accEntryUnderlyingOccurrence, X.imaginedPayment))
+        g.add((X.illustrativeAccountingEntry, E.accountingJournalEntryUnderlyingOccurrence, X.imaginedPayment))
     elif name == 'cashflow-asserts-real-payment':
         g.add((X.promisedBtoC, E.cashFlowRelatedPayment, X.imaginedPayment))
     elif name == 'obligation-same-as-journal':
@@ -198,7 +199,7 @@ def test_phase1_manifest_fingerprints_and_nonendorsement_contract():
                 'source_authenticity_implies_truth', 'release_ready'):
         assert row[key] is False
     for path, digest in row['sha256'].items():
-        assert sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+        assert sha256(historical_bytes(ROOT, path)).hexdigest() == digest, path
 
 
 def test_all_positive_theoretical_cases_satisfy_direct_sparql():

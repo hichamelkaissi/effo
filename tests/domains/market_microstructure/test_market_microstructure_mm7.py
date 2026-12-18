@@ -66,7 +66,7 @@ def novel_case():
         (N.explanationB,E.pricingSubject,N.allocation),
         (N.explanationB,E.mechanismSpecification,N.modelBehavioural),
         (N.strategy,RDF.type,E.GameStrategySpecification),
-        (N.strategy,E.gtStrategyModel,N.modelPhysical),
+        (N.strategy,E.gameStrategySpecificationModel,N.modelPhysical),
         (N.p1,RDF.type,E.Proposition), (N.p2,RDF.type,E.Proposition),
         (N.conclusion,RDF.type,E.Proposition),
         (N.rule,RDF.type,E.ScopedInferenceRule),

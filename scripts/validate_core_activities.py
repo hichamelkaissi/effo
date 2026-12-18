@@ -14,7 +14,7 @@ LOCK='docs/specifications/core/activities-dependency-lock-alpha1.json'
 def activities_closure(root=ROOT):
     root=Path(root); base=verify(root)
     paths=[*foundation_paths(root),*[root/'ontology/core'/f'{m}.ttl' for m in ('agents','resources','rights-obligations','value-money','activities')]]
-    actual=resolve(ontology_inventory(root,paths=paths),entry=str(E['ontology/core/activities']))
+    actual=resolve(ontology_inventory(root,historical=True,paths=paths),entry=str(E['ontology/core/activities']))
     require(actual==json.loads((root/LOCK).read_text()),'Activities closure lock mismatch')
     require({k:actual['modules'][k] for k in base['modules']}==base['modules'],'Foundation mismatch')
     return actual

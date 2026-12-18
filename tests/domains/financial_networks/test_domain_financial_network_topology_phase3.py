@@ -33,38 +33,38 @@ def example():
         g.add((s, p, o))
     def dec(v):
         return Literal(v, datatype=XSD.decimal)
-    put(X.snapshot, E.fnSnapshotAsOf, Literal("2026-12-10", datatype=XSD.date))
+    put(X.snapshot, E.financialNetworkSnapshotAsOf, Literal("2026-12-10", datatype=XSD.date))
     for member in (X.a, X.b):
-        put(X.snapshot, E.fnSnapshotMember, member)
-    put(X.snapshot, E.fnSnapshotEntry, X.liability)
-    put(X.layer, E.fnLayerSnapshot, X.snapshot)
-    put(X.layer, E.fnLayerSource, X.source)
-    put(X.layer, E.fnLayerEntry, X.liability)
-    put(X.layer, E.fnLayerChannel, Literal("interbank-credit"))
-    put(X.layer, E.fnLayerAsOf, Literal("2026-12-10", datatype=XSD.date))
+        put(X.snapshot, E.financialNetworkSnapshotMember, member)
+    put(X.snapshot, E.financialNetworkSnapshotEntry, X.liability)
+    put(X.layer, E.financialNetworkLayerSnapshot, X.snapshot)
+    put(X.layer, E.financialNetworkLayerSource, X.source)
+    put(X.layer, E.financialNetworkLayerEntry, X.liability)
+    put(X.layer, E.financialNetworkLayerChannel, Literal("interbank-credit"))
+    put(X.layer, E.financialNetworkLayerAsOf, Literal("2026-12-10", datatype=XSD.date))
     for predicate, obj in [
-        (E.fnEstimateLayer, X.layer), (E.fnEstimateDebtor, X.a),
-        (E.fnEstimateCreditor, X.b), (E.fnEstimateSource, X.source),
-        (E.fnEstimateAmount, dec("50")), (E.fnEstimateLowerBound, dec("40")),
-        (E.fnEstimateUpperBound, dec("60")),
-        (E.fnEstimateUnit, Literal("GBP-million")),
-        (E.fnEstimateMethod, Literal("illustrative synthetic reconstruction")),
-        (E.fnEstimateStatus, Literal("reconstructed")),
+        (E.financialNetworkExposureEstimateLayer, X.layer), (E.financialNetworkExposureEstimateDebtor, X.a),
+        (E.financialNetworkExposureEstimateCreditor, X.b), (E.financialNetworkExposureEstimateSource, X.source),
+        (E.financialNetworkExposureEstimateAmount, dec("50")), (E.financialNetworkExposureEstimateLowerBound, dec("40")),
+        (E.financialNetworkExposureEstimateUpperBound, dec("60")),
+        (E.financialNetworkExposureEstimateUnit, Literal("GBP-million")),
+        (E.financialNetworkExposureEstimateMethod, Literal("illustrative synthetic reconstruction")),
+        (E.financialNetworkExposureEstimateStatus, Literal("reconstructed")),
     ]:
         put(X.estimate, predicate, obj)
     for predicate, obj in [
-        (E.fnTopologyLayer, X.layer), (E.fnTopologyModel, X.model),
-        (E.fnTopologyMetric, Literal("directed-edge-count")),
-        (E.fnTopologyValue, dec("1")),
-        (E.fnTopologyConvention, Literal("directed, unweighted, two vertices")),
+        (E.financialNetworkTopologyMeasureLayer, X.layer), (E.financialNetworkTopologyMeasureModel, X.model),
+        (E.financialNetworkTopologyMeasureMetric, Literal("directed-edge-count")),
+        (E.financialNetworkTopologyMeasureValue, dec("1")),
+        (E.financialNetworkTopologyMeasureConvention, Literal("directed, unweighted, two vertices")),
     ]:
         put(X.metric, predicate, obj)
     for predicate, obj in [
-        (E.fnNettingLayer, X.layer), (E.fnNettingSource, X.source),
-        (E.fnNettingSetIdentifier, Literal("hypothetical-set")),
-        (E.fnNettingGrossAmount, dec("100")), (E.fnNettingNetAmount, dec("50")),
-        (E.fnNettingUnit, Literal("GBP-million")),
-        (E.fnNettingAssumptions, Literal("hypothetical enforceable bilateral netting")),
+        (E.financialNetworkNettingAssessmentLayer, X.layer), (E.financialNetworkNettingAssessmentSource, X.source),
+        (E.financialNetworkNettingAssessmentSetIdentifier, Literal("hypothetical-set")),
+        (E.financialNetworkNettingAssessmentGrossAmount, dec("100")), (E.financialNetworkNettingAssessmentNetAmount, dec("50")),
+        (E.financialNetworkNettingAssessmentUnit, Literal("GBP-million")),
+        (E.financialNetworkNettingAssessmentAssumptions, Literal("hypothetical enforceable bilateral netting")),
     ]:
         put(X.netting, predicate, obj)
     return g
@@ -109,27 +109,27 @@ def test_synthetic_positive_case_passes_real_pyshacl():
 def test_adversarial_record_is_rejected(mutation):
     g = example()
     if mutation == "different_date":
-        g.set((X.layer, E.fnLayerAsOf, Literal("2026-12-09", datatype=XSD.date)))
+        g.set((X.layer, E.financialNetworkLayerAsOf, Literal("2026-12-09", datatype=XSD.date)))
     elif mutation == "missing_member":
-        g.remove((X.snapshot, E.fnSnapshotMember, X.b))
+        g.remove((X.snapshot, E.financialNetworkSnapshotMember, X.b))
     elif mutation == "unlinked_entry":
-        g.remove((X.snapshot, E.fnSnapshotEntry, X.liability))
+        g.remove((X.snapshot, E.financialNetworkSnapshotEntry, X.liability))
     elif mutation == "negative_exposure":
-        g.set((X.estimate, E.fnEstimateAmount, Literal("-1", datatype=XSD.decimal)))
+        g.set((X.estimate, E.financialNetworkExposureEstimateAmount, Literal("-1", datatype=XSD.decimal)))
     elif mutation == "out_of_bounds":
-        g.set((X.estimate, E.fnEstimateAmount, Literal("61", datatype=XSD.decimal)))
+        g.set((X.estimate, E.financialNetworkExposureEstimateAmount, Literal("61", datatype=XSD.decimal)))
     elif mutation == "below_lower_bound":
-        g.set((X.estimate, E.fnEstimateAmount, Literal("39", datatype=XSD.decimal)))
+        g.set((X.estimate, E.financialNetworkExposureEstimateAmount, Literal("39", datatype=XSD.decimal)))
     elif mutation == "reversed_bounds":
-        g.set((X.estimate, E.fnEstimateLowerBound, Literal("70", datatype=XSD.decimal)))
+        g.set((X.estimate, E.financialNetworkExposureEstimateLowerBound, Literal("70", datatype=XSD.decimal)))
     elif mutation == "same_endpoints":
-        g.set((X.estimate, E.fnEstimateCreditor, X.a))
+        g.set((X.estimate, E.financialNetworkExposureEstimateCreditor, X.a))
     elif mutation == "unapproved_status":
-        g.set((X.estimate, E.fnEstimateStatus, Literal("verified-truth")))
+        g.set((X.estimate, E.financialNetworkExposureEstimateStatus, Literal("verified-truth")))
     elif mutation == "net_above_gross":
-        g.set((X.netting, E.fnNettingNetAmount, Literal("101", datatype=XSD.decimal)))
+        g.set((X.netting, E.financialNetworkNettingAssessmentNetAmount, Literal("101", datatype=XSD.decimal)))
     elif mutation == "missing_convention":
-        g.remove((X.metric, E.fnTopologyConvention, None))
+        g.remove((X.metric, E.financialNetworkTopologyMeasureConvention, None))
     valid, report = validate(g)
     assert not valid, (mutation, report)
 
@@ -154,14 +154,14 @@ def test_bounds_sparql_query_rejects_both_sides_without_pyshacl_inference():
         ("50", None, None, False),
     ]:
         data = example()
-        data.set((X.estimate, E.fnEstimateAmount, Literal(amount, datatype=XSD.decimal)))
+        data.set((X.estimate, E.financialNetworkExposureEstimateAmount, Literal(amount, datatype=XSD.decimal)))
         if lower is None:
-            data.remove((X.estimate, E.fnEstimateLowerBound, None))
+            data.remove((X.estimate, E.financialNetworkExposureEstimateLowerBound, None))
         else:
-            data.set((X.estimate, E.fnEstimateLowerBound, Literal(lower, datatype=XSD.decimal)))
+            data.set((X.estimate, E.financialNetworkExposureEstimateLowerBound, Literal(lower, datatype=XSD.decimal)))
         if upper is None:
-            data.remove((X.estimate, E.fnEstimateUpperBound, None))
+            data.remove((X.estimate, E.financialNetworkExposureEstimateUpperBound, None))
         else:
-            data.set((X.estimate, E.fnEstimateUpperBound, Literal(upper, datatype=XSD.decimal)))
+            data.set((X.estimate, E.financialNetworkExposureEstimateUpperBound, Literal(upper, datatype=XSD.decimal)))
         got = bool(list(data.query(controls[0], initBindings={"this": X.estimate})))
         assert got == violates, (amount, lower, upper, got)

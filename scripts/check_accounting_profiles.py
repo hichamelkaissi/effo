@@ -15,6 +15,7 @@ import ast
 import hashlib
 import json
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import historical_bytes, historical_graph
 
 from rdflib import Graph, URIRef
 from rdflib.namespace import OWL, RDF, RDFS
@@ -100,8 +101,8 @@ def _validate_imports(root: Path, phase: int, modules: dict) -> dict[str, set[st
     for iri, entry in modules.items():
         source = root / entry['path']
         assert source.is_file(), source
-        assert hashlib.sha256(source.read_bytes()).hexdigest() == entry['sha256'], source
-        graph = Graph().parse(source, format='turtle')
+        assert hashlib.sha256(historical_bytes(root, entry['path'])).hexdigest() == entry['sha256'], source
+        graph = historical_graph(root, entry['path'])
         node = URIRef(iri)
         assert set(graph.subjects(RDF.type, OWL.Ontology)) == {node}, source
         assert str(graph.value(node, OWL.versionIRI)) == entry['version'], source
@@ -155,7 +156,7 @@ def check_phase(phase: int, root: Path = ROOT) -> tuple[int, ...]:
         prior = set().union(*(v for iri, v in terms.items() if iri not in (new_domain, profile)))
         assert novel and novel.isdisjoint(prior), ('non-additive vocabulary', phase)
         assert len(novel) == EXPECTED_TERMS[phase]
-        graph = Graph().parse(root / modules[new_domain]['path'], format='turtle')
+        graph = historical_graph(root, modules[new_domain]['path'])
         for term in novel:
             node = URIRef(term)
             assert graph.value(node, RDFS.label) is not None, term

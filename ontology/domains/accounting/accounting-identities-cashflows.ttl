@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/accounting-identities-cashflows> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-identities-cashflows/0.1.0-alpha.1> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-identities-cashflows/0.1.0-alpha.2> ;
   owl:imports <https://w3id.org/effo/ontology/domains/accounting-integrity-reconciliation> ;
   rdfs:label "Accounting statement identities and cash-flow bridges"@en ;
   rdfs:comment "Framework-qualified records of proposed statement identities and stock-flow bridges, without universal numeric axioms or economic-truth endorsement."@en .
@@ -21,42 +21,42 @@ e:AccountingStockFlowBridge a owl:Class ; rdfs:subClassOf e:InformationContent ;
   rdfs:label "AccountingStockFlowBridge"@en ;
   rdfs:comment "A documented bridge between an opening and closing reported monetary stock, cash flows and optional non-cash adjustments, not an assertion of actual cash movements."@en .
 
-e:accIdentityStatement a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingFinancialStatement ;
-  rdfs:label "accIdentityStatement"@en ; rdfs:comment "Statement in which the identity is reported or assessed."@en .
-e:accIdentityFramework a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingFramework ;
-  rdfs:label "accIdentityFramework"@en ; rdfs:comment "Accounting framework governing the proposed identity."@en .
-e:accIdentityPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:TemporalContext ;
-  rdfs:label "accIdentityPeriod"@en ; rdfs:comment "Reporting period of the identity assessment."@en .
-e:accIdentitySource a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:SourceVersion ;
-  rdfs:label "accIdentitySource"@en ; rdfs:comment "Versioned source for the identity assertion, not independent corroboration."@en .
-e:accIdentityReportedTotal a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:QuantityValue ;
-  rdfs:label "accIdentityReportedTotal"@en ; rdfs:comment "Reported comparison total; it may be erroneous or economically misleading."@en .
-e:accIdentityTerm a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingIdentityTerm ;
-  rdfs:label "accIdentityTerm"@en ; rdfs:comment "A component term included in the proposed identity."@en .
-e:accIdentityTermQuantity a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range e:QuantityValue ;
-  rdfs:label "accIdentityTermQuantity"@en ; rdfs:comment "Quantity measured for this component."@en .
-e:accIdentityTermLine a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range e:AccountingStatementLine ;
-  rdfs:label "accIdentityTermLine"@en ; rdfs:comment "Optional statement line supplying the reported component."@en .
-e:accIdentityCoefficient a owl:DatatypeProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range xsd:decimal ;
-  rdfs:label "accIdentityCoefficient"@en ; rdfs:comment "Explicit signed coefficient, normally +1 or -1 in an opt-in exact monetary identity profile."@en .
-e:accIdentityKind a owl:DatatypeProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range xsd:string ;
-  rdfs:label "accIdentityKind"@en ; rdfs:comment "Open-ended description of the proposed identity, not a hardcoded chart of accounts."@en .
+e:accountingStatementIdentityAssessmentStatement a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingFinancialStatement ;
+  rdfs:label "accountingStatementIdentityAssessmentStatement"@en ; rdfs:comment "Statement in which the identity is reported or assessed."@en .
+e:accountingStatementIdentityAssessmentFramework a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingFramework ;
+  rdfs:label "accountingStatementIdentityAssessmentFramework"@en ; rdfs:comment "Accounting framework governing the proposed identity."@en .
+e:accountingStatementIdentityAssessmentPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:TemporalContext ;
+  rdfs:label "accountingStatementIdentityAssessmentPeriod"@en ; rdfs:comment "Reporting period of the identity assessment."@en .
+e:accountingStatementIdentityAssessmentSource a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:SourceVersion ;
+  rdfs:label "accountingStatementIdentityAssessmentSource"@en ; rdfs:comment "Versioned source for the identity assertion, not independent corroboration."@en .
+e:accountingStatementIdentityAssessmentReportedTotal a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingStatementIdentityAssessmentReportedTotal"@en ; rdfs:comment "Reported comparison total; it may be erroneous or economically misleading."@en .
+e:accountingStatementIdentityAssessmentTerm a owl:ObjectProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range e:AccountingIdentityTerm ;
+  rdfs:label "accountingStatementIdentityAssessmentTerm"@en ; rdfs:comment "A component term included in the proposed identity."@en .
+e:accountingIdentityTermQuantity a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingIdentityTermQuantity"@en ; rdfs:comment "Quantity measured for this component."@en .
+e:accountingIdentityTermLine a owl:ObjectProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range e:AccountingStatementLine ;
+  rdfs:label "accountingIdentityTermLine"@en ; rdfs:comment "Optional statement line supplying the reported component."@en .
+e:accountingIdentityTermCoefficient a owl:DatatypeProperty ; rdfs:domain e:AccountingIdentityTerm ; rdfs:range xsd:decimal ;
+  rdfs:label "accountingIdentityTermCoefficient"@en ; rdfs:comment "Explicit signed coefficient, normally +1 or -1 in an opt-in exact monetary identity profile."@en .
+e:accountingStatementIdentityAssessmentKind a owl:DatatypeProperty ; rdfs:domain e:AccountingStatementIdentityAssessment ; rdfs:range xsd:string ;
+  rdfs:label "accountingStatementIdentityAssessmentKind"@en ; rdfs:comment "Open-ended description of the proposed identity, not a hardcoded chart of accounts."@en .
 
-e:accBridgeStatement a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:AccountingFinancialStatement ;
-  rdfs:label "accBridgeStatement"@en ; rdfs:comment "Reported financial statement associated with this bridge."@en .
-e:accBridgeFramework a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:AccountingFramework ;
-  rdfs:label "accBridgeFramework"@en ; rdfs:comment "Accounting framework under which bridge values are interpreted."@en .
-e:accBridgePeriod a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:TemporalContext ;
-  rdfs:label "accBridgePeriod"@en ; rdfs:comment "Period over which the cash-flow bridge is assessed."@en .
-e:accBridgeSource a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:SourceVersion ;
-  rdfs:label "accBridgeSource"@en ; rdfs:comment "Versioned source of the bridge assessment."@en .
-e:accBridgeOpening a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
-  rdfs:label "accBridgeOpening"@en ; rdfs:comment "Reported opening balance in a stated unit."@en .
-e:accBridgeClosing a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
-  rdfs:label "accBridgeClosing"@en ; rdfs:comment "Reported closing balance in a stated unit."@en .
-e:accBridgeNetFlow a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
-  rdfs:label "accBridgeNetFlow"@en ; rdfs:comment "Signed reported net cash or other period flow under the identified convention."@en .
-e:accBridgeAdjustment a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
-  rdfs:label "accBridgeAdjustment"@en ; rdfs:comment "Optional signed adjustments such as foreign-exchange effects, separately reported from net cash flows."@en .
-e:accBridgeKind a owl:DatatypeProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range xsd:string ;
-  rdfs:label "accBridgeKind"@en ; rdfs:comment "Open-ended bridge classification; cash equivalence definitions require an externally selected framework profile."@en .
+e:accountingStockFlowBridgeStatement a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:AccountingFinancialStatement ;
+  rdfs:label "accountingStockFlowBridgeStatement"@en ; rdfs:comment "Reported financial statement associated with this bridge."@en .
+e:accountingStockFlowBridgeFramework a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:AccountingFramework ;
+  rdfs:label "accountingStockFlowBridgeFramework"@en ; rdfs:comment "Accounting framework under which bridge values are interpreted."@en .
+e:accountingStockFlowBridgePeriod a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:TemporalContext ;
+  rdfs:label "accountingStockFlowBridgePeriod"@en ; rdfs:comment "Period over which the cash-flow bridge is assessed."@en .
+e:accountingStockFlowBridgeSource a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:SourceVersion ;
+  rdfs:label "accountingStockFlowBridgeSource"@en ; rdfs:comment "Versioned source of the bridge assessment."@en .
+e:accountingStockFlowBridgeOpening a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingStockFlowBridgeOpening"@en ; rdfs:comment "Reported opening balance in a stated unit."@en .
+e:accountingStockFlowBridgeClosing a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingStockFlowBridgeClosing"@en ; rdfs:comment "Reported closing balance in a stated unit."@en .
+e:accountingStockFlowBridgeNetFlow a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingStockFlowBridgeNetFlow"@en ; rdfs:comment "Signed reported net cash or other period flow under the identified convention."@en .
+e:accountingStockFlowBridgeAdjustment a owl:ObjectProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range e:QuantityValue ;
+  rdfs:label "accountingStockFlowBridgeAdjustment"@en ; rdfs:comment "Optional signed adjustments such as foreign-exchange effects, separately reported from net cash flows."@en .
+e:accountingStockFlowBridgeKind a owl:DatatypeProperty ; rdfs:domain e:AccountingStockFlowBridge ; rdfs:range xsd:string ;
+  rdfs:label "accountingStockFlowBridgeKind"@en ; rdfs:comment "Open-ended bridge classification; cash equivalence definitions require an externally selected framework profile."@en .

@@ -29,19 +29,19 @@ e:ML7StudyEvidenceReview a sh:NodeShape ; sh:severity sh:Warning ;
  sh:targetClass e:StatisticalEvaluation ;
  sh:property [ sh:path e:assessmentTarget ; sh:nodeKind sh:BlankNodeOrIRI ] ;
  sh:property [ sh:path e:hasEvidence ; sh:nodeKind sh:BlankNodeOrIRI ] ;
- sh:property [ sh:path e:statEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+ sh:property [ sh:path e:statisticalEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
  sh:sparql [ sh:severity sh:Warning ;
    sh:message "The supportive assessment relies on explicitly derived assessment data. Review the validation design and claims of generalisation." ;
    sh:select """PREFIX e: <https://w3id.org/effo/>
     SELECT $this ?dataset ?training WHERE {
-      $this e:assessmentConclusion e:Supports ; e:statEvaluationDataset ?dataset .
+      $this e:assessmentConclusion e:Supports ; e:statisticalEvaluationDataset ?dataset .
       ?plan e:validationEvaluation $this ; e:validationTrainingData ?training .
-      ?dataset e:statDatasetDerivedFrom+ ?training .
+      ?dataset e:statisticalDatasetDerivedFrom+ ?training .
     }""" ] ;
  sh:sparql [ sh:severity sh:Warning ;
    sh:message "Supportive assessment evidence and its dataset are attributed to versions of the same work; examine independence." ;
    sh:select """PREFIX e: <https://w3id.org/effo/>
     SELECT $this ?work WHERE {
       $this e:assessmentConclusion e:Supports ; e:hasEvidence/e:evidenceSource/e:sourceWork ?work ;
-            e:statEvaluationDataset/e:statDatasetSource/e:sourceWork ?work .
+            e:statisticalEvaluationDataset/e:statisticalDatasetSource/e:sourceWork ?work .
     }""" ] .

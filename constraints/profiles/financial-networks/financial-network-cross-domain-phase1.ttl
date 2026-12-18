@@ -57,14 +57,14 @@ SELECT $this WHERE {
 PREFIX e: <https://w3id.org/effo/>
 SELECT $this WHERE {
  $this n:model ?model ; n:gameBenchmark ?benchmark ; n:gameOutcome ?outcome .
- FILTER NOT EXISTS { ?model a e:ModelSpecification . ?benchmark e:gtBenchmarkModel ?model . ?outcome e:gtOutcomeModel ?model . }
+ FILTER NOT EXISTS { ?model a e:ModelSpecification . ?benchmark e:gameClearingBenchmarkModel ?model . ?outcome e:gameFinancialCoordinationOutcomeModel ?model . }
 }""" ] ;
   sh:sparql [ sh:message "An illustrative journal entry is not a proved payment occurrence; its versioned source must be explicit." ;
     sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
 PREFIX e: <https://w3id.org/effo/>
 SELECT $this WHERE {
  $this n:accountingEntry ?entry ; n:source ?source .
- FILTER NOT EXISTS { ?entry a e:AccountingJournalEntry ; e:accEntrySource ?source . ?source a e:SourceVersion . }
+ FILTER NOT EXISTS { ?entry a e:AccountingJournalEntry ; e:accountingJournalEntrySource ?source . ?source a e:SourceVersion . }
 }""" ] ;
   sh:sparql [ sh:message "A Guardian warrant may record sourced premises but not a supported/verified economic truth disposition in this synthetic case." ;
     sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
@@ -82,7 +82,7 @@ PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE {
  $this n:scheduledFlow ?flow ; n:accountingEntry ?entry ; n:obligation ?obligation .
- { ?entry e:accEntryUnderlyingOccurrence ?occurrence }
+ { ?entry e:accountingJournalEntryUnderlyingOccurrence ?occurrence }
  UNION { ?flow e:cashFlowRelatedPayment ?payment }
  UNION { ?flow owl:sameAs ?something }
  UNION { ?obligation owl:sameAs ?entry }

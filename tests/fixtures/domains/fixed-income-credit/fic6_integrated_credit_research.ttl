@@ -89,9 +89,9 @@ f:proposedPayment a e:Entity .  # Deliberately NOT a PaymentActivity.
 f:positionMeasurement a e:StockMeasurement ; e:measurementSubject f:position ;
     e:measurementContext f:reportContext ; e:measurementTime f:reportPeriod ;
     e:measurementAmount f:valuationQuantity .
-f:statementLine a e:AccountingStatementLine ; e:accLineMeasurement f:positionMeasurement .
-f:statement a e:AccountingFinancialStatement ; e:accStatementSource f:filingSource ;
-    e:accStatementPeriod f:reportPeriod ; e:accStatementLine f:statementLine .
+f:statementLine a e:AccountingStatementLine ; e:accountingStatementLineMeasurement f:positionMeasurement .
+f:statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource f:filingSource ;
+    e:accountingFinancialStatementPeriod f:reportPeriod ; e:accountingFinancialStatementLine f:statementLine .
 
 # Banking: hypothetical liquidity effect of a scheduled coupon, not a cash payment.
 f:composition a e:PositionCompositionSpecification ; e:positionCompositionSubject f:bank ;
@@ -111,8 +111,8 @@ f:corporateScenario a e:ValuationScenarioSpecification ; e:scenarioSubject f:bon
     e:scenarioContext f:scenarioContext ; e:scenarioSource f:researchSource .
 
 # Financial network: reported edge, not identity with the obligation or an actual payment.
-f:networkEntry a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:issuer ;
-    e:fnEntryCreditor f:holder ; e:fnEntryObligation f:couponDuty ;
-    e:fnEntryScheduledFlow f:couponFlow ; e:fnEntrySource f:networkSource .
-f:networkSnapshot a e:FinancialNetworkSnapshot ; e:fnSnapshotEntry f:networkEntry ;
-    e:fnSnapshotSource f:networkSource .
+f:networkEntry a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor f:issuer ;
+    e:financialNetworkLiabilityEntryCreditor f:holder ; e:financialNetworkLiabilityEntryObligation f:couponDuty ;
+    e:financialNetworkLiabilityEntryScheduledFlow f:couponFlow ; e:financialNetworkLiabilityEntrySource f:networkSource .
+f:networkSnapshot a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotEntry f:networkEntry ;
+    e:financialNetworkSnapshotSource f:networkSource .

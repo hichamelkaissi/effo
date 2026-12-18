@@ -46,11 +46,11 @@ def yes(world,q):return bool(world.query(q).askAnswer)
 
 def test_mm5_financial_data_parse(financial):assert len(financial)>45
 def test_mm5_unseen_data_parse(unseen):assert len(unseen)>20
-def test_mm5_strategy_is_model_scoped(financial):assert (F.quoteStrategy,E.gtStrategyModel,F.modelInfo) in financial
-def test_mm5_competing_strategy_models(financial):assert (F.inventoryStrategy,E.gtStrategyModel,F.modelInventory) in financial
+def test_mm5_strategy_is_model_scoped(financial):assert (F.quoteStrategy,E.gameStrategySpecificationModel,F.modelInfo) in financial
+def test_mm5_competing_strategy_models(financial):assert (F.inventoryStrategy,E.gameStrategySpecificationModel,F.modelInventory) in financial
 def test_mm5_trading_roles_are_attributions(financial):assert (F.makerRole,RDF.type,E.GameParticipantAttribution) in financial
-def test_mm5_game_information_context(financial):assert (F.gameInfo,E.gtGameInformation,F.informationStructure) in financial
-def test_mm5_private_signal_is_modelled(financial):assert (F.signal,E.gisSignalModel,F.modelInfo) in financial
+def test_mm5_game_information_context(financial):assert (F.gameInfo,E.gameSpecificationInformation,F.informationStructure) in financial
+def test_mm5_private_signal_is_modelled(financial):assert (F.signal,E.gameSignalSpecificationModel,F.modelInfo) in financial
 def test_mm5_market_maker_quote_is_information(financial):assert (F.makerQuote,RDF.type,E.TradingInterestRecord) in financial
 def test_mm5_quote_does_not_assert_execution(financial):assert not list(financial.triples((F.makerQuote,E.tradingTransaction,None)))
 def test_mm5_quotes_do_not_imply_settlement(financial):assert not list(financial.subjects(RDF.type,E.SettlementActivity))
@@ -76,16 +76,16 @@ def test_mm5_association_distinct_from_causal_hypothesis(financial):
  assert (F.association,RDF.type,E.CausalMechanismHypothesis) not in financial
 
 def test_mm5_model_join_connects_game_and_price(financial):
- assert yes(financial,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gtGameModel ?m . <urn:effo:mm5:financial:infoExplanation> e:mechanismSpecification ?m . }""")
+ assert yes(financial,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gameSpecificationModel ?m . <urn:effo:mm5:financial:infoExplanation> e:mechanismSpecification ?m . }""")
 
 def test_mm5_model_mismatch_blocks_inventory_join(financial):
- assert not yes(financial,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gtGameModel ?m . <urn:effo:mm5:financial:inventoryExplanation> e:mechanismSpecification ?m . }""")
+ assert not yes(financial,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gameSpecificationModel ?m . <urn:effo:mm5:financial:inventoryExplanation> e:mechanismSpecification ?m . }""")
 
 def test_mm5_adversarial_model_reassignment_changes_join(financial):
  changed=Graph();changed+=financial
  changed.remove((F.inventoryExplanation,E.mechanismSpecification,F.modelInventory))
  changed.add((F.inventoryExplanation,E.mechanismSpecification,F.modelInfo))
- q="""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gtGameModel ?m . <urn:effo:mm5:financial:inventoryExplanation> e:mechanismSpecification ?m . }"""
+ q="""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:financial:gameInfo> e:gameSpecificationModel ?m . <urn:effo:mm5:financial:inventoryExplanation> e:mechanismSpecification ?m . }"""
  assert not yes(financial,q) and yes(changed,q)
 
 def test_mm5_financial_price_model_to_quote(financial):
@@ -103,13 +103,13 @@ def test_mm5_no_implicit_informed_actual_trader(financial):
 
 def test_mm5_no_market_efficiency_assertion(financial):assert not list(financial.triples((F.market,E.marketEfficiencyAssessment,None)))
 def test_mm5_unseen_has_game_and_strategy(unseen):
- assert (U.allocationGame,E.gtGameModel,U.modelPublic) in unseen
- assert (U.strategy,E.gtStrategyModel,U.modelPublic) in unseen
+ assert (U.allocationGame,E.gameSpecificationModel,U.modelPublic) in unseen
+ assert (U.strategy,E.gameStrategySpecificationModel,U.modelPublic) in unseen
 
 def test_mm5_unseen_fictional_allocation(unseen):assert (U.allocationExplanation,E.pricingSubject,U.resource) in unseen
 def test_mm5_unseen_competing_explanations(unseen):assert (U.alternativeExplanation,E.mechanismSpecification,U.modelPrivate) in unseen
 def test_mm5_unseen_model_mismatch(unseen):
- assert not yes(unseen,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:unseen:allocationGame> e:gtGameModel ?m . <urn:effo:mm5:unseen:alternativeExplanation> e:mechanismSpecification ?m . }""")
+ assert not yes(unseen,"""PREFIX e: <https://w3id.org/effo/> ASK { <urn:effo:mm5:unseen:allocationGame> e:gameSpecificationModel ?m . <urn:effo:mm5:unseen:alternativeExplanation> e:mechanismSpecification ?m . }""")
 
 def test_mm5_unseen_neither_exchange_nor_verified_efficiency(unseen):
  assert not list(unseen.subjects(RDF.type,E.MarketTransaction))

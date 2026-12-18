@@ -40,8 +40,7 @@ def test_no_accidental_redeclarations_across_all_ontology_modules():
     assert result["class_datatype_conflicts"] == []
     assert result["unresolved_imports"] == []
     assert result["closure_declaration_review"] == []
-    assert {item["iri"] for item in result["historical_closure_exceptions"]} == {
-        str(E[name]) for name in ("EvidenceItem", "ModelSpecification", "SourceVersion")}
+    assert result["historical_closure_exceptions"] == []
 
 
 def test_duplicate_declaration_checker_rejects_same_iri_twice(tmp_path):
@@ -219,6 +218,7 @@ def test_a1_repaired_modules_import_canonical_dependencies():
 
 def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_path):
     from shutil import copyfile
+    from scripts.ontology_consolidation_v1 import historical_bytes
     paths = (
         "ontology/extensions/epistemology/epistemic-evaluation.ttl",
         "ontology/profiles/effo-epistemic-evaluation-context.ttl",
@@ -230,7 +230,10 @@ def test_a1_historical_exception_requires_exact_bytes_and_complete_profile(tmp_p
     for path in paths:
         target = tmp_path / path
         target.parent.mkdir(parents=True, exist_ok=True)
-        copyfile(ROOT / path, target)
+        if path == paths[0]:
+            target.write_bytes(historical_bytes(ROOT, path))
+        else:
+            copyfile(ROOT / path, target)
     assert len(audit(tmp_path)["historical_closure_exceptions"]) == 3
     profile = tmp_path / paths[1]
     original = profile.read_text(encoding="utf-8")
@@ -462,12 +465,12 @@ def test_a33_competing_models_and_scoped_adequacy(a3_named_schema, setting):
     g.add((d.comparison, E.comparisonBaseline, d.speca))
     g.add((d.comparison, E.comparisonTarget, d.specb))
     g.add((d.comparison, E.comparisonCondition, d.assumptiona))
-    g.add((d.transfer, E.rr3ReviewModel, d.speca))
-    g.add((d.transfer, E.rr3SourceContext, d.contexta))
-    g.add((d.transfer, E.rr3TargetContext, d.contextb))
-    g.add((d.transfer, E.rr3ProposedPremise, d.assumptionb))
-    g.add((d.transfer, E.rr3CandidateConclusion, d.outcome))
-    g.add((d.transfer, E.rr3AlternativeExplanation, d.alternative))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentReviewModel, d.speca))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentSourceContext, d.contexta))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentTargetContext, d.contextb))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentProposedPremise, d.assumptionb))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentCandidateConclusion, d.outcome))
+    g.add((d.transfer, E.scopedGeneralisationAssessmentAlternativeExplanation, d.alternative))
     original = set(g)
     facts = _a3_named_closure(a3_named_schema, original)
     assert original <= facts
@@ -535,12 +538,12 @@ def _a35_import_closure(index, entry):
 
 
 @pytest.mark.parametrize("area,stem,predicate,domain", [
-    ("actuarial-finance-insurance", "actuarial-finance-insurance", "afi10DefeaterClaim", "ActuarialDefeaterReview"),
+    ("actuarial-finance-insurance", "actuarial-finance-insurance", "actuarialDefeaterReviewClaim", "ActuarialDefeaterReview"),
     ("behavioural-economics", "behavioural-economics", "transferBridgePremise", "ContextTransferAssessment"),
-    ("development-economics", "development-economics", "de9ReasoningPremise", "DevelopmentConditionalReasoningAccount"),
-    ("financial-mathematics", "financial-mathematics", "fm10WarrantPremise", "FinancialMathematicalInferenceWarrantReview"),
-    ("institutional-economics-economic-history", "institutional-economic-history", "ieh9TransferPremise", "InstitutionalCrossContextTransferAssessment"),
-    ("industrial-organisation", "industrial-organisation", "io7TransferCandidateClaim", "IndustrialTransferAssessment"),
+    ("development-economics", "development-economics", "developmentConditionalReasoningAccountPremise", "DevelopmentConditionalReasoningAccount"),
+    ("financial-mathematics", "financial-mathematics", "financialMathematicalInferenceWarrantReviewPremise", "FinancialMathematicalInferenceWarrantReview"),
+    ("institutional-economics-economic-history", "institutional-economic-history", "institutionalCrossContextTransferAssessmentPremise", "InstitutionalCrossContextTransferAssessment"),
+    ("industrial-organisation", "industrial-organisation", "industrialTransferAssessmentCandidateClaim", "IndustrialTransferAssessment"),
 ])
 def test_a35_specialised_claims_do_not_become_adopted_premises(
         a35_import_index, a3_named_schema, area, stem, predicate, domain):

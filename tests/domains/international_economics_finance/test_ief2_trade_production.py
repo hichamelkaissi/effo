@@ -18,7 +18,10 @@ def test_no_hard_coded_trade_model_or_real_world_instances():
 
 def test_schema_declaration_minimal_and_domains():
     assert len(set(SCHEMA.subjects(RDF.type,OWL.Class)))==7
-    assert len(set(SCHEMA.subjects(RDF.type,OWL.ObjectProperty)))==18
+    assert (E.iefProductionComparisonItem,RDF.type,OWL.ObjectProperty) not in SCHEMA
+    foundation = Graph().parse(ROOT / BASE, format='turtle')
+    assert (E.crossAreaComparisonItem,RDF.type,OWL.ObjectProperty) in foundation
+    assert (X.comparison,E.crossAreaComparisonItem,X.areaA) in DATA_G
 
 
 def test_ief2_rdfs_entailments():
@@ -46,16 +49,16 @@ def test_nonfinancial_reuse_without_financial_reclassification():
 
 def test_direction_not_reversed_or_made_transitive():
     expanded=closure(SCHEMA, DATA_G)
-    assert (X.dependency,E.iefDependencyUpstream,X.stage1) in expanded
-    assert (X.dependency,E.iefDependencyUpstream,X.stage2) not in expanded
-    assert (X.stage1,E.iefDependencyDownstream,X.stage2) not in expanded
+    assert (X.dependency,E.productionDependencyDescriptionUpstream,X.stage1) in expanded
+    assert (X.dependency,E.productionDependencyDescriptionUpstream,X.stage2) not in expanded
+    assert (X.stage1,E.productionDependencyDescriptionDownstream,X.stage2) not in expanded
     assert (X.stage1,X.causes,X.stage2) not in expanded
 
 
 def test_comparative_advantage_not_inferred_from_item_identity():
     expanded=closure(SCHEMA, DATA_G)
-    assert (X.comparison,E.iefComparisonItem,X.areaA) in expanded
-    assert (X.comparison,E.iefRelatedProposition,X.comparativeAdvantageEstablished) not in expanded
+    assert (X.comparison,E.crossAreaComparisonItem,X.areaA) in expanded
+    assert (X.comparison,E.externalRelationProposition,X.comparativeAdvantageEstablished) not in expanded
     assert (X.assessment,RDF.type,E.ScientificResult) not in expanded
 
 

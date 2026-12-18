@@ -44,13 +44,13 @@ q:possibleRefinancingPressure a e:Proposition ; e:hasApplicability f:publishedSc
 # Accounting reporting is source/basis/time qualified, not the financial
 # position itself and not an independent certification of account accuracy.
 q:issuerStatement a e:AccountingFinancialStatement ;
-    e:accStatementFramework q:issuerAccountingFramework ;
-    e:accStatementPeriod f:primaryPeriod ;
-    e:accStatementSource f:issuerReport ;
-    e:accStatementLine q:bondLiabilityLine .
+    e:accountingFinancialStatementFramework q:issuerAccountingFramework ;
+    e:accountingFinancialStatementPeriod f:primaryPeriod ;
+    e:accountingFinancialStatementSource f:issuerReport ;
+    e:accountingFinancialStatementLine q:bondLiabilityLine .
 q:issuerAccountingFramework a e:AccountingFramework .
 q:bondLiabilityLine a e:AccountingStatementLine ;
-    e:accLineMeasurement q:bondLiabilityMeasurement .
+    e:accountingStatementLineMeasurement q:bondLiabilityMeasurement .
 q:bondLiabilityMeasurement a e:StockMeasurement ;
     e:measurementSubject f:issuerBondLiability ;
     e:measurementContext f:primaryContext ;
@@ -76,19 +76,19 @@ q:issuerValuationScenario a e:ValuationScenarioSpecification ;
 
 # A model/source-specific directed liability view, NOT a verified network.
 q:issuerLiabilityNetwork a e:FinancialNetworkSnapshot ;
-    e:fnSnapshotMember f:issuer, f:subscriber ;
-    e:fnSnapshotEntry q:issuerDebtEntry ;
-    e:fnSnapshotSource f:issuerReport ;
-    e:fnSnapshotModel m:bondStructuringModel .
+    e:financialNetworkSnapshotMember f:issuer, f:subscriber ;
+    e:financialNetworkSnapshotEntry q:issuerDebtEntry ;
+    e:financialNetworkSnapshotSource f:issuerReport ;
+    e:financialNetworkSnapshotModel m:bondStructuringModel .
 q:issuerDebtEntry a e:FinancialNetworkLiabilityEntry ;
-    e:fnEntryDebtor f:issuer ; e:fnEntryCreditor f:subscriber ;
-    e:fnEntryObligation f:issuerDebt ; e:fnEntryClaim f:bondClaim ;
-    e:fnEntrySource f:issuerReport .
+    e:financialNetworkLiabilityEntryDebtor f:issuer ; e:financialNetworkLiabilityEntryCreditor f:subscriber ;
+    e:financialNetworkLiabilityEntryObligation f:issuerDebt ; e:financialNetworkLiabilityEntryClaim f:bondClaim ;
+    e:financialNetworkLiabilityEntrySource f:issuerReport .
 
 # Domain/range classification probes with NO explicitly asserted rdf:type.
-q:inferredAccountingRecord e:accStatementSource f:issuerReport .
+q:inferredAccountingRecord e:accountingFinancialStatementSource f:issuerReport .
 q:inferredAllocation e:allocationContext f:primaryContext .
-q:inferredNetwork e:fnSnapshotEntry q:issuerDebtEntry .
+q:inferredNetwork e:financialNetworkSnapshotEntry q:issuerDebtEntry .
 q:inferredLiquidity e:liquidityScenarioComposition q:fundingComposition .
 q:inferredPricing e:pricingSubject f:bond .
 

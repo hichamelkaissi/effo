@@ -160,7 +160,7 @@ def test_corporate_governance_can_join_c2_allocation_and_game_theory(firm):
 SELECT ?governance ?allocation ?game ?claim WHERE {
   ?governance e:governanceDecision ?decision ; e:governanceContent ?claim .
   ?allocation e:allocationDecision ?decision .
-  ?game e:gtGameClaim ?claim .
+  ?game e:gameSpecificationClaim ?claim .
 }''')))
     assert result == {(C.initialArrangement, C.investmentAllocation,
                        C.strategicGame, C.bonusMayInfluenceChoice)}

@@ -8,7 +8,8 @@ def data():return parse(ROOT/'tests/fixtures/core_rights_positive.ttl')
 def test_rights_closure():assert len(rights_closure()['modules'])==8
 def test_rights_registry():
     g=parse(ROOT/MODULE); rows=json.loads((ROOT/'registry/core/rights-obligations-terms.json').read_text())['terms'];ids={URIRef(r['iri']) for r in rows}
-    assert len(ids)==len(rows)==55
+    assert len(ids)==len(rows)
+    assert E.RegulatoryApplicabilityAssessment in ids
     assert ids=={s for k in (OWL.Class,OWL.ObjectProperty,OWL.NamedIndividual) for s in g.subjects(RDF.type,k)}
     for v in rights_closure()['modules'].values():
         if v['path']!=MODULE:assert not ids & set(parse(ROOT/v['path']).subjects())

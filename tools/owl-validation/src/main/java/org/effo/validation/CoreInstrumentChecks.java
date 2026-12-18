@@ -14,7 +14,7 @@ final class CoreInstrumentChecks {
         var core=m.loadOntologyFromOntologyDocument(root.resolve("ontology/core/financial-instruments.ttl").toFile());
         var expected=closure(foundation);expected.add(iri("ontology/core/agents"));expected.add(iri("ontology/core/resources"));expected.add(iri("ontology/core/rights-obligations"));expected.add(iri("ontology/core/value-money"));expected.add(iri("ontology/core/activities"));expected.add(iri("ontology/core/financial-instruments"));
         check(expected.size()==11&&closure(core).equals(expected)&&closure(foundation).size()==5,"eleven-module closure");
-        check(core.getOntologyID().getVersionIRI().orElseThrow().equals(iri("ontology/core/financial-instruments/0.1.0-alpha.1")),"version identity");
+        check(core.getOntologyID().getVersionIRI().orElseThrow().equals(iri("ontology/core/financial-instruments/0.1.0-alpha.2")),"version identity");
         var profile=new OWL2DLProfile().checkOntology(core);profile.getViolations().forEach(System.out::println);check(profile.isInProfile(),"OWL 2 DL");
         var r=new ReasonerFactory().createReasoner(core);
         try{check(r.isConsistent(),"consistency");check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),"all named classes satisfiable");}finally{r.dispose();}

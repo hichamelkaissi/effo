@@ -127,8 +127,8 @@ def model_fixture():
         add(g, provenance, sourceVersion=source)
         add(g, evaluation, assessmentTarget=spec, assessmentMethod=method,
             assessmentConclusion=conclusion, hasEvidence=n.evidence, epistemicContext=n.context,
-            statEvaluationCriterion=n.criterion, statEvaluationDataset=n.dataset,
-            statEvaluationCondition=assumption, statEvaluationConclusionRecord=record)
+            statisticalEvaluationCriterion=n.criterion, statisticalEvaluationDataset=n.dataset,
+            statisticalEvaluationCondition=assumption, statisticalEvaluationConclusionRecord=record)
     # An application-local model family can be named without changing EFFO.
     g.add((n['unseen-model'], RDF.type, OWL.Class))
     g.add((n['unseen-model'], RDFS.subClassOf, E.ModelSpecification))
@@ -206,7 +206,7 @@ def test_explicit_contested_evaluation_preserves_shared_evidence_and_attribution
     before = set(g)
     rows = g.query(PREFIX + '''SELECT ?spec ?stance ?conclusion ?source ?evidence WHERE {
         ?evaluation e:assessmentTarget ?spec ; e:assessmentConclusion ?conclusion ;
-                    e:hasEvidence ?evidence ; e:statEvaluationConclusionRecord ?record .
+                    e:hasEvidence ?evidence ; e:statisticalEvaluationConclusionRecord ?record .
         ?record e:assertsContent ?claim ; e:stance ?stance ;
                 e:hasProvenance/e:sourceVersion ?source .
     }''', initBindings={'claim': n.claim})

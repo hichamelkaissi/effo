@@ -3,6 +3,8 @@
 Runs structural fallback in any environment and the same cases via pySHACL in CI.
 Historical superseded beliefs remain archivally valid; adopting them anew does not.
 """
+from scripts.empirical_transfer import transfer_predicate
+
 import importlib.util
 from rdflib import Graph, Namespace, Literal, RDF, XSD
 import pytest
@@ -24,8 +26,8 @@ def positive_transfer(model):
  ev=ns.supportingEvidence
  g.add((ev,RDF.type,E.EvidenceItem))
  g.add((ev,E.evidenceSource,ns.romer))
- g.set((transfer,E[stem+'TransferStatus'],Literal('supported',datatype=XSD.string)))
- g.add((transfer,E[stem+'TransferEvidence'],ev))
+ g.set((transfer,E[transfer_predicate(stem, "Status")],Literal('supported',datatype=XSD.string)))
+ g.add((transfer,E[transfer_predicate(stem, "Evidence")],ev))
  g.set((w,E.guardianWarrantDisposition,Literal('supported',datatype=XSD.string)))
  g.add((w,E.guardianWarrantEvidence,ev))
  return g,ns,stem,transfer,w,claim,context,ev
@@ -45,7 +47,7 @@ def test_empirical_transfer_requires_live_support(model,case):
  elif case=='literal_evidence':
   g.remove((w,E.guardianWarrantEvidence,ev));g.add((w,E.guardianWarrantEvidence,Literal('placeholder')))
  elif case=='missing_evidence_source':g.remove((ev,E.evidenceSource,None))
- elif case=='two_statuses':g.add((transfer,E[stem+'TransferStatus'],Literal('unresolved',datatype=XSD.string)))
+ elif case=='two_statuses':g.add((transfer,E[transfer_predicate(stem, "Status")],Literal('unresolved',datatype=XSD.string)))
  check=solow_conforms if model=='solow' else ramsey_conforms
  fallback=solow_local if model=='solow' else ramsey_local
  assert fallback(g) is (case=='valid'), (model,case,'fallback')
@@ -101,4 +103,4 @@ def test_novel_model_has_no_required_named_textbook_family():
     """New work may be registered using the existing general model class."""
     g = Graph()
     g.add((X.unclassifiedTheory, RDF.type, E.ModelSpecification))
-    assert not list(g.objects(X.unclassifiedTheory, E.mmFamily))
+    assert not list(g.objects(X.unclassifiedTheory, E.macroeconomicModelCaseFamily))

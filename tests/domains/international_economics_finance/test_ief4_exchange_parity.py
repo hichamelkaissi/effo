@@ -54,14 +54,14 @@ def test_uncovered_not_automatically_true():
 @pytest.mark.parametrize(
     "operation, subject, predicate, value, assessment",
     [
-        ("remove", H.covered, E.ief4ModelCondition, None, H.covered),
-        ("set", H.forward, E.ief4BaseUnit, H.B, H.covered),
-        ("set", H.forward, E.ief4QuoteContext, H.otherContext, H.covered),
-        ("set", H.forward, E.ief4QuoteTime, H.otherTime, H.covered),
-        ("set", H.forward, E.ief4NumericRate, Literal(Decimal(0)), H.covered),
-        ("add", H.forward, E.ief4NumericRate, Literal(Decimal("3")), H.covered),
-        ("remove", H.covered, E.ief4ComparableRatio, None, H.covered),
-        ("set", H.priceParity, E.ief4ModelCondition, Literal("different-baskets"), H.priceParity),
+        ("remove", H.covered, E.internationalMechanismDescriptionModelCondition, None, H.covered),
+        ("set", H.forward, E.exchangeQuotationDescriptionBaseUnit, H.B, H.covered),
+        ("set", H.forward, E.exchangeQuotationDescriptionQuoteContext, H.otherContext, H.covered),
+        ("set", H.forward, E.exchangeQuotationDescriptionQuoteTime, H.otherTime, H.covered),
+        ("set", H.forward, E.exchangeQuotationDescriptionNumericRate, Literal(Decimal(0)), H.covered),
+        ("add", H.forward, E.exchangeQuotationDescriptionNumericRate, Literal(Decimal("3")), H.covered),
+        ("remove", H.covered, E.internationalMechanismDescriptionComparableRatio, None, H.covered),
+        ("set", H.priceParity, E.internationalMechanismDescriptionModelCondition, Literal("different-baskets"), H.priceParity),
     ],
     ids=[
         "missing-model-condition", "reversed-quote-direction",
@@ -95,7 +95,7 @@ def test_unordered_rdf_path_alone_abstains():
     assert conditional_assessment(D,H.path)['status']=='not_evaluable'
 
 def test_temporary_tenor_mismatch_abstains():
-    g=copy_graph();g.set((H.forward,E.ief4SettlementHorizon,Literal('two-period')))
+    g=copy_graph();g.set((H.forward,E.exchangeQuotationDescriptionSettlementHorizon,Literal('two-period')))
     assert quotation(g,H.forward)['horizon']=='two-period'
     assert conditional_assessment(g,H.covered)['status']=='not_evaluable'
 

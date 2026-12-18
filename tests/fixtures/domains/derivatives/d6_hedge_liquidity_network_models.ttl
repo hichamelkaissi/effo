@@ -34,29 +34,29 @@ x:laterDate a e:TemporalContext .
 x:amountDue a e:QuantityValue ; e:quantityNumber "50.00"^^xsd:decimal .
 
 # Network liability and stress direction are different relationships.
-x:networkView a e:FinancialNetworkSnapshot ; e:fnSnapshotEntry x:networkEntry ;
-    e:fnSnapshotMember x:bankA, x:bankB ; e:fnSnapshotSource x:networkMemo .
+x:networkView a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotEntry x:networkEntry ;
+    e:financialNetworkSnapshotMember x:bankA, x:bankB ; e:financialNetworkSnapshotSource x:networkMemo .
 x:networkEntry a e:FinancialNetworkLiabilityEntry ;
-    e:fnEntryDebtor x:bankA ; e:fnEntryCreditor x:bankB ;
-    e:fnEntryObligation x:payDuty ; e:fnEntryScheduledFlow x:dueFlow ;
-    e:fnEntrySource x:networkMemo ; e:fnEntryStatus "model-assumed" .
+    e:financialNetworkLiabilityEntryDebtor x:bankA ; e:financialNetworkLiabilityEntryCreditor x:bankB ;
+    e:financialNetworkLiabilityEntryObligation x:payDuty ; e:financialNetworkLiabilityEntryScheduledFlow x:dueFlow ;
+    e:financialNetworkLiabilityEntrySource x:networkMemo ; e:financialNetworkLiabilityEntryStatus "model-assumed" .
 x:exposure a e:FinancialExposureRecord ; e:exposurePosition x:hedgePosition ;
     e:exposureContext x:valuationContext .
 x:hedgePosition a e:FinancialPosition ; e:positionInstrument x:hedge ;
     e:positionBearer x:bankB .
 x:networkAssessment a e:FinancialNetworkExposureAssessment ;
-    e:fnAssessmentEntry x:networkEntry ; e:fnAssessmentExposure x:exposure ;
-    e:fnAssessmentSource x:networkMemo .
+    e:financialNetworkExposureAssessmentEntry x:networkEntry ; e:financialNetworkExposureAssessmentExposure x:exposure ;
+    e:financialNetworkExposureAssessmentSource x:networkMemo .
 x:liquidityCase a e:FundingLiquidityScenarioSpecification ;
     e:liquidityScenarioSubject x:bankB ; e:liquidityScenarioFlow x:dueFlow ;
     e:liquidityScenarioAssessment x:networkAssessment ;
     e:liquidityScenarioModel x:stressModel ; e:liquidityScenarioSource x:networkMemo ;
     e:liquidityScenarioContext x:valuationContext .
 x:stressIdea a e:FinancialNetworkStressTransmissionHypothesis ;
-    e:fnStressEntry x:networkEntry ; e:fnStressModel x:stressModel ;
-    e:fnStressSource x:networkMemo ;
-    e:fnStressFrom x:bankB ; e:fnStressTo x:bankA ;
-    e:fnStressChannel "funding feedback" .
+    e:financialNetworkStressTransmissionHypothesisEntry x:networkEntry ; e:financialNetworkStressTransmissionHypothesisModel x:stressModel ;
+    e:financialNetworkStressTransmissionHypothesisSource x:networkMemo ;
+    e:financialNetworkStressTransmissionHypothesisFrom x:bankB ; e:financialNetworkStressTransmissionHypothesisTo x:bankA ;
+    e:financialNetworkStressTransmissionHypothesisChannel "funding feedback" .
 x:networkMemo a e:SourceVersion .
 
 # Forecasts are possible payoffs under explicit alternative specifications.
@@ -106,7 +106,7 @@ x:assessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
     e:assessmentConclusion x:conclusion ; e:hasEvidence x:evidence .
 x:challenge a e:DefeaterAssessment ; e:defeaterTargetAssessment x:assessment .
 x:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget x:valueStress ;
-    e:uncertaintyMethod x:valuationMethod ; e:statUncertaintySource x:modelMemo .
+    e:uncertaintyMethod x:valuationMethod ; e:uncertaintyDescriptionSource x:modelMemo .
 x:corporateScenario a e:ValuationScenarioSpecification ;
     e:scenarioSubject x:hedge ; e:scenarioValuation x:valueStress ;
     e:scenarioPayoff x:hedgePayoff ; e:scenarioContext x:valuationContext ;
@@ -115,8 +115,8 @@ x:corporateScenario a e:ValuationScenarioSpecification ;
 # Strategic expectations from a paper do not establish any bank's real beliefs.
 x:beliefClaim a e:Proposition .
 x:beliefAttribution a e:GameBeliefAttribution ;
-    e:gtBeliefModel x:stressModel ; e:gtBeliefClaim x:beliefClaim ;
-    e:gtBeliefSource x:networkMemo .
+    e:gameBeliefAttributionModel x:stressModel ; e:gameBeliefAttributionClaim x:beliefClaim ;
+    e:gameBeliefAttributionSource x:networkMemo .
 
 # A quote is neither a valuation nor an executed transaction price.
 x:quote a e:QuotedPriceRecord ; e:valueSubject x:hedge ;

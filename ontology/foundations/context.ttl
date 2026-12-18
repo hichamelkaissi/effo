@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.11> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.13> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
 e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
 e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
 e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
@@ -12,7 +12,7 @@ e:hasValidity a owl:ObjectProperty ; rdfs:label "hasValidity"@en ; rdfs:comment 
 e:hasApplicability a owl:ObjectProperty ; rdfs:label "hasApplicability"@en ; rdfs:comment "Truth relevant applicability context."@en ; rdfs:domain e:Proposition ; rdfs:range e:ApplicabilityContext .
 e:hasProvenance a owl:ObjectProperty ; rdfs:label "hasProvenance"@en ; rdfs:comment "Provenance of the assertion record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:ProvenanceRecord .
 e:qualificationState a owl:ObjectProperty ; rdfs:label "qualificationState"@en ; rdfs:comment "Whether qualification is specified, unknown or inapplicable."@en ; rdfs:domain e:Context .
-e:sourceVersion a owl:ObjectProperty ; rdfs:label "sourceVersion"@en ; rdfs:comment "Identified source version."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:SourceVersion .
+e:sourceVersion a owl:ObjectProperty ; rdfs:label "cites source version"@en ; rdfs:comment "Identified source version."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:SourceVersion .
 e:sourceLocator a owl:DatatypeProperty ; rdfs:label "sourceLocator"@en ; rdfs:comment "Location within source."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range xsd:string .
 e:recordedAt a owl:DatatypeProperty ; rdfs:label "recordedAt"@en ; rdfs:comment "Time of recording, with precision retained."@en ; rdfs:domain e:AssertionRecord .
 
@@ -34,7 +34,7 @@ e:audience a owl:ObjectProperty ; rdfs:label "audience"@en ; rdfs:comment "Audie
 e:availabilityEvidence a owl:ObjectProperty ; rdfs:label "availabilityEvidence"@en ; rdfs:comment "Evidence supporting the availability record."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:Entity .
 e:availabilityTime a owl:ObjectProperty ; rdfs:label "availabilityTime"@en ; rdfs:comment "Earliest evidenced availability time or bounded possibilities."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:TemporalContext .
 e:supersedes a owl:ObjectProperty ; rdfs:label "supersedes"@en ; rdfs:comment "Explicit correction of another assertion record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:AssertionRecord .
-e:revisionActivity a owl:ObjectProperty ; rdfs:label "revisionActivity"@en ; rdfs:comment "Correction activity associated with successor record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:RevisionActivity .
+e:revisionActivity a owl:ObjectProperty ; rdfs:label "records assertion revision activity"@en ; rdfs:comment "Correction activity associated with successor record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:RevisionActivity .
 e:revisionEffectiveTime a owl:ObjectProperty ; rdfs:label "revisionEffectiveTime"@en ; rdfs:comment "Time at which correction takes effect."@en ; rdfs:domain e:RevisionActivity ; rdfs:range e:TemporalContext .
 e:ongoingAsOf a owl:ObjectProperty ; rdfs:label "ongoingAsOf"@en ; rdfs:comment "Observation of ongoing status, not unboundedness."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalContext .
 e:endpointValue a owl:DatatypeProperty ; rdfs:label "endpointValue"@en ; rdfs:comment "Exact temporal value in the declared comparison domain."@en ; rdfs:domain e:TemporalEndpoint .
@@ -60,23 +60,23 @@ e:DerivationActivity a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "De
 e:EvidenceItem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EvidenceItem"@en ; rdfs:comment "Identified evidence item cited in an assessment."@en .
 e:AssessmentMethod a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentMethod"@en ; rdfs:comment "Identified version of an assessment or derivation method."@en .
 e:AssessmentScale a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentScale"@en ; rdfs:comment "Identified numeric scale with declared inclusive bounds and unit designation."@en .
-e:sourceWork a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:SourceWork ; rdfs:label "sourceWork"@en ; rdfs:comment "Work instantiated by a source version."@en .
+e:sourceWork a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:SourceWork ; rdfs:label "is version of source work"@en ; rdfs:comment "Work instantiated by a source version."@en .
 e:hasContributor a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:ContributorAssignment ; rdfs:label "hasContributor"@en ; rdfs:comment "Contributor assignment for this version."@en .
 e:contributor a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:range e:Entity ; rdfs:label "contributor"@en ; rdfs:comment "Agent credited with a contribution."@en .
 e:contributorRole a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:label "contributorRole"@en ; rdfs:comment "Designation of contribution role, not invention."@en .
 e:sourceProfile a owl:ObjectProperty ; rdfs:domain e:AssertionRecord ; rdfs:label "sourceProfile"@en ; rdfs:comment "Provenance profile of an assertion record."@en .
 e:originalAct a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:AssertionAct ; rdfs:label "originalAct"@en ; rdfs:comment "Original assertion act, if known."@en .
-e:extractionActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:ExtractionActivity ; rdfs:label "extractionActivity"@en ; rdfs:comment "Separate extraction activity."@en .
-e:derivationActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:DerivationActivity ; rdfs:label "derivationActivity"@en ; rdfs:comment "Separate derivation activity."@en .
+e:extractionActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:ExtractionActivity ; rdfs:label "records extraction activity"@en ; rdfs:comment "Separate extraction activity."@en .
+e:derivationActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:DerivationActivity ; rdfs:label "records derivation activity"@en ; rdfs:comment "Separate derivation activity."@en .
 e:inputAssertion a owl:ObjectProperty ; rdfs:domain e:DerivationActivity ; rdfs:range e:AssertionRecord ; rdfs:label "inputAssertion"@en ; rdfs:comment "Input record used by derivation."@en .
 e:activityMethod a owl:ObjectProperty ; rdfs:range e:AssessmentMethod ; rdfs:label "activityMethod"@en ; rdfs:comment "Versioned method used by activity."@en .
 e:assessmentTarget a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessmentTarget"@en ; rdfs:comment "Target evaluated by the assessment."@en .
 e:assessor a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessor"@en ; rdfs:comment "Identified assessor."@en .
-e:assessmentMethod a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "assessmentMethod"@en ; rdfs:comment "Versioned method used for assessment."@en .
+e:assessmentMethod a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "uses assessment method"@en ; rdfs:comment "Versioned method used for assessment."@en .
 e:assessmentConclusion a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentConclusion"@en ; rdfs:comment "Explicit qualitative conclusion, not truth."@en .
 e:hasEvidence a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "hasEvidence"@en ; rdfs:comment "Identified evidence used in evaluation."@en .
 e:assessmentKind a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentKind"@en ; rdfs:comment "Kind of evaluation determining admissible targets."@en .
-e:assessmentScale a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentScale ; rdfs:label "assessmentScale"@en ; rdfs:comment "Numeric scale of this assessment."@en .
+e:assessmentScale a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentScale ; rdfs:label "uses assessment scale"@en ; rdfs:comment "Numeric scale of this assessment."@en .
 e:evidenceSource a owl:ObjectProperty ; rdfs:domain e:EvidenceItem ; rdfs:range e:SourceVersion ; rdfs:label "evidenceSource"@en ; rdfs:comment "Source version supplying an evidence item."@en .
 e:scaleUnit a owl:ObjectProperty ; rdfs:domain e:AssessmentScale ; rdfs:label "scaleUnit"@en ; rdfs:comment "Explicit unit designation, including dimensionless."@en .
 e:sourceIdentifier a owl:DatatypeProperty ; rdfs:domain e:SourceVersion ; rdfs:range xsd:string ; rdfs:label "sourceIdentifier"@en ; rdfs:comment "External source identifier as recorded."@en .
@@ -161,24 +161,24 @@ e:MathematicalExpression a owl:Class ; rdfs:label "MathematicalExpression"@en ; 
 e:MathematicalExpressionRecord a owl:Class ; rdfs:label "MathematicalExpressionRecord"@en ; rdfs:comment "Root expression with explicit free symbols and interpretation context."@en ; rdfs:subClassOf e:InformationContent .
 e:MathematicalNotation a owl:Class ; rdfs:label "MathematicalNotation"@en ; rdfs:comment "Recorded notation for a mathematical expression."@en ; rdfs:subClassOf e:InformationArtefact .
 e:MathematicalSort a owl:Class ; rdfs:label "MathematicalSort"@en ; rdfs:comment "Declared type in a mathematical expression profile."@en ; rdfs:subClassOf e:AbstractObject .
-e:mathDomain a owl:ObjectProperty ; rdfs:label "mathDomain"@en ; rdfs:comment "Declared domain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
-e:mathCodomain a owl:ObjectProperty ; rdfs:label "mathCodomain"@en ; rdfs:comment "Declared codomain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
-e:mathSort a owl:ObjectProperty ; rdfs:label "mathSort"@en ; rdfs:comment "Declared sort of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalSort .
+e:mathematicalFunctionDomain a owl:ObjectProperty ; rdfs:label "mathematicalFunctionDomain"@en ; rdfs:comment "Declared domain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathematicalFunctionCodomain a owl:ObjectProperty ; rdfs:label "mathematicalFunctionCodomain"@en ; rdfs:comment "Declared codomain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathematicalSymbolSort a owl:ObjectProperty ; rdfs:label "mathematicalSymbolSort"@en ; rdfs:comment "Declared sort of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalSort .
 e:symbolScope a owl:ObjectProperty ; rdfs:label "symbolScope"@en ; rdfs:comment "Scope owning a symbol declaration."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:InformationContent .
 e:denotesMathObject a owl:ObjectProperty ; rdfs:label "denotesMathObject"@en ; rdfs:comment "Explicit interpretation of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalObject .
-e:mathRoot a owl:ObjectProperty ; rdfs:label "mathRoot"@en ; rdfs:comment "Root of a structured expression."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalExpression .
-e:mathFreeSymbol a owl:ObjectProperty ; rdfs:label "mathFreeSymbol"@en ; rdfs:comment "Explicitly declared free symbol."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalSymbol .
-e:mathContext a owl:ObjectProperty ; rdfs:label "mathContext"@en ; rdfs:comment "Local interpretation context."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:InformationContent .
-e:mathConstructor a owl:ObjectProperty ; rdfs:label "mathConstructor"@en ; rdfs:comment "Syntax constructor of an expression node."@en ; rdfs:domain e:MathematicalExpression .
-e:mathSymbol a owl:ObjectProperty ; rdfs:label "mathSymbol"@en ; rdfs:comment "Symbol referenced by a variable node."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
-e:mathOperator a owl:ObjectProperty ; rdfs:label "mathOperator"@en ; rdfs:comment "Operator designated by an application or binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalOperator .
-e:mathArguments a owl:ObjectProperty ; rdfs:label "mathArguments"@en ; rdfs:comment "Ordered RDF list of expression operands."@en ; rdfs:domain e:MathematicalExpression .
-e:mathBoundSymbol a owl:ObjectProperty ; rdfs:label "mathBoundSymbol"@en ; rdfs:comment "Symbol introduced by a binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
-e:mathBody a owl:ObjectProperty ; rdfs:label "mathBody"@en ; rdfs:comment "Body within a binder scope."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalExpression .
+e:mathematicalExpressionRecordRoot a owl:ObjectProperty ; rdfs:label "mathematicalExpressionRecordRoot"@en ; rdfs:comment "Root of a structured expression."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalExpression .
+e:mathematicalExpressionRecordFreeSymbol a owl:ObjectProperty ; rdfs:label "mathematicalExpressionRecordFreeSymbol"@en ; rdfs:comment "Explicitly declared free symbol."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalSymbol .
+e:mathematicalExpressionRecordContext a owl:ObjectProperty ; rdfs:label "mathematicalExpressionRecordContext"@en ; rdfs:comment "Local interpretation context."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:InformationContent .
+e:mathematicalExpressionConstructor a owl:ObjectProperty ; rdfs:label "mathematicalExpressionConstructor"@en ; rdfs:comment "Syntax constructor of an expression node."@en ; rdfs:domain e:MathematicalExpression .
+e:mathematicalExpressionSymbol a owl:ObjectProperty ; rdfs:label "mathematicalExpressionSymbol"@en ; rdfs:comment "Symbol referenced by a variable node."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathematicalExpressionOperator a owl:ObjectProperty ; rdfs:label "mathematicalExpressionOperator"@en ; rdfs:comment "Operator designated by an application or binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalOperator .
+e:mathematicalExpressionArguments a owl:ObjectProperty ; rdfs:label "mathematicalExpressionArguments"@en ; rdfs:comment "Ordered RDF list of expression operands."@en ; rdfs:domain e:MathematicalExpression .
+e:mathematicalExpressionBoundSymbol a owl:ObjectProperty ; rdfs:label "mathematicalExpressionBoundSymbol"@en ; rdfs:comment "Symbol introduced by a binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathematicalExpressionBody a owl:ObjectProperty ; rdfs:label "mathematicalExpressionBody"@en ; rdfs:comment "Body within a binder scope."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalExpression .
 e:notationFor a owl:ObjectProperty ; rdfs:label "notationFor"@en ; rdfs:comment "Structured expression represented by this notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range e:MathematicalExpressionRecord .
-e:mathExpressionRole a owl:ObjectProperty ; rdfs:label "mathExpressionRole"@en ; rdfs:comment "Declared purpose of an expression in its local context."@en ; rdfs:domain e:MathematicalExpressionRecord .
+e:mathematicalExpressionRecordRole a owl:ObjectProperty ; rdfs:label "mathematicalExpressionRecordRole"@en ; rdfs:comment "Declared purpose of an expression in its local context."@en ; rdfs:domain e:MathematicalExpressionRecord .
 e:symbolGlyph a owl:DatatypeProperty ; rdfs:label "symbolGlyph"@en ; rdfs:comment "Display glyph, not an identity key."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range xsd:string .
-e:mathNumber a owl:DatatypeProperty ; rdfs:label "mathNumber"@en ; rdfs:comment "Exact decimal literal in the scalar profile."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range xsd:decimal .
+e:mathematicalExpressionNumber a owl:DatatypeProperty ; rdfs:label "mathematicalExpressionNumber"@en ; rdfs:comment "Exact decimal literal in the scalar profile."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range xsd:decimal .
 e:notationText a owl:DatatypeProperty ; rdfs:label "notationText"@en ; rdfs:comment "Recorded source notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
 e:notationFormat a owl:DatatypeProperty ; rdfs:label "notationFormat"@en ; rdfs:comment "Format of recorded notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
 e:RealSort a e:MathematicalSort .
@@ -209,8 +209,8 @@ e:QuantityKind a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "Quan
 e:QuantityUnit a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityUnit"@en ; rdfs:comment "Unit or scale used to express a quantity kind."@en .
 e:QuantityValue a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "QuantityValue"@en ; rdfs:comment "Recorded numeric magnitude with explicit kind and unit."@en .
 e:QuantityDimension a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityDimension"@en ; rdfs:comment "Dimensional category in the bounded quantity profile."@en .
-e:quantityKind a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityKind ; rdfs:label "quantityKind"@en ; rdfs:comment "Semantic kind of recorded magnitude."@en .
-e:quantityUnit a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityUnit ; rdfs:label "quantityUnit"@en ; rdfs:comment "Unit of the recorded magnitude."@en .
+e:quantityKind a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityKind ; rdfs:label "has quantity kind"@en ; rdfs:comment "Semantic kind of recorded magnitude."@en .
+e:quantityUnit a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityUnit ; rdfs:label "has quantity unit"@en ; rdfs:comment "Unit of the recorded magnitude."@en .
 e:kindDimension a owl:ObjectProperty ; rdfs:domain e:QuantityKind ; rdfs:range e:QuantityDimension ; rdfs:label "kindDimension"@en ; rdfs:comment "Dimension associated with a kind."@en .
 e:unitDimension a owl:ObjectProperty ; rdfs:domain e:QuantityUnit ; rdfs:range e:QuantityDimension ; rdfs:label "unitDimension"@en ; rdfs:comment "Dimension associated with a unit."@en .
 e:quantityNumber a owl:DatatypeProperty ; rdfs:domain e:QuantityValue ; rdfs:range xsd:decimal ; rdfs:label "quantityNumber"@en ; rdfs:comment "Exact finite decimal magnitude."@en .
@@ -255,8 +255,8 @@ e:inferenceTarget a owl:ObjectProperty ; rdfs:label "inferenceTarget"@en ; rdfs:
 e:inferenceMethod a owl:ObjectProperty ; rdfs:label "inferenceMethod"@en ; rdfs:comment "Explicit inferenceMethod link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference .
 e:estimateProcedure a owl:ObjectProperty ; rdfs:label "estimateProcedure"@en ; rdfs:comment "Explicit estimateProcedure link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:StatisticalInference .
 e:estimateQuantity a owl:ObjectProperty ; rdfs:label "estimateQuantity"@en ; rdfs:comment "Explicit estimateQuantity link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:QuantityValue .
-e:massNumber a owl:DatatypeProperty ; rdfs:label "massNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range xsd:decimal .
-e:assignedNumber a owl:DatatypeProperty ; rdfs:label "assignedNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:OutcomeValue ; rdfs:range xsd:decimal .
+e:massNumber a owl:DatatypeProperty ; rdfs:label "massNumber"@en ; rdfs:comment "Exact finite decimal specifying the mass of a probability atom, distinct from an assigned outcome value."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range xsd:decimal .
+e:assignedNumber a owl:DatatypeProperty ; rdfs:label "assignedNumber"@en ; rdfs:comment "Exact finite decimal assigned as an outcome value, distinct from probability mass."@en ; rdfs:domain e:OutcomeValue ; rdfs:range xsd:decimal .
 e:Minimise a owl:NamedIndividual .
 e:Maximise a owl:NamedIndividual .
 e:PointEstimation a owl:NamedIndividual .

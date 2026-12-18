@@ -1,0 +1,39 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/global-games/> .
+@prefix g: <https://w3id.org/effo/fixture/domains/game-theory/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:gameClaim a e:Proposition .
+f:fundamentalClaim a e:Proposition .
+f:noiseClaim a e:Proposition .
+f:signalClaim a e:Proposition .
+f:publicClaim a e:Proposition .
+f:incentiveClaim a e:Proposition .
+f:thresholdClaim a e:Proposition .
+f:payoffClaim a e:Proposition .
+f:nestedBeliefClaim a e:Proposition .
+f:heuristicClaim a e:Proposition .
+f:candidateClaim a e:Proposition .
+f:criterionClaim a e:Proposition .
+f:selectionClaim a e:Proposition .
+f:conclusionClaim a e:Proposition .
+f:premiseNoise a e:Proposition .
+f:premiseComplementarity a e:Proposition .
+f:premiseDominance a e:Proposition .
+f:game a e:GlobalGameSpecification ; e:ggGameModel g:model ; e:ggGameClaim f:gameClaim ; e:ggGameParticipant g:modelParticipant .
+f:state a e:FundamentalStateSpecification ; e:ggFundamentalModel g:model ; e:ggFundamentalClaim f:fundamentalClaim .
+f:noise a e:SignalNoiseSpecification ; e:ggNoiseModel g:model ; e:ggNoiseClaim f:noiseClaim .
+f:private a e:PrivateSignalProcess ; e:ggPrivateModel g:model ; e:ggPrivateParticipant g:modelParticipant ; e:ggPrivateFundamental f:state ; e:ggPrivateNoise f:noise ; e:ggPrivateClaim f:signalClaim .
+f:public a e:PublicSignalProcess ; e:ggPublicModel g:model ; e:ggPublicFundamental f:state ; e:ggPublicClaim f:publicClaim .
+f:complementarity a e:StrategicComplementarityAssessment ; e:ggComplementarityModel g:model ; e:ggComplementarityGame f:game ; e:ggComplementarityClaim f:incentiveClaim ; e:ggComplementarityStatus "checked-in-model"^^xsd:string .
+f:threshold a e:ThresholdStrategyCandidate ; e:ggThresholdModel g:model ; e:ggThresholdParticipant g:modelParticipant ; e:ggThresholdSignal f:private ; e:ggThresholdClaim f:thresholdClaim .
+f:payoff a e:PayoffDifferenceSpecification ; e:ggPayoffModel g:model ; e:ggPayoffGame f:game ; e:ggPayoffClaim f:payoffClaim .
+f:belief a e:HigherOrderBeliefMechanism ; e:ggBeliefModel g:model ; e:ggBeliefHolder g:modelParticipant ; e:ggBeliefContent f:nestedBeliefClaim ; e:ggBeliefSignal f:private .
+f:heuristic a e:LaplacianBeliefHeuristic ; e:ggLaplacianModel g:model ; e:ggLaplacianClaim f:heuristicClaim ; e:ggLaplacianStatus "proposed"^^xsd:string .
+f:candidate a e:GlobalGameEquilibriumCandidate ; e:ggCandidateModel g:model ; e:ggCandidateGame f:game ; e:ggCandidateStrategy f:threshold ; e:ggCandidateClaim f:candidateClaim .
+f:selection a e:GlobalGameSelectionAssessment ; e:ggSelectionModel g:model ; e:ggSelectionCandidate f:candidate ; e:ggSelectionCriterion f:criterionClaim ; e:ggSelectionClaim f:conclusionClaim ; e:ggSelectionApplication f:application ; e:ggSelectionStatus "checked-in-model"^^xsd:string .
+f:rule a e:GlobalGameConditionalRule ; e:ggRulePremise f:premiseNoise, f:premiseComplementarity, f:premiseDominance ; e:ggRuleConclusion f:conclusionClaim ; e:ggRuleSource g:source .
+f:application a e:GlobalGameConditionalApplication ; e:ggApplicationModel g:model ; e:ggApplicationContext g:context ; e:ggApplicationRule f:rule ; e:ggApplicationAssessment f:assessNoise, f:assessComplementarity, f:assessDominance ; e:ggApplicationStatus "assumptions-satisfied"^^xsd:string .
+f:assessNoise a e:AssumptionAssessment ; e:modelAssumptionAssessment g:model ; e:assessedProposition f:premiseNoise ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assessComplementarity a e:AssumptionAssessment ; e:modelAssumptionAssessment g:model ; e:assessedProposition f:premiseComplementarity ; e:assumptionDisposition "adopted"^^xsd:string .
+f:assessDominance a e:AssumptionAssessment ; e:modelAssumptionAssessment g:model ; e:assessedProposition f:premiseDominance ; e:assumptionDisposition "adopted"^^xsd:string .

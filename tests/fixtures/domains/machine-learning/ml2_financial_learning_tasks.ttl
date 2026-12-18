@@ -25,8 +25,8 @@ f:creditRun a e:MachineLearningActivity ;
   e:learningOutput f:creditSpec ;
   e:learningProcedure f:creditEstimator ;
   e:learningEvaluation f:creditEvaluation .
-f:creditFeatures a e:StatisticalDataset ; e:statDatasetSource f:featuresSource .
-f:creditLabels a e:StatisticalDataset ; e:statDatasetSource f:labelsSource .
+f:creditFeatures a e:StatisticalDataset ; e:statisticalDatasetSource f:featuresSource .
+f:creditLabels a e:StatisticalDataset ; e:statisticalDatasetSource f:labelsSource .
 f:featuresSource a e:SourceVersion .
 f:labelsSource a e:SourceVersion .
 f:defaultVariable a e:StatisticalVariable .
@@ -34,12 +34,12 @@ f:creditEstimator a e:StatisticalEstimator .
 f:creditSpec a e:StatisticalModelSpecification .
 f:creditEvaluation a e:StatisticalEvaluation ;
   e:assessmentTarget f:creditSpec ;
-  e:statEvaluationCriterion f:precisionCriterion ;
-  e:statEvaluationDataset f:creditHoldout ;
-  e:statEvaluationCondition f:selectionBiasAssumption ;
-  e:statEvaluationConclusionRecord f:creditClaimRecord .
+  e:statisticalEvaluationCriterion f:precisionCriterion ;
+  e:statisticalEvaluationDataset f:creditHoldout ;
+  e:statisticalEvaluationCondition f:selectionBiasAssumption ;
+  e:statisticalEvaluationConclusionRecord f:creditClaimRecord .
 f:precisionCriterion a e:InformationContent .
-f:creditHoldout a e:StatisticalDataset ; e:statDatasetSource f:holdoutSource .
+f:creditHoldout a e:StatisticalDataset ; e:statisticalDatasetSource f:holdoutSource .
 f:holdoutSource a e:SourceVersion .
 f:creditClaimRecord a e:AssertionRecord ;
   e:assertsContent f:creditImprovementClaim ; e:hasProvenance f:creditProvenance .
@@ -91,12 +91,12 @@ f:selfSupRun a e:MachineLearningActivity ;
   e:learningTask f:selfSupTask ; e:learningInput f:transactionSequences ;
   e:learningOutput f:representationModel ; e:learningEvaluation f:selfSupEvaluation .
 f:transactionSequences a e:StatisticalDataset .
-f:derivedTokens a e:StatisticalDataset ; e:statDatasetDerivedFrom f:transactionSequences .
+f:derivedTokens a e:StatisticalDataset ; e:statisticalDatasetDerivedFrom f:transactionSequences .
 f:embeddingObjective a e:InformationContent .
 f:representationModel a e:ModelSpecification .
 f:selfSupEvaluation a e:StatisticalEvaluation ;
-  e:statEvaluationDataset f:derivedTokens ;
-  e:statEvaluationCriterion f:reconstructionCriterion .
+  e:statisticalEvaluationDataset f:derivedTokens ;
+  e:statisticalEvaluationCriterion f:reconstructionCriterion .
 f:reconstructionCriterion a e:InformationContent .
 
 # Hybrid approach descriptions are not exclusive and no closed enumeration exists.

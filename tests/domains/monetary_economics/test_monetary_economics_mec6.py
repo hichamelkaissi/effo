@@ -51,7 +51,7 @@ SELECT DISTINCT ?case ?operation ?source WHERE {
  ?facility a e:InformationContent . ?collateral a e:InformationContent . ?authority a e:InformationContent .
  ?scenario a e:FundingLiquidityScenarioSpecification ; e:liquidityScenarioContext ?context ; e:liquidityScenarioSource ?source .
  ?response a e:RiskResponseSpecification ; e:responseContext ?context .
- ?network a e:FinancialNetworkSnapshot ; e:fnSnapshotSource ?source .
+ ?network a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotSource ?source .
  ?prudential a e:PrudentialAssessmentSpecification ; e:prudentialContext ?context ; e:prudentialSource ?source .
  ?fiscal a e:FiscalPositionAssessmentSpecification ; e:fiscalPositionContext ?context ; e:fiscalPositionSource ?source .
  ?position a e:FinancialPosition . ?claim a e:Proposition . ?evidence a e:EvidenceAssessment .
@@ -119,7 +119,7 @@ def test_mec6_orphan_replacement_rejected(financial,prop):
  ('scenario','liquidityScenarioContext','other_context'),
  ('scenario','liquidityScenarioSource','foreign_source'),
  ('response','responseContext','other_context'),
- ('network','fnSnapshotSource','foreign_source'),
+ ('network','financialNetworkSnapshotSource','foreign_source'),
  ('prudential','prudentialContext','other_context'),
  ('prudential','prudentialSource','foreign_source'),
  ('fiscal','fiscalPositionContext','other_context'),

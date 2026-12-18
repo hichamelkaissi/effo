@@ -1,0 +1,66 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+e:AccountingConsolidationAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingConsolidationAssessment ;
+ sh:property [ sh:path e:accAdvancedFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAdvancedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAdvancedSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAdvancedStatement ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:sparql [ sh:message "Attributed advanced accounting assessment must agree with its referenced statement's framework and period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accAdvancedStatement ?stmt ; e:accAdvancedFramework ?framework ; e:accAdvancedPeriod ?period .
+  FILTER NOT EXISTS { ?stmt e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingConsolidationEliminationShape a sh:NodeShape ; sh:targetClass e:AccountingConsolidationElimination ;
+ sh:property [ sh:path e:accEliminationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accEliminationAmount ; sh:minCount 1 ; sh:class e:QuantityValue ] .
+
+e:AccountingLeaseAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingLeaseAssessment ;
+ sh:property [ sh:path e:accAdvancedFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAdvancedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAdvancedSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAdvancedStatement ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:sparql [ sh:message "Attributed advanced accounting assessment must agree with its referenced statement's framework and period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accAdvancedStatement ?stmt ; e:accAdvancedFramework ?framework ; e:accAdvancedPeriod ?period .
+  FILTER NOT EXISTS { ?stmt e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingProvisionAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingProvisionAssessment ;
+ sh:property [ sh:path e:accAdvancedFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAdvancedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAdvancedSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAdvancedStatement ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:sparql [ sh:message "Attributed advanced accounting assessment must agree with its referenced statement's framework and period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accAdvancedStatement ?stmt ; e:accAdvancedFramework ?framework ; e:accAdvancedPeriod ?period .
+  FILTER NOT EXISTS { ?stmt e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingTaxAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingTaxAssessment ;
+ sh:property [ sh:path e:accAdvancedFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAdvancedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAdvancedSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAdvancedStatement ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:sparql [ sh:message "Attributed advanced accounting assessment must agree with its referenced statement's framework and period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accAdvancedStatement ?stmt ; e:accAdvancedFramework ?framework ; e:accAdvancedPeriod ?period .
+  FILTER NOT EXISTS { ?stmt e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingImpairmentAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingImpairmentAssessment ;
+ sh:property [ sh:path e:accAdvancedFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAdvancedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAdvancedSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAdvancedStatement ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:sparql [ sh:message "Attributed advanced accounting assessment must agree with its referenced statement's framework and period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accAdvancedStatement ?stmt ; e:accAdvancedFramework ?framework ; e:accAdvancedPeriod ?period .
+  FILTER NOT EXISTS { ?stmt e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .

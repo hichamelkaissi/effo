@@ -1,14 +1,14 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix x: <urn:effo:ief2:test:> .
-x:tradeNetwork a e:TradeNetworkSnapshotDescription ; e:iefStructureStage x:stage1, x:stage2 ; e:iefStructureDependency x:dependency ; e:iefSnapshotReferenceTime x:refTime ; e:iefStructureContext x:modelContext ; e:iefStructureSource x:edition .
-x:stage1 a e:ProductionStageDescription ; e:iefStageInput x:material ; e:iefStageOutput x:intermediate ; e:iefStageLocation x:areaA .
-x:stage2 a e:ProductionStageDescription ; e:iefStageInput x:intermediate ; e:iefStageOutput x:finished ; e:iefStageLocation x:areaB .
-x:dependency a e:ProductionDependencyDescription ; e:iefDependencyUpstream x:stage1 ; e:iefDependencyDownstream x:stage2 ; e:iefDependencyContext x:modelContext ; e:iefDependencySource x:edition .
-x:tradeFlow a e:InternationalTradeFlowDescription ; e:iefFlowOrigin x:stage1 ; e:iefFlowDestination x:stage2 .
-x:sourcing a e:SourcingArrangementDescription ; e:iefSourcingStage x:stage1 ; e:iefSourcingRelation x:tradeFlow .
-x:comparison a e:TradeProductionComparison ; e:iefProductionComparisonItem x:areaA, x:areaB ; e:iefProductionComparisonBasis x:relativeOpportunityCostBasis .
-x:assessment a e:TradeMechanismAssessment ; e:iefTradeAssessmentStructure x:tradeNetwork ; e:iefTradeAssessmentComparison x:comparison ; e:iefMechanismPremise x:assumedTechnology ; e:iefMechanismConclusion x:conditionalSpecialisation .
+x:tradeNetwork a e:TradeNetworkSnapshotDescription ; e:productionStructureDescriptionStage x:stage1, x:stage2 ; e:productionStructureDescriptionDependency x:dependency ; e:tradeNetworkSnapshotDescriptionReferenceTime x:refTime ; e:productionStructureDescriptionContext x:modelContext ; e:productionStructureDescriptionSource x:edition .
+x:stage1 a e:ProductionStageDescription ; e:productionStageDescriptionInput x:material ; e:productionStageDescriptionOutput x:intermediate ; e:productionStageDescriptionLocation x:areaA .
+x:stage2 a e:ProductionStageDescription ; e:productionStageDescriptionInput x:intermediate ; e:productionStageDescriptionOutput x:finished ; e:productionStageDescriptionLocation x:areaB .
+x:dependency a e:ProductionDependencyDescription ; e:productionDependencyDescriptionUpstream x:stage1 ; e:productionDependencyDescriptionDownstream x:stage2 ; e:productionDependencyDescriptionContext x:modelContext ; e:productionDependencyDescriptionSource x:edition .
+x:tradeFlow a e:InternationalTradeFlowDescription ; e:describedFlowOrigin x:stage1 ; e:describedFlowDestination x:stage2 .
+x:sourcing a e:SourcingArrangementDescription ; e:sourcingArrangementDescriptionStage x:stage1 ; e:sourcingArrangementDescriptionRelation x:tradeFlow .
+x:comparison a e:TradeProductionComparison ; e:crossAreaComparisonItem x:areaA, x:areaB ; e:tradeProductionComparisonBasis x:relativeOpportunityCostBasis .
+x:assessment a e:TradeMechanismAssessment ; e:tradeMechanismAssessmentAssessmentStructure x:tradeNetwork ; e:tradeMechanismAssessmentAssessmentComparison x:comparison ; e:externalMechanismPremise x:assumedTechnology ; e:externalMechanismConclusion x:conditionalSpecialisation .
 # Same reusable structures, but deliberately outside international economics.
-x:careNetwork a e:ProductionStructureDescription ; e:iefStructureStage x:careStage ; e:iefStructureDependency x:careDependency .
-x:careStage a e:ProductionStageDescription ; e:iefStageInput x:medicalSupplies ; e:iefStageOutput x:careCapacity .
-x:careDependency a e:ProductionDependencyDescription ; e:iefDependencyUpstream x:careStage ; e:iefDependencyDownstream x:wardStage .
+x:careNetwork a e:ProductionStructureDescription ; e:productionStructureDescriptionStage x:careStage ; e:productionStructureDescriptionDependency x:careDependency .
+x:careStage a e:ProductionStageDescription ; e:productionStageDescriptionInput x:medicalSupplies ; e:productionStageDescriptionOutput x:careCapacity .
+x:careDependency a e:ProductionDependencyDescription ; e:productionDependencyDescriptionUpstream x:careStage ; e:productionDependencyDescriptionDownstream x:wardStage .

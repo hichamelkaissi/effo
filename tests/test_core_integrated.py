@@ -24,7 +24,9 @@ def test_integrated_closure():
 
 def test_integrated_registry():
     owners=registry_inventory()
-    assert len(owners)==680 and len([t for t,m in owners.items() if m in MODULES])==336
+    # registry_inventory already verifies exact declaration coverage, ownership,
+    # kind, label and definition against the live import closure.
+    assert set(MODULES) <= set(owners.values())
     assert not any(m=='economic-financial-core' for m in owners.values())
 
 

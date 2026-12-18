@@ -1,3 +1,4 @@
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph,RDF,RDFS,OWL,Namespace,URIRef
@@ -15,66 +16,66 @@ CLASSES={'InstitutionalConditionalReasoningAccount': 'InformationContent',
  'InstitutionalKnowledgeGraphAlignmentAssessment': 'EvidenceAssessment',
  'InstitutionalNovelEvidenceIntegrationAssessment': 'EvidenceAssessment',
  'InstitutionalNovelMechanismAccount': 'InformationContent'}
-PROPERTIES={'ieh9AlignmentCandidate': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'Entity'),
- 'ieh9AlignmentChallenge': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'DefeaterAssessment'),
- 'ieh9AlignmentContext': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'Context'),
- 'ieh9AlignmentExpression': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'InformationContent'),
- 'ieh9AlignmentInterpretation': ('InstitutionalKnowledgeGraphAlignmentAssessment',
+PROPERTIES={'institutionalKnowledgeGraphAlignmentAssessmentCandidate': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'Entity'),
+ 'institutionalKnowledgeGraphAlignmentAssessmentChallenge': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'DefeaterAssessment'),
+ 'institutionalKnowledgeGraphAlignmentAssessmentContext': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'Context'),
+ 'institutionalKnowledgeGraphAlignmentAssessmentExpression': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'InformationContent'),
+ 'institutionalKnowledgeGraphAlignmentAssessmentInterpretation': ('InstitutionalKnowledgeGraphAlignmentAssessment',
                                  'ScopedReferentInterpretationRecord'),
- 'ieh9AlignmentSource': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'SourceVersion'),
- 'ieh9AnalogyContext': ('InstitutionalHistoricalAnalogyAssessment', 'Context'),
- 'ieh9AnalogyCounterclaim': ('InstitutionalHistoricalAnalogyAssessment', 'Proposition'),
- 'ieh9AnalogyEvidence': ('InstitutionalHistoricalAnalogyAssessment', 'EvidenceItem'),
- 'ieh9AnalogyGuardedReview': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedGeneralisationAssessment'),
- 'ieh9AnalogySource': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedReferentInterpretationRecord'),
- 'ieh9AnalogyTarget': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedReferentInterpretationRecord'),
- 'ieh9ChallengeClaim': ('InstitutionalEpistemicChallengeAssessment', 'Proposition'),
- 'ieh9ChallengeContext': ('InstitutionalEpistemicChallengeAssessment', 'Context'),
- 'ieh9ChallengeDefeater': ('InstitutionalEpistemicChallengeAssessment', 'DefeaterAssessment'),
- 'ieh9ChallengeEvidence': ('InstitutionalEpistemicChallengeAssessment', 'EvidenceItem'),
- 'ieh9ChallengeSource': ('InstitutionalEpistemicChallengeAssessment', 'SourceVersion'),
- 'ieh9ChallengeTarget': ('InstitutionalEpistemicChallengeAssessment', 'EvidenceAssessment'),
- 'ieh9ComparisonAlternative': ('InstitutionalGeneralisationComparison', 'Proposition'),
- 'ieh9ComparisonAnalogy': ('InstitutionalGeneralisationComparison',
+ 'institutionalKnowledgeGraphAlignmentAssessmentSource': ('InstitutionalKnowledgeGraphAlignmentAssessment', 'SourceVersion'),
+ 'institutionalHistoricalAnalogyAssessmentContext': ('InstitutionalHistoricalAnalogyAssessment', 'Context'),
+ 'institutionalHistoricalAnalogyAssessmentCounterclaim': ('InstitutionalHistoricalAnalogyAssessment', 'Proposition'),
+ 'institutionalHistoricalAnalogyAssessmentEvidence': ('InstitutionalHistoricalAnalogyAssessment', 'EvidenceItem'),
+ 'institutionalHistoricalAnalogyAssessmentGuardedReview': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedGeneralisationAssessment'),
+ 'institutionalHistoricalAnalogyAssessmentSource': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedReferentInterpretationRecord'),
+ 'institutionalHistoricalAnalogyAssessmentTarget': ('InstitutionalHistoricalAnalogyAssessment', 'ScopedReferentInterpretationRecord'),
+ 'institutionalEpistemicChallengeAssessmentClaim': ('InstitutionalEpistemicChallengeAssessment', 'Proposition'),
+ 'institutionalEpistemicChallengeAssessmentContext': ('InstitutionalEpistemicChallengeAssessment', 'Context'),
+ 'institutionalEpistemicChallengeAssessmentDefeater': ('InstitutionalEpistemicChallengeAssessment', 'DefeaterAssessment'),
+ 'institutionalEpistemicChallengeAssessmentEvidence': ('InstitutionalEpistemicChallengeAssessment', 'EvidenceItem'),
+ 'institutionalEpistemicChallengeAssessmentSource': ('InstitutionalEpistemicChallengeAssessment', 'SourceVersion'),
+ 'institutionalEpistemicChallengeAssessmentTarget': ('InstitutionalEpistemicChallengeAssessment', 'EvidenceAssessment'),
+ 'institutionalGeneralisationComparisonAlternative': ('InstitutionalGeneralisationComparison', 'Proposition'),
+ 'institutionalGeneralisationComparisonAnalogy': ('InstitutionalGeneralisationComparison',
                            'InstitutionalHistoricalAnalogyAssessment'),
- 'ieh9ComparisonCandidate': ('InstitutionalGeneralisationComparison',
+ 'institutionalGeneralisationComparisonCandidate': ('InstitutionalGeneralisationComparison',
                              'InstitutionalCrossContextTransferAssessment'),
- 'ieh9ComparisonContext': ('InstitutionalGeneralisationComparison', 'Context'),
- 'ieh9ComparisonEvidence': ('InstitutionalGeneralisationComparison', 'EvidenceItem'),
- 'ieh9ComparisonReview': ('InstitutionalGeneralisationComparison', 'EpistemicEvaluationContext'),
- 'ieh9EvidenceDefeater': ('InstitutionalNovelEvidenceIntegrationAssessment', 'DefeaterAssessment'),
- 'ieh9EvidenceDependence': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceDependenceRecord'),
- 'ieh9EvidenceNewItem': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceItem'),
- 'ieh9EvidenceNewSource': ('InstitutionalNovelEvidenceIntegrationAssessment', 'SourceVersion'),
- 'ieh9EvidencePriorSynthesis': ('InstitutionalNovelEvidenceIntegrationAssessment',
+ 'institutionalGeneralisationComparisonContext': ('InstitutionalGeneralisationComparison', 'Context'),
+ 'institutionalGeneralisationComparisonEvidence': ('InstitutionalGeneralisationComparison', 'EvidenceItem'),
+ 'institutionalGeneralisationComparisonReview': ('InstitutionalGeneralisationComparison', 'EpistemicEvaluationContext'),
+ 'institutionalNovelEvidenceIntegrationAssessmentDefeater': ('InstitutionalNovelEvidenceIntegrationAssessment', 'DefeaterAssessment'),
+ 'institutionalNovelEvidenceIntegrationAssessmentDependence': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceDependenceRecord'),
+ 'institutionalNovelEvidenceIntegrationAssessmentNewItem': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceItem'),
+ 'institutionalNovelEvidenceIntegrationAssessmentNewSource': ('InstitutionalNovelEvidenceIntegrationAssessment', 'SourceVersion'),
+ 'institutionalNovelEvidenceIntegrationAssessmentPriorSynthesis': ('InstitutionalNovelEvidenceIntegrationAssessment',
                                 'HistoricalEvidenceSynthesis'),
- 'ieh9EvidenceRevisionClaim': ('InstitutionalNovelEvidenceIntegrationAssessment', 'Proposition'),
- 'ieh9NovelMechanismContext': ('InstitutionalNovelMechanismAccount', 'Context'),
- 'ieh9NovelMechanismEvidence': ('InstitutionalNovelMechanismAccount', 'EvidenceItem'),
- 'ieh9NovelMechanismModel': ('InstitutionalNovelMechanismAccount', 'ModelSpecification'),
- 'ieh9NovelMechanismSource': ('InstitutionalNovelMechanismAccount', 'SourceVersion'),
- 'ieh9NovelMechanismSpecification': ('InstitutionalNovelMechanismAccount', 'EconomicMechanismRecord'),
- 'ieh9NovelMechanismTheory': ('InstitutionalNovelMechanismAccount', 'Proposition'),
- 'ieh9ReasoningComposition': ('InstitutionalConditionalReasoningAccount', 'ScopedMechanismComposition'),
- 'ieh9ReasoningConclusion': ('InstitutionalConditionalReasoningAccount', 'Proposition'),
- 'ieh9ReasoningContext': ('InstitutionalConditionalReasoningAccount', 'Context'),
- 'ieh9ReasoningPremise': ('InstitutionalConditionalReasoningAccount', 'Proposition'),
- 'ieh9ReasoningSource': ('InstitutionalConditionalReasoningAccount', 'SourceVersion'),
- 'ieh9ReasoningStep': ('InstitutionalConditionalReasoningAccount', 'ConditionalCompositionStep'),
- 'ieh9TransferChallenge': ('InstitutionalCrossContextTransferAssessment', 'DefeaterAssessment'),
- 'ieh9TransferMechanism': ('InstitutionalCrossContextTransferAssessment',
+ 'institutionalNovelEvidenceIntegrationAssessmentRevisionClaim': ('InstitutionalNovelEvidenceIntegrationAssessment', 'Proposition'),
+ 'institutionalNovelMechanismAccountContext': ('InstitutionalNovelMechanismAccount', 'Context'),
+ 'institutionalNovelMechanismAccountEvidence': ('InstitutionalNovelMechanismAccount', 'EvidenceItem'),
+ 'institutionalNovelMechanismAccountModel': ('InstitutionalNovelMechanismAccount', 'ModelSpecification'),
+ 'institutionalNovelMechanismAccountSource': ('InstitutionalNovelMechanismAccount', 'SourceVersion'),
+ 'institutionalNovelMechanismAccountSpecification': ('InstitutionalNovelMechanismAccount', 'EconomicMechanismRecord'),
+ 'institutionalNovelMechanismAccountTheory': ('InstitutionalNovelMechanismAccount', 'Proposition'),
+ 'institutionalConditionalReasoningAccountComposition': ('InstitutionalConditionalReasoningAccount', 'ScopedMechanismComposition'),
+ 'institutionalConditionalReasoningAccountConclusion': ('InstitutionalConditionalReasoningAccount', 'Proposition'),
+ 'institutionalConditionalReasoningAccountContext': ('InstitutionalConditionalReasoningAccount', 'Context'),
+ 'institutionalConditionalReasoningAccountPremise': ('InstitutionalConditionalReasoningAccount', 'Proposition'),
+ 'institutionalConditionalReasoningAccountSource': ('InstitutionalConditionalReasoningAccount', 'SourceVersion'),
+ 'institutionalConditionalReasoningAccountStep': ('InstitutionalConditionalReasoningAccount', 'ConditionalCompositionStep'),
+ 'institutionalCrossContextTransferAssessmentChallenge': ('InstitutionalCrossContextTransferAssessment', 'DefeaterAssessment'),
+ 'institutionalCrossContextTransferAssessmentMechanism': ('InstitutionalCrossContextTransferAssessment',
                            'InstitutionalNovelMechanismAccount'),
- 'ieh9TransferOrigin': ('InstitutionalCrossContextTransferAssessment', 'Context'),
- 'ieh9TransferPremise': ('InstitutionalCrossContextTransferAssessment', 'Proposition'),
- 'ieh9TransferReview': ('InstitutionalCrossContextTransferAssessment', 'ScopedGeneralisationAssessment'),
- 'ieh9TransferTarget': ('InstitutionalCrossContextTransferAssessment', 'Context')}
+ 'institutionalCrossContextTransferAssessmentOrigin': ('InstitutionalCrossContextTransferAssessment', 'Context'),
+ 'institutionalCrossContextTransferAssessmentPremise': ('InstitutionalCrossContextTransferAssessment', 'Proposition'),
+ 'institutionalCrossContextTransferAssessmentReview': ('InstitutionalCrossContextTransferAssessment', 'ScopedGeneralisationAssessment'),
+ 'institutionalCrossContextTransferAssessmentTarget': ('InstitutionalCrossContextTransferAssessment', 'Context')}
 
 @pytest.fixture(scope='module')
 def graph(): return Graph().parse(F,format='turtle')
 
 def test_ieh9_ontology_identity_version_and_exact_imports(graph):
     assert (I,RDF.type,OWL.Ontology) in graph
-    assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in graph
+    assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.1')) in graph
     assert set(graph.objects(I,OWL.imports))==IMPORTS
 
 def test_ieh9_signature_is_incremental_and_non_overlapping(graph):
@@ -134,14 +135,14 @@ def test_ieh9_unseen_mechanisms_and_competing_explanations(setting):
     data.add((n.review,RDF.type,E.InstitutionalCrossContextTransferAssessment))
     data.add((n.comparison,RDF.type,E.InstitutionalGeneralisationComparison))
     data.add((n.alignment,RDF.type,E.InstitutionalKnowledgeGraphAlignmentAssessment))
-    for p,v in ((E.ieh9TransferOrigin,n.historicalContext),(E.ieh9TransferTarget,n.novelContext),
-                (E.ieh9TransferMechanism,n.mechanism),(E.ieh9TransferPremise,n.assumption)):
+    for p,v in ((E.institutionalCrossContextTransferAssessmentOrigin,n.historicalContext),(E.institutionalCrossContextTransferAssessmentTarget,n.novelContext),
+                (E.institutionalCrossContextTransferAssessmentMechanism,n.mechanism),(E.institutionalCrossContextTransferAssessmentPremise,n.assumption)):
         data.add((n.review,p,v))
-    for p,v in ((E.ieh9ComparisonCandidate,n.review),(E.ieh9ComparisonAlternative,n.alternative1),
-                (E.ieh9ComparisonAlternative,n.alternative2)):
+    for p,v in ((E.institutionalGeneralisationComparisonCandidate,n.review),(E.institutionalGeneralisationComparisonAlternative,n.alternative1),
+                (E.institutionalGeneralisationComparisonAlternative,n.alternative2)):
         data.add((n.comparison,p,v))
-    data.add((n.alignment,E.ieh9AlignmentCandidate,n.unknownReferent))
-    assert len(set(data.objects(n.comparison,E.ieh9ComparisonAlternative)))==2
+    data.add((n.alignment,E.institutionalKnowledgeGraphAlignmentAssessmentCandidate,n.unknownReferent))
+    assert len(set(data.objects(n.comparison,E.institutionalGeneralisationComparisonAlternative)))==2
     assert n.historicalContext!=n.novelContext
     assert not list(data.triples((None,OWL.sameAs,None)))
     for asserted in (E.Event,E.RealisedOutcomeRecord,E.EconomicAgent,E.LegalEnforceabilityAssessment):
@@ -164,9 +165,9 @@ def _rdfs_closure(graph):
 def test_ieh9_positive_rdfs_inference_without_empirical_entailment(graph):
     n=Namespace('urn:effo:ieh9:inference:')
     data=Graph();data+=graph
-    data.add((n.transfer,E.ieh9TransferMechanism,n.unfamiliarMechanism))
-    data.add((n.transfer,E.ieh9TransferChallenge,n.defeater))
-    data.add((n.reasoning,E.ieh9ReasoningConclusion,n.candidateConclusion))
+    data.add((n.transfer,E.institutionalCrossContextTransferAssessmentMechanism,n.unfamiliarMechanism))
+    data.add((n.transfer,E.institutionalCrossContextTransferAssessmentChallenge,n.defeater))
+    data.add((n.reasoning,E.institutionalConditionalReasoningAccountConclusion,n.candidateConclusion))
     result=_rdfs_closure(data)
     assert (n.transfer,RDF.type,E.InstitutionalCrossContextTransferAssessment) in result
     assert (n.transfer,RDF.type,E.EvidenceAssessment) in result
@@ -178,26 +179,26 @@ def test_ieh9_positive_rdfs_inference_without_empirical_entailment(graph):
 
 def test_ieh9_conditional_composition_remains_hypothetical():
     n=Namespace('urn:effo:ieh9:composition:');d=Graph()
-    d.add((n.account,E.ieh9ReasoningComposition,n.rr4))
-    d.add((n.account,E.ieh9ReasoningPremise,n.p1))
-    d.add((n.account,E.ieh9ReasoningConclusion,n.p2))
-    d.add((n.account,E.ieh9ReasoningConclusion,n.p3))
-    assert len(set(d.objects(n.account,E.ieh9ReasoningConclusion)))==2
+    d.add((n.account,E.institutionalConditionalReasoningAccountComposition,n.rr4))
+    d.add((n.account,E.institutionalConditionalReasoningAccountPremise,n.p1))
+    d.add((n.account,E.institutionalConditionalReasoningAccountConclusion,n.p2))
+    d.add((n.account,E.institutionalConditionalReasoningAccountConclusion,n.p3))
+    assert len(set(d.objects(n.account,E.institutionalConditionalReasoningAccountConclusion)))==2
     assert not list(d.triples((n.p2,RDF.type,E.Event)))
     assert not list(d.triples((None,OWL.sameAs,None)))
 
 def test_ieh9_new_evidence_does_not_automatically_replace_prior_knowledge():
     n=Namespace('urn:effo:ieh9:revision:');d=Graph()
-    d.add((n.appraisal,E.ieh9EvidencePriorSynthesis,n.oldStudy))
-    d.add((n.appraisal,E.ieh9EvidenceNewItem,n.newFinding))
-    d.add((n.appraisal,E.ieh9EvidenceRevisionClaim,n.challenge))
+    d.add((n.appraisal,E.institutionalNovelEvidenceIntegrationAssessmentPriorSynthesis,n.oldStudy))
+    d.add((n.appraisal,E.institutionalNovelEvidenceIntegrationAssessmentNewItem,n.newFinding))
+    d.add((n.appraisal,E.institutionalNovelEvidenceIntegrationAssessmentRevisionClaim,n.challenge))
     assert not list(d.triples((n.oldStudy,OWL.deprecated,None)))
     assert not list(d.triples((n.challenge,RDF.type,E.Event)))
 
 def test_ieh9_alignment_does_not_collapse_source_and_referent():
     n=Namespace('urn:effo:ieh9:alignment:');d=Graph()
-    d.add((n.review,E.ieh9AlignmentExpression,n.document))
-    d.add((n.review,E.ieh9AlignmentCandidate,n.possibleEntity))
+    d.add((n.review,E.institutionalKnowledgeGraphAlignmentAssessmentExpression,n.document))
+    d.add((n.review,E.institutionalKnowledgeGraphAlignmentAssessmentCandidate,n.possibleEntity))
     assert n.document!=n.possibleEntity
     assert (n.document,OWL.sameAs,n.possibleEntity) not in d
     assert (n.possibleEntity,RDF.type,E.Occurrence) not in d

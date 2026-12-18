@@ -131,7 +131,7 @@ def test_no_closed_world_or_identity_axioms(schema):
 def test_imports_are_selective(schema):
     assert set(schema.subjects(RDF.type, OWL.Ontology)) == {ONTOLOGY}
     assert set(schema.objects(ONTOLOGY, OWL.imports)) == IMPORTED
-    assert (ONTOLOGY, OWL.versionIRI, E['ontology/domains/machine-learning-activities/0.1.0-alpha.1']) in schema
+    assert (ONTOLOGY, OWL.versionIRI, E['ontology/domains/machine-learning-activities/0.1.0-alpha.2']) in schema
 
 
 def test_schema_is_instance_free(schema):
@@ -150,8 +150,8 @@ def test_explicit_learning_pipeline(finance):
 
 def test_training_and_evaluation_sources_are_retrievable(finance):
     assert query(finance, '''SELECT ?trainingSource ?reviewSource WHERE {
-      ?run e:learningInput/e:statDatasetSource ?trainingSource ;
-           e:learningEvaluation/e:statEvaluationDataset/e:statDatasetSource ?reviewSource .
+      ?run e:learningInput/e:statisticalDatasetSource ?trainingSource ;
+           e:learningEvaluation/e:statisticalEvaluationDataset/e:statisticalDatasetSource ?reviewSource .
     }''', run=F.forecastingRun) == {(F.trainSource, F.laterSource)}
 
 
@@ -175,8 +175,8 @@ def test_training_and_evaluation_are_distinct_records(finance):
 
 def test_evaluation_criterion_and_baseline(finance):
     assert query(finance, '''SELECT ?metric ?reference ?condition WHERE {
-       ?eval e:statEvaluationCriterion ?metric ; e:statEvaluationReference ?reference ;
-             e:statEvaluationCondition ?condition .
+       ?eval e:statisticalEvaluationCriterion ?metric ; e:statisticalEvaluationReference ?reference ;
+             e:statisticalEvaluationCondition ?condition .
     }''', eval=F.heldoutReview) == {(F.forecastMetric, F.baselineSpecification,
                                     F.stabilityAssumption)}
 
@@ -189,7 +189,7 @@ def test_competing_evaluations_are_distinct(finance):
 
 def test_claim_provenance_is_source_qualified(finance):
     assert query(finance, '''SELECT ?claim ?source WHERE {
-       ?evaluation e:statEvaluationConclusionRecord ?record .
+       ?evaluation e:statisticalEvaluationConclusionRecord ?record .
        ?record e:assertsContent ?claim ; e:hasProvenance/e:sourceVersion ?source .
     }''', evaluation=F.heldoutReview) == {(F.claimedAdvantage, F.reviewSource)}
 
@@ -241,7 +241,7 @@ def test_unfamiliar_nonfinancial_model_and_data(novel):
     assert (N.surveyLearning, E.learningOutput, N.habitatModel) in novel
     assert (N.surveyLearning, E.learningInput, N.simulationEnvironment) in novel
     assert (N.simulationEnvironment, RDF.type, E.Entity) in novel
-    assert (N.surveyEvaluation, E.statEvaluationDataset, N.heldoutObservations) in novel
+    assert (N.surveyEvaluation, E.statisticalEvaluationDataset, N.heldoutObservations) in novel
 
 
 def test_nonfinancial_learning_output_need_not_be_model(novel, schema):
@@ -284,13 +284,13 @@ def test_lineage_and_shared_source_both_require_review(finance):
 
 def test_remove_lineage_but_keep_shared_source(finance):
     copy = Graph(); copy += finance
-    copy.remove((F.derivedData, E.statDatasetDerivedFrom, F.originalData))
+    copy.remove((F.derivedData, E.statisticalDatasetDerivedFrom, F.originalData))
     assert len(review_findings(copy, E.ML1LearningReview, F.reusedDataRun)) == 1
 
 
 def test_remove_shared_source_but_keep_lineage(finance):
     copy = Graph(); copy += finance
-    copy.remove((F.derivedData, E.statDatasetSource, F.sharedSource))
+    copy.remove((F.derivedData, E.statisticalDatasetSource, F.sharedSource))
     assert len(review_findings(copy, E.ML1LearningReview, F.reusedDataRun)) == 1
 
 

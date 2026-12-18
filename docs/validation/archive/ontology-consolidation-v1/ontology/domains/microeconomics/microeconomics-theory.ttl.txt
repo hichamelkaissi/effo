@@ -1,0 +1,47 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/microeconomics-theory> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-theory/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics> ;
+  rdfs:comment "Phase 3.2b: model-indexed theoretical apparatus; axioms, optimality and duality apply only under assessed premises. No theorem truth or existential guarantee follows solely from class membership."@en .
+
+e:PreferenceAxiomProfile a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "A model-indexed collection of explicitly assessed preference propositions; absent assessments remain unknown."@en .
+e:UtilityRepresentationDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "A model-scoped representation of an associated preference relation; does not presume existence or continuity."@en .
+e:OptimisationProblemDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "An objective, feasible set and solution concept within a specified model; no convexity or differentiability imposed."@en .
+e:OptimalityConditionDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "A stated necessary, sufficient, or necessary-and-sufficient condition, model-relative and premise-dependent."@en .
+e:DemandDualityDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "Model-indexed relation between maximisation and minimisation problems, not an unrestricted equivalence."@en .
+e:ConditionalTheoremApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "Application of a theoretical proposition to one model with explicit premise evidence and one conclusion; status is not machine-proven by RDF alone."@en .
+e:TheoryApplicabilityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:comment "Documented determination of whether a result's scope and assumptions are supported, rejected or unresolved in a named model."@en .
+
+e:axiomProfileModel a owl:ObjectProperty ; rdfs:domain e:PreferenceAxiomProfile ; rdfs:range e:ModelSpecification .
+e:axiomProfileAssessment a owl:ObjectProperty ; rdfs:domain e:PreferenceAxiomProfile ; rdfs:range e:AssumptionAssessment .
+e:utilityRepresentationModel a owl:ObjectProperty ; rdfs:domain e:UtilityRepresentationDescription ; rdfs:range e:ModelSpecification .
+e:utilityRepresentationPreferences a owl:ObjectProperty ; rdfs:domain e:UtilityRepresentationDescription ; rdfs:range e:PreferenceRelationRecord .
+e:utilityRepresentationMapping a owl:ObjectProperty ; rdfs:domain e:UtilityRepresentationDescription ; rdfs:range e:MathematicalFunction .
+e:utilityRepresentationClaim a owl:ObjectProperty ; rdfs:domain e:UtilityRepresentationDescription ; rdfs:range e:Proposition .
+e:optimisationModel a owl:ObjectProperty ; rdfs:domain e:OptimisationProblemDescription ; rdfs:range e:ModelSpecification .
+e:optimisationFeasibleSet a owl:ObjectProperty ; rdfs:domain e:OptimisationProblemDescription ; rdfs:range e:MathematicalSet .
+e:optimisationObjective a owl:ObjectProperty ; rdfs:domain e:OptimisationProblemDescription ; rdfs:range e:MathematicalFunction .
+e:optimisationCharacterisation a owl:ObjectProperty ; rdfs:domain e:OptimisationProblemDescription ; rdfs:range e:Proposition .
+e:optimalityModel a owl:ObjectProperty ; rdfs:domain e:OptimalityConditionDescription ; rdfs:range e:ModelSpecification .
+e:optimalityProblem a owl:ObjectProperty ; rdfs:domain e:OptimalityConditionDescription ; rdfs:range e:OptimisationProblemDescription .
+e:optimalityClaim a owl:ObjectProperty ; rdfs:domain e:OptimalityConditionDescription ; rdfs:range e:Proposition .
+e:dualityModel a owl:ObjectProperty ; rdfs:domain e:DemandDualityDescription ; rdfs:range e:ModelSpecification .
+e:dualityPrimal a owl:ObjectProperty ; rdfs:domain e:DemandDualityDescription ; rdfs:range e:OptimisationProblemDescription .
+e:dualityDual a owl:ObjectProperty ; rdfs:domain e:DemandDualityDescription ; rdfs:range e:OptimisationProblemDescription .
+e:dualityClaim a owl:ObjectProperty ; rdfs:domain e:DemandDualityDescription ; rdfs:range e:Proposition .
+e:theoremApplicationModel a owl:ObjectProperty ; rdfs:domain e:ConditionalTheoremApplication ; rdfs:range e:ModelSpecification .
+e:theoremApplicationResult a owl:ObjectProperty ; rdfs:domain e:ConditionalTheoremApplication ; rdfs:range e:MicroeconomicResult .
+e:theoremApplicationPremise a owl:ObjectProperty ; rdfs:domain e:ConditionalTheoremApplication ; rdfs:range e:AssumptionAssessment .
+e:theoremApplicationConclusion a owl:ObjectProperty ; rdfs:domain e:ConditionalTheoremApplication ; rdfs:range e:Proposition .
+e:theoremApplicationApplicability a owl:ObjectProperty ; rdfs:domain e:ConditionalTheoremApplication ; rdfs:range e:TheoryApplicabilityAssessment .
+e:applicabilityModel a owl:ObjectProperty ; rdfs:domain e:TheoryApplicabilityAssessment ; rdfs:range e:ModelSpecification .
+e:applicabilitySource a owl:ObjectProperty ; rdfs:domain e:TheoryApplicabilityAssessment ; rdfs:range e:SourceVersion .
+e:optimalityConditionStrength a owl:DatatypeProperty ; rdfs:domain e:OptimalityConditionDescription ; rdfs:range xsd:string ; rdfs:comment "necessary, sufficient, or necessary-and-sufficient; semantic rather than a solver certification."@en .
+e:theoryApplicabilityStatus a owl:DatatypeProperty ; rdfs:domain e:TheoryApplicabilityAssessment ; rdfs:range xsd:string ; rdfs:comment "supported, refuted, or undetermined; supported records require explicit adopted assessments in a bounded SHACL profile."@en .
+
+e:UtilityRepresentationDescription owl:disjointWith e:ObservedChoiceRecord .
+e:ConditionalTheoremApplication owl:disjointWith e:ObservedChoiceRecord .

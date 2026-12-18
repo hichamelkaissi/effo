@@ -13,20 +13,26 @@ PROFILES = {
     "diamond": TransferProfile("dia", "adopt:inquiry"),
 }
 
+DIAMOND_TRANSFER = {'Claim': 'diamondEmpiricalTransferClaim', 'Evidence': 'diamondEmpiricalTransferEvidence', 'Limitations': 'diamondEmpiricalTransferLimitations', 'Status': 'diamondEmpiricalTransferStatus', 'Warrant': 'diamondEmpiricalTransferWarrant'}
+
+def transfer_predicate(stem, suffix):
+    return DIAMOND_TRANSFER[suffix] if stem == "dia" else stem + "Transfer" + suffix
+
 def adoption_query(family):
     """Return the standalone SHACL SELECT for a family's existing vocabulary."""
     profile = PROFILES[family]
     stem = profile.stem
     context = profile.context
+    pred = lambda suffix: transfer_predicate(stem, suffix)
     return f"""PREFIX e: <https://w3id.org/effo/>
 PREFIX adopt: <urn:effo:empirical-adoption:>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT DISTINCT $this WHERE {{
-  $this e:{stem}TransferStatus "supported"^^xsd:string .
+  $this e:{pred("Status")} "supported"^^xsd:string .
   FILTER NOT EXISTS {{
     $this adopt:targetProposition ?target ; {context} ?ctx ;
-          e:{stem}TransferClaim ?premise ; e:{stem}TransferWarrant ?w ;
-          e:{stem}TransferEvidence ?ev .
+          e:{pred("Claim")} ?premise ; e:{pred("Warrant")} ?w ;
+          e:{pred("Evidence")} ?ev .
     ?w e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?ctx ;
        e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?ev ;
        e:guardianWarrantDisposition "supported"^^xsd:string .
@@ -34,12 +40,12 @@ SELECT DISTINCT $this WHERE {{
     FILTER (!isLiteral(?target) && !isLiteral(?ctx) && !isLiteral(?source))
     FILTER NOT EXISTS {{ $this adopt:targetProposition ?other . FILTER (?other != ?target) }}
     FILTER NOT EXISTS {{ $this {context} ?other . FILTER (?other != ?ctx) }}
-    FILTER NOT EXISTS {{ $this e:{stem}TransferStatus ?other . FILTER (?other != "supported"^^xsd:string) }}
+    FILTER NOT EXISTS {{ $this e:{pred("Status")} ?other . FILTER (?other != "supported"^^xsd:string) }}
     FILTER NOT EXISTS {{ ?w e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }}
     FILTER NOT EXISTS {{ ?w e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }}
     FILTER NOT EXISTS {{ ?w e:guardianWarrantContext ?other . FILTER (?other != ?ctx) }}
     FILTER NOT EXISTS {{
-      $this e:{stem}TransferClaim ?required .
+      $this e:{pred("Claim")} ?required .
       FILTER NOT EXISTS {{ ?w e:guardianWarrantPremise ?required }}
     }}
   }}
@@ -53,7 +59,7 @@ def supported_transfer_conforms(graph, transfer, family):
     e = Namespace("https://w3id.org/effo/")
     adopt = Namespace("urn:effo:empirical-adoption:")
     profile = PROFILES[family]
-    prop = lambda suffix: e[profile.stem + "Transfer" + suffix]
+    prop = lambda suffix: e[transfer_predicate(profile.stem, suffix)]
     values = lambda subject, predicate: set(graph.objects(subject, predicate))
     supported = Literal("supported", datatype=XSD.string)
     states = values(transfer, prop("Status"))

@@ -83,14 +83,14 @@ def assess(root: Path=ROOT) -> dict:
     positive={
       'trade_is_external_flow':(H.trade,RDF.type,E.ExternalFlowDescription),
       'trade_is_international_description':(H.trade,RDF.type,E.InternationalEconomicRelationDescription),
-      'trade_origin_participant':(H.trade,E.iefFlowParticipant,H.producer),
-      'flow_has_origin_area':(H.trade,E.iefAreaInScope,H.zoneA),
-      'flow_has_counterparty_area':(H.trade,E.iefAreaInScope,H.zoneB),
+      'trade_origin_participant':(H.trade,E.describedFlowParticipant,H.producer),
+      'flow_has_origin_area':(H.trade,E.externalRelationArea,H.zoneA),
+      'flow_has_counterparty_area':(H.trade,E.externalRelationArea,H.zoneB),
       'financial_is_external_flow':(H.unreviewed,RDF.type,E.ExternalFlowDescription),
-      'conditional_premise_is_proposition_reference':(H.mechanism,E.iefRelatedProposition,H.premise),
-      'conditional_conclusion_is_proposition_reference':(H.mechanism,E.iefRelatedProposition,H.conditionalResult),
+      'conditional_premise_is_proposition_reference':(H.mechanism,E.externalRelationProposition,H.premise),
+      'conditional_conclusion_is_proposition_reference':(H.mechanism,E.externalRelationProposition,H.conditionalResult),
       'external_position_is_international_description':(H.position,RDF.type,E.InternationalEconomicRelationDescription),
-      'healthcare_reuses_generic_flow_participant':(H.healthcare,E.iefFlowParticipant,H.facility),
+      'healthcare_reuses_generic_flow_participant':(H.healthcare,E.describedFlowParticipant,H.facility),
     }
     forbidden={
       'no_trade_event':(H.trade,RDF.type,E.EconomicActivity),

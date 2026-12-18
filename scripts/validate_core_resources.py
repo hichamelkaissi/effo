@@ -14,7 +14,7 @@ LOCK='docs/specifications/core/resources-dependency-lock-alpha1.json'
 
 def resources_closure(root=ROOT):
     root=Path(root); base=verify(root)
-    actual=resolve(ontology_inventory(root,paths=[*foundation_paths(root),root/MODULE]),entry=ENTRY)
+    actual=resolve(ontology_inventory(root,historical=True,paths=[*foundation_paths(root),root/MODULE]),entry=ENTRY)
     require(actual==json.loads((root/LOCK).read_text()),'Core resources lock mismatch')
     require({k:actual['modules'][k] for k in base['modules']}==base['modules'],'Foundation closure mismatch')
     return actual

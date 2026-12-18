@@ -1,4 +1,5 @@
 """AFI5: explicit ontology contracts and evidence-aware adversarial scenarios."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -23,7 +24,7 @@ def lineage(g,x):
 
 def test_afi5_metadata_import_and_version():
     g=graph();assert (ONT,RDF.type,OWL.Ontology) in g
-    assert (ONT,OWL.versionIRI,URIRef(str(ONT)+'/0.1.0-alpha.1')) in g
+    assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
     assert set(g.objects(ONT,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing')}
     assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-nonlife-pricing.ttl').exists()
 
@@ -69,33 +70,33 @@ def test_afi5_synthetic_novel_event_level_model_graph():
     g=graph();x=Namespace('urn:afi5:unseen:')
     for m in (x.neuralSparseCohortMechanism,x.causalClimateReportingMechanism):
         g.add((m,RDF.type,E.ClaimsDevelopmentMechanismAccount))
-        g.add((x.reserveModel,E.afi5ModelMechanism,m))
+        g.add((x.reserveModel,E.claimsReservingModelAccountMechanism,m))
     g.add((x.reserveModel,RDF.type,E.ClaimsReservingModelAccount))
     g.add((x.irregularHistory,RDF.type,E.ClaimDevelopmentDataStructure))
-    g.add((x.reserveModel,E.afi5ModelData,x.irregularHistory))
-    assert len(set(g.objects(x.reserveModel,E.afi5ModelMechanism)))==2
-    assert (x.reserveModel,E.afi5ModelData,x.irregularHistory) in g
+    g.add((x.reserveModel,E.claimsReservingModelAccountData,x.irregularHistory))
+    assert len(set(g.objects(x.reserveModel,E.claimsReservingModelAccountMechanism)))==2
+    assert (x.reserveModel,E.claimsReservingModelAccountData,x.irregularHistory) in g
     assert (x.reserveModel,RDF.type,E.PaymentActivity) not in g
 
 def test_afi5_missing_report_is_not_evidence_of_zero_unreported_losses():
     g=graph();x=Namespace('urn:afi5:incomplete:')
     g.add((x.claimSet,RDF.type,E.ClaimCohortAccount))
-    assert not list(g.objects(x.claimSet,E.afi5UnpaidAmount))
+    assert not list(g.objects(x.claimSet,E.unpaidClaimEstimateAmount))
     assert (x.claimSet,RDF.type,E.UnreportedClaimEstimate) not in g
 
 def test_afi5_hypothetical_challenged_model_not_automatically_adequate():
     g=graph();x=Namespace('urn:afi5:challenge:')
     g.add((x.challenge,RDF.type,E.ClaimsReserveModelChallenge))
-    g.add((x.challenge,E.afi5ChallengeModel,x.candidate))
-    g.add((x.challenge,E.afi5ChallengeProposition,x.unstableTail))
+    g.add((x.challenge,E.claimsReserveModelChallengeModel,x.candidate))
+    g.add((x.challenge,E.claimsReserveModelChallengeProposition,x.unstableTail))
     assert (x.candidate,RDF.type,E.ClaimsReserveAdequacyAssessment) not in g
     assert (x.candidate,RDF.type,E.PaymentActivity) not in g
 
 def test_afi5_reconciliation_without_auto_sum():
     g=graph();x=Namespace('urn:afi5:reconcile:')
-    for a in (x.estimateGross,x.estimateNet):g.add((x.rec,E.afi5ReconciliationInput,a))
-    assert len(set(g.objects(x.rec,E.afi5ReconciliationInput)))==2
-    assert not list(g.objects(x.rec,E.afi5ReserveAmount))
+    for a in (x.estimateGross,x.estimateNet):g.add((x.rec,E.claimsReserveReconciliationAccountInput,a))
+    assert len(set(g.objects(x.rec,E.claimsReserveReconciliationAccountInput)))==2
+    assert not list(g.objects(x.rec,E.claimsReservePositionAccountAmount))
 
 def test_afi5_optional_shapes_are_parseable_and_nonmandatory():
     from rdflib.namespace import Namespace
@@ -105,12 +106,12 @@ def test_afi5_optional_shapes_are_parseable_and_nonmandatory():
     assert not list(sh.triples((None,SHACL.maxCount,None)))
 
 @pytest.mark.parametrize('prop,domain,ran',[
- ('afi5ObservationAmount','ClaimDevelopmentObservationAccount','MonetaryValueRecord'),
- ('afi5UltimateModel','UltimateClaimsEstimate','ClaimsReservingModelAccount'),
- ('afi5UnpaidAmount','UnpaidClaimEstimate','MonetaryValueRecord'),
- ('afi5ReserveEstimate','ClaimsReservePositionAccount','UnpaidClaimEstimate'),
- ('afi5RegulatoryContext','ClaimsReserveRegulatoryInterpretation','Context'),
- ('afi5ModelMechanism','ClaimsReservingModelAccount','ClaimsDevelopmentMechanismAccount'),
+ ('claimDevelopmentObservationAccountAmount','ClaimDevelopmentObservationAccount','MonetaryValueRecord'),
+ ('ultimateClaimsEstimateModel','UltimateClaimsEstimate','ClaimsReservingModelAccount'),
+ ('unpaidClaimEstimateAmount','UnpaidClaimEstimate','MonetaryValueRecord'),
+ ('claimsReservePositionAccountEstimate','ClaimsReservePositionAccount','UnpaidClaimEstimate'),
+ ('claimsReserveRegulatoryInterpretationContext','ClaimsReserveRegulatoryInterpretation','Context'),
+ ('claimsReservingModelAccountMechanism','ClaimsReservingModelAccount','ClaimsDevelopmentMechanismAccount'),
 ],ids=['observation','ultimate','unpaid','carried','regulatory','novel-mechanism'])
 def test_afi5_signatures(prop,domain,ran):
     g=graph();assert (E[prop],RDFS.domain,E[domain]) in g and (E[prop],RDFS.range,E[ran]) in g

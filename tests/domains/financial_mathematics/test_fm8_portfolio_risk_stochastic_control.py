@@ -1,4 +1,5 @@
 """FM8 structural and epistemic competency tests; not proofs of optimisation theorems."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -18,7 +19,7 @@ def graphs(r):return [(k,Graph().parse(ROOT/r['phase_history'][k]['ontology_file
 def g(graphs):return graphs[-1][1]
 def test_ontology_and_version(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={I}
- assert (I,OWL.versionIRI,URIRef(str(I)+'/0.1.0-alpha.1')) in g
+ assert (I,OWL.versionIRI,migrated_version(ROOT, str(I)+'/0.1.0-alpha.2')) in g
  assert set(g.objects(I,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures')}
 def test_cumulative_registry_histories(graphs,r):
  cls=set();pr=set()
@@ -39,46 +40,46 @@ def test_annotated_and_unrestricted_declarations(g):
  for pred in (OWL.sameAs,OWL.equivalentClass,OWL.hasKey,OWL.hasValue,OWL.someValuesFrom,OWL.allValuesFrom,OWL.propertyChainAxiom,OWL.disjointWith):assert not list(g.triples((None,pred,None)))
  assert not list(g.subjects(RDF.type,OWL.NamedIndividual))
 def test_reuse_of_prior_and_foundational_terms(g):
- assert (E.fm8RiskModel,RDFS.range,E.FinancialUncertaintyModelAccount) in g
- assert (E.fm8ControlDynamics,RDFS.range,E.FinancialDynamicEquationSpecification) in g
- assert (E.fm8FeasibleAdmissibility,RDFS.range,E.FinancialAdmissibleStrategyAccount) in g
- assert (E.fm8ObjectivePreference,RDFS.range,E.PreferenceRelationRecord) in g
- assert (E.fm8StoppingPayoff,RDFS.range,E.PayoffSpecification) in g
+ assert (E.financialRiskFunctionalAccountModel,RDFS.range,E.FinancialUncertaintyModelAccount) in g
+ assert (E.financialStochasticControlModelAccountDynamics,RDFS.range,E.FinancialDynamicEquationSpecification) in g
+ assert (E.financialDecisionFeasibleSetAccountAdmissibility,RDFS.range,E.FinancialAdmissibleStrategyAccount) in g
+ assert (E.financialDecisionObjectiveAccountPreference,RDFS.range,E.PreferenceRelationRecord) in g
+ assert (E.financialStoppingDecisionAccountPayoff,RDFS.range,E.PayoffSpecification) in g
 def test_unfamiliar_distributionally_ambiguous_decision():
  x=Namespace('https://example.org/fm8/new/');v=Graph()
- v.add((x.model,RDF.type,E.FinancialOptimisationProblemAccount));v.add((x.robust,E.fm8RobustnessAmbiguity,x.unseen_ambiguity_set))
- v.add((x.model,E.fm8OptimisationObjective,x.non_expected_utility));v.add((x.robust,E.fm8RobustnessScenario,x.distribution_shift))
+ v.add((x.model,RDF.type,E.FinancialOptimisationProblemAccount));v.add((x.robust,E.financialDecisionRobustnessAssessmentAmbiguity,x.unseen_ambiguity_set))
+ v.add((x.model,E.financialOptimisationProblemAccountObjective,x.non_expected_utility));v.add((x.robust,E.financialDecisionRobustnessAssessmentScenario,x.distribution_shift))
  assert (x.model,RDF.type,E.RealisedOutcomeRecord) not in v
  assert (x.robust,RDF.type,E.RegulatoryCompliance) not in v
 def test_multiple_non_equivalent_objectives():
  x=Namespace('https://example.org/fm8/objectives/');v=Graph()
- for obj in (x.expected_utility,x.downside_risk,x.ethical_safeguard):v.add((x.problem,E.fm8OptimisationObjective,obj))
- assert len(set(v.objects(x.problem,E.fm8OptimisationObjective)))==3
+ for obj in (x.expected_utility,x.downside_risk,x.ethical_safeguard):v.add((x.problem,E.financialOptimisationProblemAccountObjective,obj))
+ assert len(set(v.objects(x.problem,E.financialOptimisationProblemAccountObjective)))==3
  assert not list(v.triples((None,OWL.sameAs,None)))
 def test_candidate_optimum_not_feasibility_or_execution():
  x=Namespace('https://example.org/fm8/optimum/');v=Graph()
- v.add((x.candidate,E.fm8OptimalityCandidate,x.policy));v.add((x.candidate,E.fm8OptimalityGap,x.gap));v.add((x.candidate,E.fm8OptimalityChallenge,x.counterexample))
+ v.add((x.candidate,E.financialCandidateOptimalityAssessmentCandidate,x.policy));v.add((x.candidate,E.financialCandidateOptimalityAssessmentGap,x.gap));v.add((x.candidate,E.financialCandidateOptimalityAssessmentChallenge,x.counterexample))
  assert (x.policy,RDF.type,E.PaymentActivity) not in v
  assert (x.policy,RDF.type,E.ObservedChoiceRecord) not in v
  assert (x.candidate,RDF.type,E.SuccessfulInvestment) not in v
 def test_stochastic_control_not_brownian_or_markov():
  x=Namespace('https://example.org/fm8/control/');v=Graph()
- v.add((x.control,E.fm8ControlNoise,x.long_memory_driver));v.add((x.control,E.fm8ControlPolicy,x.path_dependent_rule))
+ v.add((x.control,E.financialStochasticControlModelAccountNoise,x.long_memory_driver));v.add((x.control,E.financialStochasticControlModelAccountPolicy,x.path_dependent_rule))
  assert (x.control,RDF.type,E.MarkovProcess) not in v
  assert (x.control,RDF.type,E.BrownianMotion) not in v
 def test_stopping_rule_not_exercise_event():
  x=Namespace('https://example.org/fm8/stopping/');v=Graph()
- v.add((x.stop,E.fm8StoppingCondition,x.barrier_condition));v.add((x.stop,E.fm8StoppingPayoff,x.conditional_payoff))
+ v.add((x.stop,E.financialStoppingDecisionAccountCondition,x.barrier_condition));v.add((x.stop,E.financialStoppingDecisionAccountPayoff,x.conditional_payoff))
  assert (x.stop,RDF.type,E.PaymentActivity) not in v
  assert (x.stop,RDF.type,E.ObservedChoiceRecord) not in v
 def test_cross_domain_transfer_not_model_identity():
  x=Namespace('https://example.org/fm8/analogy/');v=Graph()
- v.add((x.assessment,E.fm8GeneralisationSource,x.portfolio_policy));v.add((x.assessment,E.fm8GeneralisationTarget,x.hospital_capacity))
- v.add((x.assessment,E.fm8GeneralisationBridge,x.conditional_bridge))
+ v.add((x.assessment,E.financialDecisionGeneralisationAssessmentSource,x.portfolio_policy));v.add((x.assessment,E.financialDecisionGeneralisationAssessmentTarget,x.hospital_capacity))
+ v.add((x.assessment,E.financialDecisionGeneralisationAssessmentBridge,x.conditional_bridge))
  assert not list(v.triples((None,OWL.sameAs,None)))
 def test_regulation_assessment_not_compliance():
  x=Namespace('https://example.org/fm8/rule/');v=Graph()
- v.add((x.review,E.fm8RegulatorySource,x.sr_26_2));v.add((x.review,E.fm8RegulatoryScope,x.us_fed_supervision))
+ v.add((x.review,E.financialDecisionRegulatoryReviewSource,x.sr_26_2));v.add((x.review,E.financialDecisionRegulatoryReviewScope,x.us_fed_supervision))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in v
 def test_advisory_shapes():
  s=Graph().parse(SHAPE,format='turtle'); nodes=set(s.subjects(RDF.type,SH.NodeShape));assert len(nodes)==5

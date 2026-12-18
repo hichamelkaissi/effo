@@ -144,14 +144,14 @@ WHERE {
        e:scenarioFinancing ?allocation ; e:scenarioValuation ?valuation ;
        e:scenarioSource ?source .
   ?valuation e:valueSubject ?issuer ; e:valueContext ?scope ; e:valueTime ?period .
-  ?entry e:fnEntryDebtor ?issuer ; e:fnEntryClaim ?liabilityClaim ;
-       e:fnEntrySource ?source .
-  ?snapshot e:fnSnapshotEntry ?entry ; e:fnSnapshotMember ?issuer .
+  ?entry e:financialNetworkLiabilityEntryDebtor ?issuer ; e:financialNetworkLiabilityEntryClaim ?liabilityClaim ;
+       e:financialNetworkLiabilityEntrySource ?source .
+  ?snapshot e:financialNetworkSnapshotEntry ?entry ; e:financialNetworkSnapshotMember ?issuer .
   ?claimRelation e:claimRelationAllocation ?allocation ;
        e:claimRelationFirst ?liabilityClaim .
-  ?game e:gtGameClaim ?claim .
-  ?statement e:accStatementSource ?source ; e:accStatementPeriod ?period ; e:accStatementLine ?line .
-  ?line e:accLineMeasurement/e:measurementSubject ?issuer .
+  ?game e:gameSpecificationClaim ?claim .
+  ?statement e:accountingFinancialStatementSource ?source ; e:accountingFinancialStatementPeriod ?period ; e:accountingFinancialStatementLine ?line .
+  ?line e:accountingStatementLineMeasurement/e:measurementSubject ?issuer .
   ?review app:targetProposition ?conclusion ;
        app:independentDisposition "supported"^^xsd:string .
 }'''
@@ -170,9 +170,9 @@ def test_corporate_case_composes_nine_concept_families(company):
 
 @pytest.mark.parametrize('old,new,predicate', [
     (C.fundingPlan, C.otherPlan, E.scenarioFinancing),
-    (C.issuer, C.bank, E.fnEntryDebtor),
+    (C.issuer, C.bank, E.financialNetworkLiabilityEntryDebtor),
     (C.conditionalDecision, C.otherDecision, E.governanceDecision),
-    (C.targetSource, C.unrelatedSource, E.accStatementSource),
+    (C.targetSource, C.unrelatedSource, E.accountingFinancialStatementSource),
 ])
 def test_cross_domain_join_rejects_wrong_relationships(company, old, new, predicate):
     g = Graph()
@@ -181,7 +181,7 @@ def test_cross_domain_join_rejects_wrong_relationships(company, old, new, predic
     # Mutate only the relevant edge. No repair through unrelated path labels.
     if predicate == E.scenarioFinancing:
         subject = C.scenario
-    elif predicate == E.fnEntryDebtor:
+    elif predicate == E.financialNetworkLiabilityEntryDebtor:
         subject = C.liabilityEntry
     elif predicate == E.governanceDecision:
         subject = C.arrangement
@@ -205,7 +205,7 @@ WHERE {
        e:allocationContext ?setting ; e:allocationUse ?subject .
   ?scenario e:scenarioSubject ?subject ; e:scenarioContext ?setting ;
        e:scenarioFinancing ?allocation ; e:scenarioCondition ?bridge .
-  ?game e:gtGameClaim ?claim .
+  ?game e:gameSpecificationClaim ?claim .
   ?review app:bridgeProposition ?bridge ; app:transferDisposition "supported"^^xsd:string .
 }'''
 
@@ -417,10 +417,10 @@ def test_real_pyshacl_agrees_on_review_status_when_available(company, novel):
 ])
 def test_accounting_join_selects_measurement_subject_and_period(company, subject, period, expected):
     g = Graph() + company
-    g.add((C.otherStatement, E.accStatementSource, C.targetSource))
-    g.add((C.otherStatement, E.accStatementPeriod, period))
-    g.add((C.otherStatement, E.accStatementLine, C.otherLine))
-    g.add((C.otherLine, E.accLineMeasurement, C.otherMeasurement))
+    g.add((C.otherStatement, E.accountingFinancialStatementSource, C.targetSource))
+    g.add((C.otherStatement, E.accountingFinancialStatementPeriod, period))
+    g.add((C.otherStatement, E.accountingFinancialStatementLine, C.otherLine))
+    g.add((C.otherLine, E.accountingStatementLineMeasurement, C.otherMeasurement))
     g.add((C.otherMeasurement, E.measurementSubject, subject))
     statements = {row[6] for row in _company_join(g)}
     assert statements == ({C.statement, C.otherStatement} if expected else {C.statement})

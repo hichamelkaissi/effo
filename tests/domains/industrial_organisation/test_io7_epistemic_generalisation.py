@@ -1,4 +1,5 @@
 """IO7: epistemic qualification and unseen industrial contexts, never truth promotion."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 from collections import defaultdict
 import re
@@ -14,15 +15,15 @@ DIRECTORY=MODULE.parent
 
 CLASSES=('IndustrialHypothesisAssessment','IndustrialEvidenceDisagreement','IndustrialTransferAssessment',
  'IndustrialDefeaterAccount','IndustrialNovelCaseMapping','IndustrialEpistemicRevision','IndustrialInferenceCandidate')
-PROPERTIES=('io7InquiryAssessment','io7AssessedAccount','io7AssessmentModel','io7AssessmentClaim',
- 'io7AssessmentEvidence','io7AssessmentContext','io7AssessmentSource','io7AssessmentDefeater',
- 'io7AssessmentAlternative','io7InquiryReferencedEvidence','io7DisagreementAssessment',
- 'io7DisagreementEvidence','io7DisagreementClaim','io7TransferSourceContext',
- 'io7TransferTargetContext','io7TransferAccount','io7TransferPremise',
- 'io7TransferCandidateClaim','io7TransferDefeater','io7DefeatsClaim',
- 'io7DefeaterEvidence','io7MappingInquiry','io7MappingTargetAccount','io7MappingClaim',
- 'io7RevisionPrevious','io7RevisionUpdated','io7RevisionSource',
- 'io7CandidateAssessment','io7CandidateContent')
+PROPERTIES=('industrialOrganisationInquiryAssessment','industrialHypothesisAssessmentAssessedAccount','industrialHypothesisAssessmentModel','industrialHypothesisAssessmentClaim',
+ 'industrialHypothesisAssessmentEvidence','industrialHypothesisAssessmentContext','industrialHypothesisAssessmentSource','industrialHypothesisAssessmentDefeater',
+ 'industrialHypothesisAssessmentAlternative','industrialOrganisationInquiryReferencedEvidence','industrialEvidenceDisagreementAssessment',
+ 'industrialEvidenceDisagreementEvidence','industrialEvidenceDisagreementClaim','industrialTransferAssessmentSourceContext',
+ 'industrialTransferAssessmentTargetContext','industrialTransferAssessmentAccount','industrialTransferAssessmentPremise',
+ 'industrialTransferAssessmentCandidateClaim','industrialTransferAssessmentDefeater','industrialDefeaterAccountDefeatsClaim',
+ 'industrialDefeaterAccountEvidence','industrialNovelCaseMappingInquiry','industrialNovelCaseMappingTargetAccount','industrialNovelCaseMappingClaim',
+ 'industrialEpistemicRevisionPrevious','industrialEpistemicRevisionUpdated','industrialEpistemicRevisionSource',
+ 'industrialInferenceCandidateAssessment','industrialInferenceCandidateContent')
 
 @pytest.fixture(scope='module')
 def schema():
@@ -61,7 +62,7 @@ def test_single_import_and_version(schema):
  assert (base,RDF.type,OWL.Ontology) in schema
  assert set(schema.objects(base,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy')}
  assert PREVIOUS.exists()
- assert (base,OWL.versionIRI,URIRef(str(base)+'/0.1.0-alpha.1')) in schema
+ assert (base,OWL.versionIRI,migrated_version(ROOT, str(base)+'/0.1.0-alpha.2')) in schema
 
 def test_all_io1_to_io7_imports_form_one_chain(composite):
  expected=['foundations','market-structure','pricing-demand','dynamics',
@@ -92,34 +93,34 @@ def test_no_closed_world_or_premature_identity(schema):
  assert not list(schema.triples((None,OWL.equivalentProperty,None)))
 
 def test_property_chain_only_traces_evidence(schema):
- chain=list(schema.objects(E.io7InquiryReferencedEvidence,OWL.propertyChainAxiom))
+ chain=list(schema.objects(E.industrialOrganisationInquiryReferencedEvidence,OWL.propertyChainAxiom))
  assert len(chain)==1
- assert list(Collection(schema,chain[0]))==[E.io7InquiryAssessment,E.io7AssessmentEvidence]
+ assert list(Collection(schema,chain[0]))==[E.industrialOrganisationInquiryAssessment,E.industrialHypothesisAssessmentEvidence]
  assert not list(schema.triples((None,OWL.propertyChainAxiom,None))) or len(list(schema.triples((None,OWL.propertyChainAxiom,None))))==1
 
 def _direct_chain_closure(data, schema):
  """Independently exercise the one declared OWL property-chain composition only.
  This is NOT an OWL DL reasoner or an assertion of proof of other consequences.
  """
- chains=list(schema.objects(E.io7InquiryReferencedEvidence,OWL.propertyChainAxiom))
+ chains=list(schema.objects(E.industrialOrganisationInquiryReferencedEvidence,OWL.propertyChainAxiom))
  assert len(chains)==1
  p,q=list(Collection(schema,chains[0])); results=set()
  for a,_,b in data.triples((None,p,None)):
-  for c in data.objects(b,q):results.add((a,E.io7InquiryReferencedEvidence,c))
+  for c in data.objects(b,q):results.add((a,E.industrialOrganisationInquiryReferencedEvidence,c))
  return results
 
 def test_property_chain_positive_and_negative_cases(schema):
  n=Namespace('https://example.org/novel-io7/')
  g=Graph()
- g.add((n.caseA,E.io7InquiryAssessment,n.a1))
- g.add((n.a1,E.io7AssessmentEvidence,n.marketSurvey))
- g.add((n.caseB,E.io7InquiryAssessment,n.a2))
- g.add((n.a2,E.io7AssessmentEvidence,n.investmentMemo))
- g.add((n.a1,E.io7AssessmentClaim,n.unprovenMarketPower))
+ g.add((n.caseA,E.industrialOrganisationInquiryAssessment,n.a1))
+ g.add((n.a1,E.industrialHypothesisAssessmentEvidence,n.marketSurvey))
+ g.add((n.caseB,E.industrialOrganisationInquiryAssessment,n.a2))
+ g.add((n.a2,E.industrialHypothesisAssessmentEvidence,n.investmentMemo))
+ g.add((n.a1,E.industrialHypothesisAssessmentClaim,n.unprovenMarketPower))
  inferences=_direct_chain_closure(g,schema)
- assert inferences=={(n.caseA,E.io7InquiryReferencedEvidence,n.marketSurvey),
-                     (n.caseB,E.io7InquiryReferencedEvidence,n.investmentMemo)}
- assert (n.caseA,E.io7InquiryReferencedEvidence,n.investmentMemo) not in inferences
+ assert inferences=={(n.caseA,E.industrialOrganisationInquiryReferencedEvidence,n.marketSurvey),
+                     (n.caseB,E.industrialOrganisationInquiryReferencedEvidence,n.investmentMemo)}
+ assert (n.caseA,E.industrialOrganisationInquiryReferencedEvidence,n.investmentMemo) not in inferences
  assert all(t[1]!=E.assessmentConclusion for t in inferences)
  assert (n.unprovenMarketPower,RDF.type,E.Proposition) not in g
 
@@ -136,31 +137,31 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
              (n.revision,E.IndustrialEpistemicRevision),
              (n.candidate,E.IndustrialInferenceCandidate)):
   g.add((u,RDF.type,c))
- g.add((n.marketInquiry,E.io7InquiryAssessment,n.inferenceA));g.add((n.marketInquiry,E.io7InquiryAssessment,n.inferenceB))
- g.add((n.inferenceA,E.io7AssessedAccount,n.platformSubsidyHypothesis))
- g.add((n.inferenceB,E.io7AssessedAccount,n.capacityConstraintHypothesis))
- g.add((n.inferenceA,E.io7AssessmentEvidence,n.studyOne))
- g.add((n.inferenceB,E.io7AssessmentEvidence,n.studyTwo))
- g.add((n.disagreement,E.io7DisagreementAssessment,n.inferenceA))
- g.add((n.disagreement,E.io7DisagreementAssessment,n.inferenceB))
- g.add((n.transfer,E.io7TransferSourceContext,n.consumerPaymentNetwork))
- g.add((n.transfer,E.io7TransferTargetContext,n.energyCreditNetwork))
- g.add((n.transfer,E.io7TransferDefeater,n.defeater))
- g.add((n.defeater,E.io7DefeatsClaim,n.unchangedDemandAssumption))
- g.add((n.newMechanism,E.io7MappingInquiry,n.marketInquiry))
- g.add((n.newMechanism,E.io7MappingTargetAccount,n.platformSubsidyHypothesis))
- g.add((n.revision,E.io7RevisionPrevious,n.inferenceA))
- g.add((n.revision,E.io7RevisionUpdated,n.inferenceB))
- g.add((n.candidate,E.io7CandidateAssessment,n.inferenceB))
- g.add((n.candidate,E.io7CandidateContent,n.conditionalEntryConclusion))
+ g.add((n.marketInquiry,E.industrialOrganisationInquiryAssessment,n.inferenceA));g.add((n.marketInquiry,E.industrialOrganisationInquiryAssessment,n.inferenceB))
+ g.add((n.inferenceA,E.industrialHypothesisAssessmentAssessedAccount,n.platformSubsidyHypothesis))
+ g.add((n.inferenceB,E.industrialHypothesisAssessmentAssessedAccount,n.capacityConstraintHypothesis))
+ g.add((n.inferenceA,E.industrialHypothesisAssessmentEvidence,n.studyOne))
+ g.add((n.inferenceB,E.industrialHypothesisAssessmentEvidence,n.studyTwo))
+ g.add((n.disagreement,E.industrialEvidenceDisagreementAssessment,n.inferenceA))
+ g.add((n.disagreement,E.industrialEvidenceDisagreementAssessment,n.inferenceB))
+ g.add((n.transfer,E.industrialTransferAssessmentSourceContext,n.consumerPaymentNetwork))
+ g.add((n.transfer,E.industrialTransferAssessmentTargetContext,n.energyCreditNetwork))
+ g.add((n.transfer,E.industrialTransferAssessmentDefeater,n.defeater))
+ g.add((n.defeater,E.industrialDefeaterAccountDefeatsClaim,n.unchangedDemandAssumption))
+ g.add((n.newMechanism,E.industrialNovelCaseMappingInquiry,n.marketInquiry))
+ g.add((n.newMechanism,E.industrialNovelCaseMappingTargetAccount,n.platformSubsidyHypothesis))
+ g.add((n.revision,E.industrialEpistemicRevisionPrevious,n.inferenceA))
+ g.add((n.revision,E.industrialEpistemicRevisionUpdated,n.inferenceB))
+ g.add((n.candidate,E.industrialInferenceCandidateAssessment,n.inferenceB))
+ g.add((n.candidate,E.industrialInferenceCandidateContent,n.conditionalEntryConclusion))
  inferred=_direct_chain_closure(g,schema)
  assert len(inferred)==2
- assert (n.marketInquiry,E.io7InquiryReferencedEvidence,n.studyOne) in inferred
- assert (n.marketInquiry,E.io7InquiryReferencedEvidence,n.studyTwo) in inferred
- assert set(g.objects(n.disagreement,E.io7DisagreementAssessment))=={n.inferenceA,n.inferenceB}
- assert set(g.objects(n.transfer,E.io7TransferSourceContext))!={n.energyCreditNetwork}
+ assert (n.marketInquiry,E.industrialOrganisationInquiryReferencedEvidence,n.studyOne) in inferred
+ assert (n.marketInquiry,E.industrialOrganisationInquiryReferencedEvidence,n.studyTwo) in inferred
+ assert set(g.objects(n.disagreement,E.industrialEvidenceDisagreementAssessment))=={n.inferenceA,n.inferenceB}
+ assert set(g.objects(n.transfer,E.industrialTransferAssessmentSourceContext))!={n.energyCreditNetwork}
  assert not list(g.triples((n.conditionalEntryConclusion,RDF.type,E.ScientificResult)))
- assert not list(g.triples((n.marketInquiry,E.ioRegulatoryConclusion,None)))
+ assert not list(g.triples((n.marketInquiry,E.competitionRegulatoryAssessmentConclusion,None)))
  assert not list(g.triples((n.transfer,OWL.sameAs,None)))
 
 def test_novel_industry_no_hard_coded_market_types(schema):
@@ -172,12 +173,12 @@ def test_novel_industry_no_hard_coded_market_types(schema):
 def test_distinct_scopes_and_competing_sources_do_not_collapse():
  n=Namespace('https://example.org/io7/uncertain-scope/')
  g=Graph()
- for x in (n.assessmentA,n.assessmentB):g.add((n.inquiry,E.io7InquiryAssessment,x))
+ for x in (n.assessmentA,n.assessmentB):g.add((n.inquiry,E.industrialOrganisationInquiryAssessment,x))
  for a,source,ctx in ((n.assessmentA,n.paperA,n.regionA),(n.assessmentB,n.paperB,n.regionB)):
-  g.add((a,E.io7AssessmentSource,source));g.add((a,E.io7AssessmentContext,ctx))
- assert len(set(g.objects(n.inquiry,E.io7InquiryAssessment)))==2
- assert len(set(g.objects(None,E.io7AssessmentSource)))==2
- assert len(set(g.objects(None,E.io7AssessmentContext)))==2
+  g.add((a,E.industrialHypothesisAssessmentSource,source));g.add((a,E.industrialHypothesisAssessmentContext,ctx))
+ assert len(set(g.objects(n.inquiry,E.industrialOrganisationInquiryAssessment)))==2
+ assert len(set(g.objects(None,E.industrialHypothesisAssessmentSource)))==2
+ assert len(set(g.objects(None,E.industrialHypothesisAssessmentContext)))==2
  assert not list(g.triples((None,OWL.sameAs,None)))
 
 def test_source_and_evidence_explicit_and_regulator_citations(schema):
@@ -186,8 +187,8 @@ def test_source_and_evidence_explicit_and_regulator_citations(schema):
  assert any('gov.uk' in x for x in refs)
  assert any('eur-lex.europa.eu' in x for x in refs)
  assert any('ftc.gov' in x for x in refs)
- assert (E.io7AssessmentSource,RDFS.range,E.SourceVersion) in schema
- assert (E.io7AssessmentEvidence,RDFS.range,E.EvidenceItem) in schema
+ assert (E.industrialHypothesisAssessmentSource,RDFS.range,E.SourceVersion) in schema
+ assert (E.industrialHypothesisAssessmentEvidence,RDFS.range,E.EvidenceItem) in schema
 
 def test_io7_schema_contains_no_unverified_example_individuals(schema):
  # A repository test must not depend on a separately delivered archive.

@@ -8,11 +8,11 @@
 
 e:RCKRamseyCassKoopmansModelShape a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ;
 
- sh:property [ sh:path e:mmSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:macroeconomicModelCaseSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
 
- sh:property [ sh:path e:mmFamily ; sh:class e:MacroeconomicModelFamily ] ;
+ sh:property [ sh:path e:macroeconomicModelCaseFamily ; sh:class e:MacroeconomicModelFamily ] ;
 
- sh:property [ sh:path e:mmModelIdentifier ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:macroeconomicModelCaseIdentifier ; sh:minCount 1 ; sh:datatype xsd:string ] ;
 
  sh:property [ sh:path e:ramseyHousehold ; sh:class e:RamseyHouseholdProblem ] ;
 
@@ -94,7 +94,7 @@ e:RCKRamseyParameterShape a sh:NodeShape ; sh:targetClass e:RamseyParameter ;
 
 e:RCKRamseyBalancedGrowthCandidateShape a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ;
 
- sh:property [ sh:path e:mmCandidateModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:macroEquilibriumCandidateModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
 
  sh:property [ sh:path e:ramseyCandidateModel ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
 
@@ -120,13 +120,13 @@ e:RCKRamseyOptimalityAssessmentShape a sh:NodeShape ; sh:targetClass e:RamseyOpt
 
 e:RCKRamseyComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:RamseyComparativeStaticClaim ;
 
- sh:property [ sh:path e:mmClaimModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
+ sh:property [ sh:path e:macroTheoreticalClaimModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
 
- sh:property [ sh:path e:mmClaimSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:macroTheoreticalClaimSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
 
- sh:property [ sh:path e:mmClaimPremise ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
+ sh:property [ sh:path e:macroTheoreticalClaimPremise ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
 
- sh:property [ sh:path e:mmClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:macroTheoreticalClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
 
  sh:property [ sh:path e:ramseyClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
@@ -162,7 +162,7 @@ e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyB
 
 e:RCKModelLinks a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ; sh:sparql [ sh:message "A model component must point back to its own Ramsey specification." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:ramseyHousehold ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfHousehold $this } } UNION { $this e:ramseyFirm ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFirm $this } } UNION { $this e:ramseyEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler $this } } UNION { $this e:ramseyBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary $this } } UNION { $this e:ramseyEquation ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEquation $this } } UNION { $this e:ramseyFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility $this } } }""" ] .
 
-e:RCKClaimModelScope a sh:NodeShape ; sh:targetClass e:RamseyComparativeStaticClaim ; sh:sparql [ sh:message "A theoretical claim must use assumptions belonging to its own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mmClaimModel ?m ; e:mmClaimPremise ?a . FILTER NOT EXISTS { ?a e:mmAssumptionModel ?m } }""" ] .
+e:RCKClaimModelScope a sh:NodeShape ; sh:targetClass e:RamseyComparativeStaticClaim ; sh:sparql [ sh:message "A theoretical claim must use assumptions belonging to its own model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:macroTheoreticalClaimModel ?m ; e:macroTheoreticalClaimPremise ?a . FILTER NOT EXISTS { ?a e:macroStructuralAssumptionModel ?m } }""" ] .
 
 e:RCKOptimalityScope a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "Optimality cannot use first-order, feasibility or boundary conditions from a different model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m . { $this e:ramseyOptimalityEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler ?m } } UNION { $this e:ramseyOptimalityBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary ?m } } UNION { $this e:ramseyOptimalityFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility ?m } } }""" ] .
 
@@ -173,7 +173,7 @@ e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTran
 e:RCKWarrantLinks a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "A transfer warrant must explicitly cite the precise Ramsey theoretical claim as a premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyTransferClaim ?claim ; e:ramseyTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
 
 
-e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "An optimality derivation must refer to a theoretical claim scoped to the same Ramsey model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m ; e:ramseyOptimalityDerivation ?d . FILTER NOT EXISTS { ?d e:mmDerivationClaim ?c . ?c e:mmClaimModel ?m } }""" ] .
+e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "An optimality derivation must refer to a theoretical claim scoped to the same Ramsey model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m ; e:ramseyOptimalityDerivation ?d . FILTER NOT EXISTS { ?d e:macroModelDerivationAssessmentClaim ?c . ?c e:macroTheoreticalClaimModel ?m } }""" ] .
 
 # Recorded warrant existence alone does not justify empirical adoption.
 e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [

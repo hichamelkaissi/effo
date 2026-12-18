@@ -18,8 +18,8 @@ e:ML3ValidationDesignReview a sh:NodeShape ;
       SELECT $this ?training ?assessment WHERE {
         $this e:validationTrainingData ?training ; e:validationAssessmentData ?assessment .
         FILTER(?training = ?assessment ||
-               EXISTS { ?assessment e:statDatasetDerivedFrom+ ?training } ||
-               EXISTS { ?training e:statDatasetDerivedFrom+ ?assessment })
+               EXISTS { ?assessment e:statisticalDatasetDerivedFrom+ ?training } ||
+               EXISTS { ?training e:statisticalDatasetDerivedFrom+ ?assessment })
       }""" ] .
 
 e:ML3TemporalEvidenceReview a sh:NodeShape ;
@@ -31,7 +31,7 @@ e:ML3TemporalEvidenceReview a sh:NodeShape ;
     sh:select """PREFIX e: <https://w3id.org/effo/>
       PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
       SELECT $this ?source ?available ?cutoff WHERE {
-        $this e:validationTrainingData/e:statDatasetSource ?source ;
+        $this e:validationTrainingData/e:statisticalDatasetSource ?source ;
               e:validationAudience ?audience ; e:validationCutoff ?cutoffTime .
         ?cutoffTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ;
                     e:startEndpoint ?cutoffPoint .
@@ -49,7 +49,7 @@ e:ML3TemporalEvidenceReview a sh:NodeShape ;
     sh:select """PREFIX e: <https://w3id.org/effo/>
       PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
       SELECT $this ?datum ?outcomeEnd ?cutoff WHERE {
-        $this e:validationTrainingData/e:statDatasetDatum ?datum ;
+        $this e:validationTrainingData/e:statisticalDatasetDatum ?datum ;
               e:validationCutoff ?cutoffTime .
         ?datum e:referencePeriod ?horizon .
         ?cutoffTime e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ;

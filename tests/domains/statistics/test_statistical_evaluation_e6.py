@@ -2,6 +2,7 @@
 from hashlib import sha1
 from pathlib import Path
 import json
+from scripts.ontology_consolidation_v1 import migrated_owl_pass_entries
 
 import pytest
 from rdflib import Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
@@ -14,11 +15,11 @@ FOUNDATION = E['ontology/effo']
 MODULE = ROOT/'ontology/domains/statistics/statistical-evaluation.ttl'
 SHAPES = ROOT/'constraints/domains/statistics/statistical-evaluation-structural.ttl'
 PROPS = {
-    E.statEvaluationCriterion: E.InformationContent,
-    E.statEvaluationDataset: E.StatisticalDataset,
-    E.statEvaluationCondition: E.Proposition,
-    E.statEvaluationReference: E.Entity,
-    E.statEvaluationConclusionRecord: E.AssertionRecord,
+    E.statisticalEvaluationCriterion: E.InformationContent,
+    E.statisticalEvaluationDataset: E.StatisticalDataset,
+    E.statisticalEvaluationCondition: E.Proposition,
+    E.statisticalEvaluationReference: E.Entity,
+    E.statisticalEvaluationConclusionRecord: E.AssertionRecord,
 }
 KINDS = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
 
@@ -35,7 +36,7 @@ def test_minimal_semantics():
     g = parse(MODULE)
     assert set(g.subjects(RDF.type, OWL.Ontology)) == {IRI}
     assert set(g.objects(IRI, OWL.imports)) == {FOUNDATION}
-    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-evaluation/0.1.0-alpha.1']}
+    assert set(g.objects(IRI, OWL.versionIRI)) == {E['ontology/domains/statistical-evaluation/0.1.0-alpha.2']}
     assert set(g.subjects(RDF.type, OWL.Class)) == {E.StatisticalEvaluation}
     assert set(g.subjects(RDF.type, OWL.ObjectProperty)) == set(PROPS)
     assert set(g.objects(E.StatisticalEvaluation, RDFS.subClassOf)) == {E.EvidenceAssessment, E.InformationContent}
@@ -102,7 +103,7 @@ def test_archived_e5_adapters_are_exact():
         assert raw != (ROOT/current_rel).read_bytes(), rel
     old = json.loads((ROOT/'docs/validation/archive/statistics-e6/pre-integration/docs/validation/owl-pass-contract.json.txt').read_bytes())
     new = json.loads((ROOT/'docs/validation/owl-pass-contract.json').read_bytes())
-    assert new['expected_pass_entries'][:222] == old['expected_pass_entries']
+    assert new['expected_pass_entries'][:222] == migrated_owl_pass_entries(ROOT, old['expected_pass_entries'])
     assert new['question_controls'] == old['question_controls']
     assert new['requirement_controls'] == old['requirement_controls']
 
@@ -135,9 +136,9 @@ def fixture(topic):
                           ('provenance','ProvenanceRecord'), ('source','SourceVersion')]:
             typ(name+'-'+k, cls)
         for p, o in [('assessmentTarget','novel-method'), ('assessmentMethod','evaluator'),
-                     ('statEvaluationCriterion','criterion'), ('statEvaluationDataset','dataset'),
-                     ('statEvaluationCondition','condition'), ('statEvaluationReference','benchmark'),
-                     ('statEvaluationConclusionRecord','assertion-'+k), ('hasEvidence','shared-evidence')]:
+                     ('statisticalEvaluationCriterion','criterion'), ('statisticalEvaluationDataset','dataset'),
+                     ('statisticalEvaluationCondition','condition'), ('statisticalEvaluationReference','benchmark'),
+                     ('statisticalEvaluationConclusionRecord','assertion-'+k), ('hasEvidence','shared-evidence')]:
             link('evaluation-'+k,p,o)
         link('assertion-'+k,'assertsContent','claim')
         link('assertion-'+k,'hasProvenance','provenance-'+k)
@@ -157,7 +158,7 @@ def test_kg_retrieval_retains_conflicting_reports_and_provenance(topic):
     rows = g.query('''PREFIX e: <https://w3id.org/effo/>
         SELECT ?evaluation ?stance ?source ?evidence WHERE {
           ?evaluation e:assessmentTarget ?target ; e:hasEvidence ?evidence ;
-                      e:statEvaluationConclusionRecord ?record .
+                      e:statisticalEvaluationConclusionRecord ?record .
           ?record e:assertsContent ?claim ; e:stance ?stance ;
                   e:hasProvenance/e:sourceVersion ?source .
         }''', initBindings={'target':n['novel-method'],'claim':n.claim})
@@ -168,7 +169,7 @@ def test_kg_retrieval_retains_conflicting_reports_and_provenance(topic):
     assert (n['evaluation-a'], E.assessmentMethod, n.evaluator) in g
     assert (n['model-evaluation'], E.assessmentTarget, n.model) in g
     assert (n.uncertainty, E.uncertaintyTarget, n['evaluation-a']) in g
-    assert not list(g.objects(n.unknown, E.statEvaluationConclusionRecord))
+    assert not list(g.objects(n.unknown, E.statisticalEvaluationConclusionRecord))
     # These are explicit RDF retrieval checks; HermiT handles logical entailment separately.
     assert (n['evaluation-a'], RDF.type, E.Proposition) not in g
     assert not list(g.triples((None, OWL.sameAs, None)))
@@ -199,15 +200,15 @@ def validation_case(case):
     if case == 'partial':
         g = Graph(); g.add((n.unknown,RDF.type,E.StatisticalEvaluation))
     elif case == 'wrong-criterion':
-        g.add((n.event,RDF.type,E.Occurrence)); g.set((n['evaluation-a'],E.statEvaluationCriterion,n.event))
+        g.add((n.event,RDF.type,E.Occurrence)); g.set((n['evaluation-a'],E.statisticalEvaluationCriterion,n.event))
     elif case == 'wrong-dataset':
-        g.set((n['evaluation-a'],E.statEvaluationDataset,n.model))
+        g.set((n['evaluation-a'],E.statisticalEvaluationDataset,n.model))
     elif case == 'literal-reference':
-        g.set((n['evaluation-a'],E.statEvaluationReference,Literal('not a resource')))
+        g.set((n['evaluation-a'],E.statisticalEvaluationReference,Literal('not a resource')))
     elif case == 'occurrence':
         g.add((n['evaluation-a'],RDF.type,E.Occurrence))
     elif case == 'wrong-conclusion':
-        g.set((n['evaluation-a'],E.statEvaluationConclusionRecord,n.claim))
+        g.set((n['evaluation-a'],E.statisticalEvaluationConclusionRecord,n.claim))
     g += schema_for_shacl()
     return g
 

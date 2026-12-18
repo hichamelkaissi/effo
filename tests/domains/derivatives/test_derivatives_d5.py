@@ -244,9 +244,9 @@ def test_equal_estimates_do_not_identify_models(finance, shapes):
 def test_uncertainty_has_method_target_and_source(finance):
     assert (F.uncertaintyA, E.uncertaintyTarget, F.curveValue) in finance
     assert (F.uncertaintyA, E.uncertaintyMethod, F.curveMethod) in finance
-    assert (F.uncertaintyA, E.statUncertaintySource, F.modelMemo) in finance
+    assert (F.uncertaintyA, E.uncertaintyDescriptionSource, F.modelMemo) in finance
     assert (F.uncertaintyB, E.uncertaintyTarget, F.scenarioValue) in finance
-    assert (F.uncertaintyB, E.statUncertaintySource, F.independentStudy) in finance
+    assert (F.uncertaintyB, E.uncertaintyDescriptionSource, F.independentStudy) in finance
 
 
 def test_competing_assessments_and_defeater_coexist(finance):
