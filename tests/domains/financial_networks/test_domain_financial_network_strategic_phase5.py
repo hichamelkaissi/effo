@@ -12,6 +12,7 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Literal, Namespace
 from rdflib.collection import Collection
+from tests.profile_focus import focus_nodes
 from rdflib.namespace import RDF, RDFS, OWL, SH, XSD
 
 from scripts.check_financial_network_strategic_phase5 import (
@@ -31,8 +32,7 @@ LOCK = 'docs/validation/financial-networks-strategic-phase5-lock.json'
 CLASSES = (
     'FinancialNetworkStrategicRepaymentModel', 'FinancialNetworkStrategicAssumption',
     'FinancialNetworkStrategicBankParameters', 'FinancialNetworkStrategicCandidate',
-    'FinancialNetworkStrategicNodeDecision', 'FinancialNetworkStrategicComputationReview',
-    'FinancialNetworkLatentFragilityAssessment',
+    'FinancialNetworkStrategicNodeDecision', 'FinancialNetworkLatentFragilityAssessment',
 )
 
 
@@ -42,7 +42,7 @@ def load(path):
 
 def controls():
     shapes = load(SHAPES)
-    return [(shapes.value(shape,SH.targetClass),str(shapes.value(node,SH.message)),str(shapes.value(node,SH.select)))
+    return [(shape,str(shapes.value(node,SH.message)),str(shapes.value(node,SH.select)))
             for shape in shapes.subjects(RDF.type,SH.NodeShape)
             for node in shapes.objects(shape,SH.sparql)]
 
@@ -50,15 +50,14 @@ def controls():
 def hits(graph):
     return [(str(target),message)
             for cls,message,query in controls()
-            for target in graph.subjects(RDF.type,cls)
+            for target in focus_nodes(graph, load(SHAPES), cls)
             if list(graph.query(query,initBindings={'this':target}))]
 
 
 def property_failures(g):
     s=load(SHAPES);failures=[]
     for shape in s.subjects(RDF.type,SH.NodeShape):
-        cls=s.value(shape,SH.targetClass)
-        for subject in g.subjects(RDF.type,cls):
+        for subject in focus_nodes(g, s, shape):
             for node in s.objects(shape,SH.property):
                 pred=s.value(node,SH.path)
                 vals=list(g.objects(subject,pred))
@@ -102,9 +101,9 @@ def D(number):
 def altered(case):
     g=load(FIXTURE)
     changes={
-      'wrong-model-unit':(S.model,E.financialNetworkStrategicRepaymentModelUnit,Literal('USD-millions')),
+      'wrong-model-unit':(S.model,E.financialNetworkENModelUnit,Literal('USD-millions')),
       'wrong-model-window':(S.model,E.financialNetworkStrategicRepaymentModelWindow,S.unrelatedWindow),
-      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkStrategicAssumptionKind,Literal('complete-information',datatype=XSD.string)),
+      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkENAssumptionKind,Literal('complete-information',datatype=XSD.string)),
       'param-foreign-bank':(S.param_b,E.financialNetworkStrategicBankParametersAgent,S.c),
       'param-wrong-h':(S.param_a,E.financialNetworkStrategicBankParametersBaselineReserve,D('2')),
       'param-wrong-nu':(S.param_a,E.financialNetworkStrategicBankParametersConfidenceResponse,D('2')),
@@ -121,7 +120,7 @@ def altered(case):
       'fragility-wrong-model':(S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityModel,S.unrelatedModel),
       'fragility-zero-not-zero':(S.decision_zero_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.2')),
       'fragility-full-not-full':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.8')),
-      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkStrategicAssumptionKind,Literal('observed-verified')),
+      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkENAssumptionKind,Literal('observed-verified')),
       'param-zero-omega':(S.param_a,E.financialNetworkStrategicBankParametersOmega,D('0')),
       'param-negative-psi':(S.param_a,E.financialNetworkStrategicBankParametersPsi,D('-1')),
       'param-wrong-law-literal':(S.param_a,E.financialNetworkStrategicBankParametersShockLaw,D('2')),
@@ -212,7 +211,7 @@ def test_versioned_ontology_and_no_semantic_promotion():
     assert (root,RDF.type,OWL.Ontology) in g
     assert (root,OWL.versionIRI,migrated_version(ROOT, str(E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']))) in g
     assert set(g.objects(root,OWL.imports))=={E['ontology/domains/financial-network-topology']}
-    assert len(set(g.subjects(RDF.type,OWL.Class)))==7
+    assert len(set(g.subjects(RDF.type,OWL.Class)))==6
     for name in CLASSES:assert (E[name],RDF.type,OWL.Class) in g
     assert (E.FinancialNetworkStrategicRepaymentModel,RDFS.subClassOf,E.ModelSpecification) in g
     for name in ('FinancialNetworkStrategicNodeDecision','FinancialNetworkStrategicCandidate'):

@@ -2,10 +2,13 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 e:FM6ClaimSourcePrompt a sh:NodeShape ; sh:targetClass e:FinancialContingentClaimModelAccount ; sh:severity sh:Warning ;
- sh:property [ sh:path e:financialContingentClaimModelAccountSource ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider source attribution for this claim model."@en ] .
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider source attribution for this claim model."@en ] .
 e:FM6ValuationAssumptionPrompt a sh:NodeShape ; sh:targetClass e:FinancialClaimValuationAccount ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialClaimValuationAccountAssumption ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider disclosing valuation assumptions."@en ] .
 e:FM6FeasibilityEvidencePrompt a sh:NodeShape ; sh:targetClass e:FinancialReplicationFeasibilityAssessment ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialReplicationFeasibilityAssessmentEvidence ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording evidence for replication feasibility."@en ] .
-e:FM6TransferBridgePrompt a sh:NodeShape ; sh:targetClass e:FinancialClaimTransferAssessment ; sh:severity sh:Warning ;
+e:FM6TransferBridgePrompt a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM6TransferBridgePrompt> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialClaimTransferAssessmentBridge ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying the assumptions for cross-domain transfer."@en ] .
+
+<urn:effo:shacl:focus:FM6TransferBridgePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM6TransferBridgePrompt>)) }""" .

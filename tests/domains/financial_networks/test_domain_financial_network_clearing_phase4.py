@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 from rdflib import Graph, Literal, Namespace
+from tests.profile_focus import focus_nodes
 from rdflib.namespace import RDF, RDFS, OWL, SH, XSD
 
 from scripts.check_financial_network_clearing_phase4 import (
@@ -31,7 +32,7 @@ FIXTURES = (
 LOCK = 'docs/validation/financial-networks-clearing-phase4-lock.json'
 CLASSES = ('FinancialNetworkENModel', 'FinancialNetworkENAssumption',
            'FinancialNetworkENCandidate', 'FinancialNetworkENNodePayment',
-           'FinancialNetworkENRelativeWeight', 'FinancialNetworkENComputationReview')
+           'FinancialNetworkENRelativeWeight', )
 
 
 def load(*paths):
@@ -45,17 +46,19 @@ def fixture():
     return load(*FIXTURES)
 
 
-def controls():
-    s = load(SHAPES)
-    return [(s.value(shape, SH.targetClass), str(s.value(node, SH.message)), str(s.value(node, SH.select)))
+def controls(s=None):
+    if s is None:
+        s = load(SHAPES)
+    return [(shape, str(s.value(node, SH.message)), str(s.value(node, SH.select)))
             for shape in s.subjects(RDF.type, SH.NodeShape)
             for node in s.objects(shape, SH.sparql)]
 
 
 def hits(g):
+    shapes = load(SHAPES)
     return [(str(subject), message)
-            for target, message, select in controls()
-            for subject in g.subjects(RDF.type, target)
+            for shape, message, select in controls(shapes)
+            for subject in focus_nodes(g, shapes, shape)
             if list(g.query(select, initBindings={'this': subject}))]
 
 
@@ -141,7 +144,7 @@ def test_new_ontology_is_scoped_and_does_not_promote_reports_to_executed_payment
     root = E['ontology/domains/financial-network-clearing']
     assert (root, OWL.versionIRI, migrated_version(ROOT, str(E['ontology/domains/financial-network-clearing/0.1.0-alpha.2']))) in graph
     assert list(graph.objects(root, OWL.imports)) == [E['ontology/domains/financial-network-topology']]
-    assert len(list(graph.subjects(RDF.type, OWL.Class))) == 6
+    assert len(list(graph.subjects(RDF.type, OWL.Class))) == 5
     for name in CLASSES:
         assert (E[name], RDF.type, OWL.Class) in graph
     assert (E.FinancialNetworkENModel, RDFS.subClassOf, E.ModelSpecification) in graph
@@ -157,6 +160,7 @@ def test_shapes_are_non_generative_and_no_truth_certification():
     assert len(list(s.subjects(RDF.type, SH.NodeShape))) == 6
     assert len(controls()) == 12
     assert set(s.objects(None, SH.targetClass)) == {E[name] for name in CLASSES}
+    assert len(set(s.objects(None, SH.target))) == 1
     for forbidden in (SH.rule, SH.construct, OWL.sameAs, OWL.equivalentClass):
         assert not list(s.triples((None, forbidden, None)))
 
@@ -293,8 +297,7 @@ def explicit_property_failures(data):
     s = load(SHAPES)
     failures = []
     for shape in s.subjects(RDF.type, SH.NodeShape):
-        target = s.value(shape, SH.targetClass)
-        for subject in data.subjects(RDF.type, target):
+        for subject in focus_nodes(data, s, shape):
             for rule in s.objects(shape, SH.property):
                 path = s.value(rule, SH.path)
                 values = list(data.objects(subject, path))

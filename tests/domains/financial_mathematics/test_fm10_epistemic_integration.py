@@ -82,8 +82,8 @@ def test_exact_cumulative_register_with_no_duplicated_term_declarations(graphs,r
   found_c.update(cls);found_p.update(prop)
  assert found_c==set(reg['new_classes'])
  assert found_p==set(reg['new_object_properties'])
- assert len(found_c)==165
- assert len(found_p)==780
+ assert len(found_c)==153
+ assert len(found_p)==758
 
 
 def test_term_metadata_and_information_only_typing(g):
@@ -154,7 +154,7 @@ def test_competing_claims_and_evidence_can_coexist(g):
 
 def test_cross_domain_generalisation_preserves_source_target_as_distinct():
  x=Namespace('https://example.org/fm10/crossdomain/');d=Graph()
- d.add((x.review,RDF.type,E.FinancialMathematicalTransferReview))
+ d.add((x.review,RDF.type,E.ContextTransferAssessment))
  d.add((x.review,E.financialMathematicalTransferReviewSource,x.financial_contagion))
  d.add((x.review,E.financialMathematicalTransferReviewTarget,x.ecological_diffusion))
  d.add((x.review,E.financialMathematicalTransferReviewBridge,x.conditional_bridge))
@@ -177,7 +177,7 @@ def test_portability_is_evidence_scoped_and_nonautomatic():
  x=Namespace('https://example.org/fm10/portability/');d=Graph()
  d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewAssumption,x.smooth_sample_paths))
  d.add((x.review,E.transferTargetContext,x.jump_market))
- d.add((x.review,E.financialMathematicalAssumptionPortabilityReviewEvidence,x.negative_findings))
+ d.add((x.review,E.hasEvidence,x.negative_findings))
  assert (x.smooth_sample_paths,RDF.type,E.UniversallyTrueAssumption) not in d
 
 
@@ -211,7 +211,7 @@ def test_epistemic_qualification_not_relabelled_as_knowledge():
 def test_regulatory_assessment_is_versioned_and_not_compliance(graphs):
     x = Namespace('https://example.org/fm10/regulation/')
     data = Graph()
-    data.add((x.review, RDF.type, E.FinancialMathematicalRegulatoryApplicabilityReview))
+    data.add((x.review, RDF.type, E.RegulatoryApplicabilityAssessment))
     data.add((x.review, E.regulatoryAssessmentSourceVersion, x.sr26_2_april_2026))
     data.add((x.review, E.regulatoryAssessmentRule, x.rule))
     data.add((x.review, E.regulatoryRuleApplicabilityAssessmentLegalText, x.rule_text))

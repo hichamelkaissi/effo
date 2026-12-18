@@ -18,7 +18,7 @@ e:FM10EvidenceScopePrompt a sh:NodeShape ;
                sh:severity sh:Warning ; sh:message "Consider declaring the evaluation context."@en ] .
 
 e:FM10TransferBridgePrompt a sh:NodeShape ;
- sh:targetClass e:FinancialMathematicalTransferReview ; sh:severity sh:Warning ;
+ sh:target <urn:effo:shacl:focus:FM10TransferBridgePrompt> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialMathematicalTransferReviewBridge ; sh:minCount 1 ;
                sh:severity sh:Warning ; sh:message "Consider recording a conditional bridge, not an assumed equivalence."@en ] .
 
@@ -28,12 +28,12 @@ e:FM10InferencePremisePrompt a sh:NodeShape ;
                sh:severity sh:Warning ; sh:message "Consider explicitly recording proposed premises."@en ] .
 
 e:FM10RegulatorySourcePrompt a sh:NodeShape ;
- sh:targetClass e:FinancialMathematicalRegulatoryApplicabilityReview ; sh:severity sh:Warning ;
+ sh:target <urn:effo:shacl:focus:FM10RegulatoryPeriodPrompt> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:regulatoryAssessmentSourceVersion ; sh:minCount 1 ;
                sh:severity sh:Warning ; sh:message "Consider recording the regulatory source version."@en ] .
 
 e:FM10RegulatoryPeriodPrompt a sh:NodeShape ;
- sh:targetClass e:FinancialMathematicalRegulatoryApplicabilityReview ; sh:severity sh:Warning ;
+ sh:target <urn:effo:shacl:focus:FM10RegulatoryPeriodPrompt> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod ; sh:minCount 1 ;
                sh:severity sh:Warning ; sh:message "Consider recording the effective period or uncertainty about it."@en ] .
 
@@ -41,3 +41,8 @@ e:FM10KnowledgeContextPrompt a sh:NodeShape ;
  sh:targetClass e:FinancialMathematicalKnowledgeQualificationReview ; sh:severity sh:Warning ;
  sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ;
                sh:severity sh:Warning ; sh:message "Consider stating the epistemic evaluation context."@en ] .
+
+<urn:effo:shacl:focus:FM10RegulatoryPeriodPrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM10RegulatoryPeriodPrompt>)) }""" .
+<urn:effo:shacl:focus:FM10TransferBridgePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM10TransferBridgePrompt>)) }""" .

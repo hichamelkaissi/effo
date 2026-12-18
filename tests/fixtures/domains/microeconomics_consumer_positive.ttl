@@ -4,8 +4,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 # Synthetic textbook-style illustration, not an empirical household observation.
-f:standard a e:MicroeconomicModelSpecification, e:ModelSpecification .
-f:relaxed a e:MicroeconomicModelSpecification, e:ModelSpecification .
+f:standard a e:ModelSpecification, e:ModelSpecification .
+f:relaxed a e:ModelSpecification, e:ModelSpecification .
 f:source a e:SourceVersion .
 f:decision a e:DecisionSituation .
 f:preferences a e:PreferenceRelationRecord .
@@ -37,11 +37,11 @@ f:compensatedAttainment a e:Proposition ; rdfs:comment "The expenditure-minimisa
 f:choice a e:ConsumerChoiceProblem ;
  e:microModel f:standard ; e:microSituation f:decision ; e:consumptionPossibilities f:alternatives ;
  e:budgetFeasibility f:feasibility ; e:microPreferences f:preferences .
-f:utilityMax a e:ConsumerUtilityMaximisation, e:OptimisationProblemDescription ;
+f:utilityMax a e:ConsumerUtilityMaximisation, e:OptimisationProblem ;
  e:optimisationModel f:standard ; e:optimisationFeasibleSet f:utilitySet ;
  e:optimisationObjective f:utilityFunction ; e:optimisationCharacterisation f:statement ;
  e:consumerOptimisationChoice f:choice .
-f:expenditureMin a e:ConsumerExpenditureMinimisation, e:OptimisationProblemDescription ;
+f:expenditureMin a e:ConsumerExpenditureMinimisation, e:OptimisationProblem ;
  e:optimisationModel f:standard ; e:optimisationFeasibleSet f:expenditureSet ;
  e:optimisationObjective f:priceExpenditure ; e:optimisationCharacterisation f:statement ;
  e:consumerOptimisationChoice f:choice .
@@ -93,13 +93,16 @@ f:relaxedPrices a e:AssumptionAssessment ; e:modelAssumptionAssessment f:relaxed
  e:assessedProposition f:strictPrices ; e:assessmentSource f:source ; e:assumptionDisposition "undecided"^^xsd:string .
 
 f:standardApplication a e:ConsumerRuleApplication ;
- e:ruleApplicationAssessmentModel f:standard ; e:consumerApplicationRule f:rule ;
+ e:ruleApplicationAssessmentModel f:standard ; e:ruleApplicationAssessmentRule f:rule ;
  e:ruleApplicationPremiseAssessment f:assumePrices, f:assumeRegular, f:assumeMatching,
                                  f:assumeRepresentation, f:assumePrimalAttainment, f:assumeCompensatedAttainment ;
  e:ruleApplicationCandidateConclusion f:slutskyIdentity ; e:ruleApplicationAssessmentContext f:standardContext ;
  e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string .
 f:relaxedApplication a e:ConsumerRuleApplication ;
- e:ruleApplicationAssessmentModel f:relaxed ; e:consumerApplicationRule f:rule ;
+ e:ruleApplicationAssessmentModel f:relaxed ; e:ruleApplicationAssessmentRule f:rule ;
  e:ruleApplicationPremiseAssessment f:rejectRegular, f:relaxedPrices ;
  e:ruleApplicationCandidateConclusion f:slutskyIdentity ; e:ruleApplicationAssessmentContext f:relaxedContext ;
  e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string .
+
+<https://w3id.org/effo/fixture/domains/micro/consumer/expenditureMin> <http://purl.org/dc/terms/requires> <https://w3id.org/effo/OptimisationProblemDescriptionShape> .
+<https://w3id.org/effo/fixture/domains/micro/consumer/utilityMax> <http://purl.org/dc/terms/requires> <https://w3id.org/effo/OptimisationProblemDescriptionShape> .

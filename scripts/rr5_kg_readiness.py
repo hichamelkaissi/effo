@@ -129,7 +129,7 @@ def _review_interpretations(g: Graph, iri: str, issues: list[dict], counters: Co
     for rec in records:
         for prop in (E.scopedReferentInterpretationRecordRepresentation,
                      E.scopedReferentInterpretationRecordCandidateReferent,
-                     E.scopedReferentInterpretationRecordContext, E.scopedReferentInterpretationRecordSource):
+                     E.scopedReferentInterpretationRecordContext, E.representationSource):
             if _one(g, rec, prop, URIRef) is None:
                 _issue(issues, 'review', iri, 'interpretation_missing_or_ambiguous_field:' + str(prop), rec)
         # A competing interpretation is not a contradiction, nor an identity.
@@ -156,7 +156,7 @@ def _review_conditionals(g: Graph, iri: str, issues: list[dict], counters: Count
     if not records:
         _issue(issues, 'review', iri, 'no_compositions_in_conditional_partition')
     for rec in records:
-        for prop in (E.scopedMechanismCompositionContext, E.scopedMechanismCompositionSource,
+        for prop in (E.scopedMechanismCompositionContext, E.representationSource,
                      E.scopedMechanismCompositionGoal):
             if _one(g, rec, prop, URIRef) is None:
                 _issue(issues, 'review', iri, 'composition_missing_or_ambiguous_field:' + str(prop), rec)
@@ -166,7 +166,7 @@ def _review_conditionals(g: Graph, iri: str, issues: list[dict], counters: Count
         for step in steps:
             if (step, RDF.type, E.ConditionalCompositionStep) not in g:
                 _issue(issues, 'review', iri, 'step_type_not_explicit_in_partition', step)
-            for prop in (E.conditionalCompositionStepContext, E.conditionalCompositionStepSource, E.conditionalCompositionStepConclusion):
+            for prop in (E.conditionalCompositionStepContext, E.representationSource, E.conditionalCompositionStepConclusion):
                 if _one(g, step, prop, URIRef) is None:
                     _issue(issues, 'review', iri, 'step_missing_or_ambiguous_field:' + str(prop), step)
             rr3 = _terms(g, step, E.conditionalCompositionStepGeneralisationAssessment)
@@ -193,15 +193,15 @@ def _review_cross_partition_records(actual, declared, issues):
         'attributions': {E.AssertionRecord: (E.assertsContent,)},
         'interpretations': {E.ScopedReferentInterpretationRecord: (
             E.scopedReferentInterpretationRecordRepresentation, E.scopedReferentInterpretationRecordCandidateReferent,
-            E.scopedReferentInterpretationRecordContext, E.scopedReferentInterpretationRecordSource)},
+            E.scopedReferentInterpretationRecordContext, E.representationSource)},
         'reviews': {E.GuardianEpistemicDisposition: (
             E.guardianDispositionProposition, E.guardianDispositionContext,
             E.guardianDispositionStatus)},
         'conditionals': {
             E.ScopedMechanismComposition: (E.scopedMechanismCompositionContext,
-                E.scopedMechanismCompositionSource, E.scopedMechanismCompositionGoal),
+                E.representationSource, E.scopedMechanismCompositionGoal),
             E.ConditionalCompositionStep: (E.conditionalCompositionStepContext,
-                E.conditionalCompositionStepSource, E.conditionalCompositionStepConclusion),
+                E.representationSource, E.conditionalCompositionStepConclusion),
         },
     }
     values = {}
@@ -345,7 +345,7 @@ def audit_rr4_view(report: dict, ds: Dataset) -> dict[str, Any]:
         if any(g.triples((None, RDF.type, E.PaymentActivity))):
             failures.append('rr4_payment_promoted_in_review')
         for c in g.subjects(RDF.type, E.ScopedMechanismComposition):
-            if not list(g.objects(c, E.scopedMechanismCompositionSource)):
+            if not list(g.objects(c, E.representationSource)):
                 failures.append('rr4_composition_missing_source')
             if not list(g.objects(c, E.scopedMechanismCompositionContext)):
                 failures.append('rr4_composition_missing_context')
@@ -355,7 +355,7 @@ def audit_rr4_view(report: dict, ds: Dataset) -> dict[str, Any]:
             c = URIRef(row['composition'])
             if (c, RDF.type, E.ScopedMechanismComposition) not in g:
                 failures.append('rr4_report_composition_not_exported')
-            for field, pred in [('source', E.scopedMechanismCompositionSource),
+            for field, pred in [('source', E.representationSource),
                                 ('context', E.scopedMechanismCompositionContext),
                                 ('goal', E.scopedMechanismCompositionGoal)]:
                 if row.get(field) and (c, pred, URIRef(row[field])) not in g:

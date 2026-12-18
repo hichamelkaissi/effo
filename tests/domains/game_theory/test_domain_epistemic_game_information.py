@@ -106,7 +106,7 @@ def test_no_epistemic_shortcuts():
     (T.belief, E.agentBeliefOperatorAttributionContent), (T.nested, E.nestedEpistemicAttributionAbout),
     (T.nested, E.nestedEpistemicAttributionNestingDepth), (T.everyone, E.everyoneKnowsAttributionGroupParticipant),
     (T.common, E.commonKnowledgeAttributionContent), (T.prior, E.commonPriorHypothesisClaim),
-    (T.epistemicApplication, E.epistemicConditionalApplicationRule),
+    (T.epistemicApplication, E.ruleApplicationAssessmentRule),
     (T['partition'], E.gameInformationPartitionAgent), (T.privateSignal, E.gameSignalSpecificationAudience),
     (T.publicSignal, E.gameSignalSpecificationAudience), (T.observation, E.gameInformationObservationSignal),
     (T.posterior, E.gamePosteriorBeliefHolder), (T.update, E.gameBayesianUpdatePrior),

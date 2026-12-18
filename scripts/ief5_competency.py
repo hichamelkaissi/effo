@@ -60,13 +60,13 @@ def two_step_candidates(g):
     explicitly present; candidates do not become inferred RDF facts.
     """
     out = set()
-    for view in set(g.subjects(RDF.type, E.InternationalFinancialNetworkView)) | set(g.subjects(RDF.type, E.ScopedNetworkViewDescription)):
+    for view in set(g.subjects(RDF.type, E.ScopedNetworkViewDescription)):
         ctx = _one(g, view, E.scopedNetworkViewDescriptionContext)
         if ctx is None:
             continue
         links = []
         for link in set(g.objects(view, E.scopedNetworkViewDescriptionLink)):
-            if (link, RDF.type, E.CrossBorderNetworkLinkDescription) not in g and (link, RDF.type, E.ScopedNetworkLinkDescription) not in g:
+            if (link, RDF.type, E.ScopedNetworkLinkDescription) not in g:
                 continue
             source = _one(g, link, E.scopedNetworkLinkDescriptionFrom)
             target = _one(g, link, E.scopedNetworkLinkDescriptionTo)
@@ -107,8 +107,8 @@ def assess(root=ROOT):
         'no_adopted_premise': (H.mismatch, E.applicationPremise, H.premise),
         'no_link_transitive_rdf': (H.l1, E.scopedNetworkLinkDescriptionTo, H.fundC),
         'no_financial_flow_from_care_link': (H.cl1, RDF.type, E.InternationalFinancialFlowDescription),
-        'no_automatic_cross_border_care': (H.cl1, RDF.type, E.CrossBorderNetworkLinkDescription),
-        'no_automatic_financial_care_view': (H.careView, RDF.type, E.InternationalFinancialNetworkView),
+        'no_international_relation_from_care_link': (H.cl1, RDF.type, E.InternationalEconomicRelationDescription),
+        'no_financial_network_from_care_view': (H.careView, RDF.type, E.FinancialNetworkSnapshot),
     }
     failures = ['missing '+n for n, t in expected.items() if t not in consequences]
     failures += ['unexpected '+n for n, t in forbidden.items() if t in consequences]

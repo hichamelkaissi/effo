@@ -4,7 +4,8 @@ from functools import lru_cache
 import json
 import re
 from pathlib import Path
-from rdflib import BNode, Graph, RDF, URIRef
+from rdflib import BNode, Graph, Literal, RDF, RDFS, URIRef
+from rdflib.namespace import DCTERMS, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "registry/governance/ontology-consolidation-v1.json"
@@ -134,6 +135,53 @@ def migrate_annotated_inventory_graph(graph, root=ROOT):
     return result
 
 
+def _migrate_removal_graph(graph, review):
+    classes = {URIRef(row["iri"]): row for row in review["classes"]}
+    predicates = {URIRef(row["iri"]): row for row in review["predicates"]}
+    signatures = {URIRef(iri): row for iri, row in review["legacy_signatures"].items()}
+    rewritten = Graph()
+    for prefix, namespace in graph.namespaces():
+        rewritten.bind(prefix, namespace)
+
+    def keep_type(resource, legacy):
+        legacy = URIRef(legacy)
+        row = classes.get(legacy)
+        if row is None:
+            rewritten.add((resource, RDF.type, legacy))
+            for profile in review["inherited_profiles"].get(str(legacy), ()):
+                rewritten.add((resource, DCTERMS.requires, URIRef(profile)))
+            return
+        for replacement in row["types"]:
+            rewritten.add((resource, RDF.type, URIRef(replacement)))
+        for profile in row["profiles"]:
+            rewritten.add((resource, DCTERMS.requires, URIRef(profile)))
+        if "named_reference" in row:
+            rewritten.add((resource, DCTERMS.subject, URIRef(row["named_reference"])))
+            if (resource, RDFS.label, None) not in graph:
+                rewritten.add((resource, RDFS.label, Literal(row["label"], lang="en")))
+
+    for subject, predicate, value in graph:
+        if predicate == RDF.type and (value in classes or str(value) in review["inherited_profiles"]):
+            keep_type(subject, value)
+            continue
+        row = predicates.get(predicate)
+        rewritten.add((subject, URIRef(row["replacement"]) if row else predicate, value))
+        signature = signatures.get(predicate, {})
+        for domain in signature.get("legacy_domains", ()):
+            keep_type(subject, domain)
+        if isinstance(value, (URIRef, BNode)):
+            for range_iri in signature.get("legacy_ranges", ()):
+                if not range_iri.startswith(str(XSD)):
+                    keep_type(value, range_iri)
+    return rewritten
+
+
+def migrate_vocabulary_removal_graph(graph, root=ROOT):
+    """Migrate Turtle assertions from the 3432c4f inventory to the live vocabulary."""
+    manifest = _manifest(Path(root) / REGISTRY)
+    return _migrate_removal_graph(graph, manifest["vocabulary_removal_review"])
+
+
 def migrated_version(root, version):
     """Translate only an exact reviewed pre-migration version identifier."""
     root = Path(root).resolve()
@@ -160,11 +208,18 @@ def migrated_owl_pass_entries(root, entries):
 
 if __name__ == "__main__":
     from argparse import ArgumentParser
+    import rdflib
 
     parser = ArgumentParser(description="Migrate a baseline EFFO Turtle data graph to the reviewed vocabulary.")
-    parser.add_argument("input", type=Path, help="Turtle data using the annotated inventory's baseline vocabulary")
+    parser.add_argument("input", type=Path, help="Turtle data using the chosen baseline vocabulary")
     parser.add_argument("output", type=Path, help="New Turtle file for the migrated data")
+    parser.add_argument("--from-baseline", choices=("5681352", "3432c4f"), default="5681352",
+                        help="EFFO commit against which the input was encoded")
     args = parser.parse_args()
+    rdflib.NORMALIZE_LITERALS = False
     graph = Graph().parse(args.input, format="turtle")
+    if args.from_baseline == "5681352":
+        graph = migrate_annotated_inventory_graph(graph)
+    migrated = migrate_vocabulary_removal_graph(graph)
     with args.output.open("xb") as output:
-        output.write(migrate_annotated_inventory_graph(graph).serialize(format="turtle", encoding="utf-8"))
+        output.write(migrated.serialize(format="turtle", encoding="utf-8"))

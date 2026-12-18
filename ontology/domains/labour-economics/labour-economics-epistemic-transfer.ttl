@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/labour-economics-epistemic-transfer> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-epistemic-transfer/0.1.0-alpha.2> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-epistemic-transfer/0.1.0-alpha.3> ;
   owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-macro>, <https://w3id.org/effo/ontology/domains/labour-economics-policy-evaluation>, <https://w3id.org/effo/ontology/domains/labour-economics-structural-change> ;
   rdfs:label "EFFO LE5 epistemic reasoning and cross-domain transfer"@en ;
   rdfs:comment "Source claims, bridge premises, context changes and candidate conclusions remain distinct from warranted or observed knowledge."@en .
@@ -12,8 +12,7 @@ e:LabourEvidenceInterpretation a owl:Class ; rdfs:subClassOf e:InformationConten
   rdfs:label "Labour Evidence Interpretation"@en ; rdfs:comment "Explicit interpretation of a finding as an association, conditional explanation or candidate causal inference."@en .
 e:LabourGeneralisationCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ;
   rdfs:label "Labour Generalisation Candidate"@en ; rdfs:comment "Proposed mapping of a labour claim to a new context or another economic domain; does not establish validity."@en .
-e:LabourTransferAssessment a owl:Class ; rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "Labour Transfer Assessment"@en ; rdfs:comment "Assessment of context alignment, required assumptions, alternative explanations and defeaters."@en .
+
 e:LabourMechanismAnalogy a owl:Class ; rdfs:subClassOf e:InformationContent ;
   rdfs:label "Labour Mechanism Analogy"@en ; rdfs:comment "Structural correspondence proposed between mechanisms without presuming identical causes or outcomes."@en .
 e:LabourCrossDomainInferenceApplication a owl:Class ; rdfs:subClassOf e:InformationContent ;
@@ -30,12 +29,10 @@ e:labourCandidateTarget a owl:ObjectProperty ; rdfs:domain e:LabourGeneralisatio
   rdfs:label "labourCandidateTarget"@en ; rdfs:comment "Candidate proposition in a new setting; remains conditional."@en .
 e:labourCandidateBridge a owl:ObjectProperty ; rdfs:domain e:LabourGeneralisationCandidate ; rdfs:range e:Proposition ;
   rdfs:label "labourCandidateBridge"@en ; rdfs:comment "Explicit bridging assumptions needed to argue transfer."@en .
-e:labourTransferCandidate a owl:ObjectProperty ; rdfs:domain e:LabourTransferAssessment ; rdfs:range e:LabourGeneralisationCandidate ;
+e:labourTransferCandidate a owl:ObjectProperty ; rdfs:domain e:ContextTransferAssessment ; rdfs:range e:LabourGeneralisationCandidate ;
   rdfs:label "labourTransferCandidate"@en ; rdfs:comment "Candidate under independent assessment."@en .
-e:labourTransferEvidence a owl:ObjectProperty ; rdfs:domain e:LabourTransferAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "labourTransferEvidence"@en ; rdfs:comment "Evidence about similarity, failure modes or contextual change."@en .
-e:labourTransferConclusion a owl:ObjectProperty ; rdfs:domain e:LabourTransferAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourTransferConclusion"@en ; rdfs:comment "Qualified evaluation of possible transfer, including unresolved outcomes."@en .
+
+
 e:labourAnalogySource a owl:ObjectProperty ; rdfs:domain e:LabourMechanismAnalogy ; rdfs:range e:Proposition ;
   rdfs:label "labourAnalogySource"@en ; rdfs:comment "Source mechanism description in the comparison."@en .
 e:labourAnalogyTarget a owl:ObjectProperty ; rdfs:domain e:LabourMechanismAnalogy ; rdfs:range e:Proposition ;
@@ -44,7 +41,7 @@ e:labourAnalogyWarrant a owl:ObjectProperty ; rdfs:domain e:LabourMechanismAnalo
   rdfs:label "labourAnalogyWarrant"@en ; rdfs:comment "Warrant or distinguishing conditions for analogy, independently testable."@en .
 e:labourInferenceApplicationCandidate a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainInferenceApplication ; rdfs:range e:LabourGeneralisationCandidate ;
   rdfs:label "labourInferenceApplicationCandidate"@en ; rdfs:comment "Candidate transfer associated with an inference attempt."@en .
-e:labourInferenceApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainInferenceApplication ; rdfs:range e:LabourTransferAssessment ;
+e:labourInferenceApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:LabourCrossDomainInferenceApplication ; rdfs:range e:ContextTransferAssessment ;
   rdfs:label "labourInferenceApplicationAssessment"@en ; rdfs:comment "Qualification of the attempted inference, not a truth value."@en .
 e:labourUnseenClaimProposition a owl:ObjectProperty ; rdfs:domain e:LabourUnseenClaimIntake ; rdfs:range e:Proposition ;
   rdfs:label "labourUnseenClaimProposition"@en ; rdfs:comment "Attributed newly encountered proposition, which may later be assessed or rejected."@en .

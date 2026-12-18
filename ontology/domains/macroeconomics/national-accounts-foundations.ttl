@@ -4,17 +4,13 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/profiles/effo-cross-domain-integration> ;
  rdfs:label "EFFO Phase 4.1 macroeconomic foundations: national accounts"@en ;
  rdfs:comment "Statistical accounting ontology distinguishing SNA 2025 methodological recommendations from the UK's 2026 ESA 2010 compilation, statistical estimates from identities, and actual statistical units from macro model representations. No behavioural macroeconomic claim is asserted as universally true."@en .
 
 
 e:NationalAccountingFramework a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "NationalAccountingFramework"@en ; rdfs:comment "An edition-bound statistical accounting framework; never synonymous with a substantive macroeconomic theory."@en .
-
-e:SNA2025Framework a owl:Class ; rdfs:subClassOf e:NationalAccountingFramework ; rdfs:label "SNA2025Framework"@en ; rdfs:comment "The 2025 System of National Accounts methodological edition, not an assertion that any country has implemented it."@en .
-
-e:UKBlueBook2026Framework a owl:Class ; rdfs:subClassOf e:NationalAccountingFramework ; rdfs:label "UKBlueBook2026Framework"@en ; rdfs:comment "A UK national-accounts compilation context reported in Blue Book 2026 using ESA 2010 conventions; not a 2025 SNA implementation."@en .
 
 e:StatisticalReferencePeriod a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "StatisticalReferencePeriod"@en ; rdfs:comment "A stated interval for which flows and income are measured, distinct from a stock observation instant."@en .
 
@@ -199,3 +195,15 @@ e:accountingIdentityAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:Acco
 e:nationalAccountingFrameworkEdition a owl:DatatypeProperty ; rdfs:domain e:NationalAccountingFramework ; rdfs:range xsd:string ; rdfs:label "nationalAccountingFrameworkEdition"@en ; rdfs:comment "Edition and standard identifier, for example SNA 2025 or UK ESA 2010 Blue Book 2026."@en .
 
 e:nationalAccountingFrameworkJurisdiction a owl:DatatypeProperty ; rdfs:domain e:NationalAccountingFramework ; rdfs:range xsd:string ; rdfs:label "nationalAccountingFrameworkJurisdiction"@en ; rdfs:comment "Applicability jurisdiction or international statistical guidance scope."@en .
+
+e:SNA2025Edition a owl:NamedIndividual, e:NationalAccountingFramework ;
+  rdfs:label "SNA 2025"@en ;
+  rdfs:comment "The 2025 System of National Accounts methodological edition, not an assertion that any country has implemented it."@en ;
+  e:nationalAccountingFrameworkEdition "SNA 2025"^^<http://www.w3.org/2001/XMLSchema#string> ;
+  e:nationalAccountingFrameworkJurisdiction "international methodological recommendations"^^<http://www.w3.org/2001/XMLSchema#string> .
+
+e:UKBlueBook2026Edition a owl:NamedIndividual, e:NationalAccountingFramework ;
+  rdfs:label "UK Blue Book 2026"@en ;
+  rdfs:comment "A UK national-accounts compilation context reported in Blue Book 2026 using ESA 2010 conventions; not a 2025 SNA implementation."@en ;
+  e:nationalAccountingFrameworkEdition "UK Blue Book 2026, ESA 2010"^^<http://www.w3.org/2001/XMLSchema#string> ;
+  e:nationalAccountingFrameworkJurisdiction "United Kingdom"^^<http://www.w3.org/2001/XMLSchema#string> .

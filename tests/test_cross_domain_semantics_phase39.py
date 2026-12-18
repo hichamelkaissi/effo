@@ -18,12 +18,12 @@ E = Namespace('https://w3id.org/effo/')
 
 # All five Phase 3.8 application types, plus their Phase 3.7 parent mechanism.
 CASES = [
-    ('game-theory', gt, E.GameConditionalApplication, E.premiseApplicabilityStatus, E.gameConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.gameConditionalRulePremise),
-    ('epistemic', eg, E.EpistemicConditionalApplication, E.premiseApplicabilityStatus, E.epistemicConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.epistemicConditionalRulePremise),
-    ('information', eg, E.GameInformationConditionalApplication, E.premiseApplicabilityStatus, E.gameInformationConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.gameInformationConditionalRulePremise),
-    ('signalling', ss, E.SignallingConditionalApplication, E.premiseApplicabilityStatus, E.signallingConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.signallingConditionalRulePremise),
-    ('refinements', er, E.RefinementConditionalApplication, E.premiseApplicabilityStatus, E.refinementConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.refinementConditionalRulePremise),
-    ('global-games', gg, E.GlobalGameConditionalApplication, E.premiseApplicabilityStatus, E.globalGameConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.globalGameConditionalRulePremise),
+    ('game-theory', gt, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.gameConditionalRulePremise),
+    ('epistemic', eg, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.epistemicConditionalRulePremise),
+    ('information', eg, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.gameInformationConditionalRulePremise),
+    ('signalling', ss, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.signallingConditionalRulePremise),
+    ('refinements', er, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.refinementConditionalRulePremise),
+    ('global-games', gg, E.ConditionalRuleApplicationAssessment, E.premiseApplicabilityStatus, E.ruleApplicationAssessmentRule, E.ruleApplicationPremiseAssessment, E.globalGameConditionalRulePremise),
 ]
 
 
@@ -33,8 +33,8 @@ def instance(case):
     if name == 'global-games':
         for selection in data.subjects(RDF.type, E.GlobalGameSelectionAssessment):
             data.set((selection, E.globalGameSelectionAssessmentStatus, Literal('proposed', datatype=XSD.string)))
-    node = next(data.subjects(RDF.type, klass))
-    rule = next(data.objects(node, rule_prop))
+    node, rule = next((review, candidate) for review, candidate in data.subject_objects(rule_prop)
+                      if (review, RDF.type, klass) in data and (candidate, premise_prop, None) in data)
     assessments = list(data.objects(node, assessment_prop))
     assert assessments
     return data, node, rule, assessments
@@ -110,8 +110,8 @@ def test_alignment_inference_is_precisely_scoped():
         (E.ThresholdStrategyCandidate, E.GameStrategySpecification),
     ):
         assert (child, RDFS.subClassOf, parent) in bridge
-    assert (E.globalGameSpecificationModel, RDFS.subPropertyOf, E.gameSpecificationModel) in bridge
-    assert (E.globalGameEquilibriumCandidateModel, RDFS.subPropertyOf, E.gameEquilibriumCandidateModel) in bridge
+    assert (E.gameSpecificationModel, RDFS.subPropertyOf, E.gameSpecificationModel) not in bridge
+    assert (E.gameEquilibriumCandidateModel, RDFS.subPropertyOf, E.gameEquilibriumCandidateModel) not in bridge
     # This bridge cannot certify any candidate or turn a belief into knowledge.
     for child, parent in (
         (E.GlobalGameEquilibriumCandidate, E.GameEquilibriumAssessment),

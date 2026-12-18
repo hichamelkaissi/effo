@@ -56,8 +56,9 @@ def profile_validate(g):
 
 def test_owl_and_shacl_parse_and_unique_term_identity():
     ontology,shapes=load(MODULE),load(SHAPES)
-    assert (E.MicroeconomicModelSpecification,RDFS.subClassOf,E.ModelSpecification) in ontology
-    assert len(set(ontology.subjects(RDF.type,OWL.Class)))==10
+    assert (E.ModelSpecification,RDF.type,OWL.Class) in load(ROOT/'ontology/foundations/context.ttl')
+    assert (E.ModelSpecification,RDF.type,OWL.Class) not in ontology
+    assert len(set(ontology.subjects(RDF.type,OWL.Class)))==9
     assert len(set(ontology.subjects(RDF.type,OWL.ObjectProperty)))==20
     assert (E.preferenceSituation,RDF.type,OWL.ObjectProperty) not in ontology
     assert len(set(shapes.subjects(RDF.type,SH.NodeShape)))>=8

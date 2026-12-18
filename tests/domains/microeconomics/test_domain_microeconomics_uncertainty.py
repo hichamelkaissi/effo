@@ -79,7 +79,7 @@ def test_ontology_excludes_universal_behavioral_axioms():
     (F.problem,E.uncertaintyDecisionBeliefs), (F.problem,E.uncertaintyDecisionPreferences),
     (F.beliefs,E.uncertaintyBeliefAgent), (F.probability,E.uncertaintyProbabilityMapping),
     (F.eu,E.uncertaintyExpectedUtilityProbability), (F.rule,E.uncertaintyRuleSource),
-    (F.validApplication,E.uncertaintyApplicationRule),
+    (F.validApplication,E.ruleApplicationAssessmentRule),
     (F.validApplication,E.ruleApplicationAssessmentContext),
 ])
 def test_missing_required_field(node,pred):

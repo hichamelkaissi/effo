@@ -222,8 +222,13 @@ A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies f
 
 To migrate a Turtle data graph written against EFFO commit `5681352`, run
 `python -m scripts.ontology_consolidation_v1 legacy.ttl migrated.ttl`.
-The migration replaces the retired predicates and explicitly preserves the
-types previously inferred from their domains and ranges. The
+For a graph written against `3432c4f` after the first consolidation, add
+`--from-baseline 3432c4f`. The migration replaces retired classes and predicates
+and records types previously inferred from their domains and ranges. For
+records covered by an existing specialist SHACL profile, it adds
+`dcterms:requires` pointing to the profile's shape. Use the same marker on
+new records that should receive those checks, and enable SHACL Advanced
+Features when validating them. The
 [migration registry](registry/governance/ontology-consolidation-v1.json)
 lists the exact mappings, relocated terms and retained specialist relations.
 

@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/epistemic-game-theory> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.4> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.5> ;
  owl:imports <https://w3id.org/effo/ontology/domains/game-theory> ;
  rdfs:label "EFFO Phase 3.8 epistemic game theory"@en ;
  rdfs:comment "Finite model-relative epistemic operators, nested beliefs, common knowledge hypotheses and common prior claims; no automatic knowledge or veridicality."@en .
@@ -34,8 +34,6 @@ e:CommonPriorHypothesis a owl:Class ; rdfs:subClassOf e:InformationContent ; rdf
 e:EpistemicVerificationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicVerificationAssessment"@en ; rdfs:comment "A qualified assessment of epistemic semantics in one model, separate from empirical support."@en .
 
 e:EpistemicConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicConditionalRule"@en ; rdfs:comment "A sourced conditional epistemic result with explicit premises and conclusion."@en .
-
-e:EpistemicConditionalApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "EpistemicConditionalApplication"@en ; rdfs:comment "Assumption-specific applicability assessment of an epistemic rule in a model."@en .
 
 e:epistemicGameModelSpecification a owl:ObjectProperty ; rdfs:domain e:EpistemicGameModel ; rdfs:range e:ModelSpecification ; rdfs:label "epistemicGameModelSpecification"@en ; rdfs:comment "Model interpreting epistemic game."@en .
 
@@ -101,10 +99,4 @@ e:epistemicConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:Episte
 
 e:epistemicConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "epistemicConditionalRuleSource"@en ; rdfs:comment "Versioned theoretical source."@en .
 
-
-e:epistemicConditionalApplicationRule a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicConditionalRule ; rdfs:label "epistemicConditionalApplicationRule"@en ; rdfs:comment "Epistemic rule being assessed."@en .
-
 e:nestedEpistemicAttributionNestingDepth a owl:DatatypeProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range xsd:positiveInteger ; rdfs:label "nestedEpistemicAttributionNestingDepth"@en ; rdfs:comment "Finite operator nesting depth, not evidence of common knowledge."@en .
-
-e:epistemicVerificationAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range xsd:string ; rdfs:label "epistemicVerificationAssessmentStatus"@en ; rdfs:comment "Status: verified-in-model, refuted-in-model or unresolved."@en .

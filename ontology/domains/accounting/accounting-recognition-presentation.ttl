@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/accounting-recognition-presentation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-recognition-presentation/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-recognition-presentation/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement> ;
  rdfs:label "Accounting recognition transitions and statement presentation"@en ;
  rdfs:comment "Reusable reporting records, not a catalogue of IAS/IFRS requirements or particular firms. Earlier recognition and subsequent assessment remain independent records."@en .
@@ -17,9 +17,6 @@ e:AccountingStatementRelation a owl:Class ; rdfs:subClassOf e:InformationContent
 
 e:accountingRecognitionTransitionTransFramework a owl:ObjectProperty ; rdfs:domain e:AccountingRecognitionTransition ; rdfs:range e:AccountingFramework ;
  rdfs:label "accountingRecognitionTransitionTransFramework"@en ; rdfs:comment "Framework under which this recognition change is represented."@en .
-
-e:accountingRecognitionTransitionTransSource a owl:ObjectProperty ; rdfs:domain e:AccountingRecognitionTransition ; rdfs:range e:SourceVersion ;
- rdfs:label "source of the reported recognition transition"@en ; rdfs:comment "Versioned provenance for the reported recognition change, not authentication of its economic correctness."@en .
 
 e:accountingRecognitionTransitionTransPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingRecognitionTransition ; rdfs:range e:TemporalContext ;
  rdfs:label "accountingRecognitionTransitionTransPeriod"@en ; rdfs:comment "Period applicable to this reported change; prior and subsequent records may cover different periods."@en .
@@ -39,14 +36,8 @@ e:accountingStatementRelationRelParentLine a owl:ObjectProperty ; rdfs:domain e:
 e:accountingStatementRelationRelChildLine a owl:ObjectProperty ; rdfs:domain e:AccountingStatementRelation ; rdfs:range e:AccountingStatementLine ;
  rdfs:label "accountingStatementRelationRelChildLine"@en ; rdfs:comment "Presentation component line, which may be narrative or quantitative."@en .
 
-e:accountingStatementRelationRelSource a owl:ObjectProperty ; rdfs:domain e:AccountingStatementRelation ; rdfs:range e:SourceVersion ;
- rdfs:label "accountingStatementRelationRelSource"@en ; rdfs:comment "Source documenting the statement-line relation, distinct from proof that an aggregation is numerically correct."@en .
-
 e:accountingRecognitionTransitionTransKind a owl:DatatypeProperty ; rdfs:domain e:AccountingRecognitionTransition ; rdfs:range xsd:string ;
  rdfs:label "accountingRecognitionTransitionTransKind"@en ; rdfs:comment "Open-ended description of the recognition change, not a universal enumeration of accounting treatments."@en .
-
-e:accountingRecognitionTransitionTransExplanation a owl:DatatypeProperty ; rdfs:domain e:AccountingRecognitionTransition ; rdfs:range xsd:string ;
- rdfs:label "accountingRecognitionTransitionTransExplanation"@en ; rdfs:comment "Context and rationale explaining this recognition transition."@en .
 
 e:accountingStatementRelationRelKind a owl:DatatypeProperty ; rdfs:domain e:AccountingStatementRelation ; rdfs:range xsd:string ;
  rdfs:label "accountingStatementRelationRelKind"@en ; rdfs:comment "Open-ended presentation relationship classification, for example a subtotal or disclosure grouping."@en .

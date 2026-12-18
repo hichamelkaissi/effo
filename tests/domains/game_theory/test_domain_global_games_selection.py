@@ -64,7 +64,7 @@ def test_no_universal_uniqueness():
  assert (E.GlobalGameEquilibriumCandidate,RDFS.subClassOf,E.GameEquilibrium) not in g
 
 @pytest.mark.parametrize('node,pred',[
- (F.game,E.globalGameSpecificationModel),(F.state,E.fundamentalStateSpecificationClaim),(F.noise,E.signalNoiseSpecificationClaim),
+ (F.game,E.gameSpecificationModel),(F.state,E.fundamentalStateSpecificationClaim),(F.noise,E.signalNoiseSpecificationClaim),
  (F.private,E.privateSignalProcessParticipant),(F.private,E.privateSignalProcessFundamental),(F.private,E.privateSignalProcessNoise),
  (F.public,E.publicSignalProcessFundamental),(F.complementarity,E.strategicComplementarityAssessmentGame),
  (F.threshold,E.thresholdStrategyCandidateSignal),(F.payoff,E.payoffDifferenceSpecificationClaim),
@@ -75,9 +75,9 @@ def test_missing_required(node,pred):
  g=fixture();g.remove((node,pred,None));assert not conforms(g)
 
 @pytest.mark.parametrize('node,pred',[
- (F.game,E.globalGameSpecificationParticipant),(F.private,E.privateSignalProcessParticipant),
+ (F.game,E.gameSpecificationParticipant),(F.private,E.privateSignalProcessParticipant),
  (F.private,E.privateSignalProcessFundamental),(F.private,E.privateSignalProcessNoise),
- (F.threshold,E.thresholdStrategyCandidateParticipant),(F.threshold,E.thresholdStrategyCandidateSignal),
+ (F.threshold,E.gameStrategySpecificationAgent),(F.threshold,E.thresholdStrategyCandidateSignal),
  (F.payoff,E.payoffDifferenceSpecificationGame),(F.belief,E.higherOrderBeliefMechanismSignal),
  (F.candidate,E.globalGameEquilibriumCandidateGame),(F.selection,E.globalGameSelectionAssessmentCandidate),
  (F.application,E.ruleApplicationAssessmentContext)])
@@ -85,7 +85,7 @@ def test_mismatched_model(node,pred):
  g=fixture();v=next(g.objects(node,pred));g.remove((node,pred,v));g.add((node,pred,F.unknown));assert not conforms(g)
 
 def test_threshold_wrong_recipient():
- g=fixture();g.set((F.threshold,E.thresholdStrategyCandidateParticipant,G.actualParticipant));assert not conforms(g)
+ g=fixture();g.set((F.threshold,E.gameStrategySpecificationAgent,G.actualParticipant));assert not conforms(g)
 
 def test_unadopted_premise():
  g=fixture();g.set((F.assessDominance,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(g)

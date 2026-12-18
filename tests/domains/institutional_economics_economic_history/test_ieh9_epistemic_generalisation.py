@@ -9,7 +9,6 @@ I=URIRef('https://w3id.org/effo/ontology/domains/institutional-economics-economi
 E=Namespace('https://w3id.org/effo/')
 IMPORTS=set(map(URIRef,['https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation', 'https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition', 'https://w3id.org/effo/ontology/epistemic-evaluation']))
 CLASSES={'InstitutionalConditionalReasoningAccount': 'InformationContent',
- 'InstitutionalCrossContextTransferAssessment': 'ContextTransferAssessment',
  'InstitutionalEpistemicChallengeAssessment': 'EvidenceAssessment',
  'InstitutionalGeneralisationComparison': 'EvidenceAssessment',
  'InstitutionalHistoricalAnalogyAssessment': 'EvidenceAssessment',
@@ -39,9 +38,8 @@ PROPERTIES={'institutionalKnowledgeGraphAlignmentAssessmentCandidate': ('Institu
  'institutionalGeneralisationComparisonAnalogy': ('InstitutionalGeneralisationComparison',
                            'InstitutionalHistoricalAnalogyAssessment'),
  'institutionalGeneralisationComparisonCandidate': ('InstitutionalGeneralisationComparison',
-                             'InstitutionalCrossContextTransferAssessment'),
+                             'ContextTransferAssessment'),
  'institutionalGeneralisationComparisonContext': ('InstitutionalGeneralisationComparison', 'Context'),
- 'institutionalGeneralisationComparisonEvidence': ('InstitutionalGeneralisationComparison', 'EvidenceItem'),
  'institutionalNovelEvidenceIntegrationAssessmentDefeater': ('InstitutionalNovelEvidenceIntegrationAssessment', 'DefeaterAssessment'),
  'institutionalNovelEvidenceIntegrationAssessmentDependence': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceDependenceRecord'),
  'institutionalNovelEvidenceIntegrationAssessmentNewItem': ('InstitutionalNovelEvidenceIntegrationAssessment', 'EvidenceItem'),
@@ -61,10 +59,10 @@ PROPERTIES={'institutionalKnowledgeGraphAlignmentAssessmentCandidate': ('Institu
  'institutionalConditionalReasoningAccountPremise': ('InstitutionalConditionalReasoningAccount', 'Proposition'),
  'institutionalConditionalReasoningAccountSource': ('InstitutionalConditionalReasoningAccount', 'SourceVersion'),
  'institutionalConditionalReasoningAccountStep': ('InstitutionalConditionalReasoningAccount', 'ConditionalCompositionStep'),
- 'institutionalCrossContextTransferAssessmentChallenge': ('InstitutionalCrossContextTransferAssessment', 'DefeaterAssessment'),
- 'institutionalCrossContextTransferAssessmentMechanism': ('InstitutionalCrossContextTransferAssessment',
+ 'institutionalCrossContextTransferAssessmentChallenge': ('ContextTransferAssessment', 'DefeaterAssessment'),
+ 'institutionalCrossContextTransferAssessmentMechanism': ('ContextTransferAssessment',
                            'InstitutionalNovelMechanismAccount'),
- 'institutionalCrossContextTransferAssessmentReview': ('InstitutionalCrossContextTransferAssessment', 'ScopedGeneralisationAssessment')}
+ 'institutionalCrossContextTransferAssessmentReview': ('ContextTransferAssessment', 'ScopedGeneralisationAssessment')}
 
 @pytest.fixture(scope='module')
 def graph(): return Graph().parse(F,format='turtle')
@@ -128,7 +126,7 @@ def test_ieh9_provenance_standards_are_references_not_imported_theorems(graph):
 def test_ieh9_unseen_mechanisms_and_competing_explanations(setting):
     n=Namespace('urn:effo:ieh9:'+setting+':'); data=Graph()
     data.add((n.mechanism,RDF.type,E.InstitutionalNovelMechanismAccount))
-    data.add((n.review,RDF.type,E.InstitutionalCrossContextTransferAssessment))
+    data.add((n.review,RDF.type,E.ContextTransferAssessment))
     data.add((n.comparison,RDF.type,E.InstitutionalGeneralisationComparison))
     data.add((n.alignment,RDF.type,E.InstitutionalKnowledgeGraphAlignmentAssessment))
     for p,v in ((E.transferSourceContext,n.historicalContext),(E.transferTargetContext,n.novelContext),
@@ -165,7 +163,7 @@ def test_ieh9_positive_rdfs_inference_without_empirical_entailment(graph):
     data.add((n.transfer,E.institutionalCrossContextTransferAssessmentChallenge,n.defeater))
     data.add((n.reasoning,E.institutionalConditionalReasoningAccountConclusion,n.candidateConclusion))
     result=_rdfs_closure(data)
-    assert (n.transfer,RDF.type,E.InstitutionalCrossContextTransferAssessment) in result
+    assert (n.transfer,RDF.type,E.ContextTransferAssessment) in result
     assert (n.transfer,RDF.type,E.ContextTransferAssessment) in result
     assert (n.transfer,RDF.type,E.EvidenceAssessment) in result
     assert (n.unfamiliarMechanism,RDF.type,E.InstitutionalNovelMechanismAccount) in result

@@ -6,7 +6,7 @@ specialised-reasoning, accounting or Epistemic Guardian import closures.
 from hashlib import sha256
 import json
 from pathlib import Path
-from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
+from scripts.ontology_consolidation_v1 import canonical_iri, historical_bytes, historical_graph, migrated_version
 from rdflib import Graph, OWL, RDF, RDFS, URIRef, SH
 
 from scripts.release_inventory import ontology_inventory
@@ -21,6 +21,13 @@ TERM_NAMES = {
     'FinancialNetworkSnapshot', 'FinancialNetworkLiabilityEntry',
     'FinancialNetworkSettlementWindow', 'FinancialNetworkSettlementRecord',
     'FinancialNetworkExposureAssessment', 'FinancialNetworkStressTransmissionHypothesis',
+}
+SHARED_MODEL_FIELDS = {
+    URIRef(BASE+name) for name in (
+        'financialNetworkENModelUnit', 'financialNetworkENModelLimitations',
+        'financialNetworkENModelMechanism', 'financialNetworkENAssumptionScope',
+        'financialNetworkENAssumptionKind',
+    )
 }
 
 
@@ -102,8 +109,13 @@ def check(root=ROOT):
                 'reified source-attributed record boundary changed: ' + term)
     require(len(list(module.subjects(RDF.type, OWL.ObjectProperty))) == lock['object_properties'] == 24,
             'object property count changed')
-    require(len(list(module.subjects(RDF.type, OWL.DatatypeProperty))) == lock['datatype_properties'] == 17,
-            'datatype property count changed')
+    historic_module = historical_graph(root, CANONICAL)
+    historic_fields = set(historic_module.subjects(RDF.type, OWL.DatatypeProperty))
+    require(len(historic_fields) == lock['datatype_properties'] == 17,
+            'historical datatype property count changed')
+    live_fields = {canonical_iri(root, field) for field in historic_fields} | SHARED_MODEL_FIELDS
+    require(set(module.subjects(RDF.type, OWL.DatatypeProperty)) == live_fields,
+            'unexpected live datatype properties')
     for graph in (module,profile):
         for predicate in (OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,
                           OWL.propertyChainAxiom):

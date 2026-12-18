@@ -115,7 +115,7 @@ def test_real_pyshacl_positive_both_profiles():
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None, reason='real pySHACL required')
 def test_real_pyshacl_general_profile_rejects_missing_provenance():
     g = fixture()
-    g.remove((X.assessment, E.accountingReconciliationAssessmentSource, None))
+    g.remove((X.assessment, E.representationSource, None))
     ok, report = real_validate(g, False)
     assert not ok, report
 

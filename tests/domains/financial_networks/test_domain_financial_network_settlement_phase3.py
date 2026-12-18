@@ -3,13 +3,13 @@
 Synthetic fixtures demonstrate competency only. No bank, payment or legal discharge
 is established as an economic fact by successful SHACL validation.
 """
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from pathlib import Path
 from hashlib import sha256
 import json
 
 import pytest
-from rdflib import Graph, Literal, Namespace
+from rdflib import Graph, Literal, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, OWL, SH, XSD
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -82,11 +82,11 @@ def altered(case):
         'status-before-submission': (S.queueBC, E.financialNetworkInstructionStatusRecordAt, Literal('2026-10-31T08:00:00Z', datatype=XSD.dateTime)),
         'status-unapproved': (S.queueBC, E.financialNetworkInstructionStatusRecordCode, Literal('proven-executed')),
         'wrong-event-entry': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordEntry, X.networkEntryAB),
-        'wrong-event-unit': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordUnit, Literal('USD-millions', datatype=XSD.string)),
+        'wrong-event-unit': (S.reportedSettlementBC, E.financialNetworkPaymentInstructionUnit, Literal('USD-millions', datatype=XSD.string)),
         'event-after-cutoff': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
         'event-before-instruction': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAt, Literal('2026-11-01T08:05:00Z', datatype=XSD.dateTime)),
         'event-above-instruction': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAmount, Literal('101', datatype=XSD.decimal)),
-        'event-unapproved-status': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordStatus, Literal('verified-actual-payment')),
+        'event-unapproved-status': (S.reportedSettlementBC, E.financialNetworkLiquidityStateStatus, Literal('verified-actual-payment')),
         'priority-nonpositive': (S.priorityBC, E.financialNetworkPriorityRuleRank, Literal('0', datatype=XSD.integer)),
         'netting-claimed-enforceable': (S.nettingSet, E.financialNetworkNettingSetNetSetLegalStatus, Literal('legally-proven')),
         'netting-wrong-unit': (S.nettingSet, E.financialNetworkNettingSetNetSetUnit, Literal('USD-millions', datatype=XSD.string)),
@@ -145,10 +145,10 @@ def test_ontology_has_reified_classes_without_payment_promotion():
     g = load(ONTO)
     root = E['ontology/domains/financial-network-topology']
     assert (root, OWL.versionIRI,
-            E['ontology/domains/financial-network-topology/0.1.0-alpha.3']) in g
+            migrated_version(ROOT, str(root) + '/0.1.0-alpha.3')) in g
     assert set(g.objects(root, OWL.imports)) == {
         E['ontology/domains/financial-network-foundations']}
-    assert len(list(g.subjects(RDF.type, OWL.Class))) == 11
+    assert len({node for node in g.subjects(RDF.type, OWL.Class) if isinstance(node, URIRef)}) == 11
     for term in NEW_CLASSES:
         assert (E[term], RDF.type, OWL.Class) in g
         assert (E[term], RDFS.subClassOf, E.InformationContent) in g

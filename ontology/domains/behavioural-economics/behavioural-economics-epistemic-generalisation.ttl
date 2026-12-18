@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy> ;
  rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
  rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
@@ -29,16 +29,6 @@ e:CandidateTheoryAssessment a owl:Class ;
  rdfs:subClassOf e:EvidenceAssessment ;
  rdfs:label "CandidateTheoryAssessment"@en ;
  rdfs:comment "Attributed and potentially provisional evaluation of a candidate behavioural explanation against specified evidence, assumptions and methods; not a truth declaration."@en .
-
-e:BehaviouralEvidenceConflict a owl:Class ;
- rdfs:subClassOf e:EvidenceDisagreementRecord ;
- rdfs:label "BehaviouralEvidenceConflict"@en ;
- rdfs:comment "Record of potentially incompatible evidential interpretations or findings; conflict requires explicit description and does not itself refute either account."@en .
-
-e:BehaviouralDefeaterRecord a owl:Class ;
- rdfs:subClassOf e:CandidateDefeaterRecord ;
- rdfs:label "BehaviouralDefeaterRecord"@en ;
- rdfs:comment "Reported counterconsideration or potential defeater applying to a claim in a declared evaluation context, not an automatic falsification."@en .
 
 e:BehaviouralGeneralisationComparison a owl:Class ;
  rdfs:subClassOf e:BehaviouralModelComparison ;
@@ -96,17 +86,17 @@ e:assessmentFinding a owl:ObjectProperty ;
  rdfs:comment "Attributed finding as proposition, not asserted truth."@en .
 
 e:conflictFirstFinding a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralEvidenceConflict ; rdfs:range e:Proposition ;
+ rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Proposition ;
  rdfs:label "conflictFirstFinding"@en ;
  rdfs:comment "First reported finding of an alleged tension."@en .
 
 e:conflictSecondFinding a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralEvidenceConflict ; rdfs:range e:Proposition ;
+ rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Proposition ;
  rdfs:label "conflictSecondFinding"@en ;
  rdfs:comment "Second reported finding of an alleged tension."@en .
 
 e:conflictContext a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralEvidenceConflict ; rdfs:range e:Context ;
+ rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Context ;
  rdfs:label "conflictContext"@en ;
  rdfs:comment "Scope in which the evidential tension is assessed."@en .
 
@@ -122,7 +112,7 @@ e:novelMappedCase a owl:ObjectProperty ;
 
 
 e:defeaterEvidence a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralDefeaterRecord ; rdfs:range e:EvidenceItem ;
+ rdfs:domain e:CandidateDefeaterRecord ; rdfs:range e:EvidenceItem ;
  rdfs:label "defeaterEvidence"@en ;
  rdfs:comment "Evidence adduced for a counterconsideration."@en .
 

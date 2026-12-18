@@ -62,7 +62,7 @@ def reconcile(g: Graph, node):
         for p in (E.externalStockFlowReconciliationDescriptionOpening,E.externalStockFlowReconciliationDescriptionClosing,
                   E.externalStockFlowReconciliationDescriptionPeriod,E.externalStockFlowReconciliationDescriptionScope,
                   E.externalStockFlowReconciliationDescriptionFramework,E.externalStockFlowReconciliationDescriptionContext,
-                  E.externalStockFlowReconciliationDescriptionSource):
+                  E.representationSource):
             from rdflib import URIRef
             if not isinstance(_only(g,node,p),URIRef): raise ValueError('scope_reference_must_be_iri')
         conv = _only(g,node,E.externalStockFlowReconciliationDescriptionEquationConvention)

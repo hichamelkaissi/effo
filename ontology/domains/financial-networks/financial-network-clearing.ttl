@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-network-clearing> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.4> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.5> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-network-topology> ;
  rdfs:label "EFFO mechanical financial-network clearing theory (conditional)"@en ;
  rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en .
@@ -32,9 +32,7 @@ e:FinancialNetworkENNodePayment a owl:Class ; rdfs:subClassOf e:InformationConte
 e:FinancialNetworkENRelativeWeight a owl:Class ; rdfs:subClassOf e:InformationContent ;
  rdfs:label "FinancialNetworkENRelativeWeight"@en ;
  rdfs:comment "Scoped relative liability Pi_ij=L_ij/pbar_i with debtor-to-creditor direction; a mathematical parameter, not an observed transaction."@en .
-e:FinancialNetworkENComputationReview a owl:Class ; rdfs:subClassOf e:NumericalComputationReview ;
- rdfs:label "FinancialNetworkENComputationReview"@en ;
- rdfs:comment "Source-attributed numerical review claim, not an OWL entailment of uniqueness, execution, insolvency or empirical validity."@en .
+
 
 # OWL domain/range restrictions refer only to information or model roles and do not create a payment act.
 e:financialNetworkENModelSnapshot a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range e:FinancialNetworkSnapshot .
@@ -53,18 +51,13 @@ e:financialNetworkENRelativeWeightDebtor a owl:ObjectProperty ; rdfs:domain e:Fi
 e:financialNetworkENRelativeWeightCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
 e:financialNetworkENComputationReviewCandidate a owl:ObjectProperty ;
  rdfs:subPropertyOf e:numericalReviewCandidate ;
- rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
+ rdfs:domain e:NumericalComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
 
-e:financialNetworkENModelUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
-e:financialNetworkENModelMechanism a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
-e:financialNetworkENModelLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
-e:financialNetworkENAssumptionKind a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENAssumption ; rdfs:range xsd:string .
-e:financialNetworkENAssumptionScope a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENAssumption ; rdfs:range xsd:string .
 e:financialNetworkENCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENCandidate ; rdfs:range xsd:string .
 e:financialNetworkENNodePaymentPositionOutsideCash a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionOutgoingTotal a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionIncomingComputed a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionProposedPayment a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range xsd:decimal .
-e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
-e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:decimal .
+e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ; rdfs:domain e:NumericalComputationReview ; rdfs:range xsd:string .
+e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:NumericalComputationReview ; rdfs:range xsd:decimal .

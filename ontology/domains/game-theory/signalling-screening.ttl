@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/signalling-screening> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/signalling-screening/0.1.0-alpha.5> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/signalling-screening/0.1.0-alpha.6> ;
  owl:imports <https://w3id.org/effo/ontology/domains/game-information-structures> ;
  rdfs:label "EFFO Phase 3.8c signalling and screening"@en ;
  rdfs:comment "Model-dependent signalling, screening, hidden characteristics, incentive constraints and conditional results without converting model predictions into empirical truths."@en .
@@ -48,8 +48,6 @@ e:MoralHazardMechanism a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs
 e:SignallingCandidateOutcome a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingCandidateOutcome"@en ; rdfs:comment "A proposed sender-receiver strategy and belief configuration, not automatically an equilibrium."@en .
 
 e:SignallingConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingConditionalRule"@en ; rdfs:comment "A sourced conditional result for signalling, screening or incentive compatibility."@en .
-
-e:SignallingConditionalApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "SignallingConditionalApplication"@en ; rdfs:comment "A model-contextual assessment of whether all premises of a signalling result are adopted."@en .
 
 e:signallingGameModel a owl:ObjectProperty ; rdfs:domain e:SignallingGame ; rdfs:range e:ModelSpecification ; rdfs:label "signallingGameModel"@en ; rdfs:comment "Model specifying a signalling game."@en .
 
@@ -146,9 +144,5 @@ e:signallingConditionalRulePremise a owl:ObjectProperty ; rdfs:domain e:Signalli
 e:signallingConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:Proposition ; rdfs:label "signallingConditionalRuleConclusion"@en ; rdfs:comment "Conclusion conditional on adopted premises."@en .
 
 e:signallingConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "signallingConditionalRuleSource"@en ; rdfs:comment "Versioned source for conditional result."@en .
-
-
-e:signallingConditionalApplicationRule a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:SignallingConditionalRule ; rdfs:label "signallingConditionalApplicationRule"@en ; rdfs:comment "Rule being assessed."@en .
 
 e:signallingCandidateOutcomeStatus a owl:DatatypeProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range xsd:string ; rdfs:label "signallingCandidateOutcomeStatus"@en ; rdfs:comment "Status of candidate: proposed, checked-in-model or unresolved. Not a claim of real-world equilibrium."@en .

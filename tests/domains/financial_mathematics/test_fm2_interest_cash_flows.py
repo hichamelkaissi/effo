@@ -27,7 +27,7 @@ def test_ontology_metadata_import(g):
 def test_local_signature_and_registry(g,g1,reg):
  cs={str(x).removeprefix(str(E)) for x in g.subjects(RDF.type,OWL.Class)}
  ps={str(x).removeprefix(str(E)) for x in g.subjects(RDF.type,OWL.ObjectProperty)}
- assert len(cs)==15 and len(ps)==57
+ assert len(cs)==15 and len(ps)==55
  assert cs==set(reg['phase_history']['FM2']['new_classes'])
  assert ps==set(reg['phase_history']['FM2']['new_object_properties'])
  assert cs.isdisjoint(set(reg['phase_history']['FM1']['new_classes']))

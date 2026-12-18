@@ -40,7 +40,7 @@ e:SOL43SolowComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:SolowC
  sh:property [ sh:path e:macroTheoreticalClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:property [ sh:path e:solowClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
-e:SOL43SolowEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ;
+e:SOL43SolowEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SOL43TransferEnum> ;
  sh:property [ sh:path e:empiricalTransferPremise ; sh:minCount 1 ; sh:class e:SolowComparativeStaticClaim ] ;
  sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:empiricalTransferStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
@@ -60,15 +60,15 @@ e:SOL43SolowSensitivityAssessmentShape a sh:NodeShape ; sh:targetClass e:SolowSe
 # A model may introduce independently defined, sourced parameters without changing EFFO.
 
 e:SOL43CandidateEnum a sh:NodeShape ; sh:targetClass e:SolowBalancedGrowthCandidate ; sh:property [ sh:path e:solowCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
-e:SOL43TransferEnum a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:property [ sh:path e:empiricalTransferStatus ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
-e:SOL43WarrantForSupport a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [ sh:message "An empirical transfer marked supported requires both explicit evidence and a guardian inferential warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> . FILTER (NOT EXISTS { $this e:hasEvidence ?v } || NOT EXISTS { $this e:empiricalTransferWarrant ?w }) }""" ] .
+e:SOL43TransferEnum a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SOL43TransferEnum> ; sh:property [ sh:path e:empiricalTransferStatus ; sh:in ( "supported"^^xsd:string "challenged"^^xsd:string "unresolved"^^xsd:string "withdrawn"^^xsd:string ) ] .
+e:SOL43WarrantForSupport a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SOL43TransferEnum> ; sh:sparql [ sh:message "An empirical transfer marked supported requires both explicit evidence and a guardian inferential warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferStatus "supported"^^<http://www.w3.org/2001/XMLSchema#string> . FILTER (NOT EXISTS { $this e:hasEvidence ?v } || NOT EXISTS { $this e:empiricalTransferWarrant ?w }) }""" ] .
 e:SOL43ClaimScopeShape a sh:NodeShape ; sh:targetClass e:SolowComparativeStaticClaim ; sh:sparql [ sh:message "Comparative static claims must use assumptions attached to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:macroTheoreticalClaimModel ?m ; e:macroTheoreticalClaimPremise ?a . FILTER NOT EXISTS { ?a e:macroStructuralAssumptionModel ?m } }""" ] .
 e:SOL43ModelAssociationShape a sh:NodeShape ; sh:targetClass e:SolowSwanModel ; sh:sparql [ sh:message "Production, dynamics and parameter model pointers must match the parent Solow model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:solowProduction ?x . FILTER NOT EXISTS { ?x e:solowModelOfFunction $this } } UNION { $this e:solowDynamics ?x . FILTER NOT EXISTS { ?x e:solowModelOfDynamics $this } } UNION { $this e:solowParameter ?x . FILTER NOT EXISTS { ?x e:solowModelOfParameter $this } } }""" ] .
-e:SOL43TransferWarrantConclusionShape a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [ sh:message "Empirical warrant must cite the transfer's precise theoretical claim as a premise, not automatically establish the empirical conclusion." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferPremise ?claim ; e:empiricalTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
+e:SOL43TransferWarrantConclusionShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SOL43TransferEnum> ; sh:sparql [ sh:message "Empirical warrant must cite the transfer's precise theoretical claim as a premise, not automatically establish the empirical conclusion." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferPremise ?claim ; e:empiricalTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
 
 # Adoption of empirical support requires an extant, model-scope-aware supporting
 # warrant for a concrete conclusion, not merely a link to any historical warrant.
-e:SOL43CurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:SolowEmpiricalTransferAssessment ; sh:sparql [
+e:SOL43CurrentSupportWarrant a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SOL43TransferEnum> ; sh:sparql [
  sh:message "A supported empirical transfer needs a currently supporting warrant, with the same inquiry context, its precise theory premise and inspectable evidence." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX adopt: <urn:effo:empirical-adoption:>
@@ -96,3 +96,6 @@ SELECT DISTINCT $this WHERE {
     }
   }
 }""" ] .
+
+<urn:effo:shacl:focus:SOL43TransferEnum> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/SOL43TransferEnum>)) }""" .

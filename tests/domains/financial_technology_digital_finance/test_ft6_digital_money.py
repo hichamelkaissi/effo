@@ -28,12 +28,12 @@ def test_ft6_complete_entry_point(g):
  for name in NAMES: Graph().parse(D/('financial-technology-digital-finance-'+name+'.ttl'),format='turtle')
 
 def test_ft6_immutable_previous_and_exact_new_inventory(g,r):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(21,25),'FT4':(22,32),'FT5':(22,37),'FT6':(24,45)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44)}
  assert r['stage'] in {'FT6','FT7','FT8','FT9','FT10'} and all(r['stage_counts'][k]=={'classes':a,'properties':b} for k,(a,b) in expected.items())
  for k,(a,b) in expected.items():
   assert sum(x['introduced_in']==k for x in r['classes'])==a
   assert sum(x['introduced_in']==k for x in r['object_properties'])==b
- assert sum(x['introduced_in'] in expected for x in r['classes'])==135 and sum(x['introduced_in'] in expected for x in r['object_properties'])==177
+ assert sum(x['introduced_in'] in expected for x in r['classes'])==131 and sum(x['introduced_in'] in expected for x in r['object_properties'])==176
  assert len({x['iri'] for x in r['classes']})==len(r['classes'])
  assert len({x['iri'] for x in r['object_properties']})==len(r['object_properties'])
  assert set(x['iri'] for x in r['classes']).isdisjoint(x['iri'] for x in r['object_properties'])

@@ -51,7 +51,7 @@ def local_validate(g):
    if any((x,back,m) not in g for x in g.objects(m,pred)):return False
  for cl in g.subjects(RDF.type,E.SolowComparativeStaticClaim):
   if any((a,E.macroStructuralAssumptionModel,g.value(cl,E.macroTheoreticalClaimModel)) not in g for a in g.objects(cl,E.macroTheoreticalClaimPremise)):return False
- for transfer in g.subjects(RDF.type,E.SolowEmpiricalTransferAssessment):
+ for transfer in g.subjects(RDF.type,E.ContextTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'solow'):return False
   for warrant in g.objects(transfer,E.empiricalTransferWarrant):
    if (warrant,E.guardianWarrantPremise,g.value(transfer,E.empiricalTransferPremise)) not in g:return False
@@ -67,7 +67,7 @@ def test_model_is_a_model_not_an_observation():
  o=load(ONTO)
  assert (E.SolowSwanModel,RDFS.subClassOf,E.MacroeconomicModelCase) in o
  assert (E.SolowComparativeStaticClaim,RDFS.subClassOf,E.MacroTheoreticalClaim) in o
- assert (E.SolowEmpiricalTransferAssessment,RDFS.subClassOf,E.ContextTransferAssessment) in o
+ assert (E.ContextTransferAssessment,RDF.type,OWL.Class) not in o
  assert not list(o.triples((None,OWL.equivalentClass,None)))
 def test_empirical_convergence_is_not_inferred():
  g=fixture();assert str(g.value(S.transfer,E.empiricalTransferStatus))=='unresolved'

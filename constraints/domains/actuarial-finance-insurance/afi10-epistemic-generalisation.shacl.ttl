@@ -22,7 +22,10 @@ e:AFI10KGQualificationShape a sh:NodeShape ;
   sh:property [sh:path e:actuarialKGQualificationAssessmentContext ; sh:minCount 1 ; sh:severity sh:Warning] .
 
 e:AFI10RegulatoryScopeShape a sh:NodeShape ;
-  sh:targetClass e:ActuarialRegulatoryScopeAssessment ; sh:severity sh:Warning ;
+  sh:target <urn:effo:shacl:focus:AFI10RegulatoryScopeShape> ; sh:severity sh:Warning ;
   sh:property [sh:path e:actuarialRegulatoryScopeAssessmentRule ; sh:minCount 1 ; sh:severity sh:Warning] ;
   sh:property [sh:path e:regulatoryRuleApplicabilityAssessmentValidity ; sh:minCount 1 ; sh:severity sh:Warning] ;
   sh:property [sh:path e:regulatoryRuleApplicabilityAssessmentJurisdiction ; sh:minCount 1 ; sh:severity sh:Warning] .
+
+<urn:effo:shacl:focus:AFI10RegulatoryScopeShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/AFI10RegulatoryScopeShape>)) }""" .

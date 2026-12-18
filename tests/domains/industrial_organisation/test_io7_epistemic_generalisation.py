@@ -13,16 +13,13 @@ MODULE=ROOT/'ontology/domains/industrial-organisation/industrial-organisation-ep
 PREVIOUS=ROOT/'ontology/domains/industrial-organisation/industrial-organisation-competition-policy.ttl'
 DIRECTORY=MODULE.parent
 
-CLASSES=('IndustrialHypothesisAssessment','IndustrialEvidenceDisagreement','IndustrialTransferAssessment',
- 'IndustrialDefeaterAccount','IndustrialNovelCaseMapping','IndustrialEpistemicRevision','IndustrialInferenceCandidate')
+CLASSES=('IndustrialHypothesisAssessment','IndustrialInferenceCandidate')
 PROPERTIES=('industrialOrganisationInquiryAssessment','industrialHypothesisAssessmentAssessedAccount','industrialHypothesisAssessmentModel','industrialHypothesisAssessmentClaim',
  'industrialHypothesisAssessmentEvidence','industrialHypothesisAssessmentContext','industrialHypothesisAssessmentSource','industrialHypothesisAssessmentDefeater',
  'industrialHypothesisAssessmentAlternative','industrialOrganisationInquiryReferencedEvidence','industrialEvidenceDisagreementAssessment',
  'industrialEvidenceDisagreementEvidence','industrialEvidenceDisagreementClaim','industrialTransferAssessmentAccount',
  'industrialTransferAssessmentCandidateClaim','industrialTransferAssessmentDefeater',
- 'industrialDefeaterAccountEvidence','industrialNovelCaseMappingInquiry','industrialNovelCaseMappingTargetAccount','industrialNovelCaseMappingClaim',
- 'industrialEpistemicRevisionPrevious','industrialEpistemicRevisionUpdated','industrialEpistemicRevisionSource',
- 'industrialInferenceCandidateAssessment','industrialInferenceCandidateContent')
+ 'industrialDefeaterAccountEvidence','industrialNovelCaseMappingInquiry','industrialInferenceCandidateAssessment','industrialInferenceCandidateContent')
 
 @pytest.fixture(scope='module')
 def schema():
@@ -88,7 +85,8 @@ def test_transfer_roles_reuse_the_shared_domains(schema):
         assert (E[name], RDF.type, OWL.ObjectProperty) not in schema
         assert (E[name], RDFS.domain, E.ContextTransferAssessment) in evaluation
         assert (E[name], RDFS.range, E[range_name]) in evaluation
-    assert (E.IndustrialTransferAssessment, RDFS.subClassOf, E.ContextTransferAssessment) in schema
+    assert (E.industrialTransferAssessmentAccount, RDFS.domain, E.ContextTransferAssessment) in schema
+    assert (E.ContextTransferAssessment, RDF.type, OWL.Class) not in schema
 
 
 def test_no_closed_world_or_premature_identity(schema):
@@ -139,11 +137,11 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
  for u,c in ((n.marketInquiry,E.IndustrialOrganisationInquiry),
              (n.inferenceA,E.IndustrialHypothesisAssessment),
              (n.inferenceB,E.IndustrialHypothesisAssessment),
-             (n.disagreement,E.IndustrialEvidenceDisagreement),
-             (n.transfer,E.IndustrialTransferAssessment),
-             (n.newMechanism,E.IndustrialNovelCaseMapping),
-             (n.defeater,E.IndustrialDefeaterAccount),
-             (n.revision,E.IndustrialEpistemicRevision),
+             (n.disagreement,E.EvidenceDisagreementRecord),
+             (n.transfer,E.ContextTransferAssessment),
+             (n.newMechanism,E.NovelCaseMapping),
+             (n.defeater,E.CandidateDefeaterRecord),
+             (n.revision,E.EpistemicRevisionRecord),
              (n.candidate,E.IndustrialInferenceCandidate)):
   g.add((u,RDF.type,c))
  g.add((n.marketInquiry,E.industrialOrganisationInquiryAssessment,n.inferenceA));g.add((n.marketInquiry,E.industrialOrganisationInquiryAssessment,n.inferenceB))
@@ -158,9 +156,9 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
  g.add((n.transfer,E.industrialTransferAssessmentDefeater,n.defeater))
  g.add((n.defeater,E.candidateDefeaterTargetProposition,n.unchangedDemandAssumption))
  g.add((n.newMechanism,E.industrialNovelCaseMappingInquiry,n.marketInquiry))
- g.add((n.newMechanism,E.industrialNovelCaseMappingTargetAccount,n.platformSubsidyHypothesis))
- g.add((n.revision,E.industrialEpistemicRevisionPrevious,n.inferenceA))
- g.add((n.revision,E.industrialEpistemicRevisionUpdated,n.inferenceB))
+ g.add((n.newMechanism,E.novelCandidateConcept,n.platformSubsidyHypothesis))
+ g.add((n.revision,E.revisionEarlierAssessment,n.inferenceA))
+ g.add((n.revision,E.revisionLaterAssessment,n.inferenceB))
  g.add((n.candidate,E.industrialInferenceCandidateAssessment,n.inferenceB))
  g.add((n.candidate,E.industrialInferenceCandidateContent,n.conditionalEntryConclusion))
  inferred=_direct_chain_closure(g,schema)

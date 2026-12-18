@@ -99,13 +99,13 @@ def test_shared_vocabulary_preserves_sector_and_referent_boundaries():
     )
     data = new_case()
     data.add((CASE.marketStudy, E.transferTargetContext, CASE.newMarket))
-    data.add((CASE.mapping, E.industrialNovelCaseMappingClaim, CASE.structuralAnalogy))
-    data.add((CASE.regulatoryReview, RDF.type, E.DigitalFinanceRegulatoryApplicabilityAssessment))
+    data.add((CASE.mapping, E.novelMappingClaim, CASE.structuralAnalogy))
+    data.add((CASE.regulatoryReview, RDF.type, E.RegulatoryApplicabilityAssessment))
     data.add((CASE.regulatoryReview, E.regulatoryRuleApplicabilityAssessmentLegalText, CASE.text))
     expanded = closure(ontology, data)
 
     assert set(expanded.subjects(RDF.type, E.ContextTransferAssessment)) == {CASE.review, CASE.marketStudy}
-    assert (CASE.review, RDF.type, E.IndustrialTransferAssessment) not in expanded
+    assert (CASE.review, RDF.type, E.IndustrialConductAccount) not in expanded
     assert (CASE.review, E.transferSourceContext, CASE.restorationSite) not in expanded
     assert (CASE.mapping, RDF.type, E.NovelCaseMapping) in expanded
     assert (CASE.mapping, E.novelMappingClaim, CASE.structuralAnalogy) in expanded

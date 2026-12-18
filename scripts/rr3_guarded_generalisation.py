@@ -34,7 +34,7 @@ FIELDS = {
     'source_context': E.scopedGeneralisationAssessmentSourceContext,
     'target_context': E.scopedGeneralisationAssessmentTargetContext,
     'review_context': E.scopedGeneralisationAssessmentReviewContext,
-    'review_source': E.scopedGeneralisationAssessmentReviewSource,
+    'review_source': E.representationSource,
     'candidate_conclusion': E.scopedGeneralisationAssessmentCandidateConclusion,
 }
 

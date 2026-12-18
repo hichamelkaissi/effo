@@ -150,7 +150,7 @@ WHERE {
   ?claimRelation e:claimRelationAllocation ?allocation ;
        e:claimRelationFirst ?liabilityClaim .
   ?game e:gameSpecificationClaim ?claim .
-  ?statement e:accountingFinancialStatementSource ?source ; e:accountingFinancialStatementPeriod ?period ; e:accountingFinancialStatementLine ?line .
+  ?statement e:representationSource ?source ; e:accountingFinancialStatementPeriod ?period ; e:accountingFinancialStatementLine ?line .
   ?line e:accountingStatementLineMeasurement/e:measurementSubject ?issuer .
   ?review app:targetProposition ?conclusion ;
        app:independentDisposition "supported"^^xsd:string .
@@ -172,7 +172,7 @@ def test_corporate_case_composes_nine_concept_families(company):
     (C.fundingPlan, C.otherPlan, E.scenarioFinancing),
     (C.issuer, C.bank, E.financialNetworkLiabilityEntryDebtor),
     (C.conditionalDecision, C.otherDecision, E.governanceDecision),
-    (C.targetSource, C.unrelatedSource, E.accountingFinancialStatementSource),
+    (C.targetSource, C.unrelatedSource, E.representationSource),
 ])
 def test_cross_domain_join_rejects_wrong_relationships(company, old, new, predicate):
     g = Graph()
@@ -417,7 +417,7 @@ def test_real_pyshacl_agrees_on_review_status_when_available(company, novel):
 ])
 def test_accounting_join_selects_measurement_subject_and_period(company, subject, period, expected):
     g = Graph() + company
-    g.add((C.otherStatement, E.accountingFinancialStatementSource, C.targetSource))
+    g.add((C.otherStatement, E.representationSource, C.targetSource))
     g.add((C.otherStatement, E.accountingFinancialStatementPeriod, period))
     g.add((C.otherStatement, E.accountingFinancialStatementLine, C.otherLine))
     g.add((C.otherLine, E.accountingStatementLineMeasurement, C.otherMeasurement))

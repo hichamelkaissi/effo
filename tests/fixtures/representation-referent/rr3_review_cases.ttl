@@ -6,7 +6,7 @@
 r:financeToBiology a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:bioInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:financeContext ; e:scopedGeneralisationAssessmentTargetContext x:bioContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextBio ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextBio ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:targetClaimBio ; e:scopedGeneralisationAssessmentProposedPremise r:conditionA ;
  e:scopedGeneralisationAssessmentReviewWarrant r:warrantBio ; e:scopedGeneralisationAssessmentReviewModel r:generalModelA .
 
@@ -18,32 +18,32 @@ r:warrantBio a e:GuardianInferenceWarrant ;
 r:financeToHealthcare a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:careInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:financeContext ; e:scopedGeneralisationAssessmentTargetContext x:careContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextCare ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextCare ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:targetClaimCare .
 
 r:competingModels a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:firstInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:financeContext ; e:scopedGeneralisationAssessmentTargetContext x:disputedContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextDisputed ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextDisputed ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:disputedTargetClaim ;
  e:scopedGeneralisationAssessmentAlternativeExplanation r:otherMechanism .
 
 r:sourceContextMismatch a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:careInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:careContext ; e:scopedGeneralisationAssessmentTargetContext x:careContext ;
- e:scopedGeneralisationAssessmentReviewContext r:wrongContext ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:wrongContext ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:mismatchedClaim .
 
 r:incompleteInterpretation a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:missingSourceInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:financeContext ; e:scopedGeneralisationAssessmentTargetContext x:orphanContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextOrphan ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextOrphan ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:orphanCandidateClaim .
 
 r:challengedWarrant a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:loanInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:bioInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:financeContext ; e:scopedGeneralisationAssessmentTargetContext x:bioContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextChallenged ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceA ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextChallenged ; e:representationSource r:reviewSourceA ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:challengedClaim ; e:scopedGeneralisationAssessmentReviewWarrant r:warrantChallenged .
 
 r:warrantChallenged a e:GuardianInferenceWarrant ;
@@ -56,9 +56,12 @@ r:challenge a e:GuardianInferenceChallenge ;
 r:careToFinance a e:ScopedGeneralisationAssessment ;
  e:scopedGeneralisationAssessmentSourceInterpretation x:careInterpretation ; e:scopedGeneralisationAssessmentTargetInterpretation x:loanInterpretation ;
  e:scopedGeneralisationAssessmentSourceContext x:careContext ; e:scopedGeneralisationAssessmentTargetContext x:financeContext ;
- e:scopedGeneralisationAssessmentReviewContext r:contextFinance ; e:scopedGeneralisationAssessmentReviewSource r:reviewSourceB ;
+ e:scopedGeneralisationAssessmentReviewContext r:contextFinance ; e:representationSource r:reviewSourceB ;
  e:scopedGeneralisationAssessmentCandidateConclusion r:targetClaimFinance ; e:scopedGeneralisationAssessmentReviewWarrant r:warrantFinance .
 r:warrantFinance a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:targetClaimFinance ; e:guardianWarrantContext r:contextFinance ;
  e:guardianWarrantPremise x:careClaim ;
  e:guardianWarrantEvidence r:evidenceD ; e:guardianWarrantDisposition "supported" .
+
+<urn:effo:rr3:example:reviewSourceA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr3:example:reviewSourceB> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .

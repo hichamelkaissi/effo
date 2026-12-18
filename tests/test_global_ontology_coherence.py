@@ -538,12 +538,12 @@ def _a35_import_closure(index, entry):
 
 
 @pytest.mark.parametrize("area,stem,predicate,domain", [
-    ("actuarial-finance-insurance", "actuarial-finance-insurance", "actuarialDefeaterReviewClaim", "ActuarialDefeaterReview"),
+    ("actuarial-finance-insurance", "actuarial-finance-insurance", "actuarialDefeaterReviewClaim", "DefeaterAssessment"),
     ("behavioural-economics", "behavioural-economics", "transferBridgePremise", "ContextTransferAssessment"),
     ("development-economics", "development-economics", "developmentConditionalReasoningAccountPremise", "DevelopmentConditionalReasoningAccount"),
     ("financial-mathematics", "financial-mathematics", "financialMathematicalInferenceWarrantReviewPremise", "FinancialMathematicalInferenceWarrantReview"),
     ("institutional-economics-economic-history", "institutional-economic-history", "transferBridgePremise", "ContextTransferAssessment"),
-    ("industrial-organisation", "industrial-organisation", "industrialTransferAssessmentCandidateClaim", "IndustrialTransferAssessment"),
+    ("industrial-organisation", "industrial-organisation", "industrialTransferAssessmentCandidateClaim", "ContextTransferAssessment"),
 ])
 def test_a35_specialised_claims_do_not_become_adopted_premises(
         a35_import_index, a3_named_schema, area, stem, predicate, domain):

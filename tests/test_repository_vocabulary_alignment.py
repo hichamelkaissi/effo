@@ -185,10 +185,10 @@ def test_a23_representation_extension_exact_reviewed_signatures():
     from scripts.audit_model_vocabulary import sub_class_of
     spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
     bridge = load(spec["bridge_file"])
-    target = load(spec["target_module"])
+    target = load(spec["target_module"]) + load("ontology/foundations/context.ttl")
     entries = spec["safe_alignments"]
     expected = {(E[x["source"]], RDFS.subPropertyOf, E[x["target"]]) for x in entries}
-    assert len(expected) == len(entries) == 7
+    assert len(expected) == len(entries) == 6
     assert set(bridge) == expected
     # Check direct signatures and source-specific hierarchy rather than infer
     # a match merely from labels or an unconstrained source.
@@ -219,7 +219,7 @@ def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
     graph = Graph()
     graph.add((d.transfer, E.transferBridgePremise, d.premise))
     graph.add((d.transfer, E.industrialTransferAssessmentCandidateClaim, d.conclusion))
-    graph.add((d.revision, E.industrialEpistemicRevisionSource, d.source))
+    graph.add((d.revision, E.representationSource, d.source))
     graph.add((d.mechanism, E.internationalMechanismDescriptionAssessmentSource, d.source))
     graph.add((d.other, E.representationProposition, d.otherClaim))
     graph.add((d.assessment, E.industrialHypothesisAssessmentClaim, d.unverified))
@@ -315,7 +315,7 @@ def test_a24_comparative_ablation_all_reviewed_predicates():
     for graph in (baseline, aligned):
         DeductiveClosure(RDFS_Semantics).expand(graph)
         assert original <= set(graph)
-    assert len(expected) == 7
+    assert len(expected) == 6
     assert not expected.intersection(baseline)
     assert expected <= set(aligned)
     generic = {E.representationProposition, E.representationSource}
@@ -334,7 +334,7 @@ def test_a24_comparative_ablation_all_reviewed_predicates():
     assert len(result) == 17
     assert set(aligned) == before_query
     assert set(data) == original
-    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 17 canonical role-tagged query rows (post-consolidation)")
+    print("A2 ablation: A=0 added generic edges; B=6; C=6 plus 17 canonical role-tagged query rows (post-consolidation)")
 
 
 def test_a24_alignment_does_not_change_paper_conditional_closure():

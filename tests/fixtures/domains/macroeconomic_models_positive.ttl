@@ -2,8 +2,8 @@
 @prefix t: <https://w3id.org/effo/fixture/macroeconomic-models/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-t:newKeynesian a e:NewKeynesianMacroeconomicFamily .
-t:rbc a e:RealBusinessCycleFamily .
+t:newKeynesian a e:MacroeconomicModelFamily .
+t:rbc a e:MacroeconomicModelFamily .
 t:romer a e:SourceVersion .
 t:gali a e:SourceVersion .
 t:carlin a e:SourceVersion .
@@ -25,8 +25,15 @@ t:evidence a e:MacroEvidenceChallenge ; e:macroEvidenceChallengeClaim t:claimNK 
 t:appraisal a e:MacroSourceAppraisal ; e:macroSourceAppraisalSource t:gali ; e:macroSourceAppraisalMethod t:method ; e:macroSourceAppraisalNotes "Model presentation is not proof of empirical truth; assumptions and identification remain conditional."^^xsd:string .
 t:synthesis a e:MacroClaimSynthesis ; e:macroClaimSynthesisClaim t:claimNK ; e:macroClaimSynthesisEvidence t:evidence ; e:macroClaimSynthesisContext t:contextNK ; e:macroClaimSynthesisStatus "contested"^^xsd:string ; e:macroClaimSynthesisLimitations "One synthetic challenge is not a statistically identified refutation."^^xsd:string .
 t:decision a e:MacroEpistemicDecision ; e:macroEpistemicDecisionClaim t:claimNK ; e:macroEpistemicDecisionSynthesis t:synthesis ; e:macroEpistemicDecisionContext t:contextNK ; e:macroEpistemicDecisionStatus "contested"^^xsd:string ; e:macroEpistemicDecisionRationale "Unverified mathematical claim and contesting synthetic evidence; further investigation required."^^xsd:string .
-t:uk a e:UKBlueBook2026Framework ; e:nationalAccountingFrameworkEdition "UK Blue Book 2026, ESA 2010"^^xsd:string ; e:nationalAccountingFrameworkJurisdiction "United Kingdom"^^xsd:string .
+t:uk a e:NationalAccountingFramework ; e:nationalAccountingFrameworkEdition "UK Blue Book 2026, ESA 2010"^^xsd:string ; e:nationalAccountingFrameworkJurisdiction "United Kingdom"^^xsd:string .
 t:period a e:StatisticalReferencePeriod .
 t:territory a e:StatisticalTerritory .
 t:gdp a e:GrossDomesticProduct ; e:macroeconomicAggregateFramework t:uk ; e:macroeconomicAggregatePeriod t:period ; e:macroeconomicAggregateTerritory t:territory .
 t:bridge a e:MacroAccountingBridge ; e:macroAccountingBridgeModel t:nk ; e:macroAccountingBridgeAggregate t:gdp ; e:macroAccountingBridgeFramework t:uk ; e:macroAccountingBridgeQualification "The model output variable is not identical to the compiled real UK GDP series."^^xsd:string .
+
+<https://w3id.org/effo/fixture/macroeconomic-models/newKeynesian> <http://purl.org/dc/terms/subject> <https://w3id.org/effo/NewKeynesianMacroeconomicModelFamily> .
+<https://w3id.org/effo/fixture/macroeconomic-models/newKeynesian> <http://www.w3.org/2000/01/rdf-schema#label> "New Keynesian macroeconomic models"@en .
+<https://w3id.org/effo/fixture/macroeconomic-models/rbc> <http://purl.org/dc/terms/subject> <https://w3id.org/effo/RealBusinessCycleModelFamily> .
+<https://w3id.org/effo/fixture/macroeconomic-models/rbc> <http://www.w3.org/2000/01/rdf-schema#label> "real business cycle models"@en .
+<https://w3id.org/effo/fixture/macroeconomic-models/uk> <http://purl.org/dc/terms/subject> <https://w3id.org/effo/UKBlueBook2026Edition> .
+<https://w3id.org/effo/fixture/macroeconomic-models/uk> <http://www.w3.org/2000/01/rdf-schema#label> "UK Blue Book 2026"@en .

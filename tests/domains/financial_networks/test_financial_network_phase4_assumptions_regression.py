@@ -26,7 +26,9 @@ def shapes():
 def test_en_shapes_use_permitted_sparql_and_preserve_exact_assumption_scope():
     s=shapes()
     queries=[str(q) for q in s.objects(None,SH.select)]
-    assert len(queries)==12
+    constraints = {query for node in s.objects(None, SH.sparql)
+                   for query in s.objects(node, SH.select)}
+    assert len(constraints) == 12
     assert all('VALUES ' not in q.upper() for q in queries)
     relevant=[q for q in queries if 'COUNT(DISTINCT ?kind)' in q]
     assert len(relevant)==1

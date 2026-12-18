@@ -46,7 +46,7 @@ q:possibleRefinancingPressure a e:Proposition ; e:hasApplicability f:publishedSc
 q:issuerStatement a e:AccountingFinancialStatement ;
     e:accountingFinancialStatementFramework q:issuerAccountingFramework ;
     e:accountingFinancialStatementPeriod f:primaryPeriod ;
-    e:accountingFinancialStatementSource f:issuerReport ;
+    e:representationSource f:issuerReport ;
     e:accountingFinancialStatementLine q:bondLiabilityLine .
 q:issuerAccountingFramework a e:AccountingFramework .
 q:bondLiabilityLine a e:AccountingStatementLine ;
@@ -86,7 +86,7 @@ q:issuerDebtEntry a e:FinancialNetworkLiabilityEntry ;
     e:financialNetworkLiabilityEntrySource f:issuerReport .
 
 # Domain/range classification probes with NO explicitly asserted rdf:type.
-q:inferredAccountingRecord e:accountingFinancialStatementSource f:issuerReport .
+q:inferredAccountingRecord e:representationSource f:issuerReport .
 q:inferredAllocation e:allocationContext f:primaryContext .
 q:inferredNetwork e:financialNetworkSnapshotEntry q:issuerDebtEntry .
 q:inferredLiquidity e:liquidityScenarioComposition q:fundingComposition .
@@ -97,3 +97,6 @@ q:alternativeCase a e:InformationContent ;
     q:instrument f:bond ; q:trading t:unmatchedOrder ;
     q:pricing p:theoreticalModelMechanism ; q:clearing s:proposedClearing ;
     q:secondaryContext f:secondaryContext ; q:secondarySource f:pricingStudy .
+
+<urn:effo:fim1:finance:issuerReport> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:fim6:finance:inferredAccountingRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/AccountingFinancialStatement> .

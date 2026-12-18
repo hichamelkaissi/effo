@@ -157,7 +157,7 @@ SELECT DISTINCT ?case ?bond ?issue ?trading ?pricing ?clearing ?statement
   ?issuerPosition e:positionObligation ?obligation ; e:positionInstrument ?bond .
   ?measurement a e:StockMeasurement ; e:measurementSubject ?issuerPosition ;
                e:measurementContext ?primaryContext .
-  ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?primarySource ;
+  ?statement a e:AccountingFinancialStatement ; e:representationSource ?primarySource ;
              e:accountingFinancialStatementLine ?line .
   ?line e:accountingStatementLineMeasurement ?measurement .
   ?allocation a e:ResourceAllocationSpecification ;

@@ -98,7 +98,7 @@ e:RCKRamseyBalancedGrowthCandidateShape a sh:NodeShape ; sh:targetClass e:Ramsey
 
  sh:property [ sh:path e:ramseyCandidateModel ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
 
- sh:property [ sh:path e:ramseyCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:solowCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 
 
@@ -128,11 +128,11 @@ e:RCKRamseyComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:RamseyC
 
  sh:property [ sh:path e:macroTheoreticalClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
 
- sh:property [ sh:path e:ramseyClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:solowClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 
 
-e:RCKRamseyEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ;
+e:RCKRamseyEmpiricalTransferAssessmentShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ;
 
  sh:property [ sh:path e:empiricalTransferPremise ; sh:minCount 1 ; sh:class e:RamseyComparativeStaticClaim ] ;
 
@@ -156,9 +156,9 @@ e:RCKRamseySolowComparisonShape a sh:NodeShape ; sh:targetClass e:RamseySolowCom
 
 e:RCKRamseyOptimalityAssessmentEnum a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:property [ sh:path e:ramseyOptimalityStatus ; sh:in ( "unresolved"^^xsd:string "necessary-conditions-checked"^^xsd:string "fully-reviewed"^^xsd:string ) ] .
 
-e:RCKRamseyEmpiricalTransferAssessmentEnum a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:property [ sh:path e:empiricalTransferStatus ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] .
+e:RCKRamseyEmpiricalTransferAssessmentEnum a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ; sh:property [ sh:path e:empiricalTransferStatus ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] .
 
-e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ; sh:property [ sh:path e:ramseyCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
+e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ; sh:property [ sh:path e:solowCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
 
 e:RCKModelLinks a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ; sh:sparql [ sh:message "A model component must point back to its own Ramsey specification." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:ramseyHousehold ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfHousehold $this } } UNION { $this e:ramseyFirm ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFirm $this } } UNION { $this e:ramseyEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler $this } } UNION { $this e:ramseyBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary $this } } UNION { $this e:ramseyEquation ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEquation $this } } UNION { $this e:ramseyFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility $this } } }""" ] .
 
@@ -168,15 +168,15 @@ e:RCKOptimalityScope a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessmen
 
 e:RCKNoAutomaticOptimality a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "A fully reviewed optimum needs an independently recorded derivation assessment; Euler conditions alone are insufficient." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:ramseyOptimalityStatus "fully-reviewed"^^xsd:string . FILTER NOT EXISTS { $this e:ramseyOptimalityDerivation ?review } }""" ] .
 
-e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "Supported empirical transfer requires evidence and an explicit guardian warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:empiricalTransferStatus "supported"^^xsd:string . FILTER (NOT EXISTS { $this e:hasEvidence ?ev } || NOT EXISTS { $this e:empiricalTransferWarrant ?w }) }""" ] .
+e:RCKNoAutomaticEmpiricism a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ; sh:sparql [ sh:message "Supported empirical transfer requires evidence and an explicit guardian warrant." ; sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:empiricalTransferStatus "supported"^^xsd:string . FILTER (NOT EXISTS { $this e:hasEvidence ?ev } || NOT EXISTS { $this e:empiricalTransferWarrant ?w }) }""" ] .
 
-e:RCKWarrantLinks a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [ sh:message "A transfer warrant must explicitly cite the precise Ramsey theoretical claim as a premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferPremise ?claim ; e:empiricalTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
+e:RCKWarrantLinks a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ; sh:sparql [ sh:message "A transfer warrant must explicitly cite the precise Ramsey theoretical claim as a premise." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:empiricalTransferPremise ?claim ; e:empiricalTransferWarrant ?w . FILTER NOT EXISTS { ?w e:guardianWarrantPremise ?claim } }""" ] .
 
 
 e:RCKDerivationChecksModel a sh:NodeShape ; sh:targetClass e:RamseyOptimalityAssessment ; sh:sparql [ sh:message "An optimality derivation must refer to a theoretical claim scoped to the same Ramsey model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:ramseyOptimalityModel ?m ; e:ramseyOptimalityDerivation ?d . FILTER NOT EXISTS { ?d e:macroModelDerivationAssessmentClaim ?c . ?c e:macroTheoreticalClaimModel ?m } }""" ] .
 
 # Recorded warrant existence alone does not justify empirical adoption.
-e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:targetClass e:RamseyEmpiricalTransferAssessment ; sh:sparql [
+e:RCKCurrentSupportWarrant a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ; sh:sparql [
  sh:message "A supported Ramsey empirical transfer needs a currently supporting, same-context warrant for the theory premise and inspectable evidence." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX adopt: <urn:effo:empirical-adoption:>
@@ -204,3 +204,6 @@ SELECT DISTINCT $this WHERE {
     }
   }
 }""" ] .
+
+<urn:effo:shacl:focus:RCKWarrantLinks> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/RCKWarrantLinks>)) }""" .

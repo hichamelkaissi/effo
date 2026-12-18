@@ -8,7 +8,7 @@ RR1 established generic `representationAbout`, `representationDenotes`, source a
 
 RR2 introduces **one** new class, `ScopedReferentInterpretationRecord`, an `InformationContent` record *of an interpretation*. Its candidate referent may be any `Entity` including an `Occurrence`, `Process`, `RelationOccurrence`, `State`, an economic agent or an abstract model entity. The referent is not made `InformationContent` by the record. Conversely, the record itself is not a payment or a biological process. This is a justified use of `InformationContent`, not another real-world taxonomy.
 
-The eight RR2 object properties are: `scopedReferentInterpretationRecordRepresentation`, `scopedReferentInterpretationRecordCandidateReferent`, `scopedReferentInterpretationRecordContext`, `scopedReferentInterpretationRecordModel`, `scopedReferentInterpretationRecordSource`, `scopedReferentInterpretationRecordProposition`, `scopedReferentInterpretationRecordAssessment`, and `scopedReferentInterpretationRecordCompetingInterpretation`. The new module is optional and imports RR1; the optional RR2 profile imports RR1's existing cross-domain integration profile. No existing ontology file is overwritten.
+The eight RR2 object properties are: `scopedReferentInterpretationRecordRepresentation`, `scopedReferentInterpretationRecordCandidateReferent`, `scopedReferentInterpretationRecordContext`, `scopedReferentInterpretationRecordModel`, `representationSource`, `scopedReferentInterpretationRecordProposition`, `scopedReferentInterpretationRecordAssessment`, and `scopedReferentInterpretationRecordCompetingInterpretation`. The new module is optional and imports RR1; the optional RR2 profile imports RR1's existing cross-domain integration profile. No existing ontology file is overwritten.
 
 ## Formal commitments and deliberate non-commitments
 
@@ -16,7 +16,7 @@ The record itself is **about** the considered information and its candidate refe
 
 - `scopedReferentInterpretationRecordRepresentation ⊑ representationAbout`
 - `scopedReferentInterpretationRecordCandidateReferent ⊑ representationAbout`
-- `scopedReferentInterpretationRecordSource ⊑ representationSource`
+- `representationSource ⊑ representationSource`
 - `scopedReferentInterpretationRecordProposition ⊑ representationProposition`
 
 These entailments concern the **interpretation record** as subject. They DO NOT entail:

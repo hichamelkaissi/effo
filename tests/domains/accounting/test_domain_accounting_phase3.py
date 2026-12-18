@@ -86,9 +86,9 @@ def test_combined_positive_real_engine():
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
 @pytest.mark.parametrize('who,path',[
- ('transition','accountingRecognitionTransitionTransFramework'),('transition','accountingRecognitionTransitionTransPeriod'),('transition','accountingRecognitionTransitionTransSource'),
+ ('transition','accountingRecognitionTransitionTransFramework'),('transition','accountingRecognitionTransitionTransPeriod'),('transition','representationSource'),
  ('relationship','accountingStatementRelationRelStatement'),('relationship','accountingStatementRelationRelParentLine'),('relationship','accountingStatementRelationRelChildLine'),
- ('relationship','accountingStatementRelationRelSource')])
+ ('relationship','representationSource')])
 def test_missing_fields_rejected(who,path):
  g=fixture();g.remove((P[who],E[path],None));ok,report=real_conforms(g)
  assert not ok,(who,path,report)
