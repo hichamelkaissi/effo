@@ -142,8 +142,8 @@ def test_two_models_disagree_without_theorem_or_observation_inference():
     data = graph(POSITIVE)
     assert data.value(F.assumeRegular, E.assessedProposition) == data.value(F.rejectRegular, E.assessedProposition)
     assert data.value(F.assumeRegular, E.assumptionDisposition) != data.value(F.rejectRegular, E.assumptionDisposition)
-    assert data.value(F.standardApplication, E.consumerApplicationStatus) == Literal('assumptions-satisfied', datatype=XSD.string)
-    assert data.value(F.relaxedApplication, E.consumerApplicationStatus) == Literal('assumptions-violated', datatype=XSD.string)
+    assert data.value(F.standardApplication, E.premiseApplicabilityStatus) == Literal('assumptions-satisfied', datatype=XSD.string)
+    assert data.value(F.relaxedApplication, E.premiseApplicabilityStatus) == Literal('assumptions-violated', datatype=XSD.string)
     assert not list(data.subjects(RDF.type, E.ObservedChoiceRecord))
     assert conforms(data)
 
@@ -239,14 +239,14 @@ def test_violated_requires_explicit_rejection():
 
 
 def test_undetermined_status_is_allowed_without_ascribing_truth():
-    data = modified((F.relaxedApplication, E.consumerApplicationStatus, Literal('assumptions-violated',datatype=XSD.string)),
-                    add=[(F.relaxedApplication, E.consumerApplicationStatus, Literal('unresolved', datatype=XSD.string))])
+    data = modified((F.relaxedApplication, E.premiseApplicabilityStatus, Literal('assumptions-violated',datatype=XSD.string)),
+                    add=[(F.relaxedApplication, E.premiseApplicabilityStatus, Literal('unresolved', datatype=XSD.string))])
     assert conforms(data)
 
 
 def test_invented_applicability_status_rejected():
-    data = modified((F.standardApplication, E.consumerApplicationStatus, Literal('assumptions-satisfied',datatype=XSD.string)),
-                    add=[(F.standardApplication, E.consumerApplicationStatus, Literal('proven-true', datatype=XSD.string))])
+    data = modified((F.standardApplication, E.premiseApplicabilityStatus, Literal('assumptions-satisfied',datatype=XSD.string)),
+                    add=[(F.standardApplication, E.premiseApplicabilityStatus, Literal('proven-true', datatype=XSD.string))])
     assert not conforms(data)
 
 
@@ -299,7 +299,7 @@ def test_consumer_term_registry_matches_declared_vocabulary():
     g = graph(ONTOLOGY)
     terms = set().union(*(set(g.subjects(RDF.type,k)) for k in
                         [OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty]))
-    assert registry['term_count'] == len(registry['terms']) == len(terms) == 39
+    assert registry['term_count'] == len(registry['terms']) == len(terms) == 38
     assert {URIRef(row['iri']) for row in registry['terms']} == terms
     for row in registry['terms']:
         term=URIRef(row['iri'])

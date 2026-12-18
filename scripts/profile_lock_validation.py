@@ -121,7 +121,7 @@ def check_macroeconomic_extension(
         domain_name=current_name,
         print_name=current_name,
     )
-    term_count = json.loads((root / registry_path).read_text(encoding="utf-8"))["term_count"]
+    term_count = json.loads(historical_bytes(root, registry_path))["term_count"]
     if current["term_count"] != term_count:
         raise ValueError(f"Profile and registry term-count mismatch: {current_name}")
     return modules, term_count

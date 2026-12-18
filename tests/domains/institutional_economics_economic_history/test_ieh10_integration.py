@@ -74,7 +74,7 @@ def test_domain_signature_is_additive_with_no_punning_or_collision(domain_graphs
                 declarations[term].append((iri,kind))
     assert all(len(owners)==1 for owners in declarations.values()), {str(k):v for k,v in declarations.items() if len(v)!=1}
     assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==72
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==426
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==423
     assert not any(v[0][1]==OWL.DatatypeProperty for v in declarations.values())
 
 
@@ -107,7 +107,7 @@ def test_local_references_to_domain_classes_are_declared(graph,domain_graphs):
 
 
 @pytest.mark.parametrize('domain,range_,predicate', (
-    ('InstitutionalRuleInterpretationAccount','InstitutionalConfigurationAccount','institutionalRuleInterpretationAccountAccountConfiguration'),
+    ('InstitutionalRuleInterpretationAccount','InstitutionalConfigurationAccount','institutionalRuleInterpretationAccountConfiguration'),
     ('InstitutionalTransactionAccount','EconomicAgreement','institutionalTransactionAccountAgreement'),
     ('InstitutionalTransitionAssessment','InstitutionalConfigurationAccount','institutionalTransitionAssessmentBefore'),
     ('InstitutionalPowerMechanismComparison','InstitutionalPowerConfigurationAccount','institutionalPowerMechanismComparisonPower'),
@@ -154,9 +154,10 @@ def test_unseen_scenarios_allow_rival_claims_without_auto_truth(graph,scenario):
       (ex.review,E.historicalCausalIdentificationAssessmentClaim,ex.causalHypothesis),
       (ex.review,E.historicalCausalIdentificationAssessmentThreat,ex.selectionThreat),
       (ex.newMechanism,E.institutionalNovelMechanismAccountTheory,ex.newTheory),
-      (ex.transfer,E.institutionalCrossContextTransferAssessmentOrigin,ex.pastContext),
-      (ex.transfer,E.institutionalCrossContextTransferAssessmentTarget,ex.futureContext),
-      (ex.transfer,E.institutionalCrossContextTransferAssessmentPremise,ex.assumption),
+      (ex.transfer,E.institutionalCrossContextTransferAssessmentMechanism,ex.newMechanism),
+      (ex.transfer,E.transferSourceContext,ex.pastContext),
+      (ex.transfer,E.transferTargetContext,ex.futureContext),
+      (ex.transfer,E.transferBridgePremise,ex.assumption),
       (ex.compare,E.institutionalGeneralisationComparisonAlternative,ex.rivalOne),
       (ex.compare,E.institutionalGeneralisationComparisonAlternative,ex.rivalTwo),
       (ex.align,E.institutionalKnowledgeGraphAlignmentAssessmentCandidate,ex.possibleReferent),

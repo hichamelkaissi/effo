@@ -4,8 +4,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging/0.1.0-alpha.2> ;
- owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-enterprise-risk-capital> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging/0.1.0-alpha.3> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-enterprise-risk-capital>,
+  <https://w3id.org/effo/ontology/epistemic-evaluation> ;
  rdfs:label "EFFO actuarial finance, valuation and hedging (AFI9)"@en ;
  rdfs:comment "Conditional and epistemically qualified modelling of contingent insurance payoffs, valuation bases, discounting, options, guarantees, scenario generation, asset-liability matching and risk hedging. No universal pricing measure, no automatic hedge success, no unscoped compliance."@en ;
  rdfs:seeAlso <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/>, <https://www.eiopa.europa.eu/rulebook/solvency-ii-single-rulebook/article-2167_en>, <https://www.eiopa.europa.eu/publications/revised-guidelines-valuation-technical-provisions_en> .
@@ -40,7 +41,7 @@ e:ActuarialMismatchAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment
 
 e:ActuarialHedgeStrategyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ActuarialHedgeStrategyAccount"@en ; rdfs:comment "Candidate dynamic, static, rule-based or novel risk management strategy, distinct from executed transactions."@en .
 
-e:ActuarialReplicationAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "ActuarialReplicationAssessment"@en ; rdfs:comment "Claim and test of payoff replication for a stated state set, context and model, not presumed exact across all worlds."@en .
+e:ActuarialReplicationAssessment a owl:Class ; rdfs:subClassOf e:PayoffReplicationAssessment ; rdfs:label "ActuarialReplicationAssessment"@en ; rdfs:comment "Claim and test of payoff replication for a stated state set, context and model, not presumed exact across all worlds."@en .
 
 e:ActuarialHedgeEffectivenessAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "ActuarialHedgeEffectivenessAssessment"@en ; rdfs:comment "Contextual evaluation of hedge performance, cost, residual risk and alternative benchmarks."@en .
 
@@ -240,15 +241,15 @@ e:actuarialValuationRegulatoryAssessmentValuationClaim a owl:ObjectProperty ; rd
 
 e:actuarialValuationRegulatoryAssessmentValuationSource a owl:ObjectProperty ; rdfs:domain e:ActuarialValuationRegulatoryAssessment ; rdfs:range e:SourceVersion ; rdfs:label "actuarialValuationRegulatoryAssessmentValuationSource"@en ; rdfs:comment "Regulatory source version; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
-e:actuarialFinanceModelChallengeChallengeTarget a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Entity ; rdfs:label "actuarialFinanceModelChallengeChallengeTarget"@en ; rdfs:comment "Valuation, hedge, model or appraisal under challenge; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
+e:actuarialFinanceModelChallengeTarget a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Entity ; rdfs:label "actuarialFinanceModelChallengeTarget"@en ; rdfs:comment "Valuation, hedge, model or appraisal under challenge; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
-e:actuarialFinanceModelChallengeChallengeProposition a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Proposition ; rdfs:label "actuarialFinanceModelChallengeChallengeProposition"@en ; rdfs:comment "Counterexample or rival explanation; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
+e:actuarialFinanceModelChallengeProposition a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Proposition ; rdfs:label "actuarialFinanceModelChallengeProposition"@en ; rdfs:comment "Counterexample or rival explanation; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
-e:actuarialFinanceModelChallengeChallengeEvidence a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:EvidenceItem ; rdfs:label "actuarialFinanceModelChallengeChallengeEvidence"@en ; rdfs:comment "Relevant evidence; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
+e:actuarialFinanceModelChallengeEvidence a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:EvidenceItem ; rdfs:label "actuarialFinanceModelChallengeEvidence"@en ; rdfs:comment "Relevant evidence; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
-e:actuarialFinanceModelChallengeChallengeContext a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Context ; rdfs:label "actuarialFinanceModelChallengeChallengeContext"@en ; rdfs:comment "Applicability scope; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
+e:actuarialFinanceModelChallengeContext a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:Context ; rdfs:label "actuarialFinanceModelChallengeContext"@en ; rdfs:comment "Applicability scope; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
-e:actuarialFinanceModelChallengeChallengeSource a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:SourceVersion ; rdfs:label "actuarialFinanceModelChallengeChallengeSource"@en ; rdfs:comment "Version of opposing source; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
+e:actuarialFinanceModelChallengeSource a owl:ObjectProperty ; rdfs:domain e:ActuarialFinanceModelChallenge ; rdfs:range e:SourceVersion ; rdfs:label "actuarialFinanceModelChallengeSource"@en ; rdfs:comment "Version of opposing source; the link does not establish legal existence, truth, actual performance or regulatory approval."@en .
 
 # Strict boundaries only for genuine representation-versus-event confusions.
 e:ActuarialEconomicScenarioAccount owl:disjointWith e:FinancialLossEvent, e:PaymentActivity .

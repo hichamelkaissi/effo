@@ -378,8 +378,8 @@ def qualified_view(report: dict) -> Dataset:
                     graph.add((warrant_node, E.guardianWarrantPremise, URIRef(premise)))
                 for evidence in parent['warrant_evidence']:
                     graph.add((warrant_node, E.guardianWarrantEvidence, URIRef(evidence)))
-                for key, predicate in [('source_g5_rule_application', E.scopedGeneralisationAssessmentSourceG5Application),
-                                        ('target_g5_rule_application', E.scopedGeneralisationAssessmentTargetG5Application)]:
+                for key, predicate in [('source_g5_rule_application', E.scopedGeneralisationAssessmentSourceStructuralApplication),
+                                        ('target_g5_rule_application', E.scopedGeneralisationAssessmentTargetStructuralApplication)]:
                     if parent[key] and parent['rr3_review']:
                         graph.add((URIRef(parent['rr3_review']), predicate, URIRef(parent[key])))
             for name, pred in [('premises', E.conditionalCompositionStepPremise),

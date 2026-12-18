@@ -58,8 +58,8 @@ def local_validate(g):
   if any((a,E.macroStructuralAssumptionModel,m) not in g for a in g.objects(x,E.macroTheoreticalClaimPremise)):return False
  for transfer in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'ramsey'):return False
-  for warrant in g.objects(transfer,E.ramseyTransferWarrant):
-   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.ramseyTransferClaim)) not in g:return False
+  for warrant in g.objects(transfer,E.empiricalTransferWarrant):
+   if (warrant,E.guardianWarrantPremise,g.value(transfer,E.empiricalTransferPremise)) not in g:return False
  return True
 def conforms(g):
  try:from pyshacl import validate
@@ -69,9 +69,9 @@ def conforms(g):
 def test_lock():assert check()==(36,57)
 def test_positive():assert conforms(fixture())
 def test_not_empirically_established():
- g=fixture();assert str(g.value(S.transfer,E.ramseyTransferStatus))=='unresolved'
+ g=fixture();assert str(g.value(S.transfer,E.empiricalTransferStatus))=='unresolved'
  assert str(g.value(S.optimality,E.ramseyOptimalityStatus))=='unresolved'
- assert (S.transfer,E.ramseyTransferEvidence,None) not in g
+ assert (S.transfer,E.hasEvidence,None) not in g
  assert (S.model,RDF.type,E.MacroeconomicAggregate) not in g
 def test_necessary_not_sufficient():
  o=load(ONTO)
@@ -83,7 +83,7 @@ def test_necessary_not_sufficient():
  ('household','ramseyHouseholdObjective'),('household','ramseyPreference'),('preferences','ramseyPreferenceText'),
  ('euler','ramseyEulerText'),('resource','ramseyEquationText'),('tvc','ramseyBoundaryText'),
  ('optimality','ramseyOptimalityEuler'),('optimality','ramseyOptimalityBoundary'),('optimality','ramseyOptimalityFeasibility'),
- ('claim','macroTheoreticalClaimPremise'),('claim','macroTheoreticalClaimSource'),('transfer','ramseyTransferContext')
+ ('claim','macroTheoreticalClaimPremise'),('claim','macroTheoreticalClaimSource'),('transfer','epistemicContext')
 ])
 def test_missing_required(node,predicate):
  g=fixture();g.remove((S[node],E[predicate],None));assert not conforms(g)
@@ -98,13 +98,13 @@ def test_adversarial(change):
  if change=='unsupported_optimum':g.set((S.optimality,E.ramseyOptimalityStatus,Literal('fully-reviewed',datatype=XSD.string)))
  if change=='unverified_derivation':
   g.add((S.optimality,E.ramseyOptimalityDerivation,S.fakeReview));g.add((S.fakeReview,RDF.type,E.MacroModelDerivationAssessment))
- if change=='unsupported_empirical_transfer':g.set((S.transfer,E.ramseyTransferStatus,Literal('supported',datatype=XSD.string)))
+ if change=='unsupported_empirical_transfer':g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)))
  if change=='wrong_warrant_premise':g.set((S.warrant,E.guardianWarrantPremise,S.otherClaim))
  if change=='invalid_optimality_status':g.set((S.optimality,E.ramseyOptimalityStatus,Literal('objective-truth',datatype=XSD.string)))
- if change=='invalid_transfer_status':g.set((S.transfer,E.ramseyTransferStatus,Literal('universally-proven',datatype=XSD.string)))
+ if change=='invalid_transfer_status':g.set((S.transfer,E.empiricalTransferStatus,Literal('universally-proven',datatype=XSD.string)))
  assert not conforms(g),change
 @pytest.mark.skipif(__import__('importlib').util.find_spec('pyshacl') is None,reason='pySHACL unavailable locally')
 def test_real_pyshacl():
  assert conforms(fixture())
  g=fixture();g.set((S.euler,E.ramseyModelOfEuler,S.otherModel));assert not conforms(g)
- g=fixture();g.set((S.transfer,E.ramseyTransferStatus,Literal('supported',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)));assert not conforms(g)

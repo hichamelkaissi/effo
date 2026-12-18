@@ -3,6 +3,7 @@ from pathlib import Path
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 from rdflib.compare import isomorphic
 from scripts.ief1_competency import closure
+from scripts.ontology_consolidation_v1 import canonical_iri
 
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
@@ -32,7 +33,7 @@ def test_regulatory_consolidation_preserves_non_annotation_axioms():
     expected, actual = Graph(), Graph()
     for t in old:
         if t[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
-            expected.add(tuple(rename.get(n, n) for n in t))
+            expected.add(tuple(canonical_iri(ROOT, rename.get(n, n)) if isinstance(n, URIRef) else n for n in t))
     for t in new:
         if t[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
             actual.add(t)

@@ -54,9 +54,9 @@ def read_model(graph, model):
     """
     if (model, RDF.type, E.FinancialNetworkStrategicRepaymentModel) not in graph:
         raise StrategicInputError('Unmarked strategic model')
-    snapshot = one(graph, model, E.financialNetworkStrategicRepaymentModelSRModelSnapshot)
-    window = one(graph, model, E.financialNetworkStrategicRepaymentModelSRModelWindow)
-    unit = literal_text(graph, model, E.financialNetworkStrategicRepaymentModelSRModelUnit)
+    snapshot = one(graph, model, E.financialNetworkStrategicRepaymentModelSnapshot)
+    window = one(graph, model, E.financialNetworkStrategicRepaymentModelWindow)
+    unit = literal_text(graph, model, E.financialNetworkStrategicRepaymentModelUnit)
     if unit != str(one(graph, snapshot, E.financialNetworkSnapshotUnit)):
         raise StrategicInputError('Snapshot denomination differs from model')
     members = set(graph.objects(snapshot, E.financialNetworkSnapshotMember))
@@ -82,7 +82,7 @@ def read_model(graph, model):
         outgoing[debtor] += amount
         incoming_claim[creditor] += amount
     active = {i for i in members if outgoing[i] > ZERO}
-    records = list(graph.objects(model, E.financialNetworkStrategicRepaymentModelSRModelParameters))
+    records = list(graph.objects(model, E.financialNetworkStrategicRepaymentModelParameters))
     if len(records) != len(active):
         raise StrategicInputError('Each active debtor needs exactly one parameter record')
     params = {}
@@ -91,26 +91,26 @@ def read_model(graph, model):
         'proportional-liabilities', 'interim-reserve-before-final-settlement',
         'separately-pledged-late-interest', 'nonrecycling-terminal-principal',
     }
-    supplied_kinds = {literal_text(graph, a, E.financialNetworkStrategicAssumptionSRAssumptionKind)
-                     for a in graph.objects(model, E.financialNetworkStrategicRepaymentModelSRModelAssumption)}
+    supplied_kinds = {literal_text(graph, a, E.financialNetworkStrategicAssumptionKind)
+                     for a in graph.objects(model, E.financialNetworkStrategicRepaymentModelAssumption)}
     if supplied_kinds != required_kinds:
         raise StrategicInputError('The exact conditional model assumptions must be explicit')
     for record in records:
-        agent = one(graph, record, E.financialNetworkStrategicBankParametersSRParamAgent)
+        agent = one(graph, record, E.financialNetworkStrategicBankParametersAgent)
         if agent not in active or agent in params:
             raise StrategicInputError('Duplicate/foreign bank parameter record')
         values = {
-            'e': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamOutsideCash),
-            'bar': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamOutgoingTotal),
-            'zbar': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamIncomingClaims),
-            'omega': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamOmega),
-            'psi': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamPsi),
-            'chi': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamChi),
-            'delta': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamDelta),
-            'c': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamCriticalQuantile),
-            'h': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamBaselineReserve),
-            'nu': dec(graph,record,E.financialNetworkStrategicBankParametersSRParamConfidenceResponse),
-            'law': literal_text(graph,record,E.financialNetworkStrategicBankParametersSRParamShockLaw),
+            'e': dec(graph,record,E.financialNetworkStrategicBankParametersOutsideCash),
+            'bar': dec(graph,record,E.financialNetworkStrategicBankParametersOutgoingTotal),
+            'zbar': dec(graph,record,E.financialNetworkStrategicBankParametersIncomingClaims),
+            'omega': dec(graph,record,E.financialNetworkStrategicBankParametersOmega),
+            'psi': dec(graph,record,E.financialNetworkStrategicBankParametersPsi),
+            'chi': dec(graph,record,E.financialNetworkStrategicBankParametersChi),
+            'delta': dec(graph,record,E.financialNetworkStrategicBankParametersDelta),
+            'c': dec(graph,record,E.financialNetworkStrategicBankParametersCriticalQuantile),
+            'h': dec(graph,record,E.financialNetworkStrategicBankParametersBaselineReserve),
+            'nu': dec(graph,record,E.financialNetworkStrategicBankParametersConfidenceResponse),
+            'law': literal_text(graph,record,E.financialNetworkStrategicBankParametersShockLaw),
             'resource':record,
         }
         if (values['bar'] != outgoing[agent] or values['zbar'] != incoming_claim[agent]):
@@ -171,28 +171,28 @@ class StrategicAudit:
 
 
 def audit_candidate(graph, candidate):
-    model = one(graph, candidate, E.financialNetworkStrategicCandidateSRCandidateModel)
+    model = one(graph, candidate, E.financialNetworkStrategicCandidateModel)
     data = read_model(graph,model)
-    positions = list(graph.objects(candidate,E.financialNetworkStrategicCandidateSRCandidateDecision))
+    positions = list(graph.objects(candidate,E.financialNetworkStrategicCandidateDecision))
     if len(positions) != len(data['active']):
         raise StrategicInputError('Candidate does not cover all active debtors')
     decisions={}
     for pos in positions:
-        if one(graph,pos,E.financialNetworkStrategicNodeDecisionSRDecisionCandidate)!=candidate:
+        if one(graph,pos,E.financialNetworkStrategicNodeDecisionCandidate)!=candidate:
             raise StrategicInputError('Incorrect position back-reference')
-        bank=one(graph,pos,E.financialNetworkStrategicNodeDecisionSRDecisionAgent)
+        bank=one(graph,pos,E.financialNetworkStrategicNodeDecisionAgent)
         if bank in decisions or bank not in data['active']:
             raise StrategicInputError('Duplicate/foreign active-bank position')
-        if one(graph,pos,E.financialNetworkStrategicNodeDecisionSRDecisionParameters)!=data['parameters'][bank]['resource']:
+        if one(graph,pos,E.financialNetworkStrategicNodeDecisionParameters)!=data['parameters'][bank]['resource']:
             raise StrategicInputError('Decision links another bank parameters')
         decisions[bank]=pos
-    fractions={bank:dec(graph,pos,E.financialNetworkStrategicNodeDecisionSRDecisionFraction) for bank,pos in decisions.items()}
+    fractions={bank:dec(graph,pos,E.financialNetworkStrategicNodeDecisionFraction) for bank,pos in decisions.items()}
     if any(not ZERO<=f<=ONE for f in fractions.values()):
         raise StrategicInputError('Strategic repayment fraction outside [0,1]')
     incoming=receipts_from_profile(data['liabilities'],data['members'],fractions)
     errors=[]
     payments={}
-    status=literal_text(graph,candidate,E.financialNetworkStrategicCandidateSRCandidateStatus)
+    status=literal_text(graph,candidate,E.financialNetworkStrategicCandidateStatus)
     if status not in ('hypothetical-feasible','assessed-model-best-response'):
         raise StrategicInputError('Unsupported certification-promoting candidate status')
     for bank,pos in decisions.items():
@@ -201,16 +201,16 @@ def audit_candidate(graph, candidate):
         available=max(ZERO,par['e']+z)
         feasible=min(par['bar'],available)
         target=par['h']+par['nu']*(par['zbar']-z)
-        paid=dec(graph,pos,E.financialNetworkStrategicNodeDecisionSRDecisionEarlyPayment)
+        paid=dec(graph,pos,E.financialNetworkStrategicNodeDecisionEarlyPayment)
         fraction=fractions[bank]
         payments[bank]=paid
         expected={
-            'financialNetworkStrategicNodeDecisionSRDecisionIncoming': z,
-            'financialNetworkStrategicNodeDecisionSRDecisionAvailable': available,
-            'financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum': feasible,
-            'financialNetworkStrategicNodeDecisionSRDecisionTargetReserve': target,
-            'financialNetworkStrategicNodeDecisionSRDecisionRetainedCash': available-paid,
-            'financialNetworkStrategicNodeDecisionSRDecisionWithholding': feasible-paid,
+            'financialNetworkStrategicNodeDecisionIncoming': z,
+            'financialNetworkStrategicNodeDecisionAvailable': available,
+            'financialNetworkStrategicNodeDecisionFeasibleMaximum': feasible,
+            'financialNetworkStrategicNodeDecisionTargetReserve': target,
+            'financialNetworkStrategicNodeDecisionRetainedCash': available-paid,
+            'financialNetworkStrategicNodeDecisionWithholding': feasible-paid,
         }
         for predicate,value in expected.items():
             if dec(graph,pos,E[predicate])!=value:
@@ -232,10 +232,10 @@ class FragilityAudit:
 
 
 def audit_fragility(graph, assessment):
-    model=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentSRFragilityModel)
-    zero=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentSRFragilityZeroCandidate)
-    full=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentSRFragilityFullCandidate)
-    if zero==full or one(graph,zero,E.financialNetworkStrategicCandidateSRCandidateModel)!=model or one(graph,full,E.financialNetworkStrategicCandidateSRCandidateModel)!=model:
+    model=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentFragilityModel)
+    zero=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentFragilityZeroCandidate)
+    full=one(graph,assessment,E.financialNetworkLatentFragilityAssessmentFragilityFullCandidate)
+    if zero==full or one(graph,zero,E.financialNetworkStrategicCandidateModel)!=model or one(graph,full,E.financialNetworkStrategicCandidateModel)!=model:
         raise StrategicInputError('Fragility comparison must have distinct candidates of one model')
     data=read_model(graph,model)
     zero_check=audit_candidate(graph,zero)
@@ -249,9 +249,9 @@ def audit_fragility(graph, assessment):
         errors.append('Zero candidate is not a checked zero best-response profile')
     if not full_check.valid or any(x!=ONE for x in full_check.fractions.values()):
         errors.append('Full candidate is not a checked full best-response profile')
-    if dec(graph,assessment,E.financialNetworkLatentFragilityAssessmentSRFragilityGammaZero)!=gamma:
+    if dec(graph,assessment,E.financialNetworkLatentFragilityAssessmentFragilityGammaZero)!=gamma:
         errors.append('Gamma zero differs from max_i g_i')
-    status=literal_text(graph,assessment,E.financialNetworkLatentFragilityAssessmentSRFragilityStatus)
+    status=literal_text(graph,assessment,E.financialNetworkLatentFragilityAssessmentFragilityStatus)
     if status=='conditional-coexistence-claimed' and not (full_conditions and zero_conditions):
         errors.append('Coexistence conditions of Proposition 11 do not hold')
     return FragilityAudit(not errors,tuple(errors),gamma,full_conditions,zero_conditions)

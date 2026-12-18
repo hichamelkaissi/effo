@@ -4,8 +4,9 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations/0.1.0-alpha.2> ;
-  owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations/0.1.0-alpha.3> ;
+  owl:imports <https://w3id.org/effo/ontology/core/decisions>,
+  <https://w3id.org/effo/ontology/epistemic-evaluation> ;
   rdfs:label "EFFO Financial Mathematics FM1: foundations and model interpretation"@en ;
   rdfs:comment "Optional foundational vocabulary for time-value conventions, mathematical structures, conditional model results, assumptions, competing explanations, evaluation and cross-domain transfer. Distinguishes source-attributed mathematical content from actual financial events. Neither risk-neutral valuation, diffusion, replicability, market completeness, no arbitrage, discount-curve existence, stochastic independence, model success nor legal compliance is presupposed."@en ;
   rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>,
@@ -68,7 +69,7 @@ e:FinancialMathematicalValidationAssessment a owl:Class ;
   rdfs:comment "Evidence-qualified appraisal of model soundness, implementation, outcomes, limitations or fit for a stated purpose. Not an assertion of correctness."@en .
 
 e:FinancialMathematicalGeneralisationAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:subClassOf e:ContextTransferAssessment ;
   rdfs:label "FinancialMathematicalGeneralisationAssessment"@en ;
   rdfs:comment "Scoped assessment of whether mathematical structure or insights might transfer to an unfamiliar model, instrument, market, historical period or discipline; never unconditional equivalence."@en .
 
@@ -292,11 +293,6 @@ e:financialMathematicalGeneralisationAssessmentEvidence a owl:ObjectProperty ;
   rdfs:label "financialMathematicalGeneralisationAssessmentEvidence"@en ;
   rdfs:comment "Evidence for or against the proposed transfer."@en .
 
-e:financialMathematicalGeneralisationAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalGeneralisationAssessment ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalGeneralisationAssessmentContext"@en ;
-  rdfs:comment "Setting in which transfer is evaluated."@en .
-
 e:financialMathematicalRegulatoryAssessmentSubject a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Entity ;
   rdfs:label "financialMathematicalRegulatoryAssessmentSubject"@en ;
@@ -316,4 +312,3 @@ e:financialMathematicalRegulatoryAssessmentProposition a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
   rdfs:label "financialMathematicalRegulatoryAssessmentProposition"@en ;
   rdfs:comment "Candidate interpretation of regulatory applicability or compliance, not an established fact."@en .
-

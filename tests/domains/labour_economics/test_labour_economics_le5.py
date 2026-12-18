@@ -1,11 +1,13 @@
 """LE5 structural competencies: precise conclusions, preservation of epistemic boundaries."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import pytest
 from rdflib import Graph, RDF, RDFS, OWL, Namespace, URIRef
 from rdflib.collection import Collection
 E=Namespace('https://w3id.org/effo/')
 D='https://w3id.org/effo/ontology/domains/'
-B=Path(__file__).resolve().parents[3]/'ontology/domains/labour-economics'
+ROOT=Path(__file__).resolve().parents[3]
+B=ROOT/'ontology/domains/labour-economics'
 NEW=['labour-economics-macro','labour-economics-econometrics','labour-economics-policy-evaluation','labour-economics-epistemic-transfer','labour-economics-le5']
 @pytest.fixture(scope='module')
 def graphs():return {n:Graph().parse(B/(n+'.ttl'),format='turtle') for n in NEW}
@@ -13,7 +15,7 @@ def test_ontologies_and_version_iris(graphs):
     for n,g in graphs.items():
         u=URIRef(D+n)
         assert (u,RDF.type,OWL.Ontology) in g
-        assert (u,OWL.versionIRI,URIRef(D+n+'/0.1.0-alpha.1')) in g
+        assert (u,OWL.versionIRI,migrated_version(ROOT, D+n+'/0.1.0-alpha.1')) in g
         assert list(g.objects(u,OWL.imports))
 def test_le5_import_chain(graphs):
     assert (URIRef(D+'labour-economics-le5'),OWL.imports,URIRef(D+'labour-economics-epistemic-transfer')) in graphs['labour-economics-le5']

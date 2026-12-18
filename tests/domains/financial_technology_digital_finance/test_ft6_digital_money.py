@@ -1,4 +1,5 @@
 """FT6 digital money competency, composability and no unwarranted truth promotion."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -17,7 +18,7 @@ def r(): return json.loads(REG.read_text())
 def test_ft6_ontology_imports_and_identity(g):
  assert (URI,RDF.type,OWL.Ontology) in g
  assert set(g.objects(URI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-distributed-ledgers'), URIRef('https://w3id.org/effo/ontology/domains/monetary-economics/monetary-arrangements'),URIRef('https://w3id.org/effo/ontology/core/value-money'),URIRef('https://w3id.org/effo/ontology/core/rights-obligations')}
- assert (URI,OWL.versionIRI,URIRef(str(URI)+'/0.1.0-alpha.1')) in g
+ assert (URI,OWL.versionIRI,migrated_version(ROOT, str(URIRef(str(URI)+'/0.1.0-alpha.1')))) in g
 
 def test_ft6_complete_entry_point(g):
  entry=Graph().parse(D/'financial-technology-digital-finance.ttl',format='turtle')

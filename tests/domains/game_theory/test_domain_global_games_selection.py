@@ -100,7 +100,7 @@ def test_cross_model_assessment():
  g=fixture();g.set((F.assessNoise,E.modelAssumptionAssessment,G.alternativeModel));assert not conforms(g)
 
 def test_selection_not_checked_when_unresolved():
- g=fixture();g.set((F.application,E.globalGameConditionalApplicationStatus,Literal('unresolved',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((F.application,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)));assert not conforms(g)
 
 def test_wrong_rule_cannot_justify_selection():
  g=fixture();g.set((F.selection,E.globalGameSelectionAssessmentClaim,F.otherConclusion));assert not conforms(g)

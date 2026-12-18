@@ -20,14 +20,14 @@ def reg(): return json.loads(REGISTER.read_text())
 
 def test_ontology_identity_and_minimal_import(g):
  assert set(g.subjects(RDF.type,OWL.Ontology))=={IRI}
- assert set(g.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/core/decisions')}
+ assert set(g.objects(IRI,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/core/decisions'), URIRef('https://w3id.org/effo/ontology/epistemic-evaluation')}
  assert (IRI,OWL.versionIRI,migrated_version(ROOT, str(IRI)+'/0.1.0-alpha.1')) in g
 
 def test_registry_matches_declarations_exactly(g,reg):
  cs={str(x).split('/')[-1] for x in g.subjects(RDF.type,OWL.Class)}
  ps={str(x).split('/')[-1] for x in g.subjects(RDF.type,OWL.ObjectProperty)}
  assert cs==set(reg['phase_history']['FM1']['new_classes']) and len(cs)==13
- assert ps==set(reg['phase_history']['FM1']['new_object_properties']) and len(ps)==48
+ assert ps==set(reg['phase_history']['FM1']['new_object_properties']) and len(ps)==47
  assert reg['phase_history']['FM1']['new_classes']==reg['phase_history']['FM1']['new_classes']
  assert reg['phase_history']['FM1']['new_object_properties']==reg['phase_history']['FM1']['new_object_properties']
  assert not list(g.subjects(RDF.type,OWL.DatatypeProperty))

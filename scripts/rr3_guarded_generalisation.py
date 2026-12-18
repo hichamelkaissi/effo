@@ -194,8 +194,8 @@ def evaluate(dataset: Dataset, review: Graph, *, max_reviews=500, with_g9=False,
             reasons.append('source context does not match referenced RR2 interpretation')
         if target and values['target_context'] != URIRef(target['fields']['context']):
             reasons.append('target context does not match referenced RR2 interpretation')
-        src_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentSourceG5Application)
-        tgt_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentTargetG5Application)
+        src_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentSourceStructuralApplication)
+        tgt_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentTargetStructuralApplication)
         src_w = _g5_witness(source, g5['candidate_conclusions'], preview, nominated=src_use, default_preview=default_preview) if source else None
         tgt_w = _g5_witness(target, g5['candidate_conclusions'], preview, nominated=tgt_use, default_preview=default_preview) if target else None
         if source and src_w is None:

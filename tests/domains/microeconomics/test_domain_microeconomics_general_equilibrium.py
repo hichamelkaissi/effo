@@ -105,16 +105,16 @@ def test_rejected_assumption_not_satisfied():
 
 def test_violation_requires_rejection():
  g=graph(FIXTURE)
- g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
- g.add((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+ g.remove((F.counterapplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
+ g.add((F.counterapplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
  assert not conforms(g)
 
 def test_unresolved_for_missing_premise():
  g=graph(FIXTURE)
  g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.rejectConvexity))
  g.add((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.counterAdoptContinuity))
- g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
- g.add((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+ g.remove((F.counterapplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
+ g.add((F.counterapplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
  assert conforms(g)
 
 def test_new_terms_documented():

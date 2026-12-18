@@ -89,23 +89,23 @@ SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this owl:sameAs ?any
  UNION { ?any owl:sameAs $this } }""" ] .
 
 s:ENWeightShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENRelativeWeight ;
- sh:property [ sh:path e:financialNetworkENRelativeWeightWeightModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENModel ] ;
- sh:property [ sh:path e:financialNetworkENRelativeWeightWeightEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
- sh:property [ sh:path e:financialNetworkENRelativeWeightWeightDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
- sh:property [ sh:path e:financialNetworkENRelativeWeightWeightCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
- sh:property [ sh:path e:financialNetworkENRelativeWeightWeightValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
+ sh:property [ sh:path e:financialNetworkENRelativeWeightModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENModel ] ;
+ sh:property [ sh:path e:financialNetworkENRelativeWeightEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:financialNetworkENRelativeWeightDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:financialNetworkENRelativeWeightCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:financialNetworkENRelativeWeightValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] ;
  sh:sparql [ sh:message "Relative weight must follow the declared liability direction and an entry in the model snapshot." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkENRelativeWeightWeightModel ?model ; e:financialNetworkENRelativeWeightWeightEntry ?entry ;
- e:financialNetworkENRelativeWeightWeightDebtor ?debtor ; e:financialNetworkENRelativeWeightWeightCreditor ?creditor .
+SELECT $this WHERE { $this e:financialNetworkENRelativeWeightModel ?model ; e:financialNetworkENRelativeWeightEntry ?entry ;
+ e:financialNetworkENRelativeWeightDebtor ?debtor ; e:financialNetworkENRelativeWeightCreditor ?creditor .
  ?model e:financialNetworkENModelSnapshot ?snapshot .
  FILTER(?debtor = ?creditor || NOT EXISTS {
  ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?debtor ; e:financialNetworkLiabilityEntryCreditor ?creditor . }) }""" ] .
 
 s:ENReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENComputationReview ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENCandidate ] ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "not-reviewed" "numerically-consistent-in-model" "rejected-in-model" ) ] ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewTolerance ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkENComputationReviewReviewLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+ sh:property [ sh:path e:financialNetworkENComputationReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkENCandidate ] ;
+ sh:property [ sh:path e:financialNetworkENComputationReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:financialNetworkENComputationReviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkENComputationReviewStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "not-reviewed" "numerically-consistent-in-model" "rejected-in-model" ) ] ;
+ sh:property [ sh:path e:financialNetworkENComputationReviewTolerance ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkENComputationReviewLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .

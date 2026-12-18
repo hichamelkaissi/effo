@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty> ;
  rdfs:label "EFFO Phase 3.5 general equilibrium"@en ;
  rdfs:comment "Exchange and production economies, price systems, allocation, competitive equilibrium, existence and welfare results with explicit model-indexed premises and epistemic assessment; no universal existence, efficiency, welfare or rationality assertions."@en .
@@ -43,7 +43,7 @@ e:CoreAllocationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent
 
 e:GeneralEquilibriumRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GeneralEquilibriumRule"@en ; rdfs:comment "A registered conditional general-equilibrium proposition with explicit premises, conclusion and source."@en .
 
-e:GeneralEquilibriumRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GeneralEquilibriumRuleApplication"@en ; rdfs:comment "A model-specific epistemic assessment of the registered premises of an equilibrium result; not a machine proof."@en .
+e:GeneralEquilibriumRuleApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "GeneralEquilibriumRuleApplication"@en ; rdfs:comment "A model-specific epistemic assessment of the registered premises of an equilibrium result; not a machine proof."@en .
 
 e:exchangeEconomySpecificationModel a owl:ObjectProperty ; rdfs:domain e:ExchangeEconomySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "exchangeEconomySpecificationModel"@en ; rdfs:comment "Model specifying the economy."@en .
 
@@ -121,7 +121,7 @@ e:equilibriumConditionAssessmentSource a owl:ObjectProperty ; rdfs:domain e:Equi
 
 e:equilibriumExistenceClaimModel a owl:ObjectProperty ; rdfs:domain e:EquilibriumExistenceClaim ; rdfs:range e:ModelSpecification ; rdfs:label "equilibriumExistenceClaimModel"@en ; rdfs:comment "Model used for existence proposition."@en .
 
-e:equilibriumExistenceClaimClaim a owl:ObjectProperty ; rdfs:domain e:EquilibriumExistenceClaim ; rdfs:range e:Proposition ; rdfs:label "equilibriumExistenceClaimClaim"@en ; rdfs:comment "Conditional existence proposition."@en .
+e:equilibriumExistenceProposition a owl:ObjectProperty ; rdfs:domain e:EquilibriumExistenceClaim ; rdfs:range e:Proposition ; rdfs:label "equilibriumExistenceProposition"@en ; rdfs:comment "Conditional existence proposition."@en .
 
 e:paretoEfficiencyAssessmentModel a owl:ObjectProperty ; rdfs:domain e:ParetoEfficiencyAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "paretoEfficiencyAssessmentModel"@en ; rdfs:comment "Model indexing the efficiency judgement."@en .
 
@@ -158,5 +158,3 @@ e:generalEquilibriumRuleApplicationAssessment a owl:ObjectProperty ; rdfs:domain
 e:generalEquilibriumRuleApplicationClaim a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:Proposition ; rdfs:label "generalEquilibriumRuleApplicationClaim"@en ; rdfs:comment "Claim must be the registered rule conclusion."@en .
 
 e:generalEquilibriumRuleApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "generalEquilibriumRuleApplicationEpistemicContext"@en ; rdfs:comment "Epistemic context indexing the applicability assessment."@en .
-
-e:generalEquilibriumRuleApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:GeneralEquilibriumRuleApplication ; rdfs:range xsd:string ; rdfs:label "generalEquilibriumRuleApplicationStatus"@en ; rdfs:comment "Registered premise status: assumptions-satisfied, assumptions-violated or unresolved, without establishing a theorem proof or an observation."@en .

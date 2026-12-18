@@ -1,5 +1,4 @@
 """The same review decision must hold across model families."""
-from scripts.empirical_transfer import transfer_predicate
 
 import pytest
 from rdflib import Literal, Namespace, RDF, SH, XSD
@@ -23,12 +22,12 @@ def example(family):
         return positive_transfer(family)
     graph = diamond.fixture()
     d = diamond.D
-    graph.set((d.transfer, E.diamondEmpiricalTransferStatus, label("supported")))
+    graph.set((d.transfer, E.empiricalTransferStatus, label("supported")))
     for triple in [
         (d.transfer, ADOPT.targetProposition, d.empirical),
-        (d.transfer, ADOPT.inquiry, d.context),
-        (d.transfer, E.diamondEmpiricalTransferWarrant, d.warrant),
-        (d.transfer, E.diamondEmpiricalTransferEvidence, d.evidence),
+        (d.transfer, E.epistemicContext, d.context),
+        (d.transfer, E.empiricalTransferWarrant, d.warrant),
+        (d.transfer, E.hasEvidence, d.evidence),
         (d.empirical, RDF.type, E.Proposition),
         (d.context, RDF.type, E.EpistemicEvaluationContext),
         (d.warrant, RDF.type, E.GuardianInferenceWarrant),
@@ -75,7 +74,7 @@ def test_empirical_adoption(family, case):
         for predicate, value in list(g.predicate_objects(warrant)):
             g.add((ns.dissenting, predicate, value))
         g.set((ns.dissenting, E.guardianWarrantDisposition, label("withdrawn")))
-        g.add((transfer, E[transfer_predicate(stem, "Warrant")], ns.dissenting))
+        g.add((transfer, E.empiricalTransferWarrant, ns.dissenting))
     expected = case in {"supported", "dissent"}
     mod = MODULES[family]
     local = mod.local_conforms if family == "diamond" else mod.local_validate

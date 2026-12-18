@@ -9,7 +9,7 @@ I=URIRef('https://w3id.org/effo/ontology/domains/institutional-economics-economi
 E=Namespace('https://w3id.org/effo/')
 IMPORTS=set(map(URIRef,['https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation', 'https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition', 'https://w3id.org/effo/ontology/epistemic-evaluation']))
 CLASSES={'InstitutionalConditionalReasoningAccount': 'InformationContent',
- 'InstitutionalCrossContextTransferAssessment': 'EvidenceAssessment',
+ 'InstitutionalCrossContextTransferAssessment': 'ContextTransferAssessment',
  'InstitutionalEpistemicChallengeAssessment': 'EvidenceAssessment',
  'InstitutionalGeneralisationComparison': 'EvidenceAssessment',
  'InstitutionalHistoricalAnalogyAssessment': 'EvidenceAssessment',
@@ -65,10 +65,7 @@ PROPERTIES={'institutionalKnowledgeGraphAlignmentAssessmentCandidate': ('Institu
  'institutionalCrossContextTransferAssessmentChallenge': ('InstitutionalCrossContextTransferAssessment', 'DefeaterAssessment'),
  'institutionalCrossContextTransferAssessmentMechanism': ('InstitutionalCrossContextTransferAssessment',
                            'InstitutionalNovelMechanismAccount'),
- 'institutionalCrossContextTransferAssessmentOrigin': ('InstitutionalCrossContextTransferAssessment', 'Context'),
- 'institutionalCrossContextTransferAssessmentPremise': ('InstitutionalCrossContextTransferAssessment', 'Proposition'),
- 'institutionalCrossContextTransferAssessmentReview': ('InstitutionalCrossContextTransferAssessment', 'ScopedGeneralisationAssessment'),
- 'institutionalCrossContextTransferAssessmentTarget': ('InstitutionalCrossContextTransferAssessment', 'Context')}
+ 'institutionalCrossContextTransferAssessmentReview': ('InstitutionalCrossContextTransferAssessment', 'ScopedGeneralisationAssessment')}
 
 @pytest.fixture(scope='module')
 def graph(): return Graph().parse(F,format='turtle')
@@ -135,8 +132,8 @@ def test_ieh9_unseen_mechanisms_and_competing_explanations(setting):
     data.add((n.review,RDF.type,E.InstitutionalCrossContextTransferAssessment))
     data.add((n.comparison,RDF.type,E.InstitutionalGeneralisationComparison))
     data.add((n.alignment,RDF.type,E.InstitutionalKnowledgeGraphAlignmentAssessment))
-    for p,v in ((E.institutionalCrossContextTransferAssessmentOrigin,n.historicalContext),(E.institutionalCrossContextTransferAssessmentTarget,n.novelContext),
-                (E.institutionalCrossContextTransferAssessmentMechanism,n.mechanism),(E.institutionalCrossContextTransferAssessmentPremise,n.assumption)):
+    for p,v in ((E.transferSourceContext,n.historicalContext),(E.transferTargetContext,n.novelContext),
+                (E.institutionalCrossContextTransferAssessmentMechanism,n.mechanism),(E.transferBridgePremise,n.assumption)):
         data.add((n.review,p,v))
     for p,v in ((E.institutionalGeneralisationComparisonCandidate,n.review),(E.institutionalGeneralisationComparisonAlternative,n.alternative1),
                 (E.institutionalGeneralisationComparisonAlternative,n.alternative2)):
@@ -164,12 +161,13 @@ def _rdfs_closure(graph):
 
 def test_ieh9_positive_rdfs_inference_without_empirical_entailment(graph):
     n=Namespace('urn:effo:ieh9:inference:')
-    data=Graph();data+=graph
+    data=Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl');data+=graph
     data.add((n.transfer,E.institutionalCrossContextTransferAssessmentMechanism,n.unfamiliarMechanism))
     data.add((n.transfer,E.institutionalCrossContextTransferAssessmentChallenge,n.defeater))
     data.add((n.reasoning,E.institutionalConditionalReasoningAccountConclusion,n.candidateConclusion))
     result=_rdfs_closure(data)
     assert (n.transfer,RDF.type,E.InstitutionalCrossContextTransferAssessment) in result
+    assert (n.transfer,RDF.type,E.ContextTransferAssessment) in result
     assert (n.transfer,RDF.type,E.EvidenceAssessment) in result
     assert (n.unfamiliarMechanism,RDF.type,E.InstitutionalNovelMechanismAccount) in result
     assert (n.candidateConclusion,RDF.type,E.Proposition) in result

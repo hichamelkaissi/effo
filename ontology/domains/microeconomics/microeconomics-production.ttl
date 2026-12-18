@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-production> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-production/0.1.0-alpha.2> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-production/0.1.0-alpha.3> ;
   owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-consumer> ;
   rdfs:label "EFFO Phase 3.3 model-dependent production theory"@en ;
   rdfs:comment "Conditional firm technologies, cost and profit problems and theoretical dualities. Includes the epistemic evaluation profile transitively. Descriptions are not evidence of empirical truth or mathematical proof."@en .
@@ -48,7 +48,7 @@ e:ReturnsToScaleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent
 e:ProductionTheoryRule a owl:Class ; rdfs:subClassOf e:InformationContent ;
   rdfs:label "ProductionTheoryRule"@en ;
   rdfs:comment "A conditional production theorem schema with enumerated premises, conclusion and source, not itself a proof or empirically corroborated law."@en .
-e:ProductionRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ;
+e:ProductionRuleApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ;
   rdfs:label "ProductionRuleApplication"@en ;
   rdfs:comment "One assessment of a production-theory rule in a named model and epistemic context; status concerns premise assessment, not truth or proof."@en .
 
@@ -135,8 +135,7 @@ e:productionApplicationClaim a owl:ObjectProperty ; rdfs:domain e:ProductionRule
   rdfs:label "productionApplicationClaim"@en ; rdfs:comment "A conclusion proposition consistent with the registered rule."@en .
 e:productionApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
   rdfs:label "productionApplicationEpistemicContext"@en ; rdfs:comment "Epistemic scope and question for assessing the application."@en .
-e:productionApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range xsd:string ;
-  rdfs:label "productionApplicationStatus"@en ; rdfs:comment "Allowed values: assumptions-satisfied, assumptions-violated, unresolved. These do not certify a proof or empirical truth."@en .
+
 
 # Theoretical descriptions are not physical observations; open-world OWL cannot
 # determine the truth or empirical adequacy of a claim or its premises.

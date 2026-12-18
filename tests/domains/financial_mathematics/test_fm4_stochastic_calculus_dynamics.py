@@ -36,7 +36,7 @@ def test_all_four_vocabularies_match_cumulative_registry(graphs,reg):
   assert cs.isdisjoint(classes) and ps.isdisjoint(props)
   cs |= classes;ps |= props
  assert cs.issubset(reg['new_classes']) and ps.issubset(reg['new_object_properties'])
- assert len(cs)==64 and len(ps)==259
+ assert len(cs)==64 and len(ps)==258
 
 def test_local_vocabulary_and_annotations(g,graphs):
  cc={t for gg in graphs.values() for t in gg.subjects(RDF.type,OWL.Class)}

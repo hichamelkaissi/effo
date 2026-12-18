@@ -59,9 +59,9 @@ NETWORK_SOURCE = Link('entry', 'financialNetworkLiabilityEntrySource', 'source',
                       'FinancialNetworkLiabilityEntry', 'SourceVersion', 'InformationContent', 'PaymentActivity')
 EN = Link('mechanical', 'financialNetworkENCandidateModel', 'en-model',
           'FinancialNetworkENCandidate', 'FinancialNetworkENModel', 'InformationContent', 'PaymentActivity', True)
-SR = Link('strategic', 'financialNetworkStrategicCandidateSRCandidateModel', 'sr-model',
+SR = Link('strategic', 'financialNetworkStrategicCandidateModel', 'sr-model',
           'FinancialNetworkStrategicCandidate', 'FinancialNetworkStrategicRepaymentModel', 'InformationContent', 'PaymentActivity', True)
-DECISION = Link('decision', 'financialNetworkStrategicNodeDecisionSRDecisionAgent', 'agent',
+DECISION = Link('decision', 'financialNetworkStrategicNodeDecisionAgent', 'agent',
                 'FinancialNetworkStrategicNodeDecision', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)
 FACILITY = Link('facility', 'contingentFinancialSupportSpecificationBeneficiary', 'agent',
                 'ContingentFinancialSupportSpecification', 'EconomicAgent', 'InformationContent', 'PaymentActivity', True)

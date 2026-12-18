@@ -6,7 +6,7 @@ actual payment execution, observed fragility, verified uniqueness or truth.
 from decimal import Decimal
 from hashlib import sha256
 import json
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from pathlib import Path
 
 import pytest
@@ -102,58 +102,58 @@ def D(number):
 def altered(case):
     g=load(FIXTURE)
     changes={
-      'wrong-model-unit':(S.model,E.financialNetworkStrategicRepaymentModelSRModelUnit,Literal('USD-millions')),
-      'wrong-model-window':(S.model,E.financialNetworkStrategicRepaymentModelSRModelWindow,S.unrelatedWindow),
-      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkStrategicAssumptionSRAssumptionKind,Literal('complete-information',datatype=XSD.string)),
-      'param-foreign-bank':(S.param_b,E.financialNetworkStrategicBankParametersSRParamAgent,S.c),
-      'param-wrong-h':(S.param_a,E.financialNetworkStrategicBankParametersSRParamBaselineReserve,D('2')),
-      'param-wrong-nu':(S.param_a,E.financialNetworkStrategicBankParametersSRParamConfidenceResponse,D('2')),
-      'param-quantile-invalid':(S.param_a,E.financialNetworkStrategicBankParametersSRParamCriticalQuantile,D('0')),
-      'decision-wrong-agent':(S.decision_full_b,E.financialNetworkStrategicNodeDecisionSRDecisionAgent,S.c),
-      'decision-impossible-incoming':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionIncoming,D('9')),
-      'decision-wrong-available':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionAvailable,D('100')),
-      'decision-wrong-feasible':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionFeasibleMaximum,D('8')),
-      'decision-wrong-target':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionTargetReserve,D('5')),
-      'decision-wrong-fraction':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionFraction,D('0.8')),
-      'decision-wrong-retained':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionRetainedCash,D('4')),
-      'decision-wrong-wedge':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionWithholding,D('1')),
-      'decision-false-best-response':(S.partial,E.financialNetworkStrategicCandidateSRCandidateStatus,Literal('assessed-model-best-response',datatype=XSD.string)),
-      'fragility-wrong-model':(S.fragility,E.financialNetworkLatentFragilityAssessmentSRFragilityModel,S.unrelatedModel),
-      'fragility-zero-not-zero':(S.decision_zero_a,E.financialNetworkStrategicNodeDecisionSRDecisionFraction,D('0.2')),
-      'fragility-full-not-full':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionFraction,D('0.8')),
-      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkStrategicAssumptionSRAssumptionKind,Literal('observed-verified')),
-      'param-zero-omega':(S.param_a,E.financialNetworkStrategicBankParametersSRParamOmega,D('0')),
-      'param-negative-psi':(S.param_a,E.financialNetworkStrategicBankParametersSRParamPsi,D('-1')),
-      'param-wrong-law-literal':(S.param_a,E.financialNetworkStrategicBankParametersSRParamShockLaw,D('2')),
-      'candidate-unapproved-status':(S.partial,E.financialNetworkStrategicCandidateSRCandidateStatus,Literal('proven-global-unique')),
-      'fragility-unapproved-status':(S.fragility,E.financialNetworkLatentFragilityAssessmentSRFragilityStatus,Literal('real-bank-fragility')),
-      'candidate-missing-source':(S.zero,E.financialNetworkStrategicCandidateSRCandidateSource,None),
-      'assumption-missing-source':(S.assumption_2,E.financialNetworkStrategicAssumptionSRAssumptionSource,None),
-      'review-missing-method':(S.review,E.financialNetworkStrategicComputationReviewSRReviewMethod,None),
-      'param-missing-source':(S.param_a,E.financialNetworkStrategicBankParametersSRParamSource,None),
+      'wrong-model-unit':(S.model,E.financialNetworkStrategicRepaymentModelUnit,Literal('USD-millions')),
+      'wrong-model-window':(S.model,E.financialNetworkStrategicRepaymentModelWindow,S.unrelatedWindow),
+      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkStrategicAssumptionKind,Literal('complete-information',datatype=XSD.string)),
+      'param-foreign-bank':(S.param_b,E.financialNetworkStrategicBankParametersAgent,S.c),
+      'param-wrong-h':(S.param_a,E.financialNetworkStrategicBankParametersBaselineReserve,D('2')),
+      'param-wrong-nu':(S.param_a,E.financialNetworkStrategicBankParametersConfidenceResponse,D('2')),
+      'param-quantile-invalid':(S.param_a,E.financialNetworkStrategicBankParametersCriticalQuantile,D('0')),
+      'decision-wrong-agent':(S.decision_full_b,E.financialNetworkStrategicNodeDecisionAgent,S.c),
+      'decision-impossible-incoming':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionIncoming,D('9')),
+      'decision-wrong-available':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionAvailable,D('100')),
+      'decision-wrong-feasible':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionFeasibleMaximum,D('8')),
+      'decision-wrong-target':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionTargetReserve,D('5')),
+      'decision-wrong-fraction':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.8')),
+      'decision-wrong-retained':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionRetainedCash,D('4')),
+      'decision-wrong-wedge':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionWithholding,D('1')),
+      'decision-false-best-response':(S.partial,E.financialNetworkStrategicCandidateStatus,Literal('assessed-model-best-response',datatype=XSD.string)),
+      'fragility-wrong-model':(S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityModel,S.unrelatedModel),
+      'fragility-zero-not-zero':(S.decision_zero_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.2')),
+      'fragility-full-not-full':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.8')),
+      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkStrategicAssumptionKind,Literal('observed-verified')),
+      'param-zero-omega':(S.param_a,E.financialNetworkStrategicBankParametersOmega,D('0')),
+      'param-negative-psi':(S.param_a,E.financialNetworkStrategicBankParametersPsi,D('-1')),
+      'param-wrong-law-literal':(S.param_a,E.financialNetworkStrategicBankParametersShockLaw,D('2')),
+      'candidate-unapproved-status':(S.partial,E.financialNetworkStrategicCandidateStatus,Literal('proven-global-unique')),
+      'fragility-unapproved-status':(S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityStatus,Literal('real-bank-fragility')),
+      'candidate-missing-source':(S.zero,E.financialNetworkStrategicCandidateSource,None),
+      'assumption-missing-source':(S.assumption_2,E.financialNetworkStrategicAssumptionSource,None),
+      'review-missing-method':(S.review,E.financialNetworkStrategicComputationReviewMethod,None),
+      'param-missing-source':(S.param_a,E.financialNetworkStrategicBankParametersSource,None),
     }
     if case in changes:
         subj,pred,val=changes[case]
         if val is None: g.remove((subj,pred,None))
         else: g.set((subj,pred,val))
     elif case=='missing-debtor-parameter':
-        g.remove((S.model,E.financialNetworkStrategicRepaymentModelSRModelParameters,S.param_b))
+        g.remove((S.model,E.financialNetworkStrategicRepaymentModelParameters,S.param_b))
     elif case=='duplicate-debtor-parameter':
-        g.add((S.model,E.financialNetworkStrategicRepaymentModelSRModelParameters,S.extraParam))
+        g.add((S.model,E.financialNetworkStrategicRepaymentModelParameters,S.extraParam))
         g.add((S.extraParam,RDF.type,E.FinancialNetworkStrategicBankParameters))
-        g.add((S.extraParam,E.financialNetworkStrategicBankParametersSRParamAgent,S.a))
+        g.add((S.extraParam,E.financialNetworkStrategicBankParametersAgent,S.a))
     elif case=='model-extra-pure-creditor':
-        g.add((S.model,E.financialNetworkStrategicRepaymentModelSRModelParameters,S.extraParam))
+        g.add((S.model,E.financialNetworkStrategicRepaymentModelParameters,S.extraParam))
         g.add((S.extraParam,RDF.type,E.FinancialNetworkStrategicBankParameters))
-        g.add((S.extraParam,E.financialNetworkStrategicBankParametersSRParamAgent,S.c))
+        g.add((S.extraParam,E.financialNetworkStrategicBankParametersAgent,S.c))
     elif case=='candidate-missing-bank':
-        g.remove((S.full,E.financialNetworkStrategicCandidateSRCandidateDecision,S.decision_full_b))
+        g.remove((S.full,E.financialNetworkStrategicCandidateDecision,S.decision_full_b))
     elif case=='candidate-duplicate-bank':
-        g.add((S.full,E.financialNetworkStrategicCandidateSRCandidateDecision,S.extraDecision))
+        g.add((S.full,E.financialNetworkStrategicCandidateDecision,S.extraDecision))
         g.add((S.extraDecision,RDF.type,E.FinancialNetworkStrategicNodeDecision))
-        g.add((S.extraDecision,E.financialNetworkStrategicNodeDecisionSRDecisionAgent,S.a))
+        g.add((S.extraDecision,E.financialNetworkStrategicNodeDecisionAgent,S.a))
     elif case=='candidate-broken-backlink':
-        g.set((S.decision_full_b,E.financialNetworkStrategicNodeDecisionSRDecisionCandidate,S.zero))
+        g.set((S.decision_full_b,E.financialNetworkStrategicNodeDecisionCandidate,S.zero))
     elif case=='candidate-is-payment':
         g.add((S.full,RDF.type,E.PaymentActivity))
     elif case=='candidate-equated-payment':
@@ -210,7 +210,7 @@ def test_versioned_ontology_and_no_semantic_promotion():
     g=load(ONT)
     root=E['ontology/domains/financial-network-strategic-repayment']
     assert (root,RDF.type,OWL.Ontology) in g
-    assert (root,OWL.versionIRI,E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']) in g
+    assert (root,OWL.versionIRI,migrated_version(ROOT, str(E['ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.3']))) in g
     assert set(g.objects(root,OWL.imports))=={E['ontology/domains/financial-network-topology']}
     assert len(set(g.subjects(RDF.type,OWL.Class)))==7
     for name in CLASSES:assert (E[name],RDF.type,OWL.Class) in g
@@ -220,7 +220,7 @@ def test_versioned_ontology_and_no_semantic_promotion():
     assert (E.FinancialNetworkStrategicCandidate,OWL.disjointWith,E.FinancialNetworkENCandidate) not in g
     for forbidden in (OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,OWL.propertyChainAxiom):
         assert not list(g.triples((None,forbidden,None)))
-    assert (E.financialNetworkStrategicNodeDecisionSRDecisionCandidate,RDFS.range,E.PaymentActivity) not in g
+    assert (E.financialNetworkStrategicNodeDecisionCandidate,RDFS.range,E.PaymentActivity) not in g
 
 
 def test_non_generative_shacl_and_positive_fixture():
@@ -283,7 +283,7 @@ def test_feasible_does_not_imply_best_response_or_terminal_default():
     out=audit_candidate(g,S.partial)
     assert out.valid
     assert all(x==Decimal(5) for x in out.payments.values())
-    g.set((S.partial,E.financialNetworkStrategicCandidateSRCandidateStatus,Literal('assessed-model-best-response',datatype=XSD.string)))
+    g.set((S.partial,E.financialNetworkStrategicCandidateStatus,Literal('assessed-model-best-response',datatype=XSD.string)))
     out=audit_candidate(g,S.partial)
     assert not out.valid and any('best response' in text for text in out.discrepancies)
     assert (S.partial,RDF.type,E.PaymentActivity) not in g
@@ -292,22 +292,22 @@ def test_feasible_does_not_imply_best_response_or_terminal_default():
 
 def test_numeric_audit_refuses_falsified_source_amounts_and_quantiles():
     for subject,predicate,new in (
-        (S.param_a,E.financialNetworkStrategicBankParametersSRParamOutgoingTotal,D(11)),
-        (S.param_a,E.financialNetworkStrategicBankParametersSRParamIncomingClaims,D(9)),
-        (S.param_a,E.financialNetworkStrategicBankParametersSRParamCriticalQuantile,D(2)),
-        (S.param_a,E.financialNetworkStrategicBankParametersSRParamShockLaw,Literal('unsupported-unreviewed-law')),
+        (S.param_a,E.financialNetworkStrategicBankParametersOutgoingTotal,D(11)),
+        (S.param_a,E.financialNetworkStrategicBankParametersIncomingClaims,D(9)),
+        (S.param_a,E.financialNetworkStrategicBankParametersCriticalQuantile,D(2)),
+        (S.param_a,E.financialNetworkStrategicBankParametersShockLaw,Literal('unsupported-unreviewed-law')),
     ):
         g=load(FIXTURE);g.set((subject,predicate,new))
         with pytest.raises(StrategicInputError):read_model(g,S.model)
     g=load(FIXTURE)
-    g.set((S.decision_full_a,E.financialNetworkStrategicNodeDecisionSRDecisionIncoming,D('7')))
+    g.set((S.decision_full_a,E.financialNetworkStrategicNodeDecisionIncoming,D('7')))
     out=audit_candidate(g,S.full)
-    assert not out.valid and any('financialNetworkStrategicNodeDecisionSRDecisionIncoming' in x for x in out.discrepancies)
+    assert not out.valid and any('financialNetworkStrategicNodeDecisionIncoming' in x for x in out.discrepancies)
 
 
 def test_signed_external_liquidity_is_model_permitted_but_not_classical_en():
     g=load(FIXTURE)
-    g.set((S.param_a,E.financialNetworkStrategicBankParametersSRParamOutsideCash,D('-2')))
+    g.set((S.param_a,E.financialNetworkStrategicBankParametersOutsideCash,D('-2')))
     # Negative e is permitted by the strategic model (cf. paper Section II.A).
     # Full-payment status would now be numerically false; no solver claims
     # it remains an equilibrium under this changed primitive.
@@ -322,11 +322,11 @@ def test_signed_external_liquidity_is_model_permitted_but_not_classical_en():
 
 def test_fragility_false_gamma_and_mislabelled_candidates_are_rejected():
     g=load(FIXTURE)
-    g.set((S.fragility,E.financialNetworkLatentFragilityAssessmentSRFragilityGammaZero,D('0.1')))
+    g.set((S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityGammaZero,D('0.1')))
     out=audit_fragility(g,S.fragility)
     assert not out.valid and any('Gamma' in x for x in out.discrepancies)
     g=load(FIXTURE)
-    g.set((S.fragility,E.financialNetworkLatentFragilityAssessmentSRFragilityFullCandidate,S.partial))
+    g.set((S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityFullCandidate,S.partial))
     out=audit_fragility(g,S.fragility)
     assert not out.valid and any('Full candidate' in x for x in out.discrepancies)
 

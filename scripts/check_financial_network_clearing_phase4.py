@@ -127,17 +127,17 @@ def audit_candidate(g, candidate):
     with localcontext() as ctx:
         ctx.prec = 60
         for weight in g.subjects(RDF.type, E.FinancialNetworkENRelativeWeight):
-            if g.value(weight, E.financialNetworkENRelativeWeightWeightModel) != model:
+            if g.value(weight, E.financialNetworkENRelativeWeightModel) != model:
                 continue
-            entry = single(g, weight, E.financialNetworkENRelativeWeightWeightEntry)
+            entry = single(g, weight, E.financialNetworkENRelativeWeightEntry)
             if entry not in link_by_entry:
                 errors.append(f'Weight references foreign liability: {weight}')
                 continue
             debtor, creditor, amount = link_by_entry[entry]
-            if (single(g, weight, E.financialNetworkENRelativeWeightWeightDebtor) != debtor or
-                    single(g, weight, E.financialNetworkENRelativeWeightWeightCreditor) != creditor):
+            if (single(g, weight, E.financialNetworkENRelativeWeightDebtor) != debtor or
+                    single(g, weight, E.financialNetworkENRelativeWeightCreditor) != creditor):
                 errors.append(f'Weight direction mismatch: {weight}')
-            observed = decimal_value(g, weight, E.financialNetworkENRelativeWeightWeightValue)
+            observed = decimal_value(g, weight, E.financialNetworkENRelativeWeightValue)
             expected = amount / bar[debtor]
             if abs(observed - expected) > Decimal('1E-18'):
                 errors.append(f'Relative weight mismatch: {weight}')

@@ -77,9 +77,9 @@ def test_unregistered_premise():
 def test_premise_rejection():
  d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(d)
 def test_rejected_premise_supports_violated():
- d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));d.remove((F.application,E.gameConditionalApplicationStatus,None));d.add((F.application,E.gameConditionalApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)));assert conforms(d)
+ d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));d.remove((F.application,E.premiseApplicabilityStatus,None));d.add((F.application,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)));assert conforms(d)
 def test_missing_premise_supports_unresolved():
- d=graph(FIXTURE);d.remove((F.application,E.gameConditionalApplicationAssessment,F.assessFeasibility));d.remove((F.application,E.gameConditionalApplicationStatus,None));d.add((F.application,E.gameConditionalApplicationStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(d)
+ d=graph(FIXTURE);d.remove((F.application,E.gameConditionalApplicationAssessment,F.assessFeasibility));d.remove((F.application,E.premiseApplicabilityStatus,None));d.add((F.application,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(d)
 def test_candidate_does_not_prove_equilibrium():
  d=graph(FIXTURE);d.remove((F.equilibrium,E.gameEquilibriumAssessmentStatus,None));d.add((F.equilibrium,E.gameEquilibriumAssessmentStatus,Literal('verified-in-model',datatype=XSD.string)));assert not conforms(d)
 def test_verified_requires_best_response():

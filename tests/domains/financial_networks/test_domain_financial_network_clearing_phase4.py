@@ -6,7 +6,7 @@ payment is inferred. Real pySHACL is mandatory in CI; no mocks or skips.
 from decimal import Decimal
 from hashlib import sha256
 import json
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_bytes, migrated_version
 from pathlib import Path
 
 import pytest
@@ -75,14 +75,14 @@ def altered(case):
         'wrong-model-unit': (C.enFullModel, E.financialNetworkENModelUnit, Literal('USD-millions')),
         'wrong-model-window': (C.enFullModel, E.financialNetworkENModelWindow, X.otherWindow),
         'invalid-assumption-kind': (C.limitedLiability, E.financialNetworkENAssumptionKind, Literal('observational-truth')),
-        'wrong-review-status': (C.review, E.financialNetworkENComputationReviewReviewStatus, Literal('proven-economic-truth')),
-        'missing-source-review': (C.review, E.financialNetworkENComputationReviewReviewSource, None),
+        'wrong-review-status': (C.review, E.financialNetworkENComputationReviewStatus, Literal('proven-economic-truth')),
+        'missing-source-review': (C.review, E.financialNetworkENComputationReviewSource, None),
         'node-negative-cash': (C.nodeB, E.financialNetworkENNodePaymentPositionOutsideCash, D('-1')),
         'node-wrong-resource-bound': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('101')),
         'node-not-mechanical': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('90')),
-        'weight-reverse': (C.weightAB, E.financialNetworkENRelativeWeightWeightDebtor, X.bankB),
-        'weight-too-large': (C.weightAB, E.financialNetworkENRelativeWeightWeightValue, D('1.01')),
-        'review-missing-method': (C.review, E.financialNetworkENComputationReviewReviewMethod, None),
+        'weight-reverse': (C.weightAB, E.financialNetworkENRelativeWeightDebtor, X.bankB),
+        'weight-too-large': (C.weightAB, E.financialNetworkENRelativeWeightValue, D('1.01')),
+        'review-missing-method': (C.review, E.financialNetworkENComputationReviewMethod, None),
         'candidate-false-status': (C.fullCandidate, E.financialNetworkENCandidateStatus, Literal('verified-equilibrium')),
     }
     if case in changes:
@@ -111,7 +111,7 @@ def altered(case):
     elif case == 'candidate-equated-event':
         g.add((C.fullCandidate, OWL.sameAs, C.actualPayment))
     elif case == 'wrong-weight-entry':
-        g.set((C.weightAB, E.financialNetworkENRelativeWeightWeightEntry, X.networkEntryBC))
+        g.set((C.weightAB, E.financialNetworkENRelativeWeightEntry, X.networkEntryBC))
     elif case == 'missing-assumption-link':
         g.remove((C.enFullModel, E.financialNetworkENModelAssumption, C.simultaneous))
     elif case == 'position-negative-proposed':
@@ -139,7 +139,7 @@ PROPERTY_CASES = (
 def test_new_ontology_is_scoped_and_does_not_promote_reports_to_executed_payments():
     graph = load(MODULE)
     root = E['ontology/domains/financial-network-clearing']
-    assert (root, OWL.versionIRI, E['ontology/domains/financial-network-clearing/0.1.0-alpha.2']) in graph
+    assert (root, OWL.versionIRI, migrated_version(ROOT, str(E['ontology/domains/financial-network-clearing/0.1.0-alpha.2']))) in graph
     assert list(graph.objects(root, OWL.imports)) == [E['ontology/domains/financial-network-topology']]
     assert len(list(graph.subjects(RDF.type, OWL.Class))) == 6
     for name in CLASSES:
@@ -149,7 +149,7 @@ def test_new_ontology_is_scoped_and_does_not_promote_reports_to_executed_payment
         assert (E[name], OWL.disjointWith, E.PaymentActivity) in graph
     for forbidden in (OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, OWL.propertyChainAxiom):
         assert not list(graph.triples((None, forbidden, None)))
-    assert (E.financialNetworkENComputationReviewReviewCandidate, RDFS.range, E.PaymentActivity) not in graph
+    assert (E.financialNetworkENComputationReviewCandidate, RDFS.range, E.PaymentActivity) not in graph
 
 
 def test_shapes_are_non_generative_and_no_truth_certification():

@@ -107,14 +107,14 @@ def test_rejection_cannot_be_satisfied():
 def test_rejection_supports_violated():
     data=graph(FIXTURE);data.remove((F.assessPareto,E.assumptionDisposition,None))
     data.add((F.assessPareto,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)))
-    data.remove((F.application,E.welfareRuleApplicationStatus,None))
-    data.add((F.application,E.welfareRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
+    data.remove((F.application,E.premiseApplicabilityStatus,None))
+    data.add((F.application,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)))
     assert conforms(data)
 
 def test_undecided_premise_supports_unresolved():
     data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationAssessment,F.assessPareto))
-    data.remove((F.application,E.welfareRuleApplicationStatus,None))
-    data.add((F.application,E.welfareRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+    data.remove((F.application,E.premiseApplicabilityStatus,None))
+    data.add((F.application,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
     assert conforms(data)
 
 def test_term_metadata():

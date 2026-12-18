@@ -31,7 +31,7 @@ def test_cumulative_registry_histories(graphs,r):
   assert not cls&cs and not pr&ps
   cls|=cs;pr|=ps
  assert cls==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,9))) and pr==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,9)))
- assert len(cls)==134 and len(pr)==637
+ assert len(cls)==134 and len(pr)==633
 def test_annotated_and_unrestricted_declarations(g):
  for typ in (OWL.Class,OWL.ObjectProperty):
   for s in g.subjects(RDF.type,typ):

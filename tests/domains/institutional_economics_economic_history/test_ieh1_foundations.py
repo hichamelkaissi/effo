@@ -55,8 +55,10 @@ def test_properties_do_not_force_causal_or_normative_entailments(schema,predicat
     p=E[predicate]
     # No shortcut from source-qualified accounts to real-world identity or outcomes.
     for pred in (OWL.propertyChainAxiom,OWL.inverseOf,OWL.equivalentProperty,
-                 RDFS.subPropertyOf,OWL.propertyDisjointWith):
+                 OWL.propertyDisjointWith):
         assert not list(schema.objects(p,pred))
+    targets = {E.assessmentTarget} if p == E.historicalEvidenceAppraisalEvidence else set()
+    assert set(schema.objects(p, RDFS.subPropertyOf)) == targets
 
 @pytest.mark.parametrize('bad',[
     OWL.disjointWith,OWL.AllDisjointClasses,OWL.AllDisjointProperties,

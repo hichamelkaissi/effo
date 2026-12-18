@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/game-theory> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/game-theory/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/game-theory/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> ;
  rdfs:label "EFFO Phase 3.7 game theory and strategic interaction"@en ;
  rdfs:comment "Model-dependent game forms, beliefs, equilibrium candidates, conditional solutions and financial applications; formal representation does not entail empirical truth or mathematical verification."@en .
@@ -59,7 +59,7 @@ e:GameEquilibriumAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
 
 e:GameConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameConditionalRule"@en ; rdfs:comment "A sourced mathematical result with registered premises and conclusion; no automatic theorem proof."@en .
 
-e:GameConditionalApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameConditionalApplication"@en ; rdfs:comment "An epistemically contextualised applicability assessment of all premises to one model."@en .
+e:GameConditionalApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "GameConditionalApplication"@en ; rdfs:comment "An epistemically contextualised applicability assessment of all premises to one model."@en .
 
 e:GameStrategicComplementaritySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameStrategicComplementaritySpecification"@en ; rdfs:comment "A model-scoped increasing-differences or monotonicity condition, never presumed across games."@en .
 
@@ -227,9 +227,6 @@ e:gameSourceAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:GameSourceAsses
 
 e:gameSourceAssessmentReference a owl:ObjectProperty ; rdfs:domain e:GameSourceAssessment ; rdfs:range e:SourceVersion ; rdfs:label "gameSourceAssessmentReference"@en ; rdfs:comment "Supporting versioned source."@en .
 
-e:gameConditionalApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:GameConditionalApplication ; rdfs:range xsd:string ; rdfs:label "gameConditionalApplicationStatus"@en ; rdfs:comment "Premise status: assumptions-satisfied, assumptions-violated or unresolved; never proof status."@en .
-
 e:gameEquilibriumAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:GameEquilibriumAssessment ; rdfs:range xsd:string ; rdfs:label "gameEquilibriumAssessmentStatus"@en ; rdfs:comment "Candidate verification status: verified-in-model, refuted-in-model or unresolved; not empirical validation."@en .
 
 e:higherOrderBeliefSpecificationOrder a owl:DatatypeProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range xsd:positiveInteger ; rdfs:label "higherOrderBeliefSpecificationOrder"@en ; rdfs:comment "Finite described order of an attributed belief hierarchy, not an assumption of infinite common knowledge."@en .
-

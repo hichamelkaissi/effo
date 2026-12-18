@@ -38,7 +38,7 @@ def test_cumulative_registry_tracks_phase_ownership(graphs,registry):
   classes.update(local_c);props.update(local_p)
  assert classes.issubset(set(registry['new_classes']))
  assert props.issubset(set(registry['new_object_properties']))
- assert len(classes)==98 and len(props)==359+len(list(graphs[-1].subjects(RDF.type,OWL.ObjectProperty)))
+ assert len(classes)==98 and len(props)==357+len(list(graphs[-1].subjects(RDF.type,OWL.ObjectProperty)))
 
 def test_declaration_integrity(graph):
  for c in graph.subjects(RDF.type,OWL.Class):

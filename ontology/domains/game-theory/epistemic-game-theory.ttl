@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/epistemic-game-theory> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/game-theory> ;
  rdfs:label "EFFO Phase 3.8 epistemic game theory"@en ;
  rdfs:comment "Finite model-relative epistemic operators, nested beliefs, common knowledge hypotheses and common prior claims; no automatic knowledge or veridicality."@en .
@@ -35,9 +35,9 @@ e:EpistemicVerificationAssessment a owl:Class ; rdfs:subClassOf e:InformationCon
 
 e:EpistemicConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicConditionalRule"@en ; rdfs:comment "A sourced conditional epistemic result with explicit premises and conclusion."@en .
 
-e:EpistemicConditionalApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicConditionalApplication"@en ; rdfs:comment "Assumption-specific applicability assessment of an epistemic rule in a model."@en .
+e:EpistemicConditionalApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ; rdfs:label "EpistemicConditionalApplication"@en ; rdfs:comment "Assumption-specific applicability assessment of an epistemic rule in a model."@en .
 
-e:epistemicGameModelModel a owl:ObjectProperty ; rdfs:domain e:EpistemicGameModel ; rdfs:range e:ModelSpecification ; rdfs:label "epistemicGameModelModel"@en ; rdfs:comment "Model interpreting epistemic game."@en .
+e:epistemicGameModelSpecification a owl:ObjectProperty ; rdfs:domain e:EpistemicGameModel ; rdfs:range e:ModelSpecification ; rdfs:label "epistemicGameModelSpecification"@en ; rdfs:comment "Model interpreting epistemic game."@en .
 
 e:epistemicStateSpaceModel a owl:ObjectProperty ; rdfs:domain e:EpistemicStateSpace ; rdfs:range e:ModelSpecification ; rdfs:label "epistemicStateSpaceModel"@en ; rdfs:comment "Model interpreting possible states."@en .
 
@@ -112,5 +112,3 @@ e:epistemicConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:Ep
 e:nestedEpistemicAttributionNestingDepth a owl:DatatypeProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range xsd:positiveInteger ; rdfs:label "nestedEpistemicAttributionNestingDepth"@en ; rdfs:comment "Finite operator nesting depth, not evidence of common knowledge."@en .
 
 e:epistemicVerificationAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range xsd:string ; rdfs:label "epistemicVerificationAssessmentStatus"@en ; rdfs:comment "Status: verified-in-model, refuted-in-model or unresolved."@en .
-
-e:epistemicConditionalApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range xsd:string ; rdfs:label "epistemicConditionalApplicationStatus"@en ; rdfs:comment "Premise status, not proof: assumptions-satisfied, assumptions-violated or unresolved."@en .

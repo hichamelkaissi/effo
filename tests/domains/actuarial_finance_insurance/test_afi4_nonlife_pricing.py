@@ -42,7 +42,11 @@ def test_afi4_all_vocabulary_annotated_and_typed():
     for name in p['classes']:
         x=E[name]; assert (x,RDF.type,OWL.Class) in g
         assert list(g.objects(x,RDFS.label)) and list(g.objects(x,RDFS.comment))
-        assert len(list(g.objects(x,RDFS.subClassOf)))==1
+        parents = set(g.objects(x,RDFS.subClassOf))
+        if x == E.PricingRegulatoryApplicabilityAssessment:
+            assert parents == {E.EvidenceAssessment, E.RegulatoryApplicabilityAssessment}
+        else:
+            assert len(parents) == 1
     for name in p['object_properties']:
         x=E[name]; assert (x,RDF.type,OWL.ObjectProperty) in g
         assert len(list(g.objects(x,RDFS.domain)))==1 and len(list(g.objects(x,RDFS.range)))==1
@@ -85,8 +89,9 @@ def test_afi4_underwriting_no_automatic_acceptance():
 
 def test_afi4_regulatory_applicability_distinct_from_compliance():
     g=graph()
-    assert (E.pricingRegulatoryApplicabilityAssessmentContext,RDFS.range,E.Context) in g
-    assert (E.pricingRegulatoryApplicabilityAssessmentClaim,RDFS.range,E.Proposition) in g
+    rights = Graph().parse(ROOT / 'ontology/core/rights-obligations.ttl')
+    assert (E.regulatoryAssessmentContext,RDFS.range,E.Context) in rights
+    assert (E.regulatoryAssessmentClaim,RDFS.range,E.Proposition) in rights
     assert (E.pricingRegulatoryApplicabilityAssessmentSource,RDFS.range,E.SourceVersion) in g
     assert not list(g.triples((None,OWL.propertyChainAxiom,None)))
 

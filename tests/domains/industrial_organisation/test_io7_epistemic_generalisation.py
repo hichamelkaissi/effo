@@ -18,8 +18,7 @@ CLASSES=('IndustrialHypothesisAssessment','IndustrialEvidenceDisagreement','Indu
 PROPERTIES=('industrialOrganisationInquiryAssessment','industrialHypothesisAssessmentAssessedAccount','industrialHypothesisAssessmentModel','industrialHypothesisAssessmentClaim',
  'industrialHypothesisAssessmentEvidence','industrialHypothesisAssessmentContext','industrialHypothesisAssessmentSource','industrialHypothesisAssessmentDefeater',
  'industrialHypothesisAssessmentAlternative','industrialOrganisationInquiryReferencedEvidence','industrialEvidenceDisagreementAssessment',
- 'industrialEvidenceDisagreementEvidence','industrialEvidenceDisagreementClaim','industrialTransferAssessmentSourceContext',
- 'industrialTransferAssessmentTargetContext','industrialTransferAssessmentAccount','industrialTransferAssessmentPremise',
+ 'industrialEvidenceDisagreementEvidence','industrialEvidenceDisagreementClaim','industrialTransferAssessmentAccount',
  'industrialTransferAssessmentCandidateClaim','industrialTransferAssessmentDefeater','industrialDefeaterAccountDefeatsClaim',
  'industrialDefeaterAccountEvidence','industrialNovelCaseMappingInquiry','industrialNovelCaseMappingTargetAccount','industrialNovelCaseMappingClaim',
  'industrialEpistemicRevisionPrevious','industrialEpistemicRevisionUpdated','industrialEpistemicRevisionSource',
@@ -81,6 +80,16 @@ def test_no_duplicate_vocabulary_declarations(composite):
   for t in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty):
    for s in g.subjects(RDF.type,t):counts[s]+=1
  assert all(v==1 for v in counts.values()),[(str(k),v) for k,v in counts.items() if v>1]
+
+def test_transfer_roles_reuse_the_shared_domains(schema):
+    evaluation = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+    for name, range_name in (('transferSourceContext', 'Context'), ('transferTargetContext', 'Context'),
+                             ('transferBridgePremise', 'Proposition')):
+        assert (E[name], RDF.type, OWL.ObjectProperty) not in schema
+        assert (E[name], RDFS.domain, E.ContextTransferAssessment) in evaluation
+        assert (E[name], RDFS.range, E[range_name]) in evaluation
+    assert (E.IndustrialTransferAssessment, RDFS.subClassOf, E.ContextTransferAssessment) in schema
+
 
 def test_no_closed_world_or_premature_identity(schema):
  for predicate in (OWL.equivalentClass,OWL.disjointWith,OWL.sameAs,OWL.differentFrom,OWL.hasKey,
@@ -144,8 +153,8 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
  g.add((n.inferenceB,E.industrialHypothesisAssessmentEvidence,n.studyTwo))
  g.add((n.disagreement,E.industrialEvidenceDisagreementAssessment,n.inferenceA))
  g.add((n.disagreement,E.industrialEvidenceDisagreementAssessment,n.inferenceB))
- g.add((n.transfer,E.industrialTransferAssessmentSourceContext,n.consumerPaymentNetwork))
- g.add((n.transfer,E.industrialTransferAssessmentTargetContext,n.energyCreditNetwork))
+ g.add((n.transfer,E.transferSourceContext,n.consumerPaymentNetwork))
+ g.add((n.transfer,E.transferTargetContext,n.energyCreditNetwork))
  g.add((n.transfer,E.industrialTransferAssessmentDefeater,n.defeater))
  g.add((n.defeater,E.industrialDefeaterAccountDefeatsClaim,n.unchangedDemandAssumption))
  g.add((n.newMechanism,E.industrialNovelCaseMappingInquiry,n.marketInquiry))
@@ -159,7 +168,7 @@ def test_unseen_market_supports_rival_hypotheses_conflict_transfer_and_defeater(
  assert (n.marketInquiry,E.industrialOrganisationInquiryReferencedEvidence,n.studyOne) in inferred
  assert (n.marketInquiry,E.industrialOrganisationInquiryReferencedEvidence,n.studyTwo) in inferred
  assert set(g.objects(n.disagreement,E.industrialEvidenceDisagreementAssessment))=={n.inferenceA,n.inferenceB}
- assert set(g.objects(n.transfer,E.industrialTransferAssessmentSourceContext))!={n.energyCreditNetwork}
+ assert set(g.objects(n.transfer,E.transferSourceContext))!={n.energyCreditNetwork}
  assert not list(g.triples((n.conditionalEntryConclusion,RDF.type,E.ScientificResult)))
  assert not list(g.triples((n.marketInquiry,E.competitionRegulatoryAssessmentConclusion,None)))
  assert not list(g.triples((n.transfer,OWL.sameAs,None)))

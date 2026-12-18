@@ -1,5 +1,40 @@
 # EFFO repository-wide ontology coherence repair
 
+## Cross-domain assessment vocabulary
+
+The current vocabulary records premise applicability with one predicate,
+`premiseApplicabilityStatus`. Existing application classes retain their
+model-specific SHACL checks. Solow, Ramsey and Diamond transfer assessments
+use the same relations for the model proposition, evidence, warrant and
+disposition. Their profiles still check which kind of model proposition is
+being transferred. An empirical warrant must address the recorded bridge
+premises and match the target proposition and evaluation context.
+
+Transfer assessments and provisional novel-case mappings are now declared in
+the optional epistemic evaluation extension. Specialist classes can carry
+their own model, method, legal or empirical qualifications while sharing the
+common vocabulary. A report, the propositions it contains, the evidence that
+bears on them, and a conclusion warranted for a particular inquiry all remain
+independently representable. These choices draw on Jennifer Nagel's discussion
+of Gettier cases and testimony and Peter Godfrey-Smith's discussion of evidence,
+explanatory inference and models.
+
+The cross-domain assessment entries in
+`registry/governance/ontology-consolidation-v1.json` record the approved
+predicate replacements and former named domains and ranges. For data that
+relied on an old predicate to infer a specialist type, make that type explicit
+before changing the predicate. Use the target relation only where the original
+predicate's role applies. For example, evidence used by an assessment and an
+evidence item being appraised have different graph relations. Regulatory rule,
+rule text, source version, jurisdiction and period remain independently
+queryable.
+
+The A2 paper pilot is bound to its original path-to-blob manifest. Later
+ontology modules can extend `main` while the test still verifies each of the
+original source blobs. The authored assessment and transfer examples exercise
+the shared rule and its epistemic safeguards. Independently selected held-out
+papers require a separate empirical evaluation.
+
 This repair is limited to **confirmed** cross-module OWL/RDFS property-IRI collisions and preventative governance. It does not merge classes because their labels resemble one another, weaken existing class restrictions, or alter the core rights, mechanisms and financial risk vocabulary.
 
 ## Semantic repair

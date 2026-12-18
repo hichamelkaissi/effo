@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/epistemic-guardian> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-guardian/0.1.0-alpha.1> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-guardian/0.1.0-alpha.2> ;
   owl:imports <https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning> ;
   rdfs:label "EFFO Epistemic Guardian: scoped authority, inferential warrant and economic reliance"@en ;
   rdfs:comment "Versioned epistemic and economic-reliance vocabulary. It records assessments and obligations of explanation, not truth, trustworthiness scores or automatic factual acceptance."@en .
@@ -17,7 +17,7 @@ e:GuardianInferenceWarrant a owl:Class ; rdfs:subClassOf e:InformationContent ; 
 
 e:GuardianRelianceRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianRelianceRecord"@en ; rdfs:comment "An attributed economic agent's reliance upon a particular proposition or assertion during a specified decision, without claiming that the proposition is true."@en .
 
-e:GuardianBeliefRevision a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianBeliefRevision"@en ; rdfs:comment "Recorded revision of one context-dependent epistemic disposition, prompted by identifiable new evidence or a defeater; does not assert objective truth change."@en .
+e:GuardianBeliefRevision a owl:Class ; rdfs:subClassOf e:EpistemicRevisionRecord ; rdfs:label "GuardianBeliefRevision"@en ; rdfs:comment "Recorded revision of one context-dependent epistemic disposition, prompted by identifiable new evidence or a defeater; does not assert objective truth change."@en .
 
 e:GuardianEpistemicDisposition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianEpistemicDisposition"@en ; rdfs:comment "A reviewable, time-indexed and context-specific position about evidential support; not the truth value of its proposition."@en .
 
@@ -80,3 +80,8 @@ e:guardianRevisionLater a owl:ObjectProperty ; rdfs:domain e:GuardianBeliefRevis
 e:guardianRevisionEvidence a owl:ObjectProperty ; rdfs:domain e:GuardianBeliefRevision ; rdfs:range e:EvidenceItem ; rdfs:label "guardianRevisionEvidence"@en ; rdfs:comment "New or newly appraised evidence leading to reassessment."@en .
 
 e:guardianRevisionExplanation a owl:DatatypeProperty ; rdfs:domain e:GuardianBeliefRevision ; rdfs:range xsd:string ; rdfs:label "guardianRevisionExplanation"@en ; rdfs:comment "Why the disposition was reconsidered; does not rewrite or erase prior evidence."@en .
+
+e:empiricalTransferWarrant a owl:ObjectProperty ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:GuardianInferenceWarrant ;
+  rdfs:label "empirical transfer warrant"@en ;
+  rdfs:comment "Recorded warrant for applying a model proposition in an empirical setting, subject to its evidence, premises and evaluation context."@en .

@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-consumer> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-consumer/0.1.0-alpha.1> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-consumer/0.1.0-alpha.2> ;
   owl:imports <https://w3id.org/effo/ontology/domains/effo-integrated-epistemic> ;
   rdfs:label "EFFO Phase 3.2c consumer theory and conditional model applications"@en ;
   rdfs:comment "Model-indexed consumer optimisation and demand duality. Conditional statements are assertions ABOUT a model and its assessed premises, not unqualified truths or proved theorems. Contains the epistemology research profile transitively."@en .
@@ -38,7 +38,7 @@ e:ConsumerParameterSpecification a owl:Class ; rdfs:subClassOf e:InformationCont
 e:ConsumerTheoryRule a owl:Class ; rdfs:subClassOf e:InformationContent ;
   rdfs:label "Consumer theory rule"@en ;
   rdfs:comment "A conditional theorem or model identity schema with an explicitly enumerable set of required propositions and original bibliographic attribution. Presence does NOT constitute proof."@en .
-e:ConsumerRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ;
+e:ConsumerRuleApplication a owl:Class ; rdfs:subClassOf e:ConditionalRuleApplicationAssessment ;
   rdfs:label "Consumer rule application"@en ;
   rdfs:comment "One rule evaluated against assessments for one specified model. Satisfied premises are a data-integrity status only, distinct from truth, proof and empirical confirmation."@en .
 
@@ -99,8 +99,7 @@ e:consumerApplicationClaim a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleAppl
   rdfs:label "consumer application claim"@en ; rdfs:comment "Conclusion that is conditionally attributed to this rule, without promoting it to truth."@en .
 e:consumerApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
   rdfs:label "consumer application epistemic context"@en ; rdfs:comment "Records evaluation standards separately from the mathematical model."@en .
-e:consumerApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:ConsumerRuleApplication ; rdfs:range xsd:string ;
-  rdfs:label "consumer application status"@en ; rdfs:comment "One of assumptions-satisfied, assumptions-violated or unresolved. None means proved, empirically true or known."@en .
+
 
 # Theoretical constructs cannot be silently conflated with observed actions.
 e:MarshallianDemandSpecification owl:disjointWith e:ObservedChoiceRecord .

@@ -56,7 +56,7 @@ def test_ft8_inference_generalises_beyond_finance(g):
  assert E.InformationContent in supers(g,E.AlgorithmicDecisionAccount)
  assert E.DigitalFinancialArrangementAccount in supers(g,E.WealthTechnologyArrangementAccount)
  assert E.FinancialRecommendationAccount in supers(g,E.AlgorithmicPortfolioProposalAccount)
- assert E.EvidenceAssessment in supers(g,E.FinancialAITransferAssessment)
+ assert E.ContextTransferAssessment in supers(g,E.FinancialAITransferAssessment)
  assert (E.financialAITransferTarget,RDFS.range,E.Entity) in g
  assert (E.financialAITransferCondition,RDFS.range,E.Proposition) in g
 

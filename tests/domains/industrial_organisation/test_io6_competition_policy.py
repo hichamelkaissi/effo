@@ -24,9 +24,9 @@ CLASSES = ('CompetitionPolicyInquiry','MergerTransactionSpecification','MergerEf
  'RemedyEffectivenessAssessment','CompetitionRegulatoryAssessment',
  'CompetitionPolicyCounterfactual')
 PROPS = ('competitionPolicyInquiryModel','competitionPolicyInquiryMarket','competitionPolicyInquiryEvidence','competitionPolicyInquiryTheory','competitionPolicyInquiryClaim',
- 'mergerTransactionSpecificationParty','mergerTransactionSpecificationContext','mergerTransactionSpecificationClaim','mergerEffectsAssessmentAssessmentTransaction',
- 'mergerEffectsAssessmentAssessmentMarket','mergerEffectsAssessmentAssessmentModel','mergerEffectsAssessmentAssessmentTheory',
- 'mergerEffectsAssessmentAssessmentClaim','competitionTheoryOfHarmModel','competitionTheoryOfHarmConstraint','competitionTheoryOfHarmClaim','competitionTheoryOfHarmEvidence',
+ 'mergerTransactionSpecificationParty','mergerTransactionSpecificationContext','mergerTransactionSpecificationClaim','mergerEffectsAssessmentTransaction',
+ 'mergerEffectsAssessmentMarket','mergerEffectsAssessmentModel','mergerEffectsAssessmentTheory',
+ 'mergerEffectsAssessmentClaim','competitionTheoryOfHarmModel','competitionTheoryOfHarmConstraint','competitionTheoryOfHarmClaim','competitionTheoryOfHarmEvidence',
  'mergerEfficiencyAccountTransaction','mergerEfficiencyAccountClaim','mergerEfficiencyAccountEvidence','competitionRemedySpecificationAddresses',
  'competitionRemedySpecificationTransaction','competitionRemedySpecificationClaim','competitionRemedySpecificationEvaluation','remedyEffectivenessAssessmentEvaluationClaim',
  'remedyEffectivenessAssessmentEvaluationEvidence','competitionRegulatoryAssessmentInquiry','competitionRegulatoryAssessmentRuleAssessment',

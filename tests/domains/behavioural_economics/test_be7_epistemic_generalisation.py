@@ -2,6 +2,7 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, BNode, URIRef
 from rdflib.collection import Collection
+from scripts.ontology_consolidation_v1 import migrated_version
 
 E=Namespace("https://w3id.org/effo/")
 BASE="https://w3id.org/effo/ontology/domains/"
@@ -9,12 +10,17 @@ ROOT=Path(__file__).resolve().parents[3]
 FOLDER=ROOT/"ontology/domains/behavioural-economics"
 FILE=FOLDER/"behavioural-economics-epistemic-generalisation.ttl"
 PREV=["behavioural-economics-foundations.ttl","behavioural-economics-choice.ttl","behavioural-economics-cognition-beliefs.ttl","behavioural-economics-time-learning.ttl","behavioural-economics-social-strategic.ttl","behavioural-economics-finance-policy.ttl"]
-CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","BehaviouralEvidenceConflict":"InformationContent","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","BehaviouralDefeaterRecord":"InformationContent","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
+CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","BehaviouralEvidenceConflict":"EvidenceDisagreementRecord","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","BehaviouralDefeaterRecord":"InformationContent","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
 PROPERTIES={"caseObservation":"ObservedChoiceRecord","caseQuestion":"Proposition","caseCandidateAccount":"BehaviouralExplanationRecord","caseScope":"Context","caseSource":"SourceVersion","assessedCandidate":"BehaviouralExplanationRecord","assessmentCase":"BehaviouralInquiryCase","assessmentPremise":"Proposition","assessmentEvidenceItem":"EvidenceItem","assessmentFinding":"Proposition","conflictFirstFinding":"Proposition","conflictSecondFinding":"Proposition","conflictContext":"Context","transferSourceContext":"Context","transferTargetContext":"Context","transferCandidate":"BehaviouralExplanationRecord","transferBridgePremise":"Proposition","transferEvaluationClaim":"Proposition","novelMappedCase":"BehaviouralInquiryCase","novelCandidateConcept":"Entity","novelMappingClaim":"Proposition","defeaterTargetsClaim":"Proposition","defeaterEvidence":"EvidenceItem","revisionEarlierAssessment":"EvidenceAssessment","revisionLaterAssessment":"EvidenceAssessment","revisionNewEvidence":"EvidenceItem","generalisationCase":"BehaviouralInquiryCase","generalisationTransfer":"ContextTransferAssessment","caseCandidateEvidence":"EvidenceItem"}
 
 @pytest.fixture(scope="module")
 def g():
     return Graph().parse(FILE,format="turtle")
+
+@pytest.fixture(scope="module")
+def schema(g):
+    evaluation = Graph().parse(ROOT / "ontology/extensions/epistemology/epistemic-evaluation.ttl")
+    return g + evaluation
 
 @pytest.fixture(scope="module")
 def combined():
@@ -39,28 +45,28 @@ def test_direct_previous_import(g):
     assert (URIRef(BASE+"behavioural-economics-epistemic-generalisation"),OWL.imports,URIRef(BASE+"behavioural-economics-finance-policy")) in g
 
 def test_version_iri(g):
-    assert (URIRef(BASE+"behavioural-economics-epistemic-generalisation"),OWL.versionIRI,URIRef(BASE+"behavioural-economics-epistemic-generalisation/0.1.0-alpha.1")) in g
+    assert (URIRef(BASE+"behavioural-economics-epistemic-generalisation"),OWL.versionIRI,migrated_version(ROOT, BASE+"behavioural-economics-epistemic-generalisation/0.1.0-alpha.1")) in g
 
 def test_exact_counts(g):
-    assert len(set(g.subjects(RDF.type,OWL.Class)))==8
-    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==29
+    assert len(set(g.subjects(RDF.type,OWL.Class)))==5
+    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==23
     assert len(set(g.subjects(RDF.type,OWL.DatatypeProperty)))==0
 
 @pytest.mark.parametrize("name,parent",CLASSES.items())
-def test_class_parent(g,name,parent):
-    assert (E[name],RDF.type,OWL.Class) in g
-    assert (E[name],RDFS.subClassOf,E[parent]) in g
+def test_class_parent(schema,name,parent):
+    assert (E[name],RDF.type,OWL.Class) in schema
+    assert (E[name],RDFS.subClassOf,E[parent]) in schema
 
 @pytest.mark.parametrize("name,rng",PROPERTIES.items())
-def test_property_declared_and_typed(g,name,rng):
-    assert (E[name],RDF.type,OWL.ObjectProperty) in g
-    assert (E[name],RDFS.range,E[rng]) in g
-    assert len(list(g.objects(E[name],RDFS.domain)))==1
+def test_property_declared_and_typed(schema,name,rng):
+    assert (E[name],RDF.type,OWL.ObjectProperty) in schema
+    assert (E[name],RDFS.range,E[rng]) in schema
+    assert len(list(schema.objects(E[name],RDFS.domain)))==1
 
 @pytest.mark.parametrize("term",list(CLASSES)+list(PROPERTIES))
-def test_semantic_documentation(g,term):
-    assert list(g.objects(E[term],RDFS.label))
-    assert list(g.objects(E[term],RDFS.comment))
+def test_semantic_documentation(schema,term):
+    assert list(schema.objects(E[term],RDFS.label))
+    assert list(schema.objects(E[term],RDFS.comment))
 
 def test_no_unexpected_redeclaration(combined,g):
     previous=Graph()

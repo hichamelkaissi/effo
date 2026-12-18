@@ -23,7 +23,8 @@ def ancestors(g,name):
 def test_metadata_and_import():
  g=schema(); assert (ONT,RDF.type,OWL.Ontology) in g
  assert (ONT,OWL.versionIRI,migrated_version(ROOT, str(ONT)+'/0.1.0-alpha.1')) in g
- assert set(g.objects(ONT,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-enterprise-risk-capital')}
+ assert set(g.objects(ONT,OWL.imports))=={URIRef('https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-enterprise-risk-capital'),
+                                      URIRef('https://w3id.org/effo/ontology/epistemic-evaluation')}
  assert (ROOT/'ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance-enterprise-risk-capital.ttl').exists()
 
 def test_declared_terms_match_cumulative_register_and_are_unique():
@@ -82,8 +83,8 @@ def test_unseen_payoff_and_rival_models_kg():
            (E.modelB,E.actuarialValuationModelAccountPayoff,E.unknownHybrid),
            (E.modelB,E.actuarialValuationModelAccountScenario,E.scenarioB),
            (E.challenge,RDF.type,E.ActuarialFinanceModelChallenge),
-           (E.challenge,E.actuarialFinanceModelChallengeChallengeTarget,E.modelA),
-           (E.challenge,E.actuarialFinanceModelChallengeChallengeProposition,E.disputedResult)]:data.add(t)
+           (E.challenge,E.actuarialFinanceModelChallengeTarget,E.modelA),
+           (E.challenge,E.actuarialFinanceModelChallengeProposition,E.disputedResult)]:data.add(t)
  assert (E.modelA,E.actuarialValuationModelAccountScenario,E.scenarioA) in data
  assert (E.modelB,E.actuarialValuationModelAccountScenario,E.scenarioB) in data
  assert E.ActuarialModelAccount in ancestors(schema(),'ActuarialValuationModelAccount')

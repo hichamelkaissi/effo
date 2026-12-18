@@ -70,7 +70,7 @@ def test_registry_matches_new_vocabulary(g,register):
     for kind,key in [(OWL.Class,'classes'),(OWL.ObjectProperty,'object_properties'),(OWL.DatatypeProperty,'datatype_properties')]:
         actual=sorted(str(x)[len(str(E)):] for x in g.subjects(RDF.type,kind) if str(x).startswith(str(E)))
         assert actual==p[key]
-    assert len(p['classes'])==15 and len(p['object_properties'])==77 and not p['datatype_properties']
+    assert len(p['classes'])==15 and len(p['object_properties'])==73 and not p['datatype_properties']
     assert register['ontology_iris']['AFI10']==str(ONT)
 
 @pytest.mark.parametrize('leaf,ancestor',[
@@ -80,6 +80,7 @@ def test_registry_matches_new_vocabulary(g,register):
     ('ActuarialDefeaterReview','DefeaterAssessment'),
     ('ActuarialCandidateKGStatement','InformationContent'),
     ('ActuarialRegulatoryScopeAssessment','EvidenceAssessment'),
+    ('ActuarialRegulatoryScopeAssessment','RegulatoryApplicabilityAssessment'),
     ('ActuarialConditionalResultAccount','InformationContent'),
 ])
 def test_semantic_reuse(g,leaf,ancestor):
@@ -100,7 +101,11 @@ def test_new_classes_properties_are_documented_and_not_functional(g,register):
     for name in phase['classes']:
         iri=E[name]
         assert (iri,RDF.type,OWL.Class) in g
-        assert len(list(g.objects(iri,RDFS.subClassOf)))==1
+        parents = set(g.objects(iri, RDFS.subClassOf))
+        if iri == E.ActuarialRegulatoryScopeAssessment:
+            assert parents == {E.EvidenceAssessment, E.RegulatoryApplicabilityAssessment}
+        else:
+            assert len(parents) == 1
         assert list(g.objects(iri,RDFS.label))
         assert list(g.objects(iri,RDFS.comment))
     for name in phase['object_properties']:

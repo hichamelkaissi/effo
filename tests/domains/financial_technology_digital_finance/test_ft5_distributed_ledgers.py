@@ -1,4 +1,5 @@
 """FT5: open-world DLT / crypto-asset competency and incremental-integration contracts."""
+from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
 import json
 import pytest
@@ -26,7 +27,7 @@ def test_ft5_module_identity_and_canonical_imports(graph):
     assert set(graph.objects(URI,OWL.imports)) == {
         URIRef('https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-alternative-finance'),
         URIRef('https://w3id.org/effo/ontology/core/rights-obligations')}
-    assert (URI,OWL.versionIRI,URIRef(str(URI)+'/0.1.0-alpha.1')) in graph
+    assert (URI,OWL.versionIRI,migrated_version(ROOT, str(URIRef(str(URI)+'/0.1.0-alpha.1')))) in graph
 
 def test_ft5_entry_point_exact_and_local_imports(graph):
     g=Graph().parse(ENTRY,format='turtle')
