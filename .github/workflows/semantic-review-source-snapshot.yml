@@ -27,7 +27,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download pinned Python validation dependencies
-        run: python -m pip download --only-binary=:all: -r requirements-ci.txt -d "$RUNNER_TEMP/effo-audit-wheels"
+        run: |
+          python -m pip download --only-binary=:all: -r requirements-ci.txt -d "$RUNNER_TEMP/effo-audit-wheels"
       - uses: actions/upload-artifact@v6
         with:
           name: effo-audit-wheels
