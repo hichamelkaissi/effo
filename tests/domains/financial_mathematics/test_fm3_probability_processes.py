@@ -35,7 +35,7 @@ def test_registry_all_three_phases(graphs,reg):
   assert not cs.intersection(current_c)
   assert not ps.intersection(current_p)
   cs |=current_c;ps |=current_p
- assert len(cs)==46 and len(ps)==174
+ assert len(cs)==45 and len(ps)==168
  assert cs==set().union(*(set(reg['phase_history'][n]['new_classes']) for n in PATHS))
  assert ps==set().union(*(set(reg['phase_history'][n]['new_object_properties']) for n in PATHS))
 

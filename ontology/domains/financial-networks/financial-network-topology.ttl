@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-network-topology> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-topology/0.1.0-alpha.3> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-topology/0.1.0-alpha.4> ;
   owl:imports <https://w3id.org/effo/ontology/domains/financial-network-foundations> ;
   rdfs:label "EFFO financial network topology, exposure and settlement interpretation"@en ;
   rdfs:comment "Additive opt-in layer; no inference of observed links, contagion, payment or truth from a modelled network."@en .
@@ -127,14 +127,17 @@ e:financialNetworkDischargeAssessmentSource a owl:ObjectProperty ; rdfs:domain e
 # xsd:dateTime is supported by OWL 2 DL. xsd:date constraints remain in SHACL.
 e:financialNetworkPaymentInstructionSubmittedAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:dateTime .
 e:financialNetworkPaymentInstructionAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:decimal .
-e:financialNetworkPaymentInstructionUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:string .
+e:financialNetworkPaymentInstructionUnit a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:FinancialNetworkPaymentInstruction e:FinancialNetworkSettlementEventRecord ) ] ; rdfs:range xsd:string ;
+  rdfs:label "payment instruction or settlement event unit"@en ;
+  rdfs:comment "Unit of the amount in this independently specified instruction or reported settlement event."@en .
 e:financialNetworkPaymentInstructionReference a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPaymentInstruction ; rdfs:range xsd:string .
 e:financialNetworkInstructionStatusRecordAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range xsd:dateTime .
 e:financialNetworkInstructionStatusRecordCode a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkInstructionStatusRecord ; rdfs:range xsd:string .
 e:financialNetworkSettlementEventRecordAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:dateTime .
 e:financialNetworkSettlementEventRecordAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:decimal .
-e:financialNetworkSettlementEventRecordUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:string .
-e:financialNetworkSettlementEventRecordStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkSettlementEventRecord ; rdfs:range xsd:string .
+
+
 e:financialNetworkPriorityRuleRank a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range xsd:integer .
 e:financialNetworkPriorityRuleRegime a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkPriorityRule ; rdfs:range xsd:string .
 e:financialNetworkNettingSetNetSetMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkNettingSet ; rdfs:range xsd:string .
@@ -143,7 +146,10 @@ e:financialNetworkNettingSetNetSetLegalStatus a owl:DatatypeProperty ; rdfs:doma
 e:financialNetworkLiquidityStateAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:dateTime .
 e:financialNetworkLiquidityStateUnrestricted a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:decimal .
 e:financialNetworkLiquidityStateUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:string .
-e:financialNetworkLiquidityStateStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLiquidityState ; rdfs:range xsd:string .
+e:financialNetworkLiquidityStateStatus a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:FinancialNetworkLiquidityState e:FinancialNetworkSettlementEventRecord ) ] ; rdfs:range xsd:string ;
+  rdfs:label "settlement record attribution status"@en ;
+  rdfs:comment "Reported, model-assumed or disputed status in the scoped settlement profile."@en .
 e:financialNetworkDischargeAssessmentAt a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:dateTime .
 e:financialNetworkDischargeAssessmentAmount a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:decimal .
 e:financialNetworkDischargeAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkDischargeAssessment ; rdfs:range xsd:string .

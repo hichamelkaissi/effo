@@ -78,7 +78,7 @@ def test_cross_domain_join_spans_network_derivative_accounting_liquidity(finance
       ?credit e:riskDriver ?liability . ?liability a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor ?bank ; e:financialNetworkLiabilityEntrySource ?src .
       ?market e:riskDriver ?derivative . ?derivative a e:OptionArrangement .
       ?funding e:riskScenario ?liq . ?liq e:liquidityScenarioSubject ?bank .
-      ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?src .
+      ?statement a e:AccountingFinancialStatement ; e:representationSource ?src .
     }"""
     assert F.bank in {row.bank for row in finance.query(q)}
 

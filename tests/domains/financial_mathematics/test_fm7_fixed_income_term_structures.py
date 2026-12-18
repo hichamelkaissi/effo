@@ -33,7 +33,7 @@ def test_cumulative_phase_local_ownership(graphs,registry):
   assert not cs & all_c and not ps & all_p
   all_c|=cs;all_p|=ps
  assert all_c==set().union(*(set(registry['phase_history'][f'FM{i}']['new_classes']) for i in range(1,8))) and all_p==set().union(*(set(registry['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,8)))
- assert len(all_c)==116 and len(all_p)>520
+ assert len(all_c)==111 and len(all_p)==522
 def test_declarations_annotated_and_modelled(graph):
  for s in graph.subjects(RDF.type,OWL.Class):
   assert (s,RDFS.subClassOf,None) in graph and (s,RDFS.comment,None) in graph and (s,RDFS.label,None) in graph

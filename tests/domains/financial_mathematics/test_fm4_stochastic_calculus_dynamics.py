@@ -36,7 +36,7 @@ def test_all_four_vocabularies_match_cumulative_registry(graphs,reg):
   assert cs.isdisjoint(classes) and ps.isdisjoint(props)
   cs |= classes;ps |= props
  assert cs.issubset(reg['new_classes']) and ps.issubset(reg['new_object_properties'])
- assert len(cs)==64 and len(ps)==254
+ assert len(cs)==62 and len(ps)==243
 
 def test_local_vocabulary_and_annotations(g,graphs):
  cc={t for gg in graphs.values() for t in gg.subjects(RDF.type,OWL.Class)}
@@ -108,12 +108,12 @@ def test_convergence_requires_separate_evidence(g):
  x=Namespace('https://example.org/fm4/convergence/')
  data=Graph();data.add((x.check,RDF.type,E.FinancialDynamicConvergenceAssessment))
  data.add((x.check,E.financialDynamicConvergenceAssessmentChallenge,x.fails_rough_input_case))
- assert not list(data.triples((x.check,E.financialDynamicConvergenceAssessmentEvidence,None)))
+ assert not list(data.triples((x.check,E.hasEvidence,None)))
  assert (x.check,E.financialDynamicConvergenceAssessmentChallenge,x.fails_rough_input_case) in data
 
 def test_dynamic_mechanism_generalises_without_factual_conclusion(g):
  x=Namespace('https://example.org/fm4/new-paper/')
- data=Graph();data.add((x.bridge,RDF.type,E.FinancialDynamicGeneralisationAssessment))
+ data=Graph();data.add((x.bridge,RDF.type,E.ContextTransferAssessment))
  data.add((x.bridge,E.financialDynamicGeneralisationAssessmentSource,x.weather_model))
  data.add((x.bridge,E.financialDynamicGeneralisationAssessmentTarget,x.financial_model))
  data.add((x.bridge,E.financialDynamicGeneralisationAssessmentCondition,x.transfer_hypothesis))

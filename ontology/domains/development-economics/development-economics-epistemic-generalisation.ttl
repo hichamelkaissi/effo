@@ -6,7 +6,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/domains/development-economics-interventions-causal-evaluation>,
     <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
     <https://w3id.org/effo/ontology/epistemic-guardian>,
@@ -39,11 +39,6 @@ e:DevelopmentAlternativeExplanationAccount a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
   rdfs:label "DevelopmentAlternativeExplanationAccount"@en ;
   rdfs:comment "Explicit alternative or counter-explanation of a development observation or proposed mechanism; coexisting rivals are not an OWL contradiction."@en .
-
-e:DevelopmentEpistemicRevisionAccount a owl:Class ;
-  rdfs:subClassOf e:EpistemicRevisionRecord ;
-  rdfs:label "DevelopmentEpistemicRevisionAccount"@en ;
-  rdfs:comment "Record of a possible change in an assessment after new evidence, criticism or reinterpretation, distinct from historical change in the underlying economy and not itself an assertion of improved knowledge."@en .
 
 e:DevelopmentConditionalReasoningAccount a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
@@ -125,16 +120,6 @@ e:developmentTransferWarrantAssessmentGuardian a owl:ObjectProperty ;
   rdfs:label "developmentTransferWarrantAssessmentGuardian"@en ;
   rdfs:comment "Existing Guardian warrant under review; link does not validate the warrant."@en .
 
-e:developmentTransferWarrantAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentTransferWarrantAssessmentEvidence"@en ;
-  rdfs:comment "Evidence offered for or against the proposed transfer warrant."@en .
-
-e:developmentTransferWarrantAssessmentCondition a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentTransferWarrantAssessmentCondition"@en ;
-  rdfs:comment "Explicit condition, bridge assumption or effect modifier needed for transfer."@en .
-
 e:developmentTransferWarrantAssessmentContext a owl:ObjectProperty ;
   rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:Context ;
   rdfs:label "developmentTransferWarrantAssessmentContext"@en ;
@@ -191,25 +176,20 @@ e:developmentAlternativeExplanationAccountContext a owl:ObjectProperty ;
   rdfs:comment "Context in which the rival explanation may apply."@en .
 
 e:developmentEpistemicRevisionAccountEarlier a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEpistemicRevisionAccount ; rdfs:range e:DevelopmentNovelClaimAssessment ;
+  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:DevelopmentNovelClaimAssessment ;
   rdfs:label "developmentEpistemicRevisionAccountEarlier"@en ;
   rdfs:comment "Earlier assessment, not necessarily erroneous or superseded."@en .
 
 e:developmentEpistemicRevisionAccountLater a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEpistemicRevisionAccount ; rdfs:range e:DevelopmentNovelClaimAssessment ;
+  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:DevelopmentNovelClaimAssessment ;
   rdfs:label "developmentEpistemicRevisionAccountLater"@en ;
   rdfs:comment "Later assessment, not automatically superior or true."@en .
 
 
 e:developmentEpistemicRevisionAccountChallenge a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEpistemicRevisionAccount ; rdfs:range e:GuardianInferenceChallenge ;
+  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:GuardianInferenceChallenge ;
   rdfs:label "developmentEpistemicRevisionAccountChallenge"@en ;
   rdfs:comment "Existing Guardian challenge prompting re-examination."@en .
-
-e:developmentEpistemicRevisionAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEpistemicRevisionAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "developmentEpistemicRevisionAccountSource"@en ;
-  rdfs:comment "Source supporting the account of a revision."@en .
 
 e:developmentConditionalReasoningAccountRule a owl:ObjectProperty ;
   rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:ScopedInferenceRule ;
@@ -245,11 +225,6 @@ e:developmentKnowledgeGraphIntegrationAccountClaim a owl:ObjectProperty ;
   rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:Proposition ;
   rdfs:label "developmentKnowledgeGraphIntegrationAccountClaim"@en ;
   rdfs:comment "Claim being introduced into or reconciled within a knowledge graph, without asserted truth."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountSource"@en ;
-  rdfs:comment "Versioned origin for the integration decision."@en .
 
 e:developmentKnowledgeGraphIntegrationAccountInterpretation a owl:ObjectProperty ;
   rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:ScopedReferentInterpretationRecord ;

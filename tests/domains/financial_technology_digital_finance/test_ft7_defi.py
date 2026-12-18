@@ -31,13 +31,13 @@ def test_ft7_identity_imports_and_root(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in entry
 
 def test_ft7_registry_exact_inventory_and_immutability(g,r):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(21,25),'FT4':(22,32),'FT5':(22,37),'FT6':(24,45),'FT7':(23,48)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44),'FT7':(22,47)}
  assert r['stage'] in {'FT7','FT8','FT9','FT10'}
  assert all(r['stage_counts'][k]=={'classes':a,'properties':b} for k,(a,b) in expected.items())
  for k,(a,b) in expected.items():
   assert sum(x['introduced_in']==k for x in r['classes'])==a
   assert sum(x['introduced_in']==k for x in r['object_properties'])==b
- assert sum(x['introduced_in'] in expected for x in r['classes'])==158 and sum(x['introduced_in'] in expected for x in r['object_properties'])==225
+ assert sum(x['introduced_in'] in expected for x in r['classes'])==153 and sum(x['introduced_in'] in expected for x in r['object_properties'])==223
  assert len({x['iri'] for x in r['classes']})==len(r['classes'])
  assert len({x['iri'] for x in r['object_properties']})==len(r['object_properties'])
  assert {x['iri'] for x in r['classes']}.isdisjoint({x['iri'] for x in r['object_properties']})

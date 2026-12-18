@@ -37,7 +37,7 @@ def test_one_justified_record_class_no_domain_specific_taxonomy():
     g = schema()
     assert set(g.subjects(RDF.type, OWL.Class)) == {E.ScopedReferentInterpretationRecord}
     assert (E.ScopedReferentInterpretationRecord, RDFS.subClassOf, E.InformationContent) in g
-    assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 8
+    assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 7
     assert not list(g.subjects(RDF.type, OWL.DatatypeProperty))
 
 
@@ -58,7 +58,8 @@ def test_all_new_terms_have_labels_and_accurate_ranges():
             assert g.value(t, RDFS.label)
             assert g.value(t, RDFS.comment)
     assert (E.scopedReferentInterpretationRecordContext, RDFS.range, E.Context) in g
-    assert (E.scopedReferentInterpretationRecordSource, RDFS.range, E.SourceVersion) in g
+    context = Graph().parse(ROOT / 'ontology/foundations/context.ttl')
+    assert (E.representationSource, RDFS.range, E.SourceVersion) in context
     assert (E.scopedReferentInterpretationRecordCandidateReferent, RDFS.range, E.Entity) in g
 
 
@@ -153,7 +154,7 @@ def test_missing_source_open_world_not_negation():
 
 def test_ambiguous_sources_fail_closed_for_preview():
     d = load()
-    d.graph(GR.finance).add((X.loanInterpretation, E.scopedReferentInterpretationRecordSource, X.sourceB))
+    d.graph(GR.finance).add((X.loanInterpretation, E.representationSource, X.sourceB))
     r = inspect(d)
     row = next(x for x in r['records'] if x['interpretation'] == str(X.loanInterpretation))
     assert row['status'] == 'incomplete'
@@ -176,7 +177,7 @@ def test_revised_graph_snapshot_does_not_negate_original_claim():
     d = load()
     base = inspect(d)
     original = {x['candidate_id'] for x in base['records'] if x['status'] == 'candidate'}
-    d.graph(GR.finance).remove((X.loanInterpretation, E.scopedReferentInterpretationRecordSource, X.financeSourceV1))
+    d.graph(GR.finance).remove((X.loanInterpretation, E.representationSource, X.financeSourceV1))
     revised = inspect(d)
     revised_ids = {x['candidate_id'] for x in revised['records'] if x['status'] == 'candidate'}
     assert len(original) == 5
@@ -211,7 +212,7 @@ def test_structural_new_domain_without_special_ontology_terms():
     for p,o in ((E.scopedReferentInterpretationRecordRepresentation, rep),
                 (E.scopedReferentInterpretationRecordCandidateReferent, URIRef('urn:effo:rr2:novel:ref')),
                 (E.scopedReferentInterpretationRecordContext, c),
-                (E.scopedReferentInterpretationRecordSource, URIRef('urn:effo:rr2:novel:source-version')),
+                (E.representationSource, URIRef('urn:effo:rr2:novel:source-version')),
                 (E.scopedReferentInterpretationRecordProposition, URIRef('urn:effo:rr2:novel:proposition'))):
         g.add((rec,p,o))
     report = inspect(d)
@@ -232,7 +233,7 @@ def test_soft_shacl_required_properties_are_all_warnings():
             ('representation', E.scopedReferentInterpretationRecordRepresentation),
             ('candidate', E.scopedReferentInterpretationRecordCandidateReferent),
             ('context', E.scopedReferentInterpretationRecordContext),
-            ('source', E.scopedReferentInterpretationRecordSource),
+            ('source', E.representationSource),
             ('proposition', E.scopedReferentInterpretationRecordProposition))}
 
 

@@ -68,7 +68,7 @@ def test_open_world_and_multiple_roles(ec_schema):
     g.add((X.account, RDF.type, E.EnvironmentalPressureAccount))
     closure(g)
     assert (X.account, RDF.type, E.EnvironmentEconomyInteractionAccount) in g
-    assert not list(g.objects(X.account, E.environmentalInteractionSource))
+    assert not list(g.objects(X.account, E.representationSource))
     assert (E.EnvironmentalDependencyAccount, OWL.disjointWith, E.EnvironmentalPressureAccount) not in g
 
 

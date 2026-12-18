@@ -120,7 +120,7 @@ SELECT DISTINCT ?case ?subject ?scenario ?transmission ?response ?oversight
  ?oversight a e:InstitutionalOversightSpecification ;
        e:oversightSubject ?subject ; e:oversightContext ?context ;
        e:oversightSource ?source .
- ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?source ;
+ ?statement a e:AccountingFinancialStatement ; e:representationSource ?source ;
        e:accountingFinancialStatementLine ?line .
  ?line e:accountingStatementLineMeasurement ?measurement .
  ?composition e:positionCompositionMeasurement ?measurement .
@@ -262,7 +262,7 @@ def test_complete_documentary_bank_join_across_six_domain_layers(bank):
 @pytest.mark.parametrize('subject,predicate,replacement', [
     (B7.case, B7.context, B1.futureContext),
     (B7.case, B7.source, B1.alternativeReport),
-    (B7.statement, E.accountingFinancialStatementSource, B1.alternativeReport),
+    (B7.statement, E.representationSource, B1.alternativeReport),
     (B7.networkSnapshot, E.financialNetworkSnapshotSource, B1.alternativeReport),
     (B7.depositLine, E.accountingStatementLineMeasurement, B1.bankLoanAsset),
     (B7.sectorBalance, E.nationalAccountFramework, B7.otherFramework),

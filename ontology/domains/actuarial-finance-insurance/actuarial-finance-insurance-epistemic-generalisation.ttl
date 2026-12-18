@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging>,
               <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies>,
               <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
@@ -42,16 +42,6 @@ e:ActuarialGeneralisationArgument a owl:Class ;
   rdfs:label "ActuarialGeneralisationArgument"@en ;
   rdfs:comment "Reviewable source-to-target transfer argument specifying interpretive bridge, assumptions, warrants, differences and objections; no transfer theorem."@en .
 
-e:ActuarialAssumptionPortabilityAssessment a owl:Class ;
-  rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "ActuarialAssumptionPortabilityAssessment"@en ;
-  rdfs:comment "Contextual appraisal of whether assumptions usable in one model or population remain warranted in another."@en .
-
-e:ActuarialDefeaterReview a owl:Class ;
-  rdfs:subClassOf e:DefeaterAssessment ;
-  rdfs:label "ActuarialDefeaterReview"@en ;
-  rdfs:comment "Review of a rebuttal, undercutting challenge or counterexample to an actuarial claim, inference or transfer."@en .
-
 e:ActuarialCounterfactualAccount a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
   rdfs:label "ActuarialCounterfactualAccount"@en ;
@@ -76,11 +66,6 @@ e:ActuarialKGQualificationAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
   rdfs:label "ActuarialKGQualificationAssessment"@en ;
   rdfs:comment "Evaluation of whether a proposed KG representation is supported, caveated, contested or unsuitable in an identified context; no automatic publication."@en .
-
-e:ActuarialRegulatoryScopeAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment, e:RegulatoryApplicabilityAssessment ;
-  rdfs:label "ActuarialRegulatoryScopeAssessment"@en ;
-  rdfs:comment "Review of a cited legal, supervisory or accounting rule under stated jurisdiction, version, date and factual context; not a compliance determination."@en .
 
 e:ActuarialGeneralisationChallenge a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
@@ -167,11 +152,6 @@ e:actuarialMechanismHypothesisAccountEvidence a owl:ObjectProperty ;
   rdfs:label "actuarialMechanismHypothesisAccountEvidence"@en ;
   rdfs:comment "Evidence relevant to the mechanism, including evidence against it."@en .
 
-e:actuarialMechanismHypothesisAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "actuarialMechanismHypothesisAccountSource"@en ;
-  rdfs:comment "Versioned provenance of the proposal."@en .
-
 e:actuarialMechanismHypothesisAccountContext a owl:ObjectProperty ;
   rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:Context ;
   rdfs:label "actuarialMechanismHypothesisAccountContext"@en ;
@@ -208,22 +188,17 @@ e:actuarialGeneralisationArgumentChallenge a owl:ObjectProperty ;
   rdfs:comment "Objection or counterexample to the proposed transfer."@en .
 
 e:actuarialAssumptionPortabilityAssessmentAssumption a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialAssumptionPortabilityAssessment ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:ActuarialAssumptionSet ;
   rdfs:label "actuarialAssumptionPortabilityAssessmentAssumption"@en ;
   rdfs:comment "Assumption whose applicability to a new setting is assessed."@en .
 
-e:actuarialAssumptionPortabilityAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialAssumptionPortabilityAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "actuarialAssumptionPortabilityAssessmentEvidence"@en ;
-  rdfs:comment "Evidence bearing on portability; not conclusive by default."@en .
-
 e:actuarialAssumptionPortabilityAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialAssumptionPortabilityAssessment ; rdfs:range e:Proposition ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
   rdfs:label "actuarialAssumptionPortabilityAssessmentClaim"@en ;
   rdfs:comment "Proposition concerning scope or transportability being assessed."@en .
 
 e:actuarialDefeaterReviewClaim a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialDefeaterReview ; rdfs:range e:Proposition ;
+  rdfs:domain e:DefeaterAssessment ; rdfs:range e:Proposition ;
   rdfs:label "actuarialDefeaterReviewClaim"@en ;
   rdfs:comment "Candidate rebuttal or undercutting proposition."@en .
 
@@ -362,11 +337,6 @@ e:actuarialKGQualificationAssessmentStatement a owl:ObjectProperty ;
   rdfs:label "actuarialKGQualificationAssessmentStatement"@en ;
   rdfs:comment "Statement being evaluated for qualified KG use."@en .
 
-e:actuarialKGQualificationAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "actuarialKGQualificationAssessmentEvidence"@en ;
-  rdfs:comment "Evidence involved in qualification; acceptance is not implicit."@en .
-
 e:actuarialKGQualificationAssessmentDefeater a owl:ObjectProperty ;
   rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:DefeaterAssessment ;
   rdfs:label "actuarialKGQualificationAssessmentDefeater"@en ;
@@ -383,13 +353,13 @@ e:actuarialKGQualificationAssessmentContext a owl:ObjectProperty ;
   rdfs:comment "Context of the epistemic assessment."@en .
 
 e:actuarialRegulatoryScopeAssessmentRule a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:InformationContent ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:InformationContent ;
   rdfs:label "actuarialRegulatoryScopeAssessmentRule"@en ;
   rdfs:comment "Identified versioned accounting, prudential or supervisory rule text."@en .
 
 
 e:actuarialRegulatoryScopeAssessmentQuestion a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialRegulatoryScopeAssessment ; rdfs:range e:Proposition ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Proposition ;
   rdfs:label "actuarialRegulatoryScopeAssessmentQuestion"@en ;
   rdfs:comment "Question of interpretation or applicability, not legal compliance."@en .
 
@@ -422,11 +392,6 @@ e:actuarialConditionalResultAccountContext a owl:ObjectProperty ;
   rdfs:domain e:ActuarialConditionalResultAccount ; rdfs:range e:Context ;
   rdfs:label "actuarialConditionalResultAccountContext"@en ;
   rdfs:comment "Result scope; transfer to other domains requires separate review."@en .
-
-e:actuarialConditionalResultAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:ActuarialConditionalResultAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "actuarialConditionalResultAccountSource"@en ;
-  rdfs:comment "Source version reporting the candidate result."@en .
 
 e:actuarialReasoningDossierCaseIndexedProposition a owl:ObjectProperty ;
   rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:Proposition ;

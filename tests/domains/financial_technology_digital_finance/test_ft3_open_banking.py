@@ -39,7 +39,7 @@ def test_ft3_exact_new_term_inventory_and_ancestry(documents):
     assert reg['stage'] in {'FT3','FT4','FT5','FT6','FT7','FT8','FT9','FT10'} and reg['stage_counts']['FT3']=={'classes':len(ft3c),'properties':len(ft3p)}
     assert ft3c==set(m.subjects(RDF.type,OWL.Class))
     assert ft3p==set(m.subjects(RDF.type,OWL.ObjectProperty))
-    assert len(ft3c)==21 and len(ft3p)==25
+    assert len(ft3c)==20 and len(ft3p)==25
     assert not any((x,RDF.type,OWL.Class) in old for x in ft3c)
     assert not any((x,RDF.type,OWL.ObjectProperty) in old for x in ft3p)
     assert len({x['iri'] for x in reg['classes']})==len(reg['classes'])
@@ -58,7 +58,7 @@ def test_ft3_properties_resolve_and_are_non_ambiguous(documents):
         domains=list(m.objects(prop,RDFS.domain));ranges=list(m.objects(prop,RDFS.range))
         assert len(domains)==1 and len(ranges)==1
         for term in domains+ranges:
-            assert (term,RDF.type,OWL.Class) in all_graph or term in {E.InformationContent,E.EvidenceAssessment,E.Occurrence,E.Proposition}
+            assert (term,RDF.type,OWL.Class) in all_graph or term in {E.InformationContent,E.EvidenceAssessment,E.Occurrence,E.Proposition,E.ContextTransferAssessment}
 
 def test_ft3_epistemic_non_entailment_guards(documents):
     m,_,_,_=documents

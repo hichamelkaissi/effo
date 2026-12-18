@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth> ;
  rdfs:label "macroeconomic model evolution"@en ;
  rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en .
@@ -55,13 +55,15 @@ e:economicModelEquivalenceAssessmentComparisonRight a owl:ObjectProperty ; rdfs:
 
 e:economicModelRevisionKind a owl:DatatypeProperty ; rdfs:domain e:EconomicModelRevision ; rdfs:range xsd:string ; rdfs:label "economicModelRevisionKind"@en ; rdfs:comment "Proposed lineage description, e.g. revision, extension, hybrid, or reinterpretation; not equivalence."@en .
 
-e:economicAssumptionChangeOperation a owl:DatatypeProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range xsd:string ; rdfs:label "economicAssumptionChangeOperation"@en ; rdfs:comment "Operation: add, remove, relax, strengthen, replace, or retain."@en .
+e:economicAssumptionChangeOperation a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:EconomicAssumptionChange e:EconomicEquationChange ) ] ; rdfs:range xsd:string ;
+  rdfs:label "economic model edit operation"@en ;
+  rdfs:comment "Recorded kind of the proposed model edit. Each local edit profile checks its own permitted operations and endpoints."@en .
 
-e:economicEquationChangeOperation a owl:DatatypeProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range xsd:string ; rdfs:label "economicEquationChangeOperation"@en ; rdfs:comment "Operation: add, remove, replace, or retain."@en .
-
-e:economicAssumptionChangeRationale a owl:DatatypeProperty ; rdfs:domain e:EconomicAssumptionChange ; rdfs:range xsd:string ; rdfs:label "economicAssumptionChangeRationale"@en ; rdfs:comment "Text identifying the mathematical change and its stated scope."@en .
-
-e:economicEquationChangeRationale a owl:DatatypeProperty ; rdfs:domain e:EconomicEquationChange ; rdfs:range xsd:string ; rdfs:label "economicEquationChangeRationale"@en ; rdfs:comment "Text identifying the changed equation or boundary condition and its scope."@en .
+e:economicAssumptionChangeRationale a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:EconomicAssumptionChange e:EconomicEquationChange ) ] ; rdfs:range xsd:string ;
+  rdfs:label "economic model edit rationale"@en ;
+  rdfs:comment "Explanation and scope of the particular assumption or equation change."@en .
 
 e:economicModelChangeImpactStatus a owl:DatatypeProperty ; rdfs:domain e:EconomicModelChangeImpact ; rdfs:range xsd:string ; rdfs:label "economicModelChangeImpactStatus"@en ; rdfs:comment "unresolved, supported, challenged or withdrawn, not a truth value."@en .
 

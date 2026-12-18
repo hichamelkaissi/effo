@@ -3,10 +3,13 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 e:FM4ModelSourceReview a sh:NodeShape ; sh:targetClass e:FinancialDynamicModelAccount ; sh:severity sh:Warning ;
- sh:property [ sh:path e:financialDynamicModelAccountSource ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording model provenance."@en ] .
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording model provenance."@en ] .
 e:FM4SolutionAssumptionReview a sh:NodeShape ; sh:targetClass e:FinancialDynamicSolutionAccount ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialDynamicSolutionAccountCondition ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording solution applicability conditions."@en ] .
 e:FM4ApproximationEvidenceReview a sh:NodeShape ; sh:targetClass e:FinancialDynamicApproximationAccount ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialDynamicApproximationAccountEvidence ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording approximation evidence."@en ] .
-e:FM4GeneralisationReview a sh:NodeShape ; sh:targetClass e:FinancialDynamicGeneralisationAssessment ; sh:severity sh:Warning ;
+e:FM4GeneralisationReview a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM4GeneralisationReview> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialDynamicGeneralisationAssessmentCondition ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider explicitly recording cross-domain transfer assumptions."@en ] .
+
+<urn:effo:shacl:focus:FM4GeneralisationReview> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM4GeneralisationReview>)) }""" .

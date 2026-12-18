@@ -429,7 +429,7 @@ SELECT DISTINCT ?case ?instrument WHERE {
           e:pricingSource ?dealerSource .
  ?clearing e:clearingTradingAccount ?trade ;
            e:clearingTransaction ?transaction ; e:clearingSource ?dealerSource .
- ?statement e:accountingFinancialStatementSource ?issuerSource ; e:accountingFinancialStatementLine ?line .
+ ?statement e:representationSource ?issuerSource ; e:accountingFinancialStatementLine ?line .
  ?line e:accountingStatementLineMeasurement ?measurement .
  ?liquidity e:liquidityScenarioContext ?issueContext ;
             e:liquidityScenarioSource ?issuerSource .

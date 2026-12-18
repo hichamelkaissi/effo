@@ -11,11 +11,11 @@ d:production a e:DiamondProductionSpecification ; e:diamondProductionSpecificati
 d:budget a e:DiamondBudgetConstraint ; e:diamondBudgetConstraintModel d:model ; e:diamondBudgetConstraintText "C_1,t + C_2,t+1/(1+r_t+1) = A_t*w_t; eq. 2.46."^^xsd:string .
 d:euler a e:DiamondEulerCondition ; e:diamondEulerConditionModel d:model ; e:diamondEulerConditionText "C_2,t+1/C_1,t = ((1+r_t+1)/(1+rho))^(1/theta); eq. 2.49. Necessary under CRRA assumptions."^^xsd:string .
 d:capital a e:DiamondCapitalLaw ; e:diamondCapitalLawModel d:model ; e:diamondCapitalLawText "K_t+1 = (w_t*A_t-C_1,t)*L_t; eq. 2.44. Depends on cohort timing and complete saving investment."^^xsd:string .
-d:steady a e:DiamondSteadyStateCandidate ; e:macroEquilibriumCandidateModel d:model ; e:diamondSteadyStateCandidateModel d:model ; e:diamondSteadyStateCandidateStatus "unresolved"^^xsd:string .
+d:steady a e:DiamondSteadyStateCandidate ; e:macroEquilibriumCandidateModel d:model ; e:diamondSteadyStateCandidateModel d:model ; e:solowCandidateStatus "unresolved"^^xsd:string .
 d:efficiency a e:DiamondEfficiencyAssessment ; e:diamondEfficiencyAssessmentModel d:model ; e:diamondEfficiencyAssessmentCandidate d:steady ; e:diamondEfficiencyAssessmentCriterion "Golden-rule capital comparison and Pareto criterion; model-dependent."^^xsd:string ; e:diamondEfficiencyAssessmentStatus "unresolved"^^xsd:string .
-d:multiplicity a e:DiamondMultiplicityAssessment ; e:diamondMultiplicityAssessmentModel d:model ; e:diamondMultiplicityAssessmentStatus "unresolved"^^xsd:string .
-d:claim a e:DiamondConditionalClaim ; e:macroTheoreticalClaimModel d:model ; e:diamondConditionalClaimModel d:model ; e:macroTheoreticalClaimSource d:source ; e:macroTheoreticalClaimPremise d:turnover ; e:diamondConditionalClaimAssumption d:turnover ; e:macroTheoreticalClaimKind "model-prediction"^^xsd:string ; e:diamondConditionalClaimScope "Dynamic inefficiency may arise under some specifications, not a universal result for all OLG economies."^^xsd:string .
-d:transfer a e:DiamondEmpiricalTransfer ; e:empiricalTransferPremise d:claim ; e:empiricalTransferStatus "unresolved"^^xsd:string ; e:assessmentCaveat "No external observations establishing dynamic inefficiency in a particular economy."^^xsd:string .
+d:multiplicity a e:DiamondMultiplicityAssessment ; e:diamondMultiplicityAssessmentModel d:model ; e:diamondEfficiencyAssessmentStatus "unresolved"^^xsd:string .
+d:claim a e:DiamondConditionalClaim ; e:macroTheoreticalClaimModel d:model ; e:diamondConditionalClaimModel d:model ; e:macroTheoreticalClaimSource d:source ; e:macroTheoreticalClaimPremise d:turnover ; e:diamondConditionalClaimAssumption d:turnover ; e:macroTheoreticalClaimKind "model-prediction"^^xsd:string ; e:solowClaimScope "Dynamic inefficiency may arise under some specifications, not a universal result for all OLG economies."^^xsd:string .
+d:transfer a e:ContextTransferAssessment ; e:empiricalTransferPremise d:claim ; e:empiricalTransferStatus "unresolved"^^xsd:string ; e:assessmentCaveat "No external observations establishing dynamic inefficiency in a particular economy."^^xsd:string .
 # A novel, independent model and a three-family hybrid: no inherited textbook-specific requirements.
 d:novelSource a e:SourceVersion ; e:sourceIdentifier "Synthetic future theoretical manuscript, no empirical verification."^^xsd:string .
 d:familyOne a e:MacroeconomicModelFamily .
@@ -31,3 +31,5 @@ d:revision a e:EconomicModelRevision ; e:economicModelRevisionChildModel d:novel
 # A theory that belongs to no existing macroeconomic model family at all.
 d:unclassifiedModel a e:ModelSpecification .
 d:unclassifiedRegistration a e:EconomicNovelModelRegistration ; e:economicNovelModelRegistrationModel d:unclassifiedModel ; e:economicNovelModelRegistrationSource d:novelSource ; e:economicNovelModelRegistrationIdentifier "unclassified-novel-model"^^xsd:string .
+
+<urn:effo:diamond-demo/transfer> <http://purl.org/dc/terms/requires> <https://w3id.org/effo/DiamondTransferShape> .

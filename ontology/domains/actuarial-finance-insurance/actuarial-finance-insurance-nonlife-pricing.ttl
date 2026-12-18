@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models> ;
   rdfs:label "EFFO actuarial finance and insurance non-life pricing (AFI4)"@en ;
   rdfs:comment "Open-world conceptual apparatus for pricing, underwriting, experience rating, credibility and regulatory appraisal, without treating an estimate as a quote, quote as a contract, prediction as causal, or classification as fair. Accommodates unfamiliar rating mechanisms, competing frameworks, uncertain evidence and cross-context transfer. Regulatory applicability requires explicit jurisdiction, product, period and version assessment; no universal rating algorithm or legal conclusion is asserted."@en ;
@@ -92,11 +92,6 @@ e:PricingFairnessAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
   rdfs:label "PricingFairnessAssessment"@en ;
   rdfs:comment "Explicit contextual evaluation of treatment, differential outcomes or applicable conduct standards; predictive accuracy does not entail fairness."@en .
-
-e:PricingRegulatoryApplicabilityAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment, e:RegulatoryApplicabilityAssessment ;
-  rdfs:label "PricingRegulatoryApplicabilityAssessment"@en ;
-  rdfs:comment "Context-, jurisdiction-, date- and product-qualified assessment of whether a regulatory pricing rule applies, without inferring compliance."@en .
 
 e:PricingModelChallengeAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
@@ -293,11 +288,6 @@ e:insuranceRiskSelectionAssessmentClaim a owl:ObjectProperty ;
   rdfs:label "insuranceRiskSelectionAssessmentClaim"@en ;
   rdfs:comment "Candidate statement about selection without stigma or causality inference"@en .
 
-e:insuranceRiskSelectionAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:InsuranceRiskSelectionAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "insuranceRiskSelectionAssessmentEvidence"@en ;
-  rdfs:comment "Selection evidence or counterevidence"@en .
-
 e:pricingExperienceAccountObservation a owl:ObjectProperty ;
   rdfs:domain e:PricingExperienceAccount ; rdfs:range e:LossObservationAccount ;
   rdfs:label "pricingExperienceAccountObservation"@en ;
@@ -337,11 +327,6 @@ e:credibilityAssessmentMethod a owl:ObjectProperty ;
   rdfs:domain e:CredibilityAssessment ; rdfs:range e:CredibilityMethodSpecification ;
   rdfs:label "credibilityAssessmentMethod"@en ;
   rdfs:comment "Method under assessment, not universally warranted"@en .
-
-e:credibilityAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:CredibilityAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "credibilityAssessmentEvidence"@en ;
-  rdfs:comment "Support or challenge concerning credibility weighting"@en .
 
 e:credibilityAssessmentConclusion a owl:ObjectProperty ;
   rdfs:domain e:CredibilityAssessment ; rdfs:range e:Proposition ;
@@ -384,7 +369,7 @@ e:pricingFairnessAssessmentClaim a owl:ObjectProperty ;
   rdfs:comment "Qualified fairness or potential discrimination claim"@en .
 
 e:pricingRegulatoryApplicabilityAssessmentRule a owl:ObjectProperty ;
-  rdfs:domain e:PricingRegulatoryApplicabilityAssessment ; rdfs:range e:InformationContent ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:InformationContent ;
   rdfs:label "pricingRegulatoryApplicabilityAssessmentRule"@en ;
   rdfs:comment "Referenced rule text or obligation description, not judicial ruling"@en .
 
@@ -430,7 +415,7 @@ e:premiumRenewalComparisonAccountContext a owl:ObjectProperty ;
   rdfs:comment "Product, tenure, channel and applicability basis"@en .
 
 e:premiumRenewalComparisonAccountRegulatoryAssessment a owl:ObjectProperty ;
-  rdfs:domain e:PremiumRenewalComparisonAccount ; rdfs:range e:PricingRegulatoryApplicabilityAssessment ;
+  rdfs:domain e:PremiumRenewalComparisonAccount ; rdfs:range e:RegulatoryApplicabilityAssessment ;
   rdfs:label "premiumRenewalComparisonAccountRegulatoryAssessment"@en ;
   rdfs:comment "Optional legally scoped appraisal, not a legal finding"@en .
 

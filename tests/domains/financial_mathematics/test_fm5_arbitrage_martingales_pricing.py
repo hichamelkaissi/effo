@@ -36,7 +36,7 @@ def test_registry_phase_ownership_and_cumulative_uniqueness(graphs,registry):
   assert not seen_c.intersection(cc) and not seen_p.intersection(pp)
   seen_c.update(cc);seen_p.update(pp)
  assert seen_c.issubset(registry['new_classes']) and seen_p.issubset(registry['new_object_properties'])
- assert len(seen_c)==82 and len(seen_p)==351
+ assert len(seen_c)==79 and len(seen_p)==339
 
 def test_declarations_well_formed(g):
  for cls in g.subjects(RDF.type,OWL.Class):
@@ -93,7 +93,7 @@ def test_model_pricing_discrepancy_not_trade_execution():
 
 def test_new_paper_transfer_still_needs_bridge():
  x=Namespace('https://example.org/fm5/unseen/'); data=Graph()
- data.add((x.transfer,RDF.type,E.FinancialPricingGeneralisationAssessment))
+ data.add((x.transfer,RDF.type,E.ContextTransferAssessment))
  data.add((x.transfer,E.financialPricingGeneralisationAssessmentSource,x.pricing_electricity))
  data.add((x.transfer,E.financialPricingGeneralisationAssessmentTarget,x.pricing_credit_networks))
  data.add((x.transfer,E.financialPricingGeneralisationAssessmentChallenge,x.delivery_not_spannable))

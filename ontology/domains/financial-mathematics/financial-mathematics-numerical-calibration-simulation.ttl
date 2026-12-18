@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control> ;
  rdfs:label "EFFO FM9: numerical methods, calibration and simulation"@en ;
  rdfs:comment "Opt-in FM9 numerical methods and computational inquiry vocabulary. Model, method, calibration estimate, simulation and evidence are distinct; no universal discretisation, estimation algorithm, financial pricing theorem, empirical observation, convergence, compliance or mathematical correctness is entailed by these declarations."@en ;
@@ -95,11 +95,6 @@ e:FinancialComputationalReproducibilityAssessment a owl:Class ;
  rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
  rdfs:label "FinancialComputationalReproducibilityAssessment"@en ;
  rdfs:comment "Assessment of code, numerical settings, data lineage and reproducibility conditions, not a claim of replication success."@en .
-
-e:FinancialComputationalGeneralisationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalGeneralisationAssessment ;
- rdfs:label "FinancialComputationalGeneralisationAssessment"@en ;
- rdfs:comment "Proposed transfer of a numerical or computational method to an unfamiliar mathematical or non-financial problem with stated limitations."@en .
 
 e:FinancialComputationalRegulatoryAssessment a owl:Class ;
  rdfs:subClassOf e:FinancialMathematicalRegulatoryAssessment ;
@@ -276,12 +271,6 @@ e:financialNumericalErrorAssessmentCondition a owl:ObjectProperty ;
  rdfs:label "financialNumericalErrorAssessmentCondition"@en ;
  rdfs:comment "Conditions under which a claim about error would hold."@en .
 
-e:financialNumericalErrorAssessmentEvidence a owl:ObjectProperty ;
- rdfs:subPropertyOf e:hasEvidence ;
- rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialNumericalErrorAssessmentEvidence"@en ;
- rdfs:comment "Evidence supporting or challenging the error assessment."@en .
-
 e:financialNumericalErrorAssessmentContext a owl:ObjectProperty ;
  rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:Context ;
  rdfs:label "financialNumericalErrorAssessmentContext"@en ;
@@ -296,11 +285,6 @@ e:financialConvergenceEvidenceAssessmentCriterion a owl:ObjectProperty ;
  rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialConvergenceEvidenceAssessmentCriterion"@en ;
  rdfs:comment "Convergence or stability claim with explicit conditions."@en .
-
-e:financialConvergenceEvidenceAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialConvergenceEvidenceAssessmentEvidence"@en ;
- rdfs:comment "Proof, numerical challenge or test result."@en .
 
 e:financialConvergenceEvidenceAssessmentCounterexample a owl:ObjectProperty ;
  rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:EvidenceItem ;
@@ -552,11 +536,6 @@ e:financialUncertaintyQuantificationAssessmentStructural a owl:ObjectProperty ;
  rdfs:label "financialUncertaintyQuantificationAssessmentStructural"@en ;
  rdfs:comment "Model assumptions or structural uncertainty."@en .
 
-e:financialUncertaintyQuantificationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialUncertaintyQuantificationAssessmentEvidence"@en ;
- rdfs:comment "Support or challenge to uncertainty claims."@en .
-
 e:financialUncertaintyQuantificationAssessmentContext a owl:ObjectProperty ;
  rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:Context ;
  rdfs:label "financialUncertaintyQuantificationAssessmentContext"@en ;
@@ -602,11 +581,6 @@ e:financialComputationalReproducibilityAssessmentData a owl:ObjectProperty ;
  rdfs:label "financialComputationalReproducibilityAssessmentData"@en ;
  rdfs:comment "Input data provenance and transformations."@en .
 
-e:financialComputationalReproducibilityAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialComputationalReproducibilityAssessmentEvidence"@en ;
- rdfs:comment "Replication or discrepancy evidence."@en .
-
 e:financialComputationalReproducibilityAssessmentVersion a owl:ObjectProperty ;
  rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:SourceVersion ;
  rdfs:label "financialComputationalReproducibilityAssessmentVersion"@en ;
@@ -618,22 +592,17 @@ e:financialComputationalReproducibilityAssessmentCondition a owl:ObjectProperty 
  rdfs:comment "Reproducibility conditions."@en .
 
 e:financialComputationalGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:InformationContent ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ;
  rdfs:label "financialComputationalGeneralisationAssessmentSource"@en ;
  rdfs:comment "Mathematical or computational source mechanism."@en .
 
 e:financialComputationalGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:InformationContent ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ;
  rdfs:label "financialComputationalGeneralisationAssessmentTarget"@en ;
  rdfs:comment "Potentially unfamiliar target problem or domain."@en .
 
-e:financialComputationalGeneralisationAssessmentBridge a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialComputationalGeneralisationAssessmentBridge"@en ;
- rdfs:comment "Conditional structural transfer premise."@en .
-
 e:financialComputationalGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialComputationalGeneralisationAssessmentChallenge"@en ;
  rdfs:comment "Counterexample or limitation."@en .
 
@@ -653,9 +622,3 @@ e:financialComputationalRegulatoryAssessmentRequirement a owl:ObjectProperty ;
  rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialComputationalRegulatoryAssessmentRequirement"@en ;
  rdfs:comment "Attributed regulatory expectation or requirement, not assumed applicable."@en .
-
-e:financialComputationalRegulatoryAssessmentEvidence a owl:ObjectProperty ;
- rdfs:subPropertyOf e:hasEvidence ;
- rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialComputationalRegulatoryAssessmentEvidence"@en ;
- rdfs:comment "Evidence relevant to regulatory review."@en .

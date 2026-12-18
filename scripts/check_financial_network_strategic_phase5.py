@@ -56,7 +56,7 @@ def read_model(graph, model):
         raise StrategicInputError('Unmarked strategic model')
     snapshot = one(graph, model, E.financialNetworkStrategicRepaymentModelSnapshot)
     window = one(graph, model, E.financialNetworkStrategicRepaymentModelWindow)
-    unit = literal_text(graph, model, E.financialNetworkStrategicRepaymentModelUnit)
+    unit = literal_text(graph, model, E.financialNetworkENModelUnit)
     if unit != str(one(graph, snapshot, E.financialNetworkSnapshotUnit)):
         raise StrategicInputError('Snapshot denomination differs from model')
     members = set(graph.objects(snapshot, E.financialNetworkSnapshotMember))
@@ -91,7 +91,7 @@ def read_model(graph, model):
         'proportional-liabilities', 'interim-reserve-before-final-settlement',
         'separately-pledged-late-interest', 'nonrecycling-terminal-principal',
     }
-    supplied_kinds = {literal_text(graph, a, E.financialNetworkStrategicAssumptionKind)
+    supplied_kinds = {literal_text(graph, a, E.financialNetworkENAssumptionKind)
                      for a in graph.objects(model, E.financialNetworkStrategicRepaymentModelAssumption)}
     if supplied_kinds != required_kinds:
         raise StrategicInputError('The exact conditional model assumptions must be explicit')

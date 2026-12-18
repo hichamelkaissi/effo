@@ -40,8 +40,8 @@ f:adoptCompleteness a e:AssumptionAssessment ; e:modelAssumptionAssessment f:euM
 f:adoptRepresentation a e:AssumptionAssessment ; e:modelAssumptionAssessment f:euModel ; e:assessedProposition f:representation ; e:assessmentSource f:source ; e:assumptionDisposition "adopted"^^xsd:string .
 f:rejectIndependence a e:AssumptionAssessment ; e:modelAssumptionAssessment f:ambiguousModel ; e:assessedProposition f:independence ; e:assessmentSource f:source ; e:assumptionDisposition "rejected"^^xsd:string .
 f:unknownCompleteness a e:AssumptionAssessment ; e:modelAssumptionAssessment f:ambiguousModel ; e:assessedProposition f:completeness ; e:assessmentSource f:source ; e:assumptionDisposition "undecided"^^xsd:string .
-f:validApplication a e:UncertaintyRuleApplication ; e:ruleApplicationAssessmentModel f:euModel ; e:uncertaintyApplicationRule f:rule ; e:ruleApplicationPremiseAssessment f:adoptIndependence, f:adoptCompleteness, f:adoptRepresentation ; e:ruleApplicationCandidateConclusion f:euClaim ; e:ruleApplicationAssessmentContext f:ctxEU ; e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string .
-f:alternativeApplication a e:UncertaintyRuleApplication ; e:ruleApplicationAssessmentModel f:ambiguousModel ; e:uncertaintyApplicationRule f:rule ; e:ruleApplicationPremiseAssessment f:rejectIndependence, f:unknownCompleteness ; e:ruleApplicationCandidateConclusion f:euClaim ; e:ruleApplicationAssessmentContext f:ctxAmbiguous ; e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string .
+f:validApplication a e:ConditionalRuleApplicationAssessment ; e:ruleApplicationAssessmentModel f:euModel ; e:ruleApplicationAssessmentRule f:rule ; e:ruleApplicationPremiseAssessment f:adoptIndependence, f:adoptCompleteness, f:adoptRepresentation ; e:ruleApplicationCandidateConclusion f:euClaim ; e:ruleApplicationAssessmentContext f:ctxEU ; e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string .
+f:alternativeApplication a e:ConditionalRuleApplicationAssessment ; e:ruleApplicationAssessmentModel f:ambiguousModel ; e:ruleApplicationAssessmentRule f:rule ; e:ruleApplicationPremiseAssessment f:rejectIndependence, f:unknownCompleteness ; e:ruleApplicationCandidateConclusion f:euClaim ; e:ruleApplicationAssessmentContext f:ctxAmbiguous ; e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string .
 f:alternativePreferences a e:NonExpectedUtilitySpecification ; e:uncertaintyNonEUModel f:ambiguousModel ; e:uncertaintyNonEUClaim f:ambiguityClaim .
 
 # Additional cross-model examples: subjective belief, ambiguity, and lottery.
@@ -57,3 +57,6 @@ f:representativeBeliefs a e:BeliefRepresentationSpecification ;
  e:uncertaintyBeliefModel f:euModel ;
  e:uncertaintyBeliefModelAgent f:representativeHousehold ;
  e:uncertaintyBeliefClaim f:beliefClaim .
+
+<https://w3id.org/effo/fixture/domains/micro/uncertainty/alternativeApplication> <http://purl.org/dc/terms/requires> <https://w3id.org/effo/UncertaintyModelConsistency8> .
+<https://w3id.org/effo/fixture/domains/micro/uncertainty/validApplication> <http://purl.org/dc/terms/requires> <https://w3id.org/effo/UncertaintyModelConsistency8> .

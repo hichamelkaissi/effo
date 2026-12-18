@@ -10,6 +10,7 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import canonical_iri
 
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 
@@ -135,7 +136,9 @@ def validate(root: Path = ROOT):
         if name in review_terms:
             errors.append(f"Duplicate review candidate: {name}")
         review_terms.add(name)
-        for term in (E[name], E[reuse]):
+        # The review inventory names the historical terms. The successor
+        # vocabulary may reuse an existing declared class for a retired term.
+        for term in (canonical_iri(root, E[name]), canonical_iri(root, E[reuse])):
             if not any((term, RDF.type, kind) in ontology for kind in TYPES.values()):
                 errors.append(f"Review candidate references undeclared term: {term}")
         if any(not entry.get(key, "").strip() for key in ("disposition", "question", "reason")):

@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/diamond-overlapping-generations-growth> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/diamond-overlapping-generations-growth/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/diamond-overlapping-generations-growth/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution> ;
  rdfs:label "diamond overlapping generations growth"@en ;
  rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en .
@@ -30,8 +30,6 @@ e:DiamondEfficiencyAssessment a owl:Class ; rdfs:subClassOf e:InformationContent
 e:DiamondMultiplicityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondMultiplicityAssessment"@en ; rdfs:comment "Assessment of multiple stationary equilibria or indeterminate transition dynamics under a model."@en .
 
 e:DiamondConditionalClaim a owl:Class ; rdfs:subClassOf e:MacroTheoreticalClaim ; rdfs:label "DiamondConditionalClaim"@en ; rdfs:comment "A precise model-scoped proposition about growth, welfare or equilibrium, conditioned on explicit premises."@en .
-
-e:DiamondEmpiricalTransfer a owl:Class ; rdfs:subClassOf e:ContextTransferAssessment ; rdfs:label "DiamondEmpiricalTransfer"@en ; rdfs:comment "Guardian-aware assessment of the transfer from a theoretical OLG prediction to observed economies."@en .
 
 e:diamondOverlappingGenerationsModelCohort a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondCohortSpecification ; rdfs:label "diamondOverlappingGenerationsModelCohort"@en ; rdfs:comment "Cohort within the stated OLG specification."@en .
 
@@ -79,12 +77,9 @@ e:diamondEulerConditionText a owl:DatatypeProperty ; rdfs:domain e:DiamondEulerC
 
 e:diamondCapitalLawText a owl:DatatypeProperty ; rdfs:domain e:DiamondCapitalLaw ; rdfs:range xsd:string ; rdfs:label "diamondCapitalLawText"@en ; rdfs:comment "Discrete-time capital transition, demographics, timing and depreciation."@en .
 
-e:diamondSteadyStateCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondSteadyStateCandidate ; rdfs:range xsd:string ; rdfs:label "diamondSteadyStateCandidateStatus"@en ; rdfs:comment "candidate, derived, or unresolved; not a factual assertion about economies."@en .
-
-e:diamondEfficiencyAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range xsd:string ; rdfs:label "diamondEfficiencyAssessmentStatus"@en ; rdfs:comment "unresolved, supported or challenged; no automatic efficiency claim."@en .
+e:diamondEfficiencyAssessmentStatus a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:DiamondEfficiencyAssessment e:DiamondMultiplicityAssessment ) ] ; rdfs:range xsd:string ;
+  rdfs:label "Diamond assessment support status"@en ;
+  rdfs:comment "Recorded support status for the claim evaluated in this Diamond assessment."@en .
 
 e:diamondEfficiencyAssessmentCriterion a owl:DatatypeProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range xsd:string ; rdfs:label "diamondEfficiencyAssessmentCriterion"@en ; rdfs:comment "Specified efficiency criterion such as Pareto efficiency or golden-rule comparison."@en .
-
-e:diamondMultiplicityAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondMultiplicityAssessment ; rdfs:range xsd:string ; rdfs:label "diamondMultiplicityAssessmentStatus"@en ; rdfs:comment "unresolved, supported or challenged; uniqueness not automatic."@en .
-
-e:diamondConditionalClaimScope a owl:DatatypeProperty ; rdfs:domain e:DiamondConditionalClaim ; rdfs:range xsd:string ; rdfs:label "diamondConditionalClaimScope"@en ; rdfs:comment "Explicit scope and necessary assumptions for this proposition."@en .

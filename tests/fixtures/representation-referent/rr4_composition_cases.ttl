@@ -4,22 +4,28 @@
 # Proposed AND-join: two independent conditional candidates -> join -> final.
 # Neither the premises nor the target conclusion is asserted as a world fact.
 r:integratedQuestion a e:ScopedMechanismComposition ;
- e:scopedMechanismCompositionContext r:studyContext ; e:scopedMechanismCompositionSource r:compositionSourceV1 ;
+ e:scopedMechanismCompositionContext r:studyContext ; e:representationSource r:compositionSourceV1 ;
  e:scopedMechanismCompositionGoal r:conditionalFinal ;
  e:scopedMechanismCompositionStep r:stepBio, r:stepCare, r:stepJoint, r:stepFinal .
 
 r:stepBio a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepGeneralisationAssessment r:financeBiologyReview ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:sourceVersionA ; e:conditionalCompositionStepConclusion r:conditionalBio .
+ e:representationSource r:sourceVersionA ; e:conditionalCompositionStepConclusion r:conditionalBio .
 r:stepCare a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepGeneralisationAssessment r:financeCareReview ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:sourceVersionB ; e:conditionalCompositionStepConclusion r:conditionalCare .
+ e:representationSource r:sourceVersionB ; e:conditionalCompositionStepConclusion r:conditionalCare .
 r:stepJoint a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepGeneralisationAssessment r:combinedReview ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:sourceVersionC ; e:conditionalCompositionStepConclusion r:conditionalJoint ;
+ e:representationSource r:sourceVersionC ; e:conditionalCompositionStepConclusion r:conditionalJoint ;
  e:conditionalCompositionStepPremise r:conditionalBio, r:conditionalCare ;
  e:conditionalCompositionStepDependsOn r:stepBio, r:stepCare .
 r:stepFinal a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepGeneralisationAssessment r:finalReview ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:sourceVersionD ; e:conditionalCompositionStepConclusion r:conditionalFinal ;
+ e:representationSource r:sourceVersionD ; e:conditionalCompositionStepConclusion r:conditionalFinal ;
  e:conditionalCompositionStepPremise r:conditionalJoint ; e:conditionalCompositionStepDependsOn r:stepJoint .
+
+<urn:effo:rr4:example:compositionSourceV1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceVersionA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceVersionB> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceVersionC> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceVersionD> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .

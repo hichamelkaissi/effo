@@ -1,4 +1,5 @@
 from pathlib import Path
+from scripts.ontology_consolidation_v1 import migrate_vocabulary_removal_graph
 import pytest
 from rdflib import Graph, Literal, Namespace
 from rdflib.namespace import OWL, RDF, RDFS, SH, XSD
@@ -50,8 +51,8 @@ def test_candidate_defeater_kinds_qualify_an_open_challenge():
     schema = graph('ontology/extensions/epistemology/epistemic-evaluation.ttl')
     behavioural = graph('ontology/domains/behavioural-economics/behavioural-economics-epistemic-generalisation.ttl')
     industrial = graph('ontology/domains/industrial-organisation/industrial-organisation-epistemic-generalisation.ttl')
-    assert (E.BehaviouralDefeaterRecord, RDFS.subClassOf, E.CandidateDefeaterRecord) in behavioural
-    assert (E.IndustrialDefeaterAccount, RDFS.subClassOf, E.CandidateDefeaterRecord) in industrial
+    assert (E.defeaterEvidence, RDFS.domain, E.CandidateDefeaterRecord) in behavioural
+    assert (E.industrialDefeaterAccountEvidence, RDFS.domain, E.CandidateDefeaterRecord) in industrial
     assert set(schema.objects(E.CandidateDefeaterRecord, RDFS.subClassOf)) == {E.InformationContent}
 
     shapes = graph('constraints/extensions/epistemology/epistemic-evaluation.ttl')
@@ -60,8 +61,8 @@ def test_candidate_defeater_kinds_qualify_an_open_challenge():
     data += industrial
     data.add((EX.claim, RDF.type, E.Proposition))
     for candidate, kind, challenge in (
-        (EX.behavioural, 'rebutting', E.BehaviouralDefeaterRecord),
-        (EX.industrial, 'undercutting', E.IndustrialDefeaterAccount),
+        (EX.behavioural, 'rebutting', E.CandidateDefeaterRecord),
+        (EX.industrial, 'undercutting', E.CandidateDefeaterRecord),
         (EX.unfamiliar, None, E.CandidateDefeaterRecord),
     ):
         data.add((candidate, RDF.type, challenge))
@@ -84,8 +85,10 @@ def test_assessment_revisions_keep_assessment_and_disposition_endpoints_distinct
     data = graph('ontology/extensions/epistemology/epistemic-evaluation.ttl')
     data += graph('ontology/domains/industrial-organisation/industrial-organisation-epistemic-generalisation.ttl')
     data += graph('ontology/extensions/epistemology/epistemic-guardian.ttl')
-    data.add((EX.revision, E.industrialEpistemicRevisionPrevious, EX.old_assessment))
-    data.add((EX.revision, E.industrialEpistemicRevisionUpdated, EX.new_assessment))
+    legacy = Graph()
+    legacy.add((EX.revision, E.industrialEpistemicRevisionPrevious, EX.old_assessment))
+    legacy.add((EX.revision, E.industrialEpistemicRevisionUpdated, EX.new_assessment))
+    data += migrate_vocabulary_removal_graph(legacy)
     data.add((EX.guardian_revision, E.guardianRevisionEarlier, EX.prior_disposition))
     data.add((EX.guardian_revision, E.guardianRevisionLater, EX.later_disposition))
     data.add((EX.guardian_revision, E.revisionNewEvidence, EX.reappraised_evidence))

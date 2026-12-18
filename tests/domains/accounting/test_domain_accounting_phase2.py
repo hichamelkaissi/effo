@@ -64,7 +64,7 @@ def test_combined_real_pyshacl_positive():
 @pytest.mark.parametrize('node,path',[
  ('allocation','accountingPeriodAllocationFramework'),('allocation','accountingPeriodAllocationSource'),
  ('allocation','accountingPeriodAllocationRecognisedPeriod'),('assessment','accountingMeasurementAssessmentFramework'),
- ('assessment','accountingMeasurementAssessmentSource'),('assessment','accountingMeasurementAssessmentPeriod'),
+ ('assessment','representationSource'),('assessment','accountingMeasurementAssessmentPeriod'),
  ('assessment','accountingMeasurementAssessmentMeasurement')])
 def test_missing_required_fields(node,path):
  g=graph();g.remove((A[node],E[path],None))

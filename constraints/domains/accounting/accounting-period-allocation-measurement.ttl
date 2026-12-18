@@ -10,7 +10,7 @@ e:AccountingPeriodAllocationShape a sh:NodeShape ; sh:targetClass e:AccountingPe
  sh:property [ sh:path e:accountingPeriodAllocationCashPeriod ; sh:class e:TemporalContext ] ;
  sh:property [ sh:path e:accountingPeriodAllocationEntry ; sh:class e:AccountingJournalEntry ] ;
  sh:property [ sh:path e:accountingPeriodAllocationRecognition ; sh:class e:AccountingRecognitionRecord ] ;
- sh:property [ sh:path e:accountingPeriodAllocationRationale ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accountingMeasurementAssessmentRationale ; sh:datatype xsd:string ] ;
  sh:sparql [ sh:message "The period allocation and a linked recognition record cannot specify different accounting frameworks." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE { $this e:accountingPeriodAllocationFramework ?f ; e:accountingPeriodAllocationRecognition ?r .
@@ -18,7 +18,7 @@ e:AccountingPeriodAllocationShape a sh:NodeShape ; sh:targetClass e:AccountingPe
 
 e:AccountingMeasurementAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingMeasurementAssessment ;
  sh:property [ sh:path e:accountingMeasurementAssessmentFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
- sh:property [ sh:path e:accountingMeasurementAssessmentSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
  sh:property [ sh:path e:accountingMeasurementAssessmentPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
  sh:property [ sh:path e:accountingMeasurementAssessmentMeasurement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MonetaryMeasurement ] ;
  sh:property [ sh:path e:accountingMeasurementAssessmentRecognition ; sh:class e:AccountingRecognitionRecord ] ;

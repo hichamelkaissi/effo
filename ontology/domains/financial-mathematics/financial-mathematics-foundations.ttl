@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/core/decisions>,
   <https://w3id.org/effo/ontology/epistemic-evaluation> ;
   rdfs:label "EFFO Financial Mathematics FM1: foundations and model interpretation"@en ;
@@ -68,11 +68,6 @@ e:FinancialMathematicalValidationAssessment a owl:Class ;
   rdfs:label "FinancialMathematicalValidationAssessment"@en ;
   rdfs:comment "Evidence-qualified appraisal of model soundness, implementation, outcomes, limitations or fit for a stated purpose. Not an assertion of correctness."@en .
 
-e:FinancialMathematicalGeneralisationAssessment a owl:Class ;
-  rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "FinancialMathematicalGeneralisationAssessment"@en ;
-  rdfs:comment "Scoped assessment of whether mathematical structure or insights might transfer to an unfamiliar model, instrument, market, historical period or discipline; never unconditional equivalence."@en .
-
 e:FinancialMathematicalRegulatoryAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
   rdfs:label "FinancialMathematicalRegulatoryAssessment"@en ;
@@ -117,11 +112,6 @@ e:financialMathematicalModelAccountContext a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:Context ;
   rdfs:label "financialMathematicalModelAccountContext"@en ;
   rdfs:comment "Context in which the model is described or used."@en .
-
-e:financialMathematicalModelAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialMathematicalModelAccountSource"@en ;
-  rdfs:comment "Versioned source describing the model."@en .
 
 e:financialMathematicalModelAccountQuantity a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:FinancialQuantitySpecification ;
@@ -213,11 +203,6 @@ e:financialModelApplicationAccountContext a owl:ObjectProperty ;
   rdfs:label "financialModelApplicationAccountContext"@en ;
   rdfs:comment "Context of the application."@en .
 
-e:financialModelApplicationAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelApplicationAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialModelApplicationAccountSource"@en ;
-  rdfs:comment "Source reporting an application, not evidence of an executed activity."@en .
-
 e:financialMathematicalResultAccountApplication a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:FinancialModelApplicationAccount ;
   rdfs:label "financialMathematicalResultAccountApplication"@en ;
@@ -232,11 +217,6 @@ e:financialMathematicalResultAccountRepresentation a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:InformationContent ;
   rdfs:label "financialMathematicalResultAccountRepresentation"@en ;
   rdfs:comment "Formula, symbolic statement, data product or output description."@en .
-
-e:financialMathematicalResultAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialMathematicalResultAccountSource"@en ;
-  rdfs:comment "Source reporting the result."@en .
 
 e:financialMathematicalMethodComparisonCandidate a owl:ObjectProperty ;
   rdfs:domain e:FinancialMathematicalMethodComparison ; rdfs:range e:FinancialMathematicalModelAccount ;
@@ -270,12 +250,12 @@ e:financialMathematicalValidationAssessmentChallenge a owl:ObjectProperty ;
   rdfs:comment "Potential limitation, counterexample or challenge under review."@en .
 
 e:financialMathematicalGeneralisationAssessmentSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalGeneralisationAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
   rdfs:label "financialMathematicalGeneralisationAssessmentSource"@en ;
   rdfs:comment "Origin model providing a possible analogue."@en .
 
 e:financialMathematicalGeneralisationAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalGeneralisationAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
   rdfs:label "financialMathematicalGeneralisationAssessmentTarget"@en ;
   rdfs:comment "Possibly unfamiliar target model, not assumed equivalent to the origin."@en .
 

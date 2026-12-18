@@ -9,7 +9,7 @@ e:FM9CalibrationTargetPrompt a sh:NodeShape ;
  sh:property [ sh:path e:financialCalibrationProblemAccountTarget ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying calibration targets or why they are unavailable."@en ] .
 e:FM9ConvergenceEvidencePrompt a sh:NodeShape ;
  sh:targetClass e:FinancialConvergenceEvidenceAssessment ; sh:severity sh:Warning ;
- sh:property [ sh:path e:financialConvergenceEvidenceAssessmentEvidence ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying evidence for this convergence assessment."@en ] .
+ sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying evidence for this convergence assessment."@en ] .
 e:FM9SimulationDesignPrompt a sh:NodeShape ;
  sh:targetClass e:FinancialSimulationOutputAccount ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialSimulationOutputAccountDesign ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying the simulation design."@en ] .
@@ -17,5 +17,8 @@ e:FM9RegulatoryScopePrompt a sh:NodeShape ;
  sh:targetClass e:FinancialComputationalRegulatoryAssessment ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialMathematicalRegulatoryAssessmentContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider specifying jurisdiction and effective time."@en ] .
 e:FM9GeneralisationBridgePrompt a sh:NodeShape ;
- sh:targetClass e:FinancialComputationalGeneralisationAssessment ; sh:severity sh:Warning ;
- sh:property [ sh:path e:financialComputationalGeneralisationAssessmentBridge ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording the conditional bridge between source and target."@en ] .
+ sh:target <urn:effo:shacl:focus:FM9GeneralisationBridgePrompt> ; sh:severity sh:Warning ;
+ sh:property [ sh:path e:transferBridgePremise ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording the conditional bridge between source and target."@en ] .
+
+<urn:effo:shacl:focus:FM9GeneralisationBridgePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM9GeneralisationBridgePrompt>)) }""" .

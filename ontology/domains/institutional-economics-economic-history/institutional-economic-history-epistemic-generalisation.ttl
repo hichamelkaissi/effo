@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-epistemic-generalisation/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-epistemic-generalisation/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation>,
               <https://w3id.org/effo/ontology/extensions/epistemology/scoped-mechanism-composition>,
               <https://w3id.org/effo/ontology/epistemic-evaluation> ;
@@ -26,11 +26,6 @@ e:InstitutionalHistoricalAnalogyAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
   rdfs:label "InstitutionalHistoricalAnalogyAssessment"@en ;
   rdfs:comment "An evaluation of analogies between historically located institutions and unfamiliar targets, including failures of comparability and alternative analogies; resemblance does not imply identity or transferability."@en .
-
-e:InstitutionalCrossContextTransferAssessment a owl:Class ;
-  rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "InstitutionalCrossContextTransferAssessment"@en ;
-  rdfs:comment "Assessment of explicit conditions for transferring a theory, mechanism or institutional interpretation between places, times, sectors and unfamiliar scientific domains; no transfer is automatic."@en .
 
 e:InstitutionalEpistemicChallengeAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
@@ -130,19 +125,19 @@ e:institutionalHistoricalAnalogyAssessmentContext a owl:ObjectProperty ;
   rdfs:comment "Context of the analogy appraisal."@en .
 
 e:institutionalCrossContextTransferAssessmentMechanism a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalCrossContextTransferAssessment ;
+  rdfs:domain e:ContextTransferAssessment ;
   rdfs:range e:InstitutionalNovelMechanismAccount ;
   rdfs:label "institutionalCrossContextTransferAssessmentMechanism"@en ;
   rdfs:comment "Candidate mechanism to transfer, without universal portability."@en .
 
 e:institutionalCrossContextTransferAssessmentReview a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalCrossContextTransferAssessment ;
+  rdfs:domain e:ContextTransferAssessment ;
   rdfs:range e:ScopedGeneralisationAssessment ;
   rdfs:label "institutionalCrossContextTransferAssessmentReview"@en ;
   rdfs:comment "Existing guarded RR3 cross-context assessment."@en .
 
 e:institutionalCrossContextTransferAssessmentChallenge a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalCrossContextTransferAssessment ;
+  rdfs:domain e:ContextTransferAssessment ;
   rdfs:range e:DefeaterAssessment ;
   rdfs:label "institutionalCrossContextTransferAssessmentChallenge"@en ;
   rdfs:comment "Possible exception, conflict or defeater to proposed transfer."@en .
@@ -293,7 +288,7 @@ e:institutionalKnowledgeGraphAlignmentAssessmentChallenge a owl:ObjectProperty ;
 
 e:institutionalGeneralisationComparisonCandidate a owl:ObjectProperty ;
   rdfs:domain e:InstitutionalGeneralisationComparison ;
-  rdfs:range e:InstitutionalCrossContextTransferAssessment ;
+  rdfs:range e:ContextTransferAssessment ;
   rdfs:label "institutionalGeneralisationComparisonCandidate"@en ;
   rdfs:comment "One reviewed transfer proposal; more than one is permitted."@en .
 
@@ -308,12 +303,6 @@ e:institutionalGeneralisationComparisonAlternative a owl:ObjectProperty ;
   rdfs:range e:Proposition ;
   rdfs:label "institutionalGeneralisationComparisonAlternative"@en ;
   rdfs:comment "Competing explanations remain inspectable."@en .
-
-e:institutionalGeneralisationComparisonEvidence a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalGeneralisationComparison ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "institutionalGeneralisationComparisonEvidence"@en ;
-  rdfs:comment "Evidence relevant to alternatives."@en .
 
 e:institutionalGeneralisationComparisonContext a owl:ObjectProperty ;
   rdfs:domain e:InstitutionalGeneralisationComparison ;

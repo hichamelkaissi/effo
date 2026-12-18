@@ -28,7 +28,7 @@ REQUIRED = (
     ('representation', E.scopedReferentInterpretationRecordRepresentation),
     ('candidate_referent', E.scopedReferentInterpretationRecordCandidateReferent),
     ('context', E.scopedReferentInterpretationRecordContext),
-    ('source', E.scopedReferentInterpretationRecordSource),
+    ('source', E.representationSource),
     ('proposition', E.scopedReferentInterpretationRecordProposition),
 )
 DESCRIPTION_CONTEXT = (

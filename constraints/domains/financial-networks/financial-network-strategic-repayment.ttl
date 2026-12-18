@@ -12,12 +12,12 @@ s:StrategicModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategi
  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelAssumption ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicAssumption ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelParameters ; sh:minCount 1 ; sh:class e:FinancialNetworkStrategicBankParameters ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("scale-affine-precautionary-repayment"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicRepaymentModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkENModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkENModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("scale-affine-precautionary-repayment"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkENModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "Every named assumption needed for the conditional strategic model must be stated." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelAssumption ?a . ?a e:financialNetworkStrategicAssumptionKind ?kind . } GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 7)""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelAssumption ?a . ?a e:financialNetworkENAssumptionKind ?kind . } GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 7)""" ] ;
  sh:sparql [ sh:message "Every active debtor in the snapshot must have exactly one model parameter record." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snapshot . ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?debtor . FILTER NOT EXISTS { $this e:financialNetworkStrategicRepaymentModelParameters ?parameters . ?parameters e:financialNetworkStrategicBankParametersAgent ?debtor . } }""" ] ;
@@ -29,18 +29,18 @@ PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelParameters ?p ; e:financialNetworkStrategicRepaymentModelSnapshot ?snapshot . ?p e:financialNetworkStrategicBankParametersAgent ?bank . FILTER NOT EXISTS { ?snapshot e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?bank . } }""" ] ;
  sh:sparql [ sh:message "Strategic model must use the snapshot denomination without implicit conversion." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelUnit ?unit . ?snap e:financialNetworkSnapshotUnit ?other . FILTER (?unit != ?other) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkENModelUnit ?unit . ?snap e:financialNetworkSnapshotUnit ?other . FILTER (?unit != ?other) }""" ] ;
  sh:sparql [ sh:message "Strategic model entries must match the declared denomination without implicit conversion." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
-SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelUnit ?unit . ?snap e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryCurrency ?other . FILTER (?unit != ?other) }""" ] ;
+SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkENModelUnit ?unit . ?snap e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryCurrency ?other . FILTER (?unit != ?other) }""" ] ;
  sh:sparql [ sh:message "Every declared strategic model entry must belong to its stated settlement window." ; sh:select """PREFIX e: <https://w3id.org/effo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { $this e:financialNetworkStrategicRepaymentModelSnapshot ?snap ; e:financialNetworkStrategicRepaymentModelWindow ?window . ?snap e:financialNetworkSnapshotEntry ?entry . FILTER NOT EXISTS { ?entry e:financialNetworkLiabilityEntryWindow ?window } }""" ] .
 
 s:StrategicAssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicAssumption ;
  sh:property [ sh:path e:financialNetworkStrategicAssumptionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
- sh:property [ sh:path e:financialNetworkStrategicAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("complete-information"^^xsd:string "simultaneous-early-choice"^^xsd:string "scale-family-finite-mean"^^xsd:string "proportional-liabilities"^^xsd:string "interim-reserve-before-final-settlement"^^xsd:string "separately-pledged-late-interest"^^xsd:string "nonrecycling-terminal-principal"^^xsd:string) ] ;
- sh:property [ sh:path e:financialNetworkStrategicAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+ sh:property [ sh:path e:financialNetworkENAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("complete-information"^^xsd:string "simultaneous-early-choice"^^xsd:string "scale-family-finite-mean"^^xsd:string "proportional-liabilities"^^xsd:string "interim-reserve-before-final-settlement"^^xsd:string "separately-pledged-late-interest"^^xsd:string "nonrecycling-terminal-principal"^^xsd:string) ] ;
+ sh:property [ sh:path e:financialNetworkENAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 s:StrategicParametersShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicBankParameters ;
  sh:property [ sh:path e:financialNetworkStrategicBankParametersAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:IRI ] ;
@@ -125,7 +125,7 @@ SELECT $this WHERE { $this e:financialNetworkStrategicNodeDecisionCandidate ?can
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
 
-s:StrategicReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicComputationReview ;
+s:StrategicReviewShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> ;
  sh:property [ sh:path e:financialNetworkStrategicComputationReviewCandidate ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:numericalReviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:numericalReviewMethodDescription ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -153,3 +153,5 @@ SELECT $this WHERE { $this e:financialNetworkLatentFragilityAssessmentFragilityF
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT $this WHERE { { $this a e:FinancialLossEvent } UNION { $this a e:PaymentActivity } UNION { $this owl:sameAs ?other } UNION { ?other owl:sameAs $this } }""" ] .
 
+<urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<urn:effo:financial-networks:phase5:StrategicReviewShape>)) }""" .

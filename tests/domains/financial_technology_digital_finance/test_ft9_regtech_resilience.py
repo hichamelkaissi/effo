@@ -28,7 +28,7 @@ def test_ft9_ontology_and_integrated_imports(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in x
 
 def test_ft9_strict_inventory(g,reg):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(21,25),'FT4':(22,32),'FT5':(22,37),'FT6':(24,45),'FT7':(23,48),'FT8':(23,48),'FT9':(24,53)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44),'FT7':(22,47),'FT8':(22,47),'FT9':(23,52)}
  assert reg['stage'] in {'FT9','FT10'}
  assert all(reg['stage_counts'][s]=={'classes':a,'properties':b} for s,(a,b) in expected.items())
  for s,(a,b) in expected.items():
@@ -51,9 +51,10 @@ def test_ft9_all_terms_defined_and_no_duplicates(g):
 def test_ft9_unfamiliar_service_infers_broad_types(g):
  assert E.InformationContent in ancestors(g,E.CyberRiskScenarioAccount)
  assert E.DigitalFinancialArrangementAccount in ancestors(g,E.TechnologyComplianceArrangementAccount)
- assert E.ContextTransferAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
+ assert (E.riskTransferTarget,RDFS.domain,E.ContextTransferAssessment) in g
  assert (E.riskTransferTarget,RDFS.range,E.Entity) in g
- assert (E.riskTransferCondition,RDFS.range,E.Proposition) in g
+ evaluation = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+ assert (E.transferBridgePremise,RDFS.range,E.Proposition) in evaluation
 
 def test_ft9_regulatory_record_not_compliance(g):
  assert (E.machineRuleText,RDFS.range,E.LegalRuleText) in g
@@ -85,7 +86,7 @@ def test_ft9_resilience_assessment_not_resilience_certification(g):
 def test_ft9_interoperable_incident_reporting_and_transfer(g):
  assert (E.incidentReportFormat,RDFS.range,E.InformationContent) in g
  assert (E.riskTransferEvidence,RDFS.range,E.InformationContent) in g
- assert E.ContextTransferAssessment in ancestors(g,E.TechnologyRiskTransferAssessment)
+ assert (E.riskTransferEvidence,RDFS.domain,E.ContextTransferAssessment) in g
 
 def test_ft9_no_global_truth_promotion(g):
  forbidden={OWL.equivalentClass,OWL.sameAs,OWL.hasKey,OWL.equivalentProperty,OWL.inverseOf,OWL.propertyChainAxiom}

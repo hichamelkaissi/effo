@@ -43,7 +43,7 @@ def test_afi4_all_vocabulary_annotated_and_typed():
         x=E[name]; assert (x,RDF.type,OWL.Class) in g
         assert list(g.objects(x,RDFS.label)) and list(g.objects(x,RDFS.comment))
         parents = set(g.objects(x,RDFS.subClassOf))
-        if x == E.PricingRegulatoryApplicabilityAssessment:
+        if x == E.RegulatoryApplicabilityAssessment:
             assert parents == {E.EvidenceAssessment, E.RegulatoryApplicabilityAssessment}
         else:
             assert len(parents) == 1

@@ -29,8 +29,8 @@ def test_cumulative_vocabulary_ownership(graphs,r):
   assert not seen_c&c and not seen_p&p
   seen_c|=c;seen_p|=p
  assert seen_c==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,10))) and seen_p==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,10)))
- assert len(seen_c)==153
- assert len(seen_p)==733
+ assert len(seen_c)==145
+ assert len(seen_p)==712
  assert all(f'FM{i}' in r['phase_history'] for i in range(1,10))
 def test_annotated_owl_conservative(g):
  for ty in (OWL.Class,OWL.ObjectProperty):
@@ -68,7 +68,7 @@ def test_multiple_error_sources_and_ambiguity():
 def test_novel_multidomain_method_without_hardcoding():
  x=Namespace('https://example.org/fm9/novel/');v=Graph()
  v.add((x.method,RDF.type,E.FinancialNumericalMethodAccount))
- v.add((x.transfer,E.financialComputationalGeneralisationAssessmentSource,x.finance_mechanism));v.add((x.transfer,E.financialComputationalGeneralisationAssessmentTarget,x.ecology_phenomenon));v.add((x.transfer,E.financialComputationalGeneralisationAssessmentBridge,x.conditional_analogy))
+ v.add((x.transfer,E.financialComputationalGeneralisationAssessmentSource,x.finance_mechanism));v.add((x.transfer,E.financialComputationalGeneralisationAssessmentTarget,x.ecology_phenomenon));v.add((x.transfer,E.transferBridgePremise,x.conditional_analogy))
  assert not list(v.triples((None,OWL.sameAs,None)))
  assert (x.ecology_phenomenon,RDF.type,E.FinancialInstrument) not in v
 def test_multi_algorithm_compare_not_global_ranking():
@@ -83,7 +83,7 @@ def test_out_of_sample_evidence_not_automatically_fit():
  assert (x.fit,RDF.type,E.ValidatedModel) not in v
 def test_reproducibility_claim_distinct_from_success():
  x=Namespace('https://example.org/fm9/reproduce/');v=Graph()
- v.add((x.audit,E.financialComputationalReproducibilityAssessmentImplementation,x.versioned_code));v.add((x.audit,E.financialComputationalReproducibilityAssessmentEvidence,x.failed_replication))
+ v.add((x.audit,E.financialComputationalReproducibilityAssessmentImplementation,x.versioned_code));v.add((x.audit,E.hasEvidence,x.failed_replication))
  assert (x.audit,RDF.type,E.ReplicatedResult) not in v
 def test_regulatory_reference_scoped_not_compliance():
  x=Namespace('https://example.org/fm9/regulatory/');v=Graph()

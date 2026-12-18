@@ -41,7 +41,7 @@ def test_evolution_sparql_detects_missing_before_and_after(shape, node, operatio
     query = query_for(shape)
     source = fixture()
     source.add((node, RDF.type, E.EconomicAssumptionChange if shape == "EvolutionAssumptionChangeShape" else E.EconomicEquationChange))
-    op_property = E.economicAssumptionChangeOperation if shape == "EvolutionAssumptionChangeShape" else E.economicEquationChangeOperation
+    op_property = E.economicAssumptionChangeOperation if shape == "EvolutionAssumptionChangeShape" else E.economicAssumptionChangeOperation
     source.set((node, op_property, Literal(operation, datatype=XSD.string)))
     source.set((node, old_property, D.oldComponent))
     source.set((node, new_property, D.newComponent))

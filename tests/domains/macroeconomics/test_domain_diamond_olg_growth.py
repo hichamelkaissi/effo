@@ -57,7 +57,7 @@ def local_conforms(g):
   if op in ('remove','relax','strengthen','replace','retain') and not g.value(change,E.economicAssumptionChangeBefore):return False
   if op in ('add','relax','strengthen','replace','retain') and not g.value(change,E.economicAssumptionChangeAfter):return False
  for change in g.subjects(RDF.type,E.EconomicEquationChange):
-  op=str(g.value(change,E.economicEquationChangeOperation))
+  op=str(g.value(change,E.economicAssumptionChangeOperation))
   if op in ('remove','replace','retain') and not g.value(change,E.economicEquationChangeBefore):return False
   if op in ('add','replace','retain') and not g.value(change,E.economicEquationChangeAfter):return False
  for m in g.subjects(RDF.type,E.DiamondOverlappingGenerationsModel):
@@ -72,7 +72,7 @@ def local_conforms(g):
   m=g.value(c,E.diamondConditionalClaimModel)
   if g.value(c,E.macroTheoreticalClaimModel)!=m:return False
   if any((a,E.macroStructuralAssumptionModel,m) not in g for a in g.objects(c,E.diamondConditionalClaimAssumption)):return False
- for transfer in g.subjects(RDF.type,E.DiamondEmpiricalTransfer):
+ for transfer in g.subjects(RDF.type,E.ContextTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'diamond'):return False
  return True
 def conforms(g):
@@ -116,7 +116,7 @@ def test_no_automatic_truth():
  assert str(g.value(D.efficiency,E.diamondEfficiencyAssessmentStatus))=='unresolved'
  assert str(g.value(D.transfer,E.empiricalTransferStatus))=='unresolved'
  assert not list(load(EVOL).triples((None,OWL.equivalentClass,None)))
-@pytest.mark.parametrize('node,predicate',[('model','macroeconomicModelCaseSource'),('model','macroeconomicModelCaseFamily'),('model','diamondOverlappingGenerationsModelCohort'),('model','diamondOverlappingGenerationsModelHousehold'),('model','diamondOverlappingGenerationsModelProduction'),('model','diamondOverlappingGenerationsModelBudget'),('model','diamondOverlappingGenerationsModelEuler'),('model','diamondOverlappingGenerationsModelCapital'),('young','diamondCohortSpecificationTiming'),('household','diamondHouseholdProblemObjective'),('production','diamondProductionSpecificationText'),('budget','diamondBudgetConstraintText'),('euler','diamondEulerConditionText'),('capital','diamondCapitalLawText'),('claim','diamondConditionalClaimAssumption'),('claim','diamondConditionalClaimScope'),('transfer','empiricalTransferStatus'),('novelRegistration','economicNovelModelRegistrationSource'),('novelRegistration','economicNovelModelRegistrationModel'),('revision','economicModelRevisionChildModel'),('revision','economicModelRevisionSource'),('changedAssumption','economicAssumptionChangeOperation'),('impact','economicModelChangeImpactStatus')])
+@pytest.mark.parametrize('node,predicate',[('model','macroeconomicModelCaseSource'),('model','macroeconomicModelCaseFamily'),('model','diamondOverlappingGenerationsModelCohort'),('model','diamondOverlappingGenerationsModelHousehold'),('model','diamondOverlappingGenerationsModelProduction'),('model','diamondOverlappingGenerationsModelBudget'),('model','diamondOverlappingGenerationsModelEuler'),('model','diamondOverlappingGenerationsModelCapital'),('young','diamondCohortSpecificationTiming'),('household','diamondHouseholdProblemObjective'),('production','diamondProductionSpecificationText'),('budget','diamondBudgetConstraintText'),('euler','diamondEulerConditionText'),('capital','diamondCapitalLawText'),('claim','diamondConditionalClaimAssumption'),('claim','solowClaimScope'),('transfer','empiricalTransferStatus'),('novelRegistration','economicNovelModelRegistrationSource'),('novelRegistration','economicNovelModelRegistrationModel'),('revision','economicModelRevisionChildModel'),('revision','economicModelRevisionSource'),('changedAssumption','economicAssumptionChangeOperation'),('impact','economicModelChangeImpactStatus')])
 def test_missing_required(node,predicate):
  g=fixture();g.remove((D[node],E[predicate],None));assert not conforms(g)
 @pytest.mark.parametrize('case',['wrong_cohort_owner','wrong_euler_owner','wrong_candidate_model','wrong_efficiency_model','borrowed_assumption','cross_model_claim','supported_without_evidence','bad_change_operation','missing_old_assumption','missing_new_assumption','self_parent_revision','unsupported_equivalence','missing_model_family','reintroduce_family_limit','unlinked_revision'])

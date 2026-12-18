@@ -56,7 +56,7 @@ def local_validate(g):
  for x in g.subjects(RDF.type,E.RamseyComparativeStaticClaim):
   m=g.value(x,E.macroTheoreticalClaimModel)
   if any((a,E.macroStructuralAssumptionModel,m) not in g for a in g.objects(x,E.macroTheoreticalClaimPremise)):return False
- for transfer in g.subjects(RDF.type,E.RamseyEmpiricalTransferAssessment):
+ for transfer in g.subjects(RDF.type,E.ContextTransferAssessment):
   if not supported_transfer_conforms(g,transfer,'ramsey'):return False
   for warrant in g.objects(transfer,E.empiricalTransferWarrant):
    if (warrant,E.guardianWarrantPremise,g.value(transfer,E.empiricalTransferPremise)) not in g:return False

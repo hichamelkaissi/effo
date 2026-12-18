@@ -4,23 +4,13 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/macroeconomic-models> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-models/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-models/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> ;
  rdfs:label "EFFO Phase 4.2 macroeconomic models and evidence-aware model assessment"@en ;
  rdfs:comment "Classifies formal macroeconomic models and evaluates conditional claims with explicit evidence, provenance, alternatives and defeaters; does not automatically infer truth from citation counts, journal publication or a model family."@en .
 
 
 e:MacroeconomicModelFamily a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroeconomicModelFamily"@en ; rdfs:comment "A family label used to classify models; never substitutes for a particular fully specified economic model."@en .
-
-e:ClassicalMacroeconomicFamily a owl:Class ; rdfs:subClassOf e:MacroeconomicModelFamily ; rdfs:label "ClassicalMacroeconomicFamily"@en ; rdfs:comment "Family of classical macroeconomic representations, whose implications depend on specified competition, price and monetary assumptions."@en .
-
-e:KeynesianMacroeconomicFamily a owl:Class ; rdfs:subClassOf e:MacroeconomicModelFamily ; rdfs:label "KeynesianMacroeconomicFamily"@en ; rdfs:comment "Family of Keynesian macroeconomic representations; demand effects and adjustment are conditional, not universal."@en .
-
-e:NewKeynesianMacroeconomicFamily a owl:Class ; rdfs:subClassOf e:MacroeconomicModelFamily ; rdfs:label "NewKeynesianMacroeconomicFamily"@en ; rdfs:comment "Family of dynamic models with explicitly stated New Keynesian assumptions such as monopolistic competition and nominal rigidities."@en .
-
-e:RealBusinessCycleFamily a owl:Class ; rdfs:subClassOf e:MacroeconomicModelFamily ; rdfs:label "RealBusinessCycleFamily"@en ; rdfs:comment "Family of intertemporal real business cycle models whose shocks, technologies and market structures must be specified."@en .
-
-e:DSGEModelFamily a owl:Class ; rdfs:subClassOf e:MacroeconomicModelFamily ; rdfs:label "DSGEModelFamily"@en ; rdfs:comment "Family of dynamic stochastic general equilibrium models, not synonymous with New Keynesian or RBC models."@en .
 
 e:MacroeconomicModelCase a owl:Class ; rdfs:subClassOf e:ModelSpecification ; rdfs:label "MacroeconomicModelCase"@en ; rdfs:comment "A particular versioned formal macroeconomic specification that explicitly identifies a family, assumptions, and modelling scope."@en .
 
@@ -159,3 +149,33 @@ e:macroEpistemicDecisionStatus a owl:DatatypeProperty ; rdfs:domain e:MacroEpist
 e:macroEpistemicDecisionRationale a owl:DatatypeProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range xsd:string ; rdfs:label "macroEpistemicDecisionRationale"@en ; rdfs:comment "Reasoning and qualifiers justifying the recorded epistemic status."@en .
 
 e:macroAccountingBridgeQualification a owl:DatatypeProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range xsd:string ; rdfs:label "macroAccountingBridgeQualification"@en ; rdfs:comment "Measurement boundary, unit, calibration, transformation and edition differences."@en .
+
+e:solowCandidateStatus a owl:DatatypeProperty ;
+  rdfs:domain e:MacroEquilibriumCandidate ; rdfs:range xsd:string ;
+  rdfs:label "macro equilibrium candidate status"@en ;
+  rdfs:comment "Model-local candidate status as proposed, derived or unresolved. This field does not certify existence, uniqueness or empirical support."@en .
+
+e:solowClaimScope a owl:DatatypeProperty ;
+  rdfs:domain e:MacroTheoreticalClaim ; rdfs:range xsd:string ;
+  rdfs:label "scope of the macroeconomic claim"@en ;
+  rdfs:comment "Text describing the model conditions under which the theoretical claim is considered. Premise adoption and transfer require separate records."@en .
+
+e:ClassicalMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
+  rdfs:label "classical macroeconomic models"@en ;
+  rdfs:comment "Family of classical macroeconomic representations, whose implications depend on specified competition, price and monetary assumptions."@en .
+
+e:KeynesianMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
+  rdfs:label "Keynesian macroeconomic models"@en ;
+  rdfs:comment "Family of Keynesian macroeconomic representations; demand effects and adjustment are conditional, not universal."@en .
+
+e:NewKeynesianMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
+  rdfs:label "New Keynesian macroeconomic models"@en ;
+  rdfs:comment "Family of dynamic models with explicitly stated New Keynesian assumptions such as monopolistic competition and nominal rigidities."@en .
+
+e:RealBusinessCycleModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
+  rdfs:label "real business cycle models"@en ;
+  rdfs:comment "Family of intertemporal real business cycle models whose shocks, technologies and market structures must be specified."@en .
+
+e:DSGEMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
+  rdfs:label "dynamic stochastic general equilibrium models"@en ;
+  rdfs:comment "Family of dynamic stochastic general equilibrium models, not synonymous with New Keynesian or RBC models."@en .

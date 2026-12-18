@@ -77,10 +77,12 @@ def test_policy_counterfactual_not_implementation(graphs):
     assert (E.policyEffectStudy,RDFS.range,E.LabourResearchDesign) in g
 def test_candidate_cannot_be_promoted_to_truth(graphs):
     g=graphs['labour-economics-epistemic-transfer']
-    for p in (E.labourCandidateSource,E.labourCandidateTarget,E.labourCandidateBridge,E.labourTransferConclusion):
+    for p in (E.labourCandidateSource,E.labourCandidateTarget,E.labourCandidateBridge):
         assert (p,RDFS.range,E.Proposition) in g
     assert (E.LabourUnseenClaimIntake,OWL.disjointWith,E.LabourWorkActivity) in g
-    assert not list(g.triples((E.labourTransferConclusion,OWL.propertyChainAxiom,None)))
+    evaluation = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+    assert (E.transferEvaluationClaim,RDFS.range,E.Proposition) in evaluation
+    assert not list(evaluation.triples((E.transferEvaluationClaim,OWL.propertyChainAxiom,None)))
 def test_safe_property_chain(graphs):
     g=graphs['labour-economics-epistemic-transfer']
     node=g.value(E.labourInferenceApplicationTarget,OWL.propertyChainAxiom)
