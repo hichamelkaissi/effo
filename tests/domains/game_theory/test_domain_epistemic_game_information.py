@@ -1,5 +1,6 @@
 """Phase 3.8 epistemic game theory and information structures adversarial tests."""
 from pathlib import Path
+import json
 import importlib.util
 import pytest
 from rdflib import Graph, Namespace, RDF, OWL, RDFS, Literal, XSD
@@ -63,7 +64,22 @@ def conforms(data):
     return True
 
 def test_closure():
-    assert check() == [(25, 53), (26, 44)]
+    # Profile locks verify the historical modules. Compare the returned live
+    # registry inventory against the actual canonical declarations, not a
+    # historical quota that prevents consolidation of duplicated properties.
+    actual = check()
+    modules = (('epistemic-game-theory', 25), ('game-information-structures', 26))
+    assert len(actual) == len(modules)
+    kinds = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
+    for (name, module_count), (observed_modules, observed_terms) in zip(modules, actual):
+        schema = graph(ROOT / 'ontology/domains/game-theory' / (name + '.ttl'))
+        registry = json.loads((ROOT / 'registry/domains/game-theory' / (name + '.json')).read_text())
+        declared = {(str(iri), str(kind).rsplit('#', 1)[-1])
+                    for kind in kinds for iri in schema.subjects(RDF.type, kind)}
+        registered = {(row['iri'], row['kind']) for row in registry['terms']}
+        assert declared == registered
+        assert observed_terms == registry['term_count'] == len(declared)
+        assert observed_modules == module_count
 
 def test_positive():
     assert conforms(fixture())
