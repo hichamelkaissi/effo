@@ -136,10 +136,10 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
             errors = []
             if (step, RDF.type, E.ConditionalCompositionStep) not in compositions:
                 errors.append('untyped conditional composition step')
-            review_iri = _unique_uri(compositions, step, E.conditionalCompositionStepRR3Assessment)
+            review_iri = _unique_uri(compositions, step, E.conditionalCompositionStepGeneralisationAssessment)
             direct_warrant = _unique_uri(compositions, step, E.conditionalCompositionStepWarrant)
             direct_warrant_values = set(compositions.objects(step, E.conditionalCompositionStepWarrant))
-            rr3_link_values = set(compositions.objects(step, E.conditionalCompositionStepRR3Assessment))
+            rr3_link_values = set(compositions.objects(step, E.conditionalCompositionStepGeneralisationAssessment))
             if (bool(direct_warrant_values) == bool(rr3_link_values) or
                     (direct_warrant_values and direct_warrant is None)):
                 errors.append('select exactly one unique RR3 assessment or direct Guardian warrant')
@@ -351,7 +351,7 @@ def qualified_view(report: dict) -> Dataset:
             graph.add((s, E.scopedMechanismCompositionStep, p))
             if parent['declared_type']:
                 graph.add((p, RDF.type, E.ConditionalCompositionStep))
-            for field, pred in [('rr3_review', E.conditionalCompositionStepRR3Assessment),
+            for field, pred in [('rr3_review', E.conditionalCompositionStepGeneralisationAssessment),
                                 ('context', E.conditionalCompositionStepContext),
                                 ('source', E.conditionalCompositionStepSource),
                                 ('conclusion', E.conditionalCompositionStepConclusion),

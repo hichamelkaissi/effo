@@ -326,7 +326,7 @@ def test_multiple_potential_sources_cannot_merge_ambiguous_proofs():
 
 def test_ambiguously_selected_review_is_rejected():
     _, _, comps = inputs()
-    comps.add((R.stepBio, E.conditionalCompositionStepRR3Assessment, R.combinedReview))
+    comps.add((R.stepBio, E.conditionalCompositionStepGeneralisationAssessment, R.combinedReview))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert 'RR3 source assessment is not uniquely identified' in step('stepBio', result)['review_reasons']
@@ -373,7 +373,7 @@ def test_qualified_export_is_reified_scoped_kg_only():
     view = qualified_view(report)
     combined = set(t for g in view.graphs() for t in g)
     assert (R.integratedQuestion, RDF.type, E.ScopedMechanismComposition) in combined
-    assert (R.stepBio, E.conditionalCompositionStepRR3Assessment, R.financeBiologyReview) in combined
+    assert (R.stepBio, E.conditionalCompositionStepGeneralisationAssessment, R.financeBiologyReview) in combined
     assert (R.financeBiologyReview, E.scopedGeneralisationAssessmentReviewWarrant, R.warrantA) in combined
     assert (R.warrantA, E.guardianWarrantEvidence, R.evidenceA) in combined
     assert (R.stepBio, E.conditionalCompositionStepSource, R.sourceVersionA) in combined

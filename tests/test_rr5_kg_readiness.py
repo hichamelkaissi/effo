@@ -202,7 +202,7 @@ def test_19_missing_or_two_step_review_routes_requires_review():
     ds.graph(P.conditionals).add((F.step,E.conditionalCompositionStepWarrant,F.otherWarrant))
     assert 'step_ambiguous_or_missing_review_route' in problems(audit_dataset(ds,contract))
     ds.graph(P.conditionals).remove((F.step,E.conditionalCompositionStepWarrant,F.otherWarrant))
-    ds.graph(P.conditionals).remove((F.step,E.conditionalCompositionStepRR3Assessment,F.separatelyReviewedAnalogy))
+    ds.graph(P.conditionals).remove((F.step,E.conditionalCompositionStepGeneralisationAssessment,F.separatelyReviewedAnalogy))
     assert 'step_ambiguous_or_missing_review_route' in problems(audit_dataset(ds,contract))
 
 

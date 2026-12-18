@@ -169,7 +169,7 @@ def _review_conditionals(g: Graph, iri: str, issues: list[dict], counters: Count
             for prop in (E.conditionalCompositionStepContext, E.conditionalCompositionStepSource, E.conditionalCompositionStepConclusion):
                 if _one(g, step, prop, URIRef) is None:
                     _issue(issues, 'review', iri, 'step_missing_or_ambiguous_field:' + str(prop), step)
-            rr3 = _terms(g, step, E.conditionalCompositionStepRR3Assessment)
+            rr3 = _terms(g, step, E.conditionalCompositionStepGeneralisationAssessment)
             direct = _terms(g, step, E.conditionalCompositionStepWarrant)
             if len(rr3) + len(direct) != 1 or any(not isinstance(x, URIRef) for x in rr3 | direct):
                 _issue(issues, 'review', iri, 'step_ambiguous_or_missing_review_route', step)
