@@ -1,0 +1,14 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+# OPTIONAL EDUCATIONAL RULE ONLY - NOT IFRS 18 compliance certification.
+# A record explicitly labelled as a management-defined performance measure
+# should identify a statement line in this example profile. Actual IFRS 18
+# eligibility, reconciliation and disclosure conditions require deeper modelling.
+e:IFRS18MPMExampleShape a sh:NodeShape ; sh:targetClass e:AccountingDisclosureRecord ;
+ sh:sparql [ sh:message "In this optional example, labelled MPM disclosures require a referenced reported line." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+  SELECT $this WHERE {
+   $this e:accDisclosureTopic ?topic .
+   FILTER (LCASE(STR(?topic)) = "management-defined performance measure")
+   FILTER NOT EXISTS { $this e:accDisclosureLine ?line . }
+  }""" ] .

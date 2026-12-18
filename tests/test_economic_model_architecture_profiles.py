@@ -51,13 +51,13 @@ def test_generic_constraints_are_open_to_familyless_models_and_novel_claim_kinds
   for shape in shapes.subjects(SH.targetClass,model_type):
    for prop in shapes.objects(shape,SH.property):
     path=shapes.value(prop,SH.path)
-    if path in (E.mmFamily,E.solowProduction,E.solowDynamics,E.solowParameter,E.ramseyHousehold,E.ramseyFirm,E.ramseyEuler,E.ramseyEquation,E.ramseyBoundary,E.ramseyFeasibility,E.ramseyOptimalityEuler,E.ramseyOptimalityBoundary,E.ramseyOptimalityFeasibility,E.diaCohort,E.diaHousehold,E.diaProduction,E.diaBudget,E.diaEuler,E.diaCapital):
+    if path in (E.macroeconomicModelCaseFamily,E.solowProduction,E.solowDynamics,E.solowParameter,E.ramseyHousehold,E.ramseyFirm,E.ramseyEuler,E.ramseyEquation,E.ramseyBoundary,E.ramseyFeasibility,E.ramseyOptimalityEuler,E.ramseyOptimalityBoundary,E.ramseyOptimalityFeasibility,E.diamondOverlappingGenerationsModelCohort,E.diamondOverlappingGenerationsModelHousehold,E.diamondOverlappingGenerationsModelProduction,E.diamondOverlappingGenerationsModelBudget,E.diamondOverlappingGenerationsModelEuler,E.diamondOverlappingGenerationsModelCapital):
      assert shapes.value(prop,SH.minCount) is None,(shape,path)
  g=fixture()
- assert all(not list(g.objects(V[x],E.mmFamily)) for x in ('solowVariant','ramseyVariant','diamondVariant','newMacro','newFinancialTheory'))
- assert (V.claim,E.mmClaimKind,Literal('new-conditional-theorem',datatype=XSD.string)) in g
+ assert all(not list(g.objects(V[x],E.macroeconomicModelCaseFamily)) for x in ('solowVariant','ramseyVariant','diamondVariant','newMacro','newFinancialTheory'))
+ assert (V.claim,E.macroTheoreticalClaimKind,Literal('new-conditional-theorem',datatype=XSD.string)) in g
  assert (V.newFinancialTheory,RDF.type,E.ModelSpecification) in g
- assert (V.impact,E.emrImpactStatus,Literal('unresolved',datatype=XSD.string)) in g
+ assert (V.impact,E.economicModelChangeImpactStatus,Literal('unresolved',datatype=XSD.string)) in g
 
 
 def test_benchmarks_only_apply_when_selected():
@@ -108,7 +108,7 @@ def test_current_components_are_still_scoped_to_their_models():
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pySHACL required for real SHACL integration')
 def test_generic_model_and_claim_provenance_are_not_waived():
  g=fixture()
- g.remove((V.newMacro,E.mmSource,None))
+ g.remove((V.newMacro,E.macroeconomicModelCaseSource,None))
  ok,report=validate(g,DEFAULT)
  assert not ok,report
 
@@ -122,5 +122,5 @@ def test_open_claim_kind_guard_executes_in_real_sparql():
     query=query.replace('$this','?this')
     good=fixture()
     assert not list(good.query(query,initBindings={'this':V.claim}))
-    good.set((V.claim,E.mmClaimKind,Literal('universally-true',datatype=XSD.string)))
+    good.set((V.claim,E.macroTheoreticalClaimKind,Literal('universally-true',datatype=XSD.string)))
     assert list(good.query(query,initBindings={'this':V.claim}))

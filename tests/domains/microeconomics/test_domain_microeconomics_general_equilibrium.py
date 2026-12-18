@@ -66,28 +66,28 @@ def test_distinct_candidate_and_truth():
  assert (F.candidateClaim,RDF.type,E.EmpiricalObservation) not in g
 
 @pytest.mark.parametrize('node,predicate',[
- (F.economy,E.geEconomyModel),(F.economy,E.geEconomyParticipants),
- (F.economy,E.geEconomyCommoditySpace),(F.candidate,E.geCandidatePrices),
- (F.candidate,E.geCandidateEconomy),(F.candidate,E.geCandidateAllocation),
- (F.rule,E.geRuleSource),(F.application,E.geApplicationEpistemicContext),
- (F.application,E.geApplicationAssessment),(F.condition,E.geConditionSource),
- (F.efficiency,E.geEfficiencyCriterion)])
+ (F.economy,E.exchangeEconomySpecificationModel),(F.economy,E.exchangeEconomySpecificationParticipants),
+ (F.economy,E.exchangeEconomySpecificationCommoditySpace),(F.candidate,E.walrasianEquilibriumCandidatePrices),
+ (F.candidate,E.walrasianEquilibriumCandidateEconomy),(F.candidate,E.walrasianEquilibriumCandidateAllocation),
+ (F.rule,E.generalEquilibriumRuleSource),(F.application,E.generalEquilibriumRuleApplicationEpistemicContext),
+ (F.application,E.generalEquilibriumRuleApplicationAssessment),(F.condition,E.equilibriumConditionAssessmentSource),
+ (F.efficiency,E.paretoEfficiencyAssessmentCriterion)])
 def test_required_field(node,predicate):
  g=graph(FIXTURE);g.remove((node,predicate,None));assert not conforms(g)
 
 @pytest.mark.parametrize('node,predicate',[
- (F.prices,E.gePriceModel),(F.allocation,E.geAllocationModel),
- (F.commodities,E.geCommodityModel),(F.endowments,E.geEndowmentModel),
- (F.participant,E.geAgentModel),(F.context,E.evaluationModel),
+ (F.prices,E.priceSystemSpecificationModel),(F.allocation,E.allocationSpecificationModel),
+ (F.commodities,E.commoditySpaceSpecificationModel),(F.endowments,E.endowmentProfileSpecificationModel),
+ (F.participant,E.economyAgentSpecificationModel),(F.context,E.evaluationModel),
  (F.adoptContinuity,E.modelAssumptionAssessment)])
 def test_cross_model_rejection(node,predicate):
  g=graph(FIXTURE);g.remove((node,predicate,None));g.add((node,predicate,F.countermodel));assert not conforms(g)
 
 def test_missing_rule_premise():
- g=graph(FIXTURE);g.remove((F.application,E.geApplicationAssessment,F.adoptConvexity));assert not conforms(g)
+ g=graph(FIXTURE);g.remove((F.application,E.generalEquilibriumRuleApplicationAssessment,F.adoptConvexity));assert not conforms(g)
 
 def test_wrong_rule_conclusion():
- g=graph(FIXTURE);g.remove((F.application,E.geApplicationClaim,F.existenceClaim));g.add((F.application,E.geApplicationClaim,F.allocationClaim));assert not conforms(g)
+ g=graph(FIXTURE);g.remove((F.application,E.generalEquilibriumRuleApplicationClaim,F.existenceClaim));g.add((F.application,E.generalEquilibriumRuleApplicationClaim,F.allocationClaim));assert not conforms(g)
 
 def test_unrelated_registered_assessment():
  g=graph(FIXTURE)
@@ -95,7 +95,7 @@ def test_unrelated_registered_assessment():
  g.add((F.otherAssessment,E.modelAssumptionAssessment,F.model))
  g.add((F.otherAssessment,E.assessedProposition,F.otherClaim))
  g.add((F.otherAssessment,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)))
- g.add((F.application,E.geApplicationAssessment,F.otherAssessment))
+ g.add((F.application,E.generalEquilibriumRuleApplicationAssessment,F.otherAssessment))
  assert not conforms(g)
 
 def test_rejected_assumption_not_satisfied():
@@ -105,16 +105,16 @@ def test_rejected_assumption_not_satisfied():
 
 def test_violation_requires_rejection():
  g=graph(FIXTURE)
- g.remove((F.counterapplication,E.geApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
- g.add((F.counterapplication,E.geApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+ g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
+ g.add((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
  assert not conforms(g)
 
 def test_unresolved_for_missing_premise():
  g=graph(FIXTURE)
- g.remove((F.counterapplication,E.geApplicationAssessment,F.rejectConvexity))
- g.add((F.counterapplication,E.geApplicationAssessment,F.counterAdoptContinuity))
- g.remove((F.counterapplication,E.geApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
- g.add((F.counterapplication,E.geApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+ g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.rejectConvexity))
+ g.add((F.counterapplication,E.generalEquilibriumRuleApplicationAssessment,F.counterAdoptContinuity))
+ g.remove((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
+ g.add((F.counterapplication,E.generalEquilibriumRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
  assert conforms(g)
 
 def test_new_terms_documented():

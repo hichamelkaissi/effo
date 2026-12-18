@@ -90,7 +90,7 @@ def test_financial_multi_domain_join(finance):
       ?agg e:riskAggregationComponent ?credit, ?liquidity ; e:riskAggregationSubject ?bank .
       ?credit e:riskDriver ?exposure . ?exposure a e:FinancialExposureRecord .
       ?liquidity e:riskScenario ?funding . ?funding a e:FundingLiquidityScenarioSpecification .
-      ?entry a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor ?bank .
+      ?entry a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor ?bank .
       FILTER(?credit != ?liquidity)
     }'''
     rows=set(finance.query(q))

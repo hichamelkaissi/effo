@@ -197,9 +197,9 @@ def test_no_unqualified_reasoning_shortcuts_or_empirical_individuals(merged):
 def test_transitive_subclass_typing_across_de1_de9(merged):
     ex=Namespace('urn:de10:unseen:')
     kg=Graph(); kg+=merged
-    kg.add((ex.hypothesis, E.de9NovelTheory, ex.ai_resilient_agriculture_theory))
-    kg.add((ex.analogy, E.de9AnalogyTargetSituation, ex.energy_institutional_scenario))
-    kg.add((ex.analogy, E.de9AnalogyDifference, ex.technology_context_mismatch))
+    kg.add((ex.hypothesis, E.developmentNovelClaimAssessmentTheory, ex.ai_resilient_agriculture_theory))
+    kg.add((ex.analogy, E.developmentStructuralAnalogyAssessmentTargetSituation, ex.energy_institutional_scenario))
+    kg.add((ex.analogy, E.developmentStructuralAnalogyAssessmentDifference, ex.technology_context_mismatch))
     closure=rdfs_types(kg)
     assert (ex.hypothesis,RDF.type,E.DevelopmentNovelClaimAssessment) in closure
     assert (ex.ai_resilient_agriculture_theory,RDF.type,E.DevelopmentTheoryAccount) in closure
@@ -213,12 +213,12 @@ def test_competing_accounts_can_coexist_without_conclusion_or_same_as(merged):
     ex=Namespace('urn:de10:competition:')
     kg=Graph();kg+=merged
     for theory in (ex.institutional, ex.geographic, ex.new_financing_mechanism):
-        kg.add((ex.novel,E.de9NovelTheory,theory))
+        kg.add((ex.novel,E.developmentNovelClaimAssessmentTheory,theory))
     for rival in (ex.coord_failure,ex.resource_constraint):
-        kg.add((ex.alternatives,E.de9AlternativeTarget,rival))
+        kg.add((ex.alternatives,E.developmentAlternativeExplanationAccountTarget,rival))
     inferred=rdfs_types(kg)
-    assert len(set(inferred.objects(ex.novel,E.de9NovelTheory)))==3
-    assert len(set(inferred.objects(ex.alternatives,E.de9AlternativeTarget)))==2
+    assert len(set(inferred.objects(ex.novel,E.developmentNovelClaimAssessmentTheory)))==3
+    assert len(set(inferred.objects(ex.alternatives,E.developmentAlternativeExplanationAccountTarget)))==2
     for target in (ex.institutional,ex.geographic,ex.new_financing_mechanism):
         assert (target,RDF.type,E.DevelopmentTheoryAccount) in inferred
     assert not list(inferred.triples((None,OWL.sameAs,None)))
@@ -227,15 +227,15 @@ def test_competing_accounts_can_coexist_without_conclusion_or_same_as(merged):
 def test_poverty_measurement_needs_own_threshold_and_basis(merged):
     ex=Namespace('urn:de10:measurement:')
     kg=Graph();kg+=merged
-    kg.add((ex.profile_A,E.de2ProfileThreshold,ex.threshold_A))
-    kg.add((ex.profile_B,E.de2ProfileThreshold,ex.threshold_B))
-    kg.add((ex.threshold_A,E.de2ThresholdSource,ex.source_2021_ppp))
-    kg.add((ex.threshold_B,E.de2ThresholdSource,ex.source_other_standard))
+    kg.add((ex.profile_A,E.developmentDeprivationProfileThreshold,ex.threshold_A))
+    kg.add((ex.profile_B,E.developmentDeprivationProfileThreshold,ex.threshold_B))
+    kg.add((ex.threshold_A,E.povertyThresholdSpecificationSource,ex.source_2021_ppp))
+    kg.add((ex.threshold_B,E.povertyThresholdSpecificationSource,ex.source_other_standard))
     inferred=rdfs_types(kg)
     assert (ex.threshold_A,RDF.type,E.PovertyThresholdSpecification) in inferred
     assert (ex.threshold_B,RDF.type,E.PovertyThresholdSpecification) in inferred
     assert (ex.threshold_A,OWL.sameAs,ex.threshold_B) not in inferred
-    assert (ex.profile_A,E.de2ProfileThreshold,ex.threshold_B) not in inferred
+    assert (ex.profile_A,E.developmentDeprivationProfileThreshold,ex.threshold_B) not in inferred
 
 def test_migration_pathway_is_not_completed_labour_migration(merged):
     ex=Namespace('urn:de10:migration:')
@@ -248,8 +248,8 @@ def test_migration_pathway_is_not_completed_labour_migration(merged):
 def test_causal_estimate_does_not_establish_development_outcome(merged):
     ex=Namespace('urn:de10:evaluation:')
     kg=Graph();kg+=merged
-    kg.add((ex.estimate,E.de8EffectEstimate,ex.statistical_result))
-    kg.add((ex.estimate,E.de8EffectClaim,ex.policy_claim))
+    kg.add((ex.estimate,E.developmentCausalEffectAssessmentEstimate,ex.statistical_result))
+    kg.add((ex.estimate,E.developmentCausalEffectAssessmentClaim,ex.policy_claim))
     closure=rdfs_types(kg)
     assert (ex.estimate,RDF.type,E.DevelopmentCausalEffectAssessment) in closure
     assert (ex.statistical_result,RDF.type,E.StatisticalInferenceResult) in closure
@@ -260,18 +260,18 @@ def test_knowledge_graph_provenance_and_conflicts_retrievable(merged):
     ex=Namespace('urn:de10:kg:')
     kg=Graph();kg+=merged
     triples=[
-      (ex.record,E.de9IntegrationClaim,ex.novel_development_claim),
-      (ex.record,E.de9IntegrationSource,ex.source_version),
-      (ex.record,E.de9IntegrationConflict,ex.alternative_explanation),
-      (ex.record,E.de9IntegrationAssessment,ex.assessment),
-      (ex.record,E.de9IntegrationContext,ex.scoped_context),
+      (ex.record,E.developmentKnowledgeGraphIntegrationAccountClaim,ex.novel_development_claim),
+      (ex.record,E.developmentKnowledgeGraphIntegrationAccountSource,ex.source_version),
+      (ex.record,E.developmentKnowledgeGraphIntegrationAccountConflict,ex.alternative_explanation),
+      (ex.record,E.developmentKnowledgeGraphIntegrationAccountAssessment,ex.assessment),
+      (ex.record,E.developmentKnowledgeGraphIntegrationAccountContext,ex.scoped_context),
     ]
     for triple in triples:kg.add(triple)
     rows=list(kg.query("""PREFIX e: <https://w3id.org/effo/>
       SELECT ?claim ?source ?alternative WHERE {
-       ?record e:de9IntegrationClaim ?claim ;
-               e:de9IntegrationSource ?source ;
-               e:de9IntegrationConflict ?alternative .
+       ?record e:developmentKnowledgeGraphIntegrationAccountClaim ?claim ;
+               e:developmentKnowledgeGraphIntegrationAccountSource ?source ;
+               e:developmentKnowledgeGraphIntegrationAccountConflict ?alternative .
       }"""))
     assert (ex.novel_development_claim,ex.source_version,ex.alternative_explanation) in rows
     assert (ex.novel_development_claim, RDF.type,E.Proposition) not in kg # no auto-RDFS when only RDF parsing
@@ -280,8 +280,8 @@ def test_knowledge_graph_provenance_and_conflicts_retrievable(merged):
 def test_policy_transfer_and_climate_finance_not_automatic_delivery(merged):
     ex=Namespace('urn:de10:transfer:')
     kg=Graph();kg+=merged
-    kg.add((ex.transfer,E.de8TransferFinding,ex.hypothetical_estimate))
-    kg.add((ex.funding,E.de7AssistanceFinancing,ex.proposed_support))
+    kg.add((ex.transfer,E.developmentPolicyTransferAssessmentFinding,ex.hypothetical_estimate))
+    kg.add((ex.funding,E.developmentAssistanceAccountFinancing,ex.proposed_support))
     inferred=rdfs_types(kg)
     assert (ex.transfer,RDF.type,E.DevelopmentPolicyTransferAssessment) in inferred
     assert (ex.funding,RDF.type,E.DevelopmentAssistanceAccount) in inferred

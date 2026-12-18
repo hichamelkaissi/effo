@@ -25,16 +25,16 @@ DATA = Path('tests/fixtures/representation-referent/rr2_scoped_examples.trig')
 SHAPES = Path('constraints/foundations/scoped-referent-review.ttl')
 
 REQUIRED = (
-    ('representation', E.rr2InterpretationRepresentation),
-    ('candidate_referent', E.rr2InterpretationCandidateReferent),
-    ('context', E.rr2InterpretationContext),
-    ('source', E.rr2InterpretationSource),
-    ('proposition', E.rr2InterpretationProposition),
+    ('representation', E.scopedReferentInterpretationRecordRepresentation),
+    ('candidate_referent', E.scopedReferentInterpretationRecordCandidateReferent),
+    ('context', E.scopedReferentInterpretationRecordContext),
+    ('source', E.scopedReferentInterpretationRecordSource),
+    ('proposition', E.scopedReferentInterpretationRecordProposition),
 )
 DESCRIPTION_CONTEXT = (
-    E.ief5LinkContext, E.ief5ViewContext,
-    E.ief6HypothesisContext, E.ief6ScenarioContext,
-    E.ief4QuoteContext,
+    E.scopedNetworkLinkDescriptionContext, E.scopedNetworkViewDescriptionContext,
+    E.scopedMechanismHypothesisContext, E.interdisciplinaryScenarioDescriptionContext,
+    E.exchangeQuotationDescriptionQuoteContext,
 )
 
 
@@ -73,10 +73,10 @@ def schema_check(root: Path = ROOT) -> list[str]:
     for term in tbox.subjects(RDF.type, OWL.ObjectProperty):
         if not tbox.value(term, RDFS.label) or not tbox.value(term, RDFS.comment):
             errors.append('undocumented property '+str(term))
-    candidate = E.rr2InterpretationCandidateReferent
+    candidate = E.scopedReferentInterpretationRecordCandidateReferent
     if (candidate, RDFS.subPropertyOf, E.representationDenotes) in tbox:
         errors.append('candidate referent incorrectly implies denotation')
-    if (E.rr2InterpretationCandidateReferent, RDFS.subPropertyOf, E.representationAbout) not in tbox:
+    if (E.scopedReferentInterpretationRecordCandidateReferent, RDFS.subPropertyOf, E.representationAbout) not in tbox:
         errors.append('no weak informational aboutness bridge')
     if (E.representationDenotes, RDF.type, OWL.ObjectProperty) not in rr1:
         errors.append('RR1 missing required representationDenotes declaration')
@@ -126,12 +126,12 @@ def inspect(dataset: Dataset, *, max_records: int = 1000) -> dict:
                     quals = set(graph.objects(rep, predicate))
                     if len(quals) > 1 or (quals and ctx not in quals):
                         errors.append('representation context differs or is ambiguous: '+str(predicate))
-                frm = _one_iri(graph, rep, E.ief5LinkFrom)
-                to = _one_iri(graph, rep, E.ief5LinkTo)
+                frm = _one_iri(graph, rep, E.scopedNetworkLinkDescriptionFrom)
+                to = _one_iri(graph, rep, E.scopedNetworkLinkDescriptionTo)
                 if frm is not None and to is not None and frm != to:
                     direction = {'from': str(frm), 'to': str(to),
                                  'meaning': 'source_attributed_direction_of_description_only'}
-                elif set(graph.objects(rep, E.ief5LinkFrom)) or set(graph.objects(rep, E.ief5LinkTo)):
+                elif set(graph.objects(rep, E.scopedNetworkLinkDescriptionFrom)) or set(graph.objects(rep, E.scopedNetworkLinkDescriptionTo)):
                     errors.append('ambiguous, self-identical or incomplete described direction')
             if any('missing' in error or 'ambiguous' in error and 'context' not in error for error in errors):
                 state = 'incomplete'
@@ -143,8 +143,8 @@ def inspect(dataset: Dataset, *, max_records: int = 1000) -> dict:
                 'graph': str(graph.identifier), 'interpretation': str(rec),
                 'status': state, 'review_reasons': sorted(errors),
                 'fields': {k: str(v) if v is not None else None for k,v in values.items()},
-                'model': str(v) if (v := _one_iri(graph, rec, E.rr2InterpretationModel)) else None,
-                'assessment': str(v) if (v := _one_iri(graph, rec, E.rr2InterpretationAssessment)) else None,
+                'model': str(v) if (v := _one_iri(graph, rec, E.scopedReferentInterpretationRecordModel)) else None,
+                'assessment': str(v) if (v := _one_iri(graph, rec, E.scopedReferentInterpretationRecordAssessment)) else None,
                 'described_direction': direction,
                 'qualification': 'hypothetical_interpretation_not_empirically_validated',
             }
@@ -181,7 +181,7 @@ def proposed_g5_preview(dataset: Dataset, report: dict) -> Graph:
     g.add((rule, RDF.type, G5.StructuralRule))
     for n in (subject_var, from_var, to_var):
         g.add((n, RDF.type, G5.Variable))
-    for p, pred, obj in ((p1, E.ief5LinkFrom, from_var), (p2, E.ief5LinkTo, to_var)):
+    for p, pred, obj in ((p1, E.scopedNetworkLinkDescriptionFrom, from_var), (p2, E.scopedNetworkLinkDescriptionTo, to_var)):
         g.add((rule, G5.premisePattern, p))
         g.add((p, G5.subject, subject_var))
         g.add((p, G5.predicate, pred))
@@ -210,8 +210,8 @@ def proposed_g5_preview(dataset: Dataset, report: dict) -> Graph:
             for p, v in ((G5.rule, rule), (G5.targetApplication, app), (G5.targetContext, context)):
                 g.add((cfg, p, v))
             g.add((cfg, G5.status, Literal('proposed')))
-        for pred, obj in ((E.ief5LinkFrom, URIRef(r['described_direction']['from'])),
-                          (E.ief5LinkTo, URIRef(r['described_direction']['to']))):
+        for pred, obj in ((E.scopedNetworkLinkDescriptionFrom, URIRef(r['described_direction']['from'])),
+                          (E.scopedNetworkLinkDescriptionTo, URIRef(r['described_direction']['to']))):
             fact = URIRef(str(G5P) + 'fact-' + _stable_id(r['graph'], rep, pred, obj))
             if first:
                 for p, v in ((RDF.type, G5.ApplicationFact), (G5.factApplication, app),

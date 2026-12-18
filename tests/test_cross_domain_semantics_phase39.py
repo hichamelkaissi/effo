@@ -18,12 +18,12 @@ E = Namespace('https://w3id.org/effo/')
 
 # All five Phase 3.8 application types, plus their Phase 3.7 parent mechanism.
 CASES = [
-    ('game-theory', gt, E.GameConditionalApplication, E.gtApplicationStatus, E.gtApplicationRule, E.gtApplicationAssessment, E.gtRulePremise),
-    ('epistemic', eg, E.EpistemicConditionalApplication, E.egtApplicationStatus, E.egtApplicationRule, E.egtApplicationAssessment, E.egtRulePremise),
-    ('information', eg, E.GameInformationConditionalApplication, E.gisApplicationStatus, E.gisApplicationRule, E.gisApplicationAssessment, E.gisRulePremise),
-    ('signalling', ss, E.SignallingConditionalApplication, E.ssApplicationStatus, E.ssApplicationRule, E.ssApplicationAssessment, E.ssRulePremise),
-    ('refinements', er, E.RefinementConditionalApplication, E.erApplicationStatus, E.erApplicationRule, E.erApplicationAssessment, E.erRulePremise),
-    ('global-games', gg, E.GlobalGameConditionalApplication, E.ggApplicationStatus, E.ggApplicationRule, E.ggApplicationAssessment, E.ggRulePremise),
+    ('game-theory', gt, E.GameConditionalApplication, E.gameConditionalApplicationStatus, E.gameConditionalApplicationRule, E.gameConditionalApplicationAssessment, E.gameConditionalRulePremise),
+    ('epistemic', eg, E.EpistemicConditionalApplication, E.epistemicConditionalApplicationStatus, E.epistemicConditionalApplicationRule, E.epistemicConditionalApplicationAssessment, E.epistemicConditionalRulePremise),
+    ('information', eg, E.GameInformationConditionalApplication, E.gameInformationConditionalApplicationStatus, E.gameInformationConditionalApplicationRule, E.gameInformationConditionalApplicationAssessment, E.gameInformationConditionalRulePremise),
+    ('signalling', ss, E.SignallingConditionalApplication, E.signallingConditionalApplicationStatus, E.signallingConditionalApplicationRule, E.signallingConditionalApplicationAssessment, E.signallingConditionalRulePremise),
+    ('refinements', er, E.RefinementConditionalApplication, E.refinementConditionalApplicationStatus, E.refinementConditionalApplicationRule, E.refinementConditionalApplicationAssessment, E.refinementConditionalRulePremise),
+    ('global-games', gg, E.GlobalGameConditionalApplication, E.globalGameConditionalApplicationStatus, E.globalGameConditionalApplicationRule, E.globalGameConditionalApplicationAssessment, E.globalGameConditionalRulePremise),
 ]
 
 
@@ -32,7 +32,7 @@ def instance(case):
     data = module.fixture() if hasattr(module, 'fixture') else module.graph(module.FIXTURE)
     if name == 'global-games':
         for selection in data.subjects(RDF.type, E.GlobalGameSelectionAssessment):
-            data.set((selection, E.ggSelectionStatus, Literal('proposed', datatype=XSD.string)))
+            data.set((selection, E.globalGameSelectionAssessmentStatus, Literal('proposed', datatype=XSD.string)))
     node = next(data.subjects(RDF.type, klass))
     rule = next(data.objects(node, rule_prop))
     assessments = list(data.objects(node, assessment_prop))
@@ -110,8 +110,8 @@ def test_alignment_inference_is_precisely_scoped():
         (E.ThresholdStrategyCandidate, E.GameStrategySpecification),
     ):
         assert (child, RDFS.subClassOf, parent) in bridge
-    assert (E.ggGameModel, RDFS.subPropertyOf, E.gtGameModel) in bridge
-    assert (E.ggCandidateModel, RDFS.subPropertyOf, E.gtCandidateModel) in bridge
+    assert (E.globalGameSpecificationModel, RDFS.subPropertyOf, E.gameSpecificationModel) in bridge
+    assert (E.globalGameEquilibriumCandidateModel, RDFS.subPropertyOf, E.gameEquilibriumCandidateModel) in bridge
     # This bridge cannot certify any candidate or turn a belief into knowledge.
     for child, parent in (
         (E.GlobalGameEquilibriumCandidate, E.GameEquilibriumAssessment),
@@ -153,20 +153,20 @@ def test_combined_game_theory_shacl_profiles():
 def test_cross_domain_signal_information_is_not_inferred_without_evidence():
     data = integrated_fixture()
     T = Namespace('https://w3id.org/effo/fixture/domains/epistemic-information/')
-    data.remove((T.privateSignal, E.gtSignalInformation, None))
+    data.remove((T.privateSignal, E.gameSignalSpecificationInformation, None))
     assert not gt.conforms(data)
 
 
 def test_cross_domain_candidate_requires_explicit_strategy_profile():
     data = integrated_fixture()
     F = Namespace('https://w3id.org/effo/fixture/domains/global-games/')
-    data.remove((F.candidate, E.gtCandidateProfile, None))
+    data.remove((F.candidate, E.gameEquilibriumCandidateProfile, None))
     assert not gt.conforms(data)
 
 
 def test_cross_domain_strategy_model_must_agree():
     data = integrated_fixture()
     F = Namespace('https://w3id.org/effo/fixture/domains/global-games/')
-    data.set((F.threshold, E.gtStrategyModel, F.differentModel))
+    data.set((F.threshold, E.gameStrategySpecificationModel, F.differentModel))
     # The specialised threshold model must not contradict the general projection.
     assert not gt.conforms(data)

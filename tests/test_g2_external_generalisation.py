@@ -212,7 +212,7 @@ SELECT ?network ?funding ?ns ?fs WHERE {
  s:liquidity_stability_review e:liquiditySupportNetworkAccount ?network ;
    e:liquiditySupportFundingScenario ?funding ;
    e:liquiditySupportContext s:joint_hypothetical_context .
- ?network e:fnSnapshotSource ?ns .
+ ?network e:financialNetworkSnapshotSource ?ns .
  ?funding e:liquidityScenarioSource ?fs ;
    e:liquidityScenarioContext s:joint_hypothetical_context .
  FILTER(?ns != ?fs)

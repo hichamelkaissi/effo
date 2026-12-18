@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:accounting-phase8-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+x:publisher a e:SourceVersion .
+x:reportSource a e:SourceVersion .
+x:framework a e:AccountingFramework .
+x:period a e:TemporalContext .
+x:entity a e:Entity .
+x:release a e:AccountingTaxonomyRelease ; e:accTaxonomyPublisher x:publisher ;
+ e:accTaxonomyIdentifier "Synthetic taxonomy"^^xsd:string ; e:accTaxonomyVersion "v1"^^xsd:string ;
+ e:accTaxonomyEntryPointURI "https://example.org/synthetic/entry-point.xsd"^^xsd:string .
+x:concept a e:AccountingTaxonomyConcept ; e:accTaxonomyConceptRelease x:release ;
+ e:accExternalConceptURI "https://example.org/synthetic/concept/Assets"^^xsd:string .
+x:line a e:AccountingStatementLine ; e:accLineCaption "Assets"^^xsd:string .
+x:statement a e:AccountingFinancialStatement ; e:accStatementFramework x:framework ;
+ e:accStatementPeriod x:period ; e:accStatementSource x:reportSource ; e:accStatementLine x:line .
+x:mapping a e:AccountingTaxonomyMapping ; e:accMappingLine x:line ; e:accMappingConcept x:concept ;
+ e:accMappingFramework x:framework ; e:accMappingPeriod x:period ; e:accMappingStatement x:statement ;
+ e:accMappingSource x:reportSource ; e:accMappingMethod "manual"^^xsd:string .
+x:amount a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityNumber "125.00"^^xsd:decimal ; e:quantityUnit e:GBP .
+x:fact a e:AccountingTaggedFact ; e:accTaggedMapping x:mapping ; e:accTaggedStatement x:statement ;
+ e:accTaggedPeriod x:period ; e:accTaggedReportedEntity x:entity ; e:accTaggedSource x:reportSource ; e:accTaggedAmount x:amount .
+x:applicability a e:AccountingFrameworkApplicabilityAssessment ; e:accApplicabilityFramework x:framework ;
+ e:accApplicabilityTaxonomy x:release ; e:accApplicabilityPeriod x:period ; e:accApplicabilitySource x:reportSource ;
+ e:accApplicabilityJurisdiction "Synthetic jurisdiction"^^xsd:string .

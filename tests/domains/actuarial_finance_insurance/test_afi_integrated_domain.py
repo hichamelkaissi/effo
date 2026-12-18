@@ -63,7 +63,7 @@ def test_registry_owns_every_signature_exactly_once(modules,register):
  for attr,kind in [('new_classes',OWL.Class),('new_object_properties',OWL.ObjectProperty),('new_datatype_properties',OWL.DatatypeProperty)]:
   assert set(register[attr])=={term for (k,term) in registry_owners if k==kind}
  # Exact registry/OWL equality above, rather than an obsolete minting quota.
- assert 'afiExperienceContext' in register['new_object_properties']
+ assert 'insuranceExperienceAccountContext' in register['new_object_properties']
  assert 'afi3ExperienceContext' not in register['new_object_properties']
  assert not register['new_datatype_properties']
  assert not ({term for (kind,term) in real_owners if kind==OWL.Class}&{term for (kind,term) in real_owners if kind==OWL.ObjectProperty})

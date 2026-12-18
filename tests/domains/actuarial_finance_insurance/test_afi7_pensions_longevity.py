@@ -79,27 +79,27 @@ def test_nonidentity_axiom(subject,excluded):
 def test_open_world_knowledge_graph_unknown_retirement_mechanism():
  schema=graph();data=Graph();a=E.experimentalRetirementCollective
  facts=[(a,RDF.type,E.RetirementProvisionArrangementAccount),
-        (a,E.afi7ArrangementSource,E.unseenPaper2027),
-        (a,E.afi7ArrangementClaim,E.candidateSharingClaim),
+        (a,E.retirementProvisionArrangementAccountSource,E.unseenPaper2027),
+        (a,E.retirementProvisionArrangementAccountClaim,E.candidateSharingClaim),
         (E.novelMechanism,RDF.type,E.LongevityRiskTransferMechanismAccount),
-        (E.novelMechanism,E.afi7LongevityTransferArrangement,a),
-        (E.novelMechanism,E.afi7LongevityTransferModel,E.newModel),
+        (E.novelMechanism,E.longevityRiskTransferMechanismAccountTransferArrangement,a),
+        (E.novelMechanism,E.longevityRiskTransferMechanismAccountTransferModel,E.newModel),
         (E.critique,RDF.type,E.PensionEvidenceAndMechanismChallenge),
-        (E.critique,E.afi7ChallengeTarget,E.newModel),
-        (E.critique,E.afi7ChallengeProposition,E.alternativeInterpretation)]
+        (E.critique,E.pensionEvidenceAndMechanismChallengeTarget,E.newModel),
+        (E.critique,E.pensionEvidenceAndMechanismChallengeProposition,E.alternativeInterpretation)]
  for t in facts:data.add(t)
  assert E.RiskSharingArrangementAccount in closure(schema,E.LongevityRiskTransferMechanismAccount)
- assert (a,E.afi7ArrangementClaim,E.candidateSharingClaim) in data
+ assert (a,E.retirementProvisionArrangementAccountClaim,E.candidateSharingClaim) in data
  assert (a,RDF.type,E.EconomicAgreement) not in data
  assert (E.newModel,RDF.type,E.AcceptedProposition) not in data
 
 def test_valuation_non_conflation_and_disagreement():
  g=graph();x=E.exampleValuation;data=Graph()
  data.add((x,RDF.type,E.PensionLiabilityValuationAssessment))
- data.add((x,E.afi7LiabilityValue,E.estimate2026))
- data.add((x,E.afi7LiabilityContext,E.accountingBasis))
+ data.add((x,E.pensionLiabilityValuationAssessmentValue,E.estimate2026))
+ data.add((x,E.pensionLiabilityValuationAssessmentContext,E.accountingBasis))
  data.add((E.otherValuation,RDF.type,E.PensionLiabilityValuationAssessment))
- data.add((E.otherValuation,E.afi7LiabilityContext,E.fundingBasis))
+ data.add((E.otherValuation,E.pensionLiabilityValuationAssessmentContext,E.fundingBasis))
  assert (x,RDF.type,E.EconomicObligation) not in data
  assert (x,RDF.type,E.PaymentActivity) not in data
  assert not list(g.triples((None,OWL.equivalentClass,E.EconomicObligation)))

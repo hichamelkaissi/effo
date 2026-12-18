@@ -98,7 +98,7 @@ def explicit_fixture(topic):
         for t in [
             (spec, RDF.type, E.ModelSpecification),
             (symbol, RDF.type, E.MathematicalSymbol),
-            (symbol, E.symbolScope, spec), (symbol, E.mathSort, E.RealSort),
+            (symbol, E.symbolScope, spec), (symbol, E.mathematicalSymbolSort, E.RealSort),
             (symbol, E.symbolGlyph, Literal('theta')),
             (proc, RDF.type, E.StatisticalInference),
             (proc, E.inferenceDataset, dataset), (proc, E.inferenceTarget, symbol),

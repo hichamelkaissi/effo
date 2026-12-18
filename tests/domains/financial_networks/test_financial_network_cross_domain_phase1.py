@@ -65,11 +65,11 @@ def mutation(name):
     elif name == 'incoming-flow-reversed':
         g.set((X.promisedAtoB, E.cashFlowPayee, X.bankC))
     elif name == 'game-benchmark-different-model':
-        g.set((X.mechanicalBenchmark, E.gtBenchmarkModel, X.fourBankModel))
+        g.set((X.mechanicalBenchmark, E.gameClearingBenchmarkModel, X.fourBankModel))
     elif name == 'journal-unattributed':
-        g.remove((X.illustrativeAccountingEntry, E.accEntrySource, None))
+        g.remove((X.illustrativeAccountingEntry, E.accountingJournalEntrySource, None))
     elif name == 'ledger-asserts-real-payment':
-        g.add((X.illustrativeAccountingEntry, E.accEntryUnderlyingOccurrence, X.imaginedPayment))
+        g.add((X.illustrativeAccountingEntry, E.accountingJournalEntryUnderlyingOccurrence, X.imaginedPayment))
     elif name == 'cashflow-asserts-real-payment':
         g.add((X.promisedBtoC, E.cashFlowRelatedPayment, X.imaginedPayment))
     elif name == 'obligation-same-as-journal':

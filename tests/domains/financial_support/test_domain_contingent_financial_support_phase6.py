@@ -85,16 +85,16 @@ def fictional_cases():
       (F.reported_availability, E.FinancialSupportAvailabilityAssessment),
     ]:
         g.add((thing, RDF.type, role))
-    g.add((F.standby_line, E.cfSupportProvider, F.provider))
-    g.add((F.standby_line, E.cfSupportBeneficiary, F.recipient))
-    g.add((F.standby_line, E.cfSupportCondition, F.condition))
-    g.add((F.standby_line, E.cfSupportSource, F.source))
-    g.add((F.standby_line, E.cfSupportNominalValueRecord, F.amount))
+    g.add((F.standby_line, E.contingentFinancialSupportSpecificationProvider, F.provider))
+    g.add((F.standby_line, E.contingentFinancialSupportSpecificationBeneficiary, F.recipient))
+    g.add((F.standby_line, E.contingentFinancialSupportSpecificationCondition, F.condition))
+    g.add((F.standby_line, E.contingentFinancialSupportSpecificationSource, F.source))
+    g.add((F.standby_line, E.contingentFinancialSupportSpecificationNominalValueRecord, F.amount))
     # Another type of contingent support, not necessarily a bank or network.
-    g.add((F.public_guarantee, E.cfSupportSource, F.source))
-    g.add((F.reported_availability, E.cfSupportAssessmentOf, F.public_guarantee))
-    g.add((F.reported_availability, E.cfSupportAssessmentModel, F.model))
-    g.add((F.reported_availability, E.cfSupportAssessmentSource, F.source))
+    g.add((F.public_guarantee, E.contingentFinancialSupportSpecificationSource, F.source))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentOf, F.public_guarantee))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentModel, F.model))
+    g.add((F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentSource, F.source))
     return g
 
 
@@ -103,8 +103,8 @@ def test_fixture_distinguishes_claimed_support_from_actual_payment():
     for item in (F.standby_line, F.public_guarantee, F.reported_availability):
         assert (item, RDF.type, E.PaymentActivity) not in g
         assert (item, RDF.type, E.EconomicAgreement) not in g
-    assert (F.standby_line, E.cfSupportSource, F.source) in g
-    assert (F.reported_availability, E.cfSupportAssessmentOf, F.public_guarantee) in g
+    assert (F.standby_line, E.contingentFinancialSupportSpecificationSource, F.source) in g
+    assert (F.reported_availability, E.financialSupportAvailabilityAssessmentAssessmentOf, F.public_guarantee) in g
 
 
 def test_pyshacl_accepts_two_unrelated_fictional_use_cases():
@@ -130,7 +130,7 @@ def test_pyshacl_accepts_incomplete_unverified_specification():
 def test_pyshacl_rejects_wrong_asserted_source_type_when_profile_opted_in():
     from pyshacl import validate
     g=fictional_cases()
-    g.set((F.standby_line, E.cfSupportSource, Literal('not a source node')))
+    g.set((F.standby_line, E.contingentFinancialSupportSpecificationSource, Literal('not a source node')))
     ok,_,report=validate(data_graph=g, shacl_graph=parse(SHAPES), inference='none', advanced=True)
     assert not ok, str(report)
 

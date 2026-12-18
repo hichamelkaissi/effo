@@ -59,21 +59,21 @@ def reconcile(g: Graph, node):
     try:
         if (node,RDF.type,E.ExternalStockFlowReconciliationDescription) not in g:
             raise ValueError('not_reconciliation_record')
-        for p in (E.ief3ReconciliationOpening,E.ief3ReconciliationClosing,
-                  E.ief3ReconciliationPeriod,E.ief3ReconciliationScope,
-                  E.ief3ReconciliationFramework,E.ief3ReconciliationContext,
-                  E.ief3ReconciliationSource):
+        for p in (E.externalStockFlowReconciliationDescriptionOpening,E.externalStockFlowReconciliationDescriptionClosing,
+                  E.externalStockFlowReconciliationDescriptionPeriod,E.externalStockFlowReconciliationDescriptionScope,
+                  E.externalStockFlowReconciliationDescriptionFramework,E.externalStockFlowReconciliationDescriptionContext,
+                  E.externalStockFlowReconciliationDescriptionSource):
             from rdflib import URIRef
             if not isinstance(_only(g,node,p),URIRef): raise ValueError('scope_reference_must_be_iri')
-        conv = _only(g,node,E.ief3EquationConvention)
+        conv = _only(g,node,E.externalStockFlowReconciliationDescriptionEquationConvention)
         if str(conv) != CONVENTION: raise ValueError('unsupported_equation_convention')
-        unit = _only(g,node,E.ief3UnitIdentifier)
+        unit = _only(g,node,E.externalStockFlowReconciliationDescriptionUnitIdentifier)
         if not isinstance(unit,Literal) or unit.datatype not in (None,XSD.string) or not str(unit).strip():
             raise ValueError('missing_or_invalid_unit')
         amounts = {}
-        for k,prop in [('opening',E.ief3OpeningAmount),('closing',E.ief3ClosingAmount),
-                       ('transactions',E.ief3TransactionAmount),('valuation',E.ief3ValuationAmount),
-                       ('other_changes',E.ief3OtherChangeAmount)]:
+        for k,prop in [('opening',E.externalStockFlowReconciliationDescriptionOpeningAmount),('closing',E.externalStockFlowReconciliationDescriptionClosingAmount),
+                       ('transactions',E.externalStockFlowReconciliationDescriptionTransactionAmount),('valuation',E.externalStockFlowReconciliationDescriptionValuationAmount),
+                       ('other_changes',E.externalStockFlowReconciliationDescriptionOtherChangeAmount)]:
             v = _only(g,node,prop)
             if not isinstance(v,Literal) or v.datatype != XSD.decimal:
                 raise ValueError('amount_not_xsd_decimal:'+k)
@@ -102,7 +102,7 @@ def assess(root=ROOT):
        'snapshot_has_generic_time':(H.opening,E.externalPositionReferenceTime,H.t0),
        'valuation_is_change':(H.val,RDF.type,E.ExternalPositionChangeDescription),
        'net_is_external_balance':(H.net,RDF.type,E.ExternalAccountingDescription),
-       'component_statement':(H.statement,E.ief3StatementComponent,H.component),
+       'component_statement':(H.statement,E.externalAccountStatementDescriptionComponent,H.component),
        'component_is_information':(H.component,RDF.type,E.InformationContent),
        'reconciliation_is_information':(H.reconciliation,RDF.type,E.InformationContent),
     }

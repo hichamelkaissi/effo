@@ -55,54 +55,54 @@ def test_avoid_unconditional_inference_and_identity(g):
 def test_model_conditions_do_not_assert_actual_arbitrage():
  x=Namespace('https://example.org/fm5/trading/'); data=Graph()
  data.add((x.review,RDF.type,E.FinancialArbitrageAssessment))
- data.add((x.review,E.fm5ArbitrageStrategy,x.paper_strategy))
- data.add((x.review,E.fm5ArbitrageChallenge,x.short_sale_unavailable))
- assert (x.review,E.fm5ArbitrageChallenge,x.short_sale_unavailable) in data
+ data.add((x.review,E.financialArbitrageAssessmentStrategy,x.paper_strategy))
+ data.add((x.review,E.financialArbitrageAssessmentChallenge,x.short_sale_unavailable))
+ assert (x.review,E.financialArbitrageAssessmentChallenge,x.short_sale_unavailable) in data
  assert (x.paper_strategy,RDF.type,E.PaymentActivity) not in data
 
 def test_incomplete_market_allows_multiple_candidate_prices():
  x=Namespace('https://example.org/fm5/incomplete/'); data=Graph()
- for val in (x.value_under_q1,x.value_under_q2):data.add((x.framework,E.fm5FrameworkValue,val))
- assert len(set(data.objects(x.framework,E.fm5FrameworkValue)))==2
+ for val in (x.value_under_q1,x.value_under_q2):data.add((x.framework,E.financialPricingFrameworkAccountValue,val))
+ assert len(set(data.objects(x.framework,E.financialPricingFrameworkAccountValue)))==2
  assert not list(data.triples((x.framework,E.marketPrice,None)))
 
 def test_measure_and_numeraire_not_globally_fixed(g):
  x=Namespace('https://example.org/fm5/measures/'); data=Graph()
- for measure in (x.q1,x.q2,x.unfamiliar_measure):data.add((x.model,E.fm5FrameworkMethod,measure))
- assert len(list(data.objects(x.model,E.fm5FrameworkMethod)))==3
- assert not list(g.triples((E.fm5MeasureNumeraire,RDF.type,OWL.FunctionalProperty)))
+ for measure in (x.q1,x.q2,x.unfamiliar_measure):data.add((x.model,E.financialPricingFrameworkAccountMethod,measure))
+ assert len(list(data.objects(x.model,E.financialPricingFrameworkAccountMethod)))==3
+ assert not list(g.triples((E.financialMartingaleMeasureAccountNumeraire,RDF.type,OWL.FunctionalProperty)))
 
 def test_no_arbitrage_not_global_market_fact():
  x=Namespace('https://example.org/fm5/no-arb/');data=Graph()
  data.add((x.criterion,RDF.type,E.FinancialNoArbitrageConditionAccount))
- data.add((x.criterion,E.fm5NoArbitrageAssumption,x.frictionless_trading))
+ data.add((x.criterion,E.financialNoArbitrageConditionAccountAssumption,x.frictionless_trading))
  assert (x.market,RDF.type,E.ArbitrageFreeMarket) not in data
 
 def test_replication_does_not_assert_execution():
  x=Namespace('https://example.org/fm5/hedge/');data=Graph()
- data.add((x.replication,E.fm5ReplicationStrategy,x.conditional_hedge))
- data.add((x.replication,E.fm5ReplicationResidual,x.jump_unhedged))
+ data.add((x.replication,E.financialReplicationAssessmentStrategy,x.conditional_hedge))
+ data.add((x.replication,E.financialReplicationAssessmentResidual,x.jump_unhedged))
  assert (x.conditional_hedge,RDF.type,E.PaymentActivity) not in data
 
 def test_model_pricing_discrepancy_not_trade_execution():
  x=Namespace('https://example.org/fm5/quotes/');data=Graph()
- data.add((x.difference,E.fm5DiscrepancyModelValue,x.model_price))
- data.add((x.difference,E.fm5DiscrepancyQuotation,x.non_executable_quote))
+ data.add((x.difference,E.financialPricingDiscrepancyAssessmentModelValue,x.model_price))
+ data.add((x.difference,E.financialPricingDiscrepancyAssessmentQuotation,x.non_executable_quote))
  assert (x.difference,RDF.type,E.RealisedOutcomeRecord) not in data
 
 def test_new_paper_transfer_still_needs_bridge():
  x=Namespace('https://example.org/fm5/unseen/'); data=Graph()
  data.add((x.transfer,RDF.type,E.FinancialPricingGeneralisationAssessment))
- data.add((x.transfer,E.fm5GeneralisationSource,x.pricing_electricity))
- data.add((x.transfer,E.fm5GeneralisationTarget,x.pricing_credit_networks))
- data.add((x.transfer,E.fm5GeneralisationChallenge,x.delivery_not_spannable))
+ data.add((x.transfer,E.financialPricingGeneralisationAssessmentSource,x.pricing_electricity))
+ data.add((x.transfer,E.financialPricingGeneralisationAssessmentTarget,x.pricing_credit_networks))
+ data.add((x.transfer,E.financialPricingGeneralisationAssessmentChallenge,x.delivery_not_spannable))
  assert (x.pricing_electricity,OWL.sameAs,x.pricing_credit_networks) not in data
- assert not list(data.triples((x.transfer,E.fm5GeneralisationEvidence,None)))
+ assert not list(data.triples((x.transfer,E.financialPricingGeneralisationAssessmentEvidence,None)))
 
 def test_regulatory_claim_scoped_not_compliance():
  x=Namespace('https://example.org/fm5/reg/');data=Graph()
- data.add((x.review,E.fm5RegulatorySource,x.sr26_2_2026))
- data.add((x.review,E.fm5RegulatoryContext,x.us_banking_model_2026))
+ data.add((x.review,E.financialPricingRegulatoryAssessmentSource,x.sr26_2_2026))
+ data.add((x.review,E.financialPricingRegulatoryAssessmentContext,x.us_banking_model_2026))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in data
 
 def test_shacl_all_advisory():

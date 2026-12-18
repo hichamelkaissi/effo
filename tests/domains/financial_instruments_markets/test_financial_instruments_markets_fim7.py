@@ -429,13 +429,13 @@ SELECT DISTINCT ?case ?instrument WHERE {
           e:pricingSource ?dealerSource .
  ?clearing e:clearingTradingAccount ?trade ;
            e:clearingTransaction ?transaction ; e:clearingSource ?dealerSource .
- ?statement e:accStatementSource ?issuerSource ; e:accStatementLine ?line .
- ?line e:accLineMeasurement ?measurement .
+ ?statement e:accountingFinancialStatementSource ?issuerSource ; e:accountingFinancialStatementLine ?line .
+ ?line e:accountingStatementLineMeasurement ?measurement .
  ?liquidity e:liquidityScenarioContext ?issueContext ;
             e:liquidityScenarioSource ?issuerSource .
  ?allocation e:allocationContext ?issueContext .
  ?valuation e:scenarioFinancing ?allocation ; e:scenarioSource ?issuerSource .
- ?network e:fnSnapshotSource ?issuerSource ; e:fnSnapshotEntry ?entry .
+ ?network e:financialNetworkSnapshotSource ?issuerSource ; e:financialNetworkSnapshotEntry ?entry .
  FILTER(?issuerSource != ?dealerSource && ?issueContext != ?tradeContext)
 }'''
 

@@ -16,7 +16,7 @@ I=URIRef('https://w3id.org/effo/ontology/domains/institutional-economics-economi
 VERSION=URIRef(str(I)+'/0.1.0-alpha.1')
 IMPORTS={URIRef('https://w3id.org/effo/ontology/core/decisions'),URIRef('https://w3id.org/effo/ontology/core/agents')}
 CLASS_PARENTS={'InstitutionalEconomicInquiry': 'ScientificInvestigation', 'InstitutionalConfigurationAccount': 'InformationContent', 'InstitutionalPracticeAccount': 'InformationContent', 'HistoricalEconomicEpisodeAccount': 'InformationContent', 'InstitutionalContinuityChangeAccount': 'InformationContent', 'HistoricalInterpretationAccount': 'InformationContent', 'InstitutionalEconomicMechanismComparison': 'InformationContent', 'HistoricalEvidenceAppraisal': 'EvidenceAssessment'}
-PROPERTIES={'ieh1InquirySubject': ['InstitutionalEconomicInquiry', 'Entity'], 'ieh1InquiryQuestion': ['InstitutionalEconomicInquiry', 'Proposition'], 'ieh1InquiryContext': ['InstitutionalEconomicInquiry', 'Context'], 'ieh1InquirySource': ['InstitutionalEconomicInquiry', 'SourceVersion'], 'ieh1ConfigurationSubject': ['InstitutionalConfigurationAccount', 'Entity'], 'ieh1ConfigurationRule': ['InstitutionalConfigurationAccount', 'InstitutionalRule'], 'ieh1ConfigurationOrganisation': ['InstitutionalConfigurationAccount', 'Organisation'], 'ieh1ConfigurationPractice': ['InstitutionalConfigurationAccount', 'InstitutionalPracticeAccount'], 'ieh1ConfigurationClaim': ['InstitutionalConfigurationAccount', 'Proposition'], 'ieh1ConfigurationContext': ['InstitutionalConfigurationAccount', 'Context'], 'ieh1ConfigurationSource': ['InstitutionalConfigurationAccount', 'SourceVersion'], 'ieh1ConfigurationModel': ['InstitutionalConfigurationAccount', 'ModelSpecification'], 'ieh1PracticeSubject': ['InstitutionalPracticeAccount', 'Entity'], 'ieh1PracticeActor': ['InstitutionalPracticeAccount', 'EconomicAgent'], 'ieh1PracticeRule': ['InstitutionalPracticeAccount', 'InstitutionalRule'], 'ieh1PracticeClaim': ['InstitutionalPracticeAccount', 'Proposition'], 'ieh1PracticeEvidence': ['InstitutionalPracticeAccount', 'EvidenceItem'], 'ieh1EpisodeSubject': ['HistoricalEconomicEpisodeAccount', 'Entity'], 'ieh1EpisodeTemporalContext': ['HistoricalEconomicEpisodeAccount', 'TemporalContext'], 'ieh1EpisodeSource': ['HistoricalEconomicEpisodeAccount', 'SourceVersion'], 'ieh1EpisodeClaim': ['HistoricalEconomicEpisodeAccount', 'Proposition'], 'ieh1EpisodeEvidence': ['HistoricalEconomicEpisodeAccount', 'EvidenceItem'], 'ieh1ChangeEarlierAccount': ['InstitutionalContinuityChangeAccount', 'InstitutionalConfigurationAccount'], 'ieh1ChangeLaterAccount': ['InstitutionalContinuityChangeAccount', 'InstitutionalConfigurationAccount'], 'ieh1ChangeEpisode': ['InstitutionalContinuityChangeAccount', 'HistoricalEconomicEpisodeAccount'], 'ieh1ChangeMechanism': ['InstitutionalContinuityChangeAccount', 'EconomicMechanismRecord'], 'ieh1ChangeClaim': ['InstitutionalContinuityChangeAccount', 'Proposition'], 'ieh1ChangeContext': ['InstitutionalContinuityChangeAccount', 'Context'], 'ieh1ChangeSource': ['InstitutionalContinuityChangeAccount', 'SourceVersion'], 'ieh1InterpretationEpisode': ['HistoricalInterpretationAccount', 'HistoricalEconomicEpisodeAccount'], 'ieh1InterpretationClaim': ['HistoricalInterpretationAccount', 'Proposition'], 'ieh1InterpretationEvidence': ['HistoricalInterpretationAccount', 'EvidenceItem'], 'ieh1InterpretationModel': ['HistoricalInterpretationAccount', 'ModelSpecification'], 'ieh1InterpretationContext': ['HistoricalInterpretationAccount', 'Context'], 'ieh1ComparisonAccount': ['InstitutionalEconomicMechanismComparison', 'InstitutionalConfigurationAccount'], 'ieh1ComparisonInterpretation': ['InstitutionalEconomicMechanismComparison', 'HistoricalInterpretationAccount'], 'ieh1ComparisonClaim': ['InstitutionalEconomicMechanismComparison', 'Proposition'], 'ieh1ComparisonEvidence': ['InstitutionalEconomicMechanismComparison', 'EvidenceItem'], 'ieh1ComparisonContext': ['InstitutionalEconomicMechanismComparison', 'Context'], 'ieh1AppraisalEvidence': ['HistoricalEvidenceAppraisal', 'EvidenceItem'], 'ieh1AppraisalClaim': ['HistoricalEvidenceAppraisal', 'Proposition'], 'ieh1AppraisalMethod': ['HistoricalEvidenceAppraisal', 'AssessmentMethod'], 'ieh1AppraisalSource': ['HistoricalEvidenceAppraisal', 'SourceVersion'], 'ieh1AppraisalContext': ['HistoricalEvidenceAppraisal', 'Context']}
+PROPERTIES={'institutionalEconomicInquirySubject': ['InstitutionalEconomicInquiry', 'Entity'], 'institutionalEconomicInquiryQuestion': ['InstitutionalEconomicInquiry', 'Proposition'], 'institutionalEconomicInquiryContext': ['InstitutionalEconomicInquiry', 'Context'], 'institutionalEconomicInquirySource': ['InstitutionalEconomicInquiry', 'SourceVersion'], 'institutionalConfigurationAccountSubject': ['InstitutionalConfigurationAccount', 'Entity'], 'institutionalConfigurationAccountRule': ['InstitutionalConfigurationAccount', 'InstitutionalRule'], 'institutionalConfigurationAccountOrganisation': ['InstitutionalConfigurationAccount', 'Organisation'], 'institutionalConfigurationAccountPractice': ['InstitutionalConfigurationAccount', 'InstitutionalPracticeAccount'], 'institutionalConfigurationAccountClaim': ['InstitutionalConfigurationAccount', 'Proposition'], 'institutionalConfigurationAccountContext': ['InstitutionalConfigurationAccount', 'Context'], 'institutionalConfigurationAccountSource': ['InstitutionalConfigurationAccount', 'SourceVersion'], 'institutionalConfigurationAccountModel': ['InstitutionalConfigurationAccount', 'ModelSpecification'], 'institutionalPracticeAccountSubject': ['InstitutionalPracticeAccount', 'Entity'], 'institutionalPracticeAccountActor': ['InstitutionalPracticeAccount', 'EconomicAgent'], 'institutionalPracticeAccountRule': ['InstitutionalPracticeAccount', 'InstitutionalRule'], 'institutionalPracticeAccountClaim': ['InstitutionalPracticeAccount', 'Proposition'], 'institutionalPracticeAccountEvidence': ['InstitutionalPracticeAccount', 'EvidenceItem'], 'historicalEconomicEpisodeAccountSubject': ['HistoricalEconomicEpisodeAccount', 'Entity'], 'historicalEconomicEpisodeAccountTemporalContext': ['HistoricalEconomicEpisodeAccount', 'TemporalContext'], 'historicalEconomicEpisodeAccountSource': ['HistoricalEconomicEpisodeAccount', 'SourceVersion'], 'historicalEconomicEpisodeAccountClaim': ['HistoricalEconomicEpisodeAccount', 'Proposition'], 'historicalEconomicEpisodeAccountEvidence': ['HistoricalEconomicEpisodeAccount', 'EvidenceItem'], 'institutionalContinuityChangeAccountEarlierAccount': ['InstitutionalContinuityChangeAccount', 'InstitutionalConfigurationAccount'], 'institutionalContinuityChangeAccountLaterAccount': ['InstitutionalContinuityChangeAccount', 'InstitutionalConfigurationAccount'], 'institutionalContinuityChangeAccountEpisode': ['InstitutionalContinuityChangeAccount', 'HistoricalEconomicEpisodeAccount'], 'institutionalContinuityChangeAccountMechanism': ['InstitutionalContinuityChangeAccount', 'EconomicMechanismRecord'], 'institutionalContinuityChangeAccountClaim': ['InstitutionalContinuityChangeAccount', 'Proposition'], 'institutionalContinuityChangeAccountContext': ['InstitutionalContinuityChangeAccount', 'Context'], 'institutionalContinuityChangeAccountSource': ['InstitutionalContinuityChangeAccount', 'SourceVersion'], 'historicalInterpretationAccountEpisode': ['HistoricalInterpretationAccount', 'HistoricalEconomicEpisodeAccount'], 'historicalInterpretationAccountClaim': ['HistoricalInterpretationAccount', 'Proposition'], 'historicalInterpretationAccountEvidence': ['HistoricalInterpretationAccount', 'EvidenceItem'], 'historicalInterpretationAccountModel': ['HistoricalInterpretationAccount', 'ModelSpecification'], 'historicalInterpretationAccountContext': ['HistoricalInterpretationAccount', 'Context'], 'institutionalEconomicMechanismComparisonAccount': ['InstitutionalEconomicMechanismComparison', 'InstitutionalConfigurationAccount'], 'institutionalEconomicMechanismComparisonInterpretation': ['InstitutionalEconomicMechanismComparison', 'HistoricalInterpretationAccount'], 'institutionalEconomicMechanismComparisonClaim': ['InstitutionalEconomicMechanismComparison', 'Proposition'], 'institutionalEconomicMechanismComparisonEvidence': ['InstitutionalEconomicMechanismComparison', 'EvidenceItem'], 'institutionalEconomicMechanismComparisonContext': ['InstitutionalEconomicMechanismComparison', 'Context'], 'historicalEvidenceAppraisalEvidence': ['HistoricalEvidenceAppraisal', 'EvidenceItem'], 'historicalEvidenceAppraisalClaim': ['HistoricalEvidenceAppraisal', 'Proposition'], 'historicalEvidenceAppraisalMethod': ['HistoricalEvidenceAppraisal', 'AssessmentMethod'], 'historicalEvidenceAppraisalSource': ['HistoricalEvidenceAppraisal', 'SourceVersion'], 'historicalEvidenceAppraisalContext': ['HistoricalEvidenceAppraisal', 'Context']}
 
 @pytest.fixture(scope='module')
 def schema():
@@ -94,13 +94,13 @@ def test_unseen_institution_and_rival_hypotheses_can_coexist(schema):
                      (ex.comparison,E.InstitutionalEconomicMechanismComparison),
                      (ex.sourceOne,E.SourceVersion),(ex.sourceTwo,E.SourceVersion)):
         g.add((item,RDF.type,cls))
-    g.add((ex.newArrangement,E.ieh1ConfigurationPractice,ex.newPractice))
-    g.add((ex.newArrangement,E.ieh1ConfigurationSource,ex.sourceOne))
-    g.add((ex.comparison,E.ieh1ComparisonInterpretation,ex.accountOne))
-    g.add((ex.comparison,E.ieh1ComparisonInterpretation,ex.accountTwo))
-    g.add((ex.accountOne,E.ieh1InterpretationClaim,ex.mechanismA))
-    g.add((ex.accountTwo,E.ieh1InterpretationClaim,ex.mechanismB))
-    assert len(set(g.objects(ex.comparison,E.ieh1ComparisonInterpretation)))==2
+    g.add((ex.newArrangement,E.institutionalConfigurationAccountPractice,ex.newPractice))
+    g.add((ex.newArrangement,E.institutionalConfigurationAccountSource,ex.sourceOne))
+    g.add((ex.comparison,E.institutionalEconomicMechanismComparisonInterpretation,ex.accountOne))
+    g.add((ex.comparison,E.institutionalEconomicMechanismComparisonInterpretation,ex.accountTwo))
+    g.add((ex.accountOne,E.historicalInterpretationAccountClaim,ex.mechanismA))
+    g.add((ex.accountTwo,E.historicalInterpretationAccountClaim,ex.mechanismB))
+    assert len(set(g.objects(ex.comparison,E.institutionalEconomicMechanismComparisonInterpretation)))==2
     assert not list(g.triples((None,OWL.sameAs,None)))
     assert not list(g.triples((None,OWL.differentFrom,None)))
     assert all((s,RDF.type,E.HistoricalInterpretationAccount) in g for s in (ex.accountOne,ex.accountTwo))
@@ -108,17 +108,17 @@ def test_unseen_institution_and_rival_hypotheses_can_coexist(schema):
 
 def test_historical_sequence_does_not_claim_causation(schema):
     g=Graph();ex=Namespace('urn:effo:ieh1:sequence:')
-    g.add((ex.change,E.ieh1ChangeEarlierAccount,ex.past))
-    g.add((ex.change,E.ieh1ChangeLaterAccount,ex.later))
-    g.add((ex.change,E.ieh1ChangeClaim,ex.hypothesis))
+    g.add((ex.change,E.institutionalContinuityChangeAccountEarlierAccount,ex.past))
+    g.add((ex.change,E.institutionalContinuityChangeAccountLaterAccount,ex.later))
+    g.add((ex.change,E.institutionalContinuityChangeAccountClaim,ex.hypothesis))
     # No direct world-level temporal or causal predicate has been asserted.
     assert (ex.past,E.causes,ex.later) not in g
-    assert not list(schema.triples((E.ieh1ChangeEarlierAccount,OWL.propertyChainAxiom,None)))
-    assert (E.ieh1ChangeClaim,RDFS.range,E.Proposition) in schema
+    assert not list(schema.triples((E.institutionalContinuityChangeAccountEarlierAccount,OWL.propertyChainAxiom,None)))
+    assert (E.institutionalContinuityChangeAccountClaim,RDFS.range,E.Proposition) in schema
 
 def test_rule_is_not_organisation_or_enforcement(schema):
-    assert (E.ieh1ConfigurationRule,RDFS.range,E.InstitutionalRule) in schema
-    assert (E.ieh1ConfigurationOrganisation,RDFS.range,E.Organisation) in schema
+    assert (E.institutionalConfigurationAccountRule,RDFS.range,E.InstitutionalRule) in schema
+    assert (E.institutionalConfigurationAccountOrganisation,RDFS.range,E.Organisation) in schema
     assert not list(schema.triples((E.InstitutionalRule,OWL.equivalentClass,E.Organisation)))
     assert not list(schema.triples((None,OWL.disjointWith,E.Organisation)))
     for n in PROPERTIES:
@@ -127,8 +127,8 @@ def test_rule_is_not_organisation_or_enforcement(schema):
 def test_versioned_record_and_historical_data_are_not_facts(schema):
     assert CLASS_PARENTS['HistoricalEconomicEpisodeAccount']=='InformationContent'
     assert CLASS_PARENTS['HistoricalEvidenceAppraisal']=='EvidenceAssessment'
-    assert (E.ieh1EpisodeSource,RDFS.range,E.SourceVersion) in schema
-    assert (E.ieh1EpisodeTemporalContext,RDFS.range,E.TemporalContext) in schema
+    assert (E.historicalEconomicEpisodeAccountSource,RDFS.range,E.SourceVersion) in schema
+    assert (E.historicalEconomicEpisodeAccountTemporalContext,RDFS.range,E.TemporalContext) in schema
 
 def test_full_repository_import_closure_and_external_classes():
     from scripts.inspect_ontology_modules import inventory, plan

@@ -71,7 +71,7 @@ def test_no_unsupported_universal_axioms(graph):
                 OWL.InverseFunctionalProperty,OWL.TransitiveProperty,OWL.SymmetricProperty,
                 OWL.allValuesFrom,OWL.someValuesFrom,OWL.cardinality,OWL.minCardinality,OWL.maxCardinality}
     assert not any(p in prohibited or o in prohibited for s,p,o in graph)
-    assert not any(t in graph for t in ((E.ioSubstitutionFrom,OWL.inverseOf,E.ioSubstitutionTo),))
+    assert not any(t in graph for t in ((E.substitutionAssessmentFrom,OWL.inverseOf,E.substitutionAssessmentTo),))
 
 def test_no_shadowed_iri(closure,graph):
     for kind in (OWL.Class, OWL.ObjectProperty):
@@ -110,15 +110,15 @@ def test_unseen_market_remains_multi_model_and_noncommittal(closure,example):
                     ('Pricing',E.PricingStrategySpecification),('ScopeA',E.MarketScopeAssessment),('ScopeB',E.MarketScopeAssessment),
                     ('Choice',E.PricingScenarioComparison),('Substitution',E.SubstitutionAssessment)]:
         g.add((n[typ],RDF.type,obj))
-    g.add((n.Differentiation,E.ioDifferentiationOffering,n.Offering))
-    g.add((n.DemandA,E.ioDemandClaim,n['Claim-'+attribute_1]))
-    g.add((n.DemandB,E.ioDemandClaim,n['Claim-'+attribute_2]))
-    g.add((n.Choice,E.ioPricingScenarioDemand,n.DemandA))
-    g.add((n.Choice,E.ioPricingScenarioDemand,n.DemandB))
-    g.add((n.Substitution,E.ioSubstitutionFrom,n.Offering))
-    g.add((n.Substitution,E.ioSubstitutionTo,n['Alternative-'+mechanism]))
-    assert len(set(g.objects(n.Choice,E.ioPricingScenarioDemand)))==2
-    assert (n['Alternative-'+mechanism],E.ioSubstitutionFrom,n.Offering) not in g
+    g.add((n.Differentiation,E.productDifferentiationSpecificationOffering,n.Offering))
+    g.add((n.DemandA,E.demandResponseAccountClaim,n['Claim-'+attribute_1]))
+    g.add((n.DemandB,E.demandResponseAccountClaim,n['Claim-'+attribute_2]))
+    g.add((n.Choice,E.pricingScenarioComparisonDemand,n.DemandA))
+    g.add((n.Choice,E.pricingScenarioComparisonDemand,n.DemandB))
+    g.add((n.Substitution,E.substitutionAssessmentFrom,n.Offering))
+    g.add((n.Substitution,E.substitutionAssessmentTo,n['Alternative-'+mechanism]))
+    assert len(set(g.objects(n.Choice,E.pricingScenarioComparisonDemand)))==2
+    assert (n['Alternative-'+mechanism],E.substitutionAssessmentFrom,n.Offering) not in g
     assert (n.Pricing,RDF.type,E.MarketPowerAssessment) not in g
     assert (n.Pricing,RDF.type,E.ObservedChoiceRecord) not in g
 
@@ -142,7 +142,7 @@ def test_generic_subclass_entailment_without_promoting_claim_to_fact(closure):
 
 
 def test_property_ranges_do_not_imply_transaction_or_misconduct(graph):
-    for candidate in ('ioPricingStrategyTerms','ioSubstitutionClaim','ioSearchClaim'):
+    for candidate in ('pricingStrategySpecificationTerms','substitutionAssessmentClaim','consumerSearchFrictionAccountClaim'):
         assert (E[candidate],OWL.ObjectProperty,OWL.ObjectProperty) not in graph
     assert not any('noncompliance' in str(x).lower() for x in graph.objects(None,RDFS.comment))
 

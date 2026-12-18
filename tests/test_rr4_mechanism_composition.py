@@ -79,7 +79,7 @@ def test_forbidden_global_truth_or_causality_axioms():
 def test_proposition_only_subproperties_no_denotation():
     graph = Graph().parse(ROOT / MODULE, format='turtle')
     abox = Graph()
-    abox.add((R.stepJoint, E.rr4StepConclusion, R.conditionalJoint))
+    abox.add((R.stepJoint, E.conditionalCompositionStepConclusion, R.conditionalJoint))
     material = closure(graph, abox)
     assert (R.stepJoint, E.representationProposition, R.conditionalJoint) in material
     assert (R.stepJoint, RDF.type, E.ConditionalCompositionStep) in material
@@ -177,7 +177,7 @@ def test_generic_pattern_witnesses_are_not_financial_taxonomy_assertions():
 
 def test_missing_explicit_parent_dependency_blocks_join():
     _, _, comps = inputs()
-    comps.remove((R.stepJoint, E.rr4StepDependsOn, R.stepCare))
+    comps.remove((R.stepJoint, E.conditionalCompositionStepDependsOn, R.stepCare))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert 'unsupported or unlinked antecedent' in step('stepJoint', result)['review_reasons']
@@ -186,7 +186,7 @@ def test_missing_explicit_parent_dependency_blocks_join():
 
 def test_dependency_outside_composition_is_not_adopted():
     _, _, comps = inputs()
-    comps.add((R.stepFinal, E.rr4StepDependsOn, R.outsider))
+    comps.add((R.stepFinal, E.conditionalCompositionStepDependsOn, R.outsider))
     result = evaluate_with(compositions=comps)
     assert 'dependency outside named composition' in step('stepFinal', result)['review_reasons']
     assert one(result)['status'] == 'review_required'
@@ -194,7 +194,7 @@ def test_dependency_outside_composition_is_not_adopted():
 
 def test_missing_member_step_is_not_inferred_into_composition():
     _, _, comps = inputs()
-    comps.remove((R.integratedQuestion, E.rr4CompositionStep, R.stepBio))
+    comps.remove((R.integratedQuestion, E.scopedMechanismCompositionStep, R.stepBio))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
 
@@ -208,13 +208,13 @@ def test_untyped_step_cannot_be_executed():
 
 def test_missing_goal_blocks():
     _, _, comps = inputs()
-    comps.remove((R.integratedQuestion, E.rr4CompositionGoal, R.conditionalFinal))
+    comps.remove((R.integratedQuestion, E.scopedMechanismCompositionGoal, R.conditionalFinal))
     assert one(evaluate_with(compositions=comps))['status'] == 'review_required'
 
 
 def test_goal_not_derivable_blocks_without_adding_facts():
     _, _, comps = inputs()
-    comps.set((R.integratedQuestion, E.rr4CompositionGoal, R.imaginedGoal))
+    comps.set((R.integratedQuestion, E.scopedMechanismCompositionGoal, R.imaginedGoal))
     row = one(evaluate_with(compositions=comps))
     assert row['status'] == 'review_required'
     assert any('requested conclusion' in x for x in row['review_reasons'])
@@ -222,13 +222,13 @@ def test_goal_not_derivable_blocks_without_adding_facts():
 
 def test_composition_context_mismatch_blocks():
     _, _, comps = inputs()
-    comps.set((R.integratedQuestion, E.rr4CompositionContext, R.alternativeContext))
+    comps.set((R.integratedQuestion, E.scopedMechanismCompositionContext, R.alternativeContext))
     assert one(evaluate_with(compositions=comps))['status'] == 'review_required'
 
 
 def test_step_context_mismatch_blocks_cross_context_transport():
     _, _, comps = inputs()
-    comps.set((R.stepJoint, E.rr4StepContext, R.alternativeContext))
+    comps.set((R.stepJoint, E.conditionalCompositionStepContext, R.alternativeContext))
     result = evaluate_with(compositions=comps)
     assert step('stepJoint', result)['status'] == 'review_required'
     assert one(result)['status'] == 'review_required'
@@ -236,14 +236,14 @@ def test_step_context_mismatch_blocks_cross_context_transport():
 
 def test_step_source_revision_must_be_explicitly_revalidated():
     _, _, comps = inputs()
-    comps.set((R.stepBio, E.rr4StepSource, R.undocumentedSourceV2))
+    comps.set((R.stepBio, E.conditionalCompositionStepSource, R.undocumentedSourceV2))
     result = evaluate_with(compositions=comps)
     assert 'step source differs from RR3 review attribution' in step('stepBio', result)['review_reasons']
 
 
 def test_step_conclusion_must_match_review_exactly():
     _, _, comps = inputs()
-    comps.set((R.stepBio, E.rr4StepConclusion, R.nearlySameMeaning))
+    comps.set((R.stepBio, E.conditionalCompositionStepConclusion, R.nearlySameMeaning))
     result = evaluate_with(compositions=comps)
     assert 'step conclusion differs from RR3 proposal' in step('stepBio', result)['review_reasons']
     assert one(result)['status'] == 'review_required'
@@ -251,16 +251,16 @@ def test_step_conclusion_must_match_review_exactly():
 
 def test_rr3_and_rr4_premise_sets_must_match():
     _, _, comps = inputs()
-    comps.add((R.stepJoint, E.rr4StepPremise, R.unreportedAssumption))
+    comps.add((R.stepJoint, E.conditionalCompositionStepPremise, R.unreportedAssumption))
     result = evaluate_with(compositions=comps)
     assert 'step antecedents differ from RR3 reviewed premises' in step('stepJoint', result)['review_reasons']
 
 
 def test_unrecorded_analogy_is_not_a_premise_automatically():
     _, reviews, comps = inputs()
-    reviews.add((R.combinedReview, E.rr3ProposedPremise, R.appearsRelated))
+    reviews.add((R.combinedReview, E.scopedGeneralisationAssessmentProposedPremise, R.appearsRelated))
     reviews.add((R.warrantC, E.guardianWarrantPremise, R.appearsRelated))
-    comps.add((R.stepJoint, E.rr4StepPremise, R.appearsRelated))
+    comps.add((R.stepJoint, E.conditionalCompositionStepPremise, R.appearsRelated))
     result = evaluate_with(reviews=reviews, compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert 'unsupported or unlinked antecedent' in step('stepJoint', result)['review_reasons']
@@ -268,10 +268,10 @@ def test_unrecorded_analogy_is_not_a_premise_automatically():
 
 def test_explicit_seeds_remain_hypothetical_and_allow_conditional_branch():
     _, reviews, comps = inputs()
-    reviews.add((R.financeBiologyReview, E.rr3ProposedPremise, R.explicitHypothesis))
+    reviews.add((R.financeBiologyReview, E.scopedGeneralisationAssessmentProposedPremise, R.explicitHypothesis))
     reviews.add((R.warrantA, E.guardianWarrantPremise, R.explicitHypothesis))
-    comps.add((R.stepBio, E.rr4StepPremise, R.explicitHypothesis))
-    comps.add((R.integratedQuestion, E.rr4SeedPremise, R.explicitHypothesis))
+    comps.add((R.stepBio, E.conditionalCompositionStepPremise, R.explicitHypothesis))
+    comps.add((R.integratedQuestion, E.scopedMechanismCompositionSeedPremise, R.explicitHypothesis))
     result = evaluate_with(reviews=reviews, compositions=comps)
     assert one(result)['status'] == 'guarded_composition_candidate'
     assert one(result)['hypothetical_seeds'] == [str(R.explicitHypothesis)]
@@ -280,9 +280,9 @@ def test_explicit_seeds_remain_hypothetical_and_allow_conditional_branch():
 
 def test_removed_explicit_seed_blocks_without_declaring_falsehood():
     _, reviews, comps = inputs()
-    reviews.add((R.financeBiologyReview, E.rr3ProposedPremise, R.explicitHypothesis))
+    reviews.add((R.financeBiologyReview, E.scopedGeneralisationAssessmentProposedPremise, R.explicitHypothesis))
     reviews.add((R.warrantA, E.guardianWarrantPremise, R.explicitHypothesis))
-    comps.add((R.stepBio, E.rr4StepPremise, R.explicitHypothesis))
+    comps.add((R.stepBio, E.conditionalCompositionStepPremise, R.explicitHypothesis))
     result = evaluate_with(reviews=reviews, compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert result['scientific_truth'] == 'not_assessed'
@@ -318,7 +318,7 @@ def test_invalid_guardian_record_is_a_gate_failure():
 
 def test_multiple_potential_sources_cannot_merge_ambiguous_proofs():
     _, _, comps = inputs()
-    comps.set((R.stepCare, E.rr4StepConclusion, R.conditionalBio))
+    comps.set((R.stepCare, E.conditionalCompositionStepConclusion, R.conditionalBio))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert 'multiple steps propose the same conclusion; provenance ambiguous' in one(result)['review_reasons']
@@ -326,7 +326,7 @@ def test_multiple_potential_sources_cannot_merge_ambiguous_proofs():
 
 def test_ambiguously_selected_review_is_rejected():
     _, _, comps = inputs()
-    comps.add((R.stepBio, E.rr4StepRR3Assessment, R.combinedReview))
+    comps.add((R.stepBio, E.conditionalCompositionStepRR3Assessment, R.combinedReview))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert 'RR3 source assessment is not uniquely identified' in step('stepBio', result)['review_reasons']
@@ -334,17 +334,17 @@ def test_ambiguously_selected_review_is_rejected():
 
 def test_noniri_premise_is_review_required():
     _, _, comps = inputs()
-    comps.add((R.stepJoint, E.rr4StepPremise, Literal('unknown premise')))
+    comps.add((R.stepJoint, E.conditionalCompositionStepPremise, Literal('unknown premise')))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'review_required'
 
 
 def test_cycle_is_detected_without_false_fixed_point():
     _, reviews, comps = inputs()
-    reviews.add((R.financeBiologyReview, E.rr3ProposedPremise, R.conditionalJoint))
+    reviews.add((R.financeBiologyReview, E.scopedGeneralisationAssessmentProposedPremise, R.conditionalJoint))
     reviews.add((R.warrantA, E.guardianWarrantPremise, R.conditionalJoint))
-    comps.add((R.stepBio, E.rr4StepPremise, R.conditionalJoint))
-    comps.add((R.stepBio, E.rr4StepDependsOn, R.stepJoint))
+    comps.add((R.stepBio, E.conditionalCompositionStepPremise, R.conditionalJoint))
+    comps.add((R.stepBio, E.conditionalCompositionStepDependsOn, R.stepJoint))
     result = evaluate_with(reviews=reviews, compositions=comps)
     assert one(result)['status'] == 'review_required'
     assert step('stepBio', result)['status'] == 'review_required'
@@ -353,7 +353,7 @@ def test_cycle_is_detected_without_false_fixed_point():
 
 def test_competing_explanation_prevents_unqualified_guarded_status():
     _, _, comps = inputs()
-    comps.add((R.integratedQuestion, E.rr4AlternativeExplanation, R.otherExplanation))
+    comps.add((R.integratedQuestion, E.scopedMechanismCompositionAlternativeExplanation, R.otherExplanation))
     result = evaluate_with(compositions=comps)
     assert one(result)['status'] == 'structural_composition_candidate'
     assert str(R.otherExplanation) in one(result)['alternatives']
@@ -373,12 +373,12 @@ def test_qualified_export_is_reified_scoped_kg_only():
     view = qualified_view(report)
     combined = set(t for g in view.graphs() for t in g)
     assert (R.integratedQuestion, RDF.type, E.ScopedMechanismComposition) in combined
-    assert (R.stepBio, E.rr4StepRR3Assessment, R.financeBiologyReview) in combined
-    assert (R.financeBiologyReview, E.rr3ReviewWarrant, R.warrantA) in combined
+    assert (R.stepBio, E.conditionalCompositionStepRR3Assessment, R.financeBiologyReview) in combined
+    assert (R.financeBiologyReview, E.scopedGeneralisationAssessmentReviewWarrant, R.warrantA) in combined
     assert (R.warrantA, E.guardianWarrantEvidence, R.evidenceA) in combined
-    assert (R.stepBio, E.rr4StepSource, R.sourceVersionA) in combined
+    assert (R.stepBio, E.conditionalCompositionStepSource, R.sourceVersionA) in combined
     assert not any(p in (E.representationDenotes, E.applicationPremise, OWL.sameAs,
-                         E.ief5LinkFrom, E.ief5LinkTo) for _,p,_ in combined)
+                         E.scopedNetworkLinkDescriptionFrom, E.scopedNetworkLinkDescriptionTo) for _,p,_ in combined)
     assert not any(o in (E.PaymentActivity, E.ScientificResult, E.RelationOccurrence)
                    for _,p,o in combined if p == RDF.type)
 
@@ -505,7 +505,7 @@ def test_direct_warrant_context_is_not_transferable_automatically():
 
 def test_direct_rule_cannot_skip_unasserted_seed():
     _, reviews, comp = direct_inputs()
-    comp.remove((R.directQuestion, E.rr4SeedPremise, R.assumedCondition))
+    comp.remove((R.directQuestion, E.scopedMechanismCompositionSeedPremise, R.assumedCondition))
     report = direct_run(reviews, comp)
     assert direct_case('directQuestion', report)['status'] == 'review_required'
     assert direct_case('hybridQuestion', report)['status'] == 'guarded_composition_candidate'
@@ -513,8 +513,8 @@ def test_direct_rule_cannot_skip_unasserted_seed():
 
 def test_no_route_or_two_routes_are_rejected():
     _, reviews, comp = direct_inputs()
-    comp.add((R.hybridRR3, E.rr4StepWarrant, R.rootWarrant))
-    comp.remove((R.directChild, E.rr4StepWarrant, R.childWarrant))
+    comp.add((R.hybridRR3, E.conditionalCompositionStepWarrant, R.rootWarrant))
+    comp.remove((R.directChild, E.conditionalCompositionStepWarrant, R.childWarrant))
     report = direct_run(reviews, comp)
     assert direct_case('hybridQuestion', report)['status'] == 'review_required'
     assert direct_case('directQuestion', report)['status'] == 'review_required'
@@ -539,19 +539,19 @@ def test_direct_evidence_revision_changes_proof_identity():
 def test_qualified_hybrid_kg_keeps_warrant_evidence_and_seeds():
     report = direct_run()
     graph = set(t for g in qualified_view(report).graphs() for t in g)
-    assert (R.hybridDirect, E.rr4StepWarrant, R.hybridWarrant) in graph
+    assert (R.hybridDirect, E.conditionalCompositionStepWarrant, R.hybridWarrant) in graph
     assert (R.hybridWarrant, E.guardianWarrantEvidence, R.independentEvidence) in graph
-    assert (R.directQuestion, E.rr4SeedPremise, R.assumedCondition) in graph
+    assert (R.directQuestion, E.scopedMechanismCompositionSeedPremise, R.assumedCondition) in graph
     assert (R.rootWarrant, E.guardianWarrantDisposition, Literal('supported')) in graph
     assert not any(p == E.representationDenotes for _, p, _ in graph)
 
 
 def test_ambiguous_optional_model_is_not_silently_ignored():
     _, reviews, comp = direct_inputs()
-    comp.add((R.hybridDirect, E.rr4StepModel, R.modelA))
-    comp.add((R.hybridDirect, E.rr4StepModel, R.modelB))
-    comp.add((R.directQuestion, E.rr4CompositionModel, R.modelA))
-    comp.add((R.directQuestion, E.rr4CompositionModel, R.modelB))
+    comp.add((R.hybridDirect, E.conditionalCompositionStepModel, R.modelA))
+    comp.add((R.hybridDirect, E.conditionalCompositionStepModel, R.modelB))
+    comp.add((R.directQuestion, E.scopedMechanismCompositionModel, R.modelA))
+    comp.add((R.directQuestion, E.scopedMechanismCompositionModel, R.modelB))
     report = direct_run(reviews, comp)
     assert direct_case('hybridQuestion', report)['status'] == 'review_required'
     assert direct_case('directQuestion', report)['status'] == 'review_required'
@@ -586,12 +586,12 @@ def test_export_does_not_forge_warrant_conclusion_from_requested_step():
 
 def test_export_keeps_rr3_source_conclusion_on_mismatched_step():
     _, reviews, comps = inputs()
-    comps.set((R.stepBio, E.rr4StepConclusion, R.forgedTarget))
+    comps.set((R.stepBio, E.conditionalCompositionStepConclusion, R.forgedTarget))
     result = evaluate_with(reviews=reviews, compositions=comps)
     assert one(result)['status'] == 'review_required'
     triples = set(t for g in qualified_view(result).graphs() for t in g)
-    assert (R.financeBiologyReview, E.rr3CandidateConclusion, R.conditionalBio) in triples
-    assert (R.financeBiologyReview, E.rr3CandidateConclusion, R.forgedTarget) not in triples
+    assert (R.financeBiologyReview, E.scopedGeneralisationAssessmentCandidateConclusion, R.conditionalBio) in triples
+    assert (R.financeBiologyReview, E.scopedGeneralisationAssessmentCandidateConclusion, R.forgedTarget) not in triples
 
 
 def test_export_does_not_invent_missing_step_type():
@@ -637,9 +637,9 @@ def a41_inputs():
     _, reviews, _ = inputs()
     g = Graph()
     g.add((A4.composition, RDF.type, E.ScopedMechanismComposition))
-    g.add((A4.composition, E.rr4CompositionContext, A4.context))
-    g.add((A4.composition, E.rr4CompositionSource, A4.synthesis_source))
-    g.add((A4.composition, E.rr4CompositionGoal, A4.joint_assessment_candidate))
+    g.add((A4.composition, E.scopedMechanismCompositionContext, A4.context))
+    g.add((A4.composition, E.scopedMechanismCompositionSource, A4.synthesis_source))
+    g.add((A4.composition, E.scopedMechanismCompositionGoal, A4.joint_assessment_candidate))
     g.add((A4.synthesis_source, RDF.type, E.SourceVersion))
     outputs = []
     for i, paper in enumerate(rows):
@@ -651,11 +651,11 @@ def a41_inputs():
         output = A4[rule["conclusion"]]
         outputs.append(output)
         for premise in premises:
-            g.add((A4.composition, E.rr4SeedPremise, premise))
+            g.add((A4.composition, E.scopedMechanismCompositionSeedPremise, premise))
         _a41_step(g, i, source, premises, output, [])
     # An authored bridge, not an assertion that the two mechanisms coexist
     # in any observed economy. A separate seed makes this condition explicit.
-    g.add((A4.composition, E.rr4SeedPremise, A4.joint_applicability_assumed))
+    g.add((A4.composition, E.scopedMechanismCompositionSeedPremise, A4.joint_applicability_assumed))
     _a41_step(g, 2, A4.synthesis_source, outputs + [A4.joint_applicability_assumed],
               A4.joint_assessment_candidate, [A4.step0, A4.step1])
     return reviews, g
@@ -663,13 +663,13 @@ def a41_inputs():
 
 def _a41_step(g, i, source, premises, conclusion, parents):
     step, warrant, evidence = (A4[k + str(i)] for k in ("step", "warrant", "evidence"))
-    g.add((A4.composition, E.rr4CompositionStep, step))
+    g.add((A4.composition, E.scopedMechanismCompositionStep, step))
     for triple in (
         (step, RDF.type, E.ConditionalCompositionStep),
-        (step, E.rr4StepWarrant, warrant),
-        (step, E.rr4StepContext, A4.context),
-        (step, E.rr4StepSource, source),
-        (step, E.rr4StepConclusion, conclusion),
+        (step, E.conditionalCompositionStepWarrant, warrant),
+        (step, E.conditionalCompositionStepContext, A4.context),
+        (step, E.conditionalCompositionStepSource, source),
+        (step, E.conditionalCompositionStepConclusion, conclusion),
         (warrant, RDF.type, E.GuardianInferenceWarrant),
         (warrant, E.guardianWarrantConclusion, conclusion),
         (warrant, E.guardianWarrantContext, A4.context),
@@ -680,10 +680,10 @@ def _a41_step(g, i, source, premises, conclusion, parents):
     ):
         g.add(triple)
     for premise in premises:
-        g.add((step, E.rr4StepPremise, premise))
+        g.add((step, E.conditionalCompositionStepPremise, premise))
         g.add((warrant, E.guardianWarrantPremise, premise))
     for parent in parents:
-        g.add((step, E.rr4StepDependsOn, parent))
+        g.add((step, E.conditionalCompositionStepDependsOn, parent))
 
 
 @pytest.mark.parametrize("mutation,expected", [
@@ -697,15 +697,15 @@ def _a41_step(g, i, source, premises, conclusion, parents):
 def test_a41_cross_paper_composition(mutation, expected):
     reviews, g = a41_inputs()
     if mutation == "missing_bridge_assumption":
-        g.remove((A4.composition, E.rr4SeedPremise, A4.joint_applicability_assumed))
+        g.remove((A4.composition, E.scopedMechanismCompositionSeedPremise, A4.joint_applicability_assumed))
     elif mutation == "missing_dependency":
-        g.remove((A4.step2, E.rr4StepDependsOn, A4.step0))
+        g.remove((A4.step2, E.conditionalCompositionStepDependsOn, A4.step0))
     elif mutation == "withdrawn_warrant":
         g.set((A4.warrant0, E.guardianWarrantDisposition, Literal("withdrawn")))
     elif mutation == "different_context":
-        g.set((A4.step1, E.rr4StepContext, A4.other_context))
+        g.set((A4.step1, E.conditionalCompositionStepContext, A4.other_context))
     elif mutation == "competing_explanation":
-        g.add((A4.composition, E.rr4AlternativeExplanation, A4.alternative))
+        g.add((A4.composition, E.scopedMechanismCompositionAlternativeExplanation, A4.alternative))
     data, _, _ = inputs()
     before = set(g), set(reviews)
     report = compose(rr3_evaluate(data, reviews), reviews, g)
@@ -719,8 +719,8 @@ def test_a41_cross_paper_composition(mutation, expected):
     assert report["scientific_truth"] == "not_assessed"
     assert (set(g), set(reviews)) == before
     kg = {t for graph in qualified_view(report).graphs() for t in graph}
-    assert (A4.step2, E.rr4StepSource, A4.synthesis_source) in kg
-    dependency = (A4.step2, E.rr4StepDependsOn, A4.step0)
+    assert (A4.step2, E.conditionalCompositionStepSource, A4.synthesis_source) in kg
+    dependency = (A4.step2, E.conditionalCompositionStepDependsOn, A4.step0)
     assert (dependency in kg) == (dependency in g)
     assert not any(p in (E.applicationPremise, E.representationDenotes, OWL.sameAs) for _, p, _ in kg)
     assert not any(p == RDF.type and o in (E.ScientificResult, E.PaymentActivity) for _, p, o in kg)

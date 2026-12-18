@@ -1,0 +1,193 @@
+# Phase 1: optional cross-domain financial-network competency profile.
+# A valid form is NOT proof of a financial claim, actual payment, default, or model equilibrium.
+@prefix n: <urn:effo:financial-network-competency:phase1:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+n:FinancialNetworkCaseShape a sh:NodeShape ;
+  sh:targetClass n:FinancialNetworkCase ;
+  sh:property [ sh:path n:debtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:creditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:upstreamDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:incomingObligation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialDebtObligation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:incomingClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:DirectedClaim ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:incomingScheduledFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ScheduledCashFlow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:obligation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialDebtObligation ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:claim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:DirectedClaim ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:scheduledFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ScheduledCashFlow ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:exposure ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialExposureRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:model ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:gameBenchmark ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameClearingBenchmark ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:gameOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameFinancialCoordinationOutcome ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:accountingEntry ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingJournalEntry ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:warrant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianInferenceWarrant ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:caseStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string ) ] ;
+  sh:property [ sh:path n:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:sparql [ sh:message "Obligation and claim must represent the debtor-to-creditor direction, not the reverse." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this n:debtor ?debtor ; n:creditor ?creditor ; n:obligation ?obligation ; n:claim ?claim ; n:scheduledFlow ?flow .
+ FILTER NOT EXISTS {
+  ?obligation a e:FinancialDebtObligation ; e:obligor ?debtor .
+  ?claim a e:DirectedClaim ; e:rightHolder ?creditor ; e:claimCounterparty ?debtor ; e:correspondingObligation ?obligation .
+  ?flow a e:ScheduledCashFlow ; e:cashFlowPayer ?debtor ; e:cashFlowPayee ?creditor .
+  FILTER(?debtor != ?creditor)
+ }
+}""" ] ;
+  sh:sparql [ sh:message "Upstream incoming claim and obligation must identify the distinct debtor who owes the case debtor." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this n:debtor ?recipient ; n:upstreamDebtor ?upstream ; n:incomingObligation ?obligation ;
+       n:incomingClaim ?claim ; n:incomingScheduledFlow ?flow .
+ FILTER NOT EXISTS {
+  ?upstream a e:EconomicAgent . ?recipient a e:EconomicAgent .
+  ?obligation a e:FinancialDebtObligation ; e:obligor ?upstream .
+  ?claim a e:DirectedClaim ; e:rightHolder ?recipient ; e:claimCounterparty ?upstream ; e:correspondingObligation ?obligation .
+  ?flow a e:ScheduledCashFlow ; e:cashFlowPayer ?upstream ; e:cashFlowPayee ?recipient .
+  FILTER(?recipient != ?upstream)
+ }
+}""" ] ;
+  sh:sparql [ sh:message "Clearing benchmark and game outcome must refer to the same model as the case." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this n:model ?model ; n:gameBenchmark ?benchmark ; n:gameOutcome ?outcome .
+ FILTER NOT EXISTS { ?model a e:ModelSpecification . ?benchmark e:gtBenchmarkModel ?model . ?outcome e:gtOutcomeModel ?model . }
+}""" ] ;
+  sh:sparql [ sh:message "An illustrative journal entry is not a proved payment occurrence; its versioned source must be explicit." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this n:accountingEntry ?entry ; n:source ?source .
+ FILTER NOT EXISTS { ?entry a e:AccountingJournalEntry ; e:accEntrySource ?source . ?source a e:SourceVersion . }
+}""" ] ;
+  sh:sparql [ sh:message "A Guardian warrant may record sourced premises but not a supported/verified economic truth disposition in this synthetic case." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this n:warrant ?warrant .
+ FILTER NOT EXISTS { ?warrant a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim ;
+   e:guardianWarrantEvidence ?evidence ; e:guardianWarrantDisposition "unresolved"^^xsd:string .
+   ?claim a e:Proposition . ?evidence a e:EvidenceItem ; e:evidenceSource ?source . ?source a e:SourceVersion . }
+}""" ] ;
+  sh:sparql [ sh:message "Model-only contracts and illustrative ledger entries cannot silently assert an actual payment or identify a documented contract with its accounting record." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+ $this n:scheduledFlow ?flow ; n:accountingEntry ?entry ; n:obligation ?obligation .
+ { ?entry e:accEntryUnderlyingOccurrence ?occurrence }
+ UNION { ?flow e:cashFlowRelatedPayment ?payment }
+ UNION { ?flow owl:sameAs ?something }
+ UNION { ?obligation owl:sameAs ?entry }
+ UNION { ?entry owl:sameAs ?obligation }
+}""" ] .
+
+n:SettlementScenarioShape a sh:NodeShape ; sh:targetClass n:SettlementScenario ;
+  sh:property [ sh:path n:case ; sh:minCount 1 ; sh:maxCount 1 ; sh:class n:FinancialNetworkCase ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:caseSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:incomingContractual ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:incomingAssumed ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:outsideCash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:outgoingDue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path n:maxFeasibleEarlyPayment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:chosenEarlyPayment ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:choiceKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "mechanical-benchmark"^^xsd:string "hypothetical-strategic-choice"^^xsd:string ) ] ;
+  sh:property [ sh:path n:scenarioStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string ) ] ;
+  sh:property [ sh:path n:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "GBP-millions"^^xsd:string ) ] ;
+  sh:property [ sh:path n:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path n:choiceExplanation ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:sparql [ sh:message "Assumed incoming settlement cannot exceed the stated incoming contractual claim within this no-overpayment model." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+SELECT $this WHERE { $this n:incomingAssumed ?incoming ; n:incomingContractual ?contractual . FILTER(?incoming > ?contractual) }""" ] ;
+  sh:sparql [ sh:message "Mechanical payment capacity must be min(outgoing due, outside cash plus assumed incoming payments)." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+SELECT $this WHERE {
+ $this n:incomingAssumed ?incoming ; n:outsideCash ?cash ; n:outgoingDue ?due ; n:maxFeasibleEarlyPayment ?maximum .
+ BIND(?cash + ?incoming AS ?available)
+ BIND(IF(?available < ?due, ?available, ?due) AS ?expected)
+ FILTER(?maximum != ?expected)
+}""" ] ;
+  sh:sparql [ sh:message "A proposed strategic early payment cannot exceed mechanical feasibility and must have an explicit explanation." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this n:choiceKind ?kind ; n:maxFeasibleEarlyPayment ?max .
+ FILTER(
+  (?kind = "hypothetical-strategic-choice"^^xsd:string && NOT EXISTS {
+    $this n:chosenEarlyPayment ?amount ; n:choiceExplanation ?why . FILTER(STRLEN(STR(?why)) > 0 && ?amount <= ?max)
+  }) ||
+  (?kind = "mechanical-benchmark"^^xsd:string && EXISTS {
+    $this n:chosenEarlyPayment ?amount . FILTER(?amount != ?max)
+  })
+ )
+}""" ] ;
+  sh:sparql [ sh:message "Each financial scenario must use its model case's source; independent provenance is not inferred." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+SELECT $this WHERE { $this n:case ?case ; n:caseSource ?source . FILTER NOT EXISTS { ?case n:source ?source } }""" ] ;
+  sh:sparql [ sh:message "Hypothetical payment choices cannot become an actual payment, realised loss, or economic identity assertion." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+ { $this a e:PaymentActivity }
+ UNION { $this a e:FinancialLossEvent }
+ UNION { $this a e:RealisedOutcomeRecord }
+ UNION { $this owl:sameAs ?actual }
+ UNION { ?actual owl:sameAs $this }
+ UNION { $this e:causes ?actual }
+}""" ] .
+
+n:SettlementProfileShape a sh:NodeShape ; sh:targetClass n:SettlementProfile ;
+  sh:property [ sh:path n:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:networkModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:totalDue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minExclusive 0 ] ;
+  sh:property [ sh:path n:paidEarly ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:deferredAtCutoff ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:terminalPrincipalSettled ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:terminalPrincipalDefault ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:profileKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "full-early-settlement"^^xsd:string "early-freeze-with-final-settlement"^^xsd:string ) ] ;
+  sh:property [ sh:path n:scenarioStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string ) ] ;
+  sh:property [ sh:path n:unit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "GBP-millions"^^xsd:string ) ] ;
+  sh:sparql [ sh:message "Early paid plus early deferred must equal total due; final settled plus final default must also equal total due." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+SELECT $this WHERE {
+ $this n:totalDue ?due ; n:paidEarly ?paid ; n:deferredAtCutoff ?deferred ;
+       n:terminalPrincipalSettled ?terminal ; n:terminalPrincipalDefault ?default .
+ FILTER(?paid + ?deferred != ?due || ?terminal + ?default != ?due)
+}""" ] ;
+  sh:sparql [ sh:message "A reported early freeze must have strictly positive deferred principal, yet final settlement is recorded separately." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this n:profileKind ?kind ; n:totalDue ?due ; n:paidEarly ?paid ; n:deferredAtCutoff ?deferred .
+ FILTER((?kind = "early-freeze-with-final-settlement"^^xsd:string && (?deferred <= 0 || ?paid >= ?due)) ||
+        (?kind = "full-early-settlement"^^xsd:string && ?deferred != 0))
+}""" ] ;
+  sh:sparql [ sh:message "Model profiles cannot assert an actual financial loss or identity with an observed payment record." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { { $this a e:FinancialLossEvent } UNION { $this owl:sameAs ?real } UNION { ?real owl:sameAs $this } }""" ] .
+
+n:LiquidityCommitmentShape a sh:NodeShape ; sh:targetClass n:LiquidityCommitmentScenario ;
+  sh:property [ sh:path n:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:contractModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path n:committedCapacity ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:drawnAtFullPayment ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:usagePriceBps ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+  sh:property [ sh:path n:contractClass ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "canonical"^^xsd:string "affine"^^xsd:string ) ] ;
+  sh:property [ sh:path n:resultStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "full-payment-unique-in-model"^^xsd:string "partial-payment-equilibrium-in-model"^^xsd:string ) ] ;
+  sh:property [ sh:path n:scenarioStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "model-only"^^xsd:string ) ] ;
+  sh:property [ sh:path n:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:sparql [ sh:message "Committed capacity and drawn facility funds are different; modelled draw cannot exceed commitment." ;
+    sh:select """PREFIX n: <urn:effo:financial-network-competency:phase1:>
+SELECT $this WHERE { $this n:committedCapacity ?committed ; n:drawnAtFullPayment ?drawn . FILTER(?drawn > ?committed) }""" ] ;
+  sh:sparql [ sh:message "A hypothetical facility outcome cannot be asserted to be a real payment or financial loss." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE { { $this a e:PaymentActivity } UNION { $this a e:FinancialLossEvent } UNION { $this owl:sameAs ?real } }""" ] .

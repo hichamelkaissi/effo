@@ -4,16 +4,16 @@
 # Entirely synthetic ABox, not economic assertions about real institutions.
 f:bankA a e:EconomicAgent . f:bankB a e:EconomicAgent .
 f:sourceReport a e:SourceVersion . f:sourceModel a e:SourceVersion .
-f:network a e:FinancialNetworkSnapshot ; e:fnSnapshotSource f:sourceReport ; e:fnSnapshotModel f:networkModel ;
-  e:fnSnapshotEntry f:liability ; e:fnSnapshotMember f:bankA, f:bankB .
-f:liability a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:bankA ; e:fnEntryCreditor f:bankB ;
-  e:fnEntrySource f:sourceReport ; e:fnEntryNominalAmount "15"^^xsd:decimal .
+f:network a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotSource f:sourceReport ; e:financialNetworkSnapshotModel f:networkModel ;
+  e:financialNetworkSnapshotEntry f:liability ; e:financialNetworkSnapshotMember f:bankA, f:bankB .
+f:liability a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor f:bankA ; e:financialNetworkLiabilityEntryCreditor f:bankB ;
+  e:financialNetworkLiabilityEntrySource f:sourceReport ; e:financialNetworkLiabilityEntryNominalAmount "15"^^xsd:decimal .
 f:networkModel a e:ModelSpecification .
-f:stress a e:FinancialNetworkStressTransmissionHypothesis ; e:fnStressEntry f:liability ;
-  e:fnStressFrom f:bankB ; e:fnStressTo f:bankA ; e:fnStressModel f:networkModel ;
-  e:fnStressSource f:sourceModel .
-f:stressAssessment a e:FinancialNetworkExposureAssessment ; e:fnAssessmentEntry f:liability ;
-  e:fnAssessmentSource f:sourceModel .
+f:stress a e:FinancialNetworkStressTransmissionHypothesis ; e:financialNetworkStressTransmissionHypothesisEntry f:liability ;
+  e:financialNetworkStressTransmissionHypothesisFrom f:bankB ; e:financialNetworkStressTransmissionHypothesisTo f:bankA ; e:financialNetworkStressTransmissionHypothesisModel f:networkModel ;
+  e:financialNetworkStressTransmissionHypothesisSource f:sourceModel .
+f:stressAssessment a e:FinancialNetworkExposureAssessment ; e:financialNetworkExposureAssessmentEntry f:liability ;
+  e:financialNetworkExposureAssessmentSource f:sourceModel .
 f:liquidityContext a e:Context . f:collateralPressure a e:Proposition .
 f:scenario a e:FundingLiquidityScenarioSpecification ; e:liquidityScenarioSubject f:bankA ;
   e:liquidityScenarioModel f:networkModel ; e:liquidityScenarioCondition f:collateralPressure ;
@@ -36,8 +36,8 @@ f:projectScenario a e:ValuationScenarioSpecification ; e:scenarioSubject f:proje
 f:task a e:LearningTaskSpecification ; e:taskInformation f:network, f:scenario, f:stress, f:projectScenario, f:payoff ;
   e:taskTarget f:defaultQuestion ; e:taskAssumption f:modelAssumption .
 f:defaultQuestion a e:InformationContent . f:modelAssumption a e:Proposition .
-f:training a e:StatisticalDataset ; e:statDatasetSource f:sourceReport .
-f:assessmentData a e:StatisticalDataset ; e:statDatasetSource f:sourceModel .
+f:training a e:StatisticalDataset ; e:statisticalDatasetSource f:sourceReport .
+f:assessmentData a e:StatisticalDataset ; e:statisticalDatasetSource f:sourceModel .
 f:plan a e:LearningValidationPlan ; e:validationTask f:task ;
   e:validationTrainingData f:training ; e:validationAssessmentData f:assessmentData ;
   e:validationAssumption f:modelAssumption ; e:validationEvaluation f:evaluation .
@@ -45,9 +45,9 @@ f:model a e:ModelSpecification .
 f:learner a e:MachineLearningActivity ; e:learningTask f:task ; e:learningInput f:training ;
   e:learningOutput f:model ; e:learningCondition f:modelAssumption ; e:learningEvaluation f:evaluation .
 f:evaluation a e:StatisticalEvaluation ; e:assessmentTarget f:model ;
-  e:assessmentConclusion e:Inconclusive ; e:statEvaluationDataset f:assessmentData ;
-  e:hasEvidence f:evidenceOne ; e:statEvaluationCondition f:modelAssumption ;
-  e:statEvaluationConclusionRecord f:evaluationReport .
+  e:assessmentConclusion e:Inconclusive ; e:statisticalEvaluationDataset f:assessmentData ;
+  e:hasEvidence f:evidenceOne ; e:statisticalEvaluationCondition f:modelAssumption ;
+  e:statisticalEvaluationConclusionRecord f:evaluationReport .
 f:evidenceOne a e:EvidenceItem ; e:evidenceSource f:sourceModel .
 f:predictionClaim a e:Proposition .
 f:evaluationReport a e:AssertionRecord ; e:assertsContent f:predictionClaim ;

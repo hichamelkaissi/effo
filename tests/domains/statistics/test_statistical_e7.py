@@ -80,29 +80,29 @@ def test_kg_retains_source_attribution_and_missingness(case):
     g,n = fixture(case)
     rows = g.query('''PREFIX e: <https://w3id.org/effo/>
       SELECT ?record ?stance ?source ?evidence WHERE {
-        ?result e:statResultAssertion ?record .
+        ?result e:statisticalInferenceResultAssertion ?record .
         ?record e:assertsContent ?claim ; e:stance ?stance ;
                 e:hasProvenance/e:sourceVersion ?source .
-        ?evaluation e:statEvaluationConclusionRecord ?record ; e:hasEvidence ?evidence .
+        ?evaluation e:statisticalEvaluationConclusionRecord ?record ; e:hasEvidence ?evidence .
       }''', initBindings={'result':n.result,'claim':n.claim})
     assert set(map(tuple,rows)) == {
         (n['record-a'],E.Affirmed,n['source-a'],n['shared-evidence']),
         (n['record-b'],E.Denied,n['source-b'],n['shared-evidence']),
     }
     assert (n['record-a'],OWL.differentFrom,n['record-b']) in g
-    assert (n.result,E.statResultApplication,n['reported-run']) not in g
+    assert (n.result,E.statisticalInferenceResultApplication,n['reported-run']) not in g
     assert (n.atomic,E.objectResource,n['reported-run']) in g
     assert (n.designator,E.predicateIRI,None) in g
-    assert list(g.objects(n.datum,E.statDatumLiteral)) == [Literal(0)]
-    assert not list(g.objects(n.missing,E.statDatumLiteral))
+    assert list(g.objects(n.datum,E.statisticalDatumLiteral)) == [Literal(0)]
+    assert not list(g.objects(n.missing,E.statisticalDatumLiteral))
     # Explicit RDF retrieval, not logical non-entailment; HermiT checks that separately.
     if case == 'financial-exposure':
-        assert (n['liability-entry'],E.fnEntryDebtor,n.unit) in g
-        assert (n['observed-result'],E.statResultApplication,n['observed-run']) in g
+        assert (n['liability-entry'],E.financialNetworkLiabilityEntryDebtor,n.unit) in g
+        assert (n['observed-result'],E.statisticalInferenceResultApplication,n['observed-run']) in g
     elif case == 'equipment-reliability':
         assert (n.NovelReliabilityEstimator,RDFS.subClassOf,E.StatisticalEstimator) in g
-        assert not list(g.objects(n.dataset,E.statDatasetSample))
-        assert not list(g.objects(n.procedure,E.statInferenceSpecification))
+        assert not list(g.objects(n.dataset,E.statisticalDatasetSample))
+        assert not list(g.objects(n.procedure,E.statisticalInferenceSpecification))
     else:
         assert set(g.subjects(E.identificationTarget,n.target)) == {n.identification,n['alternative-identification']}
 

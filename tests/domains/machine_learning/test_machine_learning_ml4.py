@@ -250,7 +250,7 @@ def test_same_policy_can_be_used_for_behaviour_and_target(finance):
 
 def test_sources_feedback_and_times_remain_separate(finance):
     assert (F.step1, E.interactionSource, F.source1) in finance
-    assert (F.feedback1, E.statDatumSource, F.source1) in finance
+    assert (F.feedback1, E.statisticalDatumSource, F.source1) in finance
     assert (F.step1, E.interactionTime, F.period1) in finance
     assert (F.step2, E.interactionTime, F.period2) in finance
     assert F.source1 != F.feedback1 != F.period1

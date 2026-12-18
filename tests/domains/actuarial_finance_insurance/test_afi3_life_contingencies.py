@@ -57,9 +57,9 @@ def test_multistate_models_subsume_to_general_life_models():
 
 def test_model_components_support_generic_kg_queries():
     g=graph()
-    for p in [E.afi3ModelState,E.afi3ModelTransition]:
-        assert (p,RDFS.subPropertyOf,E.afi3ModelComponent) in g
-    assert (E.afi3ModelComponent,RDFS.range,E.InformationContent) in g
+    for p in [E.multiStateLifeModelAccountState,E.multiStateLifeModelAccountTransition]:
+        assert (p,RDFS.subPropertyOf,E.multiStateLifeModelAccountComponent) in g
+    assert (E.multiStateLifeModelAccountComponent,RDFS.range,E.InformationContent) in g
 
 def test_modelled_states_not_events_and_projections_not_payments():
     g=graph()
@@ -70,7 +70,7 @@ def test_modelled_states_not_events_and_projections_not_payments():
 
 def test_no_markov_or_independence_or_transition_functionality_imposed():
     g=graph()
-    for p in [E.afi3ModelState,E.afi3ModelTransition,E.afi3TransitionOrigin,E.afi3TransitionDestination]:
+    for p in [E.multiStateLifeModelAccountState,E.multiStateLifeModelAccountTransition,E.lifeCourseTransitionSpecificationOrigin,E.lifeCourseTransitionSpecificationDestination]:
         assert (p,RDF.type,OWL.FunctionalProperty) not in g
     assert not list(g.triples((None,OWL.hasKey,None)))
 
@@ -78,12 +78,12 @@ def test_unseen_state_sequence_and_competing_models_are_expressible():
     g=graph();x=Namespace('urn:afi3:synthetic:')
     g.add((x.unknownState,RDF.type,E.LifeCourseStateSpecification))
     g.add((x.transition,RDF.type,E.LifeCourseTransitionSpecification))
-    g.add((x.transition,E.afi3TransitionDestination,x.unknownState))
+    g.add((x.transition,E.lifeCourseTransitionSpecificationDestination,x.unknownState))
     g.add((x.candidateA,RDF.type,E.MultiStateLifeModelAccount))
     g.add((x.candidateB,RDF.type,E.SurvivalModelAccount))
     g.add((x.comparison,RDF.type,E.LifeModelComparisonAccount))
-    for m in [x.candidateA,x.candidateB]:g.add((x.comparison,E.afi3ComparisonCandidate,m))
-    assert len(set(g.objects(x.comparison,E.afi3ComparisonCandidate)))==2
+    for m in [x.candidateA,x.candidateB]:g.add((x.comparison,E.lifeModelComparisonAccountCandidate,m))
+    assert len(set(g.objects(x.comparison,E.lifeModelComparisonAccountCandidate)))==2
     assert not list(g.triples((x.unknownState,RDF.type,E.FinancialLossEvent)))
     assert not list(g.triples((x.transition,RDF.type,E.PaymentActivity)))
 

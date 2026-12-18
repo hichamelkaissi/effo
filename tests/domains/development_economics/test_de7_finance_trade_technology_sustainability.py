@@ -11,7 +11,7 @@ PREVIOUS = [DIR / p for p in ['development-economics-foundations.ttl', 'developm
 ONT = URIRef('https://w3id.org/effo/ontology/domains/development-economics-finance-trade-technology-sustainability')
 UP = URIRef('https://w3id.org/effo/ontology/domains/development-economics-institutions-history-geography')
 CLASSES = {'DevelopmentFinancingAssessment': 'DevelopmentDiagnosticAssessment', 'DevelopmentExternalExchangeAccount': 'DevelopmentSituationAccount', 'DevelopmentAssistanceAccount': 'InformationContent', 'DevelopmentTechnologyDiffusionAccount': 'DevelopmentPathwaySpecification', 'DevelopmentEnvironmentalConstraintAssessment': 'DevelopmentConstraintAssessment', 'DevelopmentSustainabilityTradeoffAssessment': 'DevelopmentOutcomeAssessment', 'DevelopmentExternalVulnerabilityAssessment': 'DevelopmentDiagnosticAssessment', 'DevelopmentExternalMechanismComparison': 'DevelopmentMechanismComparison'}
-PROPERTIES = {'de7FinanceSubject': ('DevelopmentFinancingAssessment', 'Entity'), 'de7FinanceArrangement': ('DevelopmentFinancingAssessment', 'InternationalFundingArrangementDescription'), 'de7FinanceFiscalAccount': ('DevelopmentFinancingAssessment', 'PublicFinanceArrangementSpecification'), 'de7FinanceSupport': ('DevelopmentFinancingAssessment', 'ContingentFinancialSupportSpecification'), 'de7FinanceMeasurement': ('DevelopmentFinancingAssessment', 'EconomicMeasurementRecord'), 'de7FinanceConstraint': ('DevelopmentFinancingAssessment', 'DevelopmentConstraintAssessment'), 'de7FinanceClaim': ('DevelopmentFinancingAssessment', 'Proposition'), 'de7FinanceContext': ('DevelopmentFinancingAssessment', 'Context'), 'de7ExchangeStructure': ('DevelopmentExternalExchangeAccount', 'ProductionStructureDescription'), 'de7ExchangeComparison': ('DevelopmentExternalExchangeAccount', 'TradeProductionComparison'), 'de7ExchangeParticipant': ('DevelopmentExternalExchangeAccount', 'Entity'), 'de7ExchangeClaim': ('DevelopmentExternalExchangeAccount', 'Proposition'), 'de7ExchangeContext': ('DevelopmentExternalExchangeAccount', 'Context'), 'de7AssistanceProvider': ('DevelopmentAssistanceAccount', 'Entity'), 'de7AssistanceRecipient': ('DevelopmentAssistanceAccount', 'Entity'), 'de7AssistanceFinancing': ('DevelopmentAssistanceAccount', 'InformationContent'), 'de7AssistanceEligibilityRule': ('DevelopmentAssistanceAccount', 'InstitutionalRule'), 'de7AssistanceMeasure': ('DevelopmentAssistanceAccount', 'EconomicMeasurementRecord'), 'de7AssistanceClaim': ('DevelopmentAssistanceAccount', 'Proposition'), 'de7AssistanceSource': ('DevelopmentAssistanceAccount', 'SourceVersion'), 'de7AssistanceContext': ('DevelopmentAssistanceAccount', 'Context'), 'de7Technology': ('DevelopmentTechnologyDiffusionAccount', 'InformationContent'), 'de7TechnologyAdoption': ('DevelopmentTechnologyDiffusionAccount', 'TechnologyAdoptionAccount'), 'de7TechnologyStructure': ('DevelopmentTechnologyDiffusionAccount', 'ProductionStructureDescription'), 'de7TechnologyMechanism': ('DevelopmentTechnologyDiffusionAccount', 'EconomicMechanismRecord'), 'de7TechnologyClaim': ('DevelopmentTechnologyDiffusionAccount', 'Proposition'), 'de7TechnologyContext': ('DevelopmentTechnologyDiffusionAccount', 'Context'), 'de7EnvironmentCondition': ('DevelopmentEnvironmentalConstraintAssessment', 'DevelopmentGeographicConditionAccount'), 'de7EnvironmentExposure': ('DevelopmentEnvironmentalConstraintAssessment', 'Entity'), 'de7EnvironmentMeasurement': ('DevelopmentEnvironmentalConstraintAssessment', 'EconomicMeasurementRecord'), 'de7EnvironmentMechanism': ('DevelopmentEnvironmentalConstraintAssessment', 'EconomicMechanismRecord'), 'de7EnvironmentClaim': ('DevelopmentEnvironmentalConstraintAssessment', 'Proposition'), 'de7EnvironmentContext': ('DevelopmentEnvironmentalConstraintAssessment', 'Context'), 'de7TradeoffAlternative': ('DevelopmentSustainabilityTradeoffAssessment', 'InformationContent'), 'de7TradeoffCriterion': ('DevelopmentSustainabilityTradeoffAssessment', 'InformationContent'), 'de7TradeoffOutcome': ('DevelopmentSustainabilityTradeoffAssessment', 'DevelopmentOutcomeAssessment'), 'de7TradeoffClaim': ('DevelopmentSustainabilityTradeoffAssessment', 'Proposition'), 'de7TradeoffContext': ('DevelopmentSustainabilityTradeoffAssessment', 'Context'), 'de7VulnerabilityAccount': ('DevelopmentExternalVulnerabilityAssessment', 'InformationContent'), 'de7VulnerabilityEvidence': ('DevelopmentExternalVulnerabilityAssessment', 'EvidenceItem'), 'de7VulnerabilityModel': ('DevelopmentExternalVulnerabilityAssessment', 'ModelSpecification'), 'de7VulnerabilityClaim': ('DevelopmentExternalVulnerabilityAssessment', 'Proposition'), 'de7VulnerabilityContext': ('DevelopmentExternalVulnerabilityAssessment', 'Context'), 'de7ComparisonCandidate': ('DevelopmentExternalMechanismComparison', 'InformationContent'), 'de7ComparisonEvidence': ('DevelopmentExternalMechanismComparison', 'EvidenceItem'), 'de7ComparisonContext': ('DevelopmentExternalMechanismComparison', 'Context'), 'de7ComparisonClaim': ('DevelopmentExternalMechanismComparison', 'Proposition')}
+PROPERTIES = {'developmentFinancingAssessmentFinanceSubject': ('DevelopmentFinancingAssessment', 'Entity'), 'developmentFinancingAssessmentFinanceArrangement': ('DevelopmentFinancingAssessment', 'InternationalFundingArrangementDescription'), 'developmentFinancingAssessmentFinanceFiscalAccount': ('DevelopmentFinancingAssessment', 'PublicFinanceArrangementSpecification'), 'developmentFinancingAssessmentFinanceSupport': ('DevelopmentFinancingAssessment', 'ContingentFinancialSupportSpecification'), 'developmentFinancingAssessmentFinanceMeasurement': ('DevelopmentFinancingAssessment', 'EconomicMeasurementRecord'), 'developmentFinancingAssessmentFinanceConstraint': ('DevelopmentFinancingAssessment', 'DevelopmentConstraintAssessment'), 'developmentFinancingAssessmentFinanceClaim': ('DevelopmentFinancingAssessment', 'Proposition'), 'developmentFinancingAssessmentFinanceContext': ('DevelopmentFinancingAssessment', 'Context'), 'developmentExternalExchangeAccountStructure': ('DevelopmentExternalExchangeAccount', 'ProductionStructureDescription'), 'developmentExternalExchangeAccountComparison': ('DevelopmentExternalExchangeAccount', 'TradeProductionComparison'), 'developmentExternalExchangeAccountParticipant': ('DevelopmentExternalExchangeAccount', 'Entity'), 'developmentExternalExchangeAccountClaim': ('DevelopmentExternalExchangeAccount', 'Proposition'), 'developmentExternalExchangeAccountContext': ('DevelopmentExternalExchangeAccount', 'Context'), 'developmentAssistanceAccountProvider': ('DevelopmentAssistanceAccount', 'Entity'), 'developmentAssistanceAccountRecipient': ('DevelopmentAssistanceAccount', 'Entity'), 'developmentAssistanceAccountFinancing': ('DevelopmentAssistanceAccount', 'InformationContent'), 'developmentAssistanceAccountEligibilityRule': ('DevelopmentAssistanceAccount', 'InstitutionalRule'), 'developmentAssistanceAccountMeasure': ('DevelopmentAssistanceAccount', 'EconomicMeasurementRecord'), 'developmentAssistanceAccountClaim': ('DevelopmentAssistanceAccount', 'Proposition'), 'developmentAssistanceAccountSource': ('DevelopmentAssistanceAccount', 'SourceVersion'), 'developmentAssistanceAccountContext': ('DevelopmentAssistanceAccount', 'Context'), 'developmentTechnologyDiffusionAccountTechnology': ('DevelopmentTechnologyDiffusionAccount', 'InformationContent'), 'developmentTechnologyDiffusionAccountAdoption': ('DevelopmentTechnologyDiffusionAccount', 'TechnologyAdoptionAccount'), 'developmentTechnologyDiffusionAccountStructure': ('DevelopmentTechnologyDiffusionAccount', 'ProductionStructureDescription'), 'developmentTechnologyDiffusionAccountMechanism': ('DevelopmentTechnologyDiffusionAccount', 'EconomicMechanismRecord'), 'developmentTechnologyDiffusionAccountClaim': ('DevelopmentTechnologyDiffusionAccount', 'Proposition'), 'developmentTechnologyDiffusionAccountContext': ('DevelopmentTechnologyDiffusionAccount', 'Context'), 'developmentEnvironmentalConstraintAssessmentEnvironmentCondition': ('DevelopmentEnvironmentalConstraintAssessment', 'DevelopmentGeographicConditionAccount'), 'developmentEnvironmentalConstraintAssessmentEnvironmentExposure': ('DevelopmentEnvironmentalConstraintAssessment', 'Entity'), 'developmentEnvironmentalConstraintAssessmentEnvironmentMeasurement': ('DevelopmentEnvironmentalConstraintAssessment', 'EconomicMeasurementRecord'), 'developmentEnvironmentalConstraintAssessmentEnvironmentMechanism': ('DevelopmentEnvironmentalConstraintAssessment', 'EconomicMechanismRecord'), 'developmentEnvironmentalConstraintAssessmentEnvironmentClaim': ('DevelopmentEnvironmentalConstraintAssessment', 'Proposition'), 'developmentEnvironmentalConstraintAssessmentEnvironmentContext': ('DevelopmentEnvironmentalConstraintAssessment', 'Context'), 'developmentSustainabilityTradeoffAssessmentAlternative': ('DevelopmentSustainabilityTradeoffAssessment', 'InformationContent'), 'developmentSustainabilityTradeoffAssessmentCriterion': ('DevelopmentSustainabilityTradeoffAssessment', 'InformationContent'), 'developmentSustainabilityTradeoffAssessmentOutcome': ('DevelopmentSustainabilityTradeoffAssessment', 'DevelopmentOutcomeAssessment'), 'developmentSustainabilityTradeoffAssessmentClaim': ('DevelopmentSustainabilityTradeoffAssessment', 'Proposition'), 'developmentSustainabilityTradeoffAssessmentContext': ('DevelopmentSustainabilityTradeoffAssessment', 'Context'), 'developmentExternalVulnerabilityAssessmentAccount': ('DevelopmentExternalVulnerabilityAssessment', 'InformationContent'), 'developmentExternalVulnerabilityAssessmentEvidence': ('DevelopmentExternalVulnerabilityAssessment', 'EvidenceItem'), 'developmentExternalVulnerabilityAssessmentModel': ('DevelopmentExternalVulnerabilityAssessment', 'ModelSpecification'), 'developmentExternalVulnerabilityAssessmentClaim': ('DevelopmentExternalVulnerabilityAssessment', 'Proposition'), 'developmentExternalVulnerabilityAssessmentContext': ('DevelopmentExternalVulnerabilityAssessment', 'Context'), 'developmentExternalMechanismComparisonCandidate': ('DevelopmentExternalMechanismComparison', 'InformationContent'), 'developmentExternalMechanismComparisonEvidence': ('DevelopmentExternalMechanismComparison', 'EvidenceItem'), 'developmentExternalMechanismComparisonContext': ('DevelopmentExternalMechanismComparison', 'Context'), 'developmentExternalMechanismComparisonClaim': ('DevelopmentExternalMechanismComparison', 'Proposition')}
 
 @pytest.fixture(scope='module')
 def graph():
@@ -128,9 +128,9 @@ def test_positive_rdfs_inference_and_non_truth(graph,previous):
     ex = Namespace('urn:effo:de7:example:')
     g=Graph(); g+=graph
     for old in previous: g+=old
-    g.add((ex.aid_account, E.de7AssistanceProvider, ex.donor))
-    g.add((ex.aid_account, E.de7AssistanceMeasure, ex.grant_equivalent))
-    g.add((ex.assessment, E.de7VulnerabilityEvidence, ex.uncertain_evidence))
+    g.add((ex.aid_account, E.developmentAssistanceAccountProvider, ex.donor))
+    g.add((ex.aid_account, E.developmentAssistanceAccountMeasure, ex.grant_equivalent))
+    g.add((ex.assessment, E.developmentExternalVulnerabilityAssessmentEvidence, ex.uncertain_evidence))
     entailed=rdfs_step(g)
     assert (ex.aid_account,RDF.type,E.DevelopmentAssistanceAccount) in entailed
     assert (ex.aid_account,RDF.type,E.InformationContent) in entailed
@@ -144,39 +144,39 @@ def test_unseen_cross_domain_mechanisms_and_rival_explanations(graph):
     ex=Namespace('urn:effo:de7:unseen:')
     kg=Graph(); kg+=graph
     for mechanism in (ex.ai_enabled_crop_knowledge,ex.community_energy_licences,ex.supply_chain_learning):
-        kg.add((ex.comparison,E.de7ComparisonCandidate,mechanism))
-    kg.add((ex.technology_path,E.de7Technology,ex.ai_enabled_crop_knowledge))
-    kg.add((ex.technology_path,E.de7TechnologyClaim,ex.effect_is_conditional))
-    kg.add((ex.environment,E.de7EnvironmentClaim,ex.drought_scenario_claim))
-    kg.add((ex.exchange,E.de7ExchangeClaim,ex.trade_gain_hypothesis))
-    assert len(set(kg.objects(ex.comparison,E.de7ComparisonCandidate))) == 3
+        kg.add((ex.comparison,E.developmentExternalMechanismComparisonCandidate,mechanism))
+    kg.add((ex.technology_path,E.developmentTechnologyDiffusionAccountTechnology,ex.ai_enabled_crop_knowledge))
+    kg.add((ex.technology_path,E.developmentTechnologyDiffusionAccountClaim,ex.effect_is_conditional))
+    kg.add((ex.environment,E.developmentEnvironmentalConstraintAssessmentEnvironmentClaim,ex.drought_scenario_claim))
+    kg.add((ex.exchange,E.developmentExternalExchangeAccountClaim,ex.trade_gain_hypothesis))
+    assert len(set(kg.objects(ex.comparison,E.developmentExternalMechanismComparisonCandidate))) == 3
     assert not list(kg.triples((None,E.causesDevelopment,None)))
     assert not list(kg.triples((None,E.establishedTradeGain,None)))
 
 def test_aid_eligibility_not_disbursement_or_effect(graph):
     ex=Namespace('urn:effo:de7:aid:')
     kg=Graph();kg+=graph
-    kg.add((ex.proposed_grant,E.de7AssistanceEligibilityRule,ex.dac_2026_rule))
-    kg.add((ex.proposed_grant,E.de7AssistanceClaim,ex.oda_classification_claim))
-    kg.add((ex.proposed_grant,E.de7AssistanceClaim,ex.not_yet_disbursed_claim))
-    assert len(set(kg.objects(ex.proposed_grant,E.de7AssistanceClaim))) == 2
+    kg.add((ex.proposed_grant,E.developmentAssistanceAccountEligibilityRule,ex.dac_2026_rule))
+    kg.add((ex.proposed_grant,E.developmentAssistanceAccountClaim,ex.oda_classification_claim))
+    kg.add((ex.proposed_grant,E.developmentAssistanceAccountClaim,ex.not_yet_disbursed_claim))
+    assert len(set(kg.objects(ex.proposed_grant,E.developmentAssistanceAccountClaim))) == 2
     assert not list(kg.triples((None,E.disbursedTo,None)))
     assert not list(kg.triples((None,E.improvesWelfare,None)))
 
 def test_climate_finance_no_automatic_legal_compliance(graph):
     ex=Namespace('urn:effo:de7:climate:')
     kg=Graph();kg+=graph
-    kg.add((ex.climate_pledge,E.de7AssistanceSource,ex.paris_agreement_version))
-    kg.add((ex.climate_pledge,E.de7AssistanceClaim,ex.pledge_claim))
-    kg.add((ex.environment,E.de7EnvironmentContext,ex.vulnerable_coastal_context))
+    kg.add((ex.climate_pledge,E.developmentAssistanceAccountSource,ex.paris_agreement_version))
+    kg.add((ex.climate_pledge,E.developmentAssistanceAccountClaim,ex.pledge_claim))
+    kg.add((ex.environment,E.developmentEnvironmentalConstraintAssessmentEnvironmentContext,ex.vulnerable_coastal_context))
     assert not list(kg.triples((None,E.isCompliantWithParisAgreement,None)))
     assert not list(kg.triples((None,E.hasPaidClimateFinance,None)))
 
 def test_technology_transfer_not_productivity_increase(graph):
     ex=Namespace('urn:effo:de7:tech:')
     kg=Graph();kg+=graph
-    kg.add((ex.pathway,E.de7TechnologyAdoption,ex.adoption_proposal))
-    kg.add((ex.pathway,E.de7TechnologyClaim,ex.productivity_hypothesis))
+    kg.add((ex.pathway,E.developmentTechnologyDiffusionAccountAdoption,ex.adoption_proposal))
+    kg.add((ex.pathway,E.developmentTechnologyDiffusionAccountClaim,ex.productivity_hypothesis))
     assert not list(kg.triples((None,E.realisedProductivityIncrease,None)))
     assert not list(kg.triples((None,E.innovationOccurred,None)))
 
@@ -184,9 +184,9 @@ def test_orthogonal_criteria_prevent_collapse(graph):
     ex=Namespace('urn:effo:de7:alternatives:')
     kg=Graph();kg+=graph
     for option in (ex.solar_microgrid,ex.diesel_power,ex.no_intervention):
-        kg.add((ex.assessment,E.de7TradeoffAlternative,option))
+        kg.add((ex.assessment,E.developmentSustainabilityTradeoffAssessmentAlternative,option))
     for criterion in (ex.household_access,ex.fiscal_cost,ex.biodiversity,ex.reliability):
-        kg.add((ex.assessment,E.de7TradeoffCriterion,criterion))
-    assert len(set(kg.objects(ex.assessment,E.de7TradeoffAlternative))) == 3
-    assert len(set(kg.objects(ex.assessment,E.de7TradeoffCriterion))) == 4
+        kg.add((ex.assessment,E.developmentSustainabilityTradeoffAssessmentCriterion,criterion))
+    assert len(set(kg.objects(ex.assessment,E.developmentSustainabilityTradeoffAssessmentAlternative))) == 3
+    assert len(set(kg.objects(ex.assessment,E.developmentSustainabilityTradeoffAssessmentCriterion))) == 4
     assert not list(kg.triples((ex.assessment,E.isUniversallyOptimal,None)))

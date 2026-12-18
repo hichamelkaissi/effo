@@ -64,17 +64,17 @@ def fixture(topic):
                       ('unit', E.Entity), ('source', E.SourceVersion), ('activity', E.Occurrence),
                       ('a', E.StatisticalDatum), ('b', E.StatisticalDatum), ('missing', E.StatisticalDatum)]:
         g.add((n(name), RDF.type, cls))
-    for s,p,o in [('sample', E.statSamplePopulation, 'population'), ('sample', E.statSampleDesign, 'design'),
-                  ('dataset', E.statDatasetSample, 'sample'), ('dataset', E.statDatasetSource, 'source'),
-                  ('derived', E.statDatasetDerivedFrom, 'dataset'), ('derived', E.statDatasetDatum, 'b'),
-                  ('dataset', E.statDatasetDatum, 'a'), ('dataset', E.statDatasetDatum, 'missing'),
-                  ('b', E.statDatumGeneration, 'activity')]:
+    for s,p,o in [('sample', E.statisticalSamplePopulation, 'population'), ('sample', E.statisticalSampleDesign, 'design'),
+                  ('dataset', E.statisticalDatasetSample, 'sample'), ('dataset', E.statisticalDatasetSource, 'source'),
+                  ('derived', E.statisticalDatasetDerivedFrom, 'dataset'), ('derived', E.statisticalDatasetDatum, 'b'),
+                  ('dataset', E.statisticalDatasetDatum, 'a'), ('dataset', E.statisticalDatasetDatum, 'missing'),
+                  ('b', E.statisticalDatumGeneration, 'activity')]:
         g.add((n(s), p, n(o)))
     for name in ('a','b','missing'):
-        g.add((n(name), E.statDatumVariable, n('variable')))
-        g.add((n(name), E.statDatumUnit, n('unit')))
-    g.add((n('a'), E.statDatumLiteral, Literal(0)))
-    g.add((n('b'), E.statDatumLiteral, Literal(1)))
+        g.add((n(name), E.statisticalDatumVariable, n('variable')))
+        g.add((n(name), E.statisticalDatumUnit, n('unit')))
+    g.add((n('a'), E.statisticalDatumLiteral, Literal(0)))
+    g.add((n('b'), E.statisticalDatumLiteral, Literal(1)))
     return g, n
 
 
@@ -82,11 +82,11 @@ def fixture(topic):
 def test_shared_pattern_repeated_unit_and_missing_value(topic):
     g,n = fixture(topic)
     rows = list(g.query('''PREFIX e: <https://w3id.org/effo/>
-        SELECT ?datum ?value WHERE { ?datum e:statDatumUnit ?unit .
-        OPTIONAL { ?datum e:statDatumLiteral ?value } }''', initBindings={'unit':n('unit')}))
+        SELECT ?datum ?value WHERE { ?datum e:statisticalDatumUnit ?unit .
+        OPTIONAL { ?datum e:statisticalDatumLiteral ?value } }''', initBindings={'unit':n('unit')}))
     assert set(map(tuple,rows)) == {(n('a'),Literal(0)),(n('b'),Literal(1)),(n('missing'),None)}
-    assert (n('derived'), E.statDatasetDerivedFrom, n('dataset')) in g
-    assert (n('b'), E.statDatumGeneration, n('activity')) in g
+    assert (n('derived'), E.statisticalDatasetDerivedFrom, n('dataset')) in g
+    assert (n('b'), E.statisticalDatumGeneration, n('activity')) in g
     # Explicit RDF checks, not OWL non-entailment.
     assert (n('sample'), RDF.type, E.StatisticalDataset) not in g
     assert (n('a'), RDF.type, E.Occurrence) not in g
@@ -100,11 +100,11 @@ def test_opt_in_shacl(case):
     if case == 'incomplete':
         g = Graph(); g.add((n('unknown'), RDF.type, E.StatisticalDatum))
     elif case == 'wrong-source':
-        g.set((n('dataset'), E.statDatasetSource, n('variable')))
+        g.set((n('dataset'), E.statisticalDatasetSource, n('variable')))
     elif case == 'wrong-variable':
-        g.set((n('a'), E.statDatumVariable, n('unit')))
+        g.set((n('a'), E.statisticalDatumVariable, n('unit')))
     elif case == 'literal-as-unit':
-        g.set((n('a'), E.statDatumUnit, Literal('not an entity')))
+        g.set((n('a'), E.statisticalDatumUnit, Literal('not an entity')))
     before = set(g)
     ok,_,report = validate(g, shacl_graph=Graph().parse(SHAPES), inference='none', advanced=False)
     assert bool(ok) == (case in ('complete','incomplete')), str(report)

@@ -54,8 +54,8 @@ def test_cross_phase_records_can_coexist_without_identity_collapse():
 
 def test_disputed_source_reports_remain_distinct():
  data=parse('tests/fixtures/domains/accounting_phase9_disputed_reports.ttl')
- assert data.value(X.reportedA,E.accReconciliationReported)==X.amountA
- assert data.value(X.reportedB,E.accReconciliationReported)==X.amountB
+ assert data.value(X.reportedA,E.accountingReconciliationAssessmentReported)==X.amountA
+ assert data.value(X.reportedB,E.accountingReconciliationAssessmentReported)==X.amountB
  assert data.value(X.amountA,E.quantityNumber)!=data.value(X.amountB,E.quantityNumber)
  for assessment in (X.reportedA,X.reportedB):
   assert not query_violations(data,'constraints/domains/accounting/accounting-integrity-reconciliation.ttl',

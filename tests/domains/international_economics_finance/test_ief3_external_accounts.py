@@ -61,11 +61,11 @@ def test_missing_not_zero():
 @pytest.mark.parametrize(
     "case,operation,predicate,value",
     [
-        ("unknown_convention_fails_closed", "set", E.ief3EquationConvention, Literal("unknown")),
-        ("mixed_conventions_fail_closed", "add", E.ief3EquationConvention, Literal("alternative")),
-        ("context_required", "remove", E.ief3ReconciliationContext, None),
-        ("non_decimal_amount_fails_closed", "set", E.ief3ValuationAmount, Literal("15")),
-        ("double_valuations_fail_closed", "add", E.ief3ValuationAmount, Literal("20", datatype=XSD.decimal)),
+        ("unknown_convention_fails_closed", "set", E.externalStockFlowReconciliationDescriptionEquationConvention, Literal("unknown")),
+        ("mixed_conventions_fail_closed", "add", E.externalStockFlowReconciliationDescriptionEquationConvention, Literal("alternative")),
+        ("context_required", "remove", E.externalStockFlowReconciliationDescriptionContext, None),
+        ("non_decimal_amount_fails_closed", "set", E.externalStockFlowReconciliationDescriptionValuationAmount, Literal("15")),
+        ("double_valuations_fail_closed", "add", E.externalStockFlowReconciliationDescriptionValuationAmount, Literal("20", datatype=XSD.decimal)),
     ],
     ids=["unknown-convention", "mixed-conventions", "missing-context", "nondecimal-amount", "duplicate-valuations"],
 )

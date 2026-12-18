@@ -5,16 +5,16 @@
 
 # The RR3 and directly warranted routes can be combined in one composition.
 r:hybridQuestion a e:ScopedMechanismComposition ;
- e:rr4CompositionContext r:studyContext ; e:rr4CompositionSource r:sourceBundleHybrid ;
- e:rr4CompositionGoal r:hybridConclusion ;
- e:rr4CompositionStep r:hybridRR3, r:hybridDirect .
+ e:scopedMechanismCompositionContext r:studyContext ; e:scopedMechanismCompositionSource r:sourceBundleHybrid ;
+ e:scopedMechanismCompositionGoal r:hybridConclusion ;
+ e:scopedMechanismCompositionStep r:hybridRR3, r:hybridDirect .
 r:hybridRR3 a e:ConditionalCompositionStep ;
- e:rr4StepRR3Assessment r:financeBiologyReview ; e:rr4StepContext r:studyContext ;
- e:rr4StepSource r:sourceVersionA ; e:rr4StepConclusion r:conditionalBio .
+ e:conditionalCompositionStepRR3Assessment r:financeBiologyReview ; e:conditionalCompositionStepContext r:studyContext ;
+ e:conditionalCompositionStepSource r:sourceVersionA ; e:conditionalCompositionStepConclusion r:conditionalBio .
 r:hybridDirect a e:ConditionalCompositionStep ;
- e:rr4StepWarrant r:hybridWarrant ; e:rr4StepContext r:studyContext ;
- e:rr4StepSource r:directSourceV1 ; e:rr4StepConclusion r:hybridConclusion ;
- e:rr4StepPremise r:conditionalBio ; e:rr4StepDependsOn r:hybridRR3 .
+ e:conditionalCompositionStepWarrant r:hybridWarrant ; e:conditionalCompositionStepContext r:studyContext ;
+ e:conditionalCompositionStepSource r:directSourceV1 ; e:conditionalCompositionStepConclusion r:hybridConclusion ;
+ e:conditionalCompositionStepPremise r:conditionalBio ; e:conditionalCompositionStepDependsOn r:hybridRR3 .
 r:hybridWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:hybridConclusion ; e:guardianWarrantContext r:studyContext ;
  e:guardianWarrantPremise r:conditionalBio ; e:guardianWarrantEvidence r:independentEvidence ;
@@ -22,21 +22,21 @@ r:hybridWarrant a e:GuardianInferenceWarrant ;
 
 # A wholly direct, domain-neutral conditional mechanism with an explicit seed.
 r:directQuestion a e:ScopedMechanismComposition ;
- e:rr4CompositionContext r:directContext ; e:rr4CompositionSource r:directSourceBundle ;
- e:rr4SeedPremise r:assumedCondition ; e:rr4CompositionGoal r:directFinalClaim ;
- e:rr4CompositionStep r:directRoot, r:directChild .
+ e:scopedMechanismCompositionContext r:directContext ; e:scopedMechanismCompositionSource r:directSourceBundle ;
+ e:scopedMechanismCompositionSeedPremise r:assumedCondition ; e:scopedMechanismCompositionGoal r:directFinalClaim ;
+ e:scopedMechanismCompositionStep r:directRoot, r:directChild .
 r:directRoot a e:ConditionalCompositionStep ;
- e:rr4StepWarrant r:rootWarrant ; e:rr4StepContext r:directContext ;
- e:rr4StepSource r:sourceDirectA ; e:rr4StepPremise r:assumedCondition ;
- e:rr4StepConclusion r:intermediateClaim .
+ e:conditionalCompositionStepWarrant r:rootWarrant ; e:conditionalCompositionStepContext r:directContext ;
+ e:conditionalCompositionStepSource r:sourceDirectA ; e:conditionalCompositionStepPremise r:assumedCondition ;
+ e:conditionalCompositionStepConclusion r:intermediateClaim .
 r:rootWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:intermediateClaim ; e:guardianWarrantContext r:directContext ;
  e:guardianWarrantPremise r:assumedCondition ; e:guardianWarrantEvidence r:directEvidenceA ;
  e:guardianWarrantDisposition "supported" .
 r:directChild a e:ConditionalCompositionStep ;
- e:rr4StepWarrant r:childWarrant ; e:rr4StepContext r:directContext ;
- e:rr4StepSource r:sourceDirectB ; e:rr4StepPremise r:intermediateClaim ;
- e:rr4StepConclusion r:directFinalClaim ; e:rr4StepDependsOn r:directRoot .
+ e:conditionalCompositionStepWarrant r:childWarrant ; e:conditionalCompositionStepContext r:directContext ;
+ e:conditionalCompositionStepSource r:sourceDirectB ; e:conditionalCompositionStepPremise r:intermediateClaim ;
+ e:conditionalCompositionStepConclusion r:directFinalClaim ; e:conditionalCompositionStepDependsOn r:directRoot .
 r:childWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:directFinalClaim ; e:guardianWarrantContext r:directContext ;
  e:guardianWarrantPremise r:intermediateClaim ; e:guardianWarrantEvidence r:directEvidenceB ;

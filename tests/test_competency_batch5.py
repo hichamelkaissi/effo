@@ -79,7 +79,7 @@ def test_cq30_math_component():
     science(g); assert inference(g)==[]
     assert g.value(S.spec1,E.specificationComponent)==I.obj
     assert expression_key(g,I.obj)[0]==E.RealSort
-    assert set(g.objects(I.obj,E.mathFreeSymbol))=={I.x}
+    assert set(g.objects(I.obj,E.mathematicalExpressionRecordFreeSymbol))=={I.x}
     assert g.value(S.spec2,E.specificationComponent) is None
 
 

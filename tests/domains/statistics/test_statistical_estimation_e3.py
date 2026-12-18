@@ -118,29 +118,29 @@ def fixture(topic):
                       ('rule','MathematicalFunction'),('estimator','StatisticalEstimator'),
                       ('run','ModelApplication'),('distribution-record','InformationContent')]:
         typ(name,cls)
-    link('target','statEstimandPopulation','population')
-    link('target','statEstimandDefinition','symbol')
+    link('target','statisticalEstimandPopulation','population')
+    link('target','statisticalEstimandDefinition','symbol')
     # Structural SHACL uses explicit types (no OWL inference).
     typ('symbol','InformationContent')
-    link('estimator','statEstimatorRule','rule')
+    link('estimator','statisticalEstimatorRule','rule')
     for suffix, value in [('a','0.2'),('b','0.3')]:
         model, proc, estimate, qty = [f'{name}-{suffix}' for name in ('model','proc','estimate','qty')]
         for name, cls in [(model,'StatisticalModelSpecification'),(proc,'StatisticalInference'),
                           (estimate,'StatisticalEstimate'),(qty,'QuantityValue')]:
             typ(name,cls)
         typ(model,'ModelSpecification')
-        for s,p,o in [(model,'statModelVariable','variable'),(proc,'inferenceDataset','dataset'),
-                      (proc,'statInferenceEstimand','target'),(proc,'statInferenceEstimator','estimator'),
-                      (proc,'statInferenceSpecification',model),(estimate,'estimateProcedure',proc),
-                      (estimate,'statEstimateEstimand','target'),(estimate,'estimateQuantity',qty),
-                      (estimate,'statEstimateSource','source')]:
+        for s,p,o in [(model,'statisticalModelSpecificationVariable','variable'),(proc,'inferenceDataset','dataset'),
+                      (proc,'statisticalInferenceEstimand','target'),(proc,'statisticalInferenceEstimator','estimator'),
+                      (proc,'statisticalInferenceSpecification',model),(estimate,'estimateProcedure',proc),
+                      (estimate,'statisticalEstimateEstimand','target'),(estimate,'estimateQuantity',qty),
+                      (estimate,'statisticalEstimateSource','source')]:
             link(s,p,o)
         g.add((n(qty),E.quantityNumber,Literal(value,datatype=XSD.decimal)))
-    link('run','statApplicationInference','proc-a')
-    link('estimate-a','statEstimateApplication','run')
+    link('run','modelApplicationInference','proc-a')
+    link('estimate-a','statisticalEstimateApplication','run')
     # No run is asserted for b. A separate, non-scalar output needs no scalar value.
     typ('distribution-estimate','StatisticalEstimate')
-    link('distribution-estimate','statEstimateRepresentation','distribution-record')
+    link('distribution-estimate','statisticalEstimateRepresentation','distribution-record')
     return g,n
 
 
@@ -149,10 +149,10 @@ def test_competing_estimates_and_explicit_execution(topic):
     g,n = fixture(topic); before=set(g)
     rows = list(g.query('''PREFIX e: <https://w3id.org/effo/>
         SELECT ?estimate ?model ?value ?run WHERE {
-          ?estimate e:statEstimateEstimand ?target ; e:estimateProcedure ?procedure ;
+          ?estimate e:statisticalEstimateEstimand ?target ; e:estimateProcedure ?procedure ;
                     e:estimateQuantity/e:quantityNumber ?value .
-          ?procedure e:statInferenceSpecification ?model ; e:statInferenceEstimator ?estimator .
-          OPTIONAL { ?estimate e:statEstimateApplication ?run }
+          ?procedure e:statisticalInferenceSpecification ?model ; e:statisticalInferenceEstimator ?estimator .
+          OPTIONAL { ?estimate e:statisticalEstimateApplication ?run }
         }''',initBindings={'target':n('target'),'estimator':n('estimator')}))
     assert set(map(tuple,rows)) == {
         (n('estimate-a'),n('model-a'),Literal('0.2',datatype=XSD.decimal),n('run')),
@@ -174,13 +174,13 @@ def test_pyshacl_optional_profile(case):
                           ('estimate','StatisticalEstimate'),('estimator','StatisticalEstimator')]:
             g.add((n(name),RDF.type,E[cls]))
     elif case=='wrong-target':
-        g.set((n('estimate-a'),E.statEstimateEstimand,n('estimator')))
+        g.set((n('estimate-a'),E.statisticalEstimateEstimand,n('estimator')))
     elif case=='literal-source':
-        g.set((n('estimate-a'),E.statEstimateSource,Literal('published')))
+        g.set((n('estimate-a'),E.statisticalEstimateSource,Literal('published')))
     elif case=='estimator-as-occurrence':
         g.add((n('estimator'),RDF.type,E.Occurrence))
     elif case=='wrong-run':
-        g.set((n('estimate-a'),E.statEstimateApplication,n('proc-a')))
+        g.set((n('estimate-a'),E.statisticalEstimateApplication,n('proc-a')))
     before=set(g)
     ok,_,report=validate(g,shacl_graph=parse(SHAPES),inference='none',advanced=False)
     assert bool(ok)==(case in ('complete','partial')), str(report)

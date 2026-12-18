@@ -71,6 +71,12 @@ def test_live_consolidation_removes_audited_redundancy():
         assert not list(g.triples((None, retired, None)))
         assert not list(g.triples((None, None, retired)))
         assert (canonical, RDF.type, OWL.ObjectProperty) in g
+    for row in migration.get('renamed_datatype_properties', []):
+        retired, canonical = URIRef(row['iri']), URIRef(row['replacement'])
+        assert not any(g.triples((retired, None, None)))
+        assert not any(g.triples((None, retired, None)))
+        assert not any(g.triples((None, None, retired)))
+        assert (canonical, RDF.type, OWL.DatatypeProperty) in g
     for row in migration.get('retired_classes', []):
         retired, canonical = URIRef(row['iri']), URIRef(row['replacement'])
         assert not list(g.triples((retired, None, None)))

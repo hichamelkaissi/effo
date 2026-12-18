@@ -178,8 +178,8 @@ def validate(root: Path = ROOT) -> dict:
     optional = read_graph(root, 'mappings/optional-model-vocabulary-alignment.ttl', errors)
     if list(optional.triples((None, OWL.equivalentClass, None))) or list(optional.triples((None, OWL.sameAs, None))):
         errors.append('Optional vocabulary bridge has an unreviewed identity/equivalence assertion')
-    if (E.mmFamily, RDFS.subPropertyOf, E.memberOfFamily) in optional:
-        errors.append('Disjointness-breaking mmFamily mapping introduced')
+    if (E.macroeconomicModelCaseFamily, RDFS.subPropertyOf, E.memberOfFamily) in optional:
+        errors.append('Disjointness-breaking macroeconomicModelCaseFamily mapping introduced')
 
     # Benchmark completeness must not leak back into default domain SHACL.
     # Protect the model-level *benchmark components*, not every legitimate
@@ -198,7 +198,7 @@ def validate(root: Path = ROOT) -> dict:
             errors.append('Benchmark profile no longer enforces its declared textbook components: '
                           + profile['benchmark_shapes'])
     generic = read_graph(root, 'constraints/domains/macroeconomics/macroeconomic-models.ttl', errors)
-    if E.mmFamily in min_count_paths(generic, E.MacroeconomicModelCase):
+    if E.macroeconomicModelCaseFamily in min_count_paths(generic, E.MacroeconomicModelCase):
         errors.append('A macroeconomic model must be allowed to have no known family')
     guardian = read_graph(root, 'constraints/extensions/epistemology/epistemic-guardian.ttl', errors)
     for shape_name, required in (
@@ -212,8 +212,8 @@ def validate(root: Path = ROOT) -> dict:
             errors.append('Essential Guardian validation guard missing/incomplete: ' + shape_name)
     evolution = read_graph(root, 'constraints/domains/macroeconomics/macroeconomic-model-evolution.ttl', errors)
     for shape_name, required in (
-        ('EvolutionAssumptionChangeShape', ('emrAssumptionBefore', 'emrAssumptionAfter')),
-        ('EvolutionEquationChangeShape', ('emrEquationBefore', 'emrEquationAfter')),
+        ('EvolutionAssumptionChangeShape', ('economicAssumptionChangeBefore', 'economicAssumptionChangeAfter')),
+        ('EvolutionEquationChangeShape', ('economicEquationChangeBefore', 'economicEquationChangeAfter')),
     ):
         texts = '\n'.join(query_texts(evolution, E[shape_name]))
         if not texts or any(fragment not in texts for fragment in required):

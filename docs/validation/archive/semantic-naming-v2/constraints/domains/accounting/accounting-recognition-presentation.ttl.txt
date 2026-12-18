@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Base rules validate the internal coherence of asserted reporting records.
+# They do not decide whether recognition, derecognition or aggregation meets IFRS or GAAP.
+e:AccountingRecognitionTransitionShape a sh:NodeShape ; sh:targetClass e:AccountingRecognitionTransition ;
+ sh:property [ sh:path e:accTransFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accTransSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accTransPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accTransBefore ; sh:maxCount 1 ; sh:class e:AccountingRecognitionRecord ] ;
+ sh:property [ sh:path e:accTransAfter ; sh:maxCount 1 ; sh:class e:AccountingRecognitionRecord ] ;
+ sh:property [ sh:path e:accTransKind ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accTransExplanation ; sh:datatype xsd:string ] ;
+ sh:or (
+  [ sh:property [ sh:path e:accTransBefore ; sh:minCount 1 ] ]
+  [ sh:property [ sh:path e:accTransAfter ; sh:minCount 1 ] ]
+ ) ;
+ sh:sparql [ sh:message "Transition cannot connect the same recognition assessment to itself." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accTransBefore ?r ; e:accTransAfter ?r . }""" ] ;
+ sh:sparql [ sh:message "A linked recognition assessment must share the transition accounting framework." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accTransFramework ?f .
+ { $this e:accTransBefore ?r . } UNION { $this e:accTransAfter ?r . }
+ ?r e:recognitionFramework ?other . FILTER (?other != ?f) }""" ] .
+
+e:AccountingStatementRelationShape a sh:NodeShape ; sh:targetClass e:AccountingStatementRelation ;
+ sh:property [ sh:path e:accRelStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accRelParentLine ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingStatementLine ] ;
+ sh:property [ sh:path e:accRelChildLine ; sh:minCount 1 ; sh:class e:AccountingStatementLine ] ;
+ sh:property [ sh:path e:accRelSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accRelKind ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Both linked presentation lines must be included in the identified statement." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accRelStatement ?s .
+ { $this e:accRelParentLine ?line . } UNION { $this e:accRelChildLine ?line . }
+ FILTER NOT EXISTS { ?s e:accStatementLine ?line . } }""" ] ;
+ sh:sparql [ sh:message "A statement line cannot be its own direct presentation component." ;
+   sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accRelParentLine ?line ; e:accRelChildLine ?line . }""" ] .

@@ -51,7 +51,7 @@ def test_new_domain_is_not_a_fixed_chart_of_accounts_or_a_compliance_profile():
     assert not list(g.triples((None, OWL.equivalentClass, None)))
     assert not list(g.triples((None, OWL.sameAs, None)))
     assert not list(shapes(BASE).triples((None, SH['in'], None)))
-    assert (X.cashAccount, E.accAccountIdentifier, Literal('unfamiliar_cash', datatype=XSD.string)) in fixture()
+    assert (X.cashAccount, E.accountingLedgerAccountIdentifier, Literal('unfamiliar_cash', datatype=XSD.string)) in fixture()
 
 def test_queries_parse_and_accept_synthetic_positive():
     g = fixture()
@@ -67,12 +67,12 @@ def test_queries_parse_and_accept_synthetic_positive():
 
 def test_different_reporting_framework_rejected_by_general_profile():
     g = fixture()
-    g.set((X.assessment, E.accReconciliationFramework, X.differentFramework))
+    g.set((X.assessment, E.accountingReconciliationAssessmentFramework, X.differentFramework))
     assert any(violations(g, BASE, 'AccountingReconciliationAssessmentShape', X.assessment))
 
 def test_wrong_accounting_period_rejected_by_general_profile():
     g = fixture()
-    g.set((X.assessment, E.accReconciliationPeriod, X.anotherPeriod))
+    g.set((X.assessment, E.accountingReconciliationAssessmentPeriod, X.anotherPeriod))
     assert any(violations(g, BASE, 'AccountingReconciliationAssessmentShape', X.assessment))
 
 @pytest.mark.parametrize('change,expected_index', [
@@ -85,9 +85,9 @@ def test_optional_double_entry_detects_specific_failure(change, expected_index):
     elif change == 'mixed-currency':
         g.set((X.cAmount, E.quantityUnit, E.USD))
     elif change == 'wrong-direction':
-        g.set((X.postCredit, E.accPostingDirection, Literal('other', datatype=XSD.string)))
+        g.set((X.postCredit, E.accountingPostingDirection, Literal('other', datatype=XSD.string)))
     elif change == 'one-posting':
-        g.remove((X.entry, E.accEntryPosting, X.postCredit))
+        g.remove((X.entry, E.accountingJournalEntryPosting, X.postCredit))
     elif change == 'negative-amount':
         g.set((X.cAmount, E.quantityNumber, Literal('-125.00', datatype=XSD.decimal)))
     failures = violations(g, OPTIONAL, 'ConventionalDoubleEntryExampleShape', X.entry)
@@ -115,7 +115,7 @@ def test_real_pyshacl_positive_both_profiles():
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None, reason='real pySHACL required')
 def test_real_pyshacl_general_profile_rejects_missing_provenance():
     g = fixture()
-    g.remove((X.assessment, E.accReconciliationSource, None))
+    g.remove((X.assessment, E.accountingReconciliationAssessmentSource, None))
     ok, report = real_validate(g, False)
     assert not ok, report
 

@@ -77,49 +77,49 @@ def en_operator(liabilities, outside_cash, payment):
 
 def audit_candidate(g, candidate):
     """Check one complete candidate, independently recomputing all EN amounts."""
-    model = single(g, candidate, E.fnENCandidateModel)
-    snapshot = single(g, model, E.fnENModelSnapshot)
-    members = set(g.objects(snapshot, E.fnSnapshotMember))
+    model = single(g, candidate, E.financialNetworkENCandidateModel)
+    snapshot = single(g, model, E.financialNetworkENModelSnapshot)
+    members = set(g.objects(snapshot, E.financialNetworkSnapshotMember))
     if not members:
         raise ENModelInputError('Empty snapshot')
-    if set(g.objects(candidate, E.fnENCandidatePosition)) == set():
+    if set(g.objects(candidate, E.financialNetworkENCandidatePosition)) == set():
         raise ENModelInputError('Candidate has no node positions')
     positions = {}
-    for pos in g.objects(candidate, E.fnENCandidatePosition):
-        if single(g, pos, E.fnENPositionCandidate) != candidate:
+    for pos in g.objects(candidate, E.financialNetworkENCandidatePosition):
+        if single(g, pos, E.financialNetworkENNodePaymentPositionCandidate) != candidate:
             raise ENModelInputError('Position belongs to another candidate')
-        bank = single(g, pos, E.fnENPositionAgent)
+        bank = single(g, pos, E.financialNetworkENNodePaymentPositionAgent)
         if bank in positions:
             raise ENModelInputError('Duplicate position for a bank')
         positions[bank] = pos
     if set(positions) != members:
         raise ENModelInputError('Missing or extraneous bank positions')
-    entries = tuple(g.objects(snapshot, E.fnSnapshotEntry))
+    entries = tuple(g.objects(snapshot, E.financialNetworkSnapshotEntry))
     if not entries:
         raise ENModelInputError('No contractual entries')
     liabilities = defaultdict(lambda: ZERO)
     link_by_entry = {}
-    unit = str(single(g, model, E.fnENModelUnit))
+    unit = str(single(g, model, E.financialNetworkENModelUnit))
     for entry in entries:
-        debtor = single(g, entry, E.fnEntryDebtor)
-        creditor = single(g, entry, E.fnEntryCreditor)
-        if str(single(g, entry, E.fnEntryCurrency)) != unit:
+        debtor = single(g, entry, E.financialNetworkLiabilityEntryDebtor)
+        creditor = single(g, entry, E.financialNetworkLiabilityEntryCreditor)
+        if str(single(g, entry, E.financialNetworkLiabilityEntryCurrency)) != unit:
             raise ENModelInputError('Undeclared cross-currency liability')
-        if single(g, entry, E.fnEntryWindow) != single(g, model, E.fnENModelWindow):
+        if single(g, entry, E.financialNetworkLiabilityEntryWindow) != single(g, model, E.financialNetworkENModelWindow):
             raise ENModelInputError('Mixed settlement windows')
-        amount = decimal_value(g, entry, E.fnEntryNominalAmount)
+        amount = decimal_value(g, entry, E.financialNetworkLiabilityEntryNominalAmount)
         if amount <= 0:
             raise ENModelInputError('Nonpositive bilateral liability')
         liabilities[debtor, creditor] += amount
         link_by_entry[entry] = (debtor, creditor, amount)
-    outside = {bank: decimal_value(g, pos, E.fnENPositionOutsideCash) for bank, pos in positions.items()}
-    proposed = {bank: decimal_value(g, pos, E.fnENPositionProposedPayment) for bank, pos in positions.items()}
+    outside = {bank: decimal_value(g, pos, E.financialNetworkENNodePaymentPositionOutsideCash) for bank, pos in positions.items()}
+    proposed = {bank: decimal_value(g, pos, E.financialNetworkENNodePaymentPositionProposedPayment) for bank, pos in positions.items()}
     bar, incoming, phi = en_operator(liabilities, outside, proposed)
     errors = []
     for bank, pos in positions.items():
-        if decimal_value(g, pos, E.fnENPositionOutgoingTotal) != bar[bank]:
+        if decimal_value(g, pos, E.financialNetworkENNodePaymentPositionOutgoingTotal) != bar[bank]:
             errors.append(f'Outgoing total mismatch: {bank}')
-        if decimal_value(g, pos, E.fnENPositionIncomingComputed) != incoming[bank]:
+        if decimal_value(g, pos, E.financialNetworkENNodePaymentPositionIncomingComputed) != incoming[bank]:
             errors.append(f'Incoming total mismatch: {bank}')
         if proposed[bank] != phi[bank]:
             errors.append(f'Fixed-point mismatch: {bank}')
@@ -127,17 +127,17 @@ def audit_candidate(g, candidate):
     with localcontext() as ctx:
         ctx.prec = 60
         for weight in g.subjects(RDF.type, E.FinancialNetworkENRelativeWeight):
-            if g.value(weight, E.fnENWeightModel) != model:
+            if g.value(weight, E.financialNetworkENRelativeWeightWeightModel) != model:
                 continue
-            entry = single(g, weight, E.fnENWeightEntry)
+            entry = single(g, weight, E.financialNetworkENRelativeWeightWeightEntry)
             if entry not in link_by_entry:
                 errors.append(f'Weight references foreign liability: {weight}')
                 continue
             debtor, creditor, amount = link_by_entry[entry]
-            if (single(g, weight, E.fnENWeightDebtor) != debtor or
-                    single(g, weight, E.fnENWeightCreditor) != creditor):
+            if (single(g, weight, E.financialNetworkENRelativeWeightWeightDebtor) != debtor or
+                    single(g, weight, E.financialNetworkENRelativeWeightWeightCreditor) != creditor):
                 errors.append(f'Weight direction mismatch: {weight}')
-            observed = decimal_value(g, weight, E.fnENWeightValue)
+            observed = decimal_value(g, weight, E.financialNetworkENRelativeWeightWeightValue)
             expected = amount / bar[debtor]
             if abs(observed - expected) > Decimal('1E-18'):
                 errors.append(f'Relative weight mismatch: {weight}')

@@ -11,7 +11,7 @@ IRI = URIRef('https://w3id.org/effo/ontology/domains/development-economics-inter
 UP = URIRef('https://w3id.org/effo/ontology/domains/development-economics-finance-trade-technology-sustainability')
 PREVIOUS = sorted(p for p in DIR.glob('*.ttl') if p != FILE)
 CLASSES = {'DevelopmentInterventionSpecification': 'InformationContent', 'DevelopmentEvaluationDesign': 'InformationContent', 'DevelopmentAssignmentAccount': 'InformationContent', 'DevelopmentImplementationAssessment': 'InformationContent', 'DevelopmentCausalEffectAssessment': 'InformationContent', 'DevelopmentEvaluationThreatAssessment': 'InformationContent', 'DevelopmentPolicyTransferAssessment': 'InformationContent', 'DevelopmentEvaluationSynthesis': 'InformationContent'}
-PROPS = {'de8InterventionTarget': ('DevelopmentInterventionSpecification', 'Entity'), 'de8InterventionMechanism': ('DevelopmentInterventionSpecification', 'EconomicMechanismRecord'), 'de8InterventionObjective': ('DevelopmentInterventionSpecification', 'Proposition'), 'de8InterventionContext': ('DevelopmentInterventionSpecification', 'Context'), 'de8InterventionSource': ('DevelopmentInterventionSpecification', 'SourceVersion'), 'de8DesignIntervention': ('DevelopmentEvaluationDesign', 'DevelopmentInterventionSpecification'), 'de8DesignPopulation': ('DevelopmentEvaluationDesign', 'Entity'), 'de8DesignOutcome': ('DevelopmentEvaluationDesign', 'InformationContent'), 'de8DesignEstimand': ('DevelopmentEvaluationDesign', 'InformationContent'), 'de8DesignIdentification': ('DevelopmentEvaluationDesign', 'CausalIdentificationArgument'), 'de8DesignModel': ('DevelopmentEvaluationDesign', 'ModelSpecification'), 'de8DesignContext': ('DevelopmentEvaluationDesign', 'Context'), 'de8AssignmentDesign': ('DevelopmentAssignmentAccount', 'DevelopmentEvaluationDesign'), 'de8AssignmentUnit': ('DevelopmentAssignmentAccount', 'Entity'), 'de8AssignmentAlternative': ('DevelopmentAssignmentAccount', 'InformationContent'), 'de8AssignmentClaim': ('DevelopmentAssignmentAccount', 'Proposition'), 'de8AssignmentSource': ('DevelopmentAssignmentAccount', 'SourceVersion'), 'de8ImplementationIntervention': ('DevelopmentImplementationAssessment', 'DevelopmentInterventionSpecification'), 'de8ImplementationAssignment': ('DevelopmentImplementationAssessment', 'DevelopmentAssignmentAccount'), 'de8ImplementationEvidence': ('DevelopmentImplementationAssessment', 'EvidenceItem'), 'de8ImplementationClaim': ('DevelopmentImplementationAssessment', 'Proposition'), 'de8ImplementationContext': ('DevelopmentImplementationAssessment', 'Context'), 'de8EffectDesign': ('DevelopmentCausalEffectAssessment', 'DevelopmentEvaluationDesign'), 'de8EffectIdentification': ('DevelopmentCausalEffectAssessment', 'CausalIdentificationArgument'), 'de8EffectEstimate': ('DevelopmentCausalEffectAssessment', 'StatisticalInferenceResult'), 'de8EffectOutcome': ('DevelopmentCausalEffectAssessment', 'DevelopmentOutcomeAssessment'), 'de8EffectEvidence': ('DevelopmentCausalEffectAssessment', 'EvidenceItem'), 'de8EffectClaim': ('DevelopmentCausalEffectAssessment', 'Proposition'), 'de8EffectContext': ('DevelopmentCausalEffectAssessment', 'Context'), 'de8ThreatDesign': ('DevelopmentEvaluationThreatAssessment', 'DevelopmentEvaluationDesign'), 'de8ThreatTarget': ('DevelopmentEvaluationThreatAssessment', 'InformationContent'), 'de8ThreatEvidence': ('DevelopmentEvaluationThreatAssessment', 'EvidenceItem'), 'de8ThreatClaim': ('DevelopmentEvaluationThreatAssessment', 'Proposition'), 'de8ThreatContext': ('DevelopmentEvaluationThreatAssessment', 'Context'), 'de8TransferFinding': ('DevelopmentPolicyTransferAssessment', 'DevelopmentCausalEffectAssessment'), 'de8TransferIntervention': ('DevelopmentPolicyTransferAssessment', 'DevelopmentInterventionSpecification'), 'de8TransferTargetContext': ('DevelopmentPolicyTransferAssessment', 'Context'), 'de8TransferAssumption': ('DevelopmentPolicyTransferAssessment', 'Proposition'), 'de8TransferEvidence': ('DevelopmentPolicyTransferAssessment', 'EvidenceItem'), 'de8TransferClaim': ('DevelopmentPolicyTransferAssessment', 'Proposition'), 'de8SynthesisStudy': ('DevelopmentEvaluationSynthesis', 'InformationContent'), 'de8SynthesisEffect': ('DevelopmentEvaluationSynthesis', 'DevelopmentCausalEffectAssessment'), 'de8SynthesisThreat': ('DevelopmentEvaluationSynthesis', 'DevelopmentEvaluationThreatAssessment'), 'de8SynthesisEvidence': ('DevelopmentEvaluationSynthesis', 'EvidenceItem'), 'de8SynthesisContext': ('DevelopmentEvaluationSynthesis', 'Context'), 'de8SynthesisQuestion': ('DevelopmentEvaluationSynthesis', 'Proposition')}
+PROPS = {'developmentInterventionSpecificationTarget': ('DevelopmentInterventionSpecification', 'Entity'), 'developmentInterventionSpecificationMechanism': ('DevelopmentInterventionSpecification', 'EconomicMechanismRecord'), 'developmentInterventionSpecificationObjective': ('DevelopmentInterventionSpecification', 'Proposition'), 'developmentInterventionSpecificationContext': ('DevelopmentInterventionSpecification', 'Context'), 'developmentInterventionSpecificationSource': ('DevelopmentInterventionSpecification', 'SourceVersion'), 'developmentEvaluationDesignIntervention': ('DevelopmentEvaluationDesign', 'DevelopmentInterventionSpecification'), 'developmentEvaluationDesignPopulation': ('DevelopmentEvaluationDesign', 'Entity'), 'developmentEvaluationDesignOutcome': ('DevelopmentEvaluationDesign', 'InformationContent'), 'developmentEvaluationDesignEstimand': ('DevelopmentEvaluationDesign', 'InformationContent'), 'developmentEvaluationDesignIdentification': ('DevelopmentEvaluationDesign', 'CausalIdentificationArgument'), 'developmentEvaluationDesignModel': ('DevelopmentEvaluationDesign', 'ModelSpecification'), 'developmentEvaluationDesignContext': ('DevelopmentEvaluationDesign', 'Context'), 'developmentAssignmentAccountDesign': ('DevelopmentAssignmentAccount', 'DevelopmentEvaluationDesign'), 'developmentAssignmentAccountUnit': ('DevelopmentAssignmentAccount', 'Entity'), 'developmentAssignmentAccountAlternative': ('DevelopmentAssignmentAccount', 'InformationContent'), 'developmentAssignmentAccountClaim': ('DevelopmentAssignmentAccount', 'Proposition'), 'developmentAssignmentAccountSource': ('DevelopmentAssignmentAccount', 'SourceVersion'), 'developmentImplementationAssessmentIntervention': ('DevelopmentImplementationAssessment', 'DevelopmentInterventionSpecification'), 'developmentImplementationAssessmentAssignment': ('DevelopmentImplementationAssessment', 'DevelopmentAssignmentAccount'), 'developmentImplementationAssessmentEvidence': ('DevelopmentImplementationAssessment', 'EvidenceItem'), 'developmentImplementationAssessmentClaim': ('DevelopmentImplementationAssessment', 'Proposition'), 'developmentImplementationAssessmentContext': ('DevelopmentImplementationAssessment', 'Context'), 'developmentCausalEffectAssessmentDesign': ('DevelopmentCausalEffectAssessment', 'DevelopmentEvaluationDesign'), 'developmentCausalEffectAssessmentIdentification': ('DevelopmentCausalEffectAssessment', 'CausalIdentificationArgument'), 'developmentCausalEffectAssessmentEstimate': ('DevelopmentCausalEffectAssessment', 'StatisticalInferenceResult'), 'developmentCausalEffectAssessmentOutcome': ('DevelopmentCausalEffectAssessment', 'DevelopmentOutcomeAssessment'), 'developmentCausalEffectAssessmentEvidence': ('DevelopmentCausalEffectAssessment', 'EvidenceItem'), 'developmentCausalEffectAssessmentClaim': ('DevelopmentCausalEffectAssessment', 'Proposition'), 'developmentCausalEffectAssessmentContext': ('DevelopmentCausalEffectAssessment', 'Context'), 'developmentEvaluationThreatAssessmentDesign': ('DevelopmentEvaluationThreatAssessment', 'DevelopmentEvaluationDesign'), 'developmentEvaluationThreatAssessmentTarget': ('DevelopmentEvaluationThreatAssessment', 'InformationContent'), 'developmentEvaluationThreatAssessmentEvidence': ('DevelopmentEvaluationThreatAssessment', 'EvidenceItem'), 'developmentEvaluationThreatAssessmentClaim': ('DevelopmentEvaluationThreatAssessment', 'Proposition'), 'developmentEvaluationThreatAssessmentContext': ('DevelopmentEvaluationThreatAssessment', 'Context'), 'developmentPolicyTransferAssessmentFinding': ('DevelopmentPolicyTransferAssessment', 'DevelopmentCausalEffectAssessment'), 'developmentPolicyTransferAssessmentIntervention': ('DevelopmentPolicyTransferAssessment', 'DevelopmentInterventionSpecification'), 'developmentPolicyTransferAssessmentTargetContext': ('DevelopmentPolicyTransferAssessment', 'Context'), 'developmentPolicyTransferAssessmentAssumption': ('DevelopmentPolicyTransferAssessment', 'Proposition'), 'developmentPolicyTransferAssessmentEvidence': ('DevelopmentPolicyTransferAssessment', 'EvidenceItem'), 'developmentPolicyTransferAssessmentClaim': ('DevelopmentPolicyTransferAssessment', 'Proposition'), 'developmentEvaluationSynthesisStudy': ('DevelopmentEvaluationSynthesis', 'InformationContent'), 'developmentEvaluationSynthesisEffect': ('DevelopmentEvaluationSynthesis', 'DevelopmentCausalEffectAssessment'), 'developmentEvaluationSynthesisThreat': ('DevelopmentEvaluationSynthesis', 'DevelopmentEvaluationThreatAssessment'), 'developmentEvaluationSynthesisEvidence': ('DevelopmentEvaluationSynthesis', 'EvidenceItem'), 'developmentEvaluationSynthesisContext': ('DevelopmentEvaluationSynthesis', 'Context'), 'developmentEvaluationSynthesisQuestion': ('DevelopmentEvaluationSynthesis', 'Proposition')}
 
 @pytest.fixture(scope='module')
 def graph():
@@ -112,9 +112,9 @@ def test_no_unwarranted_owl_axioms(graph):
 def test_inference_positive_types_not_causal_certification(graph,prior_graph):
     ex=Namespace('urn:de8:infer:')
     kg=Graph();kg+=graph;kg+=prior_graph
-    kg.add((ex.design,E.de8DesignIntervention,ex.treatment))
-    kg.add((ex.effect,E.de8EffectIdentification,ex.assumed_identification))
-    kg.add((ex.effect,E.de8EffectEstimate,ex.estimate))
+    kg.add((ex.design,E.developmentEvaluationDesignIntervention,ex.treatment))
+    kg.add((ex.effect,E.developmentCausalEffectAssessmentIdentification,ex.assumed_identification))
+    kg.add((ex.effect,E.developmentCausalEffectAssessmentEstimate,ex.estimate))
     res=closure_rdfs(kg)
     assert (ex.design,RDF.type,E.DevelopmentEvaluationDesign) in res
     assert (ex.design,RDF.type,E.InformationContent) in res
@@ -127,9 +127,9 @@ def test_inference_positive_types_not_causal_certification(graph,prior_graph):
 def test_assignment_offer_does_not_entail_receipt(graph):
     ex=Namespace('urn:de8:assignment:')
     kg=Graph();kg+=graph
-    kg.add((ex.offering,E.de8AssignmentUnit,ex.school))
-    kg.add((ex.offering,E.de8AssignmentAlternative,ex.tutoring))
-    kg.add((ex.actual_delivery,E.de8ImplementationAssignment,ex.offering))
+    kg.add((ex.offering,E.developmentAssignmentAccountUnit,ex.school))
+    kg.add((ex.offering,E.developmentAssignmentAccountAlternative,ex.tutoring))
+    kg.add((ex.actual_delivery,E.developmentImplementationAssessmentAssignment,ex.offering))
     assert not list(kg.triples((ex.school,E.receivedTreatment,None)))
     assert not list(kg.triples((ex.offering,E.wasRandomised,None)))
 
@@ -137,46 +137,46 @@ def test_rival_estimands_and_null_results_remain_distinct(graph):
     ex=Namespace('urn:de8:estimands:')
     kg=Graph();kg+=graph
     for u in (ex.intent_to_treat,ex.effect_on_treated,ex.spillover_estimand):
-        kg.add((ex.design,E.de8DesignEstimand,u))
+        kg.add((ex.design,E.developmentEvaluationDesignEstimand,u))
     for p in (ex.positive_claim,ex.null_claim,ex.negative_claim):
-        kg.add((ex.effect,E.de8EffectClaim,p))
-    assert len(set(kg.objects(ex.design,E.de8DesignEstimand)))==3
-    assert len(set(kg.objects(ex.effect,E.de8EffectClaim)))==3
+        kg.add((ex.effect,E.developmentCausalEffectAssessmentClaim,p))
+    assert len(set(kg.objects(ex.design,E.developmentEvaluationDesignEstimand)))==3
+    assert len(set(kg.objects(ex.effect,E.developmentCausalEffectAssessmentClaim)))==3
     assert not list(kg.triples((None,E.isUniversallyEffective,None)))
 
 def test_unseen_evaluation_method_not_blocked_by_taxonomy(graph):
     ex=Namespace('urn:de8:novel:')
     kg=Graph();kg+=graph
     kg.add((ex.new_design,RDF.type,E.DevelopmentEvaluationDesign))
-    kg.add((ex.new_design,E.de8DesignModel,ex.adaptive_ai_assisted_natural_experiment))
-    kg.add((ex.new_design,E.de8DesignIdentification,ex.partial_identification_argument))
-    kg.add((ex.threat,E.de8ThreatTarget,ex.unknown_interference_pattern))
-    kg.add((ex.threat,E.de8ThreatClaim,ex.candidate_bias))
-    assert (ex.new_design,E.de8DesignModel,ex.adaptive_ai_assisted_natural_experiment) in kg
+    kg.add((ex.new_design,E.developmentEvaluationDesignModel,ex.adaptive_ai_assisted_natural_experiment))
+    kg.add((ex.new_design,E.developmentEvaluationDesignIdentification,ex.partial_identification_argument))
+    kg.add((ex.threat,E.developmentEvaluationThreatAssessmentTarget,ex.unknown_interference_pattern))
+    kg.add((ex.threat,E.developmentEvaluationThreatAssessmentClaim,ex.candidate_bias))
+    assert (ex.new_design,E.developmentEvaluationDesignModel,ex.adaptive_ai_assisted_natural_experiment) in kg
     assert not list(kg.triples((None,E.provenIdentification,None)))
 
 def test_policy_transfer_is_not_automatic(graph):
     ex=Namespace('urn:de8:transfer:')
     kg=Graph();kg+=graph
-    kg.add((ex.transfer,E.de8TransferFinding,ex.source_effect))
-    kg.add((ex.transfer,E.de8TransferTargetContext,ex.new_economy))
-    kg.add((ex.transfer,E.de8TransferAssumption,ex.context_equivalence_hypothesis))
+    kg.add((ex.transfer,E.developmentPolicyTransferAssessmentFinding,ex.source_effect))
+    kg.add((ex.transfer,E.developmentPolicyTransferAssessmentTargetContext,ex.new_economy))
+    kg.add((ex.transfer,E.developmentPolicyTransferAssessmentAssumption,ex.context_equivalence_hypothesis))
     assert not list(kg.triples((ex.new_economy,E.hasSameEffect,None)))
 
 def test_conflicting_studies_and_threats_are_preserved(graph):
     ex=Namespace('urn:de8:synthesis:')
     kg=Graph();kg+=graph
     for u in (ex.experimental,ex.quasi_experimental,ex.theory_based,ex.unknown_study):
-        kg.add((ex.review,E.de8SynthesisStudy,u))
+        kg.add((ex.review,E.developmentEvaluationSynthesisStudy,u))
     for u in (ex.attrition,ex.contamination,ex.interference):
-        kg.add((ex.review,E.de8SynthesisThreat,u))
-    assert len(set(kg.objects(ex.review,E.de8SynthesisStudy)))==4
-    assert len(set(kg.objects(ex.review,E.de8SynthesisThreat)))==3
+        kg.add((ex.review,E.developmentEvaluationSynthesisThreat,u))
+    assert len(set(kg.objects(ex.review,E.developmentEvaluationSynthesisStudy)))==4
+    assert len(set(kg.objects(ex.review,E.developmentEvaluationSynthesisThreat)))==3
     assert not list(kg.triples((ex.review,E.establishesTruth,None)))
 
 def test_ethics_evidence_no_automatic_approval(graph):
     ex=Namespace('urn:de8:ethics:')
     kg=Graph();kg+=graph
-    kg.add((ex.concern,E.de8ThreatClaim,ex.consent_claim))
-    kg.add((ex.concern,E.de8ThreatEvidence,ex.review_document))
+    kg.add((ex.concern,E.developmentEvaluationThreatAssessmentClaim,ex.consent_claim))
+    kg.add((ex.concern,E.developmentEvaluationThreatAssessmentEvidence,ex.review_document))
     assert not list(kg.triples((ex.concern,E.ethicallyApproved,None)))

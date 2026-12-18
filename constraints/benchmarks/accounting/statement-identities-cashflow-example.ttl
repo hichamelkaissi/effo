@@ -10,10 +10,10 @@ e:ExactMonetaryIdentityExampleShape a sh:NodeShape ; sh:targetClass e:Accounting
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accIdentityReportedTotal ?total ; e:accIdentityTerm ?term .
+  $this e:accountingStatementIdentityAssessmentReportedTotal ?total ; e:accountingStatementIdentityAssessmentTerm ?term .
   FILTER NOT EXISTS {
     ?total e:quantityNumber ?n ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
-    ?term e:accIdentityCoefficient ?coefficient ; e:accIdentityTermQuantity ?q .
+    ?term e:accountingIdentityTermCoefficient ?coefficient ; e:accountingIdentityTermQuantity ?q .
     ?q e:quantityNumber ?v ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
     FILTER(DATATYPE(?n) = xsd:decimal && DATATYPE(?v) = xsd:decimal &&
            DATATYPE(?coefficient) = xsd:decimal && (?coefficient = 1 || ?coefficient = -1))
@@ -23,8 +23,8 @@ e:ExactMonetaryIdentityExampleShape a sh:NodeShape ; sh:targetClass e:Accounting
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accIdentityReportedTotal/e:quantityNumber ?reported ; e:accIdentityTerm ?term .
-  ?term e:accIdentityCoefficient ?coef ; e:accIdentityTermQuantity/e:quantityNumber ?amount .
+  $this e:accountingStatementIdentityAssessmentReportedTotal/e:quantityNumber ?reported ; e:accountingStatementIdentityAssessmentTerm ?term .
+  ?term e:accountingIdentityTermCoefficient ?coef ; e:accountingIdentityTermQuantity/e:quantityNumber ?amount .
   FILTER(DATATYPE(?reported) = xsd:decimal && DATATYPE(?coef) = xsd:decimal && DATATYPE(?amount) = xsd:decimal)
  }
  GROUP BY $this ?reported
@@ -35,14 +35,14 @@ e:ExactCashFlowBridgeExampleShape a sh:NodeShape ; sh:targetClass e:AccountingSt
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accBridgeOpening ?opening ; e:accBridgeClosing ?closing ; e:accBridgeNetFlow ?flow .
+  $this e:accountingStockFlowBridgeOpening ?opening ; e:accountingStockFlowBridgeClosing ?closing ; e:accountingStockFlowBridgeNetFlow ?flow .
   FILTER NOT EXISTS {
     ?opening e:quantityNumber ?o ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
     ?closing e:quantityNumber ?c ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
     ?flow e:quantityNumber ?f ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
     FILTER(DATATYPE(?o) = xsd:decimal && DATATYPE(?c) = xsd:decimal && DATATYPE(?f) = xsd:decimal)
     FILTER NOT EXISTS {
-      $this e:accBridgeAdjustment ?adjustment .
+      $this e:accountingStockFlowBridgeAdjustment ?adjustment .
       FILTER NOT EXISTS {
         ?adjustment e:quantityNumber ?a ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
         FILTER(DATATYPE(?a) = xsd:decimal)
@@ -54,8 +54,8 @@ e:ExactCashFlowBridgeExampleShape a sh:NodeShape ; sh:targetClass e:AccountingSt
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accBridgeOpening/e:quantityNumber ?o ; e:accBridgeClosing/e:quantityNumber ?c ; e:accBridgeNetFlow/e:quantityNumber ?f .
-  OPTIONAL { $this e:accBridgeAdjustment ?adj . ?adj e:quantityNumber ?a . }
+  $this e:accountingStockFlowBridgeOpening/e:quantityNumber ?o ; e:accountingStockFlowBridgeClosing/e:quantityNumber ?c ; e:accountingStockFlowBridgeNetFlow/e:quantityNumber ?f .
+  OPTIONAL { $this e:accountingStockFlowBridgeAdjustment ?adj . ?adj e:quantityNumber ?a . }
   FILTER(DATATYPE(?o) = xsd:decimal && DATATYPE(?c) = xsd:decimal && DATATYPE(?f) = xsd:decimal)
  }
  GROUP BY $this ?o ?c ?f

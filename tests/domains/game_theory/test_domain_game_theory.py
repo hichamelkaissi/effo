@@ -49,40 +49,40 @@ def test_no_universal_game_axioms():
  g=graph(ONT)
  for a,b in [(E.GameEquilibriumCandidate,E.GameEquilibriumAssessment),(E.GameBeliefAttribution,E.CommonKnowledgeCondition),(E.GameFinancialCoordinationOutcome,E.GameEquilibriumAssessment)]:assert (a,RDFS.subClassOf,b) not in g
 @pytest.mark.parametrize('node,predicate',[
- (F.game,E.gtGameParticipant),(F.game,E.gtGameModel),(F.profile,E.gtProfileStrategy),
- (F.strategy,E.gtStrategyAgent),(F.belief,E.gtBeliefAgent),(F.belief,E.gtBeliefSource),
- (F.higherBelief,E.gtHigherBeliefAbout),(F.candidate,E.gtCandidateProfile),
- (F.bestResponse,E.gtBestResponseFeasible),(F.application,E.gtApplicationAssessment),
- (F.application,E.gtApplicationContext),(F.rule,E.gtRulePremise),(F.equilibrium,E.gtEquilibriumStatus),
- (F.outcome,E.gtOutcomeGame),(F.financial,E.gtFinancialGame)])
+ (F.game,E.gameSpecificationParticipant),(F.game,E.gameSpecificationModel),(F.profile,E.gameStrategyProfileStrategy),
+ (F.strategy,E.gameStrategySpecificationAgent),(F.belief,E.gameBeliefAttributionAgent),(F.belief,E.gameBeliefAttributionSource),
+ (F.higherBelief,E.higherOrderBeliefSpecificationBeliefAbout),(F.candidate,E.gameEquilibriumCandidateProfile),
+ (F.bestResponse,E.gameBestResponseAssessmentFeasible),(F.application,E.gameConditionalApplicationAssessment),
+ (F.application,E.gameConditionalApplicationContext),(F.rule,E.gameConditionalRulePremise),(F.equilibrium,E.gameEquilibriumAssessmentStatus),
+ (F.outcome,E.gameFinancialCoordinationOutcomeGame),(F.financial,E.gameFinancialInteractionSpecificationGame)])
 def test_required(node,predicate):
  d=graph(FIXTURE);d.remove((node,predicate,None));assert not conforms(d)
 @pytest.mark.parametrize('node,predicate',[
- (F.modelParticipant,E.gtParticipantModel),(F.strategy,E.gtStrategyModel),
- (F.belief,E.gtBeliefModel),(F.candidate,E.gtCandidateModel),
- (F.application,E.gtApplicationModel),(F.outcome,E.gtOutcomeModel),
+ (F.modelParticipant,E.gameParticipantAttributionModel),(F.strategy,E.gameStrategySpecificationModel),
+ (F.belief,E.gameBeliefAttributionModel),(F.candidate,E.gameEquilibriumCandidateModel),
+ (F.application,E.gameConditionalApplicationModel),(F.outcome,E.gameFinancialCoordinationOutcomeModel),
  (F.context,E.evaluationModel),(F.assessOptimisation,E.modelAssumptionAssessment)])
 def test_model_alignment(node,predicate):
  d=graph(FIXTURE);d.remove((node,predicate,None));d.add((node,predicate,F.alternativeModel));assert not conforms(d)
 def test_mixed_real_and_model_agent():
- d=graph(FIXTURE);d.add((F.modelParticipant,E.gtActualAgent,F.actualBank));assert not conforms(d)
+ d=graph(FIXTURE);d.add((F.modelParticipant,E.gameParticipantAttributionActualAgent,F.actualBank));assert not conforms(d)
 def test_missing_agent_identity():
- d=graph(FIXTURE);d.remove((F.modelParticipant,E.gtModelAgent,F.modelBank));assert not conforms(d)
+ d=graph(FIXTURE);d.remove((F.modelParticipant,E.gameParticipantAttributionModelAgent,F.modelBank));assert not conforms(d)
 def test_agent_model_membership():
  d=graph(FIXTURE);d.remove((F.modelBank,E.representedInSpecification,F.model));assert not conforms(d)
 def test_missing_required_premise():
- d=graph(FIXTURE);d.remove((F.application,E.gtApplicationAssessment,F.assessFeasibility));assert not conforms(d)
+ d=graph(FIXTURE);d.remove((F.application,E.gameConditionalApplicationAssessment,F.assessFeasibility));assert not conforms(d)
 def test_unregistered_premise():
- d=graph(FIXTURE);d.add((F.rogue,RDF.type,E.AssumptionAssessment));d.add((F.rogue,E.modelAssumptionAssessment,F.model));d.add((F.rogue,E.assessedProposition,F.beliefClaim));d.add((F.rogue,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)));d.add((F.application,E.gtApplicationAssessment,F.rogue));assert not conforms(d)
+ d=graph(FIXTURE);d.add((F.rogue,RDF.type,E.AssumptionAssessment));d.add((F.rogue,E.modelAssumptionAssessment,F.model));d.add((F.rogue,E.assessedProposition,F.beliefClaim));d.add((F.rogue,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)));d.add((F.application,E.gameConditionalApplicationAssessment,F.rogue));assert not conforms(d)
 def test_premise_rejection():
  d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(d)
 def test_rejected_premise_supports_violated():
- d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));d.remove((F.application,E.gtApplicationStatus,None));d.add((F.application,E.gtApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)));assert conforms(d)
+ d=graph(FIXTURE);d.remove((F.assessFeasibility,E.assumptionDisposition,None));d.add((F.assessFeasibility,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));d.remove((F.application,E.gameConditionalApplicationStatus,None));d.add((F.application,E.gameConditionalApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)));assert conforms(d)
 def test_missing_premise_supports_unresolved():
- d=graph(FIXTURE);d.remove((F.application,E.gtApplicationAssessment,F.assessFeasibility));d.remove((F.application,E.gtApplicationStatus,None));d.add((F.application,E.gtApplicationStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(d)
+ d=graph(FIXTURE);d.remove((F.application,E.gameConditionalApplicationAssessment,F.assessFeasibility));d.remove((F.application,E.gameConditionalApplicationStatus,None));d.add((F.application,E.gameConditionalApplicationStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(d)
 def test_candidate_does_not_prove_equilibrium():
- d=graph(FIXTURE);d.remove((F.equilibrium,E.gtEquilibriumStatus,None));d.add((F.equilibrium,E.gtEquilibriumStatus,Literal('verified-in-model',datatype=XSD.string)));assert not conforms(d)
+ d=graph(FIXTURE);d.remove((F.equilibrium,E.gameEquilibriumAssessmentStatus,None));d.add((F.equilibrium,E.gameEquilibriumAssessmentStatus,Literal('verified-in-model',datatype=XSD.string)));assert not conforms(d)
 def test_verified_requires_best_response():
- d=graph(FIXTURE);d.add((F.equilibrium,E.gtEquilibriumBestResponse,F.bestResponse));d.remove((F.equilibrium,E.gtEquilibriumStatus,None));d.add((F.equilibrium,E.gtEquilibriumStatus,Literal('verified-in-model',datatype=XSD.string)));assert conforms(d)
+ d=graph(FIXTURE);d.add((F.equilibrium,E.gameEquilibriumAssessmentBestResponse,F.bestResponse));d.remove((F.equilibrium,E.gameEquilibriumAssessmentStatus,None));d.add((F.equilibrium,E.gameEquilibriumAssessmentStatus,Literal('verified-in-model',datatype=XSD.string)));assert conforms(d)
 def test_wrong_conclusion():
- d=graph(FIXTURE);d.remove((F.application,E.gtApplicationConclusion,None));d.add((F.application,E.gtApplicationConclusion,F.outcomeClaim));assert not conforms(d)
+ d=graph(FIXTURE);d.remove((F.application,E.gameConditionalApplicationConclusion,None));d.add((F.application,E.gameConditionalApplicationConclusion,F.outcomeClaim));assert not conforms(d)

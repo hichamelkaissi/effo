@@ -1,0 +1,22 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:accounting-phase3-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic reporting records; no claims about actual economic entities or events.
+p:framework a e:AccountingFramework .
+p:otherFramework a e:AccountingFramework .
+p:period a e:TemporalContext ; e:qualificationState e:Unknown .
+p:context a e:Context .
+p:source a e:SourceVersion ; e:sourceIdentifier "synthetic-accounting-phase3"^^xsd:string .
+p:subject a e:Entity .
+p:claimOld a e:InformationContent .
+p:claimNew a e:InformationContent .
+p:prior a e:AccountingRecognitionRecord ; e:recognitionSubject p:subject ; e:recognitionFramework p:framework ; e:recognitionContext p:context ; e:recognitionTime p:period ; e:recognitionConclusion p:claimOld .
+p:later a e:AccountingRecognitionRecord ; e:recognitionSubject p:subject ; e:recognitionFramework p:framework ; e:recognitionContext p:context ; e:recognitionTime p:period ; e:recognitionConclusion p:claimNew .
+p:transition a e:AccountingRecognitionTransition ; e:accTransFramework p:framework ; e:accTransSource p:source ; e:accTransPeriod p:period ; e:accTransBefore p:prior ; e:accTransAfter p:later ; e:accTransKind "reassessment"^^xsd:string .
+p:derecognition a e:AccountingRecognitionTransition ; e:accTransFramework p:framework ; e:accTransSource p:source ; e:accTransPeriod p:period ; e:accTransBefore p:prior ; e:accTransKind "derecognition"^^xsd:string .
+p:initial a e:AccountingRecognitionTransition ; e:accTransFramework p:framework ; e:accTransSource p:source ; e:accTransPeriod p:period ; e:accTransAfter p:later ; e:accTransKind "initial recognition"^^xsd:string .
+p:statement a e:AccountingFinancialStatement ; e:accStatementFramework p:framework ; e:accStatementSource p:source ; e:accStatementPeriod p:period ; e:accStatementLine p:parent, p:child .
+p:parent a e:AccountingStatementLine ; e:accLineCaption "Illustrative aggregate"^^xsd:string .
+p:child a e:AccountingStatementLine ; e:accLineCaption "Illustrative narrative component"^^xsd:string .
+p:relationship a e:AccountingStatementRelation ; e:accRelStatement p:statement ; e:accRelParentLine p:parent ; e:accRelChildLine p:child ; e:accRelSource p:source ; e:accRelKind "narrative grouping"^^xsd:string .

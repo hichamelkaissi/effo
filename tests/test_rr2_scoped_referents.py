@@ -43,8 +43,8 @@ def test_one_justified_record_class_no_domain_specific_taxonomy():
 
 def test_no_global_denotation_causes_real_world_fact():
     g = schema()
-    assert (E.rr2InterpretationCandidateReferent, RDFS.subPropertyOf, E.representationAbout) in g
-    assert (E.rr2InterpretationCandidateReferent, RDFS.subPropertyOf, E.representationDenotes) not in g
+    assert (E.scopedReferentInterpretationRecordCandidateReferent, RDFS.subPropertyOf, E.representationAbout) in g
+    assert (E.scopedReferentInterpretationRecordCandidateReferent, RDFS.subPropertyOf, E.representationDenotes) not in g
     assert not any(g.triples((None, OWL.sameAs, None)))
     assert not any(g.triples((None, OWL.propertyChainAxiom, None)))
     assert not any(g.triples((None, OWL.equivalentProperty, None)))
@@ -57,9 +57,9 @@ def test_all_new_terms_have_labels_and_accurate_ranges():
         for t in set(g.subjects(RDF.type, k)):
             assert g.value(t, RDFS.label)
             assert g.value(t, RDFS.comment)
-    assert (E.rr2InterpretationContext, RDFS.range, E.Context) in g
-    assert (E.rr2InterpretationSource, RDFS.range, E.SourceVersion) in g
-    assert (E.rr2InterpretationCandidateReferent, RDFS.range, E.Entity) in g
+    assert (E.scopedReferentInterpretationRecordContext, RDFS.range, E.Context) in g
+    assert (E.scopedReferentInterpretationRecordSource, RDFS.range, E.SourceVersion) in g
+    assert (E.scopedReferentInterpretationRecordCandidateReferent, RDFS.range, E.Entity) in g
 
 
 def test_candidate_is_about_but_does_not_denote():
@@ -93,7 +93,7 @@ def test_schema_no_subproperty_to_real_world_relation_fields():
     for p in (E.relationParticipantFrom, E.relationParticipantTo,
               E.relationScopeContext, E.representsActualAgent):
         assert not list(g.subjects(RDFS.subPropertyOf, p))
-    for p in (E.rr2InterpretationRepresentation, E.rr2InterpretationCandidateReferent):
+    for p in (E.scopedReferentInterpretationRecordRepresentation, E.scopedReferentInterpretationRecordCandidateReferent):
         assert (p, RDFS.subPropertyOf, E.representationAbout) in g
 
 
@@ -153,7 +153,7 @@ def test_missing_source_open_world_not_negation():
 
 def test_ambiguous_sources_fail_closed_for_preview():
     d = load()
-    d.graph(GR.finance).add((X.loanInterpretation, E.rr2InterpretationSource, X.sourceB))
+    d.graph(GR.finance).add((X.loanInterpretation, E.scopedReferentInterpretationRecordSource, X.sourceB))
     r = inspect(d)
     row = next(x for x in r['records'] if x['interpretation'] == str(X.loanInterpretation))
     assert row['status'] == 'incomplete'
@@ -164,7 +164,7 @@ def test_ambiguous_sources_fail_closed_for_preview():
 
 def test_premise_withdrawal_blocks_one_scoped_g5_candidate_only():
     d = load()
-    d.graph(GR.healthcare).remove((X.careLink, E.ief5LinkTo, X.medicalSupplier))
+    d.graph(GR.healthcare).remove((X.careLink, E.scopedNetworkLinkDescriptionTo, X.medicalSupplier))
     report = inspect(d)
     assert next(x for x in report['records'] if x['interpretation'] == str(X.careInterpretation))['status'] == 'incomplete'
     result = evaluate(proposed_g5_preview(d, report))
@@ -176,7 +176,7 @@ def test_revised_graph_snapshot_does_not_negate_original_claim():
     d = load()
     base = inspect(d)
     original = {x['candidate_id'] for x in base['records'] if x['status'] == 'candidate'}
-    d.graph(GR.finance).remove((X.loanInterpretation, E.rr2InterpretationSource, X.financeSourceV1))
+    d.graph(GR.finance).remove((X.loanInterpretation, E.scopedReferentInterpretationRecordSource, X.financeSourceV1))
     revised = inspect(d)
     revised_ids = {x['candidate_id'] for x in revised['records'] if x['status'] == 'candidate'}
     assert len(original) == 5
@@ -204,15 +204,15 @@ def test_structural_new_domain_without_special_ontology_terms():
     rec = URIRef('urn:effo:rr2:novel:interpretation')
     c = URIRef('urn:effo:rr2:novel:context')
     g.add((rep, RDF.type, E.ScopedNetworkLinkDescription))
-    g.add((rep, E.ief5LinkFrom, URIRef('urn:effo:rr2:novel:source')))
-    g.add((rep, E.ief5LinkTo, URIRef('urn:effo:rr2:novel:destination')))
-    g.add((rep, E.ief5LinkContext, c))
+    g.add((rep, E.scopedNetworkLinkDescriptionFrom, URIRef('urn:effo:rr2:novel:source')))
+    g.add((rep, E.scopedNetworkLinkDescriptionTo, URIRef('urn:effo:rr2:novel:destination')))
+    g.add((rep, E.scopedNetworkLinkDescriptionContext, c))
     g.add((rec, RDF.type, E.ScopedReferentInterpretationRecord))
-    for p,o in ((E.rr2InterpretationRepresentation, rep),
-                (E.rr2InterpretationCandidateReferent, URIRef('urn:effo:rr2:novel:ref')),
-                (E.rr2InterpretationContext, c),
-                (E.rr2InterpretationSource, URIRef('urn:effo:rr2:novel:source-version')),
-                (E.rr2InterpretationProposition, URIRef('urn:effo:rr2:novel:proposition'))):
+    for p,o in ((E.scopedReferentInterpretationRecordRepresentation, rep),
+                (E.scopedReferentInterpretationRecordCandidateReferent, URIRef('urn:effo:rr2:novel:ref')),
+                (E.scopedReferentInterpretationRecordContext, c),
+                (E.scopedReferentInterpretationRecordSource, URIRef('urn:effo:rr2:novel:source-version')),
+                (E.scopedReferentInterpretationRecordProposition, URIRef('urn:effo:rr2:novel:proposition'))):
         g.add((rec,p,o))
     report = inspect(d)
     assert report['candidate_count'] == 6
@@ -229,11 +229,11 @@ def test_soft_shacl_required_properties_are_all_warnings():
     assert all((item, SH.severity, SH.Warning) in s for item in nested)
     assert {s.value(item, SH.path) for item in nested} == {
         pred for _, pred in (
-            ('representation', E.rr2InterpretationRepresentation),
-            ('candidate', E.rr2InterpretationCandidateReferent),
-            ('context', E.rr2InterpretationContext),
-            ('source', E.rr2InterpretationSource),
-            ('proposition', E.rr2InterpretationProposition))}
+            ('representation', E.scopedReferentInterpretationRecordRepresentation),
+            ('candidate', E.scopedReferentInterpretationRecordCandidateReferent),
+            ('context', E.scopedReferentInterpretationRecordContext),
+            ('source', E.scopedReferentInterpretationRecordSource),
+            ('proposition', E.scopedReferentInterpretationRecordProposition))}
 
 
 def test_cli_contract_and_no_independent_truth_claims():

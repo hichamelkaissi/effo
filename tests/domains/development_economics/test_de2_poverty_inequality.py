@@ -9,9 +9,9 @@ SOURCE = ROOT / "ontology/domains/development-economics/development-economics-po
 DE1 = ROOT / "ontology/domains/development-economics/development-economics-foundations.ttl"
 ONT = URIRef("https://w3id.org/effo/ontology/domains/development-economics-poverty-inequality")
 CLASSES = {'DevelopmentPovertyAssessment', 'DevelopmentDeprivationProfile', 'DevelopmentInequalityAssessment', 'PovertyThresholdSpecification', 'DevelopmentIndicatorSpecification', 'DevelopmentDistributionComparison'}
-PROPERTIES = {'de2ProfileIndicator', 'de2ThresholdSource', 'de2ComparisonAssessment', 'de2ProfileSituation', 'de2ComparisonClaim', 'de2IndicatorSource', 'de2ComparisonSituation', 'de2InequalityIndicator', 'de2ProfileContext', 'de2PovertyProfile', 'de2InequalityProposition', 'de2ProfileThreshold', 'de2InequalityEvidence', 'de2PovertyContext', 'de2ThresholdContext', 'de2IndicatorConcept', 'de2IndicatorMeasurement', 'de2ComparisonContext', 'de2ThresholdIndicator', 'de2PovertyProposition', 'de2PovertyEvidence'}
+PROPERTIES = {'developmentDeprivationProfileIndicator', 'povertyThresholdSpecificationSource', 'developmentDistributionComparisonAssessment', 'developmentDeprivationProfileSituation', 'developmentDistributionComparisonClaim', 'developmentIndicatorSpecificationSource', 'developmentDistributionComparisonSituation', 'developmentInequalityAssessmentIndicator', 'developmentDeprivationProfileContext', 'developmentPovertyAssessmentProfile', 'developmentInequalityAssessmentProposition', 'developmentDeprivationProfileThreshold', 'developmentInequalityAssessmentEvidence', 'developmentPovertyAssessmentContext', 'povertyThresholdSpecificationContext', 'developmentIndicatorSpecificationConcept', 'developmentIndicatorSpecificationMeasurement', 'developmentDistributionComparisonContext', 'povertyThresholdSpecificationIndicator', 'developmentPovertyAssessmentProposition', 'developmentPovertyAssessmentEvidence'}
 SUPERCLASSES = {'DevelopmentIndicatorSpecification': 'InformationContent', 'PovertyThresholdSpecification': 'InformationContent', 'DevelopmentDeprivationProfile': 'InformationContent', 'DevelopmentPovertyAssessment': 'DevelopmentOutcomeAssessment', 'DevelopmentInequalityAssessment': 'DevelopmentOutcomeAssessment', 'DevelopmentDistributionComparison': 'InformationContent'}
-SIGNATURE = {'de2IndicatorConcept': ('DevelopmentIndicatorSpecification', 'Proposition'), 'de2IndicatorMeasurement': ('DevelopmentIndicatorSpecification', 'EconomicMeasurementRecord'), 'de2IndicatorSource': ('DevelopmentIndicatorSpecification', 'SourceVersion'), 'de2ThresholdIndicator': ('PovertyThresholdSpecification', 'DevelopmentIndicatorSpecification'), 'de2ThresholdContext': ('PovertyThresholdSpecification', 'Context'), 'de2ThresholdSource': ('PovertyThresholdSpecification', 'SourceVersion'), 'de2ProfileSituation': ('DevelopmentDeprivationProfile', 'DevelopmentSituationAccount'), 'de2ProfileIndicator': ('DevelopmentDeprivationProfile', 'DevelopmentIndicatorSpecification'), 'de2ProfileThreshold': ('DevelopmentDeprivationProfile', 'PovertyThresholdSpecification'), 'de2ProfileContext': ('DevelopmentDeprivationProfile', 'Context'), 'de2PovertyProfile': ('DevelopmentPovertyAssessment', 'DevelopmentDeprivationProfile'), 'de2PovertyProposition': ('DevelopmentPovertyAssessment', 'Proposition'), 'de2PovertyEvidence': ('DevelopmentPovertyAssessment', 'EvidenceItem'), 'de2PovertyContext': ('DevelopmentPovertyAssessment', 'Context'), 'de2InequalityIndicator': ('DevelopmentInequalityAssessment', 'DevelopmentIndicatorSpecification'), 'de2InequalityProposition': ('DevelopmentInequalityAssessment', 'Proposition'), 'de2InequalityEvidence': ('DevelopmentInequalityAssessment', 'EvidenceItem'), 'de2ComparisonSituation': ('DevelopmentDistributionComparison', 'DevelopmentSituationAccount'), 'de2ComparisonAssessment': ('DevelopmentDistributionComparison', 'DevelopmentOutcomeAssessment'), 'de2ComparisonContext': ('DevelopmentDistributionComparison', 'Context'), 'de2ComparisonClaim': ('DevelopmentDistributionComparison', 'Proposition')}
+SIGNATURE = {'developmentIndicatorSpecificationConcept': ('DevelopmentIndicatorSpecification', 'Proposition'), 'developmentIndicatorSpecificationMeasurement': ('DevelopmentIndicatorSpecification', 'EconomicMeasurementRecord'), 'developmentIndicatorSpecificationSource': ('DevelopmentIndicatorSpecification', 'SourceVersion'), 'povertyThresholdSpecificationIndicator': ('PovertyThresholdSpecification', 'DevelopmentIndicatorSpecification'), 'povertyThresholdSpecificationContext': ('PovertyThresholdSpecification', 'Context'), 'povertyThresholdSpecificationSource': ('PovertyThresholdSpecification', 'SourceVersion'), 'developmentDeprivationProfileSituation': ('DevelopmentDeprivationProfile', 'DevelopmentSituationAccount'), 'developmentDeprivationProfileIndicator': ('DevelopmentDeprivationProfile', 'DevelopmentIndicatorSpecification'), 'developmentDeprivationProfileThreshold': ('DevelopmentDeprivationProfile', 'PovertyThresholdSpecification'), 'developmentDeprivationProfileContext': ('DevelopmentDeprivationProfile', 'Context'), 'developmentPovertyAssessmentProfile': ('DevelopmentPovertyAssessment', 'DevelopmentDeprivationProfile'), 'developmentPovertyAssessmentProposition': ('DevelopmentPovertyAssessment', 'Proposition'), 'developmentPovertyAssessmentEvidence': ('DevelopmentPovertyAssessment', 'EvidenceItem'), 'developmentPovertyAssessmentContext': ('DevelopmentPovertyAssessment', 'Context'), 'developmentInequalityAssessmentIndicator': ('DevelopmentInequalityAssessment', 'DevelopmentIndicatorSpecification'), 'developmentInequalityAssessmentProposition': ('DevelopmentInequalityAssessment', 'Proposition'), 'developmentInequalityAssessmentEvidence': ('DevelopmentInequalityAssessment', 'EvidenceItem'), 'developmentDistributionComparisonSituation': ('DevelopmentDistributionComparison', 'DevelopmentSituationAccount'), 'developmentDistributionComparisonAssessment': ('DevelopmentDistributionComparison', 'DevelopmentOutcomeAssessment'), 'developmentDistributionComparisonContext': ('DevelopmentDistributionComparison', 'Context'), 'developmentDistributionComparisonClaim': ('DevelopmentDistributionComparison', 'Proposition')}
 
 @pytest.fixture(scope="module")
 def graph():
@@ -91,15 +91,15 @@ def test_unseen_metrics_and_competing_poverty_assessments(graph):
     kg = Graph()
     kg += graph
     kg.add((ex.profile, RDF.type, E.DevelopmentDeprivationProfile))
-    kg.add((ex.profile, E.de2ProfileSituation, ex.unknown_community))
+    kg.add((ex.profile, E.developmentDeprivationProfileSituation, ex.unknown_community))
     for indicator in (ex.digital_access_metric, ex.environmental_exposure_metric):
         kg.add((indicator, RDF.type, E.DevelopmentIndicatorSpecification))
-        kg.add((ex.profile, E.de2ProfileIndicator, indicator))
+        kg.add((ex.profile, E.developmentDeprivationProfileIndicator, indicator))
     for assessment in (ex.account_A, ex.account_B):
         kg.add((assessment, RDF.type, E.DevelopmentPovertyAssessment))
-        kg.add((assessment, E.de2PovertyProfile, ex.profile))
-    assert len(set(kg.objects(ex.profile, E.de2ProfileIndicator))) == 2
-    assert len(set(kg.subjects(E.de2PovertyProfile, ex.profile))) == 2
+        kg.add((assessment, E.developmentPovertyAssessmentProfile, ex.profile))
+    assert len(set(kg.objects(ex.profile, E.developmentDeprivationProfileIndicator))) == 2
+    assert len(set(kg.subjects(E.developmentPovertyAssessmentProfile, ex.profile))) == 2
     assert not list(kg.triples((ex.unknown_community, RDF.type, E.DevelopmentPovertyAssessment)))
     assert not list(kg.triples((ex.unknown_community, E.assessmentConclusion, None)))
 
@@ -109,8 +109,8 @@ def test_incompatible_thresholds_are_allowed_without_forced_equivalence(graph):
     kg += graph
     for threshold in (ex.national_rule, ex.international_rule):
         kg.add((threshold, RDF.type, E.PovertyThresholdSpecification))
-        kg.add((threshold, E.de2ThresholdIndicator, ex.per_capita_indicator))
-    assert len(set(kg.subjects(E.de2ThresholdIndicator, ex.per_capita_indicator))) == 2
+        kg.add((threshold, E.povertyThresholdSpecificationIndicator, ex.per_capita_indicator))
+    assert len(set(kg.subjects(E.povertyThresholdSpecificationIndicator, ex.per_capita_indicator))) == 2
     assert (ex.national_rule, OWL.sameAs, ex.international_rule) not in kg
     assert (ex.national_rule, OWL.differentFrom, ex.international_rule) not in kg
 

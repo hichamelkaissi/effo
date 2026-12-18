@@ -60,71 +60,71 @@ def test_no_unsupported_entailment_axioms(g):
 def test_competing_integral_interpretations(g):
  x=Namespace('https://example.org/fm4/integrals/')
  data=Graph()
- for convention in (x.ito,x.stratonovich,x.pathwise_novel):data.add((x.integration,E.fm4IntegralConvention,convention))
- assert len(set(data.objects(x.integration,E.fm4IntegralConvention)))==3
- assert not list(g.triples((E.fm4IntegralConvention,RDF.type,OWL.FunctionalProperty)))
+ for convention in (x.ito,x.stratonovich,x.pathwise_novel):data.add((x.integration,E.financialStochasticIntegralSpecificationConvention,convention))
+ assert len(set(data.objects(x.integration,E.financialStochasticIntegralSpecificationConvention)))==3
+ assert not list(g.triples((E.financialStochasticIntegralSpecificationConvention,RDF.type,OWL.FunctionalProperty)))
  assert (x.ito,OWL.sameAs,x.stratonovich) not in data
 
 def test_equation_needs_no_brownian_driver(g):
  x=Namespace('https://example.org/fm4/irregular/')
  data=Graph(); data.add((x.dynamic,RDF.type,E.FinancialDynamicModelAccount))
- data.add((x.dynamic,E.fm4DynamicEquation,x.volterra_fractional_nonlocal))
- data.add((x.dynamic,E.fm4DynamicAssumption,x.regularity_question))
- assert (x.dynamic,E.fm4DynamicEquation,x.volterra_fractional_nonlocal) in data
- assert not list(data.triples((x.dynamic,E.fm4DynamicProcess,None)))
+ data.add((x.dynamic,E.financialDynamicModelAccountEquation,x.volterra_fractional_nonlocal))
+ data.add((x.dynamic,E.financialDynamicModelAccountAssumption,x.regularity_question))
+ assert (x.dynamic,E.financialDynamicModelAccountEquation,x.volterra_fractional_nonlocal) in data
+ assert not list(data.triples((x.dynamic,E.financialDynamicModelAccountProcess,None)))
  assert not list(g.triples((E.FinancialDynamicModelAccount,OWL.someValuesFrom,None)))
 
 def test_solution_concept_distinct_from_existence_and_uniqueness(g):
  x=Namespace('https://example.org/fm4/solutions/')
  data=Graph();data.add((x.candidate,RDF.type,E.FinancialDynamicSolutionAccount))
- data.add((x.candidate,E.fm4SolutionConcept,x.weak_distributional))
- data.add((x.candidate,E.fm4SolutionEquation,x.ambiguous_dynamics))
+ data.add((x.candidate,E.financialDynamicSolutionAccountConcept,x.weak_distributional))
+ data.add((x.candidate,E.financialDynamicSolutionAccountEquation,x.ambiguous_dynamics))
  assert (x.candidate,RDF.type,E.RealisedOutcomeRecord) not in data
- assert not list(g.triples((E.fm4SolutionConcept,OWL.hasValue,None)))
+ assert not list(g.triples((E.financialDynamicSolutionAccountConcept,OWL.hasValue,None)))
 
 def test_jumps_do_not_force_poisson_or_markov(g):
  x=Namespace('https://example.org/fm4/jumps/')
  data=Graph();data.add((x.mechanism,RDF.type,E.FinancialJumpMechanismAccount))
- data.add((x.mechanism,E.fm4JumpDriver,x.self_exciting_non_stationary))
+ data.add((x.mechanism,E.financialJumpMechanismAccountDriver,x.self_exciting_non_stationary))
  assert (x.self_exciting_non_stationary,RDF.type,E.PoissonProcess) not in data
  assert (x.self_exciting_non_stationary,RDF.type,E.MarkovProcess) not in data
 
 def test_transformation_is_not_unconditional_identity(g):
  x=Namespace('https://example.org/fm4/transforms/')
- data=Graph();data.add((x.transform,E.fm4TransformSource,x.model_a))
- data.add((x.transform,E.fm4TransformTarget,x.model_b))
- data.add((x.transform,E.fm4TransformAssumption,x.unverified_smoothness))
+ data=Graph();data.add((x.transform,E.financialDynamicTransformationAccountTransformSource,x.model_a))
+ data.add((x.transform,E.financialDynamicTransformationAccountTransformTarget,x.model_b))
+ data.add((x.transform,E.financialDynamicTransformationAccountTransformAssumption,x.unverified_smoothness))
  assert (x.model_a,OWL.sameAs,x.model_b) not in data
 
 def test_approximation_not_exact_or_observed(g):
  x=Namespace('https://example.org/fm4/approx/')
  data=Graph();data.add((x.approx,RDF.type,E.FinancialDynamicApproximationAccount))
- data.add((x.approx,E.fm4ApproximationResult,x.discrete_approximate_path))
+ data.add((x.approx,E.financialDynamicApproximationAccountResult,x.discrete_approximate_path))
  assert (x.discrete_approximate_path,RDF.type,E.RealisedOutcomeRecord) not in data
  assert (x.approx,RDF.type,E.FinancialDynamicSolutionAccount) not in data
 
 def test_convergence_requires_separate_evidence(g):
  x=Namespace('https://example.org/fm4/convergence/')
  data=Graph();data.add((x.check,RDF.type,E.FinancialDynamicConvergenceAssessment))
- data.add((x.check,E.fm4ConvergenceChallenge,x.fails_rough_input_case))
- assert not list(data.triples((x.check,E.fm4ConvergenceEvidence,None)))
- assert (x.check,E.fm4ConvergenceChallenge,x.fails_rough_input_case) in data
+ data.add((x.check,E.financialDynamicConvergenceAssessmentChallenge,x.fails_rough_input_case))
+ assert not list(data.triples((x.check,E.financialDynamicConvergenceAssessmentEvidence,None)))
+ assert (x.check,E.financialDynamicConvergenceAssessmentChallenge,x.fails_rough_input_case) in data
 
 def test_dynamic_mechanism_generalises_without_factual_conclusion(g):
  x=Namespace('https://example.org/fm4/new-paper/')
  data=Graph();data.add((x.bridge,RDF.type,E.FinancialDynamicGeneralisationAssessment))
- data.add((x.bridge,E.fm4GeneralisationSource,x.weather_model))
- data.add((x.bridge,E.fm4GeneralisationTarget,x.financial_model))
- data.add((x.bridge,E.fm4GeneralisationCondition,x.transfer_hypothesis))
- assert (x.bridge,E.fm4GeneralisationTarget,x.financial_model) in data
+ data.add((x.bridge,E.financialDynamicGeneralisationAssessmentSource,x.weather_model))
+ data.add((x.bridge,E.financialDynamicGeneralisationAssessmentTarget,x.financial_model))
+ data.add((x.bridge,E.financialDynamicGeneralisationAssessmentCondition,x.transfer_hypothesis))
+ assert (x.bridge,E.financialDynamicGeneralisationAssessmentTarget,x.financial_model) in data
  assert (x.weather_model,OWL.sameAs,x.financial_model) not in data
  assert (x.financial_model,RDF.type,E.EmpiricalFact) not in data
 
 def test_regulatory_assessment_not_applicability_or_compliance(g):
  x=Namespace('https://example.org/fm4/regulation/')
  data=Graph();data.add((x.review,RDF.type,E.FinancialDynamicRegulatoryAssessment))
- data.add((x.review,E.fm4RegulatorySource,x.sr26_2_2026))
- data.add((x.review,E.fm4RegulatoryContext,x.supervisory_scope))
+ data.add((x.review,E.financialDynamicRegulatoryAssessmentSource,x.sr26_2_2026))
+ data.add((x.review,E.financialDynamicRegulatoryAssessmentContext,x.supervisory_scope))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in data
 
 def test_advisory_shacl_only():

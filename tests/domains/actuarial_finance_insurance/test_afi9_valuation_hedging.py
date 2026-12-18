@@ -73,42 +73,42 @@ def test_representation_not_realised_event(leaf,other):assert (E[leaf],OWL.disjo
 def test_unseen_payoff_and_rival_models_kg():
  data=Graph()
  for t in [(E.unknownHybrid,RDF.type,E.ActuarialFinancialPayoffAccount),
-           (E.unknownHybrid,E.afi9PayoffContingency,E.unfamiliarClimateMortalityTrigger),
+           (E.unknownHybrid,E.actuarialFinancialPayoffAccountContingency,E.unfamiliarClimateMortalityTrigger),
            (E.modelA,RDF.type,E.ActuarialValuationModelAccount),
-           (E.modelA,E.afi9ValuationModelPayoff,E.unknownHybrid),
-           (E.modelA,E.afi9ValuationModelScenario,E.scenarioA),
+           (E.modelA,E.actuarialValuationModelAccountPayoff,E.unknownHybrid),
+           (E.modelA,E.actuarialValuationModelAccountScenario,E.scenarioA),
            (E.modelB,RDF.type,E.ActuarialValuationModelAccount),
-           (E.modelB,E.afi9ValuationModelPayoff,E.unknownHybrid),
-           (E.modelB,E.afi9ValuationModelScenario,E.scenarioB),
+           (E.modelB,E.actuarialValuationModelAccountPayoff,E.unknownHybrid),
+           (E.modelB,E.actuarialValuationModelAccountScenario,E.scenarioB),
            (E.challenge,RDF.type,E.ActuarialFinanceModelChallenge),
-           (E.challenge,E.afi9FinanceChallengeTarget,E.modelA),
-           (E.challenge,E.afi9FinanceChallengeProposition,E.disputedResult)]:data.add(t)
- assert (E.modelA,E.afi9ValuationModelScenario,E.scenarioA) in data
- assert (E.modelB,E.afi9ValuationModelScenario,E.scenarioB) in data
+           (E.challenge,E.actuarialFinanceModelChallengeChallengeTarget,E.modelA),
+           (E.challenge,E.actuarialFinanceModelChallengeChallengeProposition,E.disputedResult)]:data.add(t)
+ assert (E.modelA,E.actuarialValuationModelAccountScenario,E.scenarioA) in data
+ assert (E.modelB,E.actuarialValuationModelAccountScenario,E.scenarioB) in data
  assert E.ActuarialModelAccount in ancestors(schema(),'ActuarialValuationModelAccount')
  assert (E.unfamiliarClimateMortalityTrigger,RDF.type,E.FinancialLossEvent) not in data
 
 def test_hedging_not_necessarily_replication_or_payment():
  data=Graph()
  for t in [(E.hedge,RDF.type,E.ActuarialHedgeStrategyAccount),
-           (E.hedge,E.afi9HedgeTarget,E.longDatedLiability),
+           (E.hedge,E.actuarialHedgeStrategyAccountTarget,E.longDatedLiability),
            (E.eval,RDF.type,E.ActuarialHedgeEffectivenessAssessment),
-           (E.eval,E.afi9EffectivenessStrategy,E.hedge),
-           (E.eval,E.afi9EffectivenessResidual,E.basisMismatch)]:data.add(t)
- assert (E.eval,E.afi9EffectivenessResidual,E.basisMismatch) in data
+           (E.eval,E.actuarialHedgeEffectivenessAssessmentStrategy,E.hedge),
+           (E.eval,E.actuarialHedgeEffectivenessAssessmentResidual,E.basisMismatch)]:data.add(t)
+ assert (E.eval,E.actuarialHedgeEffectivenessAssessmentResidual,E.basisMismatch) in data
  assert (E.hedge,RDF.type,E.PaymentActivity) not in data
  assert (E.hedge,RDF.type,E.ActuarialReplicationAssessment) not in data
 
 def test_regulatory_scopes_not_conflated():
  data=Graph()
  for t in [(E.ifrs17,RDF.type,E.ActuarialValuationRegulatoryAssessment),
-           (E.ifrs17,E.afi9RegulatoryValuationRule,E.IFRS17),
-           (E.ifrs17,E.afi9RegulatoryValuationContext,E.reporting2026),
+           (E.ifrs17,E.actuarialValuationRegulatoryAssessmentValuationRule,E.IFRS17),
+           (E.ifrs17,E.actuarialValuationRegulatoryAssessmentValuationContext,E.reporting2026),
            (E.solvency,RDF.type,E.ActuarialValuationRegulatoryAssessment),
-           (E.solvency,E.afi9RegulatoryValuationRule,E.SolvencyII),
-           (E.solvency,E.afi9RegulatoryValuationContext,E.prudential2026)]:data.add(t)
- assert (E.ifrs17,E.afi9RegulatoryValuationRule,E.IFRS17) in data
- assert (E.solvency,E.afi9RegulatoryValuationRule,E.SolvencyII) in data
+           (E.solvency,E.actuarialValuationRegulatoryAssessmentValuationRule,E.SolvencyII),
+           (E.solvency,E.actuarialValuationRegulatoryAssessmentValuationContext,E.prudential2026)]:data.add(t)
+ assert (E.ifrs17,E.actuarialValuationRegulatoryAssessmentValuationRule,E.IFRS17) in data
+ assert (E.solvency,E.actuarialValuationRegulatoryAssessmentValuationRule,E.SolvencyII) in data
  assert (E.ifrs17,RDF.type,E.ConfirmedRegulatoryCompliance) not in data
 
 def test_no_closed_world_or_fixed_equation():

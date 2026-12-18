@@ -22,18 +22,18 @@ f:forecastResult a e:ScientificResult ;
   e:resultSpecification f:forecastSpecification ;
   e:resultContent f:forecastPrediction .
 f:trainData a e:StatisticalDataset ;
-  e:statDatasetSource f:trainSource .
+  e:statisticalDatasetSource f:trainSource .
 f:heldoutData a e:StatisticalDataset ;
-  e:statDatasetSource f:laterSource .
+  e:statisticalDatasetSource f:laterSource .
 f:trainSource a e:SourceVersion .
 f:laterSource a e:SourceVersion .
 f:heldoutReview a e:StatisticalEvaluation ;
   e:assessmentTarget f:forecastSpecification ;
-  e:statEvaluationDataset f:heldoutData ;
-  e:statEvaluationCriterion f:forecastMetric ;
-  e:statEvaluationReference f:baselineSpecification ;
-  e:statEvaluationCondition f:stabilityAssumption ;
-  e:statEvaluationConclusionRecord f:reviewClaim .
+  e:statisticalEvaluationDataset f:heldoutData ;
+  e:statisticalEvaluationCriterion f:forecastMetric ;
+  e:statisticalEvaluationReference f:baselineSpecification ;
+  e:statisticalEvaluationCondition f:stabilityAssumption ;
+  e:statisticalEvaluationConclusionRecord f:reviewClaim .
 f:forecastMetric a e:InformationContent .
 f:baselineSpecification a e:ModelSpecification .
 f:reviewClaim a e:AssertionRecord ;
@@ -47,10 +47,10 @@ f:reviewSource a e:SourceVersion .
 # A second, competing evaluation: does not imply either is correct.
 f:alternateReview a e:StatisticalEvaluation ;
   e:assessmentTarget f:forecastSpecification ;
-  e:statEvaluationDataset f:heldoutData ;
+  e:statisticalEvaluationDataset f:heldoutData ;
   e:assessmentConclusion e:Challenges ;
-  e:statEvaluationCriterion f:alternateMetric ;
-  e:statEvaluationConclusionRecord f:alternateClaim .
+  e:statisticalEvaluationCriterion f:alternateMetric ;
+  e:statisticalEvaluationConclusionRecord f:alternateClaim .
 f:alternateMetric a e:InformationContent .
 f:alternateClaim a e:AssertionRecord ;
   e:assertsContent f:claimedLimitation ;
@@ -69,15 +69,15 @@ f:reusedDataRun a e:MachineLearningActivity ;
   e:learningInput f:originalData ;
   e:learningOutput f:reusedModel ;
   e:learningEvaluation f:reusedReview .
-f:originalData a e:StatisticalDataset ; e:statDatasetSource f:sharedSource .
+f:originalData a e:StatisticalDataset ; e:statisticalDatasetSource f:sharedSource .
 f:derivedData a e:StatisticalDataset ;
-  e:statDatasetDerivedFrom f:originalData ;
-  e:statDatasetSource f:sharedSource .
+  e:statisticalDatasetDerivedFrom f:originalData ;
+  e:statisticalDatasetSource f:sharedSource .
 f:sharedSource a e:SourceVersion .
 f:reusedModel a e:ModelSpecification .
 f:reusedReview a e:StatisticalEvaluation ;
-  e:statEvaluationDataset f:derivedData ;
-  e:statEvaluationCriterion f:forecastMetric .
+  e:statisticalEvaluationDataset f:derivedData ;
+  e:statisticalEvaluationCriterion f:forecastMetric .
 
 # New model without a recorded run is valid, and not proof of any execution.
 f:untrainedCandidate a e:ModelSpecification .

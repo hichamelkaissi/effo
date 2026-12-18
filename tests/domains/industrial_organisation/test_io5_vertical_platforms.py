@@ -10,7 +10,7 @@ DIR = ROOT / 'ontology/domains/industrial-organisation'
 CURRENT = DIR / 'industrial-organisation-vertical-platforms.ttl'
 PREVIOUS = ['industrial-organisation-foundations.ttl','industrial-organisation-market-structure.ttl','industrial-organisation-pricing-demand.ttl','industrial-organisation-dynamics.ttl']
 CLASSES = ['VerticalRelationshipSpecification', 'VerticalContractAccount', 'BargainingInteractionAccount', 'VerticalForeclosureAccount', 'SuccessiveMarkupsAccount', 'PlatformIntermediationSpecification', 'PlatformSideSpecification', 'CrossSideEffectAccount', 'NetworkCompatibilityAccount', 'VerticalPlatformScenarioComparison']
-PROPERTIES = ['ioVerticalModel', 'ioVerticalScope', 'ioVerticalUpstream', 'ioVerticalDownstream', 'ioVerticalClaim', 'ioContractRelationship', 'ioContractAgreement', 'ioContractClaim', 'ioContractEvidence', 'ioBargainGame', 'ioBargainClaim', 'ioBargainAgreement', 'ioForeclosureRelation', 'ioForeclosureConstraint', 'ioForeclosureClaim', 'ioForeclosureEvidence', 'ioMarkupRelation', 'ioMarkupModel', 'ioMarkupClaim', 'ioPlatformModel', 'ioPlatformScope', 'ioPlatformSide', 'ioPlatformClaim', 'ioSideParticipant', 'ioSideContext', 'ioCrossSidePlatform', 'ioCrossSideSource', 'ioCrossSideTarget', 'ioCrossSideClaim', 'ioCrossSideEvidence', 'ioCompatibilityPlatform', 'ioCompatibilityClaim', 'ioScenarioModel', 'ioScenarioCandidate', 'ioScenarioClaim', 'ioScenarioEvidence']
+PROPERTIES = ['verticalRelationshipSpecificationModel', 'verticalRelationshipSpecificationScope', 'verticalRelationshipSpecificationUpstream', 'verticalRelationshipSpecificationDownstream', 'verticalRelationshipSpecificationClaim', 'verticalContractAccountRelationship', 'verticalContractAccountAgreement', 'verticalContractAccountClaim', 'verticalContractAccountEvidence', 'bargainingInteractionAccountBargainGame', 'bargainingInteractionAccountBargainClaim', 'bargainingInteractionAccountBargainAgreement', 'verticalForeclosureAccountRelation', 'verticalForeclosureAccountConstraint', 'verticalForeclosureAccountClaim', 'verticalForeclosureAccountEvidence', 'successiveMarkupsAccountMarkupRelation', 'successiveMarkupsAccountMarkupModel', 'successiveMarkupsAccountMarkupClaim', 'platformIntermediationSpecificationModel', 'platformIntermediationSpecificationScope', 'platformIntermediationSpecificationSide', 'platformIntermediationSpecificationClaim', 'platformSideSpecificationParticipant', 'platformSideSpecificationContext', 'crossSideEffectAccountPlatform', 'crossSideEffectAccountSource', 'crossSideEffectAccountTarget', 'crossSideEffectAccountClaim', 'crossSideEffectAccountEvidence', 'networkCompatibilityAccountPlatform', 'networkCompatibilityAccountClaim', 'verticalPlatformScenarioComparisonModel', 'verticalPlatformScenarioComparisonCandidate', 'verticalPlatformScenarioComparisonClaim', 'verticalPlatformScenarioComparisonEvidence']
 
 @pytest.fixture(scope='module')
 def g():
@@ -74,35 +74,35 @@ def test_novel_multisided_platform_with_rival_accounts(g):
       (x.platformSide1,RDF.type,E.PlatformSideSpecification),
       (x.platformSide2,RDF.type,E.PlatformSideSpecification),
       (x.platformSide3,RDF.type,E.PlatformSideSpecification),
-      (x.machine,E.ioPlatformSide,x.platformSide1),
-      (x.machine,E.ioPlatformSide,x.platformSide2),
-      (x.machine,E.ioPlatformSide,x.platformSide3),
+      (x.machine,E.platformIntermediationSpecificationSide,x.platformSide1),
+      (x.machine,E.platformIntermediationSpecificationSide,x.platformSide2),
+      (x.machine,E.platformIntermediationSpecificationSide,x.platformSide3),
       (x.hypothesis1,RDF.type,E.CrossSideEffectAccount),
       (x.hypothesis2,RDF.type,E.NetworkCompatibilityAccount),
-      (x.hypothesis1,E.ioCrossSidePlatform,x.machine),
-      (x.hypothesis1,E.ioCrossSideSource,x.platformSide1),
-      (x.hypothesis1,E.ioCrossSideTarget,x.platformSide3),
-      (x.hypothesis1,E.ioCrossSideClaim,x.claim1),
-      (x.hypothesis2,E.ioCompatibilityClaim,x.claim2),
+      (x.hypothesis1,E.crossSideEffectAccountPlatform,x.machine),
+      (x.hypothesis1,E.crossSideEffectAccountSource,x.platformSide1),
+      (x.hypothesis1,E.crossSideEffectAccountTarget,x.platformSide3),
+      (x.hypothesis1,E.crossSideEffectAccountClaim,x.claim1),
+      (x.hypothesis2,E.networkCompatibilityAccountClaim,x.claim2),
       (x.compare,RDF.type,E.VerticalPlatformScenarioComparison),
-      (x.compare,E.ioScenarioCandidate,x.hypothesis1),
-      (x.compare,E.ioScenarioCandidate,x.hypothesis2),
-      (x.compare,E.ioScenarioClaim,x.counterfactual),
+      (x.compare,E.verticalPlatformScenarioComparisonCandidate,x.hypothesis1),
+      (x.compare,E.verticalPlatformScenarioComparisonCandidate,x.hypothesis2),
+      (x.compare,E.verticalPlatformScenarioComparisonClaim,x.counterfactual),
     ]:case.add(triple)
-    assert len(set(case.objects(x.machine,E.ioPlatformSide)))==3
-    assert len(set(case.objects(x.compare,E.ioScenarioCandidate)))==2
-    assert not list(case.triples((x.machine,E.ioForeclosureClaim,None)))
-    assert not list(case.triples((x.machine,E.ioContractAgreement,None)))
+    assert len(set(case.objects(x.machine,E.platformIntermediationSpecificationSide)))==3
+    assert len(set(case.objects(x.compare,E.verticalPlatformScenarioComparisonCandidate)))==2
+    assert not list(case.triples((x.machine,E.verticalForeclosureAccountClaim,None)))
+    assert not list(case.triples((x.machine,E.verticalContractAccountAgreement,None)))
     assert not list(case.triples((x.machine,E.assessmentConclusion,None)))
 
 def test_candidate_contract_does_not_create_actual_agreement(g):
     x=Namespace('urn:io5:contract/')
     case=Graph()
     case.add((x.proposal,RDF.type,E.VerticalContractAccount))
-    case.add((x.proposal,E.ioContractClaim,x.proposedTerms))
+    case.add((x.proposal,E.verticalContractAccountClaim,x.proposedTerms))
     case.add((x.rival,RDF.type,E.VerticalForeclosureAccount))
-    case.add((x.rival,E.ioForeclosureClaim,x.rivalClaim))
-    assert not list(case.triples((None,E.ioContractAgreement,None)))
+    case.add((x.rival,E.verticalForeclosureAccountClaim,x.rivalClaim))
+    assert not list(case.triples((None,E.verticalContractAccountAgreement,None)))
     assert not list(case.triples((None,E.assessedAgreement,None)))
     assert not list(case.triples((None,E.enforceabilityStatus,None)))
     assert not list(case.triples((None,E.assessmentConclusion,None)))

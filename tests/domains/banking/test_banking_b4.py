@@ -154,8 +154,8 @@ SELECT DISTINCT ?path ?hypothesis ?origin ?recipient WHERE {
         e:riskTransmissionModel ?model ;
         e:riskTransmissionSource ?source .
     ?hypothesis a e:FinancialNetworkStressTransmissionHypothesis ;
-        e:fnStressFrom ?origin ; e:fnStressTo ?recipient ;
-        e:fnStressModel ?model ; e:fnStressSource ?source .
+        e:financialNetworkStressTransmissionHypothesisFrom ?origin ; e:financialNetworkStressTransmissionHypothesisTo ?recipient ;
+        e:financialNetworkStressTransmissionHypothesisModel ?model ; e:financialNetworkStressTransmissionHypothesisSource ?source .
 }'''
 
 
@@ -269,7 +269,7 @@ def test_financial_network_hypothesis_is_opt_in_and_direction_sensitive(bank, un
     assert network_path(bank) == {(
         B4.transmission, B4.networkHypothesis, B1.mutual, B1.enterprise)}
     assert not network_path(unseen)
-    assert (B4.networkHypothesis, E.fnStressSource, B1.researchReport) in bank
+    assert (B4.networkHypothesis, E.financialNetworkStressTransmissionHypothesisSource, B1.researchReport) in bank
     assert (B4.vulnerability, E.vulnerabilityConclusion, B1.riskClaim) in bank
     assert (B1.liquidityExposure, E.exposurePosition, B1.depositLiability) in bank
     assert (B4.transmission, E.riskTransmissionExposure, B1.liquidityExposure) in bank
@@ -417,7 +417,7 @@ def test_opt_in_review_rejects_wrong_selected_links(bank, shapes, predicate, rep
 
 def test_opt_in_network_witness_detects_wrong_direction(bank, shapes):
     changed = clone(bank)
-    changed.set((B4.networkHypothesis, E.fnStressFrom, B1.enterprise))
+    changed.set((B4.networkHypothesis, E.financialNetworkStressTransmissionHypothesisFrom, B1.enterprise))
     assert not network_path(changed)
     assert review_violations(changed, shapes, B4.inspection) > 0
     assert (B4.alternative, E.riskTransmissionFrom, B1.enterprise) in changed
@@ -436,7 +436,7 @@ def test_actual_pyshacl_is_opt_in_with_mutation_controls(bank, unseen, shapes):
                                 inference='none', advanced=True)
     assert not valid, str(report)
     changed = clone(bank)
-    changed.set((B4.networkHypothesis, E.fnStressTo, B1.mutual))
+    changed.set((B4.networkHypothesis, E.financialNetworkStressTransmissionHypothesisTo, B1.mutual))
     valid, _, report = validate(data_graph=changed, shacl_graph=shapes,
                                 inference='none', advanced=True)
     assert not valid, str(report)

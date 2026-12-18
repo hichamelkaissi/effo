@@ -61,42 +61,42 @@ def test_no_unjustified_universal_subclass():
  assert (E.SequentialEquilibriumAssessment,RDFS.subClassOf,E.GameEquilibrium) not in g
 
 @pytest.mark.parametrize('node,predicate',[
- (F.candidate,E.erCandidateGame),(F.infoOn,E.erInformationParticipant),(F.sequentialOn,E.erSequentialInformation),
- (F.consistency,E.erConsistencyClaim),(F.perturb,E.erPerturbationClaim),(F.onPath,E.erOnPathInformation),
- (F.subgame,E.erSubgameClaim),(F.pbe,E.erPBEDefinition),(F.seqEq,E.erSEConsistency),
- (F.tremble,E.erTHPerturbation),(F.proper,E.erProperClaim),(F.offPath,E.erOffPathBelief),
- (F.rule,E.erRuleSource),(F.application,E.erApplicationAssessment)])
+ (F.candidate,E.refinementCandidateGame),(F.infoOn,E.informationSetAssessmentParticipant),(F.sequentialOn,E.sequentialRationalityAssessmentInformation),
+ (F.consistency,E.beliefConsistencyAssessmentClaim),(F.perturb,E.completelyMixedPerturbationClaim),(F.onPath,E.bayesianOnPathAssessmentInformation),
+ (F.subgame,E.subgamePerfectionAssessmentClaim),(F.pbe,E.perfectBayesianAssessmentPBEDefinition),(F.seqEq,E.sequentialEquilibriumAssessmentSEConsistency),
+ (F.tremble,E.tremblingHandPerfectionAssessmentTHPerturbation),(F.proper,E.properEquilibriumAssessmentClaim),(F.offPath,E.offPathInformationAssessmentBelief),
+ (F.rule,E.refinementConditionalRuleSource),(F.application,E.refinementConditionalApplicationAssessment)])
 def test_required(node,predicate):
  g=fixture();g.remove((node,predicate,None));assert not conforms(g)
 
 @pytest.mark.parametrize('node,predicate',[
- (F.infoOn,E.erInformationParticipant),(F.sequentialOn,E.erSequentialCandidate),
- (F.sequentialOn,E.erSequentialInformation),(F.consistency,E.erConsistencyCandidate),
- (F.onPath,E.erOnPathInformation),(F.pbe,E.erPBESequential),(F.seqEq,E.erSEConsistency),
- (F.tremble,E.erTHPerturbation),(F.offPath,E.erOffPathRationality)])
+ (F.infoOn,E.informationSetAssessmentParticipant),(F.sequentialOn,E.sequentialRationalityAssessmentCandidate),
+ (F.sequentialOn,E.sequentialRationalityAssessmentInformation),(F.consistency,E.beliefConsistencyAssessmentCandidate),
+ (F.onPath,E.bayesianOnPathAssessmentInformation),(F.pbe,E.perfectBayesianAssessmentPBESequential),(F.seqEq,E.sequentialEquilibriumAssessmentSEConsistency),
+ (F.tremble,E.tremblingHandPerfectionAssessmentTHPerturbation),(F.offPath,E.offPathInformationAssessmentRationality)])
 def test_wrong_model_or_identity(node,predicate):
  g=fixture();target=next(g.objects(node,predicate));g.remove((target,None,None));assert not conforms(g)
 
 def test_offpath_not_onpath():
- g=fixture();g.set((F.infoOff,E.erReachability,Literal('on-path',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((F.infoOff,E.informationSetAssessmentReachability,Literal('on-path',datatype=XSD.string)));assert not conforms(g)
 
 def test_bayes_requires_reached_information():
- g=fixture();g.set((F.infoOn,E.erReachability,Literal('off-path',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((F.infoOn,E.informationSetAssessmentReachability,Literal('off-path',datatype=XSD.string)));assert not conforms(g)
 
 def test_consistency_not_checked():
- g=fixture();g.set((F.consistency,E.erConsistencyStatus,Literal('unresolved',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((F.consistency,E.beliefConsistencyAssessmentStatus,Literal('unresolved',datatype=XSD.string)));assert not conforms(g)
 
 def test_sequential_rationality_not_checked():
- g=fixture();g.set((F.sequentialOff,E.erSequentialStatus,Literal('rejected',datatype=XSD.string)));assert not conforms(g)
+ g=fixture();g.set((F.sequentialOff,E.sequentialRationalityAssessmentStatus,Literal('rejected',datatype=XSD.string)));assert not conforms(g)
 
 def test_cross_candidate():
- g=fixture();g.set((F.consistency,E.erConsistencyCandidate,F.anotherCandidate));assert not conforms(g)
+ g=fixture();g.set((F.consistency,E.beliefConsistencyAssessmentCandidate,F.anotherCandidate));assert not conforms(g)
 
 def test_unadopted_premise():
  g=fixture();g.set((F.assessment,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(g)
 
 def test_extra_unassessed_premise():
- g=fixture();g.add((F.rule,E.erRulePremise,F.otherPremise));assert not conforms(g)
+ g=fixture();g.add((F.rule,E.refinementConditionalRulePremise,F.otherPremise));assert not conforms(g)
 
 @pytest.mark.skipif(not HAS_PYSHACL,reason='Full pySHACL unavailable locally')
 def test_pyshacl():assert conforms(fixture())

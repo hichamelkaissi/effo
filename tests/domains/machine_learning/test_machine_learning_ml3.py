@@ -228,7 +228,7 @@ def test_financial_plan_connects_task_dataset_and_evaluation(finance):
         SELECT ?task ?training ?test ?evaluation WHERE {
           ?plan e:validationTask ?task ; e:validationTrainingData ?training ;
                 e:validationAssessmentData ?test ; e:validationEvaluation ?evaluation .
-          ?evaluation e:statEvaluationDataset ?test .
+          ?evaluation e:statisticalEvaluationDataset ?test .
         }'''
     rows = set(map(tuple, finance.query(q, initBindings={'plan': F.cleanPlan})))
     assert rows == {(F.creditTask, F.training2019, F.test2020, F.publishedEvaluation)}
@@ -238,7 +238,7 @@ def test_two_competing_evaluations_retain_distinct_assumptions_and_sources(finan
     q = '''PREFIX e: <https://w3id.org/effo/>
       SELECT ?plan ?assumption ?assertion ?source WHERE {
         ?plan e:validationAssumption ?assumption ; e:validationEvaluation ?evaluation .
-        ?evaluation e:statEvaluationConclusionRecord ?assertion .
+        ?evaluation e:statisticalEvaluationConclusionRecord ?assertion .
         ?assertion e:hasProvenance/e:sourceVersion ?source .
       }'''
     rows = set(map(tuple, finance.query(q)))
@@ -269,7 +269,7 @@ def test_financial_review_flags_only_explicitly_evidenced_conditions(finance, pl
 
 
 def test_planned_training_and_assessment_are_not_automatically_disjoint(finance):
-    assert (F.derivedAssessment, E.statDatasetDerivedFrom, F.intermediateSet) in finance
+    assert (F.derivedAssessment, E.statisticalDatasetDerivedFrom, F.intermediateSet) in finance
     assert 'dependence' in warning_keys(finance, F.coupledPlan)
     assert (F.coupledPlan, E.assessmentConclusion, E.Challenges) not in finance
     assert (F.coupledPlan, RDF.type, E.LeakedValidationPlan) not in finance
@@ -277,7 +277,7 @@ def test_planned_training_and_assessment_are_not_automatically_disjoint(finance)
 
 def test_no_false_dependence_without_recorded_edges(finance):
     altered = clone(finance)
-    altered.remove((F.intermediateSet, E.statDatasetDerivedFrom, F.training2019))
+    altered.remove((F.intermediateSet, E.statisticalDatasetDerivedFrom, F.training2019))
     assert 'dependence' not in warning_keys(altered, F.coupledPlan)
     assert 'dependence' in warning_keys(finance, F.coupledPlan)
 
@@ -327,7 +327,7 @@ def test_label_horizon_different_from_release_or_publication(finance):
 
 def test_no_warning_when_evidence_missing_means_unknown_not_safe(finance):
     assert warning_keys(finance, F.unknownPlan) == set()
-    assert not list(finance.objects(F.unknownTrain, E.statDatasetSource))
+    assert not list(finance.objects(F.unknownTrain, E.statisticalDatasetSource))
     assert (F.unknownPlan, E.assessmentConclusion, E.Supports) not in finance
 
 
@@ -441,7 +441,7 @@ def test_reused_terms_exist_in_full_repo():
     for name, (domain, rng) in PROPERTIES.items():
         assert (domain, RDF.type, OWL.Class) in g
         assert (rng, RDF.type, OWL.Class) in g
-    for p in ('statDatasetDerivedFrom','statDatasetSource','statDatasetDatum',
+    for p in ('statisticalDatasetDerivedFrom','statisticalDatasetSource','statisticalDatasetDatum',
               'hasAvailability','availabilityTime','audience','referencePeriod',
               'startEndpoint','endEndpoint','endpointMode','endpointValue',
               'temporalDomain','temporalKind','assertsContent','supersedes'):

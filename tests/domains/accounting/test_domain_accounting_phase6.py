@@ -66,7 +66,7 @@ def test_optional_profiles_reject_bad_numbers_without_affecting_generic(change,s
 
 def test_general_profile_rejects_wrong_context():
     data=graph(FIX)
-    data.set((X.identity,E.accIdentityPeriod,X.anotherPeriod))
+    data.set((X.identity,E.accountingStatementIdentityAssessmentPeriod,X.anotherPeriod))
     assert any(failures(data,BASE,'AccountingStatementIdentityAssessmentShape',X.identity))
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pySHACL required')

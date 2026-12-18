@@ -72,37 +72,37 @@ def actual_conformance(g, combined=False):
 def altered(case):
     g = fixture()
     changes = {
-        'reverse-payer': (S.instructionBC, E.fnInstructionPayer, X.bankC),
-        'reverse-payee': (S.instructionBC, E.fnInstructionPayee, X.bankB),
-        'wrong-instruction-window': (S.instructionBC, E.fnInstructionWindow, X.otherWindow),
-        'wrong-instruction-currency': (S.instructionBC, E.fnInstructionUnit, Literal('USD-millions', datatype=XSD.string)),
-        'above-liability': (S.instructionBC, E.fnInstructionAmount, Literal('101', datatype=XSD.decimal)),
-        'late-instruction': (S.instructionBC, E.fnInstructionSubmittedAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
-        'status-before-submission': (S.queueBC, E.fnInstructionStatusAt, Literal('2026-10-31T08:00:00Z', datatype=XSD.dateTime)),
-        'status-unapproved': (S.queueBC, E.fnInstructionStatusCode, Literal('proven-executed')),
-        'wrong-event-entry': (S.reportedSettlementBC, E.fnEventRecordEntry, X.networkEntryAB),
-        'wrong-event-unit': (S.reportedSettlementBC, E.fnEventRecordUnit, Literal('USD-millions', datatype=XSD.string)),
-        'event-after-cutoff': (S.reportedSettlementBC, E.fnEventRecordAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
-        'event-before-instruction': (S.reportedSettlementBC, E.fnEventRecordAt, Literal('2026-11-01T08:05:00Z', datatype=XSD.dateTime)),
-        'event-above-instruction': (S.reportedSettlementBC, E.fnEventRecordAmount, Literal('101', datatype=XSD.decimal)),
-        'event-unapproved-status': (S.reportedSettlementBC, E.fnEventRecordStatus, Literal('verified-actual-payment')),
-        'priority-nonpositive': (S.priorityBC, E.fnPriorityRank, Literal('0', datatype=XSD.integer)),
-        'netting-claimed-enforceable': (S.nettingSet, E.fnNetSetLegalStatus, Literal('legally-proven')),
-        'netting-wrong-unit': (S.nettingSet, E.fnNetSetUnit, Literal('USD-millions', datatype=XSD.string)),
-        'liquidity-too-late': (S.liquidityB, E.fnLiquidityAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
-        'liquidity-status-certified': (S.liquidityB, E.fnLiquidityStatus, Literal('verified-observed')),
-        'discharge-above-debt': (S.dischargeUnassessed, E.fnDischargeAmount, Literal('101', datatype=XSD.decimal)),
-        'discharge-wrong-entry': (S.dischargeUnassessed, E.fnDischargeEntry, X.networkEntryAB),
-        'discharge-claims-truth': (S.dischargeUnassessed, E.fnDischargeStatus, Literal('legally-established')),
+        'reverse-payer': (S.instructionBC, E.financialNetworkPaymentInstructionPayer, X.bankC),
+        'reverse-payee': (S.instructionBC, E.financialNetworkPaymentInstructionPayee, X.bankB),
+        'wrong-instruction-window': (S.instructionBC, E.financialNetworkPaymentInstructionWindow, X.otherWindow),
+        'wrong-instruction-currency': (S.instructionBC, E.financialNetworkPaymentInstructionUnit, Literal('USD-millions', datatype=XSD.string)),
+        'above-liability': (S.instructionBC, E.financialNetworkPaymentInstructionAmount, Literal('101', datatype=XSD.decimal)),
+        'late-instruction': (S.instructionBC, E.financialNetworkPaymentInstructionSubmittedAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
+        'status-before-submission': (S.queueBC, E.financialNetworkInstructionStatusRecordAt, Literal('2026-10-31T08:00:00Z', datatype=XSD.dateTime)),
+        'status-unapproved': (S.queueBC, E.financialNetworkInstructionStatusRecordCode, Literal('proven-executed')),
+        'wrong-event-entry': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordEntry, X.networkEntryAB),
+        'wrong-event-unit': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordUnit, Literal('USD-millions', datatype=XSD.string)),
+        'event-after-cutoff': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
+        'event-before-instruction': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAt, Literal('2026-11-01T08:05:00Z', datatype=XSD.dateTime)),
+        'event-above-instruction': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAmount, Literal('101', datatype=XSD.decimal)),
+        'event-unapproved-status': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordStatus, Literal('verified-actual-payment')),
+        'priority-nonpositive': (S.priorityBC, E.financialNetworkPriorityRuleRank, Literal('0', datatype=XSD.integer)),
+        'netting-claimed-enforceable': (S.nettingSet, E.financialNetworkNettingSetNetSetLegalStatus, Literal('legally-proven')),
+        'netting-wrong-unit': (S.nettingSet, E.financialNetworkNettingSetNetSetUnit, Literal('USD-millions', datatype=XSD.string)),
+        'liquidity-too-late': (S.liquidityB, E.financialNetworkLiquidityStateAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
+        'liquidity-status-certified': (S.liquidityB, E.financialNetworkLiquidityStateStatus, Literal('verified-observed')),
+        'discharge-above-debt': (S.dischargeUnassessed, E.financialNetworkDischargeAssessmentAmount, Literal('101', datatype=XSD.decimal)),
+        'discharge-wrong-entry': (S.dischargeUnassessed, E.financialNetworkDischargeAssessmentEntry, X.networkEntryAB),
+        'discharge-claims-truth': (S.dischargeUnassessed, E.financialNetworkDischargeAssessmentStatus, Literal('legally-established')),
     }
     if case in changes:
         subject, prop, value = changes[case]
         g.set((subject, prop, value))
         if case == 'event-before-instruction':
-            g.set((S.instructionBC, E.fnInstructionSubmittedAt,
+            g.set((S.instructionBC, E.financialNetworkPaymentInstructionSubmittedAt,
                    Literal('2026-11-01T08:45:00Z', datatype=XSD.dateTime)))
     elif case == 'event-linked-to-untyped-payment':
-        g.add((S.reportedSettlementBC, E.fnEventRecordPayment, S.unknownPayment))
+        g.add((S.reportedSettlementBC, E.financialNetworkSettlementEventRecordPayment, S.unknownPayment))
     elif case == 'instruction-is-payment':
         g.add((S.instructionBC, RDF.type, E.PaymentActivity))
     elif case == 'event-is-payment':
@@ -110,13 +110,13 @@ def altered(case):
     elif case == 'event-owl-identity':
         g.add((S.reportedSettlementBC, OWL.sameAs, S.fictionalActualPayment))
     elif case == 'netting-has-one-member':
-        g.remove((S.nettingSet, E.fnNetSetMember, X.networkEntryAB))
+        g.remove((S.nettingSet, E.financialNetworkNettingSetNetSetMember, X.networkEntryAB))
     elif case == 'no-instruction-source':
-        g.remove((S.instructionBC, E.fnInstructionSource, None))
+        g.remove((S.instructionBC, E.financialNetworkPaymentInstructionSource, None))
     elif case == 'no-priority-regime':
-        g.remove((S.priorityBC, E.fnPriorityRegime, None))
+        g.remove((S.priorityBC, E.financialNetworkPriorityRuleRegime, None))
     elif case == 'netting-out-of-window':
-        g.set((S.nettingSet, E.fnNetSetWindow, X.otherWindow))
+        g.set((S.nettingSet, E.financialNetworkNettingSetNetSetWindow, X.otherWindow))
     else:
         raise ValueError('Unknown Phase 3 settlement mutation: ' + case)
     return g
@@ -153,7 +153,7 @@ def test_ontology_has_reified_classes_without_payment_promotion():
         assert (E[term], RDFS.subClassOf, E.InformationContent) in g
     for term in ('FinancialNetworkPaymentInstruction', 'FinancialNetworkSettlementEventRecord'):
         assert (E[term], OWL.disjointWith, E.PaymentActivity) in g
-    assert (E.fnEventRecordPayment, RDFS.range, E.PaymentActivity) not in g
+    assert (E.financialNetworkSettlementEventRecordPayment, RDFS.range, E.PaymentActivity) not in g
     for forbidden in (OWL.sameAs, OWL.equivalentClass, OWL.propertyChainAxiom):
         assert not list(g.triples((None, forbidden, None)))
 
@@ -175,8 +175,8 @@ def test_positive_synthetic_fixture_is_non_generative():
     assert not list(g.subjects(RDF.type, E.PaymentActivity))
     assert not list(g.subjects(RDF.type, E.FinancialLossEvent))
     assert not list(g.triples((None, OWL.sameAs, None)))
-    assert g.value(S.reportedSettlementBC, E.fnEventRecordAmount) == Literal('20', datatype=XSD.decimal)
-    assert g.value(S.dischargeUnassessed, E.fnDischargeStatus) == Literal('unassessed')
+    assert g.value(S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAmount) == Literal('20', datatype=XSD.decimal)
+    assert g.value(S.dischargeUnassessed, E.financialNetworkDischargeAssessmentStatus) == Literal('unassessed')
 
 
 @pytest.mark.parametrize('case', SPARQL_CASES)
@@ -188,13 +188,13 @@ def test_adversarial_control_rejects_mutation(case):
 def test_signed_liquidity_is_not_a_shacl_error():
     # Net unrestricted liquidity can be signed under the user's settlement model.
     g = fixture()
-    g.set((S.liquidityB, E.fnLiquidityUnrestricted, Literal('-5', datatype=XSD.decimal)))
+    g.set((S.liquidityB, E.financialNetworkLiquidityStateUnrestricted, Literal('-5', datatype=XSD.decimal)))
     assert matches(g) == []
 
 
 def test_reporting_executed_status_does_not_create_payment():
     g = fixture()
-    g.set((S.queueBC, E.fnInstructionStatusCode, Literal('executed-reported')))
+    g.set((S.queueBC, E.financialNetworkInstructionStatusRecordCode, Literal('executed-reported')))
     assert matches(g) == []
     assert not list(g.subjects(RDF.type, E.PaymentActivity))
 

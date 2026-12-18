@@ -35,8 +35,8 @@ def test_exact_42_document_release_lock():assert check()==(42,16)
 
 def test_open_ended_accounting_without_new_framework_classes():
  g=graph()
- assert (A.allocation,E.accAllocationCashPeriod,A.cashPeriod) in g
- assert (A.assessment,E.accAssessmentUncertainty,Literal('Measurement uncertainty remains unresolved.',datatype=XSD.string)) in g
+ assert (A.allocation,E.accountingPeriodAllocationCashPeriod,A.cashPeriod) in g
+ assert (A.assessment,E.accountingMeasurementAssessmentUncertainty,Literal('Measurement uncertainty remains unresolved.',datatype=XSD.string)) in g
  assert (A.recognition,E.recognitionFramework,A.framework) in g
  assert (A.measurement,E.measurementBasis,A.basis) in g
  assert (A.subject,RDF.type,E.Entity) in g
@@ -62,25 +62,25 @@ def test_combined_real_pyshacl_positive():
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL required')
 @pytest.mark.parametrize('node,path',[
- ('allocation','accAllocationFramework'),('allocation','accAllocationSource'),
- ('allocation','accAllocationRecognisedPeriod'),('assessment','accAssessmentFramework'),
- ('assessment','accAssessmentSource'),('assessment','accAssessmentPeriod'),
- ('assessment','accAssessmentMeasurement')])
+ ('allocation','accountingPeriodAllocationFramework'),('allocation','accountingPeriodAllocationSource'),
+ ('allocation','accountingPeriodAllocationRecognisedPeriod'),('assessment','accountingMeasurementAssessmentFramework'),
+ ('assessment','accountingMeasurementAssessmentSource'),('assessment','accountingMeasurementAssessmentPeriod'),
+ ('assessment','accountingMeasurementAssessmentMeasurement')])
 def test_missing_required_fields(node,path):
  g=graph();g.remove((A[node],E[path],None))
  ok,report=real_conforms(g);assert not ok,(node,path,report)
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL required')
 @pytest.mark.parametrize('node,predicate',[
- ('allocation','accAllocationFramework'),('assessment','accAssessmentFramework')])
+ ('allocation','accountingPeriodAllocationFramework'),('assessment','accountingMeasurementAssessmentFramework')])
 def test_cross_framework_link_rejected(node,predicate):
  g=graph();g.set((A[node],E[predicate],A.secondFramework))
  ok,report=real_conforms(g);assert not ok,(node,report)
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL required')
 def test_no_cash_period_and_no_recognition_link_are_permitted():
- g=graph();g.remove((A.allocation,E.accAllocationCashPeriod,None));g.remove((A.allocation,E.accAllocationRecognition,None))
- g.remove((A.assessment,E.accAssessmentRecognition,None))
+ g=graph();g.remove((A.allocation,E.accountingPeriodAllocationCashPeriod,None));g.remove((A.allocation,E.accountingPeriodAllocationRecognition,None))
+ g.remove((A.assessment,E.accountingMeasurementAssessmentRecognition,None))
  ok,report=real_conforms(g);assert ok,report
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL required')
@@ -88,8 +88,8 @@ def test_new_framework_and_measurement_basis_are_permitted():
  g=graph();g.add((A.futureBasis,RDF.type,E.MeasurementBasis))
  g.set((A.measurement,E.measurementBasis,A.futureBasis))
  g.add((A.futureFramework,RDF.type,E.AccountingFramework))
- g.set((A.allocation,E.accAllocationFramework,A.futureFramework))
- g.set((A.assessment,E.accAssessmentFramework,A.futureFramework))
+ g.set((A.allocation,E.accountingPeriodAllocationFramework,A.futureFramework))
+ g.set((A.assessment,E.accountingMeasurementAssessmentFramework,A.futureFramework))
  g.set((A.recognition,E.recognitionFramework,A.futureFramework))
  ok,report=real_conforms(g);assert ok,report
 
@@ -114,8 +114,8 @@ def test_sparql_framework_guards_execute_on_typed_positive_and_negative_cases():
  from rdflib import SH
  sg=shapes()
  for shape_name, node_name, predicate in [
-   ('AccountingPeriodAllocationShape','allocation','accAllocationFramework'),
-   ('AccountingMeasurementAssessmentShape','assessment','accAssessmentFramework'),
+   ('AccountingPeriodAllocationShape','allocation','accountingPeriodAllocationFramework'),
+   ('AccountingMeasurementAssessmentShape','assessment','accountingMeasurementAssessmentFramework'),
  ]:
   queries=[str(sg.value(b,SH.select)) for b in sg.objects(E[shape_name],SH.sparql)]
   assert len(queries)==1

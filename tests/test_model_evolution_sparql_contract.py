@@ -33,15 +33,15 @@ def query_for(shape):
 @pytest.mark.parametrize(
     "shape,node,operation,old_property,new_property",
     [
-        ("EvolutionAssumptionChangeShape", D.changedAssumption, "relax", E.emrAssumptionBefore, E.emrAssumptionAfter),
-        ("EvolutionEquationChangeShape", D.changedEquation, "replace", E.emrEquationBefore, E.emrEquationAfter),
+        ("EvolutionAssumptionChangeShape", D.changedAssumption, "relax", E.economicAssumptionChangeBefore, E.economicAssumptionChangeAfter),
+        ("EvolutionEquationChangeShape", D.changedEquation, "replace", E.economicEquationChangeBefore, E.economicEquationChangeAfter),
     ],
 )
 def test_evolution_sparql_detects_missing_before_and_after(shape, node, operation, old_property, new_property):
     query = query_for(shape)
     source = fixture()
     source.add((node, RDF.type, E.EconomicAssumptionChange if shape == "EvolutionAssumptionChangeShape" else E.EconomicEquationChange))
-    op_property = E.emrChangeOperation if shape == "EvolutionAssumptionChangeShape" else E.emrEquationOperation
+    op_property = E.economicAssumptionChangeOperation if shape == "EvolutionAssumptionChangeShape" else E.economicEquationChangeOperation
     source.set((node, op_property, Literal(operation, datatype=XSD.string)))
     source.set((node, old_property, D.oldComponent))
     source.set((node, new_property, D.newComponent))
@@ -66,13 +66,13 @@ def test_assumption_operation_requirements_are_not_overgeneralised(operation, re
     g = Graph()
     node = D.caseAssumption
     g.add((node, RDF.type, E.EconomicAssumptionChange))
-    g.add((node, E.emrChangeOperation, Literal(operation, datatype=XSD.string)))
+    g.add((node, E.economicAssumptionChangeOperation, Literal(operation, datatype=XSD.string)))
     if require_before:
-        g.add((node, E.emrAssumptionBefore, D.oldComponent))
+        g.add((node, E.economicAssumptionChangeBefore, D.oldComponent))
     if require_after:
-        g.add((node, E.emrAssumptionAfter, D.newComponent))
+        g.add((node, E.economicAssumptionChangeAfter, D.newComponent))
     assert not list(g.query(query, initBindings={"this": node})), operation
-    for required, predicate in ((require_before, E.emrAssumptionBefore), (require_after, E.emrAssumptionAfter)):
+    for required, predicate in ((require_before, E.economicAssumptionChangeBefore), (require_after, E.economicAssumptionChangeAfter)):
         if required:
             h = Graph()
             h += g
@@ -91,7 +91,7 @@ def test_agent_adoption_of_a_model_change_impact(case, expected):
 
     policy = Namespace('urn:effo:model-revision-adoption:')
     graph = fixture()
-    graph.set((D.impact, E.emrImpactStatus, Literal('supported', datatype=XSD.string)))
+    graph.set((D.impact, E.economicModelChangeImpactStatus, Literal('supported', datatype=XSD.string)))
     if case != 'unadopted_author_assessment':
         graph.add((D.impact, RDF.type, policy.AdoptedRevisionImpact))
         graph.add((D.impact, policy.revision, D.revision))

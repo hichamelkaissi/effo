@@ -17,9 +17,9 @@ f:forecaster a e:MachineLearningActivity ; e:learningTask f:creditTask ;
   e:learningInput f:training2019 ; e:learningOutput f:fittedSpec ;
   e:learningEvaluation f:publishedEvaluation .
 f:fittedSpec a e:ModelSpecification .
-f:publishedEvaluation a e:StatisticalEvaluation ; e:statEvaluationDataset f:test2020 ;
-  e:statEvaluationCondition f:distributionStable ;
-  e:statEvaluationConclusionRecord f:positiveAssessment .
+f:publishedEvaluation a e:StatisticalEvaluation ; e:statisticalEvaluationDataset f:test2020 ;
+  e:statisticalEvaluationCondition f:distributionStable ;
+  e:statisticalEvaluationConclusionRecord f:positiveAssessment .
 f:positiveAssessment a e:AssertionRecord ; e:assertsContent f:reportedImprovement ;
   e:hasProvenance f:paperProvenance .
 f:reportedImprovement a e:Proposition .
@@ -36,9 +36,9 @@ f:cleanPlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
   e:validationMethod f:walkForward ; e:validationCutoff f:decisionCutoff ;
   e:validationAudience f:analyst ; e:validationAssumption f:asOfAssumption ;
   e:validationEvaluation f:publishedEvaluation .
-f:training2019 a e:StatisticalDataset ; e:statDatasetSource f:historySource ;
-  e:statDatasetDatum f:historicalLabel .
-f:test2020 a e:StatisticalDataset ; e:statDatasetSource f:evaluationSource .
+f:training2019 a e:StatisticalDataset ; e:statisticalDatasetSource f:historySource ;
+  e:statisticalDatasetDatum f:historicalLabel .
+f:test2020 a e:StatisticalDataset ; e:statisticalDatasetSource f:evaluationSource .
 f:historicalLabel a e:StatisticalDatum ; e:referencePeriod f:historicalHorizon .
 f:historicalHorizon a e:TemporalContext ; e:temporalDomain e:OffsetInstant ;
   e:temporalKind e:Interval ; e:endEndpoint f:historicalHorizonEnd .
@@ -63,16 +63,16 @@ f:cutoffPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
 f:coupledPlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
   e:validationTrainingData f:training2019 ; e:validationAssessmentData f:derivedAssessment ;
   e:validationMethod f:blockedResampling ; e:validationAssumption f:retrospectiveCondition .
-f:derivedAssessment a e:StatisticalDataset ; e:statDatasetDerivedFrom f:intermediateSet .
-f:intermediateSet a e:StatisticalDataset ; e:statDatasetDerivedFrom f:training2019 .
+f:derivedAssessment a e:StatisticalDataset ; e:statisticalDatasetDerivedFrom f:intermediateSet .
+f:intermediateSet a e:StatisticalDataset ; e:statisticalDatasetDerivedFrom f:training2019 .
 
 # Recorded late availability and a training label spanning the evaluation cutoff.
 f:futurePlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
   e:validationTrainingData f:futureTrain ; e:validationAssessmentData f:test2020 ;
   e:validationCutoff f:decisionCutoff ; e:validationAudience f:analyst ;
   e:validationMethod f:walkForward .
-f:futureTrain a e:StatisticalDataset ; e:statDatasetSource f:lateSource ;
-  e:statDatasetDatum f:lateOutcomeLabel .
+f:futureTrain a e:StatisticalDataset ; e:statisticalDatasetSource f:lateSource ;
+  e:statisticalDatasetDatum f:lateOutcomeLabel .
 f:lateSource a e:SourceVersion ; e:hasAvailability f:lateAvailability .
 f:lateAvailability a e:AvailabilityRecord ; e:audience f:analyst ;
   e:availabilityTime f:afterCutoff .
@@ -110,5 +110,5 @@ f:civilPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ;
 f:alternativePlan a e:LearningValidationPlan ; e:validationTask f:creditTask ;
   e:validationTrainingData f:training2019 ; e:validationAssessmentData f:test2020 ;
   e:validationEvaluation f:alternativeEvaluation ; e:validationAssumption f:retrospectiveCondition .
-f:alternativeEvaluation a e:StatisticalEvaluation ; e:statEvaluationDataset f:test2020 ;
-  e:statEvaluationConclusionRecord f:negativeAssessment .
+f:alternativeEvaluation a e:StatisticalEvaluation ; e:statisticalEvaluationDataset f:test2020 ;
+  e:statisticalEvaluationConclusionRecord f:negativeAssessment .

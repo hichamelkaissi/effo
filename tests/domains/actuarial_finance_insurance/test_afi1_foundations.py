@@ -70,10 +70,10 @@ def test_afi1_assessment_is_not_a_world_level_insurance_contract():
 
 def test_afi1_open_world_multiple_models_no_forced_endorsement():
     g = load()
-    assert (E.afiModelAssumptions, RDFS.domain, E.ActuarialModelAccount) in g
-    assert (E.afiAssumptionProposition, RDFS.range, E.Proposition) in g
-    assert (E.afiRiskTransferClaim, RDFS.range, E.Proposition) in g
-    assert not list(g.triples((E.afiRiskTransferClaim, RDF.type, OWL.FunctionalProperty)))
+    assert (E.actuarialModelAccountAssumptions, RDFS.domain, E.ActuarialModelAccount) in g
+    assert (E.actuarialAssumptionSetProposition, RDFS.range, E.Proposition) in g
+    assert (E.insuranceRiskTransferAssessmentClaim, RDFS.range, E.Proposition) in g
+    assert not list(g.triples((E.insuranceRiskTransferAssessmentClaim, RDF.type, OWL.FunctionalProperty)))
 
 
 def test_afi1_rdf_roundtrip_and_no_replacement_of_core():

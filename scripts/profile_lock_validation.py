@@ -84,7 +84,7 @@ def check_extension_profile(
 
     if historical_terms & new_terms:
         raise ValueError("New ontology terms reuse an existing canonical IRI")
-    registry = json.loads((root / registry_path).read_text(encoding="utf-8"))
+    registry = json.loads(historical_bytes(root, registry_path).decode("utf-8"))
     if {term["iri"] for term in registry["terms"]} != {str(term) for term in new_terms}:
         raise ValueError(f"{print_name} registry differs from OWL minting inventory")
     if len(registry["terms"]) != registry["term_count"]:

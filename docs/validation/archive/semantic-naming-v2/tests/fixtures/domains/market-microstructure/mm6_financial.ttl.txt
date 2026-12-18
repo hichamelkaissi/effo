@@ -1,0 +1,84 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:mm6:financial:> .
+# Fictional municipal-bond market, invented solely for ontology acceptance testing.
+f:market a e:Market .
+f:unrelatedMarket a e:Market .
+f:bond a e:BondInstrument .
+f:venueLit a e:Entity .
+f:venueDealer a e:Entity .
+f:contextLit a e:Context .
+f:contextDealer a e:Context .
+f:contextCrossVenue a e:Context .
+f:modelRouter a e:ModelSpecification .
+f:modelInventory a e:ModelSpecification .
+f:sourceLit a e:SourceVersion .
+f:sourceDealer a e:SourceVersion .
+f:sourceRevision a e:SourceVersion .
+f:assessmentLit a e:EvidenceAssessment .
+f:assessmentDealer a e:EvidenceAssessment .
+f:claimLit a e:Proposition .
+f:claimDealer a e:Proposition .
+f:claimBestRoute a e:Proposition .
+f:plan a e:ActivityPlan .
+f:altPlan a e:ActivityPlan .
+f:strategy a e:GameStrategySpecification ; e:gtStrategyModel f:modelRouter .
+f:alternativeStrategy a e:GameStrategySpecification ; e:gtStrategyModel f:modelInventory .
+f:mechanismLit a e:MarketMechanismSpecification ;
+ e:mechanismMarket f:market ; e:mechanismVenue f:venueLit ;
+ e:mechanismModel f:modelRouter ; e:mechanismSource f:sourceLit ;
+ e:marketMechanismContext f:contextLit ; e:mechanismRule f:claimLit .
+f:mechanismDealer a e:MarketMechanismSpecification ;
+ e:mechanismMarket f:market ; e:mechanismVenue f:venueDealer ;
+ e:mechanismModel f:modelInventory ; e:mechanismSource f:sourceDealer ;
+ e:marketMechanismContext f:contextDealer ; e:mechanismRule f:claimDealer .
+f:tradingLit a e:MarketTradingSpecification ;
+ e:tradingMarket f:market ; e:tradingSubject f:bond ;
+ e:tradingPlan f:plan ; e:tradingContext f:contextLit ; e:tradingSource f:sourceLit .
+f:tradingDealer a e:MarketTradingSpecification ;
+ e:tradingMarket f:market ; e:tradingSubject f:bond ;
+ e:tradingPlan f:altPlan ; e:tradingContext f:contextDealer ; e:tradingSource f:sourceDealer .
+f:litQuote a e:TradingInterestRecord ; e:interestTradingAccount f:tradingLit ;
+ e:interestMechanism f:mechanismLit ; e:interestModel f:modelRouter ;
+ e:interestContext f:contextLit ; e:interestSource f:sourceLit .
+f:dealerQuote a e:TradingInterestRecord ; e:interestTradingAccount f:tradingDealer ;
+ e:interestMechanism f:mechanismDealer ; e:interestModel f:modelInventory ;
+ e:interestContext f:contextDealer ; e:interestSource f:sourceDealer .
+f:revisedLitQuote a e:TradingInterestRecord ; e:interestTradingAccount f:tradingLit ;
+ e:interestMechanism f:mechanismLit ; e:interestSource f:sourceRevision ;
+ e:interestRevises f:litQuote .
+f:viewLit a e:MarketInterestView ; e:viewMechanism f:mechanismLit ;
+ e:viewInterest f:litQuote ; e:viewContext f:contextLit ; e:viewSource f:sourceLit .
+f:viewDealer a e:MarketInterestView ; e:viewMechanism f:mechanismDealer ;
+ e:viewInterest f:dealerQuote ; e:viewContext f:contextDealer ; e:viewSource f:sourceDealer .
+f:executionLit a e:ExecutionEvaluationRecord ; e:executionInterest f:litQuote ;
+ e:executionTradingAccount f:tradingLit ; e:executionModel f:modelRouter ;
+ e:executionContext f:contextLit ; e:executionSource f:sourceLit ;
+ e:executionAssessment f:assessmentLit .
+f:executionDealer a e:ExecutionEvaluationRecord ; e:executionInterest f:dealerQuote ;
+ e:executionTradingAccount f:tradingDealer ; e:executionModel f:modelInventory ;
+ e:executionContext f:contextDealer ; e:executionSource f:sourceDealer ;
+ e:executionAssessment f:assessmentDealer .
+f:liquidityLit a e:MarketLiquidityEvaluation ; e:liquidityMarket f:market ;
+ e:liquidityTarget f:bond ; e:liquidityModel f:modelRouter ;
+ e:liquidityContext f:contextLit ; e:liquiditySource f:sourceLit .
+f:liquidityDealer a e:MarketLiquidityEvaluation ; e:liquidityMarket f:market ;
+ e:liquidityTarget f:bond ; e:liquidityModel f:modelInventory ;
+ e:liquidityContext f:contextDealer ; e:liquiditySource f:sourceDealer .
+f:pricingTheory a e:PricingMechanismRecord ; e:pricingMarket f:market ;
+ e:pricingSubject f:bond ; e:pricingTradingAccount f:tradingLit ;
+ e:mechanismSpecification f:modelRouter ; e:mechanismContext f:contextLit ;
+ e:pricingAssessment f:assessmentLit ; e:pricingSource f:sourceLit .
+f:otherMarketMechanism a e:MarketMechanismSpecification ;
+ e:mechanismMarket f:unrelatedMarket ; e:mechanismVenue f:venueDealer .
+# A context-specific rule, not a general optimal-routing theorem.
+f:premiseAccessible a e:Proposition .
+f:premiseComparable a e:Proposition .
+f:conclusionEligible a e:Proposition .
+f:routingRule a e:ScopedInferenceRule ; e:ruleSpecification f:modelRouter ;
+ e:ruleContext f:contextCrossVenue ;
+ e:rulePremise f:premiseAccessible, f:premiseComparable ;
+ e:ruleConclusion f:conclusionEligible .
+f:application a e:ModelApplication ; e:usesSpecification f:modelRouter ;
+ e:applicationContext f:contextCrossVenue ;
+ e:applicationPremise f:premiseAccessible, f:premiseComparable ;
+ e:applicationRule f:routingRule .

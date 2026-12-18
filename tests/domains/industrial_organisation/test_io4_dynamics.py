@@ -21,17 +21,17 @@ CLASSES = {'IndustryEvolutionSpecification', 'MarketEntryExitAssessment',
            'InnovationCompetitionAccount', 'TechnologyAdoptionAccount',
            'CapacityAdjustmentAccount', 'DynamicCompetitionScenario',
            'IndustrialDynamicsMechanismAccount'}
-PROPS = {'ioEvolutionModel','ioEvolutionScope','ioEvolutionTime','ioEvolutionClaim',
-         'ioEvolutionMechanism','ioTransitionScope','ioTransitionActor',
-         'ioTransitionTime','ioTransitionClaim','ioTransitionEvidence',
-         'ioBarrierScope','ioBarrierConstraint','ioBarrierClaim',
-         'ioInvestmentAgent','ioInvestmentModel','ioInvestmentClaim',
-         'ioInvestmentGame','ioInnovationModel','ioInnovationClaim',
-         'ioInnovationEvidence','ioTechnologyClaim','ioTechnologyModel',
-         'ioCapacityClaim','ioCapacityAgent','ioDynamicScenarioModel',
-         'ioDynamicScenarioEvolution','ioDynamicScenarioTransition',
-         'ioDynamicScenarioClaim','ioMechanismClaim','ioMechanismEvidence',
-         'ioMechanismRival','ioMechanismContext'}
+PROPS = {'industryEvolutionSpecificationModel','industryEvolutionSpecificationScope','industryEvolutionSpecificationTime','industryEvolutionSpecificationClaim',
+         'industryEvolutionSpecificationMechanism','marketEntryExitAssessmentTransitionScope','marketEntryExitAssessmentTransitionActor',
+         'marketEntryExitAssessmentTransitionTime','marketEntryExitAssessmentTransitionClaim','marketEntryExitAssessmentTransitionEvidence',
+         'entryBarrierAccountScope','entryBarrierAccountConstraint','entryBarrierAccountClaim',
+         'strategicInvestmentSpecificationAgent','strategicInvestmentSpecificationModel','strategicInvestmentSpecificationClaim',
+         'strategicInvestmentSpecificationGame','innovationCompetitionAccountModel','innovationCompetitionAccountClaim',
+         'innovationCompetitionAccountEvidence','technologyAdoptionAccountClaim','technologyAdoptionAccountModel',
+         'capacityAdjustmentAccountClaim','capacityAdjustmentAccountAgent','dynamicCompetitionScenarioScenarioModel',
+         'dynamicCompetitionScenarioScenarioEvolution','dynamicCompetitionScenarioScenarioTransition',
+         'dynamicCompetitionScenarioScenarioClaim','industrialDynamicsMechanismAccountClaim','industrialDynamicsMechanismAccountEvidence',
+         'industrialDynamicsMechanismAccountRival','industrialDynamicsMechanismAccountContext'}
 
 def load(filename):
     return Graph().parse(DOMAIN / filename, format='turtle')
@@ -72,23 +72,23 @@ def make_novel_case():
       (x.scopeA, RDF.type, E.MarketScopeAssessment),
       (x.scopeB, RDF.type, E.MarketScopeAssessment),
       (x.newIndustry, RDF.type, E.IndustryEvolutionSpecification),
-      (x.newIndustry, E.ioEvolutionScope, x.scopeA),
-      (x.newIndustry, E.ioEvolutionScope, x.scopeB),
-      (x.newIndustry, E.ioEvolutionMechanism, x.learningDrivenEntry),
-      (x.newIndustry, E.ioEvolutionMechanism, x.capacityDrivenExit),
+      (x.newIndustry, E.industryEvolutionSpecificationScope, x.scopeA),
+      (x.newIndustry, E.industryEvolutionSpecificationScope, x.scopeB),
+      (x.newIndustry, E.industryEvolutionSpecificationMechanism, x.learningDrivenEntry),
+      (x.newIndustry, E.industryEvolutionSpecificationMechanism, x.capacityDrivenExit),
       (x.learningDrivenEntry, RDF.type, E.IndustrialDynamicsMechanismAccount),
       (x.capacityDrivenExit, RDF.type, E.IndustrialDynamicsMechanismAccount),
-      (x.learningDrivenEntry, E.ioMechanismRival, x.capacityDrivenExit),
-      (x.learningDrivenEntry, E.ioMechanismClaim, x.p1),
-      (x.capacityDrivenExit, E.ioMechanismClaim, x.p2),
+      (x.learningDrivenEntry, E.industrialDynamicsMechanismAccountRival, x.capacityDrivenExit),
+      (x.learningDrivenEntry, E.industrialDynamicsMechanismAccountClaim, x.p1),
+      (x.capacityDrivenExit, E.industrialDynamicsMechanismAccountClaim, x.p2),
       (x.entryPath, RDF.type, E.MarketEntryExitAssessment),
-      (x.entryPath, E.ioTransitionScope, x.scopeA),
-      (x.entryPath, E.ioTransitionClaim, x.entryClaim),
-      (x.entryPath, E.ioTransitionEvidence, x.sourceVersionEvidence),
+      (x.entryPath, E.marketEntryExitAssessmentTransitionScope, x.scopeA),
+      (x.entryPath, E.marketEntryExitAssessmentTransitionClaim, x.entryClaim),
+      (x.entryPath, E.marketEntryExitAssessmentTransitionEvidence, x.sourceVersionEvidence),
       (x.fallbackPath, RDF.type, E.DynamicCompetitionScenario),
-      (x.fallbackPath, E.ioDynamicScenarioEvolution, x.newIndustry),
-      (x.fallbackPath, E.ioDynamicScenarioTransition, x.entryPath),
-      (x.fallbackPath, E.ioDynamicScenarioClaim, x.counterfactual),
+      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioEvolution, x.newIndustry),
+      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioTransition, x.entryPath),
+      (x.fallbackPath, E.dynamicCompetitionScenarioScenarioClaim, x.counterfactual),
       (x.p1, RDF.type, E.Proposition),
       (x.p2, RDF.type, E.Proposition),
       (x.entryClaim, RDF.type, E.Proposition),
@@ -124,7 +124,7 @@ def test_inventory_exact(graph):
 def test_imports_previous_stage(graph):
     o=URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics')
     assert (o,OWL.imports,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand')) in graph
-    assert (o,OWL.versionIRI,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics/0.1.0-alpha.1')) in graph
+    assert (o,OWL.versionIRI,URIRef('https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics/0.1.0-alpha.2')) in graph
 
 
 def test_existing_terms_not_redeclared(graph,combined):
@@ -143,12 +143,12 @@ def test_new_accounts_are_candidate_conduct_not_legal_findings(combined):
 
 def test_novel_case_multiple_scopes_rival_mechanisms(combined):
     x,g=make_novel_case()
-    scopes=set(g.objects(x.newIndustry,E.ioEvolutionScope))
-    rivals=set(g.objects(x.newIndustry,E.ioEvolutionMechanism))
+    scopes=set(g.objects(x.newIndustry,E.industryEvolutionSpecificationScope))
+    rivals=set(g.objects(x.newIndustry,E.industryEvolutionSpecificationMechanism))
     assert scopes == {x.scopeA,x.scopeB}
     assert rivals == {x.learningDrivenEntry,x.capacityDrivenExit}
-    assert (x.learningDrivenEntry,E.ioMechanismRival,x.capacityDrivenExit) in g
-    assert (x.fallbackPath,E.ioDynamicScenarioClaim,x.counterfactual) in g
+    assert (x.learningDrivenEntry,E.industrialDynamicsMechanismAccountRival,x.capacityDrivenExit) in g
+    assert (x.fallbackPath,E.dynamicCompetitionScenarioScenarioClaim,x.counterfactual) in g
 
 
 def test_novel_case_does_not_assert_real_world_outcomes(combined):
@@ -158,7 +158,7 @@ def test_novel_case_does_not_assert_real_world_outcomes(combined):
     assert not any(t in forbidden for t in g.objects(x.newIndustry,RDF.type))
     assert not any(t in forbidden for t in g.objects(x.entryPath,RDF.type))
     assert (x.entryClaim,RDF.type,E.Proposition) in g
-    assert (x.entryPath,E.ioTransitionClaim,x.entryClaim) in g
+    assert (x.entryPath,E.marketEntryExitAssessmentTransitionClaim,x.entryClaim) in g
     # No asserted proposition-to-real-world universal implication in either graph.
     assert not list(combined.triples((None,OWL.equivalentClass,E.RealisedOutcomeRecord)))
 
@@ -166,9 +166,9 @@ def test_novel_case_does_not_assert_real_world_outcomes(combined):
 def test_nonconvergent_industry_paths_can_coexist():
     x,g=make_novel_case()
     g.add((x.alternativePath,RDF.type,E.DynamicCompetitionScenario))
-    g.add((x.alternativePath,E.ioDynamicScenarioClaim,x.differentCounterfactual))
+    g.add((x.alternativePath,E.dynamicCompetitionScenarioScenarioClaim,x.differentCounterfactual))
     assert len(list(g.subjects(RDF.type,E.DynamicCompetitionScenario)))==2
-    assert len(set(g.objects(x.newIndustry,E.ioEvolutionMechanism)))==2
+    assert len(set(g.objects(x.newIndustry,E.industryEvolutionSpecificationMechanism)))==2
 
 
 def test_innovation_account_not_per_se_procompetitive(combined):
@@ -178,12 +178,12 @@ def test_innovation_account_not_per_se_procompetitive(combined):
 
 def test_temporal_scoping_can_differ_by_path():
     x,g=make_novel_case()
-    g.add((x.entryPath,E.ioTransitionTime,x.early))
+    g.add((x.entryPath,E.marketEntryExitAssessmentTransitionTime,x.early))
     g.add((x.otherEntry,RDF.type,E.MarketEntryExitAssessment))
-    g.add((x.otherEntry,E.ioTransitionTime,x.late))
-    assert (x.entryPath,E.ioTransitionTime,x.early) in g
-    assert (x.otherEntry,E.ioTransitionTime,x.late) in g
-    assert (x.entryPath,E.ioTransitionTime,x.late) not in g
+    g.add((x.otherEntry,E.marketEntryExitAssessmentTransitionTime,x.late))
+    assert (x.entryPath,E.marketEntryExitAssessmentTransitionTime,x.early) in g
+    assert (x.otherEntry,E.marketEntryExitAssessmentTransitionTime,x.late) in g
+    assert (x.entryPath,E.marketEntryExitAssessmentTransitionTime,x.late) not in g
 
 
 def test_no_automatic_causal_or_illegality_shortcuts(graph):
@@ -214,9 +214,9 @@ def test_unseen_sector_does_not_require_vocabulary_change(combined):
     for sector in ('orbital-debris-clearing','synthetic-protein-exchange','autonomous-compute-credit'):
         case=URIRef('urn:effo:io4:unseen/'+sector)
         g.add((case,RDF.type,E.IndustryEvolutionSpecification))
-        g.add((case,E.ioEvolutionMechanism,x.learningDrivenEntry))
-        assert (case,E.ioEvolutionMechanism,x.learningDrivenEntry) in g
-    assert len(set(g.subjects(E.ioEvolutionMechanism,x.learningDrivenEntry)))==4
+        g.add((case,E.industryEvolutionSpecificationMechanism,x.learningDrivenEntry))
+        assert (case,E.industryEvolutionSpecificationMechanism,x.learningDrivenEntry) in g
+    assert len(set(g.subjects(E.industryEvolutionSpecificationMechanism,x.learningDrivenEntry)))==4
 
 
 def test_sources_are_non_operative_links(graph):

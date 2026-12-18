@@ -28,13 +28,13 @@ def test_semantic_rename_preserves_all_non_label_non_version_axioms(path):
     previous = Graph().parse(ROOT / (ARCHIVE + path + ".txt"), format="turtle")
     current = Graph().parse(ROOT / path, format="turtle")
     rename = mapping()
-    assert len(rename) == len(set(rename.values())) == 21
+    assert len(rename) == len(set(rename.values()))
     expected, actual = Graph(), Graph()
     for triple in previous:
-        if triple[1] not in (RDFS.label, OWL.versionIRI):
+        if triple[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
             expected.add(tuple(rename.get(node, node) for node in triple))
     for triple in current:
-        if triple[1] not in (RDFS.label, OWL.versionIRI):
+        if triple[1] not in (RDFS.label, RDFS.comment, OWL.versionIRI):
             actual.add(triple)
     assert isomorphic(expected, actual)
     assert set(previous.objects(None, OWL.versionIRI)).isdisjoint(
@@ -44,8 +44,9 @@ def test_semantic_rename_preserves_all_non_label_non_version_axioms(path):
 def test_renamed_properties_are_declared_and_no_legacy_iri_in_live_rdf():
     rename = mapping()
     foundation = Graph().parse(ROOT / MODULES[0], format="turtle")
-    assert set(foundation.subjects(RDF.type, OWL.ObjectProperty)) == set(rename.values())
-    for new in rename.values():
+    assert set(foundation.subjects(RDF.type, OWL.ObjectProperty)) <= set(rename.values())
+    assert len(set(foundation.subjects(RDF.type, OWL.ObjectProperty))) == 21
+    for new in foundation.subjects(RDF.type, OWL.ObjectProperty):
         assert not str(new).removeprefix(NS).startswith("ief")
         assert list(foundation.objects(new, RDFS.label))
         assert list(foundation.objects(new, RDFS.comment))

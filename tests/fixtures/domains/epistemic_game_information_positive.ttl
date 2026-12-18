@@ -15,27 +15,27 @@ t:likelihoodClaim a e:Proposition .
 t:disclosureClaim a e:Proposition .
 t:secondPremise a e:Proposition .
 
-t:space a e:EpistemicStateSpace ; e:egtStateSpaceModel f:model .
-t:accessibility a e:EpistemicAccessibilityRelation ; e:egtAccessibilityModel f:model ; e:egtAccessibilityHolder f:modelParticipant .
-t:knowledge a e:AgentKnowledgeAttribution ; e:egtEpistemicModel f:model ; e:egtEpistemicHolder f:modelParticipant ; e:egtEpistemicContent t:knowledgeClaim ; e:egtEpistemicAccessibility t:accessibility .
-t:belief a e:AgentBeliefOperatorAttribution ; e:egtBeliefModel f:model ; e:egtBeliefHolder f:modelParticipant ; e:egtBeliefContent t:beliefClaim .
-t:nested a e:NestedEpistemicAttribution ; e:egtNestedModel f:model ; e:egtNestedHolder f:modelParticipant ; e:egtNestedAbout t:belief ; e:egtNestingDepth "2"^^xsd:positiveInteger .
-t:everyone a e:EveryoneKnowsAttribution ; e:egtGroupModel f:model ; e:egtGroupContent t:knowledgeClaim ; e:egtGroupParticipant f:modelParticipant .
-t:common a e:CommonKnowledgeAttribution ; e:egtCommonModel f:model ; e:egtCommonContent t:knowledgeClaim ; e:egtCommonParticipant f:modelParticipant .
-t:prior a e:CommonPriorHypothesis ; e:egtPriorModel f:model ; e:egtPriorClaim t:priorClaim ; e:egtPriorParticipant f:modelParticipant .
-t:epistemicVerification a e:EpistemicVerificationAssessment ; e:egtVerificationModel f:model ; e:egtVerificationClaim t:knowledgeClaim ; e:egtVerificationContext f:context ; e:egtVerificationStatus "unresolved"^^xsd:string .
-t:epistemicRule a e:EpistemicConditionalRule ; e:egtRulePremise t:conditionalPremise ; e:egtRuleConclusion t:conditionalConclusion ; e:egtRuleSource f:source .
+t:space a e:EpistemicStateSpace ; e:epistemicStateSpaceModel f:model .
+t:accessibility a e:EpistemicAccessibilityRelation ; e:epistemicAccessibilityRelationModel f:model ; e:epistemicAccessibilityRelationHolder f:modelParticipant .
+t:knowledge a e:AgentKnowledgeAttribution ; e:agentKnowledgeAttributionEpistemicModel f:model ; e:agentKnowledgeAttributionEpistemicHolder f:modelParticipant ; e:agentKnowledgeAttributionEpistemicContent t:knowledgeClaim ; e:agentKnowledgeAttributionEpistemicAccessibility t:accessibility .
+t:belief a e:AgentBeliefOperatorAttribution ; e:agentBeliefOperatorAttributionModel f:model ; e:agentBeliefOperatorAttributionHolder f:modelParticipant ; e:agentBeliefOperatorAttributionContent t:beliefClaim .
+t:nested a e:NestedEpistemicAttribution ; e:nestedEpistemicAttributionModel f:model ; e:nestedEpistemicAttributionHolder f:modelParticipant ; e:nestedEpistemicAttributionAbout t:belief ; e:nestedEpistemicAttributionNestingDepth "2"^^xsd:positiveInteger .
+t:everyone a e:EveryoneKnowsAttribution ; e:everyoneKnowsAttributionGroupModel f:model ; e:everyoneKnowsAttributionGroupContent t:knowledgeClaim ; e:everyoneKnowsAttributionGroupParticipant f:modelParticipant .
+t:common a e:CommonKnowledgeAttribution ; e:commonKnowledgeAttributionModel f:model ; e:commonKnowledgeAttributionContent t:knowledgeClaim ; e:commonKnowledgeAttributionParticipant f:modelParticipant .
+t:prior a e:CommonPriorHypothesis ; e:commonPriorHypothesisModel f:model ; e:commonPriorHypothesisClaim t:priorClaim ; e:commonPriorHypothesisParticipant f:modelParticipant .
+t:epistemicVerification a e:EpistemicVerificationAssessment ; e:epistemicVerificationAssessmentModel f:model ; e:epistemicVerificationAssessmentClaim t:knowledgeClaim ; e:epistemicVerificationAssessmentContext f:context ; e:epistemicVerificationAssessmentStatus "unresolved"^^xsd:string .
+t:epistemicRule a e:EpistemicConditionalRule ; e:epistemicConditionalRulePremise t:conditionalPremise ; e:epistemicConditionalRuleConclusion t:conditionalConclusion ; e:epistemicConditionalRuleSource f:source .
 t:epistemicAssessment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition t:conditionalPremise ; e:assumptionDisposition "adopted"^^xsd:string .
-t:epistemicApplication a e:EpistemicConditionalApplication ; e:egtApplicationModel f:model ; e:egtApplicationRule t:epistemicRule ; e:egtApplicationAssessment t:epistemicAssessment ; e:egtApplicationContext f:context ; e:egtApplicationStatus "assumptions-satisfied"^^xsd:string .
+t:epistemicApplication a e:EpistemicConditionalApplication ; e:epistemicConditionalApplicationModel f:model ; e:epistemicConditionalApplicationRule t:epistemicRule ; e:epistemicConditionalApplicationAssessment t:epistemicAssessment ; e:epistemicConditionalApplicationContext f:context ; e:epistemicConditionalApplicationStatus "assumptions-satisfied"^^xsd:string .
 
-t:partition a e:GameInformationPartition ; e:gisPartitionModel f:model ; e:gisPartitionAgent f:modelParticipant ; e:gisPartitionSpace t:space .
-t:privateSignal a e:GamePrivateSignal, e:GameSignalSpecification ; e:gisSignalModel f:model ; e:gisSignalClaim t:informationClaim ; e:gisSignalAudience f:modelParticipant .
-t:publicSignal a e:GamePublicSignal, e:GameSignalSpecification ; e:gisSignalModel f:model ; e:gisSignalClaim t:informationClaim ; e:gisSignalAudience f:modelParticipant .
-t:distribution a e:GameSignalDistribution ; e:gisDistributionModel f:model ; e:gisDistributionSignal t:privateSignal ; e:gisDistributionClaim t:likelihoodClaim .
-t:observation a e:GameInformationObservation ; e:gisObservationModel f:model ; e:gisObservationParticipant f:modelParticipant ; e:gisObservationSignal t:privateSignal .
-t:posterior a e:GamePosteriorBelief ; e:gisPosteriorModel f:model ; e:gisPosteriorHolder f:modelParticipant ; e:gisPosteriorClaim t:posteriorClaim .
-t:informationRule a e:GameInformationConditionalRule ; e:gisRulePremise t:conditionalPremise ; e:gisRuleConclusion t:posteriorClaim ; e:gisRuleSource f:source .
-t:update a e:GameBayesianUpdate ; e:gisUpdateModel f:model ; e:gisUpdatePrior f:belief ; e:gisUpdateObservation t:observation ; e:gisUpdatePosterior t:posterior ; e:gisUpdateRule t:informationRule ; e:gisUpdateStatus "proposed"^^xsd:string .
-t:disclosure a e:GameDisclosurePolicy ; e:gisDisclosureModel f:model ; e:gisDisclosureSignal t:publicSignal ; e:gisDisclosureClaim t:disclosureClaim .
+t:partition a e:GameInformationPartition ; e:gameInformationPartitionModel f:model ; e:gameInformationPartitionAgent f:modelParticipant ; e:gameInformationPartitionSpace t:space .
+t:privateSignal a e:GamePrivateSignal, e:GameSignalSpecification ; e:gameSignalSpecificationModel f:model ; e:gameSignalSpecificationClaim t:informationClaim ; e:gameSignalSpecificationAudience f:modelParticipant .
+t:publicSignal a e:GamePublicSignal, e:GameSignalSpecification ; e:gameSignalSpecificationModel f:model ; e:gameSignalSpecificationClaim t:informationClaim ; e:gameSignalSpecificationAudience f:modelParticipant .
+t:distribution a e:GameSignalDistribution ; e:gameSignalDistributionModel f:model ; e:gameSignalDistributionSignal t:privateSignal ; e:gameSignalDistributionClaim t:likelihoodClaim .
+t:observation a e:GameInformationObservation ; e:gameInformationObservationModel f:model ; e:gameInformationObservationParticipant f:modelParticipant ; e:gameInformationObservationSignal t:privateSignal .
+t:posterior a e:GamePosteriorBelief ; e:gamePosteriorBeliefModel f:model ; e:gamePosteriorBeliefHolder f:modelParticipant ; e:gamePosteriorBeliefClaim t:posteriorClaim .
+t:informationRule a e:GameInformationConditionalRule ; e:gameInformationConditionalRulePremise t:conditionalPremise ; e:gameInformationConditionalRuleConclusion t:posteriorClaim ; e:gameInformationConditionalRuleSource f:source .
+t:update a e:GameBayesianUpdate ; e:gameBayesianUpdateModel f:model ; e:gameBayesianUpdatePrior f:belief ; e:gameBayesianUpdateObservation t:observation ; e:gameBayesianUpdatePosterior t:posterior ; e:gameBayesianUpdateRule t:informationRule ; e:gameBayesianUpdateStatus "proposed"^^xsd:string .
+t:disclosure a e:GameDisclosurePolicy ; e:gameDisclosurePolicyModel f:model ; e:gameDisclosurePolicySignal t:publicSignal ; e:gameDisclosurePolicyClaim t:disclosureClaim .
 t:informationAssessment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition t:conditionalPremise ; e:assumptionDisposition "adopted"^^xsd:string .
-t:informationApplication a e:GameInformationConditionalApplication ; e:gisApplicationModel f:model ; e:gisApplicationRule t:informationRule ; e:gisApplicationAssessment t:informationAssessment ; e:gisApplicationContext f:context ; e:gisApplicationStatus "assumptions-satisfied"^^xsd:string .
+t:informationApplication a e:GameInformationConditionalApplication ; e:gameInformationConditionalApplicationModel f:model ; e:gameInformationConditionalApplicationRule t:informationRule ; e:gameInformationConditionalApplicationAssessment t:informationAssessment ; e:gameInformationConditionalApplicationContext f:context ; e:gameInformationConditionalApplicationStatus "assumptions-satisfied"^^xsd:string .

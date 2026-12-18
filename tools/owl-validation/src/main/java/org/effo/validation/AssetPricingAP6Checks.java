@@ -73,24 +73,24 @@ final class AssetPricingAP6Checks {
                 "source", "provenance-a", "provenance-b", "defeater", "context-a", "context-b", "method",
                 "quoted-claim", "quoted-report", "atom", "designator", "reported-run", "unknown-result", "criterion", "relation");
         f.links(new String[][]{
-            {"evaluation-a","statEvaluationCondition","component-a"},
-            {"evaluation-a","statEvaluationCondition","component-b"},
+            {"evaluation-a","statisticalEvaluationCondition","component-a"},
+            {"evaluation-a","statisticalEvaluationCondition","component-b"},
             {"evaluation-a","assessmentTarget","joint"},
-            {"evaluation-a","statEvaluationDataset","dataset"},
-            {"evaluation-a","statEvaluationCriterion","criterion"},
-            {"evaluation-a","statEvaluationConclusionRecord","report-a"},
-            {"evaluation-b","statEvaluationConclusionRecord","report-b"},
+            {"evaluation-a","statisticalEvaluationDataset","dataset"},
+            {"evaluation-a","statisticalEvaluationCriterion","criterion"},
+            {"evaluation-a","statisticalEvaluationConclusionRecord","report-a"},
+            {"evaluation-b","statisticalEvaluationConclusionRecord","report-b"},
             {"evaluation-b","assessmentTarget","joint"},
-            {"evaluation-b","statEvaluationReference","model-b"},
+            {"evaluation-b","statisticalEvaluationReference","model-b"},
             {"evaluation-a","epistemicContext","context-a"},
             {"evaluation-b","epistemicContext","context-b"},
             {"context-a","evaluationModel","model-a"},
             {"context-b","evaluationModel","model-b"},
             {"role-a","roleContent","component-a"},{"role-a","roleContext","model-a"},
             {"role-b","roleContent","component-b"},{"role-b","roleContext","model-a"},
-            {"procedure","statInferenceHypothesis","joint"},
-            {"result","statResultProcedure","procedure"},
-            {"result","statResultAssertion","report-a"},
+            {"procedure","statisticalInferenceHypothesis","joint"},
+            {"result","statisticalInferenceResultProcedure","procedure"},
+            {"result","statisticalInferenceResultAssertion","report-a"},
             {"report-a","assertsContent","joint"},{"report-b","assertsContent","joint"},
             {"report-a","hasProvenance","provenance-a"},{"report-b","hasProvenance","provenance-b"},
             {"provenance-a","sourceVersion","source"},{"provenance-b","sourceVersion","source"},
@@ -111,7 +111,7 @@ final class AssetPricingAP6Checks {
         f.add(f.d.getOWLDeclarationAxiom(novel));
         f.add(f.d.getOWLSubClassOfAxiom(novel, f.cls("AssessmentMethod")));
         f.add(f.d.getOWLClassAssertionAxiom(novel, f.ind("method")));
-        f.quote("quoted-claim", "atom", "designator", "result", "statResultApplication", "reported-run");
+        f.quote("quoted-claim", "atom", "designator", "result", "statisticalInferenceResultApplication", "reported-run");
         f.add(f.link("quoted-report", "assertsContent", "quoted-claim"));
         f.stance("quoted-report", "Denied");
         if (finance) {
@@ -127,8 +127,8 @@ final class AssetPricingAP6Checks {
         } else {
             // A non-financial benchmark without any imported market vocabulary.
             f.declare("benchmark", "other-dataset");
-            f.links(new String[][]{{"evaluation-b","statEvaluationReference","benchmark"},
-                    {"evaluation-b","statEvaluationDataset","other-dataset"}});
+            f.links(new String[][]{{"evaluation-b","statisticalEvaluationReference","benchmark"},
+                    {"evaluation-b","statisticalEvaluationDataset","other-dataset"}});
         }
         var profile = new OWL2DLProfile().checkOntology(f.o);
         require(profile.isInProfile(), "OWL 2 DL violations: " + profile.getViolations());
@@ -142,31 +142,31 @@ final class AssetPricingAP6Checks {
             check(r, f.type("joint","Proposition"), true);
             check(r, f.type("method","AssessmentMethod"), true);
             check(r, f.type("relation","IntertemporalRelationSpecification"), true);
-            check(r, f.link("procedure","statInferenceHypothesis","joint"), true);
+            check(r, f.link("procedure","statisticalInferenceHypothesis","joint"), true);
             check(r, f.link("report-a","assertsContent","joint"), true);
             check(r, f.link("report-b","assertsContent","joint"), true);
             check(r, f.d.getOWLObjectPropertyAssertionAxiom(f.prop("stance"),f.ind("report-a"),f.named("Denied")), true);
             check(r, f.d.getOWLObjectPropertyAssertionAxiom(f.prop("stance"),f.ind("report-b"),f.named("Affirmed")), true);
-            check(r, f.link("evaluation-a","statEvaluationCondition","component-a"), true);
-            check(r, f.link("evaluation-a","statEvaluationCondition","component-b"), true);
+            check(r, f.link("evaluation-a","statisticalEvaluationCondition","component-a"), true);
+            check(r, f.link("evaluation-a","statisticalEvaluationCondition","component-b"), true);
             for (String c : List.of("component-a", "component-b")) {
                 check(r, f.link("report-a","assertsContent",c), false);
                 check(r, f.neg("report-a","assertsContent",c), false);
-                check(r, f.link("procedure","statInferenceHypothesis",c), false);
+                check(r, f.link("procedure","statisticalInferenceHypothesis",c), false);
             }
             check(r, f.link("role-a","roleContext","model-b"), false);
             check(r, f.link("role-b","roleContext","model-b"), false);
             check(r, f.link("quoted-report","assertsContent","quoted-claim"), true);
             check(r, f.d.getOWLObjectPropertyAssertionAxiom(f.prop("stance"), f.ind("quoted-report"), f.named("Denied")), true);
-            check(r, f.link("result","statResultApplication","reported-run"), false);
-            check(r, f.neg("result","statResultApplication","reported-run"), false);
+            check(r, f.link("result","statisticalInferenceResultApplication","reported-run"), false);
+            check(r, f.neg("result","statisticalInferenceResultApplication","reported-run"), false);
             check(r, f.type("reported-run","ModelApplication"), false);
             check(r, f.link("defeater","defeaterTargetAssessment","evaluation-a"), true);
             check(r, f.link("defeater","defeaterTargetAssessment","evaluation-b"), false);
             check(r, f.link("evaluation-a","hasEvidence","shared-evidence"), true);
             check(r, f.link("evaluation-b","hasEvidence","shared-evidence"), true);
             check(r, f.d.getOWLSameIndividualAxiom(f.ind("evaluation-a"), f.ind("evaluation-b")), false);
-            check(r, f.d.getOWLClassAssertionAxiom(f.d.getOWLObjectSomeValuesFrom(f.prop("statResultApplication"), f.cls("ModelApplication")),f.ind("unknown-result")), false);
+            check(r, f.d.getOWLClassAssertionAxiom(f.d.getOWLObjectSomeValuesFrom(f.prop("statisticalInferenceResultApplication"), f.cls("ModelApplication")),f.ind("unknown-result")), false);
             if (finance) {
                 check(r, f.type("pricing-a","PricingMechanismRecord"), true);
                 check(r, f.type("pricing-a","EconomicMechanismRecord"), true);
@@ -176,17 +176,17 @@ final class AssetPricingAP6Checks {
                 check(r, f.neg("market","marketEfficiencyAssessment","component-a"), false);
             } else {
                 require(!f.o.getClassesInSignature().contains(f.cls("Market")), "non-financial selection imported market vocabulary");
-                check(r, f.link("evaluation-b","statEvaluationReference","benchmark"), true);
-                check(r, f.link("evaluation-a","statEvaluationDataset","other-dataset"), false);
+                check(r, f.link("evaluation-b","statisticalEvaluationReference","benchmark"), true);
+                check(r, f.link("evaluation-a","statisticalEvaluationDataset","other-dataset"), false);
             }
         } finally { r.dispose(); }
         // A later explicit report of an application is compatible with the earlier incomplete graph.
-        f.add(f.link("result","statResultApplication","reported-run"));
+        f.add(f.link("result","statisticalInferenceResultApplication","reported-run"));
         OWLReasoner extended = new ReasonerFactory().createReasoner(f.o);
         try {
             require(extended.isConsistent(), "open-world extension inconsistent");
             check(extended, f.type("reported-run","ModelApplication"), true);
-            check(extended, f.link("result","statResultApplication","reported-run"), true);
+            check(extended, f.link("result","statisticalInferenceResultApplication","reported-run"), true);
         } finally { extended.dispose(); }
     }
 }

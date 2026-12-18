@@ -1,0 +1,32 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix t: <https://w3id.org/effo/fixture/macroeconomic-models/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+t:newKeynesian a e:NewKeynesianMacroeconomicFamily .
+t:rbc a e:RealBusinessCycleFamily .
+t:romer a e:SourceVersion .
+t:gali a e:SourceVersion .
+t:carlin a e:SourceVersion .
+t:method a e:AssessmentMethod .
+t:contextNK a e:EpistemicEvaluationContext ; e:evaluationModel t:nk .
+t:contextRBC a e:EpistemicEvaluationContext ; e:evaluationModel t:rbcCase .
+t:nk a e:MacroeconomicModelCase ; e:mmFamily t:newKeynesian ; e:mmSource t:gali ; e:mmModelIdentifier "synthetic-nk-1"^^xsd:string ; e:mmAssumption t:sticky ; e:mmAgent t:household ; e:mmExpectations t:rational .
+t:rbcCase a e:MacroeconomicModelCase ; e:mmFamily t:rbc ; e:mmSource t:romer ; e:mmModelIdentifier "synthetic-rbc-1"^^xsd:string ; e:mmAssumption t:flexible .
+t:sticky a e:MacroStructuralAssumption ; e:mmAssumptionModel t:nk .
+t:flexible a e:MacroStructuralAssumption ; e:mmAssumptionModel t:rbcCase .
+t:household a e:MacroModelledParticipant ; e:mmModelForParticipant t:nk .
+t:rational a e:MacroExpectationSpecification ; e:mmExpectationModel t:nk .
+t:claimNK a e:MacroTheoreticalClaim ; e:mmClaimModel t:nk ; e:mmClaimSource t:gali ; e:mmClaimPremise t:sticky ; e:mmClaimKind "model-prediction"^^xsd:string .
+t:claimRBC a e:MacroTheoreticalClaim ; e:mmClaimModel t:rbcCase ; e:mmClaimSource t:romer ; e:mmClaimPremise t:flexible ; e:mmClaimKind "model-prediction"^^xsd:string .
+t:derivation a e:MacroModelDerivationAssessment ; e:mmDerivationClaim t:claimNK ; e:mmDerivationMethod t:method ; e:mmDerivationContext t:contextNK ; e:mmDerivationStatus "not-checked"^^xsd:string .
+t:dataOne a e:EvidenceItem .
+t:dataTwo a e:EvidenceItem .
+t:evidence a e:MacroEvidenceChallenge ; e:mmChallengeClaim t:claimNK ; e:mmChallengeEvidence t:dataOne ; e:mmChallengeContext t:contextNK ; e:mmEvidenceStance "challenging"^^xsd:string .
+t:appraisal a e:MacroSourceAppraisal ; e:mmAppraisalSource t:gali ; e:mmAppraisalMethod t:method ; e:mmAppraisalNotes "Model presentation is not proof of empirical truth; assumptions and identification remain conditional."^^xsd:string .
+t:synthesis a e:MacroClaimSynthesis ; e:mmSynthesisClaim t:claimNK ; e:mmSynthesisEvidence t:evidence ; e:mmSynthesisContext t:contextNK ; e:mmSynthesisStatus "contested"^^xsd:string ; e:mmSynthesisLimitations "One synthetic challenge is not a statistically identified refutation."^^xsd:string .
+t:decision a e:MacroEpistemicDecision ; e:mmDecisionClaim t:claimNK ; e:mmDecisionSynthesis t:synthesis ; e:mmDecisionContext t:contextNK ; e:mmDecisionStatus "contested"^^xsd:string ; e:mmDecisionRationale "Unverified mathematical claim and contesting synthetic evidence; further investigation required."^^xsd:string .
+t:uk a e:UKBlueBook2026Framework ; e:naFrameworkEdition "UK Blue Book 2026, ESA 2010"^^xsd:string ; e:naFrameworkJurisdiction "United Kingdom"^^xsd:string .
+t:period a e:StatisticalReferencePeriod .
+t:territory a e:StatisticalTerritory .
+t:gdp a e:GrossDomesticProduct ; e:naAggregateFramework t:uk ; e:naAggregatePeriod t:period ; e:naAggregateTerritory t:territory .
+t:bridge a e:MacroAccountingBridge ; e:mmBridgeModel t:nk ; e:mmBridgeAggregate t:gdp ; e:mmBridgeFramework t:uk ; e:mmBridgeQualification "The model output variable is not identical to the compiled real UK GDP series."^^xsd:string .

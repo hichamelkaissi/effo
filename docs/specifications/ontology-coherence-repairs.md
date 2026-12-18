@@ -124,7 +124,7 @@ Consumers explicitly load the mapping with the appropriate source and target
 ontology closures; it is not automatically imported. Five proposition-reference
 and two source-attribution mappings preserve the specialist predicates and
 do not imply truth, proof, identity, execution or evidential independence.
-io7AssessmentClaim and io7AssessmentSource are deliberately excluded: their
+industrialHypothesisAssessmentClaim and industrialHypothesisAssessmentSource are deliberately excluded: their
 domain is an EvidenceAssessment subclass, and EvidenceAssessment is not
 established as a subclass of InformationContent. Matching ranges alone cannot
 justify importing the representation domain. Tests verify exact mapping
@@ -346,7 +346,7 @@ exactly the authorised migration rather than silently change a frozen digest.
 
 ## Versioned source consolidation (PR #15)
 
-The active ontology now retires `ief5AssessmentContext` in favour of `ief4AssessmentContext` and `afi3ExperienceContext` in favour of `afiExperienceContext`. Two entailed direct subclass axioms in the uncertainty module are removed, preserving their entailments through intermediate superclasses. Distinct relations retain their IRIs and domain/range semantics; ambiguous labels and duplicate definitions are clarified rather than deleted. All 36 edited ontology modules have new version IRIs, and exact pre-consolidation files are archived under `docs/validation/archive/ontology-consolidation-v1/`. Historical byte locks are checked against those exact bytes only when the live file matches its explicit migration pin. The active ontology must independently satisfy the duplicate-label, duplicate-definition, named-hierarchy and retirement regression gates. Matching signatures alone do not justify merging semantically distinct predicates. Historical A2 evaluation artefacts are retained; the live projection uses the canonical context predicate.
+The active ontology now retires `ief5AssessmentContext` in favour of `internationalMechanismDescriptionAssessmentContext` and `afi3ExperienceContext` in favour of `insuranceExperienceAccountContext`. Two entailed direct subclass axioms in the uncertainty module are removed, preserving their entailments through intermediate superclasses. Distinct relations retain their IRIs and domain/range semantics; ambiguous labels and duplicate definitions are clarified rather than deleted. All 36 edited ontology modules have new version IRIs, and exact pre-consolidation files are archived under `docs/validation/archive/ontology-consolidation-v1/`. Historical byte locks are checked against those exact bytes only when the live file matches its explicit migration pin. The active ontology must independently satisfy the duplicate-label, duplicate-definition, named-hierarchy and retirement regression gates. Matching signatures alone do not justify merging semantically distinct predicates. Historical A2 evaluation artefacts are retained; the live projection uses the canonical context predicate.
 
 ### Canonical IEF relation reuse (consolidation step 2)
 
@@ -398,3 +398,18 @@ Later consolidation may replace narrowly scoped relations with genuine
 foundational relations where competency and entailment evidence warrant it.
 Module file names and workflow codes are provenance/organisation and are
 not canonical entity names; they are unchanged.
+
+### Repository-wide semantic identifier migration
+
+The active ontology was checked across 240 modules. All 3601
+remaining identifiers matching the explicit workstream/stage-code policy were
+migrated using their actual declared or inherited domain and relation role.
+Two repeated game-signal model/proposition relations were consolidated into
+existing game-theory vocabulary; their old information-structures declarations
+and now-reflexive optional subproperty axioms were removed. All other changes
+are one-to-one identifier substitutions. Exact RDF comparison excludes only
+labels, comments and version IRIs, and accounts for those two explicit merges.
+The canonical names do not introduce broader OWL domains or unearned epistemic
+commitments. Ordinary semantic words, eponyms and established terminology are
+not development codes. Historical releases and mapping evidence are retained.
+This is a naming migration, not exhaustive conceptual redundancy adjudication.

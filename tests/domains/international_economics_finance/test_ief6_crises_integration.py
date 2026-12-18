@@ -41,37 +41,37 @@ def test_two_domain_generalisation_no_world_facts(graphs):
     assert result['world_facts_derived'] is False and set(g)==original
 
 def test_ablation_blocks_financial_candidate(graphs):
-    _,g=graphs;g.remove((H.fin2,E.ief5LinkTo,H.fund))
+    _,g=graphs;g.remove((H.fin2,E.scopedNetworkLinkDescriptionTo,H.fund))
     result=evaluate(g)
     assert len(result['candidate_paths'])==1
     assert result['candidate_paths'][0]['scenario']==str(H.care)
 
 def test_reversed_path_blocks_candidate(graphs):
-    _,g=graphs;g.set((H.fin2,E.ief5LinkFrom,H.other))
+    _,g=graphs;g.set((H.fin2,E.scopedNetworkLinkDescriptionFrom,H.other))
     assert len(evaluate(g)['candidate_paths'])==1
 
 def test_context_isolation_blocks_candidate(graphs):
-    _,g=graphs;g.set((H.fin2,E.ief5LinkContext,H.careContext))
+    _,g=graphs;g.set((H.fin2,E.scopedNetworkLinkDescriptionContext,H.careContext))
     assert len(evaluate(g)['candidate_paths'])==1
 
 def test_view_scope_isolation_blocks_candidate(graphs):
-    _,g=graphs;g.set((H.finance,E.ief6ScenarioView,H.careView))
+    _,g=graphs;g.set((H.finance,E.interdisciplinaryScenarioDescriptionView,H.careView))
     r=evaluate(g)
     assert len(r['candidate_paths'])==1
     assert any(x['scenario']==str(H.finance) for x in r['rejected_scenarios'])
 
 def test_unknown_model_fails_closed(graphs):
-    _,g=graphs;g.remove((H.finance,E.ief6ScenarioModel,H.financeModel))
+    _,g=graphs;g.remove((H.finance,E.interdisciplinaryScenarioDescriptionModel,H.financeModel))
     r=evaluate(g)
     assert len(r['candidate_paths'])==1
     assert r['rejected_scenarios']
 
 def test_ambiguous_context_fails_closed(graphs):
-    _,g=graphs;g.add((H.finance,E.ief6ScenarioContext,H.careContext))
+    _,g=graphs;g.add((H.finance,E.interdisciplinaryScenarioDescriptionContext,H.careContext))
     assert len(evaluate(g)['candidate_paths'])==1
 
 def test_missing_intervention_does_not_affect_structural_candidate(graphs):
-    _,g=graphs;g.remove((H.finance,E.ief6ScenarioIntervention,H.facility))
+    _,g=graphs;g.remove((H.finance,E.interdisciplinaryScenarioDescriptionIntervention,H.facility))
     assert len(evaluate(g)['candidate_paths'])==2
 
 def test_proposed_policy_is_not_verified_success(graphs):
@@ -96,11 +96,11 @@ def test_shacl_warnings_soft_and_bounded(graphs):
         assert shapes.value(n,SH.targetClass) in classes
 
 def test_ambiguous_link_direction_fails_closed(graphs):
-    _,g=graphs;g.add((H.fin2,E.ief5LinkFrom,H.other))
+    _,g=graphs;g.add((H.fin2,E.scopedNetworkLinkDescriptionFrom,H.other))
     assert len(evaluate(g)['candidate_paths'])==1
 
 def test_input_graph_not_changed_when_rejected(graphs):
-    _,g=graphs;g.remove((H.finance,E.ief6ScenarioView,H.financeView))
+    _,g=graphs;g.remove((H.finance,E.interdisciplinaryScenarioDescriptionView,H.financeView))
     before=set(g);evaluate(g)
     assert before==set(g)
 

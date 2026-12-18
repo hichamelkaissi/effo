@@ -42,15 +42,15 @@ def optimisation(g,n):
     typed(g,n,E.OptimisationProblem); obj=one(g,n,E.objectiveExpression)
     if one(g,n,E.optimisationDirection) not in (E.Minimise,E.Maximise): raise ValueError('invalid direction')
     if expression_key(g,obj)[0]!=R: raise ValueError('objective must be real')
-    decisions=set(g.objects(n,E.decisionSymbol)); ctx=one(g,obj,E.mathContext)
+    decisions=set(g.objects(n,E.decisionSymbol)); ctx=one(g,obj,E.mathematicalExpressionRecordContext)
     if not decisions: raise ValueError('missing decisions')
-    used=set(g.objects(obj,E.mathFreeSymbol))
+    used=set(g.objects(obj,E.mathematicalExpressionRecordFreeSymbol))
     for c in g.objects(n,E.constraintExpression):
-        if expression_key(g,c)[0]!=B or one(g,c,E.mathContext)!=ctx: raise ValueError('invalid constraint or context')
-        used.update(g.objects(c,E.mathFreeSymbol))
+        if expression_key(g,c)[0]!=B or one(g,c,E.mathematicalExpressionRecordContext)!=ctx: raise ValueError('invalid constraint or context')
+        used.update(g.objects(c,E.mathematicalExpressionRecordFreeSymbol))
     for d in decisions:
         typed(g,d,E.MathematicalSymbol)
-        if one(g,d,E.symbolScope)!=ctx or one(g,d,E.mathSort)!=R or d not in used: raise ValueError('invalid decision symbol')
+        if one(g,d,E.symbolScope)!=ctx or one(g,d,E.mathematicalSymbolSort)!=R or d not in used: raise ValueError('invalid decision symbol')
 
 def inference(g,n):
     typed(g,n,E.StatisticalInference); typed(g,one(g,n,E.inferenceDataset),E.StatisticalDataset); typed(g,one(g,n,E.inferenceTarget),E.MathematicalSymbol)

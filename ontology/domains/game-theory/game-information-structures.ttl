@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/game-information-structures> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/game-information-structures/0.1.0-alpha.1> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/game-information-structures/0.1.0-alpha.2> ;
  owl:imports <https://w3id.org/effo/ontology/domains/epistemic-game-theory> ;
  rdfs:label "EFFO Phase 3.8 game information structures"@en ;
  rdfs:comment "Model-specific information partitions, private and public signals, conditional probability updates and information disclosure, without identifying agent beliefs with truth."@en .
@@ -31,68 +31,64 @@ e:GameInformationConditionalRule a owl:Class ; rdfs:subClassOf e:InformationCont
 
 e:GameInformationConditionalApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameInformationConditionalApplication"@en ; rdfs:comment "Model-specific applicability of an information rule, distinct from truth of the result."@en .
 
-e:gisPartitionModel a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:ModelSpecification ; rdfs:label "gisPartitionModel"@en ; rdfs:comment "Model defining information partition."@en .
+e:gameInformationPartitionModel a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:ModelSpecification ; rdfs:label "gameInformationPartitionModel"@en ; rdfs:comment "Model defining information partition."@en .
 
-e:gisPartitionAgent a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gisPartitionAgent"@en ; rdfs:comment "Participant whose informational distinctions the partition represents."@en .
+e:gameInformationPartitionAgent a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameInformationPartitionAgent"@en ; rdfs:comment "Participant whose informational distinctions the partition represents."@en .
 
-e:gisPartitionSpace a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:EpistemicStateSpace ; rdfs:label "gisPartitionSpace"@en ; rdfs:comment "State space partitioned."@en .
+e:gameInformationPartitionSpace a owl:ObjectProperty ; rdfs:domain e:GameInformationPartition ; rdfs:range e:EpistemicStateSpace ; rdfs:label "gameInformationPartitionSpace"@en ; rdfs:comment "State space partitioned."@en .
 
-e:gisCellPartition a owl:ObjectProperty ; rdfs:domain e:GameInformationCell ; rdfs:range e:GameInformationPartition ; rdfs:label "gisCellPartition"@en ; rdfs:comment "Partition to which this cell belongs."@en .
+e:gameInformationCellPartition a owl:ObjectProperty ; rdfs:domain e:GameInformationCell ; rdfs:range e:GameInformationPartition ; rdfs:label "gameInformationCellPartition"@en ; rdfs:comment "Partition to which this cell belongs."@en .
 
-e:gisSignalModel a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gisSignalModel"@en ; rdfs:comment "Model of signal."@en .
+e:gameSignalSpecificationAudience a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameSignalSpecificationAudience"@en ; rdfs:comment "Participant able to observe this signal in the stated model."@en .
 
-e:gisSignalClaim a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:Proposition ; rdfs:label "gisSignalClaim"@en ; rdfs:comment "Claim representing signal process."@en .
+e:gameSignalDistributionModel a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:ModelSpecification ; rdfs:label "gameSignalDistributionModel"@en ; rdfs:comment "Model of conditional signal law."@en .
 
-e:gisSignalAudience a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gisSignalAudience"@en ; rdfs:comment "Participant able to observe this signal in the stated model."@en .
+e:gameSignalDistributionSignal a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:GameSignalSpecification ; rdfs:label "gameSignalDistributionSignal"@en ; rdfs:comment "Signal whose law is specified."@en .
 
-e:gisDistributionModel a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:ModelSpecification ; rdfs:label "gisDistributionModel"@en ; rdfs:comment "Model of conditional signal law."@en .
+e:gameSignalDistributionClaim a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:Proposition ; rdfs:label "gameSignalDistributionClaim"@en ; rdfs:comment "Prior/likelihood or conditional law statement."@en .
 
-e:gisDistributionSignal a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:GameSignalSpecification ; rdfs:label "gisDistributionSignal"@en ; rdfs:comment "Signal whose law is specified."@en .
+e:gameInformationObservationModel a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:ModelSpecification ; rdfs:label "gameInformationObservationModel"@en ; rdfs:comment "Model of signal observation."@en .
 
-e:gisDistributionClaim a owl:ObjectProperty ; rdfs:domain e:GameSignalDistribution ; rdfs:range e:Proposition ; rdfs:label "gisDistributionClaim"@en ; rdfs:comment "Prior/likelihood or conditional law statement."@en .
+e:gameInformationObservationParticipant a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameInformationObservationParticipant"@en ; rdfs:comment "Observer in a model."@en .
 
-e:gisObservationModel a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:ModelSpecification ; rdfs:label "gisObservationModel"@en ; rdfs:comment "Model of signal observation."@en .
+e:gameInformationObservationSignal a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:GameSignalSpecification ; rdfs:label "gameInformationObservationSignal"@en ; rdfs:comment "Signal observed."@en .
 
-e:gisObservationParticipant a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gisObservationParticipant"@en ; rdfs:comment "Observer in a model."@en .
+e:gamePosteriorBeliefModel a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:ModelSpecification ; rdfs:label "gamePosteriorBeliefModel"@en ; rdfs:comment "Model of posterior attribution."@en .
 
-e:gisObservationSignal a owl:ObjectProperty ; rdfs:domain e:GameInformationObservation ; rdfs:range e:GameSignalSpecification ; rdfs:label "gisObservationSignal"@en ; rdfs:comment "Signal observed."@en .
+e:gamePosteriorBeliefHolder a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gamePosteriorBeliefHolder"@en ; rdfs:comment "Participant assigned a posterior."@en .
 
-e:gisPosteriorModel a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:ModelSpecification ; rdfs:label "gisPosteriorModel"@en ; rdfs:comment "Model of posterior attribution."@en .
+e:gamePosteriorBeliefClaim a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:Proposition ; rdfs:label "gamePosteriorBeliefClaim"@en ; rdfs:comment "Content of the posterior belief."@en .
 
-e:gisPosteriorHolder a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gisPosteriorHolder"@en ; rdfs:comment "Participant assigned a posterior."@en .
+e:gameBayesianUpdateModel a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:ModelSpecification ; rdfs:label "gameBayesianUpdateModel"@en ; rdfs:comment "Model of conditional update."@en .
 
-e:gisPosteriorClaim a owl:ObjectProperty ; rdfs:domain e:GamePosteriorBelief ; rdfs:range e:Proposition ; rdfs:label "gisPosteriorClaim"@en ; rdfs:comment "Content of the posterior belief."@en .
+e:gameBayesianUpdatePrior a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameBeliefAttribution ; rdfs:label "gameBayesianUpdatePrior"@en ; rdfs:comment "Prior belief attribution."@en .
 
-e:gisUpdateModel a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:ModelSpecification ; rdfs:label "gisUpdateModel"@en ; rdfs:comment "Model of conditional update."@en .
+e:gameBayesianUpdateObservation a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameInformationObservation ; rdfs:label "gameBayesianUpdateObservation"@en ; rdfs:comment "Observation conditioning the posterior."@en .
 
-e:gisUpdatePrior a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameBeliefAttribution ; rdfs:label "gisUpdatePrior"@en ; rdfs:comment "Prior belief attribution."@en .
+e:gameBayesianUpdatePosterior a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GamePosteriorBelief ; rdfs:label "gameBayesianUpdatePosterior"@en ; rdfs:comment "Resulting posterior attribution."@en .
 
-e:gisUpdateObservation a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameInformationObservation ; rdfs:label "gisUpdateObservation"@en ; rdfs:comment "Observation conditioning the posterior."@en .
+e:gameBayesianUpdateRule a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gameBayesianUpdateRule"@en ; rdfs:comment "Conditional updating rule."@en .
 
-e:gisUpdatePosterior a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GamePosteriorBelief ; rdfs:label "gisUpdatePosterior"@en ; rdfs:comment "Resulting posterior attribution."@en .
+e:gameDisclosurePolicyModel a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:ModelSpecification ; rdfs:label "gameDisclosurePolicyModel"@en ; rdfs:comment "Disclosure model."@en .
 
-e:gisUpdateRule a owl:ObjectProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gisUpdateRule"@en ; rdfs:comment "Conditional updating rule."@en .
+e:gameDisclosurePolicySignal a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:GameSignalSpecification ; rdfs:label "gameDisclosurePolicySignal"@en ; rdfs:comment "Signal disclosed or selectively communicated."@en .
 
-e:gisDisclosureModel a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:ModelSpecification ; rdfs:label "gisDisclosureModel"@en ; rdfs:comment "Disclosure model."@en .
+e:gameDisclosurePolicyClaim a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:Proposition ; rdfs:label "gameDisclosurePolicyClaim"@en ; rdfs:comment "Disclosure protocol and assumptions."@en .
 
-e:gisDisclosureSignal a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:GameSignalSpecification ; rdfs:label "gisDisclosureSignal"@en ; rdfs:comment "Signal disclosed or selectively communicated."@en .
+e:gameInformationConditionalRulePremise a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gameInformationConditionalRulePremise"@en ; rdfs:comment "Registered premise of conditional update or information result."@en .
 
-e:gisDisclosureClaim a owl:ObjectProperty ; rdfs:domain e:GameDisclosurePolicy ; rdfs:range e:Proposition ; rdfs:label "gisDisclosureClaim"@en ; rdfs:comment "Disclosure protocol and assumptions."@en .
+e:gameInformationConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gameInformationConditionalRuleConclusion"@en ; rdfs:comment "Claim reached conditional on premises."@en .
 
-e:gisRulePremise a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gisRulePremise"@en ; rdfs:comment "Registered premise of conditional update or information result."@en .
+e:gameInformationConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "gameInformationConditionalRuleSource"@en ; rdfs:comment "Versioned source for rule."@en .
 
-e:gisRuleConclusion a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gisRuleConclusion"@en ; rdfs:comment "Claim reached conditional on premises."@en .
+e:gameInformationConditionalApplicationModel a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "gameInformationConditionalApplicationModel"@en ; rdfs:comment "Model for conditional information result."@en .
 
-e:gisRuleSource a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "gisRuleSource"@en ; rdfs:comment "Versioned source for rule."@en .
+e:gameInformationConditionalApplicationRule a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gameInformationConditionalApplicationRule"@en ; rdfs:comment "Rule whose applicability is assessed."@en .
 
-e:gisApplicationModel a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "gisApplicationModel"@en ; rdfs:comment "Model for conditional information result."@en .
+e:gameInformationConditionalApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "gameInformationConditionalApplicationAssessment"@en ; rdfs:comment "Disposition of registered rule premise."@en .
 
-e:gisApplicationRule a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gisApplicationRule"@en ; rdfs:comment "Rule whose applicability is assessed."@en .
+e:gameInformationConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "gameInformationConditionalApplicationContext"@en ; rdfs:comment "Context in which applicability is judged."@en .
 
-e:gisApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "gisApplicationAssessment"@en ; rdfs:comment "Disposition of registered rule premise."@en .
+e:gameBayesianUpdateStatus a owl:DatatypeProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range xsd:string ; rdfs:label "gameBayesianUpdateStatus"@en ; rdfs:comment "Update status: proposed, checked-in-model or unresolved; not a universal Bayesian validity claim."@en .
 
-e:gisApplicationContext a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "gisApplicationContext"@en ; rdfs:comment "Context in which applicability is judged."@en .
-
-e:gisUpdateStatus a owl:DatatypeProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range xsd:string ; rdfs:label "gisUpdateStatus"@en ; rdfs:comment "Update status: proposed, checked-in-model or unresolved; not a universal Bayesian validity claim."@en .
-
-e:gisApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range xsd:string ; rdfs:label "gisApplicationStatus"@en ; rdfs:comment "Premise status: assumptions-satisfied, assumptions-violated or unresolved."@en .
+e:gameInformationConditionalApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range xsd:string ; rdfs:label "gameInformationConditionalApplicationStatus"@en ; rdfs:comment "Premise status: assumptions-satisfied, assumptions-violated or unresolved."@en .

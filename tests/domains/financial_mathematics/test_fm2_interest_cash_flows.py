@@ -61,26 +61,26 @@ def test_time_value_semantic_contracts(g):
  assert (E.FinancialDiscountConventionAccount,RDFS.subClassOf,E.FinancialTimeValueConvention) in g
  assert (E.FinancialPresentValueAssessment,RDFS.subClassOf,E.FinancialMathematicalResultAccount) in g
  assert (E.FinancialTimeValueSensitivityAssessment,RDFS.subClassOf,E.EvidenceAssessment) in g
- assert (E.fm2TransformationConvention,RDFS.range,E.FinancialTimeValueConvention) in g
+ assert (E.financialTimeValueTransformationAccountConvention,RDFS.range,E.FinancialTimeValueConvention) in g
 
 def test_unfamiliar_negative_rate_and_nonlinear_mapping(g):
  x=Namespace('https://example.org/fm2/nonstandard/')
  data=Graph()
  data.add((x.negative_accumulation,RDF.type,E.FinancialAccrualConventionAccount))
- data.add((x.negative_accumulation,E.fm2AccrualBasis,x.nonlinear_piecewise_rule))
+ data.add((x.negative_accumulation,E.financialAccrualConventionAccountBasis,x.nonlinear_piecewise_rule))
  data.add((x.case,RDF.type,E.FinancialTimeValueTransformationAccount))
- data.add((x.case,E.fm2TransformationConvention,x.negative_accumulation))
- data.add((x.case,E.fm2TransformationAssumption,x.local_conditions))
- assert set(data.objects(x.case,E.fm2TransformationConvention))=={x.negative_accumulation}
+ data.add((x.case,E.financialTimeValueTransformationAccountConvention,x.negative_accumulation))
+ data.add((x.case,E.financialTimeValueTransformationAccountAssumption,x.local_conditions))
+ assert set(data.objects(x.case,E.financialTimeValueTransformationAccountConvention))=={x.negative_accumulation}
  assert not list(g.triples((E.FinancialAccrualConventionAccount,OWL.equivalentClass,None)))
 
 def test_irregular_contingent_multiflow_schedule(g):
  x=Namespace('https://example.org/fm2/flows/')
  data=Graph()
  for node in (x.early,x.late,x.contingent):
-  data.add((x.schedule,E.fm2ScheduleComponent,node))
- data.add((x.contingent,E.fm2ComponentCondition,x.unknown_trigger))
- assert len(list(data.objects(x.schedule,E.fm2ScheduleComponent)))==3
+  data.add((x.schedule,E.financialCashFlowScheduleAccountComponent,node))
+ data.add((x.contingent,E.financialCashFlowComponentAccountCondition,x.unknown_trigger))
+ assert len(list(data.objects(x.schedule,E.financialCashFlowScheduleAccountComponent)))==3
  assert (x.unknown_trigger,RDF.type,E.Occurrence) not in data
  assert (x.contingent,RDF.type,E.PaymentActivity) not in data
 
@@ -88,17 +88,17 @@ def test_multiple_yield_solutions_or_no_solution_possible(g):
  x=Namespace('https://example.org/fm2/yield/')
  data=Graph()
  data.add((x.analysis,RDF.type,E.FinancialYieldSolutionAssessment))
- data.add((x.analysis,E.fm2YieldRepresentation,x.possible_solution_set))
- data.add((x.analysis,E.fm2YieldAssumption,x.sign_changes))
- assert (x.analysis,E.fm2YieldRepresentation,x.possible_solution_set) in data
- assert not list(g.triples((E.fm2YieldRepresentation,RDF.type,OWL.FunctionalProperty)))
+ data.add((x.analysis,E.financialYieldSolutionAssessmentRepresentation,x.possible_solution_set))
+ data.add((x.analysis,E.financialYieldSolutionAssessmentAssumption,x.sign_changes))
+ assert (x.analysis,E.financialYieldSolutionAssessmentRepresentation,x.possible_solution_set) in data
+ assert not list(g.triples((E.financialYieldSolutionAssessmentRepresentation,RDF.type,OWL.FunctionalProperty)))
 
 def test_no_market_price_or_payment_from_discount(g):
  x=Namespace('https://example.org/fm2/pv/')
  data=Graph()
  data.add((x.projected,RDF.type,E.FinancialPresentValueAssessment))
- data.add((x.projected,E.fm2PresentValueQuantity,x.estimated_quantity))
- data.add((x.projected,E.fm2PresentValueTransformation,x.hypothetical_application))
+ data.add((x.projected,E.financialPresentValueAssessmentQuantity,x.estimated_quantity))
+ data.add((x.projected,E.financialPresentValueAssessmentTransformation,x.hypothetical_application))
  assert (x.projected,RDF.type,E.ValuationRecord) not in data
  assert (x.projected,RDF.type,E.PaymentActivity) not in data
  assert (x.estimated_quantity,RDF.type,E.MonetaryValueRecord) not in data
@@ -107,8 +107,8 @@ def test_reference_rate_is_not_regulatory_authorisation(g):
  x=Namespace('https://example.org/fm2/benchmark/')
  data=Graph()
  data.add((x.benchmark,RDF.type,E.FinancialReferenceRateAccount))
- data.add((x.benchmark,E.fm2ReferenceRateSource,x.method_version))
- data.add((x.benchmark,E.fm2ReferenceRateContext,x.jurisdiction_time))
+ data.add((x.benchmark,E.financialReferenceRateAccountSource,x.method_version))
+ data.add((x.benchmark,E.financialReferenceRateAccountContext,x.jurisdiction_time))
  assert (x.benchmark,RDF.type,E.FinancialInstrument) not in data
  assert (x.benchmark,RDF.type,E.RegulatoryAuthority) not in data
 
@@ -116,9 +116,9 @@ def test_competing_and_unknown_discounting_bases(g):
  x=Namespace('https://example.org/fm2/competing/')
  data=Graph()
  for n in [x.scheme_a,x.scheme_b,x.unseen_scheme]:
-  data.add((x.exercise,E.fm2TransformationConvention,n))
- assert len(list(data.objects(x.exercise,E.fm2TransformationConvention)))==3
- assert not list(g.triples((E.fm2TransformationConvention,RDF.type,OWL.FunctionalProperty)))
+  data.add((x.exercise,E.financialTimeValueTransformationAccountConvention,n))
+ assert len(list(data.objects(x.exercise,E.financialTimeValueTransformationAccountConvention)))==3
+ assert not list(g.triples((E.financialTimeValueTransformationAccountConvention,RDF.type,OWL.FunctionalProperty)))
 
 def test_shacl_warning_only_and_valid(g):
  from rdflib.namespace import SH

@@ -163,7 +163,7 @@ def test_joint_factual_and_model_claim_are_different_types(finance):
 def test_financial_network_to_liquidity_scenario_join(finance):
     assert (F.bankA, F.modelA, F.assumption) in rows(finance, '''
       SELECT ?bank ?model ?condition WHERE {
-         ?network e:fnSnapshotModel ?model ; e:fnSnapshotMember ?bank .
+         ?network e:financialNetworkSnapshotModel ?model ; e:financialNetworkSnapshotMember ?bank .
          ?liquidity e:liquidityScenarioSubject ?bank ; e:liquidityScenarioModel ?model ;
                     e:liquidityScenarioCondition ?condition .
       }''')
@@ -171,7 +171,7 @@ def test_financial_network_to_liquidity_scenario_join(finance):
 
 def test_financial_network_bilateral_liability_is_not_stress_event(finance):
     assert (F.bankA, F.bankB) in rows(finance, '''SELECT ?debtor ?creditor WHERE {
-      ?entry e:fnEntryDebtor ?debtor ; e:fnEntryCreditor ?creditor . }''')
+      ?entry e:financialNetworkLiabilityEntryDebtor ?debtor ; e:financialNetworkLiabilityEntryCreditor ?creditor . }''')
     assert (F.liability, RDF.type, E.FinancialNetworkLiabilityEntry) in finance
     assert (F.liability, RDF.type, E.FinancialLossEvent) not in finance
 
@@ -201,7 +201,7 @@ def test_support_and_challenge_can_coexist_as_assessments(finance):
 
 def test_supporting_evidence_source_need_not_match_test_dataset(finance):
     assert (F.sourceEvidence, E.evidenceSource, F.paperV1) in finance
-    assert (F.holdout, E.statDatasetSource, F.replicationV1) in finance
+    assert (F.holdout, E.statisticalDatasetSource, F.replicationV1) in finance
 
 
 def test_new_financial_paper_model_scoped_inference(finance):
@@ -307,7 +307,7 @@ def test_ambiguous_studies_do_not_imply_independent_confirmation(ambiguous):
 
 
 def test_ambiguous_validation_known_derived_data(ambiguous):
-    assert (A.assessmentData, E.statDatasetDerivedFrom, A.training) in ambiguous
+    assert (A.assessmentData, E.statisticalDatasetDerivedFrom, A.training) in ambiguous
     assert (A.evaluation, E.assessmentConclusion, E.Supports) in ambiguous
 
 

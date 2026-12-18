@@ -18,23 +18,23 @@ e:ML1LearningReview a sh:NodeShape ;
     sh:select """PREFIX e: <https://w3id.org/effo/>
       SELECT $this ?training ?evaluationData WHERE {
         $this e:learningInput ?training ; e:learningEvaluation ?evaluation .
-        ?evaluation e:statEvaluationDataset ?evaluationData .
-        ?evaluationData e:statDatasetDerivedFrom* ?training .
+        ?evaluation e:statisticalEvaluationDataset ?evaluationData .
+        ?evaluationData e:statisticalDatasetDerivedFrom* ?training .
       }""" ] ;
   sh:sparql [ sh:severity sh:Warning ;
     sh:message "Review potential evaluation/source dependence; a shared source alone does not prove overlap, leakage or invalidity." ;
     sh:select """PREFIX e: <https://w3id.org/effo/>
       SELECT $this ?sharedSource WHERE {
         $this e:learningInput ?training ; e:learningEvaluation ?evaluation .
-        ?training e:statDatasetSource ?sharedSource .
-        ?evaluation e:statEvaluationDataset/e:statDatasetSource ?sharedSource .
+        ?training e:statisticalDatasetSource ?sharedSource .
+        ?evaluation e:statisticalEvaluationDataset/e:statisticalDatasetSource ?sharedSource .
       }""" ] .
 
 e:ML1EvaluationReview a sh:NodeShape ;
   sh:severity sh:Warning ;
   sh:targetClass e:StatisticalEvaluation ;
-  sh:property [ sh:path e:statEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
-  sh:property [ sh:path e:statEvaluationCriterion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
-  sh:property [ sh:path e:statEvaluationReference ; sh:nodeKind sh:BlankNodeOrIRI ] ;
-  sh:property [ sh:path e:statEvaluationCondition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
-  sh:property [ sh:path e:statEvaluationConclusionRecord ; sh:nodeKind sh:BlankNodeOrIRI ] .
+  sh:property [ sh:path e:statisticalEvaluationDataset ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statisticalEvaluationCriterion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statisticalEvaluationReference ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statisticalEvaluationCondition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path e:statisticalEvaluationConclusionRecord ; sh:nodeKind sh:BlankNodeOrIRI ] .

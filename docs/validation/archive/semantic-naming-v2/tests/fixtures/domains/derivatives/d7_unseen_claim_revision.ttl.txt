@@ -1,0 +1,83 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d7:unseen:> .
+@prefix r: <urn:effo:derivatives:d7:review:> .
+
+# Entirely fictional, previously unseen civic ecosystem research scenario.
+# The paper versions and claim revisions are synthetic, never claims about a
+# real publication or an actually exercised entitlement or implemented plan.
+x:restorationCompact a e:DeferredExchangeCommitment ;
+    e:commitmentReference x:droughtIndex ; e:commitmentPerformanceObligation x:monitoringDuty ;
+    e:arrangementPerformancePlan x:monitoringPlan .
+x:monitoringDuty a e:EconomicObligation .
+x:droughtIndex a e:Entity .
+x:monitoringPlan a e:MultiPeriodPerformancePlan ;
+    e:performancePlanComponent x:samplingSchedule, x:responseSchedule .
+x:samplingSchedule a e:InformationContent .
+x:responseSchedule a e:InformationContent .
+x:optionalAccess a e:ElectiveContractualRight ;
+    e:exerciseEligibilityCondition x:thresholdProposition .
+x:thresholdProposition a e:Proposition .
+x:researchPayoff a e:PayoffSpecification ; e:payoffSubject x:restorationCompact ;
+    e:payoffCondition x:thresholdProposition .
+x:methodOne a e:ModelSpecification ; e:specificationComponent x:assumptionOne .
+x:methodTwo a e:ModelSpecification ; e:specificationComponent x:assumptionTwo .
+x:assumptionOne a e:Proposition .
+x:assumptionTwo a e:Proposition .
+x:roleOne a e:ScientificRoleAssignment ; e:roleContext x:methodOne ;
+    e:roleContent x:assumptionOne ; e:scientificRole e:AssumptionRole .
+x:roleTwo a e:ScientificRoleAssignment ; e:roleContext x:methodTwo ;
+    e:roleContent x:assumptionTwo ; e:scientificRole e:AssumptionRole .
+x:commonContext a e:Context .
+x:commonBasis a e:ValueBasis .
+x:oldEstimate a e:ValuationRecord ; e:valueSubject x:restorationCompact ;
+    e:valuationSpecification x:methodOne ; e:valuationPayoff x:researchPayoff ;
+    e:valueContext x:commonContext ; e:valueBasis x:commonBasis .
+x:newEstimate a e:ValuationRecord ; e:valueSubject x:restorationCompact ;
+    e:valuationSpecification x:methodTwo ; e:valuationPayoff x:researchPayoff ;
+    e:valueContext x:commonContext ; e:valueBasis x:commonBasis .
+x:comparison a e:ModelComparison ;
+    e:comparisonBaseline x:methodOne ; e:comparisonTarget x:methodTwo ;
+    e:comparisonAssertion x:revisedAssertion .
+
+# A second version is a NEW attributed scientific claim, not a rewriting of
+# the earlier paper, a verified fact, or a monotonic improvement in truth.
+x:oldClaim a e:Proposition ; e:contentKind e:PositiveTheoreticalContent .
+x:newClaim a e:Proposition ; e:contentKind e:PositiveTheoreticalContent .
+x:oldAssertion a e:AssertionRecord ; e:assertsContent x:oldClaim ;
+    e:hasProvenance x:oldProvenance .
+x:revisedAssertion a e:AssertionRecord ; e:assertsContent x:newClaim ;
+    e:hasProvenance x:newProvenance .
+x:oldProvenance a e:ProvenanceRecord ; e:sourceVersion x:paperVersionOne .
+x:newProvenance a e:ProvenanceRecord ; e:sourceVersion x:paperVersionTwo .
+x:paperVersionOne a e:SourceVersion .
+x:paperVersionTwo a e:SourceVersion .
+x:independentSurvey a e:SourceVersion .
+x:oldEvidence a e:EvidenceItem ; e:evidenceSource x:paperVersionOne .
+x:newEvidence a e:EvidenceItem ; e:evidenceSource x:independentSurvey .
+x:oldAssessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:hasEvidence x:oldEvidence ; e:assessmentConclusion x:oldConclusion .
+x:newAssessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:hasEvidence x:newEvidence ; e:assessmentConclusion x:newConclusion .
+x:oldConclusion a e:Proposition .
+x:newConclusion a e:Proposition .
+x:newDefeater a e:DefeaterAssessment ; e:defeaterTargetAssessment x:oldAssessment .
+x:newResult a e:ScientificResult ; e:resultSpecification x:methodTwo ;
+    e:resultContent x:newClaim .
+x:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget x:newEstimate ;
+    e:statUncertaintySource x:paperVersionTwo .
+
+x:reviewNewPaper a r:EvidenceTraceReview ;
+    r:reviewAssertion x:revisedAssertion ; r:reviewProposition x:newClaim ;
+    r:reviewSource x:paperVersionTwo ; r:reviewAssessment x:newAssessment ;
+    r:reviewAssessmentTarget x:comparison ; r:reviewEvidence x:newEvidence ;
+    r:reviewEvidenceSource x:independentSurvey ; r:reviewDefeater x:newDefeater ;
+    r:reviewChallengedAssessment x:oldAssessment .
+x:reviewOldPaper a r:EvidenceTraceReview ;
+    r:reviewAssertion x:oldAssertion ; r:reviewProposition x:oldClaim ;
+    r:reviewSource x:paperVersionOne ; r:reviewAssessment x:oldAssessment ;
+    r:reviewAssessmentTarget x:comparison ; r:reviewEvidence x:oldEvidence ;
+    r:reviewEvidenceSource x:paperVersionOne .
+
+# Sparse, unreviewed future knowledge remains legal under open-world semantics.
+x:unreadPreprint a e:SourceVersion .
+x:unidentifiedHypothesis a e:Proposition .

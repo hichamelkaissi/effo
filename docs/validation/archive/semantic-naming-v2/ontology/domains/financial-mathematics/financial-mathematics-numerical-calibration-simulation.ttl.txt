@@ -1,0 +1,667 @@
+# FM9: model-neutral numerical methods, calibration, simulation and qualified validation.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control> ;
+ rdfs:label "EFFO FM9: numerical methods, calibration and simulation"@en ;
+ rdfs:comment "Opt-in FM9 numerical methods and computational inquiry vocabulary. Model, method, calibration estimate, simulation and evidence are distinct; no universal discretisation, estimation algorithm, financial pricing theorem, empirical observation, convergence, compliance or mathematical correctness is entailed by these declarations."@en ;
+ rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>, <https://eba.europa.eu/activities/single-rulebook/regulatory-activities/market-counterparty-and-cva-risk/regulatory-2>, <https://doi.org/10.1007/978-3-319-25589-7> .
+
+
+e:FinancialNumericalMethodAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialNumericalMethodAccount"@en ;
+ rdfs:comment "Scoped description of an algorithm or computational method; its name does not imply correctness or applicability."@en .
+
+e:FinancialComputationalExperimentAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalModelAccount ;
+ rdfs:label "FinancialComputationalExperimentAccount"@en ;
+ rdfs:comment "Identified computational study with inputs, implementation, context and outputs; not a real-world economic experiment."@en .
+
+e:FinancialDiscretisationAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialDiscretisationAccount"@en ;
+ rdfs:comment "Approximation of mathematical structures by grids, steps or alternative representations; no convergence automatically inferred."@en .
+
+e:FinancialNumericalSolverAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialNumericalMethodAccount ;
+ rdfs:label "FinancialNumericalSolverAccount"@en ;
+ rdfs:comment "Computational procedure for a nominated mathematical problem; existence or uniqueness of a solution is not assumed."@en .
+
+e:FinancialNumericalSolutionAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialNumericalSolutionAssessment"@en ;
+ rdfs:comment "Evaluation of candidate computed solution, feasibility, residual and approximation relative to a specified problem."@en .
+
+e:FinancialNumericalErrorAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialNumericalErrorAssessment"@en ;
+ rdfs:comment "Qualified account of errors or uncertainty, including truncation, rounding, discretisation and misspecification."@en .
+
+e:FinancialConvergenceEvidenceAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialConvergenceEvidenceAssessment"@en ;
+ rdfs:comment "Assessment of convergence, stability or numerical consistency supported by specified arguments or experiments."@en .
+
+e:FinancialCalibrationProblemAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalModelAccount ;
+ rdfs:label "FinancialCalibrationProblemAccount"@en ;
+ rdfs:comment "Candidate estimation, fitting or inverse problem relating a model to explicitly identified targets and data."@en .
+
+e:FinancialCalibrationTargetAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialCalibrationTargetAccount"@en ;
+ rdfs:comment "Identified target used for fitting, e.g. observations, prices, moments, constraints or hypothetical benchmarks."@en .
+
+e:FinancialCalibratedParameterAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalResultAccount ;
+ rdfs:label "FinancialCalibratedParameterAccount"@en ;
+ rdfs:comment "Model-local parameter estimate or set; not evidence that a true parameter exists or has been recovered."@en .
+
+e:FinancialCalibrationQualityAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialCalibrationQualityAssessment"@en ;
+ rdfs:comment "Assessment of fit, identifiability, uncertainty, robustness and out-of-sample validity under a stated criterion."@en .
+
+e:FinancialSimulationDesignAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialSimulationDesignAccount"@en ;
+ rdfs:comment "Specification of simulation settings, sampling mechanisms, computational assumptions and reproducibility metadata."@en .
+
+e:FinancialSimulationOutputAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalResultAccount ;
+ rdfs:label "FinancialSimulationOutputAccount"@en ;
+ rdfs:comment "Simulated result or trajectory distinguished from an observed event, payment, market outcome or verified prediction."@en .
+
+e:FinancialEstimatorAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialEstimatorAccount"@en ;
+ rdfs:comment "Specification of estimator or computational statistic, without assumed unbiasedness, consistency or finite variance."@en .
+
+e:FinancialUncertaintyQuantificationAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialUncertaintyQuantificationAssessment"@en ;
+ rdfs:comment "Evaluation of statistical, numerical and structural uncertainty, including dependence and assumptions."@en .
+
+e:FinancialAlgorithmComparisonAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
+ rdfs:label "FinancialAlgorithmComparisonAccount"@en ;
+ rdfs:comment "Context-dependent comparison of computational methods, their costs and epistemic qualifications."@en .
+
+e:FinancialComputationalReproducibilityAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialComputationalReproducibilityAssessment"@en ;
+ rdfs:comment "Assessment of code, numerical settings, data lineage and reproducibility conditions, not a claim of replication success."@en .
+
+e:FinancialComputationalGeneralisationAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalGeneralisationAssessment ;
+ rdfs:label "FinancialComputationalGeneralisationAssessment"@en ;
+ rdfs:comment "Proposed transfer of a numerical or computational method to an unfamiliar mathematical or non-financial problem with stated limitations."@en .
+
+e:FinancialComputationalRegulatoryAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalRegulatoryAssessment ;
+ rdfs:label "FinancialComputationalRegulatoryAssessment"@en ;
+ rdfs:comment "Source-, jurisdiction-, institutional- and time-qualified reading of supervisory model-validation expectations; not a legal conclusion."@en .
+
+e:fm9MethodProblem a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9MethodProblem"@en ;
+ rdfs:comment "The mathematical or computational problem addressed."@en .
+
+e:fm9MethodModel a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "fm9MethodModel"@en ;
+ rdfs:comment "Formal model with respect to which the algorithm is interpreted."@en .
+
+e:fm9MethodAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9MethodAssumption"@en ;
+ rdfs:comment "Numerical, mathematical or data assumptions required by the method."@en .
+
+e:fm9MethodImplementation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9MethodImplementation"@en ;
+ rdfs:comment "Code or implementation description; not evidence of correct execution."@en .
+
+e:fm9MethodContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9MethodContext"@en ;
+ rdfs:comment "Scope and operating conditions."@en .
+
+e:fm9MethodSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9MethodSource"@en ;
+ rdfs:comment "Source describing the method."@en .
+
+e:fm9MethodAlternative a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalMethodAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9MethodAlternative"@en ;
+ rdfs:comment "Competing method with no imposed equivalence."@en .
+
+e:fm9ExperimentMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9ExperimentMethod"@en ;
+ rdfs:comment "Computational method being evaluated."@en .
+
+e:fm9ExperimentModel a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:FinancialMathematicalModelAccount ;
+ rdfs:label "fm9ExperimentModel"@en ;
+ rdfs:comment "Model used by this experiment."@en .
+
+e:fm9ExperimentDesign a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:FinancialSimulationDesignAccount ;
+ rdfs:label "fm9ExperimentDesign"@en ;
+ rdfs:comment "Simulation design, numerical configuration or equivalent specification."@en .
+
+e:fm9ExperimentInput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ExperimentInput"@en ;
+ rdfs:comment "Versioned data, parameters or hypothetical inputs."@en .
+
+e:fm9ExperimentOutput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:FinancialSimulationOutputAccount ;
+ rdfs:label "fm9ExperimentOutput"@en ;
+ rdfs:comment "Produced numerical or simulated output."@en .
+
+e:fm9ExperimentAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9ExperimentAssumption"@en ;
+ rdfs:comment "Computational and mathematical assumptions."@en .
+
+e:fm9ExperimentSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9ExperimentSource"@en ;
+ rdfs:comment "Source or implementation provenance."@en .
+
+e:fm9ExperimentContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalExperimentAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9ExperimentContext"@en ;
+ rdfs:comment "Execution or evaluation context."@en .
+
+e:fm9DiscretisationTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDiscretisationAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
+ rdfs:label "fm9DiscretisationTarget"@en ;
+ rdfs:comment "Optional dynamic equation targeted by discretisation."@en .
+
+e:fm9DiscretisationMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDiscretisationAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9DiscretisationMethod"@en ;
+ rdfs:comment "Approximation procedure."@en .
+
+e:fm9DiscretisationGrid a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDiscretisationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9DiscretisationGrid"@en ;
+ rdfs:comment "Time, space or other approximation grid."@en .
+
+e:fm9DiscretisationAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDiscretisationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9DiscretisationAssumption"@en ;
+ rdfs:comment "Regularity or convergence assumptions."@en .
+
+e:fm9DiscretisationError a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDiscretisationAccount ; rdfs:range e:FinancialNumericalErrorAssessment ;
+ rdfs:label "fm9DiscretisationError"@en ;
+ rdfs:comment "Associated numerical-error assessment."@en .
+
+e:fm9SolverProblem a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolverAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9SolverProblem"@en ;
+ rdfs:comment "Problem whose candidate solution is sought."@en .
+
+e:fm9SolverMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolverAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9SolverMethod"@en ;
+ rdfs:comment "Underlying numerical scheme."@en .
+
+e:fm9SolverDiscretisation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolverAccount ; rdfs:range e:FinancialDiscretisationAccount ;
+ rdfs:label "fm9SolverDiscretisation"@en ;
+ rdfs:comment "Optional approximation or partition."@en .
+
+e:fm9SolverStopping a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolverAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm9SolverStopping"@en ;
+ rdfs:comment "Algorithm stopping criterion not necessarily met."@en .
+
+e:fm9SolverOutput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolverAccount ; rdfs:range e:FinancialNumericalSolutionAssessment ;
+ rdfs:label "fm9SolverOutput"@en ;
+ rdfs:comment "Assessment of a candidate solver output."@en .
+
+e:fm9SolutionProblem a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolutionAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9SolutionProblem"@en ;
+ rdfs:comment "Problem relative to which the solution is assessed."@en .
+
+e:fm9SolutionCandidate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolutionAssessment ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm9SolutionCandidate"@en ;
+ rdfs:comment "Candidate solution, not guaranteed exact."@en .
+
+e:fm9SolutionResidual a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolutionAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9SolutionResidual"@en ;
+ rdfs:comment "Error, objective residual or other numerical diagnostic."@en .
+
+e:fm9SolutionCertificate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolutionAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9SolutionCertificate"@en ;
+ rdfs:comment "Proof, verification result or numerical evidence."@en .
+
+e:fm9SolutionAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalSolutionAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9SolutionAssumption"@en ;
+ rdfs:comment "Assumptions governing interpretation of the proposed solution."@en .
+
+e:fm9ErrorOutput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm9ErrorOutput"@en ;
+ rdfs:comment "Candidate output under evaluation."@en .
+
+e:fm9ErrorSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ErrorSource"@en ;
+ rdfs:comment "Error mechanism or approximation source."@en .
+
+e:fm9ErrorBound a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ErrorBound"@en ;
+ rdfs:comment "Conditional bound or quantified error; not automatically proved."@en .
+
+e:fm9ErrorCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9ErrorCondition"@en ;
+ rdfs:comment "Conditions under which a claim about error would hold."@en .
+
+e:fm9ErrorEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9ErrorEvidence"@en ;
+ rdfs:comment "Evidence supporting or challenging the error assessment."@en .
+
+e:fm9ErrorContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNumericalErrorAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9ErrorContext"@en ;
+ rdfs:comment "Evaluation context."@en .
+
+e:fm9ConvergenceMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9ConvergenceMethod"@en ;
+ rdfs:comment "Method whose convergence is evaluated."@en .
+
+e:fm9ConvergenceCriterion a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9ConvergenceCriterion"@en ;
+ rdfs:comment "Convergence or stability claim with explicit conditions."@en .
+
+e:fm9ConvergenceEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9ConvergenceEvidence"@en ;
+ rdfs:comment "Proof, numerical challenge or test result."@en .
+
+e:fm9ConvergenceCounterexample a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9ConvergenceCounterexample"@en ;
+ rdfs:comment "Potential counterexample or falsifying result."@en .
+
+e:fm9ConvergenceLimit a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ConvergenceLimit"@en ;
+ rdfs:comment "Candidate limiting object or result."@en .
+
+e:fm9ConvergenceContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConvergenceEvidenceAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9ConvergenceContext"@en ;
+ rdfs:comment "Context and mathematical setting."@en .
+
+e:fm9CalibrationModel a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "fm9CalibrationModel"@en ;
+ rdfs:comment "Model to be calibrated."@en .
+
+e:fm9CalibrationTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:FinancialCalibrationTargetAccount ;
+ rdfs:label "fm9CalibrationTarget"@en ;
+ rdfs:comment "Calibration observation or target; may be uncertain or synthetic."@en .
+
+e:fm9CalibrationMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9CalibrationMethod"@en ;
+ rdfs:comment "Candidate calibration algorithm."@en .
+
+e:fm9CalibrationObjective a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9CalibrationObjective"@en ;
+ rdfs:comment "Fitting criterion or loss function."@en .
+
+e:fm9CalibrationParameter a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:FinancialCalibratedParameterAccount ;
+ rdfs:label "fm9CalibrationParameter"@en ;
+ rdfs:comment "Estimated parameter account."@en .
+
+e:fm9CalibrationData a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9CalibrationData"@en ;
+ rdfs:comment "Data source and transformation specification."@en .
+
+e:fm9CalibrationAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9CalibrationAssumption"@en ;
+ rdfs:comment "Structural and statistical calibration assumptions."@en .
+
+e:fm9CalibrationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9CalibrationContext"@en ;
+ rdfs:comment "Market, date, scope and reporting context."@en .
+
+e:fm9CalibrationSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationProblemAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9CalibrationSource"@en ;
+ rdfs:comment "Source version describing this calibration."@en .
+
+e:fm9TargetSubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationTargetAccount ; rdfs:range e:Entity ;
+ rdfs:label "fm9TargetSubject"@en ;
+ rdfs:comment "Subject or instrument associated with the target."@en .
+
+e:fm9TargetQuantity a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationTargetAccount ; rdfs:range e:FinancialQuantitySpecification ;
+ rdfs:label "fm9TargetQuantity"@en ;
+ rdfs:comment "Financial quantity represented by the target."@en .
+
+e:fm9TargetObservation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationTargetAccount ; rdfs:range e:FinancialPathObservationAccount ;
+ rdfs:label "fm9TargetObservation"@en ;
+ rdfs:comment "Optional observed data; may be missing or qualified."@en .
+
+e:fm9TargetSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationTargetAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9TargetSource"@en ;
+ rdfs:comment "Origin and version of target data."@en .
+
+e:fm9TargetContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationTargetAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9TargetContext"@en ;
+ rdfs:comment "Market date, location, quotation and measurement context."@en .
+
+e:fm9ParameterModel a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibratedParameterAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "fm9ParameterModel"@en ;
+ rdfs:comment "Model parameter interpretation."@en .
+
+e:fm9ParameterEstimate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibratedParameterAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ParameterEstimate"@en ;
+ rdfs:comment "Numeric or symbolic estimate or parameter set."@en .
+
+e:fm9ParameterUncertainty a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibratedParameterAccount ; rdfs:range e:FinancialUncertaintyQuantificationAssessment ;
+ rdfs:label "fm9ParameterUncertainty"@en ;
+ rdfs:comment "Uncertainty surrounding parameter inference."@en .
+
+e:fm9ParameterProblem a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibratedParameterAccount ; rdfs:range e:FinancialCalibrationProblemAccount ;
+ rdfs:label "fm9ParameterProblem"@en ;
+ rdfs:comment "Calibration problem yielding this candidate value."@en .
+
+e:fm9ParameterSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibratedParameterAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9ParameterSource"@en ;
+ rdfs:comment "Source for recorded parameter result."@en .
+
+e:fm9FitProblem a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:FinancialCalibrationProblemAccount ;
+ rdfs:label "fm9FitProblem"@en ;
+ rdfs:comment "Calibration problem assessed."@en .
+
+e:fm9FitResidual a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9FitResidual"@en ;
+ rdfs:comment "Model-data discrepancy or fit statistic."@en .
+
+e:fm9FitIdentification a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9FitIdentification"@en ;
+ rdfs:comment "Identifiability or uniqueness claim under assumptions."@en .
+
+e:fm9FitOutOfSample a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9FitOutOfSample"@en ;
+ rdfs:comment "Out-of-sample or challenge evidence."@en .
+
+e:fm9FitAlternative a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:FinancialCalibrationProblemAccount ;
+ rdfs:label "fm9FitAlternative"@en ;
+ rdfs:comment "Competing calibration problem or identification."@en .
+
+e:fm9FitContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialCalibrationQualityAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9FitContext"@en ;
+ rdfs:comment "Evaluation conditions."@en .
+
+e:fm9DesignDriver a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
+ rdfs:label "fm9DesignDriver"@en ;
+ rdfs:comment "Nominated stochastic or nonstandard driver."@en .
+
+e:fm9DesignLaw a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:FinancialUncertaintyModelAccount ;
+ rdfs:label "fm9DesignLaw"@en ;
+ rdfs:comment "Probability, ambiguity or other uncertainty specification."@en .
+
+e:fm9DesignSampling a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9DesignSampling"@en ;
+ rdfs:comment "Sampling or simulation scheme."@en .
+
+e:fm9DesignHorizon a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9DesignHorizon"@en ;
+ rdfs:comment "Time or other simulation extent."@en .
+
+e:fm9DesignSeed a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9DesignSeed"@en ;
+ rdfs:comment "Reproducibility setting, if supplied."@en .
+
+e:fm9DesignAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9DesignAssumption"@en ;
+ rdfs:comment "Data-generating assumptions."@en .
+
+e:fm9DesignSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationDesignAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9DesignSource"@en ;
+ rdfs:comment "Versioned simulation design source."@en .
+
+e:fm9SimulationDesign a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:FinancialSimulationDesignAccount ;
+ rdfs:label "fm9SimulationDesign"@en ;
+ rdfs:comment "Design generating the simulation."@en .
+
+e:fm9SimulationTrajectory a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9SimulationTrajectory"@en ;
+ rdfs:comment "Synthetic path or simulated outcomes, not observed realisations."@en .
+
+e:fm9SimulationEstimate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm9SimulationEstimate"@en ;
+ rdfs:comment "Candidate numerical estimate or output."@en .
+
+e:fm9SimulationEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9SimulationEvidence"@en ;
+ rdfs:comment "Diagnostic or verification evidence."@en .
+
+e:fm9SimulationError a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:FinancialNumericalErrorAssessment ;
+ rdfs:label "fm9SimulationError"@en ;
+ rdfs:comment "Numerical error or uncertainty assessment."@en .
+
+e:fm9SimulationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSimulationOutputAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9SimulationContext"@en ;
+ rdfs:comment "Execution context."@en .
+
+e:fm9EstimatorTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEstimatorAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9EstimatorTarget"@en ;
+ rdfs:comment "Estimand or mathematical target; existence is model-qualified."@en .
+
+e:fm9EstimatorSampling a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEstimatorAccount ; rdfs:range e:FinancialSimulationDesignAccount ;
+ rdfs:label "fm9EstimatorSampling"@en ;
+ rdfs:comment "Sampling design or data-generating procedure."@en .
+
+e:fm9EstimatorAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEstimatorAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9EstimatorAssumption"@en ;
+ rdfs:comment "Conditions for claimed statistical properties."@en .
+
+e:fm9EstimatorOutput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEstimatorAccount ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm9EstimatorOutput"@en ;
+ rdfs:comment "Candidate computed estimate."@en .
+
+e:fm9EstimatorProperty a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEstimatorAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm9EstimatorProperty"@en ;
+ rdfs:comment "Claims such as consistency or unbiasedness; not inferred automatically."@en .
+
+e:fm9UncertaintyResult a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm9UncertaintyResult"@en ;
+ rdfs:comment "Candidate result whose uncertainty is evaluated."@en .
+
+e:fm9UncertaintyStatistical a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9UncertaintyStatistical"@en ;
+ rdfs:comment "Sampling variability, stochastic error or imprecise probability."@en .
+
+e:fm9UncertaintyNumerical a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:FinancialNumericalErrorAssessment ;
+ rdfs:label "fm9UncertaintyNumerical"@en ;
+ rdfs:comment "Numerical or discretisation error."@en .
+
+e:fm9UncertaintyStructural a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm9UncertaintyStructural"@en ;
+ rdfs:comment "Model assumptions or structural uncertainty."@en .
+
+e:fm9UncertaintyEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9UncertaintyEvidence"@en ;
+ rdfs:comment "Support or challenge to uncertainty claims."@en .
+
+e:fm9UncertaintyContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyQuantificationAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9UncertaintyContext"@en ;
+ rdfs:comment "Task-dependent evaluation scope."@en .
+
+e:fm9ComparisonMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialAlgorithmComparisonAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9ComparisonMethod"@en ;
+ rdfs:comment "One candidate numerical method."@en .
+
+e:fm9ComparisonAlternative a owl:ObjectProperty ;
+ rdfs:domain e:FinancialAlgorithmComparisonAccount ; rdfs:range e:FinancialNumericalMethodAccount ;
+ rdfs:label "fm9ComparisonAlternative"@en ;
+ rdfs:comment "Comparator numerical method."@en .
+
+e:fm9ComparisonCriterion a owl:ObjectProperty ;
+ rdfs:domain e:FinancialAlgorithmComparisonAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ComparisonCriterion"@en ;
+ rdfs:comment "Error, runtime, robustness, interpretability or new criterion."@en .
+
+e:fm9ComparisonEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialAlgorithmComparisonAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9ComparisonEvidence"@en ;
+ rdfs:comment "Evidence of comparative performance."@en .
+
+e:fm9ComparisonContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialAlgorithmComparisonAccount ; rdfs:range e:Context ;
+ rdfs:label "fm9ComparisonContext"@en ;
+ rdfs:comment "Problem and computing environment."@en .
+
+e:fm9ReproducibilityExperiment a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:FinancialComputationalExperimentAccount ;
+ rdfs:label "fm9ReproducibilityExperiment"@en ;
+ rdfs:comment "Computational study under review."@en .
+
+e:fm9ReproducibilityImplementation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ReproducibilityImplementation"@en ;
+ rdfs:comment "Code and software environment record."@en .
+
+e:fm9ReproducibilityData a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9ReproducibilityData"@en ;
+ rdfs:comment "Input data provenance and transformations."@en .
+
+e:fm9ReproducibilityEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9ReproducibilityEvidence"@en ;
+ rdfs:comment "Replication or discrepancy evidence."@en .
+
+e:fm9ReproducibilityVersion a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9ReproducibilityVersion"@en ;
+ rdfs:comment "Document or code release version."@en .
+
+e:fm9ReproducibilityCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalReproducibilityAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9ReproducibilityCondition"@en ;
+ rdfs:comment "Reproducibility conditions."@en .
+
+e:fm9GeneralisationSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9GeneralisationSource"@en ;
+ rdfs:comment "Mathematical or computational source mechanism."@en .
+
+e:fm9GeneralisationTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm9GeneralisationTarget"@en ;
+ rdfs:comment "Potentially unfamiliar target problem or domain."@en .
+
+e:fm9GeneralisationBridge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9GeneralisationBridge"@en ;
+ rdfs:comment "Conditional structural transfer premise."@en .
+
+e:fm9GeneralisationChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9GeneralisationChallenge"@en ;
+ rdfs:comment "Counterexample or limitation."@en .
+
+e:fm9GeneralisationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalGeneralisationAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9GeneralisationContext"@en ;
+ rdfs:comment "Scope of transfer."@en .
+
+e:fm9RegulatorySource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm9RegulatorySource"@en ;
+ rdfs:comment "Regulatory text version, e.g. SR 26-2, effective as applicable."@en .
+
+e:fm9RegulatorySubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Entity ;
+ rdfs:label "fm9RegulatorySubject"@en ;
+ rdfs:comment "Institution, model or model use under review."@en .
+
+e:fm9RegulatoryScope a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm9RegulatoryScope"@en ;
+ rdfs:comment "Jurisdiction, regulatory regime, entity type and time."@en .
+
+e:fm9RegulatoryRequirement a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm9RegulatoryRequirement"@en ;
+ rdfs:comment "Attributed regulatory expectation or requirement, not assumed applicable."@en .
+
+e:fm9RegulatoryEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialComputationalRegulatoryAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm9RegulatoryEvidence"@en ;
+ rdfs:comment "Evidence relevant to regulatory review."@en .

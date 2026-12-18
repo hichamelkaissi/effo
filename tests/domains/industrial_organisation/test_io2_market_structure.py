@@ -9,10 +9,10 @@ ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / 'ontology/domains/industrial-organisation/industrial-organisation-market-structure.ttl'
 FOUNDATIONS = ROOT / 'ontology/domains/industrial-organisation/industrial-organisation-foundations.ttl'
 CLASSES = {'MarketStructureSpecification', 'MarketParticipationRecord', 'MarketStructureIndicator', 'MarketPowerAssessment', 'RivalryMechanismAccount', 'CompetitionScenarioComparison'}
-PROPS = {'ioStructureScope', 'ioStructureModel', 'ioStructureParticipation', 'ioStructureIndicator', 'ioStructureClaim',
-'ioParticipationActor', 'ioParticipationScope', 'ioParticipationClaim', 'ioIndicatorScope', 'ioIndicatorClaim', 'ioIndicatorEvidence',
-'ioIndicatorMethod', 'ioPowerActor', 'ioPowerScope', 'ioPowerClaim', 'ioPowerEvidence', 'ioPowerConstraint', 'ioPowerModel',
-'ioRivalryStructure', 'ioRivalryConstraint', 'ioRivalryClaim', 'ioRivalryGame', 'ioComparisonStructure', 'ioComparisonPower', 'ioComparisonClaim'}
+PROPS = {'marketStructureSpecificationScope', 'marketStructureSpecificationModel', 'marketStructureSpecificationParticipation', 'marketStructureSpecificationIndicator', 'marketStructureSpecificationClaim',
+'marketParticipationRecordActor', 'marketParticipationRecordScope', 'marketParticipationRecordClaim', 'marketStructureIndicatorScope', 'marketStructureIndicatorClaim', 'marketStructureIndicatorEvidence',
+'marketStructureIndicatorMethod', 'marketPowerAssessmentActor', 'marketPowerAssessmentScope', 'marketPowerAssessmentClaim', 'marketPowerAssessmentEvidence', 'marketPowerAssessmentConstraint', 'marketPowerAssessmentModel',
+'rivalryMechanismAccountStructure', 'rivalryMechanismAccountConstraint', 'rivalryMechanismAccountClaim', 'rivalryMechanismAccountGame', 'competitionScenarioComparisonStructure', 'competitionScenarioComparisonPower', 'competitionScenarioComparisonClaim'}
 
 @pytest.fixture(scope='module')
 def g():
@@ -78,8 +78,8 @@ def test_indicator_is_not_automatically_market_power(g):
     assert (E.MarketStructureIndicator,RDFS.subClassOf,E.MarketPowerAssessment) not in g
     assert not list(g.triples((E.MarketStructureIndicator,OWL.equivalentClass,None)))
     assert not list(g.triples((None,OWL.propertyChainAxiom,None)))
-    assert (E.ioStructureIndicator,RDFS.range,E.MarketStructureIndicator) in g
-    assert (E.ioPowerEvidence,RDFS.domain,E.MarketPowerAssessment) in g
+    assert (E.marketStructureSpecificationIndicator,RDFS.range,E.MarketStructureIndicator) in g
+    assert (E.marketPowerAssessmentEvidence,RDFS.domain,E.MarketPowerAssessment) in g
 
 def test_novel_cross_side_market_competing_scopes_and_mechanisms(g):
     """Compositional KG involving future platform with unsettled boundaries and asymmetric constraints."""
@@ -88,24 +88,24 @@ def test_novel_cross_side_market_competing_scopes_and_mechanisms(g):
     for s in [x.scope_core,x.scope_ecosystem]: data.add((s,RDF.type,E.MarketScopeAssessment))
     for m,s in [(x.structure_narrow,x.scope_core),(x.structure_wide,x.scope_ecosystem)]:
         data.add((m,RDF.type,E.MarketStructureSpecification))
-        data.add((m,E.ioStructureScope,s))
-        data.add((m,E.ioStructureIndicator,x.concentration_measure))
+        data.add((m,E.marketStructureSpecificationScope,s))
+        data.add((m,E.marketStructureSpecificationIndicator,x.concentration_measure))
     data.add((x.concentration_measure,RDF.type,E.MarketStructureIndicator))
-    data.add((x.concentration_measure,E.ioIndicatorClaim,x.hhi_estimate_claim))
+    data.add((x.concentration_measure,E.marketStructureIndicatorClaim,x.hhi_estimate_claim))
     for explanation in [x.account_network_feedback,x.account_low_search_cost]:
         data.add((explanation,RDF.type,E.RivalryMechanismAccount))
-        data.add((explanation,E.ioRivalryStructure,x.structure_wide))
+        data.add((explanation,E.rivalryMechanismAccountStructure,x.structure_wide))
     data.add((x.comp,RDF.type,E.CompetitionScenarioComparison))
-    for s in [x.structure_narrow,x.structure_wide]: data.add((x.comp,E.ioComparisonStructure,s))
-    assert len(set(data.objects(x.comp,E.ioComparisonStructure)))==2
-    assert len(set(data.subjects(E.ioRivalryStructure,x.structure_wide)))==2
-    assert len(set(data.objects(x.structure_wide,E.ioStructureIndicator)))==1
+    for s in [x.structure_narrow,x.structure_wide]: data.add((x.comp,E.competitionScenarioComparisonStructure,s))
+    assert len(set(data.objects(x.comp,E.competitionScenarioComparisonStructure)))==2
+    assert len(set(data.subjects(E.rivalryMechanismAccountStructure,x.structure_wide)))==2
+    assert len(set(data.objects(x.structure_wide,E.marketStructureSpecificationIndicator)))==1
     assert not list(data.subjects(RDF.type,E.MarketPowerAssessment))
-    assert not list(data.triples((None,E.ioPowerClaim,None)))
+    assert not list(data.triples((None,E.marketPowerAssessmentClaim,None)))
 
 def test_firm_not_implied_sole_participant(g):
-    assert (E.ioParticipationActor,RDFS.range,E.Entity) in g
-    assert (E.ioPowerActor,RDFS.range,E.Entity) in g
+    assert (E.marketParticipationRecordActor,RDFS.range,E.Entity) in g
+    assert (E.marketPowerAssessmentActor,RDFS.range,E.Entity) in g
 
 def test_regulatory_sources_are_links_not_universal_rules(g):
     links={str(x) for x in g.objects(O,RDFS.seeAlso)}

@@ -16,7 +16,7 @@ def test_ranges_reference_declared_distinct_core_classes():
     assert (E.EconomicAgent,OWL.disjointWith,E.ModelAgentRepresentation) in core
     for file, actual, modeled in [
         ("microeconomics-uncertainty.ttl", E.uncertaintyBeliefAgent, E.uncertaintyBeliefModelAgent),
-        ("microeconomics-general-equilibrium.ttl", E.geAgentIdentity, E.geModelAgentIdentity),
+        ("microeconomics-general-equilibrium.ttl", E.economyAgentSpecificationIdentity, E.economyAgentSpecificationModelAgentIdentity),
     ]:
         g=load_graph(ROOT/"ontology/domains/microeconomics"/file)
         assert (actual,RDFS.range,E.EconomicAgent) in g
@@ -49,18 +49,18 @@ def test_general_equilibrium_actual_and_model_subjects():
     g=load_graph(GFILE)
     assert equilibrium_conforms(g)
     assert (G.person,RDF.type,E.EconomicAgent) in g
-    assert (G.representativeParticipant,E.geModelAgentIdentity,G.representativeHousehold) in g
+    assert (G.representativeParticipant,E.economyAgentSpecificationModelAgentIdentity,G.representativeHousehold) in g
 
 @pytest.mark.parametrize("case",["missing","both","wrong-type","model-mismatch"])
 def test_general_equilibrium_negative_attributions(case):
     g=load_graph(GFILE)
     if case=='missing':
-        g.remove((G.participant,E.geAgentIdentity,G.person))
+        g.remove((G.participant,E.economyAgentSpecificationIdentity,G.person))
     elif case=='both':
-        g.add((G.participant,E.geModelAgentIdentity,G.representativeHousehold))
+        g.add((G.participant,E.economyAgentSpecificationModelAgentIdentity,G.representativeHousehold))
     elif case=='wrong-type':
-        g.remove((G.participant,E.geAgentIdentity,G.person))
-        g.add((G.participant,E.geAgentIdentity,G.representativeHousehold))
+        g.remove((G.participant,E.economyAgentSpecificationIdentity,G.person))
+        g.add((G.participant,E.economyAgentSpecificationIdentity,G.representativeHousehold))
     else:
         g.remove((G.representativeHousehold,E.representedInSpecification,G.model))
         g.add((G.representativeHousehold,E.representedInSpecification,G.countermodel))

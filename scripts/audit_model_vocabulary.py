@@ -142,18 +142,18 @@ def validate(root: Path = ROOT):
             errors.append(f"Incomplete review candidate: {name}")
 
     # This tempting subproperty entails a contradiction under the frozen OWL
-    # foundation: mmFamily's subject is a ModelSpecification, while the
+    # foundation: macroeconomicModelCaseFamily's subject is a ModelSpecification, while the
     # target's domain is ScientificModel; those two classes are disjoint.
-    if (E.mmFamily, RDFS.domain, E.MacroeconomicModelCase) not in ontology:
-        errors.append("mmFamily domain changed; revisit its non-mapping rationale")
+    if (E.macroeconomicModelCaseFamily, RDFS.domain, E.MacroeconomicModelCase) not in ontology:
+        errors.append("macroeconomicModelCaseFamily domain changed; revisit its non-mapping rationale")
     if (E.memberOfFamily, RDFS.domain, E.ScientificModel) not in ontology:
         errors.append("memberOfFamily domain changed; revisit its non-mapping rationale")
     if not sub_class_of(ontology, E.MacroeconomicModelCase, E.ModelSpecification):
         errors.append("Macro model not scoped to ModelSpecification")
     if (E.ScientificModel, OWL.disjointWith, E.ModelSpecification) not in ontology:
         errors.append("Disjoint model/model specification guard has changed")
-    if (E.mmFamily, RDFS.subPropertyOf, E.memberOfFamily) in combined:
-        errors.append("The dangerous mmFamily/memberOfFamily bridge is present")
+    if (E.macroeconomicModelCaseFamily, RDFS.subPropertyOf, E.memberOfFamily) in combined:
+        errors.append("The dangerous macroeconomicModelCaseFamily/memberOfFamily bridge is present")
 
     # The independent opt-in mapping does not expand historic imports.
     for path in files:

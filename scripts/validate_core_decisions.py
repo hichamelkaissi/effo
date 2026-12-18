@@ -57,7 +57,7 @@ def validate(g,*,root=ROOT):
             require(len(set(g.subjects(E.preferenceComparison,pair)))==1,'Comparison must have one relation owner')
     for n in nodes(E.UtilityRepresentation):
         fn=val(n,'utilityFunction')
-        for p in ('mathDomain','mathCodomain'):require(member(val(fn,p),E.MathematicalSet),'Named function domain and codomain required')
+        for p in ('mathematicalFunctionDomain','mathematicalFunctionCodomain'):require(member(val(fn,p),E.MathematicalSet),'Named function domain and codomain required')
     for n in nodes(E.ObservedChoiceRecord):
         s=val(n,'choiceSituation');require(set(g.objects(n,E.selectedAlternative))<=set(g.objects(s,E.feasibleAlternative)),'Selected alternative outside scope')
     for n in nodes(E.IncentiveDescription):

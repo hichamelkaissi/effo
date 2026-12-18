@@ -11,12 +11,12 @@ from scripts.rr1_referent_acceptance import (
 )
 
 ABOUTNESS = {E.measurementSubject, E.valueSubject, E.externalRelationSubject,
-             E.ief5ExposureBearer, E.ief6DisturbanceSubject,
-             E.ief6AdjustmentSubject, E.ief6InterventionTarget}
-ATTRIBUTION = {E.externalRelationSource, E.ief5ViewSource, E.ief5LinkSource,
-               E.ief6HypothesisSource, E.ief6ScenarioSource}
-PROPOSITION = {E.externalRelationProposition, E.ief6HypothesisPremise,
-               E.ief6HypothesisConclusion}
+             E.internationalExposureDescriptionBearer, E.disturbanceDescriptionSubject,
+             E.adjustmentDescriptionSubject, E.policyInterventionDescriptionTarget}
+ATTRIBUTION = {E.externalRelationSource, E.scopedNetworkViewDescriptionSource, E.scopedNetworkLinkDescriptionSource,
+               E.scopedMechanismHypothesisSource, E.interdisciplinaryScenarioDescriptionSource}
+PROPOSITION = {E.externalRelationProposition, E.scopedMechanismHypothesisPremise,
+               E.scopedMechanismHypothesisConclusion}
 
 
 def schema():
@@ -70,7 +70,7 @@ def test_denotation_entails_aboutness_not_identity_or_world_fact():
 def test_source_and_premise_are_not_denotations():
     g=Graph()
     g.add((H.note,E.externalRelationSource,H.source))
-    g.add((H.hyp,E.ief6HypothesisPremise,H.claim))
+    g.add((H.hyp,E.scopedMechanismHypothesisPremise,H.claim))
     result=closure(schema(),g)
     assert (H.note,E.representationSource,H.source) in result
     assert (H.hyp,E.representationProposition,H.claim) in result

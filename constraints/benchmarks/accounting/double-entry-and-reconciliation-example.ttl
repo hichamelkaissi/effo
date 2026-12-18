@@ -12,7 +12,7 @@ e:ConventionalDoubleEntryExampleShape a sh:NodeShape ;
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
    { SELECT $this (COUNT(DISTINCT ?p) AS ?n)
-     WHERE { $this e:accEntryPosting ?p . }
+     WHERE { $this e:accountingJournalEntryPosting ?p . }
      GROUP BY $this }
    FILTER (?n < 2)
  }""" ] ;
@@ -20,9 +20,9 @@ e:ConventionalDoubleEntryExampleShape a sh:NodeShape ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accEntryPosting ?p .
+  $this e:accountingJournalEntryPosting ?p .
   FILTER NOT EXISTS {
-    ?p e:accPostingDirection ?direction ; e:accPostingAmount ?q .
+    ?p e:accountingPostingDirection ?direction ; e:accountingPostingAmount ?q .
     ?q e:quantityNumber ?amount ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
     FILTER(LCASE(STR(?direction)) IN ("debit", "credit") &&
            DATATYPE(?amount) IN (xsd:decimal,xsd:integer,xsd:int,xsd:double,xsd:float) &&
@@ -32,9 +32,9 @@ e:ConventionalDoubleEntryExampleShape a sh:NodeShape ;
  sh:sparql [ sh:message "Conventional entry has inconsistent units between postings." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-  $this e:accEntryPosting ?p1, ?p2 .
-  ?p1 e:accPostingAmount/e:quantityUnit ?u1 .
-  ?p2 e:accPostingAmount/e:quantityUnit ?u2 .
+  $this e:accountingJournalEntryPosting ?p1, ?p2 .
+  ?p1 e:accountingPostingAmount/e:quantityUnit ?u1 .
+  ?p2 e:accountingPostingAmount/e:quantityUnit ?u2 .
   FILTER (?u1 != ?u2)
  }""" ] .
 
@@ -44,8 +44,8 @@ e:ConventionalDoubleEntryExampleShape sh:sparql [
  sh:message "Conventional entry debit total and credit total must match exactly." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  SELECT $this WHERE {
-  $this e:accEntryPosting ?posting .
-  ?posting e:accPostingDirection ?direction ; e:accPostingAmount/e:quantityNumber ?amount .
+  $this e:accountingJournalEntryPosting ?posting .
+  ?posting e:accountingPostingDirection ?direction ; e:accountingPostingAmount/e:quantityNumber ?amount .
  }
  GROUP BY $this
  HAVING (SUM(IF(LCASE(STR(?direction)) = "debit", ?amount, 0)) !=
@@ -59,7 +59,7 @@ e:NumericAccountingReconciliationExampleShape a sh:NodeShape ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
  PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE {
-  $this e:accReconciliationReported ?r ; e:accReconciliationCalculated ?c .
+  $this e:accountingReconciliationAssessmentReported ?r ; e:accountingReconciliationAssessmentCalculated ?c .
   FILTER NOT EXISTS {
    ?r e:quantityNumber ?rv ; e:quantityUnit ?ru ; e:quantityKind e:MonetaryAmount .
    ?c e:quantityNumber ?cv ; e:quantityUnit ?cu ; e:quantityKind e:MonetaryAmount .

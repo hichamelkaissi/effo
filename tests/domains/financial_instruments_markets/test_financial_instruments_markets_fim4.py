@@ -152,8 +152,8 @@ NETWORK_SOURCE_JOIN = '''PREFIX e: <https://w3id.org/effo/>
 SELECT DISTINCT ?spec ?instruction ?netting WHERE {
   ?spec e:clearingInstruction ?instruction ; e:clearingNettingRecord ?netting ;
         e:clearingSource ?source .
-  ?instruction e:fnInstructionSource ?source .
-  ?netting e:fnNetSetSource ?source .
+  ?instruction e:financialNetworkPaymentInstructionSource ?source .
+  ?netting e:financialNetworkNettingSetNetSetSource ?source .
 }'''
 
 EVIDENCE_JOIN = '''PREFIX e: <https://w3id.org/effo/>
@@ -346,8 +346,8 @@ def test_mutations_break_only_relevant_documentary_join(finance, predicate, old,
 
 def test_broken_network_provenance_or_payment_context_breaks_correspondence(finance):
     graph = clone(finance)
-    graph.remove((S.paymentInstruction, E.fnInstructionSource, F.dealerReport))
-    graph.add((S.paymentInstruction, E.fnInstructionSource, F.pricingStudy))
+    graph.remove((S.paymentInstruction, E.financialNetworkPaymentInstructionSource, F.dealerReport))
+    graph.add((S.paymentInstruction, E.financialNetworkPaymentInstructionSource, F.pricingStudy))
     assert rows(graph, NETWORK_SOURCE_JOIN) == set()
     graph = clone(finance)
     graph.remove((S.independentlyRecordedPayment, E.activityContext, F.secondaryContext))

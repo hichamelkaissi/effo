@@ -29,13 +29,13 @@ SHAPES = Path('constraints/foundations/guarded-generalisation-review.ttl')
 REVIEW = Path('tests/fixtures/representation-referent/rr3_review_cases.ttl')
 
 FIELDS = {
-    'source_interpretation': E.rr3SourceInterpretation,
-    'target_interpretation': E.rr3TargetInterpretation,
-    'source_context': E.rr3SourceContext,
-    'target_context': E.rr3TargetContext,
-    'review_context': E.rr3ReviewContext,
-    'review_source': E.rr3ReviewSource,
-    'candidate_conclusion': E.rr3CandidateConclusion,
+    'source_interpretation': E.scopedGeneralisationAssessmentSourceInterpretation,
+    'target_interpretation': E.scopedGeneralisationAssessmentTargetInterpretation,
+    'source_context': E.scopedGeneralisationAssessmentSourceContext,
+    'target_context': E.scopedGeneralisationAssessmentTargetContext,
+    'review_context': E.scopedGeneralisationAssessmentReviewContext,
+    'review_source': E.scopedGeneralisationAssessmentReviewSource,
+    'candidate_conclusion': E.scopedGeneralisationAssessmentCandidateConclusion,
 }
 
 
@@ -74,7 +74,7 @@ def schema_check(root=ROOT):
         for term in t.subjects(RDF.type, kind):
             if not t.value(term, RDFS.label) or not t.value(term, RDFS.comment):
                 errors.append('undocumented term: '+str(term))
-    if (E.rr3CandidateConclusion, RDFS.subPropertyOf, E.representationDenotes) in t:
+    if (E.scopedGeneralisationAssessmentCandidateConclusion, RDFS.subPropertyOf, E.representationDenotes) in t:
         errors.append('candidate conclusion entails denotation')
     return errors
 
@@ -107,8 +107,8 @@ def _g5_witness(row, candidates, g5_graph: Graph, *, nominated=None, default_pre
             direction = row.get('described_direction')
             if not direction or candidate['subject'] != {'iri':direction['from']} or candidate['object'] != {'iri':direction['to']}:
                 continue
-            needed = {(rep, str(E.ief5LinkFrom), direction['from']),
-                      (rep, str(E.ief5LinkTo), direction['to'])}
+            needed = {(rep, str(E.scopedNetworkLinkDescriptionFrom), direction['from']),
+                      (rep, str(E.scopedNetworkLinkDescriptionTo), direction['to'])}
         else:
             if set(g5_graph.objects(app,E.applicationContext)) != {ctx}:
                 continue
@@ -194,19 +194,19 @@ def evaluate(dataset: Dataset, review: Graph, *, max_reviews=500, with_g9=False,
             reasons.append('source context does not match referenced RR2 interpretation')
         if target and values['target_context'] != URIRef(target['fields']['context']):
             reasons.append('target context does not match referenced RR2 interpretation')
-        src_use = _one_uri(review, rec, E.rr3SourceG5Application)
-        tgt_use = _one_uri(review, rec, E.rr3TargetG5Application)
+        src_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentSourceG5Application)
+        tgt_use = _one_uri(review, rec, E.scopedGeneralisationAssessmentTargetG5Application)
         src_w = _g5_witness(source, g5['candidate_conclusions'], preview, nominated=src_use, default_preview=default_preview) if source else None
         tgt_w = _g5_witness(target, g5['candidate_conclusions'], preview, nominated=tgt_use, default_preview=default_preview) if target else None
         if source and src_w is None:
             reasons.append('source structural match lacks a same-scope G5 witness')
         if target and tgt_w is None:
             reasons.append('target structural match lacks a same-scope G5 witness')
-        warrant_values = set(review.objects(rec, E.rr3ReviewWarrant))
+        warrant_values = set(review.objects(rec, E.scopedGeneralisationAssessmentReviewWarrant))
         warrant = next(iter(warrant_values)) if len(warrant_values) == 1 and all(isinstance(x, URIRef) for x in warrant_values) else None
         if len(warrant_values) > 1:
             reasons.append('ambiguous warrant selection')
-        assumptions = set(review.objects(rec, E.rr3ProposedPremise))
+        assumptions = set(review.objects(rec, E.scopedGeneralisationAssessmentProposedPremise))
         if not all(isinstance(x, URIRef) for x in assumptions):
             reasons.append('non-IRI proposed premises')
         if source and values['candidate_conclusion'] and values['review_context']:
@@ -215,7 +215,7 @@ def evaluate(dataset: Dataset, review: Graph, *, max_reviews=500, with_g9=False,
                 values['review_context'], assumptions)
         else:
             warrant_reason = 'missing review prerequisites'
-        alternatives = sorted(map(str, set(review.objects(rec, E.rr3AlternativeExplanation))))
+        alternatives = sorted(map(str, set(review.objects(rec, E.scopedGeneralisationAssessmentAlternativeExplanation))))
         if not isinstance(rec, URIRef):
             reasons.append('review record requires a stable IRI')
         if reasons:
@@ -285,11 +285,11 @@ def qualified_view(report: dict) -> Dataset:
         for k,p in FIELDS.items():
             if row['fields'].get(k):
                 graph.add((s,p,URIRef(row['fields'][k])))
-        graph.add((s,E.rr3DiagnosticStatus,Literal(row['status'])))
+        graph.add((s,E.scopedGeneralisationAssessmentDiagnosticStatus,Literal(row['status'])))
         if row['warrant']:
-            graph.add((s,E.rr3ReviewWarrant,URIRef(row['warrant'])))
+            graph.add((s,E.scopedGeneralisationAssessmentReviewWarrant,URIRef(row['warrant'])))
         for alternative in row['alternatives']:
-            graph.add((s,E.rr3AlternativeExplanation,URIRef(alternative)))
+            graph.add((s,E.scopedGeneralisationAssessmentAlternativeExplanation,URIRef(alternative)))
     return out
 
 

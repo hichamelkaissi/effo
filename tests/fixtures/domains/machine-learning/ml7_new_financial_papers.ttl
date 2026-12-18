@@ -28,8 +28,8 @@ f:modelA a e:ModelSpecification . f:modelB a e:ModelSpecification .
 f:task a e:LearningTaskSpecification ; e:taskInformation f:network, f:liquidityScenario, f:derivativePayoff ;
  e:taskTarget f:target ; e:taskAssumption f:assumption .
 f:target a e:InformationContent .
-f:training a e:StatisticalDataset ; e:statDatasetSource f:paperV1 .
-f:holdout a e:StatisticalDataset ; e:statDatasetSource f:replicationV1 .
+f:training a e:StatisticalDataset ; e:statisticalDatasetSource f:paperV1 .
+f:holdout a e:StatisticalDataset ; e:statisticalDatasetSource f:replicationV1 .
 f:learning a e:MachineLearningActivity ; e:learningTask f:task ;
  e:learningInput f:training ; e:learningOutput f:modelA ; e:learningEvaluation f:evaluationA .
 f:reviewPlan a e:LearningValidationPlan ; e:validationTask f:task ;
@@ -38,19 +38,19 @@ f:reviewPlan a e:LearningValidationPlan ; e:validationTask f:task ;
 f:sourceEvidence a e:EvidenceItem ; e:evidenceSource f:paperV1 .
 f:replicationEvidence a e:EvidenceItem ; e:evidenceSource f:replicationV1 .
 f:evaluationA a e:StatisticalEvaluation ; e:assessmentTarget f:modelA ;
- e:statEvaluationDataset f:holdout ; e:assessmentConclusion e:Supports ;
- e:hasEvidence f:sourceEvidence ; e:statEvaluationConclusionRecord f:claimOld .
+ e:statisticalEvaluationDataset f:holdout ; e:assessmentConclusion e:Supports ;
+ e:hasEvidence f:sourceEvidence ; e:statisticalEvaluationConclusionRecord f:claimOld .
 f:evaluationB a e:StatisticalEvaluation ; e:assessmentTarget f:modelB ;
- e:statEvaluationDataset f:holdout ; e:assessmentConclusion e:Challenges ;
- e:hasEvidence f:replicationEvidence ; e:statEvaluationConclusionRecord f:claimReplication .
+ e:statisticalEvaluationDataset f:holdout ; e:assessmentConclusion e:Challenges ;
+ e:hasEvidence f:replicationEvidence ; e:statisticalEvaluationConclusionRecord f:claimReplication .
 f:comparison a e:ModelComparison ; e:comparisonBaseline f:modelA ;
  e:comparisonTarget f:modelB ; e:comparisonCondition f:assumption .
 
 # Cross-domain application: a forecast claim does not instantiate a loss event.
 f:bankA a e:EconomicAgent . f:bankB a e:EconomicAgent .
-f:network a e:FinancialNetworkSnapshot ; e:fnSnapshotModel f:modelA ;
- e:fnSnapshotMember f:bankA, f:bankB ; e:fnSnapshotEntry f:liability .
-f:liability a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:bankA ; e:fnEntryCreditor f:bankB .
+f:network a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotModel f:modelA ;
+ e:financialNetworkSnapshotMember f:bankA, f:bankB ; e:financialNetworkSnapshotEntry f:liability .
+f:liability a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor f:bankA ; e:financialNetworkLiabilityEntryCreditor f:bankB .
 f:liquidityScenario a e:FundingLiquidityScenarioSpecification ;
  e:liquidityScenarioSubject f:bankA ; e:liquidityScenarioModel f:modelA ;
  e:liquidityScenarioCondition f:assumption .

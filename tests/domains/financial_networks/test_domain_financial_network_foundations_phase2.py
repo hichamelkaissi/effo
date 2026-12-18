@@ -58,17 +58,17 @@ def altered(case):
     target, name = X.networkEntryBC, 'FinancialNetworkLiabilityEntry'
     if case == 'snapshot-absent-member':
         target, name = X.canonicalNetworkSnapshot, 'FinancialNetworkSnapshot'
-        g.remove((target, E.fnSnapshotMember, X.bankC))
+        g.remove((target, E.financialNetworkSnapshotMember, X.bankC))
     elif case == 'snapshot-mixed-currency':
         target, name = X.canonicalNetworkSnapshot, 'FinancialNetworkSnapshot'
-        g.set((X.networkEntryBC, E.fnEntryCurrency, Literal('USD-millions', datatype=XSD.string)))
+        g.set((X.networkEntryBC, E.financialNetworkLiabilityEntryCurrency, Literal('USD-millions', datatype=XSD.string)))
     elif case == 'snapshot-duplicate-obligation':
         target, name = X.canonicalNetworkSnapshot, 'FinancialNetworkSnapshot'
-        g.add((target, E.fnSnapshotEntry, X.networkEntryDuplicate))
-        g.add((X.networkEntryDuplicate, E.fnEntryObligation, X.obligationBC))
-        g.add((X.networkEntryDuplicate, E.fnEntryWindow, X.networkWindow))
+        g.add((target, E.financialNetworkSnapshotEntry, X.networkEntryDuplicate))
+        g.add((X.networkEntryDuplicate, E.financialNetworkLiabilityEntryObligation, X.obligationBC))
+        g.add((X.networkEntryDuplicate, E.financialNetworkLiabilityEntryWindow, X.networkWindow))
     elif case == 'reverse-debt-direction':
-        g.set((target, E.fnEntryDebtor, X.bankC))
+        g.set((target, E.financialNetworkLiabilityEntryDebtor, X.bankC))
     elif case == 'untyped-obligation':
         g.remove((X.obligationBC, RDF.type, E.FinancialDebtObligation))
     elif case == 'untyped-claim':
@@ -84,29 +84,29 @@ def altered(case):
     elif case == 'promise-reversed':
         g.set((X.promisedBtoC, E.cashFlowPayer, X.bankC))
     elif case == 'zero-nominal-amount':
-        g.set((target, E.fnEntryNominalAmount, Literal('0', datatype=XSD.decimal)))
+        g.set((target, E.financialNetworkLiabilityEntryNominalAmount, Literal('0', datatype=XSD.decimal)))
     elif case == 'entry-equated-with-obligation':
         g.add((target, OWL.sameAs, X.obligationBC))
     elif case == 'entry-is-payment':
         g.add((target, RDF.type, E.PaymentActivity))
     elif case == 'window-reversed':
         target, name = X.networkWindow, 'FinancialNetworkSettlementWindow'
-        g.set((target, E.fnWindowEarlyCutoff, Literal('2026-11-03T08:00:00Z', datatype=XSD.dateTime)))
+        g.set((target, E.financialNetworkSettlementWindowEarlyCutoff, Literal('2026-11-03T08:00:00Z', datatype=XSD.dateTime)))
     elif case == 'settlement-wrong-window':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.set((target, E.fnSettlementWindow, X.otherWindow))
+        g.set((target, E.financialNetworkSettlementRecordWindow, X.otherWindow))
     elif case == 'early-settlement-unbalanced':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.set((target, E.fnSettlementEarlyPaid, Literal('21',datatype=XSD.decimal)))
+        g.set((target, E.financialNetworkSettlementRecordEarlyPaid, Literal('21',datatype=XSD.decimal)))
     elif case == 'terminal-settlement-unbalanced':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.set((target, E.fnSettlementDefault, Literal('3',datatype=XSD.decimal)))
+        g.set((target, E.financialNetworkSettlementRecordDefault, Literal('3',datatype=XSD.decimal)))
     elif case == 'settlement-claimed-as-default-event':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
         g.add((target, RDF.type, E.FinancialLossEvent))
     elif case == 'linked-payment-wrong-direction':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.add((target, E.fnSettlementPayment, X.actualPayment))
+        g.add((target, E.financialNetworkSettlementRecordPayment, X.actualPayment))
         g.add((X.actualPayment, RDF.type, E.PaymentActivity))
         g.add((X.actualPayment, E.paymentFrom, X.bankC))
         g.add((X.actualPayment, E.paymentTo, X.bankB))
@@ -116,44 +116,44 @@ def altered(case):
         g.add((target, RDF.type, E.FinancialLossEvent))
     elif case == 'stress-unrelated-target':
         target, name = X.reverseStressHypothesis, 'FinancialNetworkStressTransmissionHypothesis'
-        g.set((target, E.fnStressTo, X.bankC))
+        g.set((target, E.financialNetworkStressTransmissionHypothesisTo, X.bankC))
     elif case == 'stress-same-endpoints':
         target, name = X.reverseStressHypothesis, 'FinancialNetworkStressTransmissionHypothesis'
-        g.set((target, E.fnStressTo, X.bankB))
+        g.set((target, E.financialNetworkStressTransmissionHypothesisTo, X.bankB))
     elif case == 'stress-asserts-causes':
         target, name = X.reverseStressHypothesis, 'FinancialNetworkStressTransmissionHypothesis'
         g.add((target, E.causes, X.bankA))
     elif case == 'linked-payment-untyped':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.add((target,E.fnSettlementPayment,X.claimedPayment))
+        g.add((target,E.financialNetworkSettlementRecordPayment,X.claimedPayment))
     elif case == 'missing-snapshot-source':
         target, name = X.canonicalNetworkSnapshot, 'FinancialNetworkSnapshot'
-        g.remove((target, E.fnSnapshotSource, None))
+        g.remove((target, E.financialNetworkSnapshotSource, None))
     elif case == 'multiple-claim-links':
-        g.add((target, E.fnEntryClaim, X.claimAB))
+        g.add((target, E.financialNetworkLiabilityEntryClaim, X.claimAB))
     elif case == 'entry-status-false-certification':
-        g.set((target, E.fnEntryStatus, Literal('verified-true',datatype=XSD.string)))
+        g.set((target, E.financialNetworkLiabilityEntryStatus, Literal('verified-true',datatype=XSD.string)))
     elif case == 'entry-nominal-negative':
-        g.set((target, E.fnEntryNominalAmount, Literal('-1',datatype=XSD.decimal)))
+        g.set((target, E.financialNetworkLiabilityEntryNominalAmount, Literal('-1',datatype=XSD.decimal)))
     elif case == 'missing-scheduled-flow':
-        g.remove((target, E.fnEntryScheduledFlow, None))
+        g.remove((target, E.financialNetworkLiabilityEntryScheduledFlow, None))
     elif case == 'wrong-exposure-type':
         target, name = X.reportedExposureBC, 'FinancialNetworkExposureAssessment'
-        g.set((target, E.fnAssessmentExposure, X.bankC))
+        g.set((target, E.financialNetworkExposureAssessmentExposure, X.bankC))
     elif case == 'settlement-false-certification':
         target, name = X.modelDeferredBC, 'FinancialNetworkSettlementRecord'
-        g.set((target, E.fnSettlementStatus, Literal('bank-default-verified',datatype=XSD.string)))
+        g.set((target, E.financialNetworkSettlementRecordStatus, Literal('bank-default-verified',datatype=XSD.string)))
     elif case == 'wrong-stress-channel':
         target, name = X.reverseStressHypothesis, 'FinancialNetworkStressTransmissionHypothesis'
-        g.set((target, E.fnStressChannel, Literal('proven-contagion',datatype=XSD.string)))
+        g.set((target, E.financialNetworkStressTransmissionHypothesisChannel, Literal('proven-contagion',datatype=XSD.string)))
     elif case == 'missing-stress-model':
         target, name = X.reverseStressHypothesis, 'FinancialNetworkStressTransmissionHypothesis'
-        g.remove((target, E.fnStressModel, None))
+        g.remove((target, E.financialNetworkStressTransmissionHypothesisModel, None))
     elif case == 'incorrect-settlement-date-literal':
         target, name = X.networkWindow, 'FinancialNetworkSettlementWindow'
-        g.set((target, E.fnWindowOpen, Literal('tomorrow',datatype=XSD.string)))
+        g.set((target, E.financialNetworkSettlementWindowOpen, Literal('tomorrow',datatype=XSD.string)))
     elif case == 'claim-is-literal':
-        g.set((target, E.fnEntryClaim, Literal('a claim', datatype=XSD.string)))
+        g.set((target, E.financialNetworkLiabilityEntryClaim, Literal('a claim', datatype=XSD.string)))
     else:
         raise ValueError('Unknown Phase 2 mutation: ' + case)
     return g, name, target
@@ -208,10 +208,10 @@ def test_six_canonical_terms_and_no_unreviewed_identity_axioms():
         assert (node, RDFS.subClassOf, E.InformationContent) in graph
     # A property assertion may not manufacture the existence of a legally
     # effective debt or payment via OWL range entailment.
-    for prop,forbidden in ((E.fnEntryObligation,E.FinancialDebtObligation),
-                           (E.fnEntryClaim,E.DirectedClaim),
-                           (E.fnEntryScheduledFlow,E.ScheduledCashFlow),
-                           (E.fnSettlementPayment,E.PaymentActivity)):
+    for prop,forbidden in ((E.financialNetworkLiabilityEntryObligation,E.FinancialDebtObligation),
+                           (E.financialNetworkLiabilityEntryClaim,E.DirectedClaim),
+                           (E.financialNetworkLiabilityEntryScheduledFlow,E.ScheduledCashFlow),
+                           (E.financialNetworkSettlementRecordPayment,E.PaymentActivity)):
         assert (prop,RDFS.range,forbidden) not in graph
 
 
@@ -223,12 +223,12 @@ def test_model_and_information_records_remain_distinct_from_events():
     assert not list(g.subjects(RDF.type,E.PaymentActivity))
     assert not list(g.subjects(RDF.type,E.FinancialLossEvent))
     assert not list(g.triples((None,OWL.sameAs,None)))
-    assert g.value(X.networkEntryAB,E.fnEntryDebtor) == X.bankA
-    assert g.value(X.networkEntryAB,E.fnEntryCreditor) == X.bankB
-    assert g.value(X.reverseStressHypothesis,E.fnStressFrom) == X.bankB
-    assert g.value(X.reverseStressHypothesis,E.fnStressTo) == X.bankA
-    assert g.value(X.modelDeferredBC,E.fnSettlementDeferred) == Literal('80',datatype=XSD.decimal)
-    assert g.value(X.modelDeferredBC,E.fnSettlementDefault) == Literal('0',datatype=XSD.decimal)
+    assert g.value(X.networkEntryAB,E.financialNetworkLiabilityEntryDebtor) == X.bankA
+    assert g.value(X.networkEntryAB,E.financialNetworkLiabilityEntryCreditor) == X.bankB
+    assert g.value(X.reverseStressHypothesis,E.financialNetworkStressTransmissionHypothesisFrom) == X.bankB
+    assert g.value(X.reverseStressHypothesis,E.financialNetworkStressTransmissionHypothesisTo) == X.bankA
+    assert g.value(X.modelDeferredBC,E.financialNetworkSettlementRecordDeferred) == Literal('80',datatype=XSD.decimal)
+    assert g.value(X.modelDeferredBC,E.financialNetworkSettlementRecordDefault) == Literal('0',datatype=XSD.decimal)
 
 
 def test_positive_fixture_satisfies_each_real_sparql_control():
@@ -283,7 +283,7 @@ def test_optional_explicit_payment_link_does_not_follow_from_a_model_record():
     g.add((payment,E.paymentFrom,X.bankB))
     g.add((payment,E.paymentTo,X.bankC))
     g.add((payment,E.paymentRelatedObligation,X.obligationBC))
-    g.add((X.modelDeferredBC,E.fnSettlementPayment,payment))
+    g.add((X.modelDeferredBC,E.financialNetworkSettlementRecordPayment,payment))
     assert hits(g,'FinancialNetworkSettlementRecord',X.modelDeferredBC) == []
     assert (X.modelDeferredBC,RDF.type,E.PaymentActivity) not in g
     assert (X.networkEntryBC,RDF.type,E.FinancialDebtObligation) not in g

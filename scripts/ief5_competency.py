@@ -61,16 +61,16 @@ def two_step_candidates(g):
     """
     out = set()
     for view in set(g.subjects(RDF.type, E.InternationalFinancialNetworkView)) | set(g.subjects(RDF.type, E.ScopedNetworkViewDescription)):
-        ctx = _one(g, view, E.ief5ViewContext)
+        ctx = _one(g, view, E.scopedNetworkViewDescriptionContext)
         if ctx is None:
             continue
         links = []
-        for link in set(g.objects(view, E.ief5ViewLink)):
+        for link in set(g.objects(view, E.scopedNetworkViewDescriptionLink)):
             if (link, RDF.type, E.CrossBorderNetworkLinkDescription) not in g and (link, RDF.type, E.ScopedNetworkLinkDescription) not in g:
                 continue
-            source = _one(g, link, E.ief5LinkFrom)
-            target = _one(g, link, E.ief5LinkTo)
-            if source is None or target is None or _one(g, link, E.ief5LinkContext) != ctx:
+            source = _one(g, link, E.scopedNetworkLinkDescriptionFrom)
+            target = _one(g, link, E.scopedNetworkLinkDescriptionTo)
+            if source is None or target is None or _one(g, link, E.scopedNetworkLinkDescriptionContext) != ctx:
                 continue
             links.append((link, source, target))
         for l1, a, b in links:
@@ -105,7 +105,7 @@ def assess(root=ROOT):
         'no_actual_stress': (H.l1, RDF.type, E.FinancialNetworkStressTransmissionHypothesis),
         'no_universal_validity': (H.mismatch, RDF.type, E.ScientificResult),
         'no_adopted_premise': (H.mismatch, E.applicationPremise, H.premise),
-        'no_link_transitive_rdf': (H.l1, E.ief5LinkTo, H.fundC),
+        'no_link_transitive_rdf': (H.l1, E.scopedNetworkLinkDescriptionTo, H.fundC),
         'no_financial_flow_from_care_link': (H.cl1, RDF.type, E.InternationalFinancialFlowDescription),
         'no_automatic_cross_border_care': (H.cl1, RDF.type, E.CrossBorderNetworkLinkDescription),
         'no_automatic_financial_care_view': (H.careView, RDF.type, E.InternationalFinancialNetworkView),

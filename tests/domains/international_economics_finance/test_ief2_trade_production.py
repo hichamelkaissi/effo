@@ -49,9 +49,9 @@ def test_nonfinancial_reuse_without_financial_reclassification():
 
 def test_direction_not_reversed_or_made_transitive():
     expanded=closure(SCHEMA, DATA_G)
-    assert (X.dependency,E.iefDependencyUpstream,X.stage1) in expanded
-    assert (X.dependency,E.iefDependencyUpstream,X.stage2) not in expanded
-    assert (X.stage1,E.iefDependencyDownstream,X.stage2) not in expanded
+    assert (X.dependency,E.productionDependencyDescriptionUpstream,X.stage1) in expanded
+    assert (X.dependency,E.productionDependencyDescriptionUpstream,X.stage2) not in expanded
+    assert (X.stage1,E.productionDependencyDescriptionDownstream,X.stage2) not in expanded
     assert (X.stage1,X.causes,X.stage2) not in expanded
 
 

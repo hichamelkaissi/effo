@@ -1,0 +1,30 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# These are record completeness/consistency checks, not an IFRS compliance test.
+e:AccountingPeriodAllocationShape a sh:NodeShape ; sh:targetClass e:AccountingPeriodAllocation ;
+ sh:property [ sh:path e:accAllocationFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAllocationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAllocationRecognisedPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAllocationCashPeriod ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAllocationEntry ; sh:class e:AccountingJournalEntry ] ;
+ sh:property [ sh:path e:accAllocationRecognition ; sh:class e:AccountingRecognitionRecord ] ;
+ sh:property [ sh:path e:accAllocationRationale ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "The period allocation and a linked recognition record cannot specify different accounting frameworks." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accAllocationFramework ?f ; e:accAllocationRecognition ?r .
+ ?r e:recognitionFramework ?other . FILTER (?other != ?f) }""" ] .
+
+e:AccountingMeasurementAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingMeasurementAssessment ;
+ sh:property [ sh:path e:accAssessmentFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accAssessmentSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accAssessmentPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accAssessmentMeasurement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MonetaryMeasurement ] ;
+ sh:property [ sh:path e:accAssessmentRecognition ; sh:class e:AccountingRecognitionRecord ] ;
+ sh:property [ sh:path e:accAssessmentRationale ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accAssessmentUncertainty ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "A linked recognition record specifies another accounting framework." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE { $this e:accAssessmentFramework ?f ; e:accAssessmentRecognition ?r .
+ ?r e:recognitionFramework ?other . FILTER (?other != ?f) }""" ] .

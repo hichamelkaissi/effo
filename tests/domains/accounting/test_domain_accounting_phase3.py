@@ -44,16 +44,16 @@ def test_release_is_domain_independent_and_frozen():
 
 def test_derecognition_without_replacement_and_initial_without_predecessor():
  g=fixture()
- assert (P.derecognition,E.accTransBefore,P.prior) in g
- assert not list(g.objects(P.derecognition,E.accTransAfter))
- assert (P.initial,E.accTransAfter,P.later) in g
- assert not list(g.objects(P.initial,E.accTransBefore))
+ assert (P.derecognition,E.accountingRecognitionTransitionTransBefore,P.prior) in g
+ assert not list(g.objects(P.derecognition,E.accountingRecognitionTransitionTransAfter))
+ assert (P.initial,E.accountingRecognitionTransitionTransAfter,P.later) in g
+ assert not list(g.objects(P.initial,E.accountingRecognitionTransitionTransBefore))
  assert (P.prior,RDF.type,E.AccountingRecognitionRecord) in g
 
 def test_narrative_line_allowed_without_numeric_measurement():
  g=fixture()
- assert (P.statement,E.accStatementLine,P.child) in g
- assert not list(g.objects(P.child,E.accLineMeasurement))
+ assert (P.statement,E.accountingFinancialStatementLine,P.child) in g
+ assert not list(g.objects(P.child,E.accountingStatementLineMeasurement))
 
 def test_no_hardcoded_reporting_kinds_or_account_categories():
  sh=shapes()
@@ -62,10 +62,10 @@ def test_no_hardcoded_reporting_kinds_or_account_categories():
  assert (E.AccountingRecognitionTransition,RDFS.subClassOf,E.InformationContent) in Graph().parse(ROOT/NEW,format='turtle')
 
 @pytest.mark.parametrize('shape,subject,predicate,expected',[
- ('AccountingRecognitionTransitionShape','transition','accTransFramework',1),
- ('AccountingRecognitionTransitionShape','transition','accTransBefore',1),
- ('AccountingStatementRelationShape','relationship','accRelParentLine',1),
- ('AccountingStatementRelationShape','relationship','accRelChildLine',1),
+ ('AccountingRecognitionTransitionShape','transition','accountingRecognitionTransitionTransFramework',1),
+ ('AccountingRecognitionTransitionShape','transition','accountingRecognitionTransitionTransBefore',1),
+ ('AccountingStatementRelationShape','relationship','accountingStatementRelationRelParentLine',1),
+ ('AccountingStatementRelationShape','relationship','accountingStatementRelationRelChildLine',1),
 ])
 def test_sparql_query_rules_evaluate_not_just_parse(shape,subject,predicate,expected):
  sh=shapes();items=[str(sh.value(node,SH.select)) for node in sh.objects(E[shape],SH.sparql)]
@@ -74,10 +74,10 @@ def test_sparql_query_rules_evaluate_not_just_parse(shape,subject,predicate,expe
  good=fixture()
  assert all(not list(good.query(q,initBindings={'this':P[subject]})) for q in items)
  wrong=fixture()
- if predicate=='accTransFramework':wrong.set((P.transition,E.accTransFramework,P.otherFramework))
- elif predicate=='accTransBefore':wrong.set((P.transition,E.accTransBefore,P.later))
- elif predicate=='accRelParentLine':wrong.set((P.relationship,E.accRelParentLine,P.unknownLine))
- else:wrong.set((P.relationship,E.accRelChildLine,P.parent))
+ if predicate=='accountingRecognitionTransitionTransFramework':wrong.set((P.transition,E.accountingRecognitionTransitionTransFramework,P.otherFramework))
+ elif predicate=='accountingRecognitionTransitionTransBefore':wrong.set((P.transition,E.accountingRecognitionTransitionTransBefore,P.later))
+ elif predicate=='accountingStatementRelationRelParentLine':wrong.set((P.relationship,E.accountingStatementRelationRelParentLine,P.unknownLine))
+ else:wrong.set((P.relationship,E.accountingStatementRelationRelChildLine,P.parent))
  assert sum(bool(list(wrong.query(q,initBindings={'this':P[subject]}))) for q in items)>=expected
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
@@ -86,19 +86,19 @@ def test_combined_positive_real_engine():
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
 @pytest.mark.parametrize('who,path',[
- ('transition','accTransFramework'),('transition','accTransPeriod'),('transition','accTransSource'),
- ('relationship','accRelStatement'),('relationship','accRelParentLine'),('relationship','accRelChildLine'),
- ('relationship','accRelSource')])
+ ('transition','accountingRecognitionTransitionTransFramework'),('transition','accountingRecognitionTransitionTransPeriod'),('transition','accountingRecognitionTransitionTransSource'),
+ ('relationship','accountingStatementRelationRelStatement'),('relationship','accountingStatementRelationRelParentLine'),('relationship','accountingStatementRelationRelChildLine'),
+ ('relationship','accountingStatementRelationRelSource')])
 def test_missing_fields_rejected(who,path):
  g=fixture();g.remove((P[who],E[path],None));ok,report=real_conforms(g)
  assert not ok,(who,path,report)
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
 def test_transition_must_have_before_or_after():
- g=fixture();g.remove((P.transition,E.accTransBefore,None));g.remove((P.transition,E.accTransAfter,None))
+ g=fixture();g.remove((P.transition,E.accountingRecognitionTransitionTransBefore,None));g.remove((P.transition,E.accountingRecognitionTransitionTransAfter,None))
  ok,report=real_conforms(g);assert not ok,report
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
 def test_new_unfamiliar_relationship_permitted():
- g=fixture();g.set((P.relationship,E.accRelKind,Literal('new nonmonetary reporting grouping',datatype=XSD.string)))
+ g=fixture();g.set((P.relationship,E.accountingStatementRelationRelKind,Literal('new nonmonetary reporting grouping',datatype=XSD.string)))
  ok,report=real_conforms(g);assert ok,report

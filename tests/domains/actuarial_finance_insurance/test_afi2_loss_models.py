@@ -69,25 +69,25 @@ def test_qualified_observations_never_equal_realised_loss():
 
 def test_aggregate_components_infer_broader_component_relation():
     g=graph()
-    for p in [E.afi2AggregateFrequencyModel,E.afi2AggregateSeverityModel]:
-        assert (p,RDFS.subPropertyOf,E.afi2AggregationComponentModel) in g
-    assert (E.afi2AggregationComponentModel,RDFS.range,E.ActuarialLossModelAccount) in g
-    assert not list(g.triples((E.afi2AggregateDependence,RDF.type,OWL.FunctionalProperty)))
-    assert not list(g.triples((E.afi2AggregationComponentModel,RDF.type,OWL.FunctionalProperty)))
+    for p in [E.aggregateLossModelAccountFrequencyModel,E.aggregateLossModelAccountSeverityModel]:
+        assert (p,RDFS.subPropertyOf,E.aggregateLossModelAccountAggregationComponentModel) in g
+    assert (E.aggregateLossModelAccountAggregationComponentModel,RDFS.range,E.ActuarialLossModelAccount) in g
+    assert not list(g.triples((E.aggregateLossModelAccountDependence,RDF.type,OWL.FunctionalProperty)))
+    assert not list(g.triples((E.aggregateLossModelAccountAggregationComponentModel,RDF.type,OWL.FunctionalProperty)))
 
 def test_new_model_rival_and_unseen_mechanism_fixture():
     # A model with a previously unnamed catastrophe mechanism is expressible
     # without adding that mechanism as a subclass or asserting occurrence.
     g=graph(); x=Namespace('urn:afi2:synthetic:')
     g.add((x.novelModel,RDF.type,E.AggregateLossModelAccount))
-    g.add((x.novelModel,E.afi2AggregateDependence,x.newMechanism))
+    g.add((x.novelModel,E.aggregateLossModelAccountDependence,x.newMechanism))
     g.add((x.rivalModel,RDF.type,E.AggregateLossModelAccount))
     g.add((x.comparison,RDF.type,E.LossModelComparisonAccount))
-    g.add((x.comparison,E.afi2ComparisonCandidate,x.novelModel))
-    g.add((x.comparison,E.afi2ComparisonCandidate,x.rivalModel))
-    assert len(list(g.objects(x.comparison,E.afi2ComparisonCandidate)))==2
+    g.add((x.comparison,E.lossModelComparisonAccountCandidate,x.novelModel))
+    g.add((x.comparison,E.lossModelComparisonAccountCandidate,x.rivalModel))
+    assert len(list(g.objects(x.comparison,E.lossModelComparisonAccountCandidate)))==2
     assert not list(g.triples((x.newMechanism,RDF.type,E.FinancialLossEvent)))
-    assert not list(g.triples((x.novelModel,E.afi2AggregateFrequencyModel,None)))
+    assert not list(g.triples((x.novelModel,E.aggregateLossModelAccountFrequencyModel,None)))
 
 def test_advisory_constraints_are_not_closed_world_requirements():
     g=Graph().parse(SHAPE,format='turtle')

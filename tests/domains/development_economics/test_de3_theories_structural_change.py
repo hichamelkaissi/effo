@@ -10,7 +10,7 @@ DE2 = ROOT / 'ontology/domains/development-economics/development-economics-pover
 DE1 = ROOT / 'ontology/domains/development-economics/development-economics-foundations.ttl'
 O = URIRef('https://w3id.org/effo/ontology/domains/development-economics-theories-structural-change')
 EXPECTED_CLASSES = {'DevelopmentTheoryAccount': 'InformationContent', 'DevelopmentStructuralTransformation': 'DevelopmentPathwaySpecification', 'DevelopmentSectorTransition': 'InformationContent', 'DevelopmentCoordinationAccount': 'InformationContent', 'DevelopmentEquilibriumAccount': 'InformationContent', 'DevelopmentDiagnosticAssessment': 'DevelopmentConstraintAssessment', 'DevelopmentMechanismComparison': 'DevelopmentComparisonRecord'}
-EXPECTED_PROPERTIES = {'de3TheoryModel': ('DevelopmentTheoryAccount', 'ModelSpecification'), 'de3TheoryClaim': ('DevelopmentTheoryAccount', 'Proposition'), 'de3TheorySource': ('DevelopmentTheoryAccount', 'SourceVersion'), 'de3TheoryContext': ('DevelopmentTheoryAccount', 'Context'), 'de3TheoryPathway': ('DevelopmentTheoryAccount', 'DevelopmentPathwaySpecification'), 'de3TransformationSituation': ('DevelopmentStructuralTransformation', 'DevelopmentSituationAccount'), 'de3TransformationTransition': ('DevelopmentStructuralTransformation', 'DevelopmentSectorTransition'), 'de3TransformationMechanism': ('DevelopmentStructuralTransformation', 'EconomicMechanismRecord'), 'de3TransitionFrom': ('DevelopmentSectorTransition', 'Entity'), 'de3TransitionTo': ('DevelopmentSectorTransition', 'Entity'), 'de3TransitionMeasure': ('DevelopmentSectorTransition', 'EconomicMeasurementRecord'), 'de3TransitionContext': ('DevelopmentSectorTransition', 'Context'), 'de3CoordinationParticipant': ('DevelopmentCoordinationAccount', 'Entity'), 'de3CoordinationMechanism': ('DevelopmentCoordinationAccount', 'EconomicMechanismRecord'), 'de3CoordinationClaim': ('DevelopmentCoordinationAccount', 'Proposition'), 'de3EquilibriumModel': ('DevelopmentEquilibriumAccount', 'ModelSpecification'), 'de3EquilibriumClaim': ('DevelopmentEquilibriumAccount', 'Proposition'), 'de3EquilibriumContext': ('DevelopmentEquilibriumAccount', 'Context'), 'de3DiagnosticCandidate': ('DevelopmentDiagnosticAssessment', 'DevelopmentCoordinationAccount'), 'de3DiagnosticEvidence': ('DevelopmentDiagnosticAssessment', 'EvidenceItem'), 'de3DiagnosticClaim': ('DevelopmentDiagnosticAssessment', 'Proposition'), 'de3ComparisonTheory': ('DevelopmentMechanismComparison', 'DevelopmentTheoryAccount'), 'de3ComparisonClaim': ('DevelopmentMechanismComparison', 'Proposition'), 'de3ComparisonContext': ('DevelopmentMechanismComparison', 'Context'), 'de3ComparisonEvidence': ('DevelopmentMechanismComparison', 'EvidenceItem')}
+EXPECTED_PROPERTIES = {'developmentTheoryAccountModel': ('DevelopmentTheoryAccount', 'ModelSpecification'), 'developmentTheoryAccountClaim': ('DevelopmentTheoryAccount', 'Proposition'), 'developmentTheoryAccountSource': ('DevelopmentTheoryAccount', 'SourceVersion'), 'developmentTheoryAccountContext': ('DevelopmentTheoryAccount', 'Context'), 'developmentTheoryAccountPathway': ('DevelopmentTheoryAccount', 'DevelopmentPathwaySpecification'), 'developmentStructuralTransformationSituation': ('DevelopmentStructuralTransformation', 'DevelopmentSituationAccount'), 'developmentStructuralTransformationTransition': ('DevelopmentStructuralTransformation', 'DevelopmentSectorTransition'), 'developmentStructuralTransformationMechanism': ('DevelopmentStructuralTransformation', 'EconomicMechanismRecord'), 'developmentSectorTransitionFrom': ('DevelopmentSectorTransition', 'Entity'), 'developmentSectorTransitionTo': ('DevelopmentSectorTransition', 'Entity'), 'developmentSectorTransitionMeasure': ('DevelopmentSectorTransition', 'EconomicMeasurementRecord'), 'developmentSectorTransitionContext': ('DevelopmentSectorTransition', 'Context'), 'developmentCoordinationAccountParticipant': ('DevelopmentCoordinationAccount', 'Entity'), 'developmentCoordinationAccountMechanism': ('DevelopmentCoordinationAccount', 'EconomicMechanismRecord'), 'developmentCoordinationAccountClaim': ('DevelopmentCoordinationAccount', 'Proposition'), 'developmentEquilibriumAccountModel': ('DevelopmentEquilibriumAccount', 'ModelSpecification'), 'developmentEquilibriumAccountClaim': ('DevelopmentEquilibriumAccount', 'Proposition'), 'developmentEquilibriumAccountContext': ('DevelopmentEquilibriumAccount', 'Context'), 'developmentDiagnosticAssessmentCandidate': ('DevelopmentDiagnosticAssessment', 'DevelopmentCoordinationAccount'), 'developmentDiagnosticAssessmentEvidence': ('DevelopmentDiagnosticAssessment', 'EvidenceItem'), 'developmentDiagnosticAssessmentClaim': ('DevelopmentDiagnosticAssessment', 'Proposition'), 'developmentMechanismComparisonTheory': ('DevelopmentMechanismComparison', 'DevelopmentTheoryAccount'), 'developmentMechanismComparisonClaim': ('DevelopmentMechanismComparison', 'Proposition'), 'developmentMechanismComparisonContext': ('DevelopmentMechanismComparison', 'Context'), 'developmentMechanismComparisonEvidence': ('DevelopmentMechanismComparison', 'EvidenceItem')}
 
 @pytest.fixture(scope='module')
 def graph():
@@ -64,8 +64,8 @@ def test_real_rdfs_domain_range_and_subclass_inferences(graph):
     # RDFS rules are explicitly applied here rather than assuming rdflib.Graph performs inference.
     ex=Namespace('urn:de3:inference:')
     kg=Graph(); kg += graph
-    kg.add((ex.account,E.de3TheoryPathway,ex.path))
-    kg.add((ex.comparison,E.de3ComparisonTheory,ex.account))
+    kg.add((ex.account,E.developmentTheoryAccountPathway,ex.path))
+    kg.add((ex.comparison,E.developmentMechanismComparisonTheory,ex.account))
     # RDFS domain and range entailment
     for subj,pred,obj in list(kg):
         for dom in graph.objects(pred,RDFS.domain): kg.add((subj,RDF.type,dom))
@@ -81,21 +81,21 @@ def test_unseen_theory_can_link_rival_incompatible_accounts_without_forced_truth
     ex=Namespace('urn:de3:unseen:'); kg=Graph(); kg += graph
     for a in (ex.energy_transition_model,ex.network_learning_model):
         kg.add((a,RDF.type,E.DevelopmentTheoryAccount))
-        kg.add((ex.comparison,E.de3ComparisonTheory,a))
-        kg.add((a,E.de3TheoryClaim,ex.hypothesis))
-    kg.add((ex.comparison,E.de3ComparisonContext,ex.new_sector_context))
-    assert len(set(kg.objects(ex.comparison,E.de3ComparisonTheory)))==2
+        kg.add((ex.comparison,E.developmentMechanismComparisonTheory,a))
+        kg.add((a,E.developmentTheoryAccountClaim,ex.hypothesis))
+    kg.add((ex.comparison,E.developmentMechanismComparisonContext,ex.new_sector_context))
+    assert len(set(kg.objects(ex.comparison,E.developmentMechanismComparisonTheory)))==2
     assert (ex.energy_transition_model,OWL.sameAs,ex.network_learning_model) not in kg
     assert (ex.hypothesis,RDF.type,E.Proposition) not in kg # raw graph is not an entailment engine
     assert not list(kg.triples((ex.hypothesis,E.assessmentConclusion,None)))
 
 def test_coordination_scenario_does_not_entail_inefficiency_or_causal_fact(graph):
     ex=Namespace('urn:de3:coordination:'); kg=Graph(); kg += graph
-    kg.add((ex.c,E.de3CoordinationParticipant,ex.worker))
-    kg.add((ex.c,E.de3CoordinationParticipant,ex.firm))
-    kg.add((ex.c,E.de3CoordinationClaim,ex.possible_complementarity))
-    kg.add((ex.d,E.de3DiagnosticCandidate,ex.c))
-    assert len(list(kg.objects(ex.c,E.de3CoordinationParticipant)))==2
+    kg.add((ex.c,E.developmentCoordinationAccountParticipant,ex.worker))
+    kg.add((ex.c,E.developmentCoordinationAccountParticipant,ex.firm))
+    kg.add((ex.c,E.developmentCoordinationAccountClaim,ex.possible_complementarity))
+    kg.add((ex.d,E.developmentDiagnosticAssessmentCandidate,ex.c))
+    assert len(list(kg.objects(ex.c,E.developmentCoordinationAccountParticipant)))==2
     for name in ('isCoordinationFailure','causesUnderdevelopment','isBindingConstraint','isWelfareImproving'):
         assert not list(kg.triples((None,E[name],None)))
 

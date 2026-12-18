@@ -8,16 +8,16 @@ RR1 established generic `representationAbout`, `representationDenotes`, source a
 
 RR2 introduces **one** new class, `ScopedReferentInterpretationRecord`, an `InformationContent` record *of an interpretation*. Its candidate referent may be any `Entity` including an `Occurrence`, `Process`, `RelationOccurrence`, `State`, an economic agent or an abstract model entity. The referent is not made `InformationContent` by the record. Conversely, the record itself is not a payment or a biological process. This is a justified use of `InformationContent`, not another real-world taxonomy.
 
-The eight RR2 object properties are: `rr2InterpretationRepresentation`, `rr2InterpretationCandidateReferent`, `rr2InterpretationContext`, `rr2InterpretationModel`, `rr2InterpretationSource`, `rr2InterpretationProposition`, `rr2InterpretationAssessment`, and `rr2CompetingInterpretation`. The new module is optional and imports RR1; the optional RR2 profile imports RR1's existing cross-domain integration profile. No existing ontology file is overwritten.
+The eight RR2 object properties are: `scopedReferentInterpretationRecordRepresentation`, `scopedReferentInterpretationRecordCandidateReferent`, `scopedReferentInterpretationRecordContext`, `scopedReferentInterpretationRecordModel`, `scopedReferentInterpretationRecordSource`, `scopedReferentInterpretationRecordProposition`, `scopedReferentInterpretationRecordAssessment`, and `scopedReferentInterpretationRecordCompetingInterpretation`. The new module is optional and imports RR1; the optional RR2 profile imports RR1's existing cross-domain integration profile. No existing ontology file is overwritten.
 
 ## Formal commitments and deliberate non-commitments
 
 The record itself is **about** the considered information and its candidate referent. Its source is attributed; its proposition is referenced. The related four subproperty axioms are deliberately one-way:
 
-- `rr2InterpretationRepresentation ⊑ representationAbout`
-- `rr2InterpretationCandidateReferent ⊑ representationAbout`
-- `rr2InterpretationSource ⊑ representationSource`
-- `rr2InterpretationProposition ⊑ representationProposition`
+- `scopedReferentInterpretationRecordRepresentation ⊑ representationAbout`
+- `scopedReferentInterpretationRecordCandidateReferent ⊑ representationAbout`
+- `scopedReferentInterpretationRecordSource ⊑ representationSource`
+- `scopedReferentInterpretationRecordProposition ⊑ representationProposition`
 
 These entailments concern the **interpretation record** as subject. They DO NOT entail:
 
@@ -39,7 +39,7 @@ OWL domains/ranges are **entailment axioms**, not data-validation constraints. R
 
 `--strict` checks ontology engineering and non-mutation; it does **not** turn candidate rows into adopted world statements. Neither a graph label such as `observations` nor an explicit RDF type constitutes independent proof of external occurrence. A changed input graph must be **re-evaluated**. OWL remains monotonic; a missing rederived candidate is not a logical negation or a source-revision proof.
 
-The diagnostic optionally prepares an *in-memory* G5 preview of reified `ApplicationFact` premises **about descriptive edges**, for example `(description, ief5LinkFrom, A)` and `(description, ief5LinkTo, B)`. The same generic rule is proposed under distinct explicit G5 `ModelApplication` contexts for finance, healthcare, biology and contested interpretations. It yields only `candidate_conclusions` with predicate `urn:effo:rr2:g5:describedDirectionCandidate`. The preview facts retain explicit `interpretationRecord`, `sourceVersion`, and `applicationGraph` witness annotations, including multiple competing interpretations for one descriptive edge. The synthetic G5 model identifier is a preview implementation context, not an independently reviewed model. It does not assert the derived triples, construct actual `RelationOccurrence` instances, or modify original TriG graphs. All rule applications are `proposed`, never `adopted`, and no Guardian warrants are fabricated. Future scientific adoption, if warranted, must use EFFO's existing G3/G4/G5/G9 epistemic and conditional reasoning gates.
+The diagnostic optionally prepares an *in-memory* G5 preview of reified `ApplicationFact` premises **about descriptive edges**, for example `(description, scopedNetworkLinkDescriptionFrom, A)` and `(description, scopedNetworkLinkDescriptionTo, B)`. The same generic rule is proposed under distinct explicit G5 `ModelApplication` contexts for finance, healthcare, biology and contested interpretations. It yields only `candidate_conclusions` with predicate `urn:effo:rr2:g5:describedDirectionCandidate`. The preview facts retain explicit `interpretationRecord`, `sourceVersion`, and `applicationGraph` witness annotations, including multiple competing interpretations for one descriptive edge. The synthetic G5 model identifier is a preview implementation context, not an independently reviewed model. It does not assert the derived triples, construct actual `RelationOccurrence` instances, or modify original TriG graphs. All rule applications are `proposed`, never `adopted`, and no Guardian warrants are fabricated. Future scientific adoption, if warranted, must use EFFO's existing G3/G4/G5/G9 epistemic and conditional reasoning gates.
 
 ## Competency questions and adversarial cases
 

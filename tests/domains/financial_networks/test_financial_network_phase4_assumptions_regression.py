@@ -33,7 +33,7 @@ def test_en_shapes_use_permitted_sparql_and_preserve_exact_assumption_scope():
     assert 'HAVING' in relevant[0]
     g=fixture()
     assert not list(g.query(relevant[0],initBindings={'this':C.enFullModel}))
-    g.set((C.simultaneous,E.fnENAssumptionKind,Literal('limited-liability')))
+    g.set((C.simultaneous,E.financialNetworkENAssumptionKind,Literal('limited-liability')))
     assert list(g.query(relevant[0],initBindings={'this':C.enFullModel}))
 
 
@@ -43,7 +43,7 @@ def test_real_pyshacl_accepts_positive_and_rejects_duplicated_assumption_kind():
     passed,_,report=validate(data_graph=g,shacl_graph=shapes(),inference='none',advanced=True,
                              allow_warnings=False,allow_infos=False,abort_on_first=False)
     assert passed,report
-    g.set((C.simultaneous,E.fnENAssumptionKind,Literal('limited-liability')))
+    g.set((C.simultaneous,E.financialNetworkENAssumptionKind,Literal('limited-liability')))
     passed,_,report=validate(data_graph=g,shacl_graph=shapes(),inference='none',advanced=True,
                              allow_warnings=False,allow_infos=False,abort_on_first=False)
     assert not passed,report

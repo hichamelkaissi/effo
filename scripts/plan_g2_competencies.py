@@ -27,7 +27,7 @@ LINKS = (
      'LiquiditySupportStabilityAssessmentSpecification', 'FundingLiquidityScenarioSpecification', 'InformationContent', 'PaymentActivity'),
     ('support', 'liquiditySupportContext', 'joint_context',
      'LiquiditySupportStabilityAssessmentSpecification', 'Context', 'InformationContent', 'PaymentActivity'),
-    ('financial_network', 'fnSnapshotSource', 'en_source',
+    ('financial_network', 'financialNetworkSnapshotSource', 'en_source',
      'FinancialNetworkSnapshot', 'SourceVersion', 'InformationContent', 'PaymentActivity'),
     ('funding_case', 'liquidityScenarioSource', 'bp_source',
      'FundingLiquidityScenarioSpecification', 'SourceVersion', 'InformationContent', 'PaymentActivity'),

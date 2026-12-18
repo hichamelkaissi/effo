@@ -100,12 +100,12 @@ SELECT DISTINCT ?scenario ?valuation ?model ?risk ?source ?claim WHERE {
   s:couponFlow e:cashFlowObligation s:couponDuty ; e:cashFlowInstrument s:bond .
   s:exposure e:exposurePosition s:position .
   s:position e:positionInstrument s:bond .
-  ?network a e:FinancialNetworkLiabilityEntry ; e:fnEntryObligation s:couponDuty ;
-            e:fnEntryScheduledFlow s:couponFlow .
+  ?network a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryObligation s:couponDuty ;
+            e:financialNetworkLiabilityEntryScheduledFlow s:couponFlow .
   ?bankScenario a e:FundingLiquidityScenarioSpecification ;
                 e:liquidityScenarioFlow s:couponFlow .
-  ?report a e:AccountingFinancialStatement ; e:accStatementLine ?line .
-  ?line e:accLineMeasurement ?measurement .
+  ?report a e:AccountingFinancialStatement ; e:accountingFinancialStatementLine ?line .
+  ?line e:accountingStatementLineMeasurement ?measurement .
   ?measurement e:measurementSubject s:position .
   ?scenario a e:ValuationScenarioSpecification ; e:scenarioSubject s:bond ;
             e:scenarioSource ?source ; e:scenarioContext ?context ;

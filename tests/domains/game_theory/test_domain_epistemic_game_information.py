@@ -86,17 +86,17 @@ def test_no_epistemic_shortcuts():
         assert (left, RDFS.subClassOf, right) not in ontology
 
 @pytest.mark.parametrize('subject,predicate', [
-    (T.knowledge, E.egtEpistemicHolder), (T.knowledge, E.egtEpistemicAccessibility),
-    (T.belief, E.egtBeliefContent), (T.nested, E.egtNestedAbout),
-    (T.nested, E.egtNestingDepth), (T.everyone, E.egtGroupParticipant),
-    (T.common, E.egtCommonContent), (T.prior, E.egtPriorClaim),
-    (T.epistemicApplication, E.egtApplicationRule),
-    (T['partition'], E.gisPartitionAgent), (T.privateSignal, E.gisSignalAudience),
-    (T.publicSignal, E.gisSignalAudience), (T.observation, E.gisObservationSignal),
-    (T.posterior, E.gisPosteriorHolder), (T.update, E.gisUpdatePrior),
-    (T.update, E.gisUpdateObservation), (T.update, E.gisUpdatePosterior),
-    (T.update, E.gisUpdateRule), (T.disclosure, E.gisDisclosureSignal),
-    (T.informationApplication, E.gisApplicationAssessment)
+    (T.knowledge, E.agentKnowledgeAttributionEpistemicHolder), (T.knowledge, E.agentKnowledgeAttributionEpistemicAccessibility),
+    (T.belief, E.agentBeliefOperatorAttributionContent), (T.nested, E.nestedEpistemicAttributionAbout),
+    (T.nested, E.nestedEpistemicAttributionNestingDepth), (T.everyone, E.everyoneKnowsAttributionGroupParticipant),
+    (T.common, E.commonKnowledgeAttributionContent), (T.prior, E.commonPriorHypothesisClaim),
+    (T.epistemicApplication, E.epistemicConditionalApplicationRule),
+    (T['partition'], E.gameInformationPartitionAgent), (T.privateSignal, E.gameSignalSpecificationAudience),
+    (T.publicSignal, E.gameSignalSpecificationAudience), (T.observation, E.gameInformationObservationSignal),
+    (T.posterior, E.gamePosteriorBeliefHolder), (T.update, E.gameBayesianUpdatePrior),
+    (T.update, E.gameBayesianUpdateObservation), (T.update, E.gameBayesianUpdatePosterior),
+    (T.update, E.gameBayesianUpdateRule), (T.disclosure, E.gameDisclosurePolicySignal),
+    (T.informationApplication, E.gameInformationConditionalApplicationAssessment)
 ])
 def test_required(subject, predicate):
     g = fixture()
@@ -104,17 +104,17 @@ def test_required(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('subject,predicate', [
-    (T.knowledge, E.egtEpistemicModel),
-    (T.accessibility, E.egtAccessibilityModel),
-    (T.belief, E.egtBeliefModel),
-    (T.nested, E.egtNestedModel),
-    (T.common, E.egtCommonModel),
-    (T.prior, E.egtPriorModel),
-    (T['partition'], E.gisPartitionModel),
-    (T.privateSignal, E.gisSignalModel),
-    (T.observation, E.gisObservationModel),
-    (T.posterior, E.gisPosteriorModel),
-    (T.update, E.gisUpdateModel)
+    (T.knowledge, E.agentKnowledgeAttributionEpistemicModel),
+    (T.accessibility, E.epistemicAccessibilityRelationModel),
+    (T.belief, E.agentBeliefOperatorAttributionModel),
+    (T.nested, E.nestedEpistemicAttributionModel),
+    (T.common, E.commonKnowledgeAttributionModel),
+    (T.prior, E.commonPriorHypothesisModel),
+    (T['partition'], E.gameInformationPartitionModel),
+    (T.privateSignal, E.gameSignalSpecificationModel),
+    (T.observation, E.gameInformationObservationModel),
+    (T.posterior, E.gamePosteriorBeliefModel),
+    (T.update, E.gameBayesianUpdateModel)
 ])
 def test_cross_model(subject, predicate):
     g = fixture()
@@ -122,8 +122,8 @@ def test_cross_model(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('subject,predicate', [
-    (T.epistemicApplication, E.egtApplicationAssessment),
-    (T.informationApplication, E.gisApplicationAssessment)
+    (T.epistemicApplication, E.epistemicConditionalApplicationAssessment),
+    (T.informationApplication, E.gameInformationConditionalApplicationAssessment)
 ])
 def test_unaccounted_premise(subject, predicate):
     g = fixture()
@@ -131,8 +131,8 @@ def test_unaccounted_premise(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('rule,premise,app,status,assessment', [
-    (T.epistemicRule, E.egtRulePremise, T.epistemicApplication, E.egtApplicationStatus, E.egtApplicationAssessment),
-    (T.informationRule, E.gisRulePremise, T.informationApplication, E.gisApplicationStatus, E.gisApplicationAssessment)
+    (T.epistemicRule, E.epistemicConditionalRulePremise, T.epistemicApplication, E.epistemicConditionalApplicationStatus, E.epistemicConditionalApplicationAssessment),
+    (T.informationRule, E.gameInformationConditionalRulePremise, T.informationApplication, E.gameInformationConditionalApplicationStatus, E.gameInformationConditionalApplicationAssessment)
 ])
 def test_missing_registered_premise(rule,premise,app,status,assessment):
     g = fixture()
@@ -152,13 +152,13 @@ def test_rejected_premise_disallows_satisfied():
     g=fixture()
     g.set((T.epistemicAssessment, E.assumptionDisposition, Literal('rejected', datatype=XSD.string)))
     assert not conforms(g)
-    g.set((T.epistemicApplication, E.egtApplicationStatus, Literal('assumptions-violated', datatype=XSD.string)))
+    g.set((T.epistemicApplication, E.epistemicConditionalApplicationStatus, Literal('assumptions-violated', datatype=XSD.string)))
     assert conforms(g)
 
 def test_model_belief_does_not_imply_actual_knowledge():
     g=fixture()
-    assert (F.actualBank, E.egtBeliefContent, T.beliefClaim) not in g
-    assert (F.actualBank, E.egtEpistemicContent, T.knowledgeClaim) not in g
+    assert (F.actualBank, E.agentBeliefOperatorAttributionContent, T.beliefClaim) not in g
+    assert (F.actualBank, E.agentKnowledgeAttributionEpistemicContent, T.knowledgeClaim) not in g
 
 @pytest.mark.skipif(not HAS_PYSHACL, reason='pySHACL not installed; RDFlib fallback runs in all other tests')
 def test_pyshacl_validation():

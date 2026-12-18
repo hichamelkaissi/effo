@@ -1,0 +1,109 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <https://w3id.org/effo/fixture/core/decisions/> .
+<https://w3id.org/effo/validation/core/decisions> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/decisions> .
+f:agent a e:Firm . f:ctx a e:Context . f:ctxB a e:Context . f:indicator a e:Entity .
+f:a a e:DecisionAlternative . f:b a e:DecisionAlternative . f:c a e:DecisionAlternative . f:outside a e:DecisionAlternative .
+f:situation a e:DecisionSituation ; e:decisionMaker f:agent ; e:decisionScope f:ctx ; e:decisionTime f:issue ; e:feasibleAlternative f:a, f:b, f:c .
+f:pref a e:PreferenceRelationRecord ; e:preferenceSituation f:situation ; e:preferenceComparison f:pair .
+f:pair a e:PreferenceComparison ; e:weaklyPreferredAlternative f:a ; e:weaklyDispreferredAlternative f:b .
+f:utility a e:UtilityRepresentation ; e:utilityPreference f:pref ; e:utilityFunction f:fun ; e:utilityModel f:specA .
+f:fun a e:MathematicalFunction ; e:mathDomain f:domain ; e:mathCodomain f:codomain .
+f:domain a e:MathematicalSet . f:codomain a e:MathematicalSet .
+f:choice a e:ObservedChoiceRecord ; e:choiceSituation f:situation ; e:selectedAlternative f:c ; e:choiceOccurrence f:act ; e:choiceSource f:forecastSource .
+f:act a e:Occurrence .
+f:incentive a e:IncentiveDescription ; e:incentiveSituation f:situation ; e:incentiveAlternative f:a ; e:incentiveContent f:pA .
+f:belief a e:BeliefRecord ; e:beliefHolder f:agent ; e:beliefContent f:pA ; e:beliefContext f:ctx ; e:beliefTime f:issue .
+f:forecast a e:EconomicForecastRecord ; e:expectationAgent f:agent ; e:expectationSubject f:indicator ; e:expectationContext f:ctx ; e:expectationPeriod f:period ; e:expectationIssued f:issue ; e:expectationSource f:forecastSource ; e:forecastInputSource f:inputSource ; e:forecastAudience f:agent ; e:forecastRateFraction 0.02 .
+f:outcome a e:RealisedOutcomeRecord ; e:outcomeSubject f:indicator ; e:outcomeContext f:ctx ; e:outcomePeriod f:period ; e:outcomeObserved f:observed ; e:outcomeSource f:outcomeSource ; e:outcomeRateFraction 0.03 .
+f:inputSource a e:SourceVersion ; e:hasAvailability f:inputAvail .
+f:forecastSource a e:SourceVersion ; e:hasAvailability f:forecastAvail .
+f:outcomeSource a e:SourceVersion ; e:hasAvailability f:outcomeAvail .
+f:inputAvail a e:AvailabilityRecord ; e:audience f:agent ; e:availabilityEvidence f:evidenceA ; e:availabilityTime f:earlier .
+f:forecastAvail a e:AvailabilityRecord ; e:audience f:agent ; e:availabilityEvidence f:evidenceA ; e:availabilityTime f:issue .
+f:outcomeAvail a e:AvailabilityRecord ; e:audience f:agent ; e:availabilityEvidence f:evidenceB ; e:availabilityTime f:observed .
+f:mechanismA a e:AssociationMechanismRecord ; e:mechanismSpecification f:specA ; e:mechanismContext f:ctx ; e:mechanismClaim f:pA ; e:mechanismAssumption f:assumeA ; e:mechanismEvidence f:evidenceA ; e:mechanismAttribution f:agent ; e:competingMechanism f:mechanismB .
+f:mechanismB a e:CausalMechanismHypothesis ; e:mechanismSpecification f:specB ; e:mechanismContext f:ctxB ; e:mechanismClaim f:pB ; e:mechanismAssumption f:assumeB ; e:mechanismEvidence f:evidenceB ; e:mechanismAttribution f:authorB .
+f:authorB a e:Person .
+f:specA a e:ModelSpecification ; e:specifiesModel f:modelA . f:specB a e:ModelSpecification ; e:specifiesModel f:modelB .
+f:modelA a e:ScientificModel . f:modelB a e:ScientificModel .
+f:assumeA a e:ScientificRoleAssignment ; e:scientificRole e:AssumptionRole ; e:roleContext f:specA ; e:roleContent f:pA .
+f:assumeB a e:ScientificRoleAssignment ; e:scientificRole e:AssumptionRole ; e:roleContext f:specB ; e:roleContent f:pB .
+f:behaviour a e:BehaviouralAssumptionRecord ; e:behaviouralModel f:specA ; e:behaviouralAssumption f:assumeA .
+f:evidenceA a e:EvidenceItem ; e:evidenceSource f:inputSource . f:evidenceB a e:EvidenceItem ; e:evidenceSource f:outcomeSource .
+f:pA a e:Proposition . f:pB a e:Proposition .
+f:pref owl:differentFrom f:utility, f:choice . f:utility owl:differentFrom f:choice .
+f:forecast owl:differentFrom f:outcome . f:mechanismA owl:differentFrom f:mechanismB . f:pA owl:differentFrom f:pB . f:specA owl:differentFrom f:specB . f:a owl:differentFrom f:b, f:c . f:b owl:differentFrom f:c .
+f:earlierPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-12-01T00:00:00+00:00"^^xsd:dateTime .
+f:earlier a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:earlierPoint .
+f:issuePoint a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+f:issue a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:issuePoint .
+f:endPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-04-01T00:00:00+00:00"^^xsd:dateTime .
+f:end a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:endPoint .
+f:observedPoint a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-04-02T00:00:00+00:00"^^xsd:dateTime .
+f:observed a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:observedPoint .
+f:period a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Interval ; e:startEndpoint f:issuePoint ; e:endEndpoint f:endPoint .
+<https://w3id.org/effo/fixture/core/decisions/a> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/act> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/agent> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/assumeA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/assumeB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/authorB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/b> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/behaviour> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/belief> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/c> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/choice> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/codomain> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/ctx> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/ctxB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/domain> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/earlier> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/earlierPoint> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/end> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/endPoint> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/evidenceA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/evidenceB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/forecast> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/forecastAvail> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/forecastSource> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/fun> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/incentive> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/indicator> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/inputAvail> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/inputSource> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/issue> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/issuePoint> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/mechanismA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/mechanismB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/modelA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/modelB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/observed> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/observedPoint> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/outcome> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/outcomeAvail> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/outcomeSource> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/outside> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/pA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/pB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/pair> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/period> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/pref> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/situation> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/specA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/specB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/decisions/utility> a owl:NamedIndividual .
+f:pA e:hasExpression f:atomA ; e:hasValidity f:period ; e:hasApplicability f:scopeA .
+f:pB e:hasExpression f:atomB ; e:hasValidity f:period ; e:hasApplicability f:scopeB .
+f:scopeA a e:ApplicabilityContext, owl:NamedIndividual ; e:qualificationState e:Unknown .
+f:scopeB a e:ApplicabilityContext, owl:NamedIndividual ; e:qualificationState e:Unknown .
+f:atomA a e:AtomicContent, owl:NamedIndividual ; e:subjectResource f:indicator ; e:predicateDesignator f:associationDesignator ; e:objectResource f:agent .
+f:atomB a e:AtomicContent, owl:NamedIndividual ; e:subjectResource f:indicator ; e:predicateDesignator f:causalDesignator ; e:objectResource f:agent .
+f:associationDesignator a owl:NamedIndividual . f:causalDesignator a owl:NamedIndividual .
+# Synthetic predicates only, deliberately not canonical economic axioms.
+f:associatedWith a owl:ObjectProperty . f:causes a owl:ObjectProperty .
+f:indicator f:associatedWith f:agent .
+f:utility2 a e:UtilityRepresentation, owl:NamedIndividual ; e:utilityPreference f:pref ; e:utilityFunction f:fun2 ; e:utilityModel f:specA ; owl:differentFrom f:utility .
+f:fun2 a e:MathematicalFunction, owl:NamedIndividual ; e:mathDomain f:domain ; e:mathCodomain f:codomain ; owl:differentFrom f:fun .

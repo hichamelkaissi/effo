@@ -8,7 +8,7 @@ O = URIRef("https://w3id.org/effo/ontology/domains/industrial-organisation-found
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "ontology/domains/industrial-organisation/industrial-organisation-foundations.ttl"
 CLASSES = {"IndustrialOrganisationInquiry", "MarketScopeAssessment", "CompetitiveConstraintAssessment", "IndustrialConductAccount"}
-PROPS = {"ioInquiryModel", "ioInquiryScope", "ioInquiryConstraint", "ioInquiryAccount", "ioInquiryEvidence", "ioScopeContext", "ioScopeClaim", "ioConstraintOn", "ioConstraintClaim", "ioConstraintModel", "ioConductAgent", "ioConductGame", "ioConductObservation"}
+PROPS = {"industrialOrganisationInquiryModel", "industrialOrganisationInquiryScope", "industrialOrganisationInquiryConstraint", "industrialOrganisationInquiryAccount", "industrialOrganisationInquiryEvidence", "marketScopeAssessmentContext", "marketScopeAssessmentClaim", "competitiveConstraintAssessmentOn", "competitiveConstraintAssessmentClaim", "competitiveConstraintAssessmentModel", "industrialConductAccountAgent", "industrialConductAccountGame", "industrialConductAccountObservation"}
 
 @pytest.fixture(scope="module")
 def graph():
@@ -17,7 +17,7 @@ def graph():
 def test_module_identity_and_import(graph):
     assert (O, RDF.type, OWL.Ontology) in graph
     assert (O, OWL.imports, URIRef("https://w3id.org/effo/ontology/domains/game-theory")) in graph
-    assert (O, OWL.versionIRI, URIRef("https://w3id.org/effo/ontology/domains/industrial-organisation-foundations/0.1.0-alpha.1")) in graph
+    assert (O, OWL.versionIRI, URIRef("https://w3id.org/effo/ontology/domains/industrial-organisation-foundations/0.1.0-alpha.2")) in graph
 
 @pytest.mark.parametrize("name", sorted(CLASSES))
 def test_each_class_documented(graph, name):
@@ -64,15 +64,15 @@ def test_two_competing_explanations_and_multiple_market_scopes(graph):
     ex = Namespace("urn:io1-example:")
     for t in (ex.new_market_inquiry, ex.scope_products, ex.scope_ecosystem):
         kg.add((t, RDF.type, E.IndustrialOrganisationInquiry if t == ex.new_market_inquiry else E.MarketScopeAssessment))
-    kg.add((ex.new_market_inquiry, E.ioInquiryScope, ex.scope_products))
-    kg.add((ex.new_market_inquiry, E.ioInquiryScope, ex.scope_ecosystem))
+    kg.add((ex.new_market_inquiry, E.industrialOrganisationInquiryScope, ex.scope_products))
+    kg.add((ex.new_market_inquiry, E.industrialOrganisationInquiryScope, ex.scope_ecosystem))
     for record in (ex.account_network_feedback, ex.account_quality_advantage):
         kg.add((record, RDF.type, E.IndustrialConductAccount))
-        kg.add((ex.new_market_inquiry, E.ioInquiryAccount, record))
-    assert len(list(kg.objects(ex.new_market_inquiry, E.ioInquiryScope))) == 2
-    assert len(list(kg.objects(ex.new_market_inquiry, E.ioInquiryAccount))) == 2
-    assert (ex.new_market_inquiry, E.ioInquiryAccount, ex.account_network_feedback) in kg
-    assert (ex.new_market_inquiry, E.ioInquiryAccount, ex.account_quality_advantage) in kg
+        kg.add((ex.new_market_inquiry, E.industrialOrganisationInquiryAccount, record))
+    assert len(list(kg.objects(ex.new_market_inquiry, E.industrialOrganisationInquiryScope))) == 2
+    assert len(list(kg.objects(ex.new_market_inquiry, E.industrialOrganisationInquiryAccount))) == 2
+    assert (ex.new_market_inquiry, E.industrialOrganisationInquiryAccount, ex.account_network_feedback) in kg
+    assert (ex.new_market_inquiry, E.industrialOrganisationInquiryAccount, ex.account_quality_advantage) in kg
 
 def test_observation_is_not_an_automatic_legal_or_causal_conclusion(graph):
     assert not any(str(p).endswith(("hasInfringement", "causesMarketPower", "isDominant")) for p in graph.predicates())

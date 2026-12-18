@@ -28,7 +28,7 @@ def fixture(finance):
     for proposition, atom, subject, pred, obj in (
         (n.component_a, n.atom_a, n.subject, n.applicationPredicateA, n.condition_a),
         (n.component_b, n.atom_b, n.model_a, n.applicationPredicateB, n.condition_b),
-        (n.quoted_claim, n.atom_quote, n.result, E.statResultApplication, n.reported_run),
+        (n.quoted_claim, n.atom_quote, n.result, E.statisticalInferenceResultApplication, n.reported_run),
     ):
         t(atom, E.AtomicContent); l(proposition, E.hasExpression, atom)
         des = n[str(atom).rsplit(':',1)[-1]+'_designator']; t(des, E.RelationDesignator)
@@ -38,8 +38,8 @@ def fixture(finance):
     Collection(g,n.operand_list,[n.atom_a,n.atom_b]); l(n.conjunction,E.operands,n.operand_list)
     for role, component in ((n.role_a,n.component_a),(n.role_b,n.component_b)):
         t(role,E.ScientificRoleAssignment); l(role,E.roleContent,component); l(role,E.roleContext,n.model_a); l(role,E.scientificRole,E.AssumptionRole)
-    t(n.procedure,E.StatisticalInference); l(n.procedure,E.statInferenceHypothesis,n.joint)
-    t(n.result,E.StatisticalInferenceResult); l(n.result,E.statResultProcedure,n.procedure); l(n.result,E.statResultAssertion,n.report_a)
+    t(n.procedure,E.StatisticalInference); l(n.procedure,E.statisticalInferenceHypothesis,n.joint)
+    t(n.result,E.StatisticalInferenceResult); l(n.result,E.statisticalInferenceResultProcedure,n.procedure); l(n.result,E.statisticalInferenceResultAssertion,n.report_a)
     t(n.unknown_result,E.StatisticalInferenceResult)
     for report, claim, stance, provenance in ((n.report_a,n.joint,E.Denied,n.provenance_a),
             (n.report_b,n.joint,E.Affirmed,n.provenance_b),(n.quoted_report,n.quoted_claim,E.Denied,n.provenance_q)):
@@ -50,11 +50,11 @@ def fixture(finance):
     for evaluation, report, model, context in ((n.evaluation_a,n.report_a,n.model_a,n.context_a),
             (n.evaluation_b,n.report_b,n.model_b,n.context_b)):
         t(evaluation,E.StatisticalEvaluation); l(evaluation,E.assessmentTarget,n.joint)
-        l(evaluation,E.statEvaluationConclusionRecord,report); l(evaluation,E.hasEvidence,n.shared)
+        l(evaluation,E.statisticalEvaluationConclusionRecord,report); l(evaluation,E.hasEvidence,n.shared)
         t(context,E.EpistemicEvaluationContext); l(evaluation,E.epistemicContext,context); l(context,E.evaluationModel,model)
-    for c in (n.component_a,n.component_b): l(n.evaluation_a,E.statEvaluationCondition,c)
-    t(n.dataset,E.StatisticalDataset); l(n.evaluation_a,E.statEvaluationDataset,n.dataset)
-    t(n.criterion,E.InformationContent); l(n.evaluation_a,E.statEvaluationCriterion,n.criterion)
+    for c in (n.component_a,n.component_b): l(n.evaluation_a,E.statisticalEvaluationCondition,c)
+    t(n.dataset,E.StatisticalDataset); l(n.evaluation_a,E.statisticalEvaluationDataset,n.dataset)
+    t(n.criterion,E.InformationContent); l(n.evaluation_a,E.statisticalEvaluationCriterion,n.criterion)
     t(n.defeater,E.DefeaterAssessment); l(n.defeater,E.defeaterTargetAssessment,n.evaluation_a)
     l(n.defeater,E.assessmentCaveat,Literal('Possible measurement or benchmark misspecification'))
     t(n.NovelMethod,OWL.Class); l(n.NovelMethod,RDFS.subClassOf,E.AssessmentMethod); t(n.method,n.NovelMethod)
@@ -68,8 +68,8 @@ def fixture(finance):
         l(n.pricing_a,E.pricingAssessment,n.evaluation_a)
         for role in (n.role_a,n.role_b): l(n.pricing_a,E.mechanismAssumption,role)
     else:
-        t(n.other_dataset,E.StatisticalDataset); l(n.evaluation_b,E.statEvaluationDataset,n.other_dataset)
-        t(n.benchmark,E.InformationContent); l(n.evaluation_b,E.statEvaluationReference,n.benchmark)
+        t(n.other_dataset,E.StatisticalDataset); l(n.evaluation_b,E.statisticalEvaluationDataset,n.other_dataset)
+        t(n.benchmark,E.InformationContent); l(n.evaluation_b,E.statisticalEvaluationReference,n.benchmark)
     return g,n
 
 
@@ -77,10 +77,10 @@ def fixture(finance):
 def test_joint_hypothesis_structure_and_scope(finance):
     g,n=fixture(finance)
     rows=list(g.query('''SELECT ?joint ?component ?operand WHERE {
-        ?procedure e:statInferenceHypothesis ?joint . ?joint e:hasExpression ?conjunction .
+        ?procedure e:statisticalInferenceHypothesis ?joint . ?joint e:hasExpression ?conjunction .
         ?conjunction a e:AndExpression ; e:operands/rdf:rest*/rdf:first ?operand .
         ?component e:hasExpression ?operand .
-        ?evaluation e:assessmentTarget ?joint ; e:statEvaluationCondition ?component .
+        ?evaluation e:assessmentTarget ?joint ; e:statisticalEvaluationCondition ?component .
     }''',initNs={'e':E,'rdf':RDF}))
     assert set(map(tuple,rows))=={(n.joint,n.component_a,n.atom_a),(n.joint,n.component_b,n.atom_b)}
     assert list(Collection(g,n.operand_list))==[n.atom_a,n.atom_b]
@@ -95,7 +95,7 @@ def test_joint_hypothesis_structure_and_scope(finance):
 def test_attribution_evidence_and_defeater_retrieval(finance):
     g,n=fixture(finance)
     rows=list(g.query('''SELECT ?evaluation ?report ?stance ?source ?model WHERE {
-      ?evaluation e:statEvaluationConclusionRecord ?report ; e:hasEvidence ?item ; e:epistemicContext/e:evaluationModel ?model .
+      ?evaluation e:statisticalEvaluationConclusionRecord ?report ; e:hasEvidence ?item ; e:epistemicContext/e:evaluationModel ?model .
       ?report e:stance ?stance ; e:hasProvenance/e:sourceVersion ?source . ?item e:evidenceSource ?source .
     }''',initNs={'e':E}))
     assert set(map(tuple,rows))=={(n.evaluation_a,n.report_a,E.Denied,n.source,n.model_a),
@@ -108,25 +108,25 @@ def test_attribution_evidence_and_defeater_retrieval(finance):
         assert set(g.objects(n.pricing_a,E.pricingAssessment))=={n.evaluation_a}
     else:
         assert not list(g.triples((None,RDF.type,E.Market)))
-        assert set(g.objects(n.evaluation_b,E.statEvaluationDataset))=={n.other_dataset}
+        assert set(g.objects(n.evaluation_b,E.statisticalEvaluationDataset))=={n.other_dataset}
 
 
 @pytest.mark.parametrize('finance',[True,False])
 def test_quoted_application_and_incomplete_graph_roundtrip(finance):
     g,n=fixture(finance)
-    assert (n.result,E.statResultApplication,n.reported_run) not in g
+    assert (n.result,E.statisticalInferenceResultApplication,n.reported_run) not in g
     assert (n.reported_run,RDF.type,E.ModelApplication) not in g
-    assert not list(g.objects(n.unknown_result,E.statResultApplication))
+    assert not list(g.objects(n.unknown_result,E.statisticalInferenceResultApplication))
     assert (n.atom_quote,E.subjectResource,n.result) in g
     assert (n.atom_quote,E.objectResource,n.reported_run) in g
     des=g.value(n.atom_quote,E.predicateDesignator)
-    assert g.value(des,E.predicateIRI)==Literal(str(E.statResultApplication),datatype=XSD.anyURI)
+    assert g.value(des,E.predicateIRI)==Literal(str(E.statisticalInferenceResultApplication),datatype=XSD.anyURI)
     restored=Graph().parse(data=g.serialize(format='turtle'),format='turtle')
     from rdflib.compare import isomorphic
     assert isomorphic(g,restored)
-    restored.add((n.result,E.statResultApplication,n.reported_run))
-    assert (n.result,E.statResultApplication,n.reported_run) in restored
-    assert (n.result,E.statResultApplication,n.reported_run) not in g
+    restored.add((n.result,E.statisticalInferenceResultApplication,n.reported_run))
+    assert (n.result,E.statisticalInferenceResultApplication,n.reported_run) in restored
+    assert (n.result,E.statisticalInferenceResultApplication,n.reported_run) not in g
 
 
 def test_live_module_selection_and_vocabulary():
@@ -148,10 +148,10 @@ def test_live_module_selection_and_vocabulary():
             if str(p).startswith(str(E)):
                 assert any((p,RDF.type,k) in schema for k in (OWL.ObjectProperty,OWL.DatatypeProperty)),p
         assert (E.StatisticalEvaluation,RDFS.subClassOf,E.EvidenceAssessment) in schema
-        assert (E.statResultApplication,RDFS.range,E.ModelApplication) in schema
-        assert (E.statEvaluationCondition,RDFS.range,E.Proposition) in schema
+        assert (E.statisticalInferenceResultApplication,RDFS.range,E.ModelApplication) in schema
+        assert (E.statisticalEvaluationCondition,RDFS.range,E.Proposition) in schema
         assert (E.defeaterTargetAssessment,RDFS.range,E.EvidenceAssessment) in schema
-        assert (E.statEvaluationConclusionRecord,RDFS.range,E.AssertionRecord) in schema
+        assert (E.statisticalEvaluationConclusionRecord,RDFS.range,E.AssertionRecord) in schema
     for root in ROOTS:
         assert PRICING not in {entry['iri'] for entry in plan(modules,(root,))}
     assert not set(ROOTS)&{entry['iri'] for entry in plan(modules,(PRICING,))}

@@ -99,7 +99,7 @@ def test_property_chain_is_local_and_non_verdict(combined):
     chains = list(combined.subject_objects(OWL.propertyChainAxiom))
     assert len(chains) == 1
     prop, rdf_list = chains[0]
-    assert prop == E.io7InquiryReferencedEvidence
+    assert prop == E.industrialOrganisationInquiryReferencedEvidence
     members = list(combined.items(rdf_list))
     assert len(members) == 2
     assert all((x, RDF.type, OWL.ObjectProperty) in combined for x in members)

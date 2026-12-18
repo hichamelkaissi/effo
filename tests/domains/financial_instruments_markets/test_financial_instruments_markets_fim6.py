@@ -157,18 +157,18 @@ SELECT DISTINCT ?case ?bond ?issue ?trading ?pricing ?clearing ?statement
   ?issuerPosition e:positionObligation ?obligation ; e:positionInstrument ?bond .
   ?measurement a e:StockMeasurement ; e:measurementSubject ?issuerPosition ;
                e:measurementContext ?primaryContext .
-  ?statement a e:AccountingFinancialStatement ; e:accStatementSource ?primarySource ;
-             e:accStatementLine ?line .
-  ?line e:accLineMeasurement ?measurement .
+  ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?primarySource ;
+             e:accountingFinancialStatementLine ?line .
+  ?line e:accountingStatementLineMeasurement ?measurement .
   ?allocation a e:ResourceAllocationSpecification ;
               e:allocationSource ?issuerPosition ; e:allocationContext ?primaryContext .
   ?valuation a e:ValuationScenarioSpecification ; e:scenarioSubject ?issuer ;
              e:scenarioFinancing ?allocation ; e:scenarioContext ?primaryContext ;
              e:scenarioSource ?primarySource .
-  ?network a e:FinancialNetworkSnapshot ; e:fnSnapshotMember ?issuer ;
-           e:fnSnapshotSource ?primarySource ; e:fnSnapshotEntry ?entry .
-  ?entry e:fnEntryDebtor ?issuer ; e:fnEntryObligation ?obligation ;
-         e:fnEntrySource ?primarySource .
+  ?network a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotMember ?issuer ;
+           e:financialNetworkSnapshotSource ?primarySource ; e:financialNetworkSnapshotEntry ?entry .
+  ?entry e:financialNetworkLiabilityEntryDebtor ?issuer ; e:financialNetworkLiabilityEntryObligation ?obligation ;
+         e:financialNetworkLiabilityEntrySource ?primarySource .
 }'''
 
 
@@ -274,8 +274,8 @@ def test_reused_core_and_domain_semantics_present(schema):
         assert (cls, RDF.type, OWL.Class) in schema, cls
     for prop in (E.issuanceInstrument, E.tradingTransaction, E.clearingTransaction,
                  E.pricingTradingAccount, E.scenarioFinancing,
-                 E.accStatementLine, E.liquidityScenarioComposition,
-                 E.fnEntryObligation, E.mechanismEvidence):
+                 E.accountingFinancialStatementLine, E.liquidityScenarioComposition,
+                 E.financialNetworkLiabilityEntryObligation, E.mechanismEvidence):
         assert (prop, RDF.type, OWL.ObjectProperty) in schema, prop
 
 
@@ -358,11 +358,11 @@ def test_two_source_evidence_alignment_preserves_attribution(finance):
     (P.reportedTradingMechanism, E.pricingTradingAccount, T.secondaryBondTrading),
     (S.secondarySettlementSpecification, E.clearingSource, F.dealerReport),
     (Q.fundingComposition, E.positionCompositionMeasurement, Q.bondLiabilityMeasurement),
-    (Q.bondLiabilityLine, E.accLineMeasurement, Q.bondLiabilityMeasurement),
+    (Q.bondLiabilityLine, E.accountingStatementLineMeasurement, Q.bondLiabilityMeasurement),
     (Q.conditionalAllocation, E.allocationContext, F.primaryContext),
     (Q.issuerValuationScenario, E.scenarioFinancing, Q.conditionalAllocation),
-    (Q.issuerLiabilityNetwork, E.fnSnapshotSource, F.issuerReport),
-    (Q.issuerDebtEntry, E.fnEntryObligation, F.issuerDebt),
+    (Q.issuerLiabilityNetwork, E.financialNetworkSnapshotSource, F.issuerReport),
+    (Q.issuerDebtEntry, E.financialNetworkLiabilityEntryObligation, F.issuerDebt),
 ])
 def test_finance_alignment_mutations_break_witness(finance, subject, predicate, object_):
     changed = clone(finance)

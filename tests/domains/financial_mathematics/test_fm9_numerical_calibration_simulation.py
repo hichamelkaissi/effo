@@ -40,53 +40,53 @@ def test_annotated_owl_conservative(g):
  for p in (OWL.sameAs,OWL.equivalentClass,OWL.equivalentProperty,OWL.propertyChainAxiom,OWL.disjointWith,OWL.hasKey,OWL.someValuesFrom,OWL.allValuesFrom,OWL.hasValue):assert not list(g.triples((None,p,None)))
  assert not list(g.subjects(RDF.type,OWL.NamedIndividual))
 def test_prior_domains_reused(g):
- assert (E.fm9DiscretisationTarget,RDFS.range,E.FinancialDynamicEquationSpecification) in g
- assert (E.fm9DesignDriver,RDFS.range,E.FinancialStochasticProcessAccount) in g
- assert (E.fm9MethodAssumption,RDFS.range,E.FinancialModelAssumptionAccount) in g
- assert (E.fm9CalibrationTarget,RDFS.range,E.FinancialCalibrationTargetAccount) in g
- assert (E.fm9SimulationDesign,RDFS.range,E.FinancialSimulationDesignAccount) in g
+ assert (E.financialDiscretisationAccountTarget,RDFS.range,E.FinancialDynamicEquationSpecification) in g
+ assert (E.financialSimulationDesignAccountDriver,RDFS.range,E.FinancialStochasticProcessAccount) in g
+ assert (E.financialNumericalMethodAccountAssumption,RDFS.range,E.FinancialModelAssumptionAccount) in g
+ assert (E.financialCalibrationProblemAccountTarget,RDFS.range,E.FinancialCalibrationTargetAccount) in g
+ assert (E.financialSimulationOutputAccountDesign,RDFS.range,E.FinancialSimulationDesignAccount) in g
 def test_calibration_target_is_not_ground_truth():
  x=Namespace('https://example.org/fm9/calibration/');v=Graph()
- v.add((x.fit,E.fm9CalibrationTarget,x.synthetic_target));v.add((x.fit,E.fm9CalibrationObjective,x.nonstandard_distance));v.add((x.calibrated,E.fm9ParameterProblem,x.fit))
+ v.add((x.fit,E.financialCalibrationProblemAccountTarget,x.synthetic_target));v.add((x.fit,E.financialCalibrationProblemAccountObjective,x.nonstandard_distance));v.add((x.calibrated,E.financialCalibratedParameterAccountProblem,x.fit))
  assert (x.synthetic_target,RDF.type,E.RealisedOutcomeRecord) not in v
  assert (x.calibrated,RDF.type,E.TrueParameter) not in v
 def test_computed_path_not_observation():
  x=Namespace('https://example.org/fm9/simulation/');v=Graph()
- v.add((x.sim,E.fm9SimulationTrajectory,x.synthetic_path));v.add((x.sim,E.fm9SimulationDesign,x.nonmarkov_driver))
+ v.add((x.sim,E.financialSimulationOutputAccountTrajectory,x.synthetic_path));v.add((x.sim,E.financialSimulationOutputAccountDesign,x.nonmarkov_driver))
  assert (x.synthetic_path,RDF.type,E.FinancialPathObservationAccount) not in v
  assert (x.synthetic_path,RDF.type,E.PaymentActivity) not in v
 def test_convergence_claim_not_convergence_proof():
  x=Namespace('https://example.org/fm9/convergence/');v=Graph()
- v.add((x.review,E.fm9ConvergenceCriterion,x.proposed_rate));v.add((x.review,E.fm9ConvergenceCounterexample,x.adversarial_case))
+ v.add((x.review,E.financialConvergenceEvidenceAssessmentCriterion,x.proposed_rate));v.add((x.review,E.financialConvergenceEvidenceAssessmentCounterexample,x.adversarial_case))
  assert (x.review,RDF.type,E.ProvenTheorem) not in v
 def test_multiple_error_sources_and_ambiguity():
  x=Namespace('https://example.org/fm9/error/');v=Graph()
- for item in (x.rounding,x.discretisation,x.stochastic_sampling,x.misspecification):v.add((x.report,E.fm9ErrorSource,item))
- assert len(set(v.objects(x.report,E.fm9ErrorSource)))==4
+ for item in (x.rounding,x.discretisation,x.stochastic_sampling,x.misspecification):v.add((x.report,E.financialNumericalErrorAssessmentSource,item))
+ assert len(set(v.objects(x.report,E.financialNumericalErrorAssessmentSource)))==4
  assert (x.report,RDF.type,E.CompleteErrorBound) not in v
 def test_novel_multidomain_method_without_hardcoding():
  x=Namespace('https://example.org/fm9/novel/');v=Graph()
  v.add((x.method,RDF.type,E.FinancialNumericalMethodAccount))
- v.add((x.transfer,E.fm9GeneralisationSource,x.finance_mechanism));v.add((x.transfer,E.fm9GeneralisationTarget,x.ecology_phenomenon));v.add((x.transfer,E.fm9GeneralisationBridge,x.conditional_analogy))
+ v.add((x.transfer,E.financialComputationalGeneralisationAssessmentSource,x.finance_mechanism));v.add((x.transfer,E.financialComputationalGeneralisationAssessmentTarget,x.ecology_phenomenon));v.add((x.transfer,E.financialComputationalGeneralisationAssessmentBridge,x.conditional_analogy))
  assert not list(v.triples((None,OWL.sameAs,None)))
  assert (x.ecology_phenomenon,RDF.type,E.FinancialInstrument) not in v
 def test_multi_algorithm_compare_not_global_ranking():
  x=Namespace('https://example.org/fm9/comparison/');v=Graph()
- v.add((x.cmp,E.fm9ComparisonMethod,x.path_dependent_monte_carlo));v.add((x.cmp,E.fm9ComparisonAlternative,x.adaptive_solver))
- v.add((x.cmp,E.fm9ComparisonCriterion,x.computational_budget))
+ v.add((x.cmp,E.financialAlgorithmComparisonAccountMethod,x.path_dependent_monte_carlo));v.add((x.cmp,E.financialAlgorithmComparisonAccountAlternative,x.adaptive_solver))
+ v.add((x.cmp,E.financialAlgorithmComparisonAccountCriterion,x.computational_budget))
  assert (x.path_dependent_monte_carlo,OWL.equivalentClass,x.adaptive_solver) not in v
  assert (x.cmp,RDF.type,E.UniversallyBestMethod) not in v
 def test_out_of_sample_evidence_not_automatically_fit():
  x=Namespace('https://example.org/fm9/fit/');v=Graph()
- v.add((x.fit,E.fm9FitOutOfSample,x.holdout_challenge));v.add((x.fit,E.fm9FitIdentification,x.unverified_identifiability))
+ v.add((x.fit,E.financialCalibrationQualityAssessmentFitOutOfSample,x.holdout_challenge));v.add((x.fit,E.financialCalibrationQualityAssessmentFitIdentification,x.unverified_identifiability))
  assert (x.fit,RDF.type,E.ValidatedModel) not in v
 def test_reproducibility_claim_distinct_from_success():
  x=Namespace('https://example.org/fm9/reproduce/');v=Graph()
- v.add((x.audit,E.fm9ReproducibilityImplementation,x.versioned_code));v.add((x.audit,E.fm9ReproducibilityEvidence,x.failed_replication))
+ v.add((x.audit,E.financialComputationalReproducibilityAssessmentImplementation,x.versioned_code));v.add((x.audit,E.financialComputationalReproducibilityAssessmentEvidence,x.failed_replication))
  assert (x.audit,RDF.type,E.ReplicatedResult) not in v
 def test_regulatory_reference_scoped_not_compliance():
  x=Namespace('https://example.org/fm9/regulatory/');v=Graph()
- v.add((x.review,E.fm9RegulatorySource,x.sr26_2));v.add((x.review,E.fm9RegulatoryScope,x.us_banking_context))
+ v.add((x.review,E.financialComputationalRegulatoryAssessmentSource,x.sr26_2));v.add((x.review,E.financialComputationalRegulatoryAssessmentScope,x.us_banking_context))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in v
 def test_shapes_advisory_nonmandatory():
  g=Graph().parse(SHAPE,format='turtle');nodes=set(g.subjects(RDF.type,SH.NodeShape));assert len(nodes)==6

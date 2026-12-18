@@ -44,12 +44,12 @@ The sole denotation alignment `representsActualAgent` is a **named association**
 
 `ontology/profiles/effo-representation-referent-integration.ttl` imports the foundational bridge, existing measurement/value/agent semantics, and IEF1–IEF6. It uses **one-way `rdfs:subPropertyOf`** to connect existing properties:
 
-- Subject/aboutness: `measurementSubject`, `valueSubject`, `externalRelationSubject`, `ief5ExposureBearer`, `ief6DisturbanceSubject`, `ief6AdjustmentSubject`, `ief6InterventionTarget`.
+- Subject/aboutness: `measurementSubject`, `valueSubject`, `externalRelationSubject`, `internationalExposureDescriptionBearer`, `disturbanceDescriptionSubject`, `adjustmentDescriptionSubject`, `policyInterventionDescriptionTarget`.
 - Strictly explicit model-to-agent correspondence: `representsActualAgent` → `representationDenotes`.
-- Source attribution: `externalRelationSource`, `ief5ViewSource`, `ief5LinkSource`, `ief6HypothesisSource`, `ief6ScenarioSource`.
-- Referenced propositions: `externalRelationProposition`, `ief6HypothesisPremise`, `ief6HypothesisConclusion`.
+- Source attribution: `externalRelationSource`, `scopedNetworkViewDescriptionSource`, `scopedNetworkLinkDescriptionSource`, `scopedMechanismHypothesisSource`, `interdisciplinaryScenarioDescriptionSource`.
+- Referenced propositions: `externalRelationProposition`, `scopedMechanismHypothesisPremise`, `scopedMechanismHypothesisConclusion`.
 
-These mappings permit *true OWL/RDFS entailments* about records, subject matter and provenance, not just test-side JSON joins. **Crucial non-mappings:** `ief5LinkFrom`, `ief5LinkTo`, IEF2 dependency endpoints, hypothetical origin/destination and risk mechanism endpoints are **not** subproperties of `relationParticipantFrom/To`. A source-described network edge must never silently become an asserted real-world relation.
+These mappings permit *true OWL/RDFS entailments* about records, subject matter and provenance, not just test-side JSON joins. **Crucial non-mappings:** `scopedNetworkLinkDescriptionFrom`, `scopedNetworkLinkDescriptionTo`, IEF2 dependency endpoints, hypothetical origin/destination and risk mechanism endpoints are **not** subproperties of `relationParticipantFrom/To`. A source-described network edge must never silently become an asserted real-world relation.
 
 The profile is **optional**: no existing ontology, class, property or root profile is overwritten. Its intended semantics can be adopted in EFFO's main integration profile after a complete offline reasoner pass.
 

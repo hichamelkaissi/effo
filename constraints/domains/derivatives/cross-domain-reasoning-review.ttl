@@ -41,11 +41,11 @@ SELECT $this WHERE {
     ?instrument e:instrumentAgreement ?agreement .
     ?agreement e:agreementObligation ?obligation .
     ?flow e:cashFlowObligation ?obligation .
-    ?entry e:fnEntryScheduledFlow ?flow ; e:fnEntryObligation ?obligation ;
-           e:fnEntrySource ?source .
-    ?networkAssessment e:fnAssessmentEntry ?entry ;
-                       e:fnAssessmentExposure ?exposure ;
-                       e:fnAssessmentSource ?source .
+    ?entry e:financialNetworkLiabilityEntryScheduledFlow ?flow ; e:financialNetworkLiabilityEntryObligation ?obligation ;
+           e:financialNetworkLiabilityEntrySource ?source .
+    ?networkAssessment e:financialNetworkExposureAssessmentEntry ?entry ;
+                       e:financialNetworkExposureAssessmentExposure ?exposure ;
+                       e:financialNetworkExposureAssessmentSource ?source .
     ?scenario e:liquidityScenarioAssessment ?networkAssessment ;
               e:liquidityScenarioSource ?source .
   }
@@ -60,8 +60,8 @@ SELECT $this WHERE {
         r:reviewStress ?stress ; r:reviewSource ?source .
   FILTER NOT EXISTS {
     ?scenario e:liquidityScenarioModel ?model .
-    ?stress e:fnStressEntry ?entry ; e:fnStressModel ?model ;
-            e:fnStressSource ?source .
+    ?stress e:financialNetworkStressTransmissionHypothesisEntry ?entry ; e:financialNetworkStressTransmissionHypothesisModel ?model ;
+            e:financialNetworkStressTransmissionHypothesisSource ?source .
   }
 }"""
     ] .

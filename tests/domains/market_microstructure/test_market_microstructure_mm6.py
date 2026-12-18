@@ -111,7 +111,7 @@ def test_price_explanation_is_model_qualified(financial):
 
 def test_algorithmic_strategy_is_model_plan_not_action(financial):
  assert (F.strategy,RDF.type,E.GameStrategySpecification) in financial
- assert (F.strategy,E.gtStrategyModel,F.modelRouter) in financial
+ assert (F.strategy,E.gameStrategySpecificationModel,F.modelRouter) in financial
  assert not list(financial.triples((F.strategy,E.executionObservedTransaction,None)))
 
 def test_unseen_market_has_two_venues(unseen):
@@ -129,7 +129,7 @@ def test_unseen_source_model_separation(unseen):
  assert not ask(unseen,'<urn:effo:mm6:unseen:routeA> e:executionModel ?m . <urn:effo:mm6:unseen:routeB> e:executionModel ?m .')
 
 def test_unseen_cross_domain_strategy(unseen):
- assert (U.strategy,E.gtStrategyModel,U.modelA) in unseen
+ assert (U.strategy,E.gameStrategySpecificationModel,U.modelA) in unseen
  assert (U.priceClaim,E.pricingSubject,U.wetlandSlot) in unseen
 
 def test_unseen_does_not_promote_market_actuality(unseen):
@@ -214,7 +214,7 @@ def test_full_repo_game_vocabulary_when_available():
  if not target.exists():pytest.skip('Full repo game-theory TBox unavailable in local ZIP staging')
  g=Graph().parse(target,format='turtle')
  assert (E.GameStrategySpecification,RDF.type,OWL.Class) in g
- assert (E.gtStrategyModel,RDF.type,OWL.ObjectProperty) in g
+ assert (E.gameStrategySpecificationModel,RDF.type,OWL.ObjectProperty) in g
 
 def test_pyshacl_when_available(financial):
  try:from pyshacl import validate

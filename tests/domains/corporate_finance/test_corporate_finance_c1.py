@@ -106,9 +106,9 @@ def test_competing_valuations_are_neither_market_quotes_nor_truth(business):
 
 def test_accounting_measurement_is_not_financial_position(business):
     assert (B.financialStatement, RDF.type, E.AccountingFinancialStatement) in business
-    assert (B.financialStatement, E.accStatementSource, B.accountsSource) in business
-    assert (B.financialStatement, E.accStatementLine, B.statementLine) in business
-    assert (B.statementLine, E.accLineMeasurement, B.reportedPosition) in business
+    assert (B.financialStatement, E.accountingFinancialStatementSource, B.accountsSource) in business
+    assert (B.financialStatement, E.accountingFinancialStatementLine, B.statementLine) in business
+    assert (B.statementLine, E.accountingStatementLineMeasurement, B.reportedPosition) in business
     assert (B.reportedPosition, E.measurementSubject, B.borrowingPosition) in business
     assert (B.reportedPosition, RDF.type, E.StockMeasurement) in business
     assert B.reportedPosition != B.borrowingPosition

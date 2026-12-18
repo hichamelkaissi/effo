@@ -65,7 +65,7 @@ public final class StatisticalE7Checks {
         OWLDataFactory d = m.getOWLDataFactory();
         OWLNamedIndividual result = ind(d,c,"result"), run = ind(d,c,"reported-run");
         OWLNamedIndividual sourceA = ind(d,c,"source-a"), sourceB = ind(d,c,"source-b");
-        OWLObjectProperty application = prop(d,"statResultApplication");
+        OWLObjectProperty application = prop(d,"statisticalInferenceResultApplication");
         OWLAxiom reported = d.getOWLObjectPropertyAssertionAxiom(application,result,run);
         OWLAxiom denial = d.getOWLNegativeObjectPropertyAssertionAxiom(application,result,run);
         OWLReasoner r = new ReasonerFactory().createReasoner(combined);
@@ -76,7 +76,7 @@ public final class StatisticalE7Checks {
             check(r,type(d,c,"estimator","InformationContent"),true,"Estimator superclass inference");
             check(r,type(d,c,"evaluation-a","EvidenceAssessment"),true,"Evaluation superclass inference");
             check(r,type(d,c,"evaluation-a","InformationContent"),true,"Evaluation record inference");
-            check(r,link(d,c,"estimate","statEstimateEstimand","target"),true,"Recorded target");
+            check(r,link(d,c,"estimate","statisticalEstimateEstimand","target"),true,"Recorded target");
             check(r,link(d,c,"record-a","assertsContent","claim"),true,"First report retained");
             check(r,link(d,c,"record-b","assertsContent","claim"),true,"Second report retained");
             check(r,d.getOWLObjectPropertyAssertionAxiom(prop(d,"stance"),ind(d,c,"record-a"),
@@ -94,7 +94,7 @@ public final class StatisticalE7Checks {
             check(r,link(d,c,"atomic","predicateDesignator","designator"),true,"Quoted predicate retained");
             check(r,link(d,c,"atomic","objectResource","reported-run"),true,"Quoted object retained");
             check(r,d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"predicateIRI")),
-                    ind(d,c,"designator"),d.getOWLLiteral(NS+"statResultApplication",
+                    ind(d,c,"designator"),d.getOWLLiteral(NS+"statisticalInferenceResultApplication",
                     d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#anyURI")))),true,"Quoted predicate IRI retained");
             check(r,reported,false,"Quoted application must not be projected");
             check(r,denial,false,"Reported denial must not become OWL negation");
@@ -103,9 +103,9 @@ public final class StatisticalE7Checks {
                     "No execution existential from a report");
             check(r,d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(application,cls(d,"ModelApplication")),ind(d,c,"unknown-result")),false,
                     "No compulsory application for incomplete result");
-            check(r,d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statDatumLiteral")),ind(d,c,"datum"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),true,"Recorded zero retained");
-            check(r,d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statDatumLiteral")),ind(d,c,"missing"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),false,"Missing datum is not zero");
-            check(r,d.getOWLNegativeDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statDatumLiteral")),ind(d,c,"missing"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),false,"Missing datum is not nonzero either");
+            check(r,d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statisticalDatumLiteral")),ind(d,c,"datum"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),true,"Recorded zero retained");
+            check(r,d.getOWLDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statisticalDatumLiteral")),ind(d,c,"missing"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),false,"Missing datum is not zero");
+            check(r,d.getOWLNegativeDataPropertyAssertionAxiom(d.getOWLDataProperty(IRI.create(NS+"statisticalDatumLiteral")),ind(d,c,"missing"),d.getOWLLiteral("0",d.getOWLDatatype(IRI.create("http://www.w3.org/2001/XMLSchema#integer")))),false,"Missing datum is not nonzero either");
             check(r,type(d,c,"identification","Occurrence"),false,"Identification argument is not an event");
             check(r,type(d,c,"procedure","ModelApplication"),false,"Procedure is not its execution");
             if (!c.equals("equipment-reliability")) {
@@ -116,11 +116,11 @@ public final class StatisticalE7Checks {
                 check(r,type(d,c,"unit","EconomicAgent"),true,"Optional finance domain range inference");
                 check(r,type(d,c,"liability-entry","FinancialNetworkLiabilityEntry"),true,"Optional finance domain typing");
                 check(r,type(d,c,"liability-entry","PaymentActivity"),false,"Liability entry not a payment");
-                check(r,link(d,c,"observed-result","statResultApplication","observed-run"),true,"Explicit application retained");
+                check(r,link(d,c,"observed-result","statisticalInferenceResultApplication","observed-run"),true,"Explicit application retained");
             } else if (c.equals("equipment-reliability")) {
                 check(r,d.getOWLClassAssertionAxiom(d.getOWLClass(IRI.create("urn:effo:e7:"+c+":NovelReliabilityEstimator")),ind(d,c,"estimator")),true,"Application-local class retained");
-                check(r,d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop(d,"statDatasetSample"),cls(d,"StatisticalSample")),ind(d,c,"dataset")),false,"No compulsory sample");
-                check(r,d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop(d,"statInferenceSpecification"),cls(d,"ModelSpecification")),ind(d,c,"procedure")),false,"No compulsory model");
+                check(r,d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop(d,"statisticalDatasetSample"),cls(d,"StatisticalSample")),ind(d,c,"dataset")),false,"No compulsory sample");
+                check(r,d.getOWLClassAssertionAxiom(d.getOWLObjectSomeValuesFrom(prop(d,"statisticalInferenceSpecification"),cls(d,"ModelSpecification")),ind(d,c,"procedure")),false,"No compulsory model");
             } else {
                 check(r,link(d,c,"alternative-identification","identificationTarget","target"),true,"Competing identification retained");
                 check(r,d.getOWLSameIndividualAxiom(ind(d,c,"identification"),ind(d,c,"alternative-identification")),false,"Competing arguments not collapsed");

@@ -120,16 +120,16 @@ SELECT DISTINCT ?case ?subject ?scenario ?transmission ?response ?oversight
  ?oversight a e:InstitutionalOversightSpecification ;
        e:oversightSubject ?subject ; e:oversightContext ?context ;
        e:oversightSource ?source .
- ?statement a e:AccountingFinancialStatement ; e:accStatementSource ?source ;
-       e:accStatementLine ?line .
- ?line e:accLineMeasurement ?measurement .
+ ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?source ;
+       e:accountingFinancialStatementLine ?line .
+ ?line e:accountingStatementLineMeasurement ?measurement .
  ?composition e:positionCompositionMeasurement ?measurement .
- ?network a e:FinancialNetworkSnapshot ; e:fnSnapshotMember ?subject ;
-       e:fnSnapshotSource ?source .
- ?sectorSheet a e:SectorBalanceSheet ; e:naFramework ?framework ;
-       e:naSector ?sector .
- ?unit a e:InstitutionalAccountingUnit ; e:naUnitFramework ?framework ;
-       e:naUnitSector ?sector .
+ ?network a e:FinancialNetworkSnapshot ; e:financialNetworkSnapshotMember ?subject ;
+       e:financialNetworkSnapshotSource ?source .
+ ?sectorSheet a e:SectorBalanceSheet ; e:nationalAccountFramework ?framework ;
+       e:nationalAccountSector ?sector .
+ ?unit a e:InstitutionalAccountingUnit ; e:institutionalAccountingUnitFramework ?framework ;
+       e:institutionalAccountingUnitSector ?sector .
 }'''
 
 ECOLOGY_ALIGNMENT = '''PREFIX e: <https://w3id.org/effo/>
@@ -250,22 +250,22 @@ def test_complete_documentary_bank_join_across_six_domain_layers(bank):
         B7.case, B1.mutual, B3.scenario, B4.transmission,
         B5.proposedFundingResponse, B6.oversight,
         B7.statement, B7.networkSnapshot, B7.sectorBalance)}
-    assert (B7.depositLine, E.accLineMeasurement,
+    assert (B7.depositLine, E.accountingStatementLineMeasurement,
             B1.reportedDepositStock) in bank
-    assert (B7.networkEntry, E.fnEntryDebtor, B1.enterprise) in bank
-    assert (B7.networkEntry, E.fnEntryCreditor, B1.mutual) in bank
-    assert (B4.networkHypothesis, E.fnStressFrom, B1.mutual) in bank
-    assert (B4.networkHypothesis, E.fnStressTo, B1.enterprise) in bank
-    assert (B7.networkEntry, E.fnEntryDebtor, B1.mutual) not in bank
+    assert (B7.networkEntry, E.financialNetworkLiabilityEntryDebtor, B1.enterprise) in bank
+    assert (B7.networkEntry, E.financialNetworkLiabilityEntryCreditor, B1.mutual) in bank
+    assert (B4.networkHypothesis, E.financialNetworkStressTransmissionHypothesisFrom, B1.mutual) in bank
+    assert (B4.networkHypothesis, E.financialNetworkStressTransmissionHypothesisTo, B1.enterprise) in bank
+    assert (B7.networkEntry, E.financialNetworkLiabilityEntryDebtor, B1.mutual) not in bank
 
 
 @pytest.mark.parametrize('subject,predicate,replacement', [
     (B7.case, B7.context, B1.futureContext),
     (B7.case, B7.source, B1.alternativeReport),
-    (B7.statement, E.accStatementSource, B1.alternativeReport),
-    (B7.networkSnapshot, E.fnSnapshotSource, B1.alternativeReport),
-    (B7.depositLine, E.accLineMeasurement, B1.bankLoanAsset),
-    (B7.sectorBalance, E.naFramework, B7.otherFramework),
+    (B7.statement, E.accountingFinancialStatementSource, B1.alternativeReport),
+    (B7.networkSnapshot, E.financialNetworkSnapshotSource, B1.alternativeReport),
+    (B7.depositLine, E.accountingStatementLineMeasurement, B1.bankLoanAsset),
+    (B7.sectorBalance, E.nationalAccountFramework, B7.otherFramework),
     (B4.transmission, E.riskTransmissionContext, B1.futureContext),
     (B6.oversight, E.oversightSource, B1.alternativeReport),
 ])
@@ -276,7 +276,7 @@ def test_bank_context_source_and_measurement_mutations_break_only_the_join(
     assert not rows(changed, BANK_ALIGNMENT)
     assert (B1.reportedArgument, E.assertsContent, B1.riskClaim) in changed
     assert (B1.researchReport, RDF.type, E.SourceVersion) in changed
-    assert (B7.networkEntry, E.fnEntryObligation, B1.loanObligation) in changed
+    assert (B7.networkEntry, E.financialNetworkLiabilityEntryObligation, B1.loanObligation) in changed
 
 
 def test_rdfs_infers_actual_named_types_from_properties_without_adding_bank_types(schema):
@@ -290,8 +290,8 @@ def test_rdfs_infers_actual_named_types_from_properties_without_adding_bank_type
     unit = URIRef('urn:effo:banking:b7:untyped:unit')
     sector = URIRef('urn:effo:banking:b7:untyped:sector')
     g.add((unknown, E.oversightRule, rule))
-    g.add((statement, E.accStatementLine, line))
-    g.add((unit, E.naUnitSector, sector))
+    g.add((statement, E.accountingFinancialStatementLine, line))
+    g.add((unit, E.institutionalAccountingUnitSector, sector))
     derived = rdfs_types(schema, g)
     for claim in [
         (unknown, E.InstitutionalOversightSpecification),

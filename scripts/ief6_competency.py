@@ -37,14 +37,14 @@ def evaluate(graph: Graph):
         by_view.setdefault((candidate['view'], candidate['context']), []).append(candidate)
     output, rejected = [], []
     for scenario in sorted(set(graph.subjects(RDF.type, E.InterdisciplinaryScenarioDescription)), key=str):
-        ctx = exactly_one(graph, scenario, E.ief6ScenarioContext)
-        model = exactly_one(graph, scenario, E.ief6ScenarioModel)
-        view = exactly_one(graph, scenario, E.ief6ScenarioView)
+        ctx = exactly_one(graph, scenario, E.interdisciplinaryScenarioDescriptionContext)
+        model = exactly_one(graph, scenario, E.interdisciplinaryScenarioDescriptionModel)
+        view = exactly_one(graph, scenario, E.interdisciplinaryScenarioDescriptionView)
         if not all(isinstance(x, URIRef) for x in (ctx, model, view)):
             rejected.append({'scenario': str(scenario), 'reason':'ambiguous_or_missing_model_context_view'})
             continue
         # Require the declared IEF5 view/context to be exact and unique.
-        if exactly_one(graph, view, E.ief5ViewContext) != ctx:
+        if exactly_one(graph, view, E.scopedNetworkViewDescriptionContext) != ctx:
             rejected.append({'scenario': str(scenario), 'reason':'view_context_mismatch'})
             continue
         for path in by_view.get((str(view), str(ctx)), []):
@@ -94,7 +94,7 @@ def assess(root=ROOT):
        'care_information':(H.care,RDF.type,E.InformationContent),
        'policy_information':(H.facility,RDF.type,E.InformationContent),
        'policy_effect_is_hypothesis':(H.policyEffect,RDF.type,E.ScopedMechanismHypothesis),
-       'scenario_view_link':(H.finance,E.ief6ScenarioView,H.financeView),
+       'scenario_view_link':(H.finance,E.interdisciplinaryScenarioDescriptionView,H.financeView),
     }
     forbidden={
        'not_an_observed_crisis':(H.crisis,RDF.type,E.EconomicActivity),

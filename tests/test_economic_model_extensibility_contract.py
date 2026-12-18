@@ -15,7 +15,7 @@ def parse(path):
 def test_unclassified_new_model_uses_foundation_only():
     g = Graph()
     g.add((X.unclassified, RDF.type, E.ModelSpecification))
-    assert not list(g.objects(X.unclassified, E.mmFamily))
+    assert not list(g.objects(X.unclassified, E.macroeconomicModelCaseFamily))
     assert (X.unclassified, RDF.type, E.ModelSpecification) in g
     ontology = parse('ontology/domains/macroeconomics/macroeconomic-model-evolution.ttl')
     assert (E.EconomicNovelModelRegistration, RDFS.subClassOf, E.InformationContent) in ontology
@@ -24,8 +24,8 @@ def test_unclassified_new_model_uses_foundation_only():
 
 def test_model_revision_is_not_automatic_subclass_or_equivalence():
     g = parse('ontology/domains/macroeconomics/macroeconomic-model-evolution.ttl')
-    assert (E.emrParentModel, RDF.type, OWL.ObjectProperty) in g
-    assert (E.emrChildModel, RDF.type, OWL.ObjectProperty) in g
+    assert (E.economicModelRevisionParentModel, RDF.type, OWL.ObjectProperty) in g
+    assert (E.economicModelRevisionChildModel, RDF.type, OWL.ObjectProperty) in g
     assert not list(g.triples((None, OWL.equivalentClass, None)))
     assert not list(g.triples((None, OWL.equivalentProperty, None)))
 
@@ -34,15 +34,15 @@ def test_open_ended_model_family_is_not_capped():
     shapes = parse('constraints/domains/macroeconomics/macroeconomic-models.ttl')
     for shape in shapes.subjects(RDF.type, SH.NodeShape):
         for prop in shapes.objects(shape, SH.property):
-            if shapes.value(prop, SH.path) == E.mmFamily:
+            if shapes.value(prop, SH.path) == E.macroeconomicModelCaseFamily:
                 assert shapes.value(prop, SH.maxCount) is None
     g = Graph()
     g.add((X.model, RDF.type, E.MacroeconomicModelCase))
     for i in range(5):
         group = X[f'new-family-{i}']
-        g.add((X.model, E.mmFamily, group))
+        g.add((X.model, E.macroeconomicModelCaseFamily, group))
         g.add((group, RDF.type, E.MacroeconomicModelFamily))
-    assert len(list(g.objects(X.model, E.mmFamily))) == 5
+    assert len(list(g.objects(X.model, E.macroeconomicModelCaseFamily))) == 5
 
 
 def test_benchmark_requirements_are_not_generic_model_requirements():

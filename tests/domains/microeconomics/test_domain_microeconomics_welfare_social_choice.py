@@ -59,25 +59,25 @@ def test_welfare_is_not_empirical_observation():
     assert (F.normativeClaim,RDF.type,E.EmpiricalObservation) not in g
 
 @pytest.mark.parametrize('node,predicate',[
-    (F.evaluation,E.wfEvaluationCriterion),(F.evaluation,E.wfEvaluationModel),
-    (F.problem,E.wfProblemParticipant),(F.problem,E.wfProblemAlternative),
-    (F.choice,E.wfChoiceRule),(F.functional,E.wfFunctionalNormativePrinciple),
-    (F.justice,E.wfJusticePrinciple),(F.impossibility,E.wfImpossibilityAxiom),
-    (F.axiom,E.wfAxiomSource),(F.application,E.wfApplicationContext),
-    (F.application,E.wfApplicationAssessment),(F.evidence,E.wfEvidenceSource)])
+    (F.evaluation,E.welfareEvaluationSpecificationCriterion),(F.evaluation,E.welfareEvaluationSpecificationModel),
+    (F.problem,E.socialChoiceProblemSpecificationParticipant),(F.problem,E.socialChoiceProblemSpecificationAlternative),
+    (F.choice,E.socialChoiceCorrespondenceSpecificationRule),(F.functional,E.socialWelfareFunctionalSpecificationNormativePrinciple),
+    (F.justice,E.distributiveJusticeAssessmentPrinciple),(F.impossibility,E.socialChoiceImpossibilityClaimAxiom),
+    (F.axiom,E.socialChoiceAxiomSpecificationSource),(F.application,E.welfareRuleApplicationContext),
+    (F.application,E.welfareRuleApplicationAssessment),(F.evidence,E.socialChoiceEvidenceAssessmentSource)])
 def test_required(node,predicate):
     data=graph(FIXTURE);data.remove((node,predicate,None));assert not conforms(data)
 
 @pytest.mark.parametrize('node,predicate',[
-    (F.principle,E.wfNormativeModel),(F.alternative,E.wfAlternativeModel),
-    (F.actualAgentAttribution,E.wfAgentModel),(F.modelAgentAttribution,E.wfAgentModel),
+    (F.principle,E.normativePrincipleSpecificationModel),(F.alternative,E.socialAlternativeSpecificationModel),
+    (F.actualAgentAttribution,E.socialChoiceAgentAttributionModel),(F.modelAgentAttribution,E.socialChoiceAgentAttributionModel),
     (F.context,E.evaluationModel),(F.assessPareto,E.modelAssumptionAssessment)])
 def test_model_mismatch(node,predicate):
     data=graph(FIXTURE);data.remove((node,predicate,None));data.add((node,predicate,F.countermodel));assert not conforms(data)
 
 def test_actual_and_representative_are_distinct():
     data=graph(FIXTURE)
-    data.add((F.actualAgentAttribution,E.wfModelAgent,F.representative))
+    data.add((F.actualAgentAttribution,E.socialChoiceAgentAttributionModelAgent,F.representative))
     assert not conforms(data)
 
 def test_model_agent_must_belong_to_model():
@@ -85,7 +85,7 @@ def test_model_agent_must_belong_to_model():
     assert not conforms(data)
 
 def test_missing_registered_premise():
-    data=graph(FIXTURE);data.remove((F.application,E.wfApplicationAssessment,F.assessPareto))
+    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationAssessment,F.assessPareto))
     assert not conforms(data)
 
 def test_unregistered_premise():
@@ -93,11 +93,11 @@ def test_unregistered_premise():
     data.add((F.rogue,RDF.type,E.AssumptionAssessment));data.add((F.rogue,E.modelAssumptionAssessment,F.model))
     data.add((F.rogue,E.assessedProposition,F.evidenceClaim))
     data.add((F.rogue,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)))
-    data.add((F.application,E.wfApplicationAssessment,F.rogue));assert not conforms(data)
+    data.add((F.application,E.welfareRuleApplicationAssessment,F.rogue));assert not conforms(data)
 
 def test_bad_conclusion():
-    data=graph(FIXTURE);data.remove((F.application,E.wfApplicationConclusion,F.ruleConclusion))
-    data.add((F.application,E.wfApplicationConclusion,F.choiceClaim));assert not conforms(data)
+    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationConclusion,F.ruleConclusion))
+    data.add((F.application,E.welfareRuleApplicationConclusion,F.choiceClaim));assert not conforms(data)
 
 def test_rejection_cannot_be_satisfied():
     data=graph(FIXTURE);data.remove((F.assessPareto,E.assumptionDisposition,None))
@@ -107,14 +107,14 @@ def test_rejection_cannot_be_satisfied():
 def test_rejection_supports_violated():
     data=graph(FIXTURE);data.remove((F.assessPareto,E.assumptionDisposition,None))
     data.add((F.assessPareto,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)))
-    data.remove((F.application,E.wfApplicationStatus,None))
-    data.add((F.application,E.wfApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
+    data.remove((F.application,E.welfareRuleApplicationStatus,None))
+    data.add((F.application,E.welfareRuleApplicationStatus,Literal('assumptions-violated',datatype=XSD.string)))
     assert conforms(data)
 
 def test_undecided_premise_supports_unresolved():
-    data=graph(FIXTURE);data.remove((F.application,E.wfApplicationAssessment,F.assessPareto))
-    data.remove((F.application,E.wfApplicationStatus,None))
-    data.add((F.application,E.wfApplicationStatus,Literal('unresolved',datatype=XSD.string)))
+    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationAssessment,F.assessPareto))
+    data.remove((F.application,E.welfareRuleApplicationStatus,None))
+    data.add((F.application,E.welfareRuleApplicationStatus,Literal('unresolved',datatype=XSD.string)))
     assert conforms(data)
 
 def test_term_metadata():

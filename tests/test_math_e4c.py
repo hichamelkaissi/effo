@@ -19,7 +19,7 @@ def test_math_record_missing_type(node,cls):
     g=fixture('mathematics'); g.remove((node,RDF.type,cls))
     before=set(g); assert math_validate(g); assert set(g)==before
 
-@pytest.mark.parametrize('field,value', [(E.mathContext,M.ctx),(E.mathExpressionRole,E.IdentityRole),(E.mathFreeSymbol,M.x),(E.mathDomain,M.reals),(E.notationText,Literal('x'))])
+@pytest.mark.parametrize('field,value', [(E.mathematicalExpressionRecordContext,M.ctx),(E.mathematicalExpressionRecordRole,E.IdentityRole),(E.mathematicalExpressionRecordFreeSymbol,M.x),(E.mathematicalFunctionDomain,M.reals),(E.notationText,Literal('x'))])
 def test_disconnected_math_field(field,value):
     g=fixture('mathematics'); g.add((M.orphan,field,value)); assert math_validate(g)
 
@@ -41,7 +41,7 @@ def test_inference_decimal_lexical_rejection():
     with pytest.raises(ValueError): expectation(g,I.r)
 
 def test_expression_decimal_lexical_rejection():
-    g=fixture('mathematics'); g.add((M.num,RDF.type,E.MathematicalExpression)); g.add((M.num,E.mathConstructor,E.NumberNode)); g.add((M.num,E.mathNumber,Literal('1e2',datatype=XSD.decimal,normalize=False))); g.set((M.r,E.mathRoot,M.num)); g.set((M.r,E.mathExpressionRole,E.GeneralExpressionRole))
+    g=fixture('mathematics'); g.add((M.num,RDF.type,E.MathematicalExpression)); g.add((M.num,E.mathematicalExpressionConstructor,E.NumberNode)); g.add((M.num,E.mathematicalExpressionNumber,Literal('1e2',datatype=XSD.decimal,normalize=False))); g.set((M.r,E.mathematicalExpressionRecordRoot,M.num)); g.set((M.r,E.mathematicalExpressionRecordRole,E.GeneralExpressionRole))
     with pytest.raises(ValueError,match='decimal'): expression_key(g,M.r)
 
 def test_exact_finite_moments():

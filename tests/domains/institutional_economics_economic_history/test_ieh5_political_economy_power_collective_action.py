@@ -22,54 +22,54 @@ PARENTS={'InstitutionalBargainingAssessment': 'EvidenceAssessment',
  'InstitutionalPoliticalReformAssessment': 'EvidenceAssessment',
  'InstitutionalPowerConfigurationAccount': 'InformationContent',
  'InstitutionalPowerMechanismComparison': 'InformationContent'}
-PROPERTIES={'ieh5BargainingActor': ('InstitutionalBargainingAssessment', 'EconomicAgent'),
- 'ieh5BargainingClaim': ('InstitutionalBargainingAssessment', 'Proposition'),
- 'ieh5BargainingContext': ('InstitutionalBargainingAssessment', 'Context'),
- 'ieh5BargainingGame': ('InstitutionalBargainingAssessment', 'GameSpecification'),
- 'ieh5BargainingIncentive': ('InstitutionalBargainingAssessment', 'IncentiveDescription'),
- 'ieh5BargainingInstitution': ('InstitutionalBargainingAssessment', 'InstitutionalConfigurationAccount'),
- 'ieh5CoalitionClaim': ('InstitutionalCoalitionAccount', 'Proposition'),
- 'ieh5CoalitionContext': ('InstitutionalCoalitionAccount', 'Context'),
- 'ieh5CoalitionCoordination': ('InstitutionalCoalitionAccount', 'InstitutionalCoordinationArrangementAccount'),
- 'ieh5CoalitionEvidence': ('InstitutionalCoalitionAccount', 'EvidenceItem'),
- 'ieh5CoalitionInstitution': ('InstitutionalCoalitionAccount', 'InstitutionalConfigurationAccount'),
- 'ieh5CoalitionParticipant': ('InstitutionalCoalitionAccount', 'EconomicAgent'),
- 'ieh5CollectiveActor': ('InstitutionalCollectiveActionAssessment', 'EconomicAgent'),
- 'ieh5CollectiveClaim': ('InstitutionalCollectiveActionAssessment', 'Proposition'),
- 'ieh5CollectiveCoalition': ('InstitutionalCollectiveActionAssessment', 'InstitutionalCoalitionAccount'),
- 'ieh5CollectiveEvidence': ('InstitutionalCollectiveActionAssessment', 'EvidenceItem'),
- 'ieh5CollectiveGame': ('InstitutionalCollectiveActionAssessment', 'GameSpecification'),
- 'ieh5CollectiveMechanism': ('InstitutionalCollectiveActionAssessment', 'EconomicMechanismRecord'),
- 'ieh5CommitmentContext': ('InstitutionalCommitmentCredibilityAssessment', 'Context'),
- 'ieh5CommitmentEvidence': ('InstitutionalCommitmentCredibilityAssessment', 'EvidenceItem'),
- 'ieh5CommitmentGame': ('InstitutionalCommitmentCredibilityAssessment', 'GameSpecification'),
- 'ieh5CommitmentPromise': ('InstitutionalCommitmentCredibilityAssessment', 'Proposition'),
- 'ieh5CommitmentRule': ('InstitutionalCommitmentCredibilityAssessment', 'InstitutionalRule'),
- 'ieh5CommitmentSource': ('InstitutionalCommitmentCredibilityAssessment', 'SourceVersion'),
- 'ieh5ComparisonAlternative': ('InstitutionalPowerMechanismComparison', 'InstitutionalPoliticalReformAssessment'),
- 'ieh5ComparisonClaim': ('InstitutionalPowerMechanismComparison', 'Proposition'),
- 'ieh5ComparisonContext': ('InstitutionalPowerMechanismComparison', 'Context'),
- 'ieh5ComparisonMechanism': ('InstitutionalPowerMechanismComparison', 'EconomicMechanismRecord'),
- 'ieh5ComparisonPower': ('InstitutionalPowerMechanismComparison', 'InstitutionalPowerConfigurationAccount'),
- 'ieh5ComparisonSource': ('InstitutionalPowerMechanismComparison', 'SourceVersion'),
- 'ieh5DistributionActor': ('InstitutionalDistributionalConflictAssessment', 'EconomicAgent'),
- 'ieh5DistributionClaim': ('InstitutionalDistributionalConflictAssessment', 'Proposition'),
- 'ieh5DistributionContext': ('InstitutionalDistributionalConflictAssessment', 'Context'),
- 'ieh5DistributionEvidence': ('InstitutionalDistributionalConflictAssessment', 'EvidenceItem'),
- 'ieh5DistributionMechanism': ('InstitutionalDistributionalConflictAssessment', 'EconomicMechanismRecord'),
- 'ieh5DistributionRight': ('InstitutionalDistributionalConflictAssessment', 'EconomicRight'),
- 'ieh5PowerActor': ('InstitutionalPowerConfigurationAccount', 'EconomicAgent'),
- 'ieh5PowerClaim': ('InstitutionalPowerConfigurationAccount', 'Proposition'),
- 'ieh5PowerContext': ('InstitutionalPowerConfigurationAccount', 'Context'),
- 'ieh5PowerOrganisation': ('InstitutionalPowerConfigurationAccount', 'Organisation'),
- 'ieh5PowerRule': ('InstitutionalPowerConfigurationAccount', 'InstitutionalRule'),
- 'ieh5PowerSource': ('InstitutionalPowerConfigurationAccount', 'SourceVersion'),
- 'ieh5ReformAfter': ('InstitutionalPoliticalReformAssessment', 'InstitutionalConfigurationAccount'),
- 'ieh5ReformBefore': ('InstitutionalPoliticalReformAssessment', 'InstitutionalConfigurationAccount'),
- 'ieh5ReformClaim': ('InstitutionalPoliticalReformAssessment', 'Proposition'),
- 'ieh5ReformCoalition': ('InstitutionalPoliticalReformAssessment', 'InstitutionalCoalitionAccount'),
- 'ieh5ReformEvidence': ('InstitutionalPoliticalReformAssessment', 'EvidenceItem'),
- 'ieh5ReformTransition': ('InstitutionalPoliticalReformAssessment', 'InstitutionalTransitionAssessment')}
+PROPERTIES={'institutionalBargainingAssessmentActor': ('InstitutionalBargainingAssessment', 'EconomicAgent'),
+ 'institutionalBargainingAssessmentClaim': ('InstitutionalBargainingAssessment', 'Proposition'),
+ 'institutionalBargainingAssessmentContext': ('InstitutionalBargainingAssessment', 'Context'),
+ 'institutionalBargainingAssessmentGame': ('InstitutionalBargainingAssessment', 'GameSpecification'),
+ 'institutionalBargainingAssessmentIncentive': ('InstitutionalBargainingAssessment', 'IncentiveDescription'),
+ 'institutionalBargainingAssessmentInstitution': ('InstitutionalBargainingAssessment', 'InstitutionalConfigurationAccount'),
+ 'institutionalCoalitionAccountClaim': ('InstitutionalCoalitionAccount', 'Proposition'),
+ 'institutionalCoalitionAccountContext': ('InstitutionalCoalitionAccount', 'Context'),
+ 'institutionalCoalitionAccountCoordination': ('InstitutionalCoalitionAccount', 'InstitutionalCoordinationArrangementAccount'),
+ 'institutionalCoalitionAccountEvidence': ('InstitutionalCoalitionAccount', 'EvidenceItem'),
+ 'institutionalCoalitionAccountInstitution': ('InstitutionalCoalitionAccount', 'InstitutionalConfigurationAccount'),
+ 'institutionalCoalitionAccountParticipant': ('InstitutionalCoalitionAccount', 'EconomicAgent'),
+ 'institutionalCollectiveActionAssessmentActor': ('InstitutionalCollectiveActionAssessment', 'EconomicAgent'),
+ 'institutionalCollectiveActionAssessmentClaim': ('InstitutionalCollectiveActionAssessment', 'Proposition'),
+ 'institutionalCollectiveActionAssessmentCoalition': ('InstitutionalCollectiveActionAssessment', 'InstitutionalCoalitionAccount'),
+ 'institutionalCollectiveActionAssessmentEvidence': ('InstitutionalCollectiveActionAssessment', 'EvidenceItem'),
+ 'institutionalCollectiveActionAssessmentGame': ('InstitutionalCollectiveActionAssessment', 'GameSpecification'),
+ 'institutionalCollectiveActionAssessmentMechanism': ('InstitutionalCollectiveActionAssessment', 'EconomicMechanismRecord'),
+ 'institutionalCommitmentCredibilityAssessmentContext': ('InstitutionalCommitmentCredibilityAssessment', 'Context'),
+ 'institutionalCommitmentCredibilityAssessmentEvidence': ('InstitutionalCommitmentCredibilityAssessment', 'EvidenceItem'),
+ 'institutionalCommitmentCredibilityAssessmentGame': ('InstitutionalCommitmentCredibilityAssessment', 'GameSpecification'),
+ 'institutionalCommitmentCredibilityAssessmentPromise': ('InstitutionalCommitmentCredibilityAssessment', 'Proposition'),
+ 'institutionalCommitmentCredibilityAssessmentRule': ('InstitutionalCommitmentCredibilityAssessment', 'InstitutionalRule'),
+ 'institutionalCommitmentCredibilityAssessmentSource': ('InstitutionalCommitmentCredibilityAssessment', 'SourceVersion'),
+ 'institutionalPowerMechanismComparisonAlternative': ('InstitutionalPowerMechanismComparison', 'InstitutionalPoliticalReformAssessment'),
+ 'institutionalPowerMechanismComparisonClaim': ('InstitutionalPowerMechanismComparison', 'Proposition'),
+ 'institutionalPowerMechanismComparisonContext': ('InstitutionalPowerMechanismComparison', 'Context'),
+ 'institutionalPowerMechanismComparisonMechanism': ('InstitutionalPowerMechanismComparison', 'EconomicMechanismRecord'),
+ 'institutionalPowerMechanismComparisonPower': ('InstitutionalPowerMechanismComparison', 'InstitutionalPowerConfigurationAccount'),
+ 'institutionalPowerMechanismComparisonSource': ('InstitutionalPowerMechanismComparison', 'SourceVersion'),
+ 'institutionalDistributionalConflictAssessmentDistributionActor': ('InstitutionalDistributionalConflictAssessment', 'EconomicAgent'),
+ 'institutionalDistributionalConflictAssessmentDistributionClaim': ('InstitutionalDistributionalConflictAssessment', 'Proposition'),
+ 'institutionalDistributionalConflictAssessmentDistributionContext': ('InstitutionalDistributionalConflictAssessment', 'Context'),
+ 'institutionalDistributionalConflictAssessmentDistributionEvidence': ('InstitutionalDistributionalConflictAssessment', 'EvidenceItem'),
+ 'institutionalDistributionalConflictAssessmentDistributionMechanism': ('InstitutionalDistributionalConflictAssessment', 'EconomicMechanismRecord'),
+ 'institutionalDistributionalConflictAssessmentDistributionRight': ('InstitutionalDistributionalConflictAssessment', 'EconomicRight'),
+ 'institutionalPowerConfigurationAccountActor': ('InstitutionalPowerConfigurationAccount', 'EconomicAgent'),
+ 'institutionalPowerConfigurationAccountClaim': ('InstitutionalPowerConfigurationAccount', 'Proposition'),
+ 'institutionalPowerConfigurationAccountContext': ('InstitutionalPowerConfigurationAccount', 'Context'),
+ 'institutionalPowerConfigurationAccountOrganisation': ('InstitutionalPowerConfigurationAccount', 'Organisation'),
+ 'institutionalPowerConfigurationAccountRule': ('InstitutionalPowerConfigurationAccount', 'InstitutionalRule'),
+ 'institutionalPowerConfigurationAccountSource': ('InstitutionalPowerConfigurationAccount', 'SourceVersion'),
+ 'institutionalPoliticalReformAssessmentAfter': ('InstitutionalPoliticalReformAssessment', 'InstitutionalConfigurationAccount'),
+ 'institutionalPoliticalReformAssessmentBefore': ('InstitutionalPoliticalReformAssessment', 'InstitutionalConfigurationAccount'),
+ 'institutionalPoliticalReformAssessmentClaim': ('InstitutionalPoliticalReformAssessment', 'Proposition'),
+ 'institutionalPoliticalReformAssessmentCoalition': ('InstitutionalPoliticalReformAssessment', 'InstitutionalCoalitionAccount'),
+ 'institutionalPoliticalReformAssessmentEvidence': ('InstitutionalPoliticalReformAssessment', 'EvidenceItem'),
+ 'institutionalPoliticalReformAssessmentTransition': ('InstitutionalPoliticalReformAssessment', 'InstitutionalTransitionAssessment')}
 
 @pytest.fixture(scope='module')
 def schema(): return Graph().parse(FILE,format='turtle')
@@ -150,17 +150,17 @@ def test_unseen_rival_political_mechanisms_knowledge_graph(schema,case):
                 (n.reform,E.InstitutionalPoliticalReformAssessment),
                 (n.comparison,E.InstitutionalPowerMechanismComparison)):
         g.add((s,RDF.type,c))
-    for p,o in ((E.ieh5ComparisonPower,n.power),
-                (E.ieh5ComparisonAlternative,n.reform),
-                (E.ieh5ComparisonClaim,n.claimA),
-                (E.ieh5ComparisonClaim,n.claimB),
-                (E.ieh5ComparisonSource,n.sourceA),
-                (E.ieh5ComparisonSource,n.sourceB)):
+    for p,o in ((E.institutionalPowerMechanismComparisonPower,n.power),
+                (E.institutionalPowerMechanismComparisonAlternative,n.reform),
+                (E.institutionalPowerMechanismComparisonClaim,n.claimA),
+                (E.institutionalPowerMechanismComparisonClaim,n.claimB),
+                (E.institutionalPowerMechanismComparisonSource,n.sourceA),
+                (E.institutionalPowerMechanismComparisonSource,n.sourceB)):
         g.add((n.comparison,p,o))
-    g.add((n.collective,E.ieh5CollectiveCoalition,n.coalition))
-    g.add((n.reform,E.ieh5ReformAfter,n.future))
-    assert len(set(g.objects(n.comparison,E.ieh5ComparisonClaim)))==2
-    assert len(set(g.objects(n.comparison,E.ieh5ComparisonSource)))==2
+    g.add((n.collective,E.institutionalCollectiveActionAssessmentCoalition,n.coalition))
+    g.add((n.reform,E.institutionalPoliticalReformAssessmentAfter,n.future))
+    assert len(set(g.objects(n.comparison,E.institutionalPowerMechanismComparisonClaim)))==2
+    assert len(set(g.objects(n.comparison,E.institutionalPowerMechanismComparisonSource)))==2
     assert (n.future,RDF.type,E.RealisedOutcomeRecord) not in g
     assert (n.power,RDF.type,E.LegalApplicabilityRecord) not in g
     assert (n.claimA,RDF.type,E.ScientificResult) not in g
@@ -169,7 +169,7 @@ def test_unseen_rival_political_mechanisms_knowledge_graph(schema,case):
 def test_positive_rdfs_entailment_without_causal_upgrade(schema):
     s=URIRef('urn:ieh5:assessment')
     o=URIRef('urn:ieh5:asserted-claim')
-    property=E.ieh5CollectiveClaim
+    property=E.institutionalCollectiveActionAssessmentClaim
     g=Graph()
     for t in schema:g.add(t)
     g.add((s,property,o))
@@ -193,11 +193,11 @@ def test_positive_rdfs_entailment_without_causal_upgrade(schema):
 def test_conflicting_power_accounts_do_not_force_single_rank_or_ideology(schema):
     n=Namespace('urn:ieh5:plural:')
     g=Graph()
-    g.add((n.account,E.ieh5PowerClaim,n.deJureClaim))
-    g.add((n.account,E.ieh5PowerClaim,n.deFactoClaim))
-    g.add((n.account,E.ieh5PowerClaim,n.thirdInterpretation))
-    assert len(set(g.objects(n.account,E.ieh5PowerClaim)))==3
-    assert (E.ieh5PowerClaim,RDF.type,OWL.FunctionalProperty) not in schema
+    g.add((n.account,E.institutionalPowerConfigurationAccountClaim,n.deJureClaim))
+    g.add((n.account,E.institutionalPowerConfigurationAccountClaim,n.deFactoClaim))
+    g.add((n.account,E.institutionalPowerConfigurationAccountClaim,n.thirdInterpretation))
+    assert len(set(g.objects(n.account,E.institutionalPowerConfigurationAccountClaim)))==3
+    assert (E.institutionalPowerConfigurationAccountClaim,RDF.type,OWL.FunctionalProperty) not in schema
     assert not list(schema.triples((None,OWL.disjointWith,None)))
 
 def test_actual_full_checkout_import_closure_and_external_class_declarations():

@@ -44,11 +44,11 @@ def test_independent_domain_and_opt_in_profile():
  assert not list(shapes().triples((None,SH['in'],None)))
 def test_positive_and_unfamiliar_topic_preserved():
  g=fixture()
- assert (X.disclosure,E.accDisclosureTopic,Literal('Unfamiliar disclosure subject',datatype=XSD.string)) in g
- assert (X.assessment,E.accPresentationConvention,Literal('new reporting approach',datatype=XSD.string)) in g
+ assert (X.disclosure,E.accountingDisclosureRecordTopic,Literal('Unfamiliar disclosure subject',datatype=XSD.string)) in g
+ assert (X.assessment,E.accountingPresentationAssessmentConvention,Literal('new reporting approach',datatype=XSD.string)) in g
 @pytest.mark.parametrize('shape,subject,predicate',[
- ('AccountingDisclosureRecordShape','disclosure','accDisclosureLine'),
- ('AccountingPresentationAssessmentShape','assessment','accPresentationFramework')])
+ ('AccountingDisclosureRecordShape','disclosure','accountingDisclosureRecordLine'),
+ ('AccountingPresentationAssessmentShape','assessment','accountingPresentationAssessmentFramework')])
 def test_sparql_rules_execute(shape,subject,predicate):
  qq=queries(SHAPES,shape)
  assert qq
@@ -57,16 +57,16 @@ def test_sparql_rules_execute(shape,subject,predicate):
   parseQuery(q)
   assert not list(valid.query(q,initBindings={'this':X[subject]})),q
  invalid=fixture()
- if predicate=='accDisclosureLine':invalid.set((X.disclosure,E.accDisclosureLine,X.foreignLine))
- else:invalid.set((X.assessment,E.accPresentationFramework,X.otherFramework))
+ if predicate=='accountingDisclosureRecordLine':invalid.set((X.disclosure,E.accountingDisclosureRecordLine,X.foreignLine))
+ else:invalid.set((X.assessment,E.accountingPresentationAssessmentFramework,X.otherFramework))
  assert any(list(invalid.query(q,initBindings={'this':X[subject]})) for q in qq)
 def test_optional_ifrs18_rule_is_not_default_and_executes():
  q=queries(OPTIONAL,'IFRS18MPMExampleShape')[0]
  parseQuery(q)
  g=fixture()
- g.set((X.disclosure,E.accDisclosureTopic,Literal('management-defined performance measure',datatype=XSD.string)))
+ g.set((X.disclosure,E.accountingDisclosureRecordTopic,Literal('management-defined performance measure',datatype=XSD.string)))
  assert not list(g.query(q,initBindings={'this':X.disclosure}))
- g.remove((X.disclosure,E.accDisclosureLine,None))
+ g.remove((X.disclosure,E.accountingDisclosureRecordLine,None))
  assert list(g.query(q,initBindings={'this':X.disclosure}))
  assert (E.IFRS18MPMExampleShape,RDF.type,SH.NodeShape) not in shapes()
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
@@ -74,15 +74,15 @@ def test_positive_real_engine():
  ok,report=real_conforms(fixture());assert ok,report
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 @pytest.mark.parametrize('who,path',[
- ('disclosure','accDisclosureStatement'),('disclosure','accDisclosureSource'),
- ('assessment','accPresentationStatement'),('assessment','accPresentationFramework'),
- ('assessment','accPresentationSource')])
+ ('disclosure','accountingDisclosureRecordStatement'),('disclosure','accountingDisclosureRecordSource'),
+ ('assessment','accountingPresentationAssessmentStatement'),('assessment','accountingPresentationAssessmentFramework'),
+ ('assessment','accountingPresentationAssessmentSource')])
 def test_missing_required_fields_rejected(who,path):
  g=fixture();g.remove((X[who],E[path],None));ok,report=real_conforms(g)
  assert not ok,(who,path,report)
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 def test_optional_profile_rejects_only_when_selected():
- g=fixture();g.set((X.disclosure,E.accDisclosureTopic,Literal('management-defined performance measure',datatype=XSD.string)))
- g.remove((X.disclosure,E.accDisclosureLine,None))
+ g=fixture();g.set((X.disclosure,E.accountingDisclosureRecordTopic,Literal('management-defined performance measure',datatype=XSD.string)))
+ g.remove((X.disclosure,E.accountingDisclosureRecordLine,None))
  ok,report=real_conforms(g,False);assert ok,report
  ok,report=real_conforms(g,True);assert not ok,report

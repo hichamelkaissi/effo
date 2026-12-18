@@ -78,22 +78,22 @@ def test_afi8_unseen_systemic_risk_and_rival_models_kg():
  schema=graph();data=Graph()
  triples=[
   (E.unknownRisk,RDF.type,E.InsuranceRiskUniverseAccount),
-  (E.unknownRisk,E.afi8UniverseRisk,E.novelClimateCyberContagion),
-  (E.unknownRisk,E.afi8UniverseSource,E.preprintV2),
+  (E.unknownRisk,E.insuranceRiskUniverseAccountRisk,E.novelClimateCyberContagion),
+  (E.unknownRisk,E.insuranceRiskUniverseAccountSource,E.preprintV2),
   (E.modelA,RDF.type,E.InsuranceRiskAggregationModelAccount),
-  (E.modelA,E.afi8AggregationComponent,E.novelClimateCyberContagion),
-  (E.modelA,E.afi8AggregationDependence,E.hypothesisA),
+  (E.modelA,E.insuranceRiskAggregationModelAccountComponent,E.novelClimateCyberContagion),
+  (E.modelA,E.insuranceRiskAggregationModelAccountDependence,E.hypothesisA),
   (E.modelB,RDF.type,E.InsuranceRiskAggregationModelAccount),
-  (E.modelB,E.afi8AggregationDependence,E.hypothesisB),
+  (E.modelB,E.insuranceRiskAggregationModelAccountDependence,E.hypothesisB),
   (E.challenge,RDF.type,E.InsuranceCapitalModelChallenge),
-  (E.challenge,E.afi8ChallengeTarget,E.modelA),
-  (E.challenge,E.afi8ChallengeProposition,E.counterexampleClaim),
-  (E.challenge,E.afi8ChallengeSource,E.independentStudyV1),
+  (E.challenge,E.insuranceCapitalModelChallengeTarget,E.modelA),
+  (E.challenge,E.insuranceCapitalModelChallengeProposition,E.counterexampleClaim),
+  (E.challenge,E.insuranceCapitalModelChallengeSource,E.independentStudyV1),
  ]
  for triple in triples:data.add(triple)
  assert E.ActuarialModelAccount in closure(schema,E.InsuranceRiskAggregationModelAccount)
- assert (E.modelA,E.afi8AggregationDependence,E.hypothesisA) in data
- assert (E.modelB,E.afi8AggregationDependence,E.hypothesisB) in data
+ assert (E.modelA,E.insuranceRiskAggregationModelAccountDependence,E.hypothesisA) in data
+ assert (E.modelB,E.insuranceRiskAggregationModelAccountDependence,E.hypothesisB) in data
  assert (E.novelClimateCyberContagion,RDF.type,E.FinancialLossEvent) not in data
  assert (E.modelA,RDF.type,E.AcceptedProposition) not in data
 
@@ -101,18 +101,18 @@ def test_afi8_regulatory_vs_economic_capital_kg():
  data=Graph()
  triples=[
   (E.regCapital,RDF.type,E.InsuranceRegulatoryCapitalAssessment),
-  (E.regCapital,E.afi8RegCapitalRegime,E.euSolvencySnapshot2026),
-  (E.regCapital,E.afi8RegCapitalContext,E.jurisdiction2026),
+  (E.regCapital,E.insuranceRegulatoryCapitalAssessmentRegCapitalRegime,E.euSolvencySnapshot2026),
+  (E.regCapital,E.insuranceRegulatoryCapitalAssessmentRegCapitalContext,E.jurisdiction2026),
   (E.econCapital,RDF.type,E.InsuranceEconomicCapitalAssessment),
-  (E.econCapital,E.afi8EconomicCapitalModel,E.newCapitalModel),
+  (E.econCapital,E.insuranceEconomicCapitalAssessmentModel,E.newCapitalModel),
   (E.assessment,RDF.type,E.InsuranceCapitalAdequacyAssessment),
-  (E.assessment,E.afi8AdequacyCapital,E.regCapital),
-  (E.assessment,E.afi8AdequacyEconomicCapital,E.econCapital),
-  (E.assessment,E.afi8AdequacyClaim,E.disputedSolvencyClaim),
+  (E.assessment,E.insuranceCapitalAdequacyAssessmentCapital,E.regCapital),
+  (E.assessment,E.insuranceCapitalAdequacyAssessmentEconomicCapital,E.econCapital),
+  (E.assessment,E.insuranceCapitalAdequacyAssessmentClaim,E.disputedSolvencyClaim),
  ]
  for triple in triples:data.add(triple)
- assert (E.assessment,E.afi8AdequacyCapital,E.regCapital) in data
- assert (E.assessment,E.afi8AdequacyEconomicCapital,E.econCapital) in data
+ assert (E.assessment,E.insuranceCapitalAdequacyAssessmentCapital,E.regCapital) in data
+ assert (E.assessment,E.insuranceCapitalAdequacyAssessmentEconomicCapital,E.econCapital) in data
  assert (E.assessment,RDF.type,E.ConfirmedRegulatoryCompliance) not in data
 
 def test_afi8_open_world_and_no_fixed_formula_axioms():

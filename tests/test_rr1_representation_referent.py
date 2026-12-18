@@ -49,7 +49,7 @@ def test_no_truth_or_identity_promoting_global_axioms():
 
 def test_no_descriptive_edges_mapped_to_actual_relation_properties():
     _,profile=schema()
-    for p in (E.ief5LinkFrom,E.ief5LinkTo,E.iefDependencyUpstream,E.iefDependencyDownstream):
+    for p in (E.scopedNetworkLinkDescriptionFrom,E.scopedNetworkLinkDescriptionTo,E.productionDependencyDescriptionUpstream,E.productionDependencyDescriptionDownstream):
         assert (p,RDFS.subPropertyOf,E.relationParticipantFrom) not in profile
         assert (p,RDFS.subPropertyOf,E.relationParticipantTo) not in profile
     assert (E.externalRelationSubject,RDFS.subPropertyOf,E.representationAbout) in profile

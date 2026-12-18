@@ -71,18 +71,18 @@ def altered(case):
     g = fixture()
     D = lambda v: Literal(v, datatype=XSD.decimal)
     changes = {
-        'wrong-model-unit': (C.enFullModel, E.fnENModelUnit, Literal('USD-millions')),
-        'wrong-model-window': (C.enFullModel, E.fnENModelWindow, X.otherWindow),
-        'invalid-assumption-kind': (C.limitedLiability, E.fnENAssumptionKind, Literal('observational-truth')),
-        'wrong-review-status': (C.review, E.fnENReviewStatus, Literal('proven-economic-truth')),
-        'missing-source-review': (C.review, E.fnENReviewSource, None),
-        'node-negative-cash': (C.nodeB, E.fnENPositionOutsideCash, D('-1')),
-        'node-wrong-resource-bound': (C.nodeB, E.fnENPositionProposedPayment, D('101')),
-        'node-not-mechanical': (C.nodeB, E.fnENPositionProposedPayment, D('90')),
-        'weight-reverse': (C.weightAB, E.fnENWeightDebtor, X.bankB),
-        'weight-too-large': (C.weightAB, E.fnENWeightValue, D('1.01')),
-        'review-missing-method': (C.review, E.fnENReviewMethod, None),
-        'candidate-false-status': (C.fullCandidate, E.fnENCandidateStatus, Literal('verified-equilibrium')),
+        'wrong-model-unit': (C.enFullModel, E.financialNetworkENModelUnit, Literal('USD-millions')),
+        'wrong-model-window': (C.enFullModel, E.financialNetworkENModelWindow, X.otherWindow),
+        'invalid-assumption-kind': (C.limitedLiability, E.financialNetworkENAssumptionKind, Literal('observational-truth')),
+        'wrong-review-status': (C.review, E.financialNetworkENComputationReviewReviewStatus, Literal('proven-economic-truth')),
+        'missing-source-review': (C.review, E.financialNetworkENComputationReviewReviewSource, None),
+        'node-negative-cash': (C.nodeB, E.financialNetworkENNodePaymentPositionOutsideCash, D('-1')),
+        'node-wrong-resource-bound': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('101')),
+        'node-not-mechanical': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('90')),
+        'weight-reverse': (C.weightAB, E.financialNetworkENRelativeWeightWeightDebtor, X.bankB),
+        'weight-too-large': (C.weightAB, E.financialNetworkENRelativeWeightWeightValue, D('1.01')),
+        'review-missing-method': (C.review, E.financialNetworkENComputationReviewReviewMethod, None),
+        'candidate-false-status': (C.fullCandidate, E.financialNetworkENCandidateStatus, Literal('verified-equilibrium')),
     }
     if case in changes:
         subj, prop, val = changes[case]
@@ -91,18 +91,18 @@ def altered(case):
         else:
             g.set((subj, prop, val))
     elif case == 'missing-node':
-        g.remove((C.fullCandidate, E.fnENCandidatePosition, C.nodeC))
+        g.remove((C.fullCandidate, E.financialNetworkENCandidatePosition, C.nodeC))
     elif case == 'unlisted-member':
-        g.add((C.fullCandidate, E.fnENCandidatePosition, C.ghostNode))
+        g.add((C.fullCandidate, E.financialNetworkENCandidatePosition, C.ghostNode))
         g.add((C.ghostNode, RDF.type, E.FinancialNetworkENNodePayment))
-        g.add((C.ghostNode, E.fnENPositionAgent, C.ghostAgent))
-        g.add((C.ghostNode, E.fnENPositionCandidate, C.fullCandidate))
+        g.add((C.ghostNode, E.financialNetworkENNodePaymentPositionAgent, C.ghostAgent))
+        g.add((C.ghostNode, E.financialNetworkENNodePaymentPositionCandidate, C.fullCandidate))
     elif case == 'duplicate-agent':
-        g.add((C.fullCandidate, E.fnENCandidatePosition, C.duplicateNode))
-        g.add((C.duplicateNode, E.fnENPositionAgent, X.bankA))
-        g.add((C.duplicateNode, E.fnENPositionCandidate, C.fullCandidate))
+        g.add((C.fullCandidate, E.financialNetworkENCandidatePosition, C.duplicateNode))
+        g.add((C.duplicateNode, E.financialNetworkENNodePaymentPositionAgent, X.bankA))
+        g.add((C.duplicateNode, E.financialNetworkENNodePaymentPositionCandidate, C.fullCandidate))
     elif case == 'wrong-position-backlink':
-        g.set((C.nodeB, E.fnENPositionCandidate, C.someOtherCandidate))
+        g.set((C.nodeB, E.financialNetworkENNodePaymentPositionCandidate, C.someOtherCandidate))
     elif case == 'candidate-is-payment':
         g.add((C.fullCandidate, RDF.type, E.PaymentActivity))
     elif case == 'position-is-payment':
@@ -110,13 +110,13 @@ def altered(case):
     elif case == 'candidate-equated-event':
         g.add((C.fullCandidate, OWL.sameAs, C.actualPayment))
     elif case == 'wrong-weight-entry':
-        g.set((C.weightAB, E.fnENWeightEntry, X.networkEntryBC))
+        g.set((C.weightAB, E.financialNetworkENRelativeWeightWeightEntry, X.networkEntryBC))
     elif case == 'missing-assumption-link':
-        g.remove((C.enFullModel, E.fnENModelAssumption, C.simultaneous))
+        g.remove((C.enFullModel, E.financialNetworkENModelAssumption, C.simultaneous))
     elif case == 'position-negative-proposed':
-        g.set((C.nodeA, E.fnENPositionProposedPayment, D('-1')))
+        g.set((C.nodeA, E.financialNetworkENNodePaymentPositionProposedPayment, D('-1')))
     elif case == 'model-missing-source':
-        g.remove((C.enFullModel, E.fnENModelSource, None))
+        g.remove((C.enFullModel, E.financialNetworkENModelSource, None))
     else:
         raise ValueError(case)
     return g
@@ -148,7 +148,7 @@ def test_new_ontology_is_scoped_and_does_not_promote_reports_to_executed_payment
         assert (E[name], OWL.disjointWith, E.PaymentActivity) in graph
     for forbidden in (OWL.sameAs, OWL.equivalentClass, OWL.equivalentProperty, OWL.propertyChainAxiom):
         assert not list(graph.triples((None, forbidden, None)))
-    assert (E.fnENReviewCandidate, RDFS.range, E.PaymentActivity) not in graph
+    assert (E.financialNetworkENComputationReviewReviewCandidate, RDFS.range, E.PaymentActivity) not in graph
 
 
 def test_shapes_are_non_generative_and_no_truth_certification():
@@ -191,8 +191,8 @@ def test_real_pyshacl_positive_case():
 
 
 def test_independent_audit_rejects_false_incoming_cash_and_outgoing_due():
-    for prop, number, expected in ((E.fnENPositionIncomingComputed, '79', 'Incoming'),
-                                   (E.fnENPositionOutgoingTotal, '101', 'Outgoing')):
+    for prop, number, expected in ((E.financialNetworkENNodePaymentPositionIncomingComputed, '79', 'Incoming'),
+                                   (E.financialNetworkENNodePaymentPositionOutgoingTotal, '101', 'Outgoing')):
         g = fixture()
         g.set((C.nodeB, prop, Literal(number, datatype=XSD.decimal)))
         result = audit_candidate(g, C.fullCandidate)
@@ -202,7 +202,7 @@ def test_independent_audit_rejects_false_incoming_cash_and_outgoing_due():
 
 def test_signed_outside_resources_are_not_silently_classical_en():
     g = fixture()
-    g.set((C.nodeA, E.fnENPositionOutsideCash, Literal('-2', datatype=XSD.decimal)))
+    g.set((C.nodeA, E.financialNetworkENNodePaymentPositionOutsideCash, Literal('-2', datatype=XSD.decimal)))
     with pytest.raises(ENModelInputError, match='Negative outside'):
         audit_candidate(g, C.fullCandidate)
 

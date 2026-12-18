@@ -93,17 +93,17 @@ def test_fixtures_never_assert_sameas_or_world_truth(name):
 
 def test_financial_network_join(finance):
     assert (F.network,F.liability,F.bankA,F.bankB) in query(finance,'''SELECT ?network ?entry ?debtor ?creditor WHERE {
-        ?network e:fnSnapshotEntry ?entry . ?entry e:fnEntryDebtor ?debtor ; e:fnEntryCreditor ?creditor . }''')
+        ?network e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryDebtor ?debtor ; e:financialNetworkLiabilityEntryCreditor ?creditor . }''')
 
 
 def test_financial_network_report_source(finance):
     assert (F.liability,F.sourceReport) in query(finance,'''SELECT ?entry ?source WHERE {
-        ?network e:fnSnapshotEntry ?entry ; e:fnSnapshotSource ?source . }''')
+        ?network e:financialNetworkSnapshotEntry ?entry ; e:financialNetworkSnapshotSource ?source . }''')
 
 
 def test_financial_network_stress_is_distinct(finance):
     assert (F.liability,F.bankB,F.bankA) in query(finance,'''SELECT ?entry ?from ?to WHERE {
-        ?hypothesis e:fnStressEntry ?entry ; e:fnStressFrom ?from ; e:fnStressTo ?to . }''')
+        ?hypothesis e:financialNetworkStressTransmissionHypothesisEntry ?entry ; e:financialNetworkStressTransmissionHypothesisFrom ?from ; e:financialNetworkStressTransmissionHypothesisTo ?to . }''')
     assert (F.stress,RDF.type,E.FinancialNetworkStressTransmissionHypothesis) in finance
     assert (F.stress,RDF.type,E.FinancialLossEvent) not in finance
 
@@ -112,7 +112,7 @@ def test_liquidity_scenario_combines_network_model(finance):
     assert (F.bankA,F.networkModel,F.collateralPressure) in query(finance,'''SELECT ?bank ?model ?condition WHERE {
        ?scenario e:liquidityScenarioSubject ?bank ; e:liquidityScenarioModel ?model ;
                  e:liquidityScenarioCondition ?condition .
-       ?snapshot e:fnSnapshotModel ?model ; e:fnSnapshotMember ?bank . }''')
+       ?snapshot e:financialNetworkSnapshotModel ?model ; e:financialNetworkSnapshotMember ?bank . }''')
 
 
 def test_derivative_payoff_and_valuation_join(finance):
@@ -239,8 +239,8 @@ def test_unseen_is_not_financially_typed(unseen):
 
 
 def test_repeated_source_does_not_prove_independent_confirmation(ambiguous):
-    assert set(ambiguous.objects(A.training,E.statDatasetSource))=={A.source}
-    assert set(ambiguous.objects(A.assessment,E.statDatasetSource))=={A.source}
+    assert set(ambiguous.objects(A.training,E.statisticalDatasetSource))=={A.source}
+    assert set(ambiguous.objects(A.assessment,E.statisticalDatasetSource))=={A.source}
     assert (A.evaluation,E.assessmentConclusion,E.Supports) in ambiguous
 
 
@@ -250,7 +250,7 @@ def test_inconclusive_and_supporting_evaluation_coexist_without_global_verdict(f
 
 
 def test_ambiguous_has_no_asserted_independent_validation(ambiguous):
-    assert (A.assessment,E.statDatasetDerivedFrom,A.training) in ambiguous
+    assert (A.assessment,E.statisticalDatasetDerivedFrom,A.training) in ambiguous
     assert (A.evaluation,E.assessmentTarget,A.model) in ambiguous
     assert (A.model,RDF.type,E.ScientificModel) not in ambiguous
 
@@ -367,7 +367,7 @@ def test_canonical_properties_resolve_when_full_repo_available():
            'ontology/domains/derivatives/forward-futures-commitments.ttl']
     g=Graph()
     for path in paths:g.parse(ROOT/path,format='turtle')
-    names=['fnSnapshotEntry','fnStressEntry','fnAssessmentEntry','liquidityScenarioCondition',
+    names=['financialNetworkSnapshotEntry','financialNetworkStressTransmissionHypothesisEntry','financialNetworkExposureAssessmentEntry','liquidityScenarioCondition',
            'scenarioValuation','commitmentReference']
     for n in names:assert (E[n],RDF.type,OWL.ObjectProperty) in g
 

@@ -70,15 +70,15 @@ def test_network_and_derivative_and_accounting_in_one_graph(finance):
     assert (F.derivative,RDF.type,E.OptionArrangement) in finance
     assert (F.statement,RDF.type,E.AccountingFinancialStatement) in finance
     assert (F.liquidity,E.liquidityScenarioSubject,F.bank) in finance
-    assert (F.liability,E.fnEntryDebtor,F.bank) in finance
+    assert (F.liability,E.financialNetworkLiabilityEntryDebtor,F.bank) in finance
 
 def test_cross_domain_join_spans_network_derivative_accounting_liquidity(finance):
     q="""PREFIX e: <https://w3id.org/effo/> SELECT ?bank WHERE {
       ?a e:riskAggregationSubject ?bank ; e:riskAggregationComponent ?credit, ?market, ?funding .
-      ?credit e:riskDriver ?liability . ?liability a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor ?bank ; e:fnEntrySource ?src .
+      ?credit e:riskDriver ?liability . ?liability a e:FinancialNetworkLiabilityEntry ; e:financialNetworkLiabilityEntryDebtor ?bank ; e:financialNetworkLiabilityEntrySource ?src .
       ?market e:riskDriver ?derivative . ?derivative a e:OptionArrangement .
       ?funding e:riskScenario ?liq . ?liq e:liquidityScenarioSubject ?bank .
-      ?statement a e:AccountingFinancialStatement ; e:accStatementSource ?src .
+      ?statement a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?src .
     }"""
     assert F.bank in {row.bank for row in finance.query(q)}
 
