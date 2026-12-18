@@ -61,7 +61,7 @@ def test_no_shortcut():
     assert (E.SignallingCandidateOutcome,RDFS.subClassOf,E.GameEquilibrium) not in g
     assert (E.PrivateTypeSpecification,RDFS.subClassOf,E.EconomicAgent) not in g
 
-@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.privateTypeSpecificationHolder),(F.sender,E.senderRoleAttributionParticipant),(F.receiver,E.receiverRoleAttributionParticipant),(F.signal,E.signalChoiceModel),(F.cost,E.signalCostSpecificationType),(F.senderStrategy,E.senderTypeContingentStrategyType),(F.receiverResponse,E.receiverResponseRuleSignal),(F.menu,E.screeningMenuContract),(F.ic,E.incentiveCompatibilityConditionICClaim),(F.participation,E.participationConditionClaim),(F.outcome,E.signallingCandidateOutcomeBelief),(F.rule,E.signallingConditionalRulePremise),(F.application,E.signallingConditionalApplicationAssessment)])
+@pytest.mark.parametrize('node,predicate',[ (F.typeA,E.privateTypeSpecificationHolder),(F.sender,E.senderRoleAttributionParticipant),(F.receiver,E.receiverRoleAttributionParticipant),(F.signal,E.signalChoiceModel),(F.cost,E.signalCostSpecificationType),(F.senderStrategy,E.senderTypeContingentStrategyType),(F.receiverResponse,E.receiverResponseRuleSignal),(F.menu,E.screeningMenuContract),(F.ic,E.incentiveCompatibilityConditionICClaim),(F.participation,E.participationConditionClaim),(F.outcome,E.signallingCandidateOutcomeBelief),(F.rule,E.signallingConditionalRulePremise),(F.application,E.ruleApplicationPremiseAssessment)])
 def test_required_property(node,predicate):
     g=fixture();g.remove((node,predicate,None));assert not conforms(g)
 

@@ -76,13 +76,13 @@ def altered(case):
         'wrong-model-window': (C.enFullModel, E.financialNetworkENModelWindow, X.otherWindow),
         'invalid-assumption-kind': (C.limitedLiability, E.financialNetworkENAssumptionKind, Literal('observational-truth')),
         'wrong-review-status': (C.review, E.financialNetworkENComputationReviewStatus, Literal('proven-economic-truth')),
-        'missing-source-review': (C.review, E.financialNetworkENComputationReviewSource, None),
+        'missing-source-review': (C.review, E.numericalReviewSource, None),
         'node-negative-cash': (C.nodeB, E.financialNetworkENNodePaymentPositionOutsideCash, D('-1')),
         'node-wrong-resource-bound': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('101')),
         'node-not-mechanical': (C.nodeB, E.financialNetworkENNodePaymentPositionProposedPayment, D('90')),
         'weight-reverse': (C.weightAB, E.financialNetworkENRelativeWeightDebtor, X.bankB),
         'weight-too-large': (C.weightAB, E.financialNetworkENRelativeWeightValue, D('1.01')),
-        'review-missing-method': (C.review, E.financialNetworkENComputationReviewMethod, None),
+        'review-missing-method': (C.review, E.numericalReviewMethodDescription, None),
         'candidate-false-status': (C.fullCandidate, E.financialNetworkENCandidateStatus, Literal('verified-equilibrium')),
     }
     if case in changes:
@@ -173,6 +173,35 @@ def test_positive_source_qualified_synthetic_case_and_independent_en_audit():
     assert audited.computed_incoming[X.bankC] == Decimal('100')
     assert not list(g.subjects(RDF.type, E.PaymentActivity))
     assert not list(g.subjects(RDF.type, E.FinancialLossEvent))
+
+
+def test_shared_numerical_review_roles_preserve_model_specific_candidate_types():
+    from owlrl import DeductiveClosure, RDFS_Semantics
+
+    strategic = Namespace('urn:effo:strategic-repayment:phase5:')
+    graph = load(
+        'ontology/foundations/context.ttl',
+        MODULE,
+        'ontology/domains/financial-networks/financial-network-strategic-repayment.ttl',
+        FIXTURES[-1],
+        'tests/fixtures/financial-networks/financial_network_strategic_repayment_phase5.ttl',
+    )
+    DeductiveClosure(RDFS_Semantics).expand(graph)
+    reviews = set(graph.query(
+        """
+        SELECT ?review ?candidate WHERE {
+            ?review a e:NumericalComputationReview ;
+                e:numericalReviewCandidate ?candidate ;
+                e:numericalReviewSource ?source ;
+                e:numericalReviewMethodDescription ?method ;
+                e:numericalReviewLimitations ?limitations .
+        }
+        """,
+        initNs={'e': E},
+    ))
+    assert reviews == {(C.review, C.fullCandidate), (strategic.review, strategic.full)}
+    assert (C.fullCandidate, RDF.type, E.FinancialNetworkStrategicCandidate) not in graph
+    assert (strategic.full, RDF.type, E.FinancialNetworkENCandidate) not in graph
 
 
 @pytest.mark.parametrize('case', SPARQL_CASES)

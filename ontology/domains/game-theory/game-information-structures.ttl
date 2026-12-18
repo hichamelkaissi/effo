@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/game-information-structures> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/game-information-structures/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/game-information-structures/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/epistemic-game-theory> ;
  rdfs:label "EFFO Phase 3.8 game information structures"@en ;
  rdfs:comment "Model-specific information partitions, private and public signals, conditional probability updates and information disclosure, without identifying agent beliefs with truth."@en .
@@ -81,12 +81,8 @@ e:gameInformationConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:
 
 e:gameInformationConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "gameInformationConditionalRuleSource"@en ; rdfs:comment "Versioned source for rule."@en .
 
-e:gameInformationConditionalApplicationModel a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "gameInformationConditionalApplicationModel"@en ; rdfs:comment "Model for conditional information result."@en .
 
-e:gameInformationConditionalApplicationRule a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gameInformationConditionalApplicationRule"@en ; rdfs:comment "Rule whose applicability is assessed."@en .
-
-e:gameInformationConditionalApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "gameInformationConditionalApplicationAssessment"@en ; rdfs:comment "Disposition of registered rule premise."@en .
-
-e:gameInformationConditionalApplicationContext a owl:ObjectProperty ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "gameInformationConditionalApplicationContext"@en ; rdfs:comment "Context in which applicability is judged."@en .
+e:gameInformationConditionalApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:GameInformationConditionalApplication ; rdfs:range e:GameInformationConditionalRule ; rdfs:label "gameInformationConditionalApplicationRule"@en ; rdfs:comment "Rule whose applicability is assessed."@en .
 
 e:gameBayesianUpdateStatus a owl:DatatypeProperty ; rdfs:domain e:GameBayesianUpdate ; rdfs:range xsd:string ; rdfs:label "gameBayesianUpdateStatus"@en ; rdfs:comment "Update status: proposed, checked-in-model or unresolved; not a universal Bayesian validity claim."@en .

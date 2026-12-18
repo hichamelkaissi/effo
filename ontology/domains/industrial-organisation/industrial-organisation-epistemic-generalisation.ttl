@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy> ;
   rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
     <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
@@ -27,7 +27,7 @@ e:IndustrialTransferAssessment a owl:Class ;
   rdfs:comment "Assessment of the conditions under which a model or explanation could be transferred between different contexts; no automatic transportability."@en .
 
 e:IndustrialDefeaterAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
+  rdfs:subClassOf e:CandidateDefeaterRecord ;
   rdfs:label "industrial defeater account"@en ;
   rdfs:comment "Explicit candidate undercutting or rebutting consideration against a claimed inference, interpretation, assumption or assessment; its effectiveness is assessed separately."@en .
 
@@ -143,11 +143,6 @@ e:industrialTransferAssessmentDefeater a owl:ObjectProperty ;
   rdfs:label "transfer defeater"@en ;
   rdfs:comment "A potential blocker or limitation to transporting the mechanism."@en .
 
-e:industrialDefeaterAccountDefeatsClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDefeaterAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "defeats claim"@en ;
-  rdfs:comment "Proposition challenged by this candidate defeater, without asserting it has been refuted."@en .
 
 e:industrialDefeaterAccountEvidence a owl:ObjectProperty ;
   rdfs:domain e:IndustrialDefeaterAccount ;
@@ -176,12 +171,14 @@ e:industrialNovelCaseMappingClaim a owl:ObjectProperty ;
   rdfs:comment "Attributed candidate mapping claim subject to separate evaluation."@en .
 
 e:industrialEpistemicRevisionPrevious a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:revisionEarlierAssessment ;
   rdfs:domain e:IndustrialEpistemicRevision ;
   rdfs:range e:IndustrialHypothesisAssessment ;
   rdfs:label "revision previous"@en ;
   rdfs:comment "Assessment considered before a recorded revision."@en .
 
 e:industrialEpistemicRevisionUpdated a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:revisionLaterAssessment ;
   rdfs:domain e:IndustrialEpistemicRevision ;
   rdfs:range e:IndustrialHypothesisAssessment ;
   rdfs:label "revision updated"@en ;

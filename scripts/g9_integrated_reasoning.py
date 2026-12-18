@@ -172,7 +172,7 @@ def _review_view(graph: Graph, reviews: Graph, snap: URIRef, register) -> None:
     # producing a single epistemic verdict.
     kind_fields = (
         (E.GuardianBeliefRevision, (E.guardianRevisionEarlier, E.guardianRevisionLater,
-                                    E.guardianRevisionEvidence, E.guardianRevisionExplanation)),
+                                    E.revisionNewEvidence, E.guardianRevisionExplanation)),
         (E.GuardianInferenceWarrant, (E.guardianWarrantConclusion, E.guardianWarrantPremise,
                                      E.guardianWarrantContext, E.guardianWarrantDisposition,
                                      E.guardianWarrantEvidence, E.guardianWarrantLimitation,

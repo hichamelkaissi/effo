@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/epistemic-evaluation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-evaluation/0.1.0-alpha.4> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-evaluation/0.1.0-alpha.5> ;
   owl:imports <https://w3id.org/effo/ontology/context> ;
   rdfs:comment "Canonical integrated-domain epistemic evaluation extension; a supporting assessment does not entail truth or knowledge."@en .
 
@@ -18,6 +18,21 @@ e:EvidenceDependenceRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; 
   rdfs:comment "Records possible evidential dependence or common sourcing; a second report is not automatically independent confirmation."@en .
 e:DefeaterAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "defeater assessment"@en ;
   rdfs:comment "Assessment of information that may undercut a justification or rebut a claim within an identified context."@en .
+
+e:CandidateDefeaterRecord a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "candidate defeater record"@en ;
+  rdfs:comment "Record of a proposed counterconsideration whose effectiveness requires evaluation."@en .
+
+e:candidateDefeaterTargetProposition a owl:ObjectProperty ;
+  rdfs:domain e:CandidateDefeaterRecord ; rdfs:range e:Proposition ;
+  rdfs:label "proposition at issue in candidate defeater"@en ;
+  rdfs:comment "Proposition at issue in the proposed challenge, either through a direct rebuttal or through a challenge to its warrant."@en .
+
+e:candidateDefeaterChallengeKind a owl:DatatypeProperty ;
+  rdfs:domain e:CandidateDefeaterRecord ; rdfs:range xsd:string ;
+  rdfs:label "candidate defeater challenge kind"@en ;
+  rdfs:comment "Recorded distinction between rebutting the proposition and undercutting its warrant. The kind can be unspecified when the source leaves it open."@en .
 
 e:epistemicContext a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:EpistemicEvaluationContext ;
   rdfs:comment "Evaluation standards and scope for this assessment, distinct from the economic model's assumptions."@en .
@@ -47,6 +62,21 @@ e:EpistemicRevisionRecord a owl:Class ;
  rdfs:subClassOf e:InformationContent ;
  rdfs:label "EpistemicRevisionRecord"@en ;
  rdfs:comment "Versionable account of a change to an assessment or epistemic disposition, with any stated grounds for reconsideration. The recorded change does not revise past events."@en .
+
+e:revisionEarlierAssessment a owl:ObjectProperty ;
+ rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "revisionEarlierAssessment"@en ;
+ rdfs:comment "Earlier attributable evaluation, not overwritten."@en .
+
+e:revisionLaterAssessment a owl:ObjectProperty ;
+ rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "revisionLaterAssessment"@en ;
+ rdfs:comment "Later evaluation, without assuming improvement or truth."@en .
+
+e:revisionNewEvidence a owl:ObjectProperty ;
+ rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceItem ;
+ rdfs:label "revisionNewEvidence"@en ;
+ rdfs:comment "Evidence newly considered or newly appraised when reconsidering the previous epistemic position."@en .
 
 e:NovelCaseMapping a owl:Class ;
  rdfs:subClassOf e:InformationContent ;
@@ -87,6 +117,60 @@ e:ConditionalRuleApplicationAssessment a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
   rdfs:label "conditional rule application assessment"@en ;
   rdfs:comment "Record assessing which premises of a specified rule are adopted, rejected or unresolved in a particular model application."@en .
+
+e:AssumptionAssessment a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "AssumptionAssessment"@en ;
+  rdfs:comment "Assessment of the applicability of a proposition to one model specification. It carries no assertion of empirical truth."@en .
+
+e:modelAssumptionAssessment a owl:ObjectProperty ;
+  rdfs:domain e:AssumptionAssessment ; rdfs:range e:ModelSpecification ;
+  rdfs:label "modelAssumptionAssessment"@en ;
+  rdfs:comment "The model specification to which the assessed disposition applies."@en .
+
+e:assessedProposition a owl:ObjectProperty ;
+  rdfs:domain e:AssumptionAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "assessedProposition"@en ;
+  rdfs:comment "The proposition whose use as a premise is assessed."@en .
+
+e:assessmentSource a owl:ObjectProperty ;
+  rdfs:domain e:AssumptionAssessment ; rdfs:range e:SourceVersion ;
+  rdfs:label "assessmentSource"@en ;
+  rdfs:comment "The versioned source for the recorded assessment of an assumption."@en .
+
+e:modelAssumptionRecord a owl:ObjectProperty ;
+  rdfs:domain e:AssumptionAssessment ; rdfs:range e:ScientificRoleAssignment ;
+  rdfs:label "modelAssumptionRecord"@en ;
+  rdfs:comment "The recorded scientific role of the assessed proposition in the specified model."@en .
+
+e:assumptionDisposition a owl:DatatypeProperty ;
+  rdfs:domain e:AssumptionAssessment ; rdfs:range xsd:string ;
+  rdfs:comment "One of adopted, rejected, undecided. Validation uses SHACL sh:in; no OWL truth entailment."@en .
+
+e:ruleApplicationAssessmentModel a owl:ObjectProperty ;
+  rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range e:ModelSpecification ;
+  rdfs:label "assesses rule application against model"@en ;
+  rdfs:comment "Identifies the model specification against which the applicability of the rule and its premises is assessed."@en .
+
+e:ruleApplicationAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range e:EpistemicEvaluationContext ;
+  rdfs:label "evaluates rule application in context"@en ;
+  rdfs:comment "Identifies the standards and scope of the application assessment. The evaluation context and the setting described by the model have distinct roles."@en .
+
+e:ruleApplicationPremiseAssessment a owl:ObjectProperty ;
+  rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range e:AssumptionAssessment ;
+  rdfs:label "records rule application premise assessment"@en ;
+  rdfs:comment "Links the review to an assessment of a registered premise for the same model. The premise record can report adoption, rejection or an undecided disposition without itself asserting adoption in a model application."@en .
+
+e:ruleApplicationCandidateConclusion a owl:ObjectProperty ;
+  rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "reviews rule application candidate conclusion"@en ;
+  rdfs:comment "Identifies the conditional or registered conclusion whose applicability is under review. The proposition remains attributed to its rule and model."@en .
+
+e:ruleApplicationAssessmentRule a owl:ObjectProperty ;
+  rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range e:InformationContent ;
+  rdfs:label "assesses application of rule"@en ;
+  rdfs:comment "Identifies the rule under review without executing it or deriving its conclusion. Specialist assessments can impose narrower rule types."@en .
 
 e:premiseApplicabilityStatus a owl:DatatypeProperty ;
   rdfs:domain e:ConditionalRuleApplicationAssessment ; rdfs:range xsd:string ;

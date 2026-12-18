@@ -6,7 +6,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation>,
              <https://w3id.org/effo/ontology/epistemic-evaluation>,
              <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
@@ -230,20 +230,12 @@ e:financialMathematicalTransferReviewCounterexample a owl:ObjectProperty ;
  rdfs:label "financialMathematicalTransferReviewCounterexample"@en ;
  rdfs:comment "Potential disanalogy or counterexample for the proposed transfer."@en .
 
-e:financialMathematicalTransferReviewContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalTransferReview ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalTransferReviewContext"@en ;
- rdfs:comment "Source-to-target transfer context and limitations."@en .
 
 e:financialMathematicalAssumptionPortabilityReviewAssumption a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalAssumptionPortabilityReview ; rdfs:range e:FinancialModelAssumptionAccount ;
  rdfs:label "financialMathematicalAssumptionPortabilityReviewAssumption"@en ;
  rdfs:comment "Named assumption being tested for a new situation."@en .
 
-e:financialMathematicalAssumptionPortabilityReviewTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalAssumptionPortabilityReview ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalAssumptionPortabilityReviewTarget"@en ;
- rdfs:comment "Target setting where the assumption might or might not apply."@en .
 
 e:financialMathematicalAssumptionPortabilityReviewEvidence a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalAssumptionPortabilityReview ; rdfs:range e:EvidenceItem ;
@@ -275,15 +267,12 @@ e:financialMathematicalInferenceWarrantReviewLimitation a owl:ObjectProperty ;
  rdfs:label "financialMathematicalInferenceWarrantReviewLimitation"@en ;
  rdfs:comment "Unmet precondition, disputed warrant or other inference limitation."@en .
 
-e:financialMathematicalRegulatoryApplicabilityReviewSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryApplicabilityReview ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMathematicalRegulatoryApplicabilityReviewSource"@en ;
- rdfs:comment "Specific edition of an official regulatory or supervisory source."@en .
 
 e:financialMathematicalRegulatoryApplicabilityReviewJurisdiction a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalRegulatoryApplicabilityReview ; rdfs:range e:Context ;
  rdfs:label "financialMathematicalRegulatoryApplicabilityReviewJurisdiction"@en ;
- rdfs:comment "Jurisdiction or supervisory perimeter governing this interpretation."@en .
+ rdfs:comment "Context describing the supervisory perimeter of this interpretation. Use regulatoryRuleApplicabilityAssessmentJurisdiction to identify a legal jurisdiction assessed for the rule."@en ;
+ rdfs:seeAlso e:regulatoryRuleApplicabilityAssessmentJurisdiction .
 
 e:financialMathematicalRegulatoryApplicabilityReviewInstitution a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalRegulatoryApplicabilityReview ; rdfs:range e:Entity ;
@@ -293,22 +282,20 @@ e:financialMathematicalRegulatoryApplicabilityReviewInstitution a owl:ObjectProp
 e:financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalRegulatoryApplicabilityReview ; rdfs:range e:Context ;
  rdfs:label "financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod"@en ;
- rdfs:comment "Time or applicability period of the source/version."@en .
+ rdfs:comment "Context describing the effective period of the source version. Use regulatoryRuleApplicabilityAssessmentValidity for a temporal interval assessed for the rule itself."@en ;
+ rdfs:seeAlso e:regulatoryRuleApplicabilityAssessmentValidity .
 
 e:financialMathematicalRegulatoryApplicabilityReviewProposition a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalRegulatoryApplicabilityReview ; rdfs:range e:Proposition ;
  rdfs:label "financialMathematicalRegulatoryApplicabilityReviewProposition"@en ;
- rdfs:comment "Candidate regulatory interpretation; no legal conclusion is inferred."@en .
+ rdfs:comment "Candidate interpretation of the cited regulatory material. Record a qualified proposition about the applicability of the rule using regulatoryAssessmentClaim."@en ;
+ rdfs:seeAlso e:regulatoryAssessmentClaim .
 
 e:financialMathematicalKnowledgeQualificationReviewClaim a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:Proposition ;
  rdfs:label "financialMathematicalKnowledgeQualificationReviewClaim"@en ;
  rdfs:comment "Claim whose justification and epistemic standing are assessed."@en .
 
-e:financialMathematicalKnowledgeQualificationReviewEvaluationContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:EpistemicEvaluationContext ;
- rdfs:label "financialMathematicalKnowledgeQualificationReviewEvaluationContext"@en ;
- rdfs:comment "Explicit standards of evaluation for this question and inquiry."@en .
 
 e:financialMathematicalKnowledgeQualificationReviewCounterassessment a owl:ObjectProperty ;
  rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:EvidenceAssessment ;

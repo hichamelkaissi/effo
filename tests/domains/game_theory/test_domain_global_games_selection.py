@@ -70,7 +70,7 @@ def test_no_universal_uniqueness():
  (F.threshold,E.thresholdStrategyCandidateSignal),(F.payoff,E.payoffDifferenceSpecificationClaim),
  (F.belief,E.higherOrderBeliefMechanismHolder),(F.heuristic,E.laplacianBeliefHeuristicClaim),
  (F.candidate,E.globalGameEquilibriumCandidateStrategy),(F.selection,E.globalGameSelectionAssessmentCriterion),
- (F.rule,E.globalGameConditionalRuleSource),(F.application,E.globalGameConditionalApplicationAssessment),(F.selection,E.globalGameSelectionAssessmentApplication)])
+ (F.rule,E.globalGameConditionalRuleSource),(F.application,E.ruleApplicationPremiseAssessment),(F.selection,E.globalGameSelectionAssessmentApplication)])
 def test_missing_required(node,pred):
  g=fixture();g.remove((node,pred,None));assert not conforms(g)
 
@@ -80,7 +80,7 @@ def test_missing_required(node,pred):
  (F.threshold,E.thresholdStrategyCandidateParticipant),(F.threshold,E.thresholdStrategyCandidateSignal),
  (F.payoff,E.payoffDifferenceSpecificationGame),(F.belief,E.higherOrderBeliefMechanismSignal),
  (F.candidate,E.globalGameEquilibriumCandidateGame),(F.selection,E.globalGameSelectionAssessmentCandidate),
- (F.application,E.globalGameConditionalApplicationContext)])
+ (F.application,E.ruleApplicationAssessmentContext)])
 def test_mismatched_model(node,pred):
  g=fixture();v=next(g.objects(node,pred));g.remove((node,pred,v));g.add((node,pred,F.unknown));assert not conforms(g)
 
@@ -91,7 +91,7 @@ def test_unadopted_premise():
  g=fixture();g.set((F.assessDominance,E.assumptionDisposition,Literal('rejected',datatype=XSD.string)));assert not conforms(g)
 
 def test_missing_premise_assessment():
- g=fixture();g.remove((F.application,E.globalGameConditionalApplicationAssessment,F.assessNoise));assert not conforms(g)
+ g=fixture();g.remove((F.application,E.ruleApplicationPremiseAssessment,F.assessNoise));assert not conforms(g)
 
 def test_extra_premise_not_assessed():
  g=fixture();g.add((F.rule,E.globalGameConditionalRulePremise,F.otherPremise));assert not conforms(g)

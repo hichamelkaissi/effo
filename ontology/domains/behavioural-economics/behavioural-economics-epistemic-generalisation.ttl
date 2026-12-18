@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy> ;
  rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
  rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
@@ -36,7 +36,7 @@ e:BehaviouralEvidenceConflict a owl:Class ;
  rdfs:comment "Record of potentially incompatible evidential interpretations or findings; conflict requires explicit description and does not itself refute either account."@en .
 
 e:BehaviouralDefeaterRecord a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
+ rdfs:subClassOf e:CandidateDefeaterRecord ;
  rdfs:label "BehaviouralDefeaterRecord"@en ;
  rdfs:comment "Reported counterconsideration or potential defeater applying to a claim in a declared evaluation context, not an automatic falsification."@en .
 
@@ -120,30 +120,11 @@ e:novelMappedCase a owl:ObjectProperty ;
  rdfs:label "novelMappedCase"@en ;
  rdfs:comment "The unfamiliar case for which a correspondence is proposed."@en .
 
-e:defeaterTargetsClaim a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralDefeaterRecord ; rdfs:range e:Proposition ;
- rdfs:label "defeaterTargetsClaim"@en ;
- rdfs:comment "Proposition potentially challenged; no automatic negation."@en .
 
 e:defeaterEvidence a owl:ObjectProperty ;
  rdfs:domain e:BehaviouralDefeaterRecord ; rdfs:range e:EvidenceItem ;
  rdfs:label "defeaterEvidence"@en ;
  rdfs:comment "Evidence adduced for a counterconsideration."@en .
-
-e:revisionEarlierAssessment a owl:ObjectProperty ;
- rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "revisionEarlierAssessment"@en ;
- rdfs:comment "Earlier attributable evaluation, not overwritten."@en .
-
-e:revisionLaterAssessment a owl:ObjectProperty ;
- rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "revisionLaterAssessment"@en ;
- rdfs:comment "Later evaluation, without assuming improvement or truth."@en .
-
-e:revisionNewEvidence a owl:ObjectProperty ;
- rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:EvidenceItem ;
- rdfs:label "revisionNewEvidence"@en ;
- rdfs:comment "New evidence considered during a revision."@en .
 
 e:generalisationCase a owl:ObjectProperty ;
  rdfs:domain e:BehaviouralGeneralisationComparison ; rdfs:range e:BehaviouralInquiryCase ;

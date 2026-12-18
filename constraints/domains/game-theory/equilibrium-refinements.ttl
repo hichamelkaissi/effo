@@ -131,13 +131,13 @@ e:RefinementConditionalRulePhase38dShape a sh:NodeShape ; sh:targetClass e:Refin
 
 e:RefinementConditionalApplicationPhase38dShape a sh:NodeShape ; sh:targetClass e:RefinementConditionalApplication ;
 
- sh:property [ sh:path e:refinementConditionalApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
 
- sh:property [ sh:path e:refinementConditionalApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
 
  sh:property [ sh:path e:refinementConditionalApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:RefinementConditionalRule ] ;
 
- sh:property [ sh:path e:refinementConditionalApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
 
  sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
@@ -191,7 +191,7 @@ e:RefinementAlignment17 a sh:NodeShape ; sh:targetClass e:OffPathInformationAsse
 
 e:RefinementAlignment18 a sh:NodeShape ; sh:targetClass e:OffPathInformationAssessment ; sh:sparql [ sh:message "Model alignment required for offPathInformationAssessmentRationality." ; sh:select """SELECT $this WHERE { $this e:offPathInformationAssessmentModel ?m ; e:offPathInformationAssessmentRationality ?v . FILTER NOT EXISTS { ?v e:sequentialRationalityAssessmentModel ?m } }""" ] .
 
-e:RefinementAlignment19 a sh:NodeShape ; sh:targetClass e:RefinementConditionalApplication ; sh:sparql [ sh:message "Model alignment required for refinementConditionalApplicationContext." ; sh:select """SELECT $this WHERE { $this e:refinementConditionalApplicationModel ?m ; e:refinementConditionalApplicationContext ?v . FILTER NOT EXISTS { ?v e:evaluationModel ?m } }""" ] .
+e:RefinementAlignment19 a sh:NodeShape ; sh:targetClass e:RefinementConditionalApplication ; sh:sparql [ sh:message "Model alignment required for ruleApplicationAssessmentContext." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentContext ?v . FILTER NOT EXISTS { ?v e:evaluationModel ?m } }""" ] .
 
 e:RefinementReach0 a sh:NodeShape ; sh:targetClass e:BayesianOnPathAssessment ; sh:sparql [ sh:message "On-path Bayesian rule requires an on-path information set." ; sh:select """SELECT $this WHERE { $this e:bayesianOnPathAssessmentInformation ?v . FILTER NOT EXISTS { ?v e:informationSetAssessmentReachability "on-path"^^xsd:string } }""" ] .
 
@@ -208,8 +208,8 @@ e:RefinementSameCandidate101 a sh:NodeShape ; sh:targetClass e:SequentialEquilib
 e:SequentialEquilibriumVerifiedPhase38d a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:sparql [ sh:message "Checked sequential equilibrium requires checked sequential rationality and consistency for all linked checks." ; sh:select """SELECT $this WHERE { $this e:sequentialEquilibriumAssessmentSEStatus ?s . FILTER(STR(?s) = "checked-in-model") { $this e:sequentialEquilibriumAssessmentSESequential ?x . FILTER NOT EXISTS { ?x e:sequentialRationalityAssessmentStatus "checked-in-model"^^xsd:string } } UNION { $this e:sequentialEquilibriumAssessmentSEConsistency ?y . FILTER NOT EXISTS { ?y e:beliefConsistencyAssessmentStatus "checked-in-model"^^xsd:string } } }""" ] .
 
 e:RefinementApplicationValidationPhase38d a sh:NodeShape ; sh:targetClass e:RefinementConditionalApplication ;
- sh:sparql [ sh:message "Assessments must concern a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:refinementConditionalApplicationModel ?m ; e:refinementConditionalApplicationRule ?r ; e:refinementConditionalApplicationAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:refinementConditionalRulePremise ?p } }""" ] ;
- sh:sparql [ sh:message "Satisfied requires adopted assessment for every registered premise." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?s ; e:refinementConditionalApplicationModel ?m ; e:refinementConditionalApplicationRule ?r . FILTER(STR(?s) = "assumptions-satisfied") { ?r e:refinementConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:refinementConditionalApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:refinementConditionalApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] .
+ sh:sparql [ sh:message "Assessments must concern a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:refinementConditionalApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:refinementConditionalRulePremise ?p } }""" ] ;
+ sh:sparql [ sh:message "Satisfied requires adopted assessment for every registered premise." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?s ; e:ruleApplicationAssessmentModel ?m ; e:refinementConditionalApplicationRule ?r . FILTER(STR(?s) = "assumptions-satisfied") { ?r e:refinementConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] .
 
 # Phase 3.9: coherent premise-status classification, independent of theorem truth.
 e:Phase39ERConditionalStatus a sh:NodeShape ;
@@ -218,30 +218,30 @@ e:Phase39ERConditionalStatus a sh:NodeShape ;
   sh:select """SELECT $this WHERE { $this e:refinementConditionalApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:refinementConditionalRulePremise ?premise } }""" ] ;
  sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
   sh:select """SELECT $this WHERE {
-   $this e:refinementConditionalApplicationRule ?rule ; e:refinementConditionalApplicationModel ?m ; e:refinementConditionalApplicationAssessment ?a, ?b .
+   $this e:refinementConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
    ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
    ?rule e:refinementConditionalRulePremise ?p . FILTER(?d1 != ?d2)
   }""" ] ;
  sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:refinementConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'assumptions-violated')
-   FILTER NOT EXISTS { ?rule e:refinementConditionalRulePremise ?p . $this e:refinementConditionalApplicationAssessment ?a .
+   FILTER NOT EXISTS { ?rule e:refinementConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
      ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:refinementConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
    FILTER NOT EXISTS { ?rule e:refinementConditionalRulePremise ?p .
-     FILTER NOT EXISTS { $this e:refinementConditionalApplicationAssessment ?a .
+     FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a .
        ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:refinementConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:refinementConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
-   ?rule e:refinementConditionalRulePremise ?p . $this e:refinementConditionalApplicationAssessment ?a .
+   ?rule e:refinementConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
   }""" ] .

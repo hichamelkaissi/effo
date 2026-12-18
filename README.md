@@ -220,6 +220,13 @@ A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies f
 
 ## Development and contribution
 
+To migrate a Turtle data graph written against EFFO commit `5681352`, run
+`python -m scripts.ontology_consolidation_v1 legacy.ttl migrated.ttl`.
+The migration replaces the retired predicates and explicitly preserves the
+types previously inferred from their domains and ranges. The
+[migration registry](registry/governance/ontology-consolidation-v1.json)
+lists the exact mappings, relocated terms and retained specialist relations.
+
 EFFO is an **active alpha ontology** with a broad modular foundation and a substantial suite of engineered competency checks. Its architecture is explicitly designed for extension to new economic, financial and cross-disciplinary problems. Scientific generalisation over independently selected unseen papers, exhaustive coverage of all module compositions and production-release certification are distinct evaluations—not claims inferred from passing authored tests.
 
 Contributions that strengthen semantic coherence, epistemic expressiveness, cross-domain interoperability, computational reasoning and reproducible validation are welcome.

@@ -6,7 +6,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-network-clearing> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-clearing/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-network-topology> ;
  rdfs:label "EFFO mechanical financial-network clearing theory (conditional)"@en ;
  rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en .
@@ -51,8 +51,9 @@ e:financialNetworkENRelativeWeightModel a owl:ObjectProperty ; rdfs:domain e:Fin
 e:financialNetworkENRelativeWeightEntry a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:FinancialNetworkLiabilityEntry .
 e:financialNetworkENRelativeWeightDebtor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
 e:financialNetworkENRelativeWeightCreditor a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range e:EconomicAgent .
-e:financialNetworkENComputationReviewCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
-e:financialNetworkENComputationReviewSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:SourceVersion .
+e:financialNetworkENComputationReviewCandidate a owl:ObjectProperty ;
+ rdfs:subPropertyOf e:numericalReviewCandidate ;
+ rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range e:FinancialNetworkENCandidate .
 
 e:financialNetworkENModelUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
 e:financialNetworkENModelMechanism a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENModel ; rdfs:range xsd:string .
@@ -65,7 +66,5 @@ e:financialNetworkENNodePaymentPositionOutgoingTotal a owl:DatatypeProperty ; rd
 e:financialNetworkENNodePaymentPositionIncomingComputed a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENNodePaymentPositionProposedPayment a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENNodePayment ; rdfs:range xsd:decimal .
 e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENRelativeWeight ; rdfs:range xsd:decimal .
-e:financialNetworkENComputationReviewMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
 e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .
 e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:decimal .
-e:financialNetworkENComputationReviewLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkENComputationReview ; rdfs:range xsd:string .

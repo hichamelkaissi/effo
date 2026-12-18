@@ -4,7 +4,7 @@ from functools import lru_cache
 import json
 import re
 from pathlib import Path
-from rdflib import Graph, URIRef
+from rdflib import BNode, Graph, RDF, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "registry/governance/ontology-consolidation-v1.json"
@@ -104,6 +104,36 @@ def canonical_iri(root, iri):
     return URIRef(mappings.get(str(iri), str(iri)))
 
 
+def migrate_annotated_inventory_graph(graph, root=ROOT):
+    """Translate a data graph encoded against the annotated inventory's baseline.
+
+    Preserve named types formerly entailed by the legacy predicate signatures.
+    The input data graph contains pre-migration assertions, without OWL schema.
+    """
+    manifest = _manifest(Path(root) / REGISTRY)
+    review = manifest["annotated_inventory_review"]
+    replacements = {URIRef(iri): URIRef(target)
+                    for iri, target in review["retired_predicates"].items()}
+    signatures = {URIRef(row["iri"]): row
+                  for key in ("retired_properties", "renamed_datatype_properties")
+                  for row in manifest[key] if URIRef(row["iri"]) in replacements}
+    signatures.update({URIRef(iri): row
+                       for iri, row in review["broadened_relocated_predicates"].items()})
+
+    result = Graph()
+    for prefix, namespace in graph.namespaces():
+        result.bind(prefix, namespace)
+    for subject, predicate, value in graph:
+        result.add((subject, replacements.get(predicate, predicate), value))
+        signature = signatures.get(predicate, {})
+        for domain in signature.get("legacy_domains", ()):
+            result.add((subject, RDF.type, URIRef(domain)))
+        if isinstance(value, (URIRef, BNode)):
+            for range_iri in signature.get("legacy_ranges", ()):
+                result.add((value, RDF.type, URIRef(range_iri)))
+    return result
+
+
 def migrated_version(root, version):
     """Translate only an exact reviewed pre-migration version identifier."""
     root = Path(root).resolve()
@@ -126,3 +156,15 @@ def migrated_owl_pass_entries(root, entries):
     return [re.sub(r"VersionIRI\(<([^>]+)>\)",
                    lambda match: f"VersionIRI(<{migrated_version(root, match.group(1))}>)",
                    entry) for entry in entries]
+
+
+if __name__ == "__main__":
+    from argparse import ArgumentParser
+
+    parser = ArgumentParser(description="Migrate a baseline EFFO Turtle data graph to the reviewed vocabulary.")
+    parser.add_argument("input", type=Path, help="Turtle data using the annotated inventory's baseline vocabulary")
+    parser.add_argument("output", type=Path, help="New Turtle file for the migrated data")
+    args = parser.parse_args()
+    graph = Graph().parse(args.input, format="turtle")
+    with args.output.open("xb") as output:
+        output.write(migrate_annotated_inventory_graph(graph).serialize(format="turtle", encoding="utf-8"))

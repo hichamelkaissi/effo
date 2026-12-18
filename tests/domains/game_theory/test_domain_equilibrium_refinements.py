@@ -65,7 +65,7 @@ def test_no_unjustified_universal_subclass():
  (F.consistency,E.beliefConsistencyAssessmentClaim),(F.perturb,E.completelyMixedPerturbationClaim),(F.onPath,E.bayesianOnPathAssessmentInformation),
  (F.subgame,E.subgamePerfectionAssessmentClaim),(F.pbe,E.perfectBayesianAssessmentPBEDefinition),(F.seqEq,E.sequentialEquilibriumAssessmentSEConsistency),
  (F.tremble,E.tremblingHandPerfectionAssessmentTHPerturbation),(F.proper,E.properEquilibriumAssessmentClaim),(F.offPath,E.offPathInformationAssessmentBelief),
- (F.rule,E.refinementConditionalRuleSource),(F.application,E.refinementConditionalApplicationAssessment)])
+ (F.rule,E.refinementConditionalRuleSource),(F.application,E.ruleApplicationPremiseAssessment)])
 def test_required(node,predicate):
  g=fixture();g.remove((node,predicate,None));assert not conforms(g)
 

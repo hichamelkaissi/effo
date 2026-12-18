@@ -80,7 +80,7 @@ def test_ontology_excludes_universal_behavioral_axioms():
     (F.beliefs,E.uncertaintyBeliefAgent), (F.probability,E.uncertaintyProbabilityMapping),
     (F.eu,E.uncertaintyExpectedUtilityProbability), (F.rule,E.uncertaintyRuleSource),
     (F.validApplication,E.uncertaintyApplicationRule),
-    (F.validApplication,E.uncertaintyApplicationEpistemicContext),
+    (F.validApplication,E.ruleApplicationAssessmentContext),
 ])
 def test_missing_required_field(node,pred):
     g=graph(FIXTURE);g.remove((node,pred,None));assert not conforms(g)
@@ -94,7 +94,7 @@ def test_wrong_model_for_probability():
     assert not conforms(g)
 
 def test_missing_registered_premise():
-    g=graph(FIXTURE);g.remove((F.validApplication,E.uncertaintyApplicationAssessment,F.adoptCompleteness));assert not conforms(g)
+    g=graph(FIXTURE);g.remove((F.validApplication,E.ruleApplicationPremiseAssessment,F.adoptCompleteness));assert not conforms(g)
 
 def test_rejected_premise_not_satisfied():
     g=changed(remove=[(F.adoptCompleteness,E.assumptionDisposition,Literal('adopted',datatype=XSD.string))],add=[(F.adoptCompleteness,E.assumptionDisposition,Literal('rejected',datatype=XSD.string))]);assert not conforms(g)
@@ -103,16 +103,16 @@ def test_wrong_epistemic_context_model():
     g=changed(remove=[(F.ctxEU,E.evaluationModel,F.euModel)],add=[(F.ctxEU,E.evaluationModel,F.ambiguousModel)]);assert not conforms(g)
 
 def test_wrong_rule_conclusion():
-    g=changed(remove=[(F.validApplication,E.uncertaintyApplicationClaim,F.euClaim)],add=[(F.validApplication,E.uncertaintyApplicationClaim,F.choiceClaim)]);assert not conforms(g)
+    g=changed(remove=[(F.validApplication,E.ruleApplicationCandidateConclusion,F.euClaim)],add=[(F.validApplication,E.ruleApplicationCandidateConclusion,F.choiceClaim)]);assert not conforms(g)
 
 def test_unrelated_premise_assessment():
-    g=changed(add=[(F.validApplication,E.uncertaintyApplicationAssessment,F.extra),(F.extra,RDF.type,E.AssumptionAssessment),(F.extra,E.modelAssumptionAssessment,F.euModel),(F.extra,E.assessedProposition,F.otherClaim),(F.extra,E.assumptionDisposition,Literal('adopted',datatype=XSD.string))]);assert not conforms(g)
+    g=changed(add=[(F.validApplication,E.ruleApplicationPremiseAssessment,F.extra),(F.extra,RDF.type,E.AssumptionAssessment),(F.extra,E.modelAssumptionAssessment,F.euModel),(F.extra,E.assessedProposition,F.otherClaim),(F.extra,E.assumptionDisposition,Literal('adopted',datatype=XSD.string))]);assert not conforms(g)
 
 def test_violation_needs_rejection():
     g=changed(remove=[(F.alternativeApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string))],add=[(F.alternativeApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string))]);assert not conforms(g)
 
 def test_unresolved_with_missing_premise():
-    g=graph(FIXTURE);g.remove((F.alternativeApplication,E.uncertaintyApplicationAssessment,F.rejectIndependence));g.remove((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)));g.add((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(g)
+    g=graph(FIXTURE);g.remove((F.alternativeApplication,E.ruleApplicationPremiseAssessment,F.rejectIndependence));g.remove((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('assumptions-violated',datatype=XSD.string)));g.add((F.alternativeApplication,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)));assert conforms(g)
 
 def test_registry_documented():
     g=graph(ONTOLOGY)

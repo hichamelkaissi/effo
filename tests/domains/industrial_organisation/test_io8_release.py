@@ -70,7 +70,7 @@ def test_transitive_imports_visit_all_modules(modules):
 
 def test_exact_specialist_vocabulary_counts(combined):
     assert len(set(combined.subjects(RDF.type, OWL.Class))) == 54
-    assert len(set(combined.subjects(RDF.type, OWL.ObjectProperty))) == 197
+    assert len(set(combined.subjects(RDF.type, OWL.ObjectProperty))) == 196
     assert not list(combined.subjects(RDF.type, OWL.DatatypeProperty))
 
 def test_no_punning_or_duplicate_local_term_definitions(modules):

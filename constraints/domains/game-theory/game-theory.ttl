@@ -94,11 +94,11 @@ e:GTGameConditionalRuleShape a sh:NodeShape ; sh:targetClass e:GameConditionalRu
  sh:property [ sh:path e:gameConditionalRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
 e:GTGameConditionalApplicationShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
- sh:property [ sh:path e:gameConditionalApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
  sh:property [ sh:path e:gameConditionalApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameConditionalRule ] ;
- sh:property [ sh:path e:gameConditionalApplicationAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
- sh:property [ sh:path e:gameConditionalApplicationConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
- sh:property [ sh:path e:gameConditionalApplicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ruleApplicationCandidateConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
  sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
 e:GTGameStrategicComplementaritySpecificationShape a sh:NodeShape ; sh:targetClass e:GameStrategicComplementaritySpecification ;
@@ -231,11 +231,11 @@ e:GTAlignment22Shape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment
 e:GTAlignment23Shape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE { $this e:gameConditionalApplicationModel ?m ; e:gameConditionalApplicationAssessment ?x . ?x e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?x . ?x e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
 e:GTAlignment24Shape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
- SELECT $this WHERE { $this e:gameConditionalApplicationModel ?m ; e:gameConditionalApplicationContext ?x . ?x e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentContext ?x . ?x e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
 e:GTAlignment25Shape a sh:NodeShape ; sh:targetClass e:GameFinancialInteractionSpecification ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related specification must be indexed to the same model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
@@ -255,31 +255,31 @@ e:GTEquilibriumStatusShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAsse
 e:GTUnregisteredPremiseShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every assessed premise must be registered by the applied rule." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE {  $this e:gameConditionalApplicationRule ?r ; e:gameConditionalApplicationAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p } }""" ] .
+ SELECT $this WHERE {  $this e:gameConditionalApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p } }""" ] .
 e:GTIncorrectConclusionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion must coincide with registered result." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:gameConditionalApplicationRule ?r ; e:gameConditionalApplicationConclusion ?c . ?r e:gameConditionalRuleConclusion ?expected . FILTER(?c != ?expected) }""" ] .
+ SELECT $this WHERE { $this e:gameConditionalApplicationRule ?r ; e:ruleApplicationCandidateConclusion ?c . ?r e:gameConditionalRuleConclusion ?expected . FILTER(?c != ?expected) }""" ] .
 e:GTMissingSatisfiedPremiseShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "A satisfied rule application requires an adopted assessment for every premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:gameConditionalApplicationRule ?r . ?r e:gameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:gameConditionalApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:gameConditionalApplicationRule ?r . ?r e:gameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
 e:GTSatisfiedButNotAdoptedShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Satisfied rule application cannot contain rejected or unresolved premises." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:gameConditionalApplicationAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
 e:GTViolatedWithoutRejectionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violated status requires a rejected registered premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:gameConditionalApplicationRule ?r . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p . $this e:gameConditionalApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:gameConditionalApplicationRule ?r . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
 e:GTUnresolvedWithRejectionShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status must not conceal an explicitly rejected premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:gameConditionalApplicationAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
 e:GTUnresolvedAllAdoptedShape a sh:NodeShape ; sh:targetClass e:GameConditionalApplication ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status needs a missing or non-adopted registered premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:gameConditionalApplicationRule ?r . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:gameConditionalApplicationAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:gameConditionalApplicationRule ?r . FILTER NOT EXISTS { ?r e:gameConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
 e:GTVerifiedRequiresAssessmentShape a sh:NodeShape ; sh:targetClass e:GameEquilibriumAssessment ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Verified-in-model equilibrium needs at least one best-response assessment and a separate completeness protocol." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -292,30 +292,30 @@ e:Phase39GTConditionalStatus a sh:NodeShape ;
   sh:select """SELECT $this WHERE { $this e:gameConditionalApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:gameConditionalRulePremise ?premise } }""" ] ;
  sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
   sh:select """SELECT $this WHERE {
-   $this e:gameConditionalApplicationRule ?rule ; e:gameConditionalApplicationModel ?m ; e:gameConditionalApplicationAssessment ?a, ?b .
+   $this e:gameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
    ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
    ?rule e:gameConditionalRulePremise ?p . FILTER(?d1 != ?d2)
   }""" ] ;
  sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:gameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'assumptions-violated')
-   FILTER NOT EXISTS { ?rule e:gameConditionalRulePremise ?p . $this e:gameConditionalApplicationAssessment ?a .
+   FILTER NOT EXISTS { ?rule e:gameConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
      ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:gameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
    FILTER NOT EXISTS { ?rule e:gameConditionalRulePremise ?p .
-     FILTER NOT EXISTS { $this e:gameConditionalApplicationAssessment ?a .
+     FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a .
        ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:gameConditionalApplicationModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:gameConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
-   ?rule e:gameConditionalRulePremise ?p . $this e:gameConditionalApplicationAssessment ?a .
+   ?rule e:gameConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
   }""" ] .

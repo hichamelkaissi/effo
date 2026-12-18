@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-production> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-production/0.1.0-alpha.3> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-production/0.1.0-alpha.4> ;
   owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-consumer> ;
   rdfs:label "EFFO Phase 3.3 model-dependent production theory"@en ;
   rdfs:comment "Conditional firm technologies, cost and profit problems and theoretical dualities. Includes the epistemic evaluation profile transitively. Descriptions are not evidence of empirical truth or mathematical proof."@en .
@@ -125,16 +125,9 @@ e:productionRuleSource a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule
   rdfs:label "productionRuleSource"@en ; rdfs:comment "Bibliographic source version for the formulation."@en .
 e:productionRuleFormula a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule ; rdfs:range e:MathematicalNotation ;
   rdfs:label "productionRuleFormula"@en ; rdfs:comment "Displayed mathematical notation; not executable proof."@en .
-e:productionApplicationModel a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:ModelSpecification ;
-  rdfs:label "productionApplicationModel"@en ; rdfs:comment "Model specification used to evaluate the registered production rule application."@en .
-e:productionApplicationRule a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:ProductionTheoryRule ;
+e:productionApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:ProductionTheoryRule ;
   rdfs:label "productionApplicationRule"@en ; rdfs:comment "The rule schema evaluated."@en .
-e:productionApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:AssumptionAssessment ;
-  rdfs:label "productionApplicationAssessment"@en ; rdfs:comment "Premise assessment used in the applicability evaluation."@en .
-e:productionApplicationClaim a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:Proposition ;
-  rdfs:label "productionApplicationClaim"@en ; rdfs:comment "A conclusion proposition consistent with the registered rule."@en .
-e:productionApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
-  rdfs:label "productionApplicationEpistemicContext"@en ; rdfs:comment "Epistemic scope and question for assessing the application."@en .
 
 
 # Theoretical descriptions are not physical observations; open-world OWL cannot

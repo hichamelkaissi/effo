@@ -182,7 +182,7 @@ def distort(graph, case):
     elif case == 'revision-switches-proposition':
         graph.set((X.currentDisposition, E.guardianDispositionProposition, X.ratingClaim))
     elif case == 'revision-no-new-evidence':
-        graph.remove((X.beliefRevision, E.guardianRevisionEvidence, None))
+        graph.remove((X.beliefRevision, E.revisionNewEvidence, None))
     elif case == 'unsupported-reliance-no-agent':
         graph.remove((X.bankReliance, E.guardianReliantAgent, None))
     elif case == 'authentication-missing-assertion':

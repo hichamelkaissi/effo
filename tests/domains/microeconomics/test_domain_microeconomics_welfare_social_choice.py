@@ -63,8 +63,8 @@ def test_welfare_is_not_empirical_observation():
     (F.problem,E.socialChoiceProblemSpecificationParticipant),(F.problem,E.socialChoiceProblemSpecificationAlternative),
     (F.choice,E.socialChoiceCorrespondenceSpecificationRule),(F.functional,E.socialWelfareFunctionalSpecificationNormativePrinciple),
     (F.justice,E.distributiveJusticeAssessmentPrinciple),(F.impossibility,E.socialChoiceImpossibilityClaimAxiom),
-    (F.axiom,E.socialChoiceAxiomSpecificationSource),(F.application,E.welfareRuleApplicationContext),
-    (F.application,E.welfareRuleApplicationAssessment),(F.evidence,E.socialChoiceEvidenceAssessmentSource)])
+    (F.axiom,E.socialChoiceAxiomSpecificationSource),(F.application,E.ruleApplicationAssessmentContext),
+    (F.application,E.ruleApplicationPremiseAssessment),(F.evidence,E.socialChoiceEvidenceAssessmentSource)])
 def test_required(node,predicate):
     data=graph(FIXTURE);data.remove((node,predicate,None));assert not conforms(data)
 
@@ -85,7 +85,7 @@ def test_model_agent_must_belong_to_model():
     assert not conforms(data)
 
 def test_missing_registered_premise():
-    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationAssessment,F.assessPareto))
+    data=graph(FIXTURE);data.remove((F.application,E.ruleApplicationPremiseAssessment,F.assessPareto))
     assert not conforms(data)
 
 def test_unregistered_premise():
@@ -93,11 +93,11 @@ def test_unregistered_premise():
     data.add((F.rogue,RDF.type,E.AssumptionAssessment));data.add((F.rogue,E.modelAssumptionAssessment,F.model))
     data.add((F.rogue,E.assessedProposition,F.evidenceClaim))
     data.add((F.rogue,E.assumptionDisposition,Literal('adopted',datatype=XSD.string)))
-    data.add((F.application,E.welfareRuleApplicationAssessment,F.rogue));assert not conforms(data)
+    data.add((F.application,E.ruleApplicationPremiseAssessment,F.rogue));assert not conforms(data)
 
 def test_bad_conclusion():
-    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationConclusion,F.ruleConclusion))
-    data.add((F.application,E.welfareRuleApplicationConclusion,F.choiceClaim));assert not conforms(data)
+    data=graph(FIXTURE);data.remove((F.application,E.ruleApplicationCandidateConclusion,F.ruleConclusion))
+    data.add((F.application,E.ruleApplicationCandidateConclusion,F.choiceClaim));assert not conforms(data)
 
 def test_rejection_cannot_be_satisfied():
     data=graph(FIXTURE);data.remove((F.assessPareto,E.assumptionDisposition,None))
@@ -112,7 +112,7 @@ def test_rejection_supports_violated():
     assert conforms(data)
 
 def test_undecided_premise_supports_unresolved():
-    data=graph(FIXTURE);data.remove((F.application,E.welfareRuleApplicationAssessment,F.assessPareto))
+    data=graph(FIXTURE);data.remove((F.application,E.ruleApplicationPremiseAssessment,F.assessPareto))
     data.remove((F.application,E.premiseApplicabilityStatus,None))
     data.add((F.application,E.premiseApplicabilityStatus,Literal('unresolved',datatype=XSD.string)))
     assert conforms(data)

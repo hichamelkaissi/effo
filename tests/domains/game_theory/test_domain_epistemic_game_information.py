@@ -112,7 +112,7 @@ def test_no_epistemic_shortcuts():
     (T.posterior, E.gamePosteriorBeliefHolder), (T.update, E.gameBayesianUpdatePrior),
     (T.update, E.gameBayesianUpdateObservation), (T.update, E.gameBayesianUpdatePosterior),
     (T.update, E.gameBayesianUpdateRule), (T.disclosure, E.gameDisclosurePolicySignal),
-    (T.informationApplication, E.gameInformationConditionalApplicationAssessment)
+    (T.informationApplication, E.ruleApplicationPremiseAssessment)
 ])
 def test_required(subject, predicate):
     g = fixture()
@@ -138,8 +138,8 @@ def test_cross_model(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('subject,predicate', [
-    (T.epistemicApplication, E.epistemicConditionalApplicationAssessment),
-    (T.informationApplication, E.gameInformationConditionalApplicationAssessment)
+    (T.epistemicApplication, E.ruleApplicationPremiseAssessment),
+    (T.informationApplication, E.ruleApplicationPremiseAssessment)
 ])
 def test_unaccounted_premise(subject, predicate):
     g = fixture()
@@ -147,8 +147,8 @@ def test_unaccounted_premise(subject, predicate):
     assert not conforms(g)
 
 @pytest.mark.parametrize('rule,premise,app,status,assessment', [
-    (T.epistemicRule, E.epistemicConditionalRulePremise, T.epistemicApplication, E.premiseApplicabilityStatus, E.epistemicConditionalApplicationAssessment),
-    (T.informationRule, E.gameInformationConditionalRulePremise, T.informationApplication, E.premiseApplicabilityStatus, E.gameInformationConditionalApplicationAssessment)
+    (T.epistemicRule, E.epistemicConditionalRulePremise, T.epistemicApplication, E.premiseApplicabilityStatus, E.ruleApplicationPremiseAssessment),
+    (T.informationRule, E.gameInformationConditionalRulePremise, T.informationApplication, E.premiseApplicabilityStatus, E.ruleApplicationPremiseAssessment)
 ])
 def test_missing_registered_premise(rule,premise,app,status,assessment):
     g = fixture()

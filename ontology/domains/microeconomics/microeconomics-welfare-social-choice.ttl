@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice/0.1.0-alpha.4> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice/0.1.0-alpha.5> ;
  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> ;
  rdfs:label "EFFO Phase 3.6 welfare economics and social choice"@en ;
  rdfs:comment "Model-scoped social welfare, aggregation and conditional impossibility claims; normative assumptions and empirical confirmation are never inferred from mathematical feasibility or Pareto efficiency."@en .
@@ -139,15 +139,9 @@ e:welfareRuleSpecificationConclusion a owl:ObjectProperty ; rdfs:domain e:Welfar
 
 e:welfareRuleSpecificationSource a owl:ObjectProperty ; rdfs:domain e:WelfareRuleSpecification ; rdfs:range e:SourceVersion ; rdfs:label "welfareRuleSpecificationSource"@en ; rdfs:comment "Versioned scholarly or formal source."@en .
 
-e:welfareRuleApplicationModel a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:ModelSpecification ; rdfs:label "welfareRuleApplicationModel"@en ; rdfs:comment "Model indexing rule application."@en .
 
-e:welfareRuleApplicationRule a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:WelfareRuleSpecification ; rdfs:label "welfareRuleApplicationRule"@en ; rdfs:comment "Applied formal or normative rule."@en .
-
-e:welfareRuleApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "welfareRuleApplicationAssessment"@en ; rdfs:comment "Premise assessment in the same model."@en .
-
-e:welfareRuleApplicationConclusion a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:Proposition ; rdfs:label "welfareRuleApplicationConclusion"@en ; rdfs:comment "Registered conclusion under assessment."@en .
-
-e:welfareRuleApplicationContext a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "welfareRuleApplicationContext"@en ; rdfs:comment "Epistemic context for conditional applicability."@en .
+e:welfareRuleApplicationRule a owl:ObjectProperty ;
+  rdfs:subPropertyOf e:ruleApplicationAssessmentRule ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:WelfareRuleSpecification ; rdfs:label "welfareRuleApplicationRule"@en ; rdfs:comment "Applied formal or normative rule."@en .
 
 e:socialChoiceEvidenceAssessmentModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "socialChoiceEvidenceAssessmentModel"@en ; rdfs:comment "Model used to interpret the evidence."@en .
 

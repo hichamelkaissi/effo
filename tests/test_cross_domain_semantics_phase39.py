@@ -18,12 +18,12 @@ E = Namespace('https://w3id.org/effo/')
 
 # All five Phase 3.8 application types, plus their Phase 3.7 parent mechanism.
 CASES = [
-    ('game-theory', gt, E.GameConditionalApplication, E.premiseApplicabilityStatus, E.gameConditionalApplicationRule, E.gameConditionalApplicationAssessment, E.gameConditionalRulePremise),
-    ('epistemic', eg, E.EpistemicConditionalApplication, E.premiseApplicabilityStatus, E.epistemicConditionalApplicationRule, E.epistemicConditionalApplicationAssessment, E.epistemicConditionalRulePremise),
-    ('information', eg, E.GameInformationConditionalApplication, E.premiseApplicabilityStatus, E.gameInformationConditionalApplicationRule, E.gameInformationConditionalApplicationAssessment, E.gameInformationConditionalRulePremise),
-    ('signalling', ss, E.SignallingConditionalApplication, E.premiseApplicabilityStatus, E.signallingConditionalApplicationRule, E.signallingConditionalApplicationAssessment, E.signallingConditionalRulePremise),
-    ('refinements', er, E.RefinementConditionalApplication, E.premiseApplicabilityStatus, E.refinementConditionalApplicationRule, E.refinementConditionalApplicationAssessment, E.refinementConditionalRulePremise),
-    ('global-games', gg, E.GlobalGameConditionalApplication, E.premiseApplicabilityStatus, E.globalGameConditionalApplicationRule, E.globalGameConditionalApplicationAssessment, E.globalGameConditionalRulePremise),
+    ('game-theory', gt, E.GameConditionalApplication, E.premiseApplicabilityStatus, E.gameConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.gameConditionalRulePremise),
+    ('epistemic', eg, E.EpistemicConditionalApplication, E.premiseApplicabilityStatus, E.epistemicConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.epistemicConditionalRulePremise),
+    ('information', eg, E.GameInformationConditionalApplication, E.premiseApplicabilityStatus, E.gameInformationConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.gameInformationConditionalRulePremise),
+    ('signalling', ss, E.SignallingConditionalApplication, E.premiseApplicabilityStatus, E.signallingConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.signallingConditionalRulePremise),
+    ('refinements', er, E.RefinementConditionalApplication, E.premiseApplicabilityStatus, E.refinementConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.refinementConditionalRulePremise),
+    ('global-games', gg, E.GlobalGameConditionalApplication, E.premiseApplicabilityStatus, E.globalGameConditionalApplicationRule, E.ruleApplicationPremiseAssessment, E.globalGameConditionalRulePremise),
 ]
 
 
