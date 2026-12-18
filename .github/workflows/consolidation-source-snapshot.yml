@@ -1,0 +1,21 @@
+name: Temporary consolidation source snapshot
+on:
+  push:
+    branches: [fix/ontology-redundancy-consolidation]
+    paths: ['.github/workflows/consolidation-source-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: d3939b4ed17e26abce7ec5e4dbe4f9d15adddb2e
+      - name: Archive committed baseline
+        run: git archive --format=zip --output=effo-consolidation-baseline.zip HEAD
+      - uses: actions/upload-artifact@v6
+        with:
+          name: consolidation-source-baseline
+          path: effo-consolidation-baseline.zip
+          retention-days: 1
