@@ -38,7 +38,10 @@ def test_canonical_profile_imports_both_epistemology_and_microtheory():
 def test_epistemic_terms_are_independently_registered():
     registry=json.loads((ROOT/'registry/extensions/epistemology/epistemic-evaluation.json').read_text())
     ontology=Graph().parse(ROOT/'ontology/extensions/epistemology/epistemic-evaluation.ttl')
-    assert registry['term_count']==len(registry['terms'])==13
+    declared = {term for kind in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
+                for term in ontology.subjects(RDF.type, kind)}
+    assert registry['term_count'] == len(registry['terms']) == len(declared)
+    assert {URIRef(row['iri']) for row in registry['terms']} == declared
     for row in registry['terms']:
         iri=URIRef(row['iri'])
         assert (iri,RDF.type,URIRef(row['type'])) in ontology

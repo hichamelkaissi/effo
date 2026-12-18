@@ -33,7 +33,7 @@ def check():
       assert all(g.value(URIRef(t),RDFS.label) and g.value(URIRef(t),RDFS.comment) for t in terms)
     else:old|=terms
   assert not old.intersection(new)
-  registry=json.loads((ROOT/'registry/extensions/epistemology/epistemic-guardian.json').read_text())
+  registry=json.loads(historical_bytes(ROOT, 'registry/extensions/epistemology/epistemic-guardian.json'))
   assert registry['term_count']==data['term_count']==len(new)
   assert {t['iri'] for t in registry['terms']}==new
   print('PASS Epistemic Guardian: 34 OWL documents;',len(new),'new terms')
