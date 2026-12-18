@@ -175,3 +175,179 @@ def test_real_shacl_unfamiliar_financial_model_without_family():
         advanced=True,
     )
     assert bool(ok), str(report)
+
+
+A2_REGISTRY = "registry/governance/representation-alignment-a2.json"
+
+
+def test_a23_representation_extension_exact_reviewed_signatures():
+    from scripts.audit_model_vocabulary import sub_class_of
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    target = load(spec["target_module"])
+    entries = spec["safe_alignments"]
+    expected = {(E[x["source"]], RDFS.subPropertyOf, E[x["target"]]) for x in entries}
+    assert len(expected) == len(entries) == 7
+    assert set(bridge) == expected
+    # Check direct signatures and source-specific hierarchy rather than infer
+    # a match merely from labels or an unconstrained source.
+    for entry in entries:
+        source = load(entry["module"])
+        p, q = E[entry["source"]], E[entry["target"]]
+        assert entry["question"] and entry["rationale"]
+        assert (p, RDF.type, OWL.ObjectProperty) in source
+        assert (q, RDF.type, OWL.ObjectProperty) in target
+        assert set(source.objects(p, RDFS.domain)) == {E[entry["domain"]]}
+        assert set(source.objects(p, RDFS.range)) == {E[entry["range"]]}
+        assert set(target.objects(q, RDFS.domain)) == {E.InformationContent}
+        assert set(target.objects(q, RDFS.range)) == {E[entry["range"]]}
+        hierarchy = source + load("ontology/domains/international-economics-finance/international-relations-foundations.ttl")
+        assert sub_class_of(hierarchy, E[entry["domain"]], E.InformationContent)
+    for entry in spec["excluded"]:
+        assert (E[entry["source"]], RDFS.subPropertyOf, E[entry["target"]]) not in bridge
+        assert entry["reason"]
+    assert not list(bridge.triples((None, OWL.imports, None)))
+
+
+def test_a23_unseen_graph_generic_query_preserves_direction_and_stance():
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    d = Namespace("urn:effo:a2:unseen:")
+    graph = Graph()
+    graph.add((d.transfer, E.io7TransferPremise, d.premise))
+    graph.add((d.transfer, E.io7TransferCandidateClaim, d.conclusion))
+    graph.add((d.revision, E.io7RevisionSource, d.source))
+    graph.add((d.mechanism, E.ief4AssessmentSource, d.source))
+    graph.add((d.other, E.representationProposition, d.otherClaim))
+    graph.add((d.assessment, E.io7AssessmentClaim, d.unverified))
+    before = Graph()
+    before += graph
+    DeductiveClosure(RDFS_Semantics).expand(before)
+    assert (d.transfer, E.representationProposition, d.premise) not in before
+    graph += bridge
+    graph += load(spec["target_module"])
+    DeductiveClosure(RDFS_Semantics).expand(graph)
+    assert set(graph.objects(d.transfer, E.representationProposition)) == {d.premise, d.conclusion}
+    assert set(graph.subjects(E.representationSource, d.source)) == {d.revision, d.mechanism}
+    assert (d.transfer, E.io7TransferPremise, d.conclusion) not in graph
+    assert (d.other, E.io7TransferCandidateClaim, d.otherClaim) not in graph
+    assert (d.assessment, E.representationProposition, d.unverified) not in graph
+    assert (d.assessment, RDF.type, E.InformationContent) not in graph
+    assert not list(graph.triples((d.transfer, E.assertsContent, None)))
+
+
+def test_a23_role_preserving_query_families_match_declared_ranges():
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    seen = set()
+    for family in spec["reviewed_query_families"]:
+        for member in family["members"]:
+            p = E[member["property"]]
+            source = load(member["module"])
+            assert p not in seen
+            seen.add(p)
+            assert (p, RDF.type, OWL.ObjectProperty) in source
+            assert set(source.objects(p, RDFS.range)) == {E[family["range"]]}
+            assert member["role"]
+            assert not list(bridge.triples((p, RDFS.subPropertyOf, None)))
+    assert len(seen) == 18
+
+
+def test_a23_cross_domain_projection_preserves_original_roles():
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    d = Namespace("urn:effo:a2:unseen-projection:")
+    data = Graph()
+    data.add((d.transfer, E.io7TransferSourceContext, d.origin))
+    data.add((d.transfer, E.io7TransferTargetContext, d.destination))
+    data.add((d.composition, E.rr4CompositionContext, d.destination))
+    data.add((d.step, E.rr4StepModel, d.model))
+    data.add((d.assessment, E.io7AssessmentEvidence, d.evidence))
+    data.add((d.unclassified, E.representationAbout, d.destination))
+    family = next(f for f in spec["reviewed_query_families"] if f["family"] == "context")
+    values = " ".join(f"(<{E[m['property']]}> {json.dumps(m['role'])})"
+                      for m in family["members"])
+    query = ("SELECT ?record ?predicate ?value ?role WHERE { VALUES (?predicate ?role) { "
+             + values + " } ?record ?predicate ?value . }")
+    before = set(data)
+    results = {(row.record, row.predicate, row.value, str(row.role))
+               for row in data.query(query)}
+    assert results == {
+        (d.transfer, E.io7TransferSourceContext, d.origin, "transfer origin"),
+        (d.transfer, E.io7TransferTargetContext, d.destination, "transfer destination"),
+        (d.composition, E.rr4CompositionContext, d.destination, "composition review scope"),
+    }
+    assert set(data) == before
+    assert (d.transfer, E.io7TransferSourceContext, d.destination) not in data
+    assert (d.assessment, E.hasEvidence, d.evidence) not in data
+
+
+def test_a24_comparative_ablation_all_reviewed_predicates():
+    """Identical synthetic ABox; measure marginal entailment and query coverage."""
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    d = Namespace("urn:effo:a24:ablation:")
+    data = Graph()
+    schema = load(spec["target_module"])
+    modules = {e["module"] for e in spec["safe_alignments"]}
+    modules.update(m["module"] for f in spec["reviewed_query_families"] for m in f["members"])
+    for module in sorted(modules):
+        schema += load(module)
+    schema += load("ontology/domains/international-economics-finance/international-relations-foundations.ttl")
+    expected = set()
+    for i, entry in enumerate(spec["safe_alignments"]):
+        s, o = d[f"mapped{i}"], d[f"value{i}"]
+        data.add((s, E[entry["source"]], o))
+        expected.add((s, E[entry["target"]], o))
+    projected = set()
+    for family in spec["reviewed_query_families"]:
+        for member in family["members"]:
+            p = E[member["property"]]
+            s, o = d[member["property"]], d[member["property"] + "_value"]
+            data.add((s, p, o))
+            projected.add((s, p, o, member["role"]))
+    data.add((d.control, E.representationProposition, d.control_value))
+    original = set(data)
+    baseline = data + schema
+    aligned = baseline + load(spec["bridge_file"])
+    for graph in (baseline, aligned):
+        DeductiveClosure(RDFS_Semantics).expand(graph)
+        assert original <= set(graph)
+    assert len(expected) == 7
+    assert not expected.intersection(baseline)
+    assert expected <= set(aligned)
+    generic = {E.representationProposition, E.representationSource}
+    gained = {(s,p,o) for s,p,o in aligned - baseline if p in generic and str(s).startswith(str(d))}
+    assert gained == expected
+    assert not any((d.control, E[e["source"]], d.control_value) in aligned for e in spec["safe_alignments"])
+    assert not list(aligned.triples((d.control, E.assertsContent, None)))
+    before_query = set(aligned)
+    result = set()
+    for family in spec["reviewed_query_families"]:
+        values = " ".join(f"(<{E[m['property']]}> {json.dumps(m['role'])})" for m in family["members"])
+        query = ("SELECT ?record ?predicate ?value ?role WHERE { VALUES (?predicate ?role) { "
+                 + values + " } ?record ?predicate ?value . }")
+        result.update((row.record, row.predicate, row.value, str(row.role)) for row in aligned.query(query))
+    assert result == projected
+    assert len(result) == 18
+    assert set(aligned) == before_query
+    assert set(data) == original
+    print("A2 ablation: A=0 added generic edges; B=7; C=7 plus 18 role-tagged query rows")
+
+
+def test_a24_alignment_does_not_change_paper_conditional_closure():
+    from scripts.g2_external_generalisation import case_graph, actual_conclusions, oracle_conclusions
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    manifest = json.loads((ROOT / "docs/specifications/evaluation/a2-paper-benchmark.json").read_text(encoding="utf-8"))
+    spec = json.loads((ROOT / A2_REGISTRY).read_text(encoding="utf-8"))
+    bridge = load(spec["bridge_file"])
+    for paper in manifest["cases"]:
+        case = dict(paper, source_ids=[paper["id"]])
+        graph, _ = case_graph(case)
+        baseline = graph + load(spec["target_module"])
+        aligned = baseline + bridge
+        for configuration in (baseline, aligned):
+            DeductiveClosure(RDFS_Semantics).expand(configuration)
+            actual, _ = actual_conclusions(case, configuration)
+            assert actual == oracle_conclusions(case) == set(case["expected_new_conclusions"])
+            assert not actual.intersection(case["expected_not_entailed"])

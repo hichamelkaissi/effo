@@ -620,3 +620,107 @@ def test_strict_engineering_gate_does_not_vacuously_pass_empty_composition_set()
     empty = compose(rr3, reviews, Graph())
     assert empty['status'] == 'failed'
     assert empty['composition_count'] == 0
+
+
+# A4.1: evaluator-authored cross-paper composition. The connecting rule is
+# a hypothetical synthesis, not a conclusion attributed to either paper.
+A4 = Namespace("urn:effo:a41:paper-composition:")
+
+
+def a41_inputs():
+    import json
+    manifest = json.loads((ROOT / "docs/specifications/evaluation/a2-paper-benchmark.json").read_text(encoding="utf-8"))
+    papers = {p["id"]: p for p in manifest["cases"]}
+    # Combine two previously tested paper abstractions with a separately
+    # attributed analytical hypothesis about joint scenario assessment.
+    rows = [papers["climate_resilience"], papers["debt_bargaining"]]
+    _, reviews, _ = inputs()
+    g = Graph()
+    g.add((A4.composition, RDF.type, E.ScopedMechanismComposition))
+    g.add((A4.composition, E.rr4CompositionContext, A4.context))
+    g.add((A4.composition, E.rr4CompositionSource, A4.synthesis_source))
+    g.add((A4.composition, E.rr4CompositionGoal, A4.joint_assessment_candidate))
+    g.add((A4.synthesis_source, RDF.type, E.SourceVersion))
+    outputs = []
+    for i, paper in enumerate(rows):
+        source = A4[paper["id"] + "_source"]
+        g.add((source, RDF.type, E.SourceVersion))
+        g.add((source, E.sourceIdentifier, Literal("doi:" + paper["doi"])))
+        rule = paper["rules"][0]
+        premises = [A4[p] for p in rule["premises"]]
+        output = A4[rule["conclusion"]]
+        outputs.append(output)
+        for premise in premises:
+            g.add((A4.composition, E.rr4SeedPremise, premise))
+        _a41_step(g, i, source, premises, output, [])
+    # An authored bridge, not an assertion that the two mechanisms coexist
+    # in any observed economy. A separate seed makes this condition explicit.
+    g.add((A4.composition, E.rr4SeedPremise, A4.joint_applicability_assumed))
+    _a41_step(g, 2, A4.synthesis_source, outputs + [A4.joint_applicability_assumed],
+              A4.joint_assessment_candidate, [A4.step0, A4.step1])
+    return reviews, g
+
+
+def _a41_step(g, i, source, premises, conclusion, parents):
+    step, warrant, evidence = (A4[k + str(i)] for k in ("step", "warrant", "evidence"))
+    g.add((A4.composition, E.rr4CompositionStep, step))
+    for triple in (
+        (step, RDF.type, E.ConditionalCompositionStep),
+        (step, E.rr4StepWarrant, warrant),
+        (step, E.rr4StepContext, A4.context),
+        (step, E.rr4StepSource, source),
+        (step, E.rr4StepConclusion, conclusion),
+        (warrant, RDF.type, E.GuardianInferenceWarrant),
+        (warrant, E.guardianWarrantConclusion, conclusion),
+        (warrant, E.guardianWarrantContext, A4.context),
+        (warrant, E.guardianWarrantDisposition, Literal("supported")),
+        (warrant, E.guardianWarrantEvidence, evidence),
+        (evidence, RDF.type, E.EvidenceItem),
+        (evidence, E.evidenceSource, source),
+    ):
+        g.add(triple)
+    for premise in premises:
+        g.add((step, E.rr4StepPremise, premise))
+        g.add((warrant, E.guardianWarrantPremise, premise))
+    for parent in parents:
+        g.add((step, E.rr4StepDependsOn, parent))
+
+
+@pytest.mark.parametrize("mutation,expected", [
+    ("none", "guarded_composition_candidate"),
+    ("missing_bridge_assumption", "review_required"),
+    ("missing_dependency", "review_required"),
+    ("withdrawn_warrant", "review_required"),
+    ("different_context", "review_required"),
+    ("competing_explanation", "structural_composition_candidate"),
+])
+def test_a41_cross_paper_composition(mutation, expected):
+    reviews, g = a41_inputs()
+    if mutation == "missing_bridge_assumption":
+        g.remove((A4.composition, E.rr4SeedPremise, A4.joint_applicability_assumed))
+    elif mutation == "missing_dependency":
+        g.remove((A4.step2, E.rr4StepDependsOn, A4.step0))
+    elif mutation == "withdrawn_warrant":
+        g.set((A4.warrant0, E.guardianWarrantDisposition, Literal("withdrawn")))
+    elif mutation == "different_context":
+        g.set((A4.step1, E.rr4StepContext, A4.other_context))
+    elif mutation == "competing_explanation":
+        g.add((A4.composition, E.rr4AlternativeExplanation, A4.alternative))
+    data, _, _ = inputs()
+    before = set(g), set(reviews)
+    report = compose(rr3_evaluate(data, reviews), reviews, g)
+    assert report["status"] == "passed", report
+    row = report["compositions"][0]
+    assert row["status"] == expected, row
+    assert row["goal"] == str(A4.joint_assessment_candidate)
+    assert row["step_count"] == 3
+    assert len({s["source"] for s in row["steps"]}) == 3
+    assert report["adopted_premises"] == report["world_assertions_generated"] == 0
+    assert report["scientific_truth"] == "not_assessed"
+    assert (set(g), set(reviews)) == before
+    kg = {t for graph in qualified_view(report).graphs() for t in graph}
+    assert (A4.step2, E.rr4StepSource, A4.synthesis_source) in kg
+    dependency = (A4.step2, E.rr4StepDependsOn, A4.step0)
+    assert (dependency in kg) == (dependency in g)
+    assert not any(p in (E.applicationPremise, E.representationDenotes, OWL.sameAs) for _, p, _ in kg)
+    assert not any(p == RDF.type and o in (E.ScientificResult, E.PaymentActivity) for _, p, o in kg)

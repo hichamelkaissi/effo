@@ -503,3 +503,80 @@ def test_48_no_cross_graph_premise_adoption_under_rdfs_closure():
     assert (F.step,E.applicationPremise,F.financingClaim) not in local
     assert (F.financialAssertion,E.assertsContent,F.financingClaim) not in local
     assert (F.step,RDF.type,E.ScientificResult) not in local
+
+
+# A4.3: multiple source partitions can share referents but must not silently
+# collapse incompatible record identities.
+def _a43_copy_partition(ds, contract, role, source):
+    target = U["additional_" + role]
+    contract["named_graph_roles"][str(target)] = role
+    out = ds.graph(target)
+    for triple in ds.graph(source):
+        out.add(triple)
+    return out
+
+
+@pytest.mark.parametrize("role,source,record,field,new_value", [
+    ("attributions", P.attributions, F.financialAssertion, E.assertsContent, U.other_claim),
+    ("interpretations", P.interpretations, F.financialInterpretation,
+     E.rr2InterpretationCandidateReferent, U.other_referent),
+    ("reviews", P.reviews, F.initialReview, E.guardianDispositionStatus, Literal("withdrawn")),
+    ("conditionals", P.conditionals, F.step, E.rr4StepConclusion, U.other_conclusion),
+])
+def test_a43_cross_partition_conflicting_record_identity(role, source, record, field, new_value):
+    ds, contract = fresh()
+    other = _a43_copy_partition(ds, contract, role, source)
+    assert audit_dataset(ds, contract)["status"] == "passed"
+    other.set((record, field, new_value))
+    before = set(ds.quads((None, None, None, None)))
+    result = audit_dataset(ds, contract)
+    assert result["status"] == "review_required"
+    conflicts = [i for i in result["issues"] if i["code"] ==
+                 "cross_partition_record_field_conflict:" + str(field)]
+    assert {i["graph"] for i in conflicts} == {str(source), str(other.identifier)}
+    assert all(i["subject"] == str(record) for i in conflicts)
+    assert result["scientific_truth"] == "not_assessed"
+    assert set(ds.quads((None, None, None, None))) == before
+
+
+def test_a43_distinct_sources_can_share_proposition_and_disagree():
+    ds, contract = fresh()
+    target = U.second_source
+    contract["named_graph_roles"][str(target)] = "attributions"
+    g = ds.graph(target)
+    for triple in (
+        (U.independent_assertion, RDF.type, E.AssertionRecord),
+        (U.independent_assertion, E.assertsContent, F.financingClaim),
+        (U.independent_assertion, E.hasProvenance, U.provenance),
+        (U.provenance, E.sourceVersion, U.source_version),
+    ):
+        g.add(triple)
+    review_graph = ds.graph(U.second_review)
+    contract["named_graph_roles"][str(U.second_review)] = "reviews"
+    for triple in (
+        (U.independent_review, RDF.type, E.GuardianEpistemicDisposition),
+        (U.independent_review, E.guardianDispositionProposition, F.biologicalClaim),
+        (U.independent_review, E.guardianDispositionContext, F.reviewContext),
+        (U.independent_review, E.guardianDispositionStatus, Literal("withdrawn")),
+    ):
+        review_graph.add(triple)
+    report = audit_dataset(ds, contract)
+    assert report["status"] == "passed", report["issues"]
+    assert report["counts"]["assertion_records"] == 3
+    assert report["counts"]["review_dispositions"] == 3
+    assert not list(ds.quads((None, OWL.sameAs, None, None)))
+    assert report["world_assertions_generated"] == 0
+
+
+def test_a43_conflicting_partition_revision_preserves_original_snapshot():
+    ds, contract = fresh()
+    _a43_copy_partition(ds, contract, "reviews", P.reviews)
+    revised = clone(ds)
+    revised.graph(U.additional_reviews).set(
+        (F.initialReview, E.guardianDispositionStatus, Literal("withdrawn")))
+    result = compare_snapshots(ds, revised, contract)
+    assert result["before_status"] == "passed"
+    assert result["after_status"] == "review_required"
+    assert [x["graph"] for x in result["changed_graphs"]] == [str(U.additional_reviews)]
+    assert (F.initialReview, E.guardianDispositionStatus, Literal("supported")) in ds.graph(U.additional_reviews)
+    assert result["no_longer_present_is_not_false"]

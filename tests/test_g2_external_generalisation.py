@@ -424,3 +424,49 @@ def test_g2_recent_sources_have_verified_article_attributions_and_scope():
     assert recent['sisc_supply_chains_2026']['authors'] == 'Abroon Qazi'
     assert 'non-association' in LOOKUP['wfe_health_association_caution']['interpretation'] or \
            'NOT a proof' in LOOKUP['wfe_health_association_caution']['interpretation']
+
+
+# A2.4: paper-attributed, evaluator-authored conditional pilot.
+import json
+import hashlib
+A24 = json.loads((ROOT / "docs/specifications/evaluation/a2-paper-benchmark.json").read_text(encoding="utf-8"))
+
+
+def test_a24_frozen_release():
+    assert A24["baseline_commit"] == "b808de24af9c352d7c4f01bdf3d449a732c35cca"
+    paths = set(A24["frozen_files"])
+    assert {p.relative_to(ROOT).as_posix() for p in (ROOT / "ontology").rglob("*.ttl")} <= paths
+    for rel, expected in A24["frozen_files"].items():
+        raw = (ROOT / rel).read_bytes()
+        assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == expected, rel
+
+
+@pytest.mark.parametrize("paper", A24["cases"], ids=[p["id"] for p in A24["cases"]])
+def test_a24_paper_scoped_inference(paper):
+    # Attributed claim remains separate from evaluator-adopted premises.
+    case = dict(paper, source_ids=[paper["id"]])
+    d = case_namespace(case["id"])
+    evidence = Graph()
+    source = S[paper["id"]]
+    evidence.add((source, RDF.type, E.SourceVersion))
+    evidence.add((source, E.sourceIdentifier, Literal("doi:" + paper["doi"])))
+    evidence.add((d.provenance, RDF.type, E.ProvenanceRecord))
+    evidence.add((d.provenance, E.sourceVersion, source))
+    evidence.add((S[paper["id"] + "_assertion"], RDF.type, E.AssertionRecord))
+    evidence.add((S[paper["id"] + "_assertion"], E.hasProvenance, d.provenance))
+    evidence.add((S[paper["id"] + "_assertion"], E.assertsContent, d.reported_claim))
+    evidence.add((d.reported_claim, RDF.type, E.Proposition))
+    assert_sources({"sources": [{"id": paper["id"], "doi": paper["doi"]}]}, evidence)
+    graph, app = case_graph(case, evidence)
+    before = set(graph)
+    actual, trace = actual_conclusions(case, graph)
+    assert actual == oracle_conclusions(case) == set(case["expected_new_conclusions"])
+    assert not actual.intersection(case["expected_not_entailed"])
+    assert set(graph) == before
+    assert d.reported_claim not in set(graph.objects(app, E.applicationPremise))
+    assert all(list(trace.objects(row, E.resultAppliedRule)) for row in trace.subjects(E.resultApplication, app))
+    graph.remove((app, E.applicationPremise, d[case["critical_premise"]]))
+    assert actual_conclusions(case, graph)[0] == set()
+    graph.add((app, E.applicationPremise, d[case["critical_premise"]]))
+    graph.add((d.conditional_rule, E.ruleContext, d.wrong_context))
+    assert actual_conclusions(case, graph)[0] == set()

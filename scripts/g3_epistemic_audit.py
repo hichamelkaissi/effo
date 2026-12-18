@@ -54,8 +54,26 @@ def audit(g: Graph) -> dict:
         status = _one(g, a, E.guardianAuthStatus)
         if target not in assertions or not isinstance(status, Literal) or str(status) not in AUTH_STATES:
             problems.append(f'{a}: invalid authentication target or status')
-        if _one(g, a, E.guardianAuthSource) is None or _one(g, a, E.guardianAuthScope) is None:
+        source = _one(g, a, E.guardianAuthSource)
+        scope = _one(g, a, E.guardianAuthScope)
+        if source is None or scope is None:
             problems.append(f'{a}: authentication lacks source/scope')
+        else:
+            proposition = _one(g, target, E.assertsContent) if target in assertions else None
+            provenance = set(g.objects(target, E.hasProvenance)) if target in assertions else set()
+            # The authentication contract is source- and proposition-specific.
+            # Fail closed on missing, ambiguous or mismatched attribution, not
+            # on the truth of the proposition itself.
+            if ((source, RDF.type, E.SourceVersion) not in g
+                    or (scope, RDF.type, E.GuardianAuthorityScope) not in g
+                    or _one(g, scope, E.guardianScopeSource) != source
+                    or not isinstance(proposition, URIRef)
+                    or _one(g, scope, E.guardianScopeProposition) != proposition
+                    or len(provenance) != 1
+                    or any((p, RDF.type, E.ProvenanceRecord) not in g
+                           or _one(g, p, E.sourceVersion) != source
+                           for p in provenance)):
+                problems.append(f'{a}: authentication source/proposition does not match attributed scope and provenance')
     for d in dependencies:
         members = set(g.objects(d, E.evidenceDependenceMember))
         if len(members) < 2:
@@ -71,8 +89,16 @@ def audit(g: Graph) -> dict:
             problems.append(f'{w}: warrant missing conclusion, context or premise')
         if not isinstance(status, Literal) or str(status) not in STATES:
             problems.append(f'{w}: warrant has no valid recorded disposition')
-        if str(status) == 'supported' and not list(g.objects(w, E.guardianWarrantEvidence)):
-            warnings.append(f'{w}: supported warrant has no recorded evidence; review manually')
+        if str(status) == 'supported':
+            evidence = set(g.objects(w, E.guardianWarrantEvidence))
+            if not evidence:
+                warnings.append(f'{w}: supported warrant has no recorded evidence; review manually')
+            else:
+                identifiable = {ev for ev in evidence if (ev, RDF.type, E.EvidenceItem) in g
+                                and any((s, RDF.type, E.SourceVersion) in g
+                                        for s in g.objects(ev, E.evidenceSource))}
+                if evidence - identifiable:
+                    warnings.append(f'{w}: supported warrant cites evidence without identified source-version provenance; review manually')
         # A recorded challenge must remain visible even when the author maintained support.
         related = [c for c in challenges if (c, E.guardianChallengeWarrant, w) in g]
         if related and str(status) == 'supported':
@@ -101,14 +127,34 @@ def audit(g: Graph) -> dict:
                         'context': str(context) if context else None,
                         'recorded_status': str(status) if status else None,
                         'warrants': _items(g, d, E.guardianDispositionWarrant)})
+    revision_edges = {}
     for r in revisions:
         earlier, later = _one(g, r, E.guardianRevisionEarlier), _one(g, r, E.guardianRevisionLater)
         if earlier not in reviews or later not in reviews or earlier == later:
             problems.append(f'{r}: revision requires distinct earlier/later disposition records')
-        elif _one(g, earlier, E.guardianDispositionProposition) != _one(g, later, E.guardianDispositionProposition):
-            problems.append(f'{r}: revision changes proposition identity')
+        else:
+            revision_edges.setdefault(earlier, set()).add(later)
+            if _one(g, earlier, E.guardianDispositionProposition) != _one(g, later, E.guardianDispositionProposition):
+                problems.append(f'{r}: revision changes proposition identity')
+            if _one(g, earlier, E.guardianDispositionContext) != _one(g, later, E.guardianDispositionContext):
+                problems.append(f'{r}: revision changes inquiry context')
+            if _one(g, earlier, E.guardianDispositionStatus) == _one(g, later, E.guardianDispositionStatus):
+                problems.append(f'{r}: revision does not change recorded disposition status')
         if not list(g.objects(r, E.guardianRevisionEvidence)) and not list(g.objects(r, E.guardianRevisionExplanation)):
             problems.append(f'{r}: revision has no evidence or explanation')
+    # The same assessment status can recur in a fresh record. Only a cycle
+    # in record identity is invalid; competing branches remain permissible.
+    for start in sorted(revision_edges, key=str):
+        pending = list(revision_edges[start])
+        seen = set()
+        while pending:
+            node = pending.pop()
+            if node == start:
+                problems.append(f'{start}: cyclic historical disposition revision')
+                break
+            if node not in seen:
+                seen.add(node)
+                pending.extend(revision_edges.get(node, ()))
     if any(True for _ in g.triples((None, OWL.sameAs, None))):
         warnings.append('owl:sameAs present: review identity and scope before inference')
     # Not a vote or a single universal epistemic verdict: concurrent, divergent

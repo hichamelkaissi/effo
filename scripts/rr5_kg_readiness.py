@@ -181,6 +181,46 @@ def _review_conditionals(g: Graph, iri: str, issues: list[dict], counters: Count
             counters['conditional_steps'] += 1
 
 
+def _review_cross_partition_records(actual, declared, issues):
+    """Compare explicitly single-valued record fields across like-role graphs.
+
+    Shared referents and independent assertions are allowed. Reusing the
+    same record IRI with incompatible identifying fields requires review,
+    not a global OWL functionality axiom or an inferred identity merge.
+    Multiple provenance sources remain permissible.
+    """
+    policies = {
+        'attributions': {E.AssertionRecord: (E.assertsContent,)},
+        'interpretations': {E.ScopedReferentInterpretationRecord: (
+            E.rr2InterpretationRepresentation, E.rr2InterpretationCandidateReferent,
+            E.rr2InterpretationContext, E.rr2InterpretationSource)},
+        'reviews': {E.GuardianEpistemicDisposition: (
+            E.guardianDispositionProposition, E.guardianDispositionContext,
+            E.guardianDispositionStatus)},
+        'conditionals': {
+            E.ScopedMechanismComposition: (E.rr4CompositionContext,
+                E.rr4CompositionSource, E.rr4CompositionGoal),
+            E.ConditionalCompositionStep: (E.rr4StepContext,
+                E.rr4StepSource, E.rr4StepConclusion),
+        },
+    }
+    values = {}
+    for iri, graph in actual.items():
+        for cls, fields in policies.get(declared.get(iri), {}).items():
+            for record in set(graph.subjects(RDF.type, cls)):
+                if not isinstance(record, URIRef):
+                    continue
+                for field in fields:
+                    observed = set(graph.objects(record, field))
+                    if observed:
+                        values.setdefault((cls, record, field), {})[iri] = observed
+    for (_, record, field), partitions in values.items():
+        if len(partitions) > 1 and len(set().union(*partitions.values())) > 1:
+            for iri in sorted(partitions):
+                _issue(issues, 'review', iri,
+                       'cross_partition_record_field_conflict:' + str(field), record)
+
+
 def audit_dataset(ds: Dataset, contract: dict[str, Any]) -> dict[str, Any]:
     """Read-only audit of *external* application TriG and its explicit role manifest.
 
@@ -245,6 +285,7 @@ def audit_dataset(ds: Dataset, contract: dict[str, Any]) -> dict[str, Any]:
             _review_dispositions(g, iri, issues, counts)
         if role == 'conditionals':
             _review_conditionals(g, iri, issues, counts)
+    _review_cross_partition_records(actual, declared, issues)
     after = {str(g.identifier): graph_fingerprint(g) for g in ds.graphs() if len(g)}
     if before != after:
         _issue(issues, 'blocked', '', 'input_dataset_modified')

@@ -269,3 +269,72 @@ def test_existing_explicit_fact_not_counted_as_novel_inference():
     for k,v in [('factApplication',T.target_app),('subject',T.finance_0),('predicate',T.indirectly_depends_on),('object',T.finance_2)]:
         g.add((T.fact_existing,G5[k],v))
     assert evaluate(g)['conditional_results']==[]
+
+
+# A4.2: a heterogeneous conjunctive join, not merely renamed entities.
+@pytest.mark.parametrize("mutation", ["none", "wrong_join", "unreviewed_mapping", "foreign_fact", "reverse_edge"])
+def test_a42_heterogeneous_structure_with_opaque_predicates(mutation):
+    # The two relations have distinct meanings and opaque target names.
+    # Only explicitly reviewed, one-way local alignments permit matching.
+    g = scenario(prefix="opaque", adopted=True, different=True)
+    add_alignment(g)
+    u = Namespace("urn:effo:a42:opaque:")
+    g.set((T.pattern1, G5.predicate, u.source_relation_2))
+    g.set((T.fact0, G5.predicate, u.p17))
+    g.set((T.fact1, G5.predicate, u.p83))
+    g.set((T.alignment, G5.targetPredicate, u.p17))
+    g.set((T.mapping_warrant, G5.reviewedTargetPredicate, u.p17))
+    for p, v in [
+        (RDF.type, G5.PredicateAlignment),
+        (G5.sourcePredicate, u.source_relation_2),
+        (G5.targetPredicate, u.p83),
+        (G5.status, Literal("adopted")),
+        (G5.warrant, u.warrant),
+        (G5.targetApplication, T.target_app),
+        (G5.targetContext, T.context),
+    ]:
+        g.add((u.alignment, p, v))
+    for p, v in [
+        (RDF.type, E.GuardianInferenceWarrant),
+        (E.guardianWarrantDisposition, Literal("supported")),
+        (E.guardianWarrantContext, T.alignment_review),
+        (E.guardianWarrantEvidence, u.mapping_evidence),
+        (G5.reviewedSourcePredicate, u.source_relation_2),
+        (G5.reviewedTargetPredicate, u.p83),
+        (G5.reviewedApplication, T.target_app),
+        (G5.reviewedTargetContext, T.context),
+    ]:
+        g.add((u.warrant, p, v))
+    # Add a genuinely different third conjunct that constrains the shared
+    # intermediate node. A decoy with a similar name must not satisfy it.
+    g.add((T.mechanism, G5.premisePattern, u.condition_pattern))
+    for p, v in [(G5.subject, T.y), (G5.predicate, u.p42), (G5.object, u.condition)]:
+        g.add((u.condition_pattern, p, v))
+    for node, subject, predicate, obj in [
+        (u.condition_fact, T.opaque_1, u.p42, u.condition),
+        (u.decoy, T.opaque_2, u.p42, u.condition),
+    ]:
+        for p, v in [(RDF.type, G5.ApplicationFact), (G5.factApplication, T.target_app),
+                     (G5.subject, subject), (G5.predicate, predicate), (G5.object, obj)]:
+            g.add((node, p, v))
+    if mutation == "wrong_join":
+        g.set((u.condition_fact, G5.subject, u.unrelated))
+    elif mutation == "unreviewed_mapping":
+        g.remove((u.warrant, E.guardianWarrantEvidence, u.mapping_evidence))
+    elif mutation == "foreign_fact":
+        g.set((T.fact1, G5.factApplication, u.foreign_app))
+    elif mutation == "reverse_edge":
+        g.set((T.fact1, G5.subject, T.opaque_2))
+        g.set((T.fact1, G5.object, T.opaque_1))
+    before = set(g)
+    result = evaluate(g)
+    assert result["derived_world_facts"] is False
+    assert set(g) == before
+    if mutation == "none":
+        assert len(result["conditional_results"]) == 1
+        row = result["conditional_results"][0]
+        assert row["subject"] == {"iri": str(T.opaque_0)}
+        assert row["object"] == {"iri": str(T.opaque_2)}
+        assert {w[1] for w in row["witnesses"]} == {str(u.p17), str(u.p83), str(u.p42)}
+    else:
+        assert not result["conditional_results"]
