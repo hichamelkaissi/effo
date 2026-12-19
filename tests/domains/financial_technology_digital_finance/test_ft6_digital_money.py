@@ -28,12 +28,12 @@ def test_ft6_complete_entry_point(g):
  for name in NAMES: Graph().parse(D/('financial-technology-digital-finance-'+name+'.ttl'),format='turtle')
 
 def test_ft6_immutable_previous_and_exact_new_inventory(g,r):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,31),'FT5':(21,35),'FT6':(23,42)}
  assert r['stage'] in {'FT6','FT7','FT8','FT9','FT10'} and all(r['stage_counts'][k]=={'classes':a,'properties':b} for k,(a,b) in expected.items())
  for k,(a,b) in expected.items():
   assert sum(x['introduced_in']==k for x in r['classes'])==a
   assert sum(x['introduced_in']==k for x in r['object_properties'])==b
- assert sum(x['introduced_in'] in expected for x in r['classes'])==131 and sum(x['introduced_in'] in expected for x in r['object_properties'])==176
+ assert sum(x['introduced_in'] in expected for x in r['classes'])==131 and sum(x['introduced_in'] in expected for x in r['object_properties'])==171
  assert len({x['iri'] for x in r['classes']})==len(r['classes'])
  assert len({x['iri'] for x in r['object_properties']})==len(r['object_properties'])
  assert set(x['iri'] for x in r['classes']).isdisjoint(x['iri'] for x in r['object_properties'])
@@ -91,7 +91,8 @@ def test_ft6_reserve_claim_does_not_entail_backing_redemption_or_actual_payment(
 
 def test_ft6_unfamiliar_case_uses_conditional_generalisation(g):
  assert (E.digitalMoneyGeneralisationCondition,RDFS.range,E.Proposition) in g
- assert (E.digitalMoneyGeneralisationTarget,RDFS.range,E.Entity) in g
+ evaluation = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+ assert (E.transferTargetEntity,RDFS.range,E.Entity) in evaluation
  assert (E.digitalMoneyRegulatoryJurisdiction,RDFS.range,E.Jurisdiction) in g
  assert (E.digitalMoneyRegulatoryContext,RDFS.range,E.Context) in g
 

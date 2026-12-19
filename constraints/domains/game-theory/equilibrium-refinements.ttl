@@ -91,7 +91,7 @@ e:SequentialEquilibriumAssessmentPhase38dShape a sh:NodeShape ; sh:targetClass e
 
  sh:property [ sh:path e:sequentialEquilibriumAssessmentSEConsistency ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:BeliefConsistencyAssessment ] ;
 
- sh:property [ sh:path e:sequentialEquilibriumAssessmentSEStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:sequentialEquilibriumAssessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
 e:TremblingHandPerfectionAssessmentPhase38dShape a sh:NodeShape ; sh:targetClass e:TremblingHandPerfectionAssessment ;
 
@@ -149,7 +149,7 @@ e:SequentialRationalityAssessmenterSequentialStatusPhase38dAllowed a sh:NodeShap
 
 e:BeliefConsistencyAssessmenterConsistencyStatusPhase38dAllowed a sh:NodeShape ; sh:targetClass e:BeliefConsistencyAssessment ; sh:property [ sh:path e:beliefConsistencyAssessmentStatus ; sh:in ("checked-in-model"^^xsd:string "unresolved"^^xsd:string "rejected"^^xsd:string) ] .
 
-e:SequentialEquilibriumAssessmenterSEStatusPhase38dAllowed a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:property [ sh:path e:sequentialEquilibriumAssessmentSEStatus ; sh:in ("checked-in-model"^^xsd:string "unresolved"^^xsd:string "rejected"^^xsd:string) ] .
+e:SequentialEquilibriumAssessmenterSEStatusPhase38dAllowed a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:property [ sh:path e:sequentialEquilibriumAssessmentStatus ; sh:in ("checked-in-model"^^xsd:string "unresolved"^^xsd:string "rejected"^^xsd:string) ] .
 
 e:RefinementConditionalApplicationerApplicationStatusPhase38dAllowed a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RefinementAlignment19> ; sh:property [ sh:path e:premiseApplicabilityStatus ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
 
@@ -205,7 +205,7 @@ e:RefinementSameCandidate100 a sh:NodeShape ; sh:targetClass e:SequentialEquilib
 
 e:RefinementSameCandidate101 a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:sparql [ sh:message "Assessment elements must belong to the exact same candidate." ; sh:select """SELECT $this WHERE { $this e:sequentialEquilibriumAssessmentSECandidate ?c ; e:sequentialEquilibriumAssessmentSEConsistency ?x . FILTER NOT EXISTS { ?x e:beliefConsistencyAssessmentCandidate ?c } }""" ] .
 
-e:SequentialEquilibriumVerifiedPhase38d a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:sparql [ sh:message "Checked sequential equilibrium requires checked sequential rationality and consistency for all linked checks." ; sh:select """SELECT $this WHERE { $this e:sequentialEquilibriumAssessmentSEStatus ?s . FILTER(STR(?s) = "checked-in-model") { $this e:sequentialEquilibriumAssessmentSESequential ?x . FILTER NOT EXISTS { ?x e:sequentialRationalityAssessmentStatus "checked-in-model"^^xsd:string } } UNION { $this e:sequentialEquilibriumAssessmentSEConsistency ?y . FILTER NOT EXISTS { ?y e:beliefConsistencyAssessmentStatus "checked-in-model"^^xsd:string } } }""" ] .
+e:SequentialEquilibriumVerifiedPhase38d a sh:NodeShape ; sh:targetClass e:SequentialEquilibriumAssessment ; sh:sparql [ sh:message "Checked sequential equilibrium requires checked sequential rationality and consistency for all linked checks." ; sh:select """SELECT $this WHERE { $this e:sequentialEquilibriumAssessmentStatus ?s . FILTER(STR(?s) = "checked-in-model") { $this e:sequentialEquilibriumAssessmentSESequential ?x . FILTER NOT EXISTS { ?x e:sequentialRationalityAssessmentStatus "checked-in-model"^^xsd:string } } UNION { $this e:sequentialEquilibriumAssessmentSEConsistency ?y . FILTER NOT EXISTS { ?y e:beliefConsistencyAssessmentStatus "checked-in-model"^^xsd:string } } }""" ] .
 
 e:RefinementApplicationValidationPhase38d a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RefinementAlignment19> ;
  sh:sparql [ sh:message "Assessments must concern a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationPremiseAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:refinementConditionalRulePremise ?p } }""" ] ;

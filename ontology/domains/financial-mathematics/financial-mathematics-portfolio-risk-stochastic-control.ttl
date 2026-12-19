@@ -5,7 +5,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control/0.1.0-alpha.6> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control/0.1.0-alpha.7> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures> ;
  rdfs:label "EFFO Financial Mathematics FM8: portfolio, risk and stochastic control"@en ;
  rdfs:comment "Optional, open-ended mathematical decision and risk accounts. Mathematical objectives, feasible sets, control policies and proposed optimality remain model-scoped information; no automatic trading, causal truth, regulatory compliance or unique optimisation criterion follows. Supports unfamiliar mechanisms, data and competing research results."@en ;
@@ -85,11 +85,6 @@ e:FinancialRiskEvidenceAssessment a owl:Class ;
  rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
  rdfs:label "FinancialRiskEvidenceAssessment"@en ;
  rdfs:comment "Source-qualified challenge or corroboration of risk or decision claims with data and uncertainty."@en .
-
-e:FinancialDecisionRegulatoryReview a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalRegulatoryAssessment ;
- rdfs:label "FinancialDecisionRegulatoryReview"@en ;
- rdfs:comment "Applicable-source and institution-qualified reading of risk governance requirements; not a compliance finding."@en .
 
 e:financialPortfolioDecisionModelAccountSubject a owl:ObjectProperty ;
  rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:Entity ;
@@ -492,19 +487,14 @@ e:financialRiskEvidenceAssessmentContext a owl:ObjectProperty ;
  rdfs:label "financialRiskEvidenceAssessmentContext"@en ;
  rdfs:comment "Scope qualifying an assessment of financial risk evidence."@en .
 
-e:financialDecisionRegulatoryReviewSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRegulatoryReview ; rdfs:range e:SourceVersion ;
- rdfs:label "financialDecisionRegulatoryReviewSource"@en ;
- rdfs:comment "Versioned authority and instrument."@en .
-
 
 e:financialDecisionRegulatoryReviewRequirement a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRegulatoryReview ; rdfs:range e:Proposition ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialDecisionRegulatoryReviewRequirement"@en ;
  rdfs:comment "Reported regulatory requirement awaiting applicability checks."@en .
 
 e:financialDecisionRegulatoryReviewPortfolio a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRegulatoryReview ; rdfs:range e:FinancialPortfolioDecisionModelAccount ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:FinancialPortfolioDecisionModelAccount ;
  rdfs:label "financialDecisionRegulatoryReviewPortfolio"@en ;
  rdfs:comment "Decision problem considered."@en .
 

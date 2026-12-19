@@ -90,16 +90,16 @@ v:PriorityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkPriorityRule ;
  sh:property [ sh:path e:financialNetworkPriorityRuleRegime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 v:NettingSetShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkNettingSet ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetMember ; sh:minCount 2 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkNettingSetNetSetLegalStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+ sh:property [ sh:path e:financialNetworkNettingSetWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+ sh:property [ sh:path e:financialNetworkNettingSetMember ; sh:minCount 2 ; sh:class e:FinancialNetworkLiabilityEntry ] ;
+ sh:property [ sh:path e:financialNetworkNettingSetSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:financialNetworkNettingSetMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkNettingSetUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkNettingSetLegalStatus ; sh:minCount 1 ; sh:maxCount 1 ;
  sh:in ("model-assumed" "source-asserted" "disputed" "unassessed") ] ;
  sh:sparql [ sh:message "Netting member obligations must be stated in the same window and monetary unit." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkNettingSetNetSetMember ?entry ; e:financialNetworkNettingSetNetSetWindow ?window ; e:financialNetworkNettingSetNetSetUnit ?unit .
+SELECT $this WHERE { $this e:financialNetworkNettingSetMember ?entry ; e:financialNetworkNettingSetWindow ?window ; e:financialNetworkNettingSetUnit ?unit .
  FILTER NOT EXISTS { ?entry e:financialNetworkLiabilityEntryWindow ?window ; e:financialNetworkLiabilityEntryCurrency ?unit } }""" ] .
 
 v:LiquidityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLiquidityState ;

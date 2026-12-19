@@ -21,8 +21,7 @@ PARENTS={'InstitutionalBargainingAssessment': 'EvidenceAssessment',
  'InstitutionalCommitmentCredibilityAssessment': 'EvidenceAssessment',
  'InstitutionalDistributionalConflictAssessment': 'EvidenceAssessment',
  'InstitutionalPoliticalReformAssessment': 'EvidenceAssessment',
- 'InstitutionalPowerConfigurationAccount': 'InformationContent',
- 'InstitutionalPowerMechanismComparison': 'InformationContent'}
+ 'InstitutionalPowerConfigurationAccount': 'InformationContent'}
 PROPERTIES={'institutionalBargainingAssessmentActor': ('InstitutionalBargainingAssessment', 'EconomicAgent'),
  'institutionalBargainingAssessmentClaim': ('InstitutionalBargainingAssessment', 'Proposition'),
  'institutionalBargainingAssessmentContext': ('InstitutionalBargainingAssessment', 'Context'),
@@ -47,12 +46,10 @@ PROPERTIES={'institutionalBargainingAssessmentActor': ('InstitutionalBargainingA
  'institutionalCommitmentCredibilityAssessmentPromise': ('InstitutionalCommitmentCredibilityAssessment', 'Proposition'),
  'institutionalCommitmentCredibilityAssessmentRule': ('InstitutionalCommitmentCredibilityAssessment', 'InstitutionalRule'),
  'institutionalCommitmentCredibilityAssessmentSource': ('InstitutionalCommitmentCredibilityAssessment', 'SourceVersion'),
- 'institutionalPowerMechanismComparisonAlternative': ('InstitutionalPowerMechanismComparison', 'InstitutionalPoliticalReformAssessment'),
- 'institutionalPowerMechanismComparisonClaim': ('InstitutionalPowerMechanismComparison', 'Proposition'),
- 'institutionalPowerMechanismComparisonContext': ('InstitutionalPowerMechanismComparison', 'Context'),
- 'institutionalPowerMechanismComparisonMechanism': ('InstitutionalPowerMechanismComparison', 'EconomicMechanismRecord'),
- 'institutionalPowerMechanismComparisonPower': ('InstitutionalPowerMechanismComparison', 'InstitutionalPowerConfigurationAccount'),
- 'institutionalPowerMechanismComparisonSource': ('InstitutionalPowerMechanismComparison', 'SourceVersion'),
+ 'institutionalPowerMechanismComparisonAlternative': ('InstitutionalEconomicMechanismComparison', 'InstitutionalPoliticalReformAssessment'),
+ 'institutionalPowerMechanismComparisonMechanism': ('InstitutionalEconomicMechanismComparison', 'EconomicMechanismRecord'),
+ 'institutionalPowerMechanismComparisonPower': ('InstitutionalEconomicMechanismComparison', 'InstitutionalPowerConfigurationAccount'),
+ 'institutionalPowerMechanismComparisonSource': ('InstitutionalEconomicMechanismComparison', 'SourceVersion'),
  'institutionalDistributionalConflictAssessmentDistributionActor': ('InstitutionalDistributionalConflictAssessment', 'EconomicAgent'),
  'institutionalDistributionalConflictAssessmentDistributionClaim': ('InstitutionalDistributionalConflictAssessment', 'Proposition'),
  'institutionalDistributionalConflictAssessmentDistributionContext': ('InstitutionalDistributionalConflictAssessment', 'Context'),
@@ -149,18 +146,18 @@ def test_unseen_rival_political_mechanisms_knowledge_graph(schema,case):
                 (n.coalition,E.InstitutionalCoalitionAccount),
                 (n.collective,E.InstitutionalCollectiveActionAssessment),
                 (n.reform,E.InstitutionalPoliticalReformAssessment),
-                (n.comparison,E.InstitutionalPowerMechanismComparison)):
+                (n.comparison,E.InstitutionalEconomicMechanismComparison)):
         g.add((s,RDF.type,c))
     for p,o in ((E.institutionalPowerMechanismComparisonPower,n.power),
                 (E.institutionalPowerMechanismComparisonAlternative,n.reform),
-                (E.institutionalPowerMechanismComparisonClaim,n.claimA),
-                (E.institutionalPowerMechanismComparisonClaim,n.claimB),
+                (E.institutionalEconomicMechanismComparisonClaim,n.claimA),
+                (E.institutionalEconomicMechanismComparisonClaim,n.claimB),
                 (E.institutionalPowerMechanismComparisonSource,n.sourceA),
                 (E.institutionalPowerMechanismComparisonSource,n.sourceB)):
         g.add((n.comparison,p,o))
     g.add((n.collective,E.institutionalCollectiveActionAssessmentCoalition,n.coalition))
     g.add((n.reform,E.institutionalPoliticalReformAssessmentAfter,n.future))
-    assert len(set(g.objects(n.comparison,E.institutionalPowerMechanismComparisonClaim)))==2
+    assert len(set(g.objects(n.comparison,E.institutionalEconomicMechanismComparisonClaim)))==2
     assert len(set(g.objects(n.comparison,E.institutionalPowerMechanismComparisonSource)))==2
     assert (n.future,RDF.type,E.RealisedOutcomeRecord) not in g
     assert (n.power,RDF.type,E.LegalApplicabilityRecord) not in g

@@ -28,7 +28,7 @@ def test_ft9_ontology_and_integrated_imports(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in x
 
 def test_ft9_strict_inventory(g,reg):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44),'FT7':(22,47),'FT8':(22,47),'FT9':(23,52)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,31),'FT5':(21,35),'FT6':(23,42),'FT7':(22,46),'FT8':(22,46),'FT9':(23,51)}
  assert reg['stage'] in {'FT9','FT10'}
  assert all(reg['stage_counts'][s]=={'classes':a,'properties':b} for s,(a,b) in expected.items())
  for s,(a,b) in expected.items():
@@ -51,9 +51,9 @@ def test_ft9_all_terms_defined_and_no_duplicates(g):
 def test_ft9_unfamiliar_service_infers_broad_types(g):
  assert E.InformationContent in ancestors(g,E.CyberRiskScenarioAccount)
  assert E.DigitalFinancialArrangementAccount in ancestors(g,E.TechnologyComplianceArrangementAccount)
- assert (E.riskTransferTarget,RDFS.domain,E.ContextTransferAssessment) in g
- assert (E.riskTransferTarget,RDFS.range,E.Entity) in g
  evaluation = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+ assert (E.transferTargetEntity,RDFS.domain,E.ContextTransferAssessment) in evaluation
+ assert (E.transferTargetEntity,RDFS.range,E.Entity) in evaluation
  assert (E.transferBridgePremise,RDFS.range,E.Proposition) in evaluation
 
 def test_ft9_regulatory_record_not_compliance(g):

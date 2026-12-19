@@ -99,7 +99,7 @@ def audit_candidate(g, candidate):
         raise ENModelInputError('No contractual entries')
     liabilities = defaultdict(lambda: ZERO)
     link_by_entry = {}
-    unit = str(single(g, model, E.financialNetworkENModelUnit))
+    unit = str(single(g, model, E.financialNetworkModelUnit))
     for entry in entries:
         debtor = single(g, entry, E.financialNetworkLiabilityEntryDebtor)
         creditor = single(g, entry, E.financialNetworkLiabilityEntryCreditor)

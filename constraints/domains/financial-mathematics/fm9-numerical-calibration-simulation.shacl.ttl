@@ -14,7 +14,7 @@ e:FM9SimulationDesignPrompt a sh:NodeShape ;
  sh:targetClass e:FinancialSimulationOutputAccount ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialSimulationOutputAccountDesign ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying the simulation design."@en ] .
 e:FM9RegulatoryScopePrompt a sh:NodeShape ;
- sh:targetClass e:FinancialComputationalRegulatoryAssessment ; sh:severity sh:Warning ;
+ sh:target <urn:effo:shacl:focus:FM9RegulatoryScopePrompt> ; sh:severity sh:Warning ;
  sh:property [ sh:path e:financialMathematicalRegulatoryAssessmentContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider specifying jurisdiction and effective time."@en ] .
 e:FM9GeneralisationBridgePrompt a sh:NodeShape ;
  sh:target <urn:effo:shacl:focus:FM9GeneralisationBridgePrompt> ; sh:severity sh:Warning ;
@@ -22,3 +22,6 @@ e:FM9GeneralisationBridgePrompt a sh:NodeShape ;
 
 <urn:effo:shacl:focus:FM9GeneralisationBridgePrompt> a sh:SPARQLTarget ;
   sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM9GeneralisationBridgePrompt>)) }""" .
+
+<urn:effo:shacl:focus:FM9RegulatoryScopePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> <https://w3id.org/effo/FM9RegulatoryScopePrompt> . }""" .

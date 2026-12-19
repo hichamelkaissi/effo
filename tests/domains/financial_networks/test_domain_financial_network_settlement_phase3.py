@@ -88,8 +88,8 @@ def altered(case):
         'event-above-instruction': (S.reportedSettlementBC, E.financialNetworkSettlementEventRecordAmount, Literal('101', datatype=XSD.decimal)),
         'event-unapproved-status': (S.reportedSettlementBC, E.financialNetworkLiquidityStateStatus, Literal('verified-actual-payment')),
         'priority-nonpositive': (S.priorityBC, E.financialNetworkPriorityRuleRank, Literal('0', datatype=XSD.integer)),
-        'netting-claimed-enforceable': (S.nettingSet, E.financialNetworkNettingSetNetSetLegalStatus, Literal('legally-proven')),
-        'netting-wrong-unit': (S.nettingSet, E.financialNetworkNettingSetNetSetUnit, Literal('USD-millions', datatype=XSD.string)),
+        'netting-claimed-enforceable': (S.nettingSet, E.financialNetworkNettingSetLegalStatus, Literal('legally-proven')),
+        'netting-wrong-unit': (S.nettingSet, E.financialNetworkNettingSetUnit, Literal('USD-millions', datatype=XSD.string)),
         'liquidity-too-late': (S.liquidityB, E.financialNetworkLiquidityStateAt, Literal('2026-11-03T12:00:00Z', datatype=XSD.dateTime)),
         'liquidity-status-certified': (S.liquidityB, E.financialNetworkLiquidityStateStatus, Literal('verified-observed')),
         'discharge-above-debt': (S.dischargeUnassessed, E.financialNetworkDischargeAssessmentAmount, Literal('101', datatype=XSD.decimal)),
@@ -111,13 +111,13 @@ def altered(case):
     elif case == 'event-owl-identity':
         g.add((S.reportedSettlementBC, OWL.sameAs, S.fictionalActualPayment))
     elif case == 'netting-has-one-member':
-        g.remove((S.nettingSet, E.financialNetworkNettingSetNetSetMember, X.networkEntryAB))
+        g.remove((S.nettingSet, E.financialNetworkNettingSetMember, X.networkEntryAB))
     elif case == 'no-instruction-source':
         g.remove((S.instructionBC, E.financialNetworkPaymentInstructionSource, None))
     elif case == 'no-priority-regime':
         g.remove((S.priorityBC, E.financialNetworkPriorityRuleRegime, None))
     elif case == 'netting-out-of-window':
-        g.set((S.nettingSet, E.financialNetworkNettingSetNetSetWindow, X.otherWindow))
+        g.set((S.nettingSet, E.financialNetworkNettingSetWindow, X.otherWindow))
     else:
         raise ValueError('Unknown Phase 3 settlement mutation: ' + case)
     return g

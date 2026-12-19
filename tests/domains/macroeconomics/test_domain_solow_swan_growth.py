@@ -78,7 +78,7 @@ def test_empirical_convergence_is_not_inferred():
  ('model','macroeconomicModelCaseSource'),('model','macroeconomicModelCaseFamily'),('model','solowProduction'),('model','solowDynamics'),('model','solowParameter'),
  ('production','solowProductionExpression'),('production','solowAssumptionDescription'),('dynamics','solowEquation'),
  ('steady','macroEquilibriumCandidateModel'),('conditionalClaim','macroTheoreticalClaimPremise'),('conditionalClaim','macroTheoreticalClaimSource'),
- ('conditionalClaim','solowClaimScope'),('transfer','assessmentCaveat'),('transfer','epistemicContext'),
+ ('conditionalClaim','macroTheoreticalClaimScope'),('transfer','assessmentCaveat'),('transfer','epistemicContext'),
  ('transferWarrant','guardianWarrantPremise'),('calibration','solowCalibrationSource')])
 def test_required_fields(node,p):
  g=fixture()
@@ -99,7 +99,7 @@ def test_adversarial(change):
  if change=='wrong_claim_model':g.set((S.conditionalClaim,E.macroTheoreticalClaimModel,S.otherModel));g.add((S.otherModel,RDF.type,E.SolowSwanModel))
  if change=='false_empirical_support':g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)))
  if change=='unsupported_warrant':g.set((S.transferWarrant,E.guardianWarrantPremise,S.otherClaim))
- if change=='unqualified_candidate':g.set((S.steady,E.solowCandidateStatus,Literal('proven-true',datatype=XSD.string)))
+ if change=='unqualified_candidate':g.set((S.steady,E.macroEquilibriumCandidateStatus,Literal('proven-true',datatype=XSD.string)))
  if change=='unqualified_claim':g.set((S.conditionalClaim,E.macroTheoreticalClaimKind,Literal('empirically-proven',datatype=XSD.string)))
  if change=='missing_empirical_warrant':g.remove((S.transfer,E.empiricalTransferWarrant,None));g.set((S.transfer,E.empiricalTransferStatus,Literal('supported',datatype=XSD.string)))
  assert not conforms(g),change

@@ -82,7 +82,7 @@ def test_solow_new_parameter_is_not_banned_by_textbook_enumeration():
  g=solow_fixture()
  g.add((S.newParameter,RDF.type,E.SolowGrowthParameter))
  g.add((S.newParameter,E.solowModelOfParameter,S.model))
- g.add((S.newParameter,E.solowParameterName,Literal('human_capital_share',datatype=XSD.string)))
+ g.add((S.newParameter,E.modelParameterName,Literal('human_capital_share',datatype=XSD.string)))
  g.add((S.model,E.solowParameter,S.newParameter))
  assert solow_local(g)
  assert solow_conforms(g)

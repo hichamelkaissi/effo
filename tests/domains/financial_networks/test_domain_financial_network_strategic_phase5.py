@@ -101,9 +101,9 @@ def D(number):
 def altered(case):
     g=load(FIXTURE)
     changes={
-      'wrong-model-unit':(S.model,E.financialNetworkENModelUnit,Literal('USD-millions')),
+      'wrong-model-unit':(S.model,E.financialNetworkModelUnit,Literal('USD-millions')),
       'wrong-model-window':(S.model,E.financialNetworkStrategicRepaymentModelWindow,S.unrelatedWindow),
-      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkENAssumptionKind,Literal('complete-information',datatype=XSD.string)),
+      'duplicate-assumption-kind':(S.assumption_6,E.financialNetworkAssumptionKind,Literal('complete-information',datatype=XSD.string)),
       'param-foreign-bank':(S.param_b,E.financialNetworkStrategicBankParametersAgent,S.c),
       'param-wrong-h':(S.param_a,E.financialNetworkStrategicBankParametersBaselineReserve,D('2')),
       'param-wrong-nu':(S.param_a,E.financialNetworkStrategicBankParametersConfidenceResponse,D('2')),
@@ -120,7 +120,7 @@ def altered(case):
       'fragility-wrong-model':(S.fragility,E.financialNetworkLatentFragilityAssessmentFragilityModel,S.unrelatedModel),
       'fragility-zero-not-zero':(S.decision_zero_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.2')),
       'fragility-full-not-full':(S.decision_full_a,E.financialNetworkStrategicNodeDecisionFraction,D('0.8')),
-      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkENAssumptionKind,Literal('observed-verified')),
+      'invalid-assumption-kind':(S.assumption_3,E.financialNetworkAssumptionKind,Literal('observed-verified')),
       'param-zero-omega':(S.param_a,E.financialNetworkStrategicBankParametersOmega,D('0')),
       'param-negative-psi':(S.param_a,E.financialNetworkStrategicBankParametersPsi,D('-1')),
       'param-wrong-law-literal':(S.param_a,E.financialNetworkStrategicBankParametersShockLaw,D('2')),

@@ -35,14 +35,14 @@ def test_ft10_imports_and_exact_entry(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in entry
 
 def test_ft10_full_register_stage_invariants(g,reg,all_g):
- expect=[(20,15),(26,23),(20,25),(21,32),(21,37),(23,44),(22,47),(22,47),(23,52),(16,39)]
+ expect=[(20,15),(26,23),(20,25),(21,31),(21,35),(23,42),(22,46),(22,46),(23,51),(16,39)]
  assert reg['stage']=='FT10' and reg['version']=='0.1.0-alpha.10'
  for i,(c,p) in enumerate(expect,1):
   key=f'FT{i}'
   assert reg['stage_counts'][key]=={'classes':c,'properties':p}
   assert sum(x['introduced_in']==key for x in reg['classes'])==c
   assert sum(x['introduced_in']==key for x in reg['object_properties'])==p
- assert len(reg['classes'])==214 and len(reg['object_properties'])==361
+ assert len(reg['classes'])==214 and len(reg['object_properties'])==353
  for k in ('classes','object_properties','datatype_properties'):
   assert len({x['iri'] for x in reg[k]})==len(reg[k])
  assert set(x['iri'] for x in reg['classes']).isdisjoint(x['iri'] for x in reg['object_properties'])

@@ -75,9 +75,9 @@ def altered(case):
     g = fixture()
     D = lambda v: Literal(v, datatype=XSD.decimal)
     changes = {
-        'wrong-model-unit': (C.enFullModel, E.financialNetworkENModelUnit, Literal('USD-millions')),
+        'wrong-model-unit': (C.enFullModel, E.financialNetworkModelUnit, Literal('USD-millions')),
         'wrong-model-window': (C.enFullModel, E.financialNetworkENModelWindow, X.otherWindow),
-        'invalid-assumption-kind': (C.limitedLiability, E.financialNetworkENAssumptionKind, Literal('observational-truth')),
+        'invalid-assumption-kind': (C.limitedLiability, E.financialNetworkAssumptionKind, Literal('observational-truth')),
         'wrong-review-status': (C.review, E.financialNetworkENComputationReviewStatus, Literal('proven-economic-truth')),
         'missing-source-review': (C.review, E.numericalReviewSource, None),
         'node-negative-cash': (C.nodeB, E.financialNetworkENNodePaymentPositionOutsideCash, D('-1')),

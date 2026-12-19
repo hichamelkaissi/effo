@@ -41,7 +41,7 @@ def test_ft5_entry_point_exact_and_local_imports(graph):
 def test_ft5_strict_term_inventory_and_no_prior_collision(graph,registry):
     cs={URIRef(x['iri']) for x in registry['classes'] if x['introduced_in']=='FT5'}
     ps={URIRef(x['iri']) for x in registry['object_properties'] if x['introduced_in']=='FT5'}
-    assert len(cs)==21 and len(ps)==37
+    assert len(cs)==21 and len(ps)==35
     assert cs==set(graph.subjects(RDF.type,OWL.Class))
     assert ps==set(graph.subjects(RDF.type,OWL.ObjectProperty))
     for s in SUFFIX[:SUFFIX.index('distributed-ledgers')]:
@@ -53,10 +53,10 @@ def test_ft5_strict_term_inventory_and_no_prior_collision(graph,registry):
         assert len(list(graph.objects(term,RDFS.comment)))==1
 
 def test_ft5_cumulative_registry_integrity(registry):
-    expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37)}
+    expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,31),'FT5':(21,35)}
     assert registry['stage'] in {'FT5','FT6','FT7','FT8','FT9','FT10'}
     assert all(registry['stage_counts'][s]=={'classes':c,'properties':p} for s,(c,p) in expected.items())
-    assert sum(x['introduced_in'] in expected for x in registry['classes'])==108 and sum(x['introduced_in'] in expected for x in registry['object_properties'])==132
+    assert sum(x['introduced_in'] in expected for x in registry['classes'])==108 and sum(x['introduced_in'] in expected for x in registry['object_properties'])==129
     for kind in ('classes','object_properties'):
         iris=[x['iri'] for x in registry[kind]]
         assert len(iris)==len(set(iris))

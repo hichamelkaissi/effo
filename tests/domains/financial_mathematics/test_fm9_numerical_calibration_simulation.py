@@ -29,8 +29,8 @@ def test_cumulative_vocabulary_ownership(graphs,r):
   assert not seen_c&c and not seen_p&p
   seen_c|=c;seen_p|=p
  assert seen_c==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,10))) and seen_p==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,10)))
- assert len(seen_c)==145
- assert len(seen_p)==712
+ assert len(seen_c)==139
+ assert len(seen_p)==700
  assert all(f'FM{i}' in r['phase_history'] for i in range(1,10))
 def test_annotated_owl_conservative(g):
  for ty in (OWL.Class,OWL.ObjectProperty):
@@ -87,7 +87,7 @@ def test_reproducibility_claim_distinct_from_success():
  assert (x.audit,RDF.type,E.ReplicatedResult) not in v
 def test_regulatory_reference_scoped_not_compliance():
  x=Namespace('https://example.org/fm9/regulatory/');v=Graph()
- v.add((x.review,E.financialComputationalRegulatoryAssessmentSource,x.sr26_2));v.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.us_banking_context))
+ v.add((x.review,E.financialMathematicalRegulatoryAssessmentSource,x.sr26_2));v.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.us_banking_context))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in v
 def test_shapes_advisory_nonmandatory():
  g=Graph().parse(SHAPE,format='turtle');nodes=set(g.subjects(RDF.type,SH.NodeShape));assert len(nodes)==6

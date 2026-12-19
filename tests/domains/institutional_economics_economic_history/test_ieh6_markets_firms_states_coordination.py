@@ -13,7 +13,6 @@ I=URIRef('https://w3id.org/effo/ontology/domains/institutional-economics-economi
 IMPORTS={URIRef(x) for x in ['https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-political-economy-power-collective-action', 'https://w3id.org/effo/ontology/domains/industrial-organisation-foundations', 'https://w3id.org/effo/ontology/domains/corporate-finance-governance', 'https://w3id.org/effo/ontology/domains/public-economics/collective-provision-assessments', 'https://w3id.org/effo/ontology/domains/industrial-organisation-vertical-platforms']}
 CLASSES={'InstitutionalBoundaryInteractionAssessment': 'EvidenceAssessment',
  'InstitutionalCoordinationComplementarityAssessment': 'EvidenceAssessment',
- 'InstitutionalCoordinationMechanismComparison': 'InformationContent',
  'InstitutionalCoordinationSubstitutionAssessment': 'EvidenceAssessment',
  'InstitutionalFirmOrganisationAccount': 'InformationContent',
  'InstitutionalMarketCoordinationAccount': 'InformationContent',
@@ -25,15 +24,14 @@ PROPERTIES={'institutionalBoundaryInteractionAssessmentAuthority': ('Institution
  'institutionalBoundaryInteractionAssessmentFirm': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalFirmOrganisationAccount'),
  'institutionalBoundaryInteractionAssessmentMarket': ('InstitutionalBoundaryInteractionAssessment', 'InstitutionalMarketCoordinationAccount'),
  'institutionalBoundaryInteractionAssessmentSource': ('InstitutionalBoundaryInteractionAssessment', 'SourceVersion'),
- 'institutionalCoordinationMechanismComparisonAlternative': ('InstitutionalCoordinationMechanismComparison',
+ 'institutionalCoordinationMechanismComparisonAlternative': ('InstitutionalEconomicMechanismComparison',
                                'InstitutionalCoordinationSubstitutionAssessment'),
- 'institutionalCoordinationMechanismComparisonClaim': ('InstitutionalCoordinationMechanismComparison', 'Proposition'),
- 'institutionalCoordinationMechanismComparisonComplementarity': ('InstitutionalCoordinationMechanismComparison',
+ 'institutionalCoordinationMechanismComparisonComplementarity': ('InstitutionalEconomicMechanismComparison',
                                    'InstitutionalCoordinationComplementarityAssessment'),
- 'institutionalCoordinationMechanismComparisonMarket': ('InstitutionalCoordinationMechanismComparison', 'InstitutionalMarketCoordinationAccount'),
- 'institutionalCoordinationMechanismComparisonMixed': ('InstitutionalCoordinationMechanismComparison',
+ 'institutionalCoordinationMechanismComparisonMarket': ('InstitutionalEconomicMechanismComparison', 'InstitutionalMarketCoordinationAccount'),
+ 'institutionalCoordinationMechanismComparisonMixed': ('InstitutionalEconomicMechanismComparison',
                          'InstitutionalPublicPrivateArrangementAccount'),
- 'institutionalCoordinationMechanismComparisonSource': ('InstitutionalCoordinationMechanismComparison', 'SourceVersion'),
+ 'institutionalCoordinationMechanismComparisonSource': ('InstitutionalEconomicMechanismComparison', 'SourceVersion'),
  'institutionalCoordinationComplementarityAssessmentClaim': ('InstitutionalCoordinationComplementarityAssessment', 'Proposition'),
  'institutionalCoordinationComplementarityAssessmentContext': ('InstitutionalCoordinationComplementarityAssessment', 'Context'),
  'institutionalCoordinationComplementarityAssessmentFirst': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
@@ -126,12 +124,12 @@ def test_official_version_and_scope_disclaimers(graph):
 def test_unseen_institutional_coordination_kg_preserves_plurality(graph,case):
     n=Namespace('urn:effo:ieh6:'+case+':')
     g=Graph()
-    for subj,cl in ((n.market,E.InstitutionalMarketCoordinationAccount),(n.firm,E.InstitutionalFirmOrganisationAccount),(n.authority,E.InstitutionalPublicAuthorityAccount),(n.mixed,E.InstitutionalPublicPrivateArrangementAccount),(n.comp,E.InstitutionalCoordinationComplementarityAssessment),(n.sub,E.InstitutionalCoordinationSubstitutionAssessment),(n.compare,E.InstitutionalCoordinationMechanismComparison)):
+    for subj,cl in ((n.market,E.InstitutionalMarketCoordinationAccount),(n.firm,E.InstitutionalFirmOrganisationAccount),(n.authority,E.InstitutionalPublicAuthorityAccount),(n.mixed,E.InstitutionalPublicPrivateArrangementAccount),(n.comp,E.InstitutionalCoordinationComplementarityAssessment),(n.sub,E.InstitutionalCoordinationSubstitutionAssessment),(n.compare,E.InstitutionalEconomicMechanismComparison)):
         g.add((subj,RDF.type,cl))
-    for p,o in ((E.institutionalCoordinationMechanismComparisonMarket,n.market),(E.institutionalCoordinationMechanismComparisonMixed,n.mixed),(E.institutionalCoordinationMechanismComparisonComplementarity,n.comp),(E.institutionalCoordinationMechanismComparisonAlternative,n.sub),(E.institutionalCoordinationMechanismComparisonClaim,n.claimA),(E.institutionalCoordinationMechanismComparisonClaim,n.claimB),(E.institutionalCoordinationMechanismComparisonSource,n.sourceA),(E.institutionalCoordinationMechanismComparisonSource,n.sourceB)):
+    for p,o in ((E.institutionalCoordinationMechanismComparisonMarket,n.market),(E.institutionalCoordinationMechanismComparisonMixed,n.mixed),(E.institutionalCoordinationMechanismComparisonComplementarity,n.comp),(E.institutionalCoordinationMechanismComparisonAlternative,n.sub),(E.institutionalEconomicMechanismComparisonClaim,n.claimA),(E.institutionalEconomicMechanismComparisonClaim,n.claimB),(E.institutionalCoordinationMechanismComparisonSource,n.sourceA),(E.institutionalCoordinationMechanismComparisonSource,n.sourceB)):
         g.add((n.compare,p,o))
     g.add((n.mixed,E.institutionalPublicPrivateArrangementAccountMixedActor,n.hypotheticalActor))
-    assert len(set(g.objects(n.compare,E.institutionalCoordinationMechanismComparisonClaim)))==2
+    assert len(set(g.objects(n.compare,E.institutionalEconomicMechanismComparisonClaim)))==2
     assert len(set(g.objects(n.compare,E.institutionalCoordinationMechanismComparisonSource)))==2
     for x in (E.Organisation,E.EconomicAgent,E.LegalApplicabilityRecord,E.RealisedOutcomeRecord):
         assert (n.hypotheticalActor,RDF.type,x) not in g

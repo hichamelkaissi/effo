@@ -88,7 +88,7 @@ e:RCKRamseyParameterShape a sh:NodeShape ; sh:targetClass e:RamseyParameter ;
 
  sh:property [ sh:path e:ramseyModelOfParameter ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
 
- sh:property [ sh:path e:ramseyParameterName ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:modelParameterName ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 
 
@@ -98,7 +98,7 @@ e:RCKRamseyBalancedGrowthCandidateShape a sh:NodeShape ; sh:targetClass e:Ramsey
 
  sh:property [ sh:path e:ramseyCandidateModel ; sh:minCount 1 ; sh:class e:RamseyCassKoopmansModel ] ;
 
- sh:property [ sh:path e:solowCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:macroEquilibriumCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 
 
@@ -128,7 +128,7 @@ e:RCKRamseyComparativeStaticClaimShape a sh:NodeShape ; sh:targetClass e:RamseyC
 
  sh:property [ sh:path e:macroTheoreticalClaimKind ; sh:minCount 1 ; sh:datatype xsd:string ] ;
 
- sh:property [ sh:path e:solowClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
+ sh:property [ sh:path e:macroTheoreticalClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] .
 
 
 
@@ -158,7 +158,7 @@ e:RCKRamseyOptimalityAssessmentEnum a sh:NodeShape ; sh:targetClass e:RamseyOpti
 
 e:RCKRamseyEmpiricalTransferAssessmentEnum a sh:NodeShape ; sh:target <urn:effo:shacl:focus:RCKWarrantLinks> ; sh:property [ sh:path e:empiricalTransferStatus ; sh:in ( "unresolved"^^xsd:string "supported"^^xsd:string "challenged"^^xsd:string "withdrawn"^^xsd:string ) ] .
 
-e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ; sh:property [ sh:path e:solowCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
+e:RCKRamseyBalancedGrowthCandidateEnum a sh:NodeShape ; sh:targetClass e:RamseyBalancedGrowthCandidate ; sh:property [ sh:path e:macroEquilibriumCandidateStatus ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] .
 
 e:RCKModelLinks a sh:NodeShape ; sh:targetClass e:RamseyCassKoopmansModel ; sh:sparql [ sh:message "A model component must point back to its own Ramsey specification." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { { $this e:ramseyHousehold ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfHousehold $this } } UNION { $this e:ramseyFirm ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFirm $this } } UNION { $this e:ramseyEuler ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEuler $this } } UNION { $this e:ramseyBoundary ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfBoundary $this } } UNION { $this e:ramseyEquation ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfEquation $this } } UNION { $this e:ramseyFeasibility ?x . FILTER NOT EXISTS { ?x e:ramseyModelOfFeasibility $this } } }""" ] .
 

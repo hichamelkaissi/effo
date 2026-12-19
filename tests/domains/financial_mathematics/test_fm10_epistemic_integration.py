@@ -82,8 +82,8 @@ def test_exact_cumulative_register_with_no_duplicated_term_declarations(graphs,r
   found_c.update(cls);found_p.update(prop)
  assert found_c==set(reg['new_classes'])
  assert found_p==set(reg['new_object_properties'])
- assert len(found_c)==153
- assert len(found_p)==758
+ assert len(found_c)==147
+ assert len(found_p)==744
 
 
 def test_term_metadata_and_information_only_typing(g):
@@ -155,8 +155,8 @@ def test_competing_claims_and_evidence_can_coexist(g):
 def test_cross_domain_generalisation_preserves_source_target_as_distinct():
  x=Namespace('https://example.org/fm10/crossdomain/');d=Graph()
  d.add((x.review,RDF.type,E.ContextTransferAssessment))
- d.add((x.review,E.financialMathematicalTransferReviewSource,x.financial_contagion))
- d.add((x.review,E.financialMathematicalTransferReviewTarget,x.ecological_diffusion))
+ d.add((x.review,E.transferSourceEntity,x.financial_contagion))
+ d.add((x.review,E.transferTargetEntity,x.ecological_diffusion))
  d.add((x.review,E.financialMathematicalTransferReviewBridge,x.conditional_bridge))
  d.add((x.review,E.financialMathematicalTransferReviewCounterexample,x.disanalogy))
  assert x.financial_contagion!=x.ecological_diffusion

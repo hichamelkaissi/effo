@@ -36,7 +36,7 @@ def test_registry_phase_ownership_and_cumulative_uniqueness(graphs,registry):
   assert not seen_c.intersection(cc) and not seen_p.intersection(pp)
   seen_c.update(cc);seen_p.update(pp)
  assert seen_c.issubset(registry['new_classes']) and seen_p.issubset(registry['new_object_properties'])
- assert len(seen_c)==79 and len(seen_p)==339
+ assert len(seen_c)==77 and len(seen_p)==333
 
 def test_declarations_well_formed(g):
  for cls in g.subjects(RDF.type,OWL.Class):
@@ -102,7 +102,7 @@ def test_new_paper_transfer_still_needs_bridge():
 
 def test_regulatory_claim_scoped_not_compliance():
  x=Namespace('https://example.org/fm5/reg/');data=Graph()
- data.add((x.review,E.financialPricingRegulatoryAssessmentSource,x.sr26_2_2026))
+ data.add((x.review,E.financialMathematicalRegulatoryAssessmentSource,x.sr26_2_2026))
  data.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.us_banking_model_2026))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in data
 

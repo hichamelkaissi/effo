@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures/0.1.0-alpha.5> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures/0.1.0-alpha.6> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication> ;
  rdfs:label "EFFO FM7 interest-rate models, fixed income and term structures"@en ;
  rdfs:comment "Optional information-level semantics for fixed-income cash-flow models, term structures, rate dynamics, contingent rate claims, benchmark provenance, model comparisons and conditional valuations. Reuses FM2-FM6. Does not assert observed rates are arbitrage free, negative rates are excluded, forward rates predict realised future rates, duration immunisation succeeds, or a modelled payment is executed."@en ;
@@ -79,11 +79,6 @@ e:FinancialRateModelComparisonAccount a owl:Class ;
  rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
  rdfs:label "FinancialRateModelComparisonAccount"@en ;
  rdfs:comment "Evidence-qualified comparison of rival curve, discounting, short-rate or multi-factor dynamic accounts."@en .
-
-e:FinancialRateBenchmarkReview a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalRegulatoryAssessment ;
- rdfs:label "FinancialRateBenchmarkReview"@en ;
- rdfs:comment "Context-, date- and jurisdiction-qualified interpretation of benchmark definitions and regulatory obligations; not self-certifying compliance."@en .
 
 e:FinancialCrossCurrencyRateAccount a owl:Class ;
  rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
@@ -511,27 +506,22 @@ e:financialRateModelComparisonAccountContext a owl:ObjectProperty ;
  rdfs:comment "Comparison domain and horizon."@en .
 
 e:financialRateBenchmarkReviewReference a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateBenchmarkReview ; rdfs:range e:FinancialReferenceRateAccount ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:FinancialReferenceRateAccount ;
  rdfs:label "financialRateBenchmarkReviewReference"@en ;
  rdfs:comment "Existing FM2 benchmark account."@en .
 
-e:financialRateBenchmarkReviewSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateBenchmarkReview ; rdfs:range e:SourceVersion ;
- rdfs:label "financialRateBenchmarkReviewSource"@en ;
- rdfs:comment "Versioned official methodology or supervisory source."@en .
-
 e:financialRateBenchmarkReviewCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateBenchmarkReview ; rdfs:range e:Proposition ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialRateBenchmarkReviewCondition"@en ;
  rdfs:comment "Attributed benchmark eligibility or methodology claim."@en .
 
 e:financialRateBenchmarkReviewEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateBenchmarkReview ; rdfs:range e:EvidenceItem ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialRateBenchmarkReviewEvidence"@en ;
  rdfs:comment "Applicability and source assessment evidence."@en .
 
 e:financialRateBenchmarkReviewContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateBenchmarkReview ; rdfs:range e:Context ;
+ rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Context ;
  rdfs:label "financialRateBenchmarkReviewContext"@en ;
  rdfs:comment "Currency, jurisdiction, period and institution."@en .
 
