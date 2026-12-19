@@ -29,7 +29,7 @@ e:DiamondCapitalShape a sh:NodeShape ; sh:targetClass e:DiamondCapitalLaw ;
 e:DiamondCandidateShape a sh:NodeShape ; sh:targetClass e:DiamondSteadyStateCandidate ;
  sh:property [ sh:path e:macroEquilibriumCandidateModel ; sh:minCount 1 ; sh:class e:MacroeconomicModelCase ] ;
  sh:property [ sh:path e:diamondSteadyStateCandidateModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
- sh:property [ sh:path e:solowCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] ;
+ sh:property [ sh:path e:macroEquilibriumCandidateStatus ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "candidate"^^xsd:string "derived"^^xsd:string "unresolved"^^xsd:string ) ] ;
  sh:sparql [ sh:message "Steady-state candidate must be owned by the same macro model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diamondSteadyStateCandidateModel ?m ; e:macroEquilibriumCandidateModel ?n . FILTER (?m != ?n) }""" ] .
 e:DiamondEfficiencyShape a sh:NodeShape ; sh:targetClass e:DiamondEfficiencyAssessment ;
  sh:property [ sh:path e:diamondEfficiencyAssessmentModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
@@ -46,7 +46,7 @@ e:DiamondClaimShape a sh:NodeShape ; sh:targetClass e:DiamondConditionalClaim ;
  sh:property [ sh:path e:macroTheoreticalClaimSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
  sh:property [ sh:path e:diamondConditionalClaimModel ; sh:minCount 1 ; sh:class e:DiamondOverlappingGenerationsModel ] ;
  sh:property [ sh:path e:diamondConditionalClaimAssumption ; sh:minCount 1 ; sh:class e:MacroStructuralAssumption ] ;
- sh:property [ sh:path e:solowClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:macroTheoreticalClaimScope ; sh:minCount 1 ; sh:datatype xsd:string ] ;
  sh:sparql [ sh:message "Theoretical claim and all its premises must belong to the same model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diamondConditionalClaimModel ?m ; e:macroTheoreticalClaimModel ?n . FILTER (?m != ?n) }""" ] ;
  sh:sparql [ sh:message "A Diamond claim cannot borrow an assumption from another model." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:diamondConditionalClaimModel ?m ; e:diamondConditionalClaimAssumption ?a . FILTER NOT EXISTS { ?a e:macroStructuralAssumptionModel ?m } }""" ] .
 e:DiamondTransferShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:DiamondTransferShape> ;

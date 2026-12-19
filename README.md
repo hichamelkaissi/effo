@@ -223,8 +223,12 @@ A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies f
 To migrate a Turtle data graph written against EFFO commit `5681352`, run
 `python -m scripts.ontology_consolidation_v1 legacy.ttl migrated.ttl`.
 For a graph written against `3432c4f` after the first consolidation, add
-`--from-baseline 3432c4f`. The migration replaces retired classes and predicates
-and records types previously inferred from their domains and ranges. For
+`--from-baseline 3432c4f`. For graphs written after PR #18, use
+`--from-baseline 1b7bf1e`. The migration replaces retired classes and predicates
+and records types previously inferred from their domains and ranges. It preserves
+the original scope of consolidated assessments as `dcterms:description`. When
+multiple former predicates on a record share one replacement, RDF statement
+metadata retains the original path for each value. For
 records covered by an existing specialist SHACL profile, it adds
 `dcterms:requires` pointing to the profile's shape. Use the same marker on
 new records that should receive those checks, and enable SHACL Advanced

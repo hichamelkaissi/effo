@@ -73,8 +73,8 @@ def test_domain_signature_is_additive_with_no_punning_or_collision(domain_graphs
             for term in g.subjects(RDF.type,kind):
                 declarations[term].append((iri,kind))
     assert all(len(owners)==1 for owners in declarations.values()), {str(k):v for k,v in declarations.items() if len(v)!=1}
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==71
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==412
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==67
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==403
     assert not any(v[0][1]==OWL.DatatypeProperty for v in declarations.values())
 
 
@@ -110,7 +110,7 @@ def test_local_references_to_domain_classes_are_declared(graph,domain_graphs):
     ('InstitutionalRuleInterpretationAccount','InstitutionalConfigurationAccount','institutionalRuleInterpretationAccountConfiguration'),
     ('InstitutionalTransactionAccount','EconomicAgreement','institutionalTransactionAccountAgreement'),
     ('InstitutionalTransitionAssessment','InstitutionalConfigurationAccount','institutionalTransitionAssessmentBefore'),
-    ('InstitutionalPowerMechanismComparison','InstitutionalPowerConfigurationAccount','institutionalPowerMechanismComparisonPower'),
+    ('InstitutionalEconomicMechanismComparison','InstitutionalPowerConfigurationAccount','institutionalPowerMechanismComparisonPower'),
     ('HistoricalCausalIdentificationAssessment','HistoricalSelectionBiasAssessment','historicalCausalIdentificationAssessmentThreat'),
     ('ContextTransferAssessment','InstitutionalNovelMechanismAccount','institutionalCrossContextTransferAssessmentMechanism'),
 ))

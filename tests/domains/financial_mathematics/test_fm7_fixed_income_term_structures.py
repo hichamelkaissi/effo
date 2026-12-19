@@ -33,7 +33,7 @@ def test_cumulative_phase_local_ownership(graphs,registry):
   assert not cs & all_c and not ps & all_p
   all_c|=cs;all_p|=ps
  assert all_c==set().union(*(set(registry['phase_history'][f'FM{i}']['new_classes']) for i in range(1,8))) and all_p==set().union(*(set(registry['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,8)))
- assert len(all_c)==111 and len(all_p)==522
+ assert len(all_c)==107 and len(all_p)==513
 def test_declarations_annotated_and_modelled(graph):
  for s in graph.subjects(RDF.type,OWL.Class):
   assert (s,RDFS.subClassOf,None) in graph and (s,RDFS.comment,None) in graph and (s,RDFS.label,None) in graph
@@ -86,7 +86,7 @@ def test_cross_domain_transfer_is_not_truth():
  assert not list(g.triples((x.claim,E.financialRateGeneralisationAssessmentBridge,None)))
 def test_regulatory_review_not_compliance():
  x=Namespace('https://example.org/fm7/regulation/');g=Graph()
- g.add((x.review,E.financialRateBenchmarkReviewSource,x.sonia_methodology));g.add((x.review,E.financialRateBenchmarkReviewContext,x.uk_overnight))
+ g.add((x.review,E.financialMathematicalRegulatoryAssessmentSource,x.sonia_methodology));g.add((x.review,E.financialRateBenchmarkReviewContext,x.uk_overnight))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in g
 def test_shapes_are_editorial_prompts():
  s=Graph().parse(SHAPE,format='turtle');nodes=set(s.subjects(RDF.type,SH.NodeShape));assert len(nodes)==4

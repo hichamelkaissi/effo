@@ -153,7 +153,7 @@ SELECT DISTINCT ?spec ?instruction ?netting WHERE {
   ?spec e:clearingInstruction ?instruction ; e:clearingNettingRecord ?netting ;
         e:clearingSource ?source .
   ?instruction e:financialNetworkPaymentInstructionSource ?source .
-  ?netting e:financialNetworkNettingSetNetSetSource ?source .
+  ?netting e:financialNetworkNettingSetSource ?source .
 }'''
 
 EVIDENCE_JOIN = '''PREFIX e: <https://w3id.org/effo/>

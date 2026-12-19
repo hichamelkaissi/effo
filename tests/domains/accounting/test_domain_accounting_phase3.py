@@ -100,5 +100,5 @@ def test_transition_must_have_before_or_after():
 
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='pinned pySHACL required')
 def test_new_unfamiliar_relationship_permitted():
- g=fixture();g.set((P.relationship,E.accountingStatementRelationRelKind,Literal('new nonmonetary reporting grouping',datatype=XSD.string)))
+ g=fixture();g.set((P.relationship,E.accountingStatementRelationKind,Literal('new nonmonetary reporting grouping',datatype=XSD.string)))
  ok,report=real_conforms(g);assert ok,report

@@ -31,7 +31,7 @@ def test_cumulative_registry_histories(graphs,r):
   assert not cls&cs and not pr&ps
   cls|=cs;pr|=ps
  assert cls==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,9))) and pr==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,9)))
- assert len(cls)==127 and len(pr)==608
+ assert len(cls)==122 and len(pr)==598
 def test_annotated_and_unrestricted_declarations(g):
  for typ in (OWL.Class,OWL.ObjectProperty):
   for s in g.subjects(RDF.type,typ):
@@ -79,7 +79,7 @@ def test_cross_domain_transfer_not_model_identity():
  assert not list(v.triples((None,OWL.sameAs,None)))
 def test_regulation_assessment_not_compliance():
  x=Namespace('https://example.org/fm8/rule/');v=Graph()
- v.add((x.review,E.financialDecisionRegulatoryReviewSource,x.sr_26_2));v.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.us_fed_supervision))
+ v.add((x.review,E.financialMathematicalRegulatoryAssessmentSource,x.sr_26_2));v.add((x.review,E.financialMathematicalRegulatoryAssessmentContext,x.us_fed_supervision))
  assert (x.review,RDF.type,E.RegulatoryCompliance) not in v
 def test_advisory_shapes():
  s=Graph().parse(SHAPE,format='turtle'); nodes=set(s.subjects(RDF.type,SH.NodeShape));assert len(nodes)==6

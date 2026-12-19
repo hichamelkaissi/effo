@@ -11,26 +11,26 @@ s:ENModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENModel ;
  sh:property [ sh:path e:financialNetworkENModelWindow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
  sh:property [ sh:path e:financialNetworkENModelSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
  sh:property [ sh:path e:financialNetworkENModelAssumption ; sh:minCount 4 ; sh:class e:FinancialNetworkENAssumption ] ;
- sh:property [ sh:path e:financialNetworkENModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "eisenberg-noe-proportional" ) ] ;
- sh:property [ sh:path e:financialNetworkENModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkENModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkModelMechanism ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "eisenberg-noe-proportional" ) ] ;
+ sh:property [ sh:path e:financialNetworkModelUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkModelLimitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:sparql [ sh:message "EN model denomination must equal its snapshot unit." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkENModelSnapshot ?s ; e:financialNetworkENModelUnit ?u .
+SELECT $this WHERE { $this e:financialNetworkENModelSnapshot ?s ; e:financialNetworkModelUnit ?u .
  ?s e:financialNetworkSnapshotUnit ?other . FILTER(?u != ?other) }""" ] ;
  sh:sparql [ sh:message "EN model must keep liabilities inside its nominated settlement window and denomination." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkENModelSnapshot ?s ; e:financialNetworkENModelUnit ?u ; e:financialNetworkENModelWindow ?w .
+SELECT $this WHERE { $this e:financialNetworkENModelSnapshot ?s ; e:financialNetworkModelUnit ?u ; e:financialNetworkENModelWindow ?w .
  ?s e:financialNetworkSnapshotEntry ?entry . ?entry e:financialNetworkLiabilityEntryWindow ?ew ; e:financialNetworkLiabilityEntryCurrency ?eu .
  FILTER(?w != ?ew || ?u != ?eu) }""" ] ;
  sh:sparql [ sh:message "EN model must explicitly declare each of its four required assumptions." ;
   sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkENModelAssumption ?a . ?a e:financialNetworkENAssumptionKind ?kind . }
+SELECT $this WHERE { $this e:financialNetworkENModelAssumption ?a . ?a e:financialNetworkAssumptionKind ?kind . }
  GROUP BY $this HAVING (COUNT(DISTINCT ?kind) != 4)""" ] .
 
 s:ENAssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENAssumption ;
- sh:property [ sh:path e:financialNetworkENAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" ) ] ;
- sh:property [ sh:path e:financialNetworkENAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkAssumptionKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "limited-liability" "proportional-repayment" "nonnegative-external-assets" "simultaneous-clearing" ) ] ;
+ sh:property [ sh:path e:financialNetworkAssumptionScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
  sh:property [ sh:path e:financialNetworkENAssumptionSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
 s:ENCandidateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkENCandidate ;

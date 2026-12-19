@@ -80,7 +80,11 @@ def conforms(g):
     result,_,_=validate(g,shacl_graph=shapes(),ont_graph=Graph().parse(ONTO,format='turtle'),advanced=True,inference='rdfs',abort_on_first=False)
     return bool(result)
 
-def test_profile():assert check()==(31, len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.Class))) + len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.ObjectProperty))) + len(list(Graph().parse(ONTO,format='turtle').subjects(RDF.type,OWL.DatatypeProperty))))
+def test_profile():
+    graph = Graph().parse(ONTO, format='turtle')
+    named_terms = {term for kind in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty)
+                   for term in graph.subjects(RDF.type, kind) if isinstance(term, URIRef)}
+    assert check() == (31, len(named_terms))
 def test_synthetic_positive():assert conforms(fixture())
 def test_distinct_standard_versions():
     g=fixture()
@@ -123,7 +127,12 @@ def test_owl_metadata_no_missing_term_definitions():
     g=Graph().parse(ONTO,format='turtle')
     for typ in (OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty):
         for u in g.subjects(RDF.type,typ):
-            assert g.value(u,RDFS.label) and g.value(u,RDFS.comment)
+            if isinstance(u, URIRef):
+                assert g.value(u,RDFS.label) and g.value(u,RDFS.comment)
+
+    domain = g.value(E.statisticalReferenceLabel, RDFS.domain, any=False)
+    members = g.value(domain, OWL.unionOf, any=False)
+    assert set(g.items(members)) == {E.StatisticalReferenceInstant, E.StatisticalReferencePeriod}
 
 @pytest.mark.skipif(__import__('importlib').util.find_spec('pyshacl') is None, reason='pySHACL not installed locally')
 def test_actual_pyshacl():

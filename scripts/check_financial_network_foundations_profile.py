@@ -24,9 +24,9 @@ TERM_NAMES = {
 }
 SHARED_MODEL_FIELDS = {
     URIRef(BASE+name) for name in (
-        'financialNetworkENModelUnit', 'financialNetworkENModelLimitations',
-        'financialNetworkENModelMechanism', 'financialNetworkENAssumptionScope',
-        'financialNetworkENAssumptionKind',
+        'financialNetworkModelUnit', 'financialNetworkModelLimitations',
+        'financialNetworkModelMechanism', 'financialNetworkAssumptionScope',
+        'financialNetworkAssumptionKind',
     )
 }
 

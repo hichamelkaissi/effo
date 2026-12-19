@@ -1,5 +1,6 @@
 """Exact, versioned migration of approved release assets; no broad hash exemption."""
 import hashlib
+from collections import defaultdict
 from functools import lru_cache
 import json
 import re
@@ -139,6 +140,9 @@ def _migrate_removal_graph(graph, review):
     classes = {URIRef(row["iri"]): row for row in review["classes"]}
     predicates = {URIRef(row["iri"]): row for row in review["predicates"]}
     signatures = {URIRef(iri): row for iri, row in review["legacy_signatures"].items()}
+    shared_paths = {URIRef(row["replacement"]) for row in predicates.values()
+                    if row.get("preserve_role")}
+    shared_assertions = defaultdict(set)
     rewritten = Graph()
     for prefix, namespace in graph.namespaces():
         rewritten.bind(prefix, namespace)
@@ -155,6 +159,8 @@ def _migrate_removal_graph(graph, review):
             rewritten.add((resource, RDF.type, URIRef(replacement)))
         for profile in row["profiles"]:
             rewritten.add((resource, DCTERMS.requires, URIRef(profile)))
+        if "scope_note" in row:
+            rewritten.add((resource, DCTERMS.description, Literal(row["scope_note"], lang="en")))
         if "named_reference" in row:
             rewritten.add((resource, DCTERMS.subject, URIRef(row["named_reference"])))
             if (resource, RDFS.label, None) not in graph:
@@ -165,7 +171,10 @@ def _migrate_removal_graph(graph, review):
             keep_type(subject, value)
             continue
         row = predicates.get(predicate)
-        rewritten.add((subject, URIRef(row["replacement"]) if row else predicate, value))
+        replacement = URIRef(row["replacement"]) if row else predicate
+        rewritten.add((subject, replacement, value))
+        if replacement in shared_paths:
+            shared_assertions[subject, replacement].add((predicate, value))
         signature = signatures.get(predicate, {})
         for domain in signature.get("legacy_domains", ()):
             keep_type(subject, domain)
@@ -173,13 +182,34 @@ def _migrate_removal_graph(graph, review):
             for range_iri in signature.get("legacy_ranges", ()):
                 if not range_iri.startswith(str(XSD)):
                     keep_type(value, range_iri)
+
+    # A record can explicitly populate multiple former paths, for example a
+    # joint review with a different source for each profile. Retain the path
+    # of each assertion as migration metadata when those paths coalesce.
+    for (subject, replacement), assertions in shared_assertions.items():
+        if len({predicate for predicate, _ in assertions}) < 2:
+            continue
+        for predicate, value in assertions:
+            statement = BNode()
+            rewritten.add((statement, RDF.type, RDF.Statement))
+            rewritten.add((statement, RDF.subject, subject))
+            rewritten.add((statement, RDF.predicate, replacement))
+            rewritten.add((statement, RDF.object, value))
+            rewritten.add((statement, DCTERMS.identifier, Literal(str(predicate))))
     return rewritten
 
 
 def migrate_vocabulary_removal_graph(graph, root=ROOT):
     """Migrate Turtle assertions from the 3432c4f inventory to the live vocabulary."""
     manifest = _manifest(Path(root) / REGISTRY)
-    return _migrate_removal_graph(graph, manifest["vocabulary_removal_review"])
+    intermediate = _migrate_removal_graph(graph, manifest["vocabulary_removal_review"])
+    return _migrate_removal_graph(intermediate, manifest["vocabulary_removal_round_two"])
+
+
+def migrate_vocabulary_round_two_graph(graph, root=ROOT):
+    """Migrate Turtle assertions from the 1b7bf1e inventory to the live vocabulary."""
+    manifest = _manifest(Path(root) / REGISTRY)
+    return _migrate_removal_graph(graph, manifest["vocabulary_removal_round_two"])
 
 
 def migrated_version(root, version):
@@ -213,13 +243,15 @@ if __name__ == "__main__":
     parser = ArgumentParser(description="Migrate a baseline EFFO Turtle data graph to the reviewed vocabulary.")
     parser.add_argument("input", type=Path, help="Turtle data using the chosen baseline vocabulary")
     parser.add_argument("output", type=Path, help="New Turtle file for the migrated data")
-    parser.add_argument("--from-baseline", choices=("5681352", "3432c4f"), default="5681352",
+    parser.add_argument("--from-baseline", choices=("5681352", "3432c4f", "1b7bf1e"), default="5681352",
                         help="EFFO commit against which the input was encoded")
     args = parser.parse_args()
     rdflib.NORMALIZE_LITERALS = False
     graph = Graph().parse(args.input, format="turtle")
     if args.from_baseline == "5681352":
         graph = migrate_annotated_inventory_graph(graph)
-    migrated = migrate_vocabulary_removal_graph(graph)
+    migrate = (migrate_vocabulary_round_two_graph if args.from_baseline == "1b7bf1e"
+               else migrate_vocabulary_removal_graph)
+    migrated = migrate(graph)
     with args.output.open("xb") as output:
         output.write(migrated.serialize(format="turtle", encoding="utf-8"))

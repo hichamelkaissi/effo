@@ -3,8 +3,11 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 e:FM7CurveContextPrompt a sh:NodeShape ; sh:targetClass e:FinancialYieldCurveObservationAccount ; sh:severity sh:Warning ; sh:property [ sh:path e:financialYieldCurveObservationAccountContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider supplying a date, currency and quotation context."@en ] .
 e:FM7CalibrationProvenancePrompt a sh:NodeShape ; sh:targetClass e:FinancialRateCalibrationAssessment ; sh:severity sh:Warning ; sh:property [ sh:path e:financialRateCalibrationAssessmentObservation ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider linking to source-attributed observations."@en ] .
-e:FM7RegulatoryScopePrompt a sh:NodeShape ; sh:targetClass e:FinancialRateBenchmarkReview ; sh:severity sh:Warning ; sh:property [ sh:path e:financialRateBenchmarkReviewContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying benchmark scope and effective context."@en ] .
+e:FM7RegulatoryScopePrompt a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM7RegulatoryScopePrompt> ; sh:severity sh:Warning ; sh:property [ sh:path e:financialRateBenchmarkReviewContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider identifying benchmark scope and effective context."@en ] .
 e:FM7TransferBridgePrompt a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM7TransferBridgePrompt> ; sh:severity sh:Warning ; sh:property [ sh:path e:financialRateGeneralisationAssessmentBridge ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording assumptions supporting transfer."@en ] .
 
 <urn:effo:shacl:focus:FM7TransferBridgePrompt> a sh:SPARQLTarget ;
   sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM7TransferBridgePrompt>)) }""" .
+
+<urn:effo:shacl:focus:FM7RegulatoryScopePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> <https://w3id.org/effo/FM7RegulatoryScopePrompt> . }""" .

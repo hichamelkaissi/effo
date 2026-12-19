@@ -7,7 +7,7 @@ from pyshacl import validate
 from rdflib import Graph, Literal, Namespace, OWL, RDF, URIRef, XSD
 from rdflib.namespace import DCTERMS, SH
 
-from scripts.ontology_consolidation_v1 import REGISTRY, ROOT, migrate_vocabulary_removal_graph
+from scripts.ontology_consolidation_v1 import REGISTRY, ROOT, canonical_iri, migrate_vocabulary_removal_graph
 
 
 E = Namespace('https://w3id.org/effo/')
@@ -35,7 +35,7 @@ def test_reviewed_retirements_leave_one_live_declaration_per_replacement():
         vocabulary += graph
 
     for row in decisions:
-        replacement = URIRef(row['replacement'])
+        replacement = canonical_iri(ROOT, row['replacement'])
         assert declarations[replacement, OWL[row['kind']]] == 1
         if 'named_reference' in row:
             reference = URIRef(row['named_reference'])
@@ -43,7 +43,8 @@ def test_reviewed_retirements_leave_one_live_declaration_per_replacement():
             assert (reference, RDF.type, replacement) in vocabulary
     assert len(review['deferred']) == 26
     for iri in review['deferred']:
-        assert sum(declarations[URIRef(iri), kind] for kind in (OWL.ObjectProperty, OWL.DatatypeProperty)) == 1
+        current = canonical_iri(ROOT, iri)
+        assert sum(declarations[current, kind] for kind in (OWL.ObjectProperty, OWL.DatatypeProperty)) == 1
 
 
 def test_legacy_graph_preserves_named_types_roles_and_literal_values():
@@ -74,7 +75,7 @@ def test_legacy_graph_preserves_named_types_roles_and_literal_values():
     }
     assert (CASE.edition, RDF.type, E.NationalAccountingFramework) in migrated
     assert (CASE.edition, DCTERMS.subject, E.SNA2025Edition) in migrated
-    assert (CASE.steadyState, E.solowCandidateStatus, status) in migrated
+    assert (CASE.steadyState, E.macroEquilibriumCandidateStatus, status) in migrated
     assert (CASE.steadyState, RDF.type, E.RamseyBalancedGrowthCandidate) in migrated
 
 
@@ -104,11 +105,17 @@ def test_shared_network_mechanism_field_retains_each_models_allowed_value():
     profiles = ROOT / 'constraints/domains/financial-networks'
     shapes = Graph().parse(profiles / 'financial-network-clearing.ttl')
     shapes.parse(profiles / 'financial-network-strategic-repayment.ttl')
+
+    clearing_review = URIRef('urn:effo:financial-network-clearing-phase4-fixture:review')
+    strategic_review = URIRef('urn:effo:strategic-repayment:phase5:review')
+    for predicate in (DCTERMS.requires, E.financialNetworkStrategicComputationReviewCandidate,
+                      E.financialNetworkStrategicComputationReviewStatus):
+        data.add((clearing_review, predicate, data.value(strategic_review, predicate, any=False)))
     assert validate(data, shacl_graph=shapes, advanced=True)[0]
 
     clearing = URIRef('urn:effo:financial-network-clearing-phase4-fixture:enFullModel')
     strategic = URIRef('urn:effo:strategic-repayment:phase5:model')
-    mechanism = E.financialNetworkENModelMechanism
+    mechanism = E.financialNetworkModelMechanism
     clearing_code = data.value(clearing, mechanism, any=False)
     strategic_code = data.value(strategic, mechanism, any=False)
     data.set((clearing, mechanism, strategic_code))

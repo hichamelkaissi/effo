@@ -23,7 +23,7 @@ MODULES = [
 ROOT = Path(__file__).resolve().parents[3]
 DIR = ROOT / "ontology/domains/behavioural-economics"
 FILES = [DIR / f"{name}.ttl" for name in MODULES]
-EXPECTED_CLASSES = [3, 8, 8, 10, 10, 11, 3, 0]
+EXPECTED_CLASSES = [3, 8, 8, 10, 10, 11, 2, 0]
 EXPECTED_PROPS = [6, 19, 23, 34, 32, 38, 19, 0]
 
 @pytest.fixture(scope="module")

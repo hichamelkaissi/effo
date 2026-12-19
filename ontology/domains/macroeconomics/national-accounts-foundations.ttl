@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/profiles/effo-cross-domain-integration> ;
  rdfs:label "EFFO Phase 4.1 macroeconomic foundations: national accounts"@en ;
  rdfs:comment "Statistical accounting ontology distinguishing SNA 2025 methodological recommendations from the UK's 2026 ESA 2010 compilation, statistical estimates from identities, and actual statistical units from macro model representations. No behavioural macroeconomic claim is asserted as universally true."@en .
@@ -178,10 +178,6 @@ e:statisticalRevisionClaim a owl:ObjectProperty ; rdfs:domain e:StatisticalRevis
 
 e:statisticalCompilationMethodFramework a owl:ObjectProperty ; rdfs:domain e:StatisticalCompilationMethod ; rdfs:range e:NationalAccountingFramework ; rdfs:label "statisticalCompilationMethodFramework"@en ; rdfs:comment "Framework defining the estimation/imputation method."@en .
 
-e:statisticalReferencePeriodLabel a owl:DatatypeProperty ; rdfs:domain e:StatisticalReferencePeriod ; rdfs:range xsd:string ; rdfs:label "statisticalReferencePeriodLabel"@en ; rdfs:comment "Period label with frequencies and boundaries stated in documentation."@en .
-
-e:statisticalReferenceInstantLabel a owl:DatatypeProperty ; rdfs:domain e:StatisticalReferenceInstant ; rdfs:range xsd:string ; rdfs:label "statisticalReferenceInstantLabel"@en ; rdfs:comment "Time instant label or timestamp representation."@en .
-
 e:institutionalAccountingSectorCode a owl:DatatypeProperty ; rdfs:domain e:InstitutionalAccountingSector ; rdfs:range xsd:string ; rdfs:label "institutionalAccountingSectorCode"@en ; rdfs:comment "Version-specific sector code; never a universal sector equivalence."@en .
 
 e:statisticalMeasureValue a owl:DatatypeProperty ; rdfs:domain e:StatisticalMeasure ; rdfs:range xsd:decimal ; rdfs:label "statisticalMeasureValue"@en ; rdfs:comment "Numeric observation for the statistical measure, not automatically a published estimate."@en .
@@ -207,3 +203,8 @@ e:UKBlueBook2026Edition a owl:NamedIndividual, e:NationalAccountingFramework ;
   rdfs:comment "A UK national-accounts compilation context reported in Blue Book 2026 using ESA 2010 conventions; not a 2025 SNA implementation."@en ;
   e:nationalAccountingFrameworkEdition "UK Blue Book 2026, ESA 2010"^^<http://www.w3.org/2001/XMLSchema#string> ;
   e:nationalAccountingFrameworkJurisdiction "United Kingdom"^^<http://www.w3.org/2001/XMLSchema#string> .
+
+e:statisticalReferenceLabel a owl:DatatypeProperty ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( e:StatisticalReferenceInstant e:StatisticalReferencePeriod ) ] ; rdfs:range xsd:string ;
+  rdfs:label "statistical reference label"@en ;
+  rdfs:comment "Recorded lexical label for a statistical reference instant or period. Point and interval roles remain on the corresponding typed reference resources."@en .

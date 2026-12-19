@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/macroeconomic-models> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-models/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-models/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> ;
  rdfs:label "EFFO Phase 4.2 macroeconomic models and evidence-aware model assessment"@en ;
  rdfs:comment "Classifies formal macroeconomic models and evaluates conditional claims with explicit evidence, provenance, alternatives and defeaters; does not automatically infer truth from citation counts, journal publication or a model family."@en .
@@ -150,12 +150,12 @@ e:macroEpistemicDecisionRationale a owl:DatatypeProperty ; rdfs:domain e:MacroEp
 
 e:macroAccountingBridgeQualification a owl:DatatypeProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range xsd:string ; rdfs:label "macroAccountingBridgeQualification"@en ; rdfs:comment "Measurement boundary, unit, calibration, transformation and edition differences."@en .
 
-e:solowCandidateStatus a owl:DatatypeProperty ;
+e:macroEquilibriumCandidateStatus a owl:DatatypeProperty ;
   rdfs:domain e:MacroEquilibriumCandidate ; rdfs:range xsd:string ;
   rdfs:label "macro equilibrium candidate status"@en ;
   rdfs:comment "Model-local candidate status as proposed, derived or unresolved. This field does not certify existence, uniqueness or empirical support."@en .
 
-e:solowClaimScope a owl:DatatypeProperty ;
+e:macroTheoreticalClaimScope a owl:DatatypeProperty ;
   rdfs:domain e:MacroTheoreticalClaim ; rdfs:range xsd:string ;
   rdfs:label "scope of the macroeconomic claim"@en ;
   rdfs:comment "Text describing the model conditions under which the theoretical claim is considered. Premise adoption and transfer require separate records."@en .
@@ -179,3 +179,8 @@ e:RealBusinessCycleModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily
 e:DSGEMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
   rdfs:label "dynamic stochastic general equilibrium models"@en ;
   rdfs:comment "Family of dynamic stochastic general equilibrium models, not synonymous with New Keynesian or RBC models."@en .
+
+e:modelParameterName a owl:DatatypeProperty ;
+  rdfs:domain e:InformationContent ; rdfs:range xsd:string ;
+  rdfs:label "model parameter name"@en ;
+  rdfs:comment "Lexical name of a parameter within its identified model. The model and parameter specification establish the scope of the name."@en .
