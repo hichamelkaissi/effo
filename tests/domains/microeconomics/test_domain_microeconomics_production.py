@@ -102,7 +102,7 @@ def test_all_registered_terms_are_documented():
  (F.supply,E.firmSupplyOptimisation),
  (F.duality,E.productionDualityClaim),
  (F.rule,E.productionRuleSource),
- (F.validApplication,E.productionApplicationRule),
+ (F.validApplication,E.ruleApplicationAssessmentRule),
  (F.validApplication,E.ruleApplicationAssessmentContext),
 ])
 def test_missing_required_fields_rejected(subject,predicate):

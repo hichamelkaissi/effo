@@ -1,69 +1,100 @@
-# Entirely authored synthetic examples. No external observations, events, or KG facts.
 @prefix e: <https://w3id.org/effo/> .
-@prefix x: <urn:effo:rr2:example:> .
 @prefix g: <urn:effo:rr2:graph:> .
+@prefix x: <urn:effo:rr2:example:> .
+
 g:finance {
- x:loanLink a e:ScopedNetworkLinkDescription ;
-   e:scopedNetworkLinkDescriptionFrom x:bank ; e:scopedNetworkLinkDescriptionTo x:fund ; e:scopedNetworkLinkDescriptionContext x:financeContext .
- x:loanInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:loanLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:potentialFundingRelation ;
-   e:scopedReferentInterpretationRecordContext x:financeContext ;
-   e:scopedReferentInterpretationRecordSource x:financeSourceV1 ;
-   e:scopedReferentInterpretationRecordProposition x:financeHypothesis ;
-   e:scopedReferentInterpretationRecordModel x:financeModel .
+    x:loanInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:financeSourceV1 ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:potentialFundingRelation ;
+        e:scopedReferentInterpretationRecordContext x:financeContext ;
+        e:scopedReferentInterpretationRecordModel x:financeModel ;
+        e:scopedReferentInterpretationRecordProposition x:financeHypothesis ;
+        e:scopedReferentInterpretationRecordRepresentation x:loanLink .
+
+    x:financeSourceV1 a e:SourceVersion .
+
+    x:loanLink a e:ScopedNetworkLinkDescription ;
+        e:scopedNetworkLinkDescriptionContext x:financeContext ;
+        e:scopedNetworkLinkDescriptionFrom x:bank ;
+        e:scopedNetworkLinkDescriptionTo x:fund .
 }
-g:healthcare {
- x:careLink a e:ScopedNetworkLinkDescription ;
-   e:scopedNetworkLinkDescriptionFrom x:hospital ; e:scopedNetworkLinkDescriptionTo x:medicalSupplier ; e:scopedNetworkLinkDescriptionContext x:careContext .
- x:careInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:careLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:possibleSupplyRelation ;
-   e:scopedReferentInterpretationRecordContext x:careContext ;
-   e:scopedReferentInterpretationRecordSource x:careSource ;
-   e:scopedReferentInterpretationRecordProposition x:careClaim .
-}
-g:biology {
- x:bioLink a e:ScopedNetworkLinkDescription ;
-   e:scopedNetworkLinkDescriptionFrom x:proteinA ; e:scopedNetworkLinkDescriptionTo x:proteinB ; e:scopedNetworkLinkDescriptionContext x:bioContext .
- x:bioInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:bioLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:hypotheticalInteraction ;
-   e:scopedReferentInterpretationRecordContext x:bioContext ;
-   e:scopedReferentInterpretationRecordSource x:bioSource ;
-   e:scopedReferentInterpretationRecordProposition x:bioClaim .
-}
+
 g:contested {
- x:disputedLink a e:ScopedNetworkLinkDescription ;
-   e:scopedNetworkLinkDescriptionFrom x:unitA ; e:scopedNetworkLinkDescriptionTo x:unitB ; e:scopedNetworkLinkDescriptionContext x:disputedContext .
- x:firstInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:disputedLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:alternativeRelationOne ;
-   e:scopedReferentInterpretationRecordContext x:disputedContext ;
-   e:scopedReferentInterpretationRecordSource x:disputedSource ;
-   e:scopedReferentInterpretationRecordProposition x:disputedClaim ;
-   e:scopedReferentInterpretationRecordCompetingInterpretation x:secondInterpretation .
- x:secondInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:disputedLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:alternativeRelationTwo ;
-   e:scopedReferentInterpretationRecordContext x:disputedContext ;
-   e:scopedReferentInterpretationRecordSource x:disputedSource ;
-   e:scopedReferentInterpretationRecordProposition x:disputedClaim .
+    x:firstInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:disputedSource ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:alternativeRelationOne ;
+        e:scopedReferentInterpretationRecordCompetingInterpretation x:secondInterpretation ;
+        e:scopedReferentInterpretationRecordContext x:disputedContext ;
+        e:scopedReferentInterpretationRecordProposition x:disputedClaim ;
+        e:scopedReferentInterpretationRecordRepresentation x:disputedLink .
+
+    x:secondInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:disputedSource ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:alternativeRelationTwo ;
+        e:scopedReferentInterpretationRecordContext x:disputedContext ;
+        e:scopedReferentInterpretationRecordProposition x:disputedClaim ;
+        e:scopedReferentInterpretationRecordRepresentation x:disputedLink .
+
+    x:disputedLink a e:ScopedNetworkLinkDescription ;
+        e:scopedNetworkLinkDescriptionContext x:disputedContext ;
+        e:scopedNetworkLinkDescriptionFrom x:unitA ;
+        e:scopedNetworkLinkDescriptionTo x:unitB .
+
+    x:disputedSource a e:SourceVersion .
 }
+
+g:biology {
+    x:bioInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:bioSource ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:hypotheticalInteraction ;
+        e:scopedReferentInterpretationRecordContext x:bioContext ;
+        e:scopedReferentInterpretationRecordProposition x:bioClaim ;
+        e:scopedReferentInterpretationRecordRepresentation x:bioLink .
+
+    x:bioLink a e:ScopedNetworkLinkDescription ;
+        e:scopedNetworkLinkDescriptionContext x:bioContext ;
+        e:scopedNetworkLinkDescriptionFrom x:proteinA ;
+        e:scopedNetworkLinkDescriptionTo x:proteinB .
+
+    x:bioSource a e:SourceVersion .
+}
+
+g:healthcare {
+    x:careInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:careSource ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:possibleSupplyRelation ;
+        e:scopedReferentInterpretationRecordContext x:careContext ;
+        e:scopedReferentInterpretationRecordProposition x:careClaim ;
+        e:scopedReferentInterpretationRecordRepresentation x:careLink .
+
+    x:careLink a e:ScopedNetworkLinkDescription ;
+        e:scopedNetworkLinkDescriptionContext x:careContext ;
+        e:scopedNetworkLinkDescriptionFrom x:hospital ;
+        e:scopedNetworkLinkDescriptionTo x:medicalSupplier .
+
+    x:careSource a e:SourceVersion .
+}
+
 g:context-review {
- x:mismatchedLink a e:ScopedNetworkLinkDescription ;
-   e:scopedNetworkLinkDescriptionFrom x:a ; e:scopedNetworkLinkDescriptionTo x:b ; e:scopedNetworkLinkDescriptionContext x:oldModelContext .
- x:mismatchedInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:mismatchedLink ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:mismatchedRef ;
-   e:scopedReferentInterpretationRecordContext x:newModelContext ;
-   e:scopedReferentInterpretationRecordSource x:changedSource ;
-   e:scopedReferentInterpretationRecordProposition x:claimedChange .
+    x:mismatchedInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource x:changedSource ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:mismatchedRef ;
+        e:scopedReferentInterpretationRecordContext x:newModelContext ;
+        e:scopedReferentInterpretationRecordProposition x:claimedChange ;
+        e:scopedReferentInterpretationRecordRepresentation x:mismatchedLink .
+
+    x:changedSource a e:SourceVersion .
+
+    x:mismatchedLink a e:ScopedNetworkLinkDescription ;
+        e:scopedNetworkLinkDescriptionContext x:oldModelContext ;
+        e:scopedNetworkLinkDescriptionFrom x:a ;
+        e:scopedNetworkLinkDescriptionTo x:b .
 }
+
 g:incomplete {
- x:missingSourceInterpretation a e:ScopedReferentInterpretationRecord ;
-   e:scopedReferentInterpretationRecordRepresentation x:orphanDescription ;
-   e:scopedReferentInterpretationRecordCandidateReferent x:orphanReferent ;
-   e:scopedReferentInterpretationRecordContext x:orphanContext ;
-   e:scopedReferentInterpretationRecordProposition x:orphanClaim .
+    x:missingSourceInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:scopedReferentInterpretationRecordCandidateReferent x:orphanReferent ;
+        e:scopedReferentInterpretationRecordContext x:orphanContext ;
+        e:scopedReferentInterpretationRecordProposition x:orphanClaim ;
+        e:scopedReferentInterpretationRecordRepresentation x:orphanDescription .
 }

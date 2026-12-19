@@ -30,7 +30,7 @@ def test_no_new_classes_and_all_new_properties_documented():
     assert not list(base.subjects(RDF.type,OWL.Class))
     assert not list(profile.subjects(RDF.type,OWL.Class))
     terms=set(base.subjects(RDF.type,OWL.ObjectProperty))
-    assert len(terms)==7
+    assert len(terms)==6
     for iri in terms:
         assert str(iri).startswith(str(E))
         assert base.value(iri,RDFS.label)
@@ -101,13 +101,14 @@ def test_identified_relation_does_not_imply_transfer_or_causation():
     assert (H.supplyRelationship,E.relationParticipantFrom,H.clinic) in result
     assert (H.supplyRelationship,RDF.type,E.PaymentActivity) not in result
     assert (H.supplyRelationship,RDF.type,E.FinancialNetworkStressTransmissionHypothesis) not in result
-    assert (H.careLink,RDF.type,E.CrossBorderNetworkLinkDescription) not in result
+    assert (H.careLink,RDF.type,E.ScopedNetworkLinkDescription) in result
+    assert (H.careLink,RDF.type,E.InternationalFinancialFlowDescription) not in result
 
 
 def test_remove_evidence_source_removes_attribution_only():
     b,p=schema()
     sources=Graph().parse(ROOT/DESCRIPTIONS,format='turtle')
-    sources.remove((H.paymentNarrative,E.externalRelationSource,H.sourceVersionA))
+    sources.remove((H.paymentNarrative,E.representationSource,H.sourceVersionA))
     result=closure(b+p,sources)
     assert (H.paymentNarrative,E.representationSource,H.sourceVersionA) not in result
     assert (H.paymentNarrative,E.representationAbout,H.institutionA) in result

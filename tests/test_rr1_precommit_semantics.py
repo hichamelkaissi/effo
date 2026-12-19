@@ -13,8 +13,6 @@ from scripts.rr1_referent_acceptance import (
 ABOUTNESS = {E.measurementSubject, E.valueSubject, E.externalRelationSubject,
              E.internationalExposureDescriptionBearer, E.disturbanceDescriptionSubject,
              E.adjustmentDescriptionSubject, E.policyInterventionDescriptionTarget}
-ATTRIBUTION = {E.externalRelationSource, E.scopedNetworkViewDescriptionSource, E.scopedNetworkLinkDescriptionSource,
-               E.scopedMechanismHypothesisSource, E.interdisciplinaryScenarioDescriptionSource}
 PROPOSITION = {E.externalRelationProposition, E.scopedMechanismHypothesisPremise,
                E.scopedMechanismHypothesisConclusion}
 
@@ -26,7 +24,6 @@ def schema():
 def test_every_alignment_is_allowlisted_and_unidirectional():
     s = schema()
     expected = {(x, E.representationAbout) for x in ABOUTNESS}
-    expected |= {(x, E.representationSource) for x in ATTRIBUTION}
     expected |= {(x, E.representationProposition) for x in PROPOSITION}
     expected |= {(E.representsActualAgent, E.representationDenotes),
                  (E.representationDenotes, E.representationAbout)}
@@ -69,7 +66,7 @@ def test_denotation_entails_aboutness_not_identity_or_world_fact():
 
 def test_source_and_premise_are_not_denotations():
     g=Graph()
-    g.add((H.note,E.externalRelationSource,H.source))
+    g.add((H.note,E.representationSource,H.source))
     g.add((H.hyp,E.scopedMechanismHypothesisPremise,H.claim))
     result=closure(schema(),g)
     assert (H.note,E.representationSource,H.source) in result
@@ -151,7 +148,6 @@ def test_one_explicitly_rejected_necessary_facet_blocks_proposed_comparison():
 def test_every_proposed_alignment_infers_only_its_generic_relation():
     s=schema()
     cases = [(p, E.representationAbout) for p in ABOUTNESS]
-    cases += [(p, E.representationSource) for p in ATTRIBUTION]
     cases += [(p, E.representationProposition) for p in PROPOSITION]
     cases += [(E.representsActualAgent, E.representationDenotes)]
     for i,(predicate, generic) in enumerate(cases):

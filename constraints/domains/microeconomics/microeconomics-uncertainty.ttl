@@ -98,9 +98,9 @@ e:UncertaintyTheoryRuleShape a sh:NodeShape ; sh:targetClass e:UncertaintyTheory
  sh:property [ sh:path e:uncertaintyRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
  sh:property [ sh:path e:uncertaintyRuleFormula ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalNotation ] .
 
-e:UncertaintyRuleApplicationShape a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ; sh:nodeKind sh:IRI ;
+e:UncertaintyRuleApplicationShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ; sh:nodeKind sh:IRI ;
  sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
- sh:property [ sh:path e:uncertaintyApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:UncertaintyTheoryRule ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:UncertaintyTheoryRule ] ;
  sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
  sh:property [ sh:path e:ruleApplicationCandidateConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
  sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
@@ -146,12 +146,12 @@ e:UncertaintyModelConsistency7 a sh:NodeShape ; sh:targetClass e:ExpectedUtility
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:uncertaintyExpectedUtilityModel ?m ; e:uncertaintyExpectedUtilityProbability ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
 
-e:UncertaintyModelConsistency8 a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyModelConsistency8 a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentContext ?dep . ?dep e:evaluationModel ?other . FILTER(?m != ?other) }""" ] .
 
-e:UncertaintyModelConsistency9 a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyModelConsistency9 a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Linked uncertainty records have different economic models." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?dep . ?dep e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }""" ] .
@@ -171,40 +171,40 @@ e:UncertaintyModelConsistency12 a sh:NodeShape ; sh:targetClass e:SubjectiveExpe
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:uncertaintySEUModel ?m ; e:uncertaintySEUBelief ?dep . ?dep e:uncertaintyProbabilityModel ?other . FILTER(?m != ?other) }""" ] .
 
-e:UncertaintyAssessmentRelevance a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyAssessmentRelevance a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Premise assessment not registered for the rule." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:uncertaintyApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?p } }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?p } }""" ] .
 
-e:UncertaintyConclusionConsistency a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyConclusionConsistency a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Application conclusion differs from rule conclusion." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:uncertaintyApplicationRule ?r ; e:ruleApplicationCandidateConclusion ?c . ?r e:uncertaintyRuleConclusion ?other . FILTER(?c != ?other) }""" ] .
+ SELECT $this WHERE { $this e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationCandidateConclusion ?c . ?r e:uncertaintyRuleConclusion ?other . FILTER(?c != ?other) }""" ] .
 
-e:UncertaintySatisfiedAllPremises a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintySatisfiedAllPremises a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Every registered premise must be adopted in this model." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:uncertaintyApplicationRule ?r . ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:ruleApplicationAssessmentRule ?r . ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } }""" ] .
 
-e:UncertaintySatisfiedNoContradiction a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintySatisfiedNoContradiction a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Adopted applicability cannot contain rejected or undecided registered assessments." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-satisfied"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(?d != "adopted"^^xsd:string) }""" ] .
 
-e:UncertaintyViolatedNeedsRejection a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyViolatedNeedsRejection a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Violations require explicitly rejected registered premises." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:uncertaintyApplicationRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "assumptions-violated"^^xsd:string ; e:ruleApplicationAssessmentRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "rejected"^^xsd:string } }""" ] .
 
-e:UncertaintyUnresolvedNoRejection a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyUnresolvedNoRejection a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved status cannot conceal a rejected premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
  SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition "rejected"^^xsd:string }""" ] .
 
-e:UncertaintyUnresolvedNeedsGap a sh:NodeShape ; sh:targetClass e:UncertaintyRuleApplication ;
+e:UncertaintyUnresolvedNeedsGap a sh:NodeShape ; sh:target <urn:effo:shacl:focus:UncertaintyModelConsistency8> ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Unresolved requires a missing or undecided premise." ;
  sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
- SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:uncertaintyApplicationRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
+ SELECT $this WHERE { $this e:premiseApplicabilityStatus "unresolved"^^xsd:string ; e:ruleApplicationAssessmentRule ?r . FILTER NOT EXISTS { ?r e:uncertaintyRuleRequires ?needed . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?needed ; e:assumptionDisposition "adopted"^^xsd:string } } }""" ] .
 
 e:UncertaintySubjectiveBeliefModel a sh:NodeShape ; sh:targetClass e:SubjectiveProbabilitySpecification ;
  sh:sparql [ a sh:SPARQLConstraint ; sh:message "Related uncertainty representations must share a model." ;
@@ -244,3 +244,6 @@ e:BeliefRepresentationSpecificationModelAgentAlignmentShape a sh:NodeShape ; sh:
   $this e:uncertaintyBeliefModel ?model ; e:uncertaintyBeliefModelAgent ?agent .
   FILTER NOT EXISTS { ?agent e:representedInSpecification ?model }
  }""" ] .
+
+<urn:effo:shacl:focus:UncertaintyModelConsistency8> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/UncertaintyModelConsistency8>)) }""" .

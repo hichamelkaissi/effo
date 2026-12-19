@@ -72,14 +72,14 @@ e:SignallingConditionalRulePhase38cShape a sh:NodeShape ; sh:targetClass e:Signa
  sh:property [ sh:path e:signallingConditionalRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
  sh:property [ sh:path e:signallingConditionalRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
-e:SignallingConditionalApplicationPhase38cShape a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ;
+e:SignallingConditionalApplicationPhase38cShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SignallingAlignment19> ;
  sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
- sh:property [ sh:path e:signallingConditionalApplicationRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignallingConditionalRule ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SignallingConditionalRule ] ;
  sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
  sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
 
 e:SignallingCandidateOutcomePhase38cStatus a sh:NodeShape ; sh:targetClass e:SignallingCandidateOutcome ; sh:property [ sh:path e:signallingCandidateOutcomeStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("proposed"^^xsd:string "checked-in-model"^^xsd:string "unresolved"^^xsd:string) ] .
-e:SignallingConditionalApplicationPhase38cStatus a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ; sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
+e:SignallingConditionalApplicationPhase38cStatus a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SignallingAlignment19> ; sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] .
 
 e:SignallingAlignment0 a sh:NodeShape ; sh:targetClass e:PrivateTypeSpecification ; sh:sparql [
  sh:message "Cross-model signalling attribution is not permitted." ;
@@ -157,37 +157,37 @@ e:SignallingAlignment18 a sh:NodeShape ; sh:targetClass e:SignallingCandidateOut
  sh:message "Cross-model signalling attribution is not permitted." ;
  sh:select """SELECT $this WHERE { $this e:signallingCandidateOutcomeModel ?m ; e:signallingCandidateOutcomeBelief ?v . FILTER NOT EXISTS { ?v e:gamePosteriorBeliefModel ?m } }""" ] .
 
-e:SignallingAlignment19 a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ; sh:sparql [
+e:SignallingAlignment19 a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SignallingAlignment19> ; sh:sparql [
  sh:message "Cross-model signalling attribution is not permitted." ;
  sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentContext ?v . FILTER NOT EXISTS { ?v e:evaluationModel ?m } }""" ] .
 
-e:SignallingRuleApplicationValidation a sh:NodeShape ; sh:targetClass e:SignallingConditionalApplication ;
- sh:sparql [ sh:message "Every assessment must refer to a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:signallingConditionalApplicationRule ?r ; e:ruleApplicationPremiseAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:signallingConditionalRulePremise ?p } }""" ] ;
- sh:sparql [ sh:message "Satisfied status requires all registered premises adopted." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:signallingConditionalApplicationRule ?r ; e:ruleApplicationAssessmentModel ?m . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:signallingConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] ;
- sh:sparql [ sh:message "Violated status requires an explicitly rejected registered premise." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:signallingConditionalApplicationRule ?r . FILTER(STR(?status) = "assumptions-violated") FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:signallingConditionalRulePremise ?p . FILTER(STR(?d) = "rejected") } }""" ] .
+e:SignallingRuleApplicationValidation a sh:NodeShape ; sh:target <urn:effo:shacl:focus:SignallingAlignment19> ;
+ sh:sparql [ sh:message "Every assessment must refer to a registered premise in the same model." ; sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationPremiseAssessment ?a . FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:signallingConditionalRulePremise ?p } }""" ] ;
+ sh:sparql [ sh:message "Satisfied status requires all registered premises adopted." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationAssessmentModel ?m . FILTER(STR(?status) = "assumptions-satisfied") { ?r e:signallingConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = "adopted") } } UNION { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != "adopted") } }""" ] ;
+ sh:sparql [ sh:message "Violated status requires an explicitly rejected registered premise." ; sh:select """SELECT $this WHERE { $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?r . FILTER(STR(?status) = "assumptions-violated") FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:signallingConditionalRulePremise ?p . FILTER(STR(?d) = "rejected") } }""" ] .
 
 # Phase 3.9: coherent premise-status classification, independent of theorem truth.
 e:Phase39SSConditionalStatus a sh:NodeShape ;
- sh:targetClass e:SignallingConditionalApplication ;
+ sh:target <urn:effo:shacl:focus:SignallingAlignment19> ;
  sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
-  sh:select """SELECT $this WHERE { $this e:signallingConditionalApplicationRule ?rule . FILTER NOT EXISTS { ?rule e:signallingConditionalRulePremise ?premise } }""" ] ;
+  sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentRule ?rule . FILTER NOT EXISTS { ?rule e:signallingConditionalRulePremise ?premise } }""" ] ;
  sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
   sh:select """SELECT $this WHERE {
-   $this e:signallingConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
+   $this e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
    ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
    ?rule e:signallingConditionalRulePremise ?p . FILTER(?d1 != ?d2)
   }""" ] ;
  sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:signallingConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'assumptions-violated')
    FILTER NOT EXISTS { ?rule e:signallingConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
      ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:signallingConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
    FILTER NOT EXISTS { ?rule e:signallingConditionalRulePremise ?p .
      FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a .
@@ -195,8 +195,11 @@ e:Phase39SSConditionalStatus a sh:NodeShape ;
   }""" ] ;
  sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
   sh:select """SELECT $this WHERE {
-   $this e:premiseApplicabilityStatus ?status ; e:signallingConditionalApplicationRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
    FILTER(STR(?status) = 'unresolved')
    ?rule e:signallingConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
    ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
   }""" ] .
+
+<urn:effo:shacl:focus:SignallingAlignment19> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/SignallingAlignment19>)) }""" .

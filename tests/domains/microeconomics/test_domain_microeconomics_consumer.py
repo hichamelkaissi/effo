@@ -120,7 +120,7 @@ def test_new_ontology_imports_epistemic_profile_without_changing_old_profile():
                 E.SlutskyDecompositionSpecification, E.ConsumerTheoryRule,
                 E.ConsumerRuleApplication, E.ConsumerParameterSpecification]:
         assert (cls, RDF.type, OWL.Class) in g
-    assert (E.ConsumerUtilityMaximisation, RDFS.subClassOf, E.OptimisationProblemDescription) in g
+    assert (E.ConsumerUtilityMaximisation, RDFS.subClassOf, E.OptimisationProblem) in g
     assert (E.MarshallianDemandSpecification, RDFS.subClassOf, E.DemandCorrespondenceDescription) in g
     assert (E.HicksianDemandSpecification, RDFS.subClassOf, E.DemandCorrespondenceDescription) in g
 
@@ -299,7 +299,7 @@ def test_consumer_term_registry_matches_declared_vocabulary():
     g = graph(ONTOLOGY)
     terms = set().union(*(set(g.subjects(RDF.type,k)) for k in
                         [OWL.Class,OWL.ObjectProperty,OWL.DatatypeProperty]))
-    assert registry['term_count'] == len(registry['terms']) == len(terms) == 34
+    assert registry['term_count'] == len(registry['terms']) == len(terms) == 33
     assert {URIRef(row['iri']) for row in registry['terms']} == terms
     for row in registry['terms']:
         term=URIRef(row['iri'])

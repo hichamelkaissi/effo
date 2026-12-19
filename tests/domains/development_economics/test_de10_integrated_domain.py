@@ -264,7 +264,7 @@ def test_knowledge_graph_provenance_and_conflicts_retrievable(merged):
     kg=Graph();kg+=merged
     triples=[
       (ex.record,E.developmentKnowledgeGraphIntegrationAccountClaim,ex.novel_development_claim),
-      (ex.record,E.developmentKnowledgeGraphIntegrationAccountSource,ex.source_version),
+      (ex.record,E.representationSource,ex.source_version),
       (ex.record,E.developmentKnowledgeGraphIntegrationAccountConflict,ex.alternative_explanation),
       (ex.record,E.developmentKnowledgeGraphIntegrationAccountAssessment,ex.assessment),
       (ex.record,E.developmentKnowledgeGraphIntegrationAccountContext,ex.scoped_context),
@@ -273,7 +273,7 @@ def test_knowledge_graph_provenance_and_conflicts_retrievable(merged):
     rows=list(kg.query("""PREFIX e: <https://w3id.org/effo/>
       SELECT ?claim ?source ?alternative WHERE {
        ?record e:developmentKnowledgeGraphIntegrationAccountClaim ?claim ;
-               e:developmentKnowledgeGraphIntegrationAccountSource ?source ;
+               e:representationSource ?source ;
                e:developmentKnowledgeGraphIntegrationAccountConflict ?alternative .
       }"""))
     assert (ex.novel_development_claim,ex.source_version,ex.alternative_explanation) in rows
@@ -286,7 +286,7 @@ def test_policy_transfer_and_climate_finance_not_automatic_delivery(merged):
     kg.add((ex.transfer,E.developmentPolicyTransferAssessmentFinding,ex.hypothetical_estimate))
     kg.add((ex.funding,E.developmentAssistanceAccountFinancing,ex.proposed_support))
     inferred=rdfs_types(kg)
-    assert (ex.transfer,RDF.type,E.DevelopmentPolicyTransferAssessment) in inferred
+    assert (ex.transfer,RDF.type,E.ContextTransferAssessment) in inferred
     assert (ex.funding,RDF.type,E.DevelopmentAssistanceAccount) in inferred
     assert not list(inferred.triples((ex.proposed_support,E.hasBeenDisbursed,None)))
     assert not list(inferred.triples((ex.transfer,E.establishedPolicyEffect,None)))

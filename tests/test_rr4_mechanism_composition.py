@@ -57,7 +57,7 @@ def test_two_small_information_classes_and_not_referents():
     for cls in (E.ScopedMechanismComposition, E.ConditionalCompositionStep):
         assert (cls, RDFS.subClassOf, E.InformationContent) in graph
         assert (cls, RDFS.subClassOf, E.Occurrence) not in graph
-    assert len(set(graph.subjects(RDF.type, OWL.ObjectProperty))) == 15
+    assert len(set(graph.subjects(RDF.type, OWL.ObjectProperty))) == 13
     assert len(set(graph.subjects(RDF.type, OWL.DatatypeProperty))) == 1
 
 
@@ -236,7 +236,7 @@ def test_step_context_mismatch_blocks_cross_context_transport():
 
 def test_step_source_revision_must_be_explicitly_revalidated():
     _, _, comps = inputs()
-    comps.set((R.stepBio, E.conditionalCompositionStepSource, R.undocumentedSourceV2))
+    comps.set((R.stepBio, E.representationSource, R.undocumentedSourceV2))
     result = evaluate_with(compositions=comps)
     assert 'step source differs from RR3 review attribution' in step('stepBio', result)['review_reasons']
 
@@ -376,7 +376,7 @@ def test_qualified_export_is_reified_scoped_kg_only():
     assert (R.stepBio, E.conditionalCompositionStepGeneralisationAssessment, R.financeBiologyReview) in combined
     assert (R.financeBiologyReview, E.scopedGeneralisationAssessmentReviewWarrant, R.warrantA) in combined
     assert (R.warrantA, E.guardianWarrantEvidence, R.evidenceA) in combined
-    assert (R.stepBio, E.conditionalCompositionStepSource, R.sourceVersionA) in combined
+    assert (R.stepBio, E.representationSource, R.sourceVersionA) in combined
     assert not any(p in (E.representationDenotes, E.applicationPremise, OWL.sameAs,
                          E.scopedNetworkLinkDescriptionFrom, E.scopedNetworkLinkDescriptionTo) for _,p,_ in combined)
     assert not any(o in (E.PaymentActivity, E.ScientificResult, E.RelationOccurrence)
@@ -638,7 +638,7 @@ def a41_inputs():
     g = Graph()
     g.add((A4.composition, RDF.type, E.ScopedMechanismComposition))
     g.add((A4.composition, E.scopedMechanismCompositionContext, A4.context))
-    g.add((A4.composition, E.scopedMechanismCompositionSource, A4.synthesis_source))
+    g.add((A4.composition, E.representationSource, A4.synthesis_source))
     g.add((A4.composition, E.scopedMechanismCompositionGoal, A4.joint_assessment_candidate))
     g.add((A4.synthesis_source, RDF.type, E.SourceVersion))
     outputs = []
@@ -668,7 +668,7 @@ def _a41_step(g, i, source, premises, conclusion, parents):
         (step, RDF.type, E.ConditionalCompositionStep),
         (step, E.conditionalCompositionStepWarrant, warrant),
         (step, E.conditionalCompositionStepContext, A4.context),
-        (step, E.conditionalCompositionStepSource, source),
+        (step, E.representationSource, source),
         (step, E.conditionalCompositionStepConclusion, conclusion),
         (warrant, RDF.type, E.GuardianInferenceWarrant),
         (warrant, E.guardianWarrantConclusion, conclusion),
@@ -719,7 +719,7 @@ def test_a41_cross_paper_composition(mutation, expected):
     assert report["scientific_truth"] == "not_assessed"
     assert (set(g), set(reviews)) == before
     kg = {t for graph in qualified_view(report).graphs() for t in graph}
-    assert (A4.step2, E.conditionalCompositionStepSource, A4.synthesis_source) in kg
+    assert (A4.step2, E.representationSource, A4.synthesis_source) in kg
     dependency = (A4.step2, E.conditionalCompositionStepDependsOn, A4.step0)
     assert (dependency in kg) == (dependency in g)
     assert not any(p in (E.applicationPremise, E.representationDenotes, OWL.sameAs) for _, p, _ in kg)

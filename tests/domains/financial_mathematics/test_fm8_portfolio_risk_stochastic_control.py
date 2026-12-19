@@ -31,7 +31,7 @@ def test_cumulative_registry_histories(graphs,r):
   assert not cls&cs and not pr&ps
   cls|=cs;pr|=ps
  assert cls==set().union(*(set(r['phase_history'][f'FM{i}']['new_classes']) for i in range(1,9))) and pr==set().union(*(set(r['phase_history'][f'FM{i}']['new_object_properties']) for i in range(1,9)))
- assert len(cls)==134 and len(pr)==623
+ assert len(cls)==127 and len(pr)==608
 def test_annotated_and_unrestricted_declarations(g):
  for typ in (OWL.Class,OWL.ObjectProperty):
   for s in g.subjects(RDF.type,typ):
@@ -47,7 +47,7 @@ def test_reuse_of_prior_and_foundational_terms(g):
  assert (E.financialStoppingDecisionAccountPayoff,RDFS.range,E.PayoffSpecification) in g
 def test_unfamiliar_distributionally_ambiguous_decision():
  x=Namespace('https://example.org/fm8/new/');v=Graph()
- v.add((x.model,RDF.type,E.FinancialOptimisationProblemAccount));v.add((x.robust,E.financialDecisionRobustnessAssessmentAmbiguity,x.unseen_ambiguity_set))
+ v.add((x.model,RDF.type,E.OptimisationProblem));v.add((x.robust,E.financialDecisionRobustnessAssessmentAmbiguity,x.unseen_ambiguity_set))
  v.add((x.model,E.financialOptimisationProblemAccountObjective,x.non_expected_utility));v.add((x.robust,E.financialDecisionRobustnessAssessmentScenario,x.distribution_shift))
  assert (x.model,RDF.type,E.RealisedOutcomeRecord) not in v
  assert (x.robust,RDF.type,E.RegulatoryCompliance) not in v
@@ -75,7 +75,7 @@ def test_stopping_rule_not_exercise_event():
 def test_cross_domain_transfer_not_model_identity():
  x=Namespace('https://example.org/fm8/analogy/');v=Graph()
  v.add((x.assessment,E.financialDecisionGeneralisationAssessmentSource,x.portfolio_policy));v.add((x.assessment,E.financialDecisionGeneralisationAssessmentTarget,x.hospital_capacity))
- v.add((x.assessment,E.financialDecisionGeneralisationAssessmentBridge,x.conditional_bridge))
+ v.add((x.assessment,E.transferBridgePremise,x.conditional_bridge))
  assert not list(v.triples((None,OWL.sameAs,None)))
 def test_regulation_assessment_not_compliance():
  x=Namespace('https://example.org/fm8/rule/');v=Graph()
@@ -86,8 +86,9 @@ def test_advisory_shapes():
  for n in nodes:
   assert (n,SH.severity,SH.Warning) in s
   for prop in s.objects(n,SH.property):assert (prop,SH.severity,SH.Warning) in s
- model = s.value(E.FM8ProblemDescriptionPrompt, SH.targetClass)
- assert model == E.FinancialOptimisationProblemAccount
+ target = s.value(E.FM8ProblemDescriptionPrompt, SH.target)
+ assert (target, RDF.type, SH.SPARQLTarget) in s
+ assert str(E.FM8ProblemAssumptionsPrompt) in str(s.value(target, SH.select))
  paths = {
   s.value(prop, SH.path): s.value(prop, SH['class'])
   for prop in s.objects(E.FM8ProblemDescriptionPrompt, SH.property)

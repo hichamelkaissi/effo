@@ -8,10 +8,12 @@ h:marketAccount a e:InternationalFinancialMarketParticipationDescription ; e:int
 h:exposure a e:InternationalExposureDescription ; e:internationalExposureDescriptionBearer h:bankA ; e:internationalExposureDescriptionCounterparty h:firmB ; e:internationalExposureDescriptionBasis h:fxBasis ; e:internationalExposureDescriptionHorizon h:future .
 h:mismatch a e:CurrencyMismatchAssessmentDescription ; e:internationalMechanismDescriptionAssessmentExposure h:exposure ; e:externalMechanismPremise h:premise ; e:externalMechanismConclusion h:claimedResult ; e:internationalMechanismDescriptionAssessmentContext h:ctx .
 h:mobility a e:CapitalMobilityAssessmentDescription ; e:externalMechanismPremise h:policyPremise .
-h:view a e:InternationalFinancialNetworkView ; e:scopedNetworkViewDescriptionContext h:ctx ; e:scopedNetworkViewDescriptionSource h:source ; e:scopedNetworkViewDescriptionLink h:l1,h:l2 .
-h:l1 a e:CrossBorderNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:bankA ; e:scopedNetworkLinkDescriptionTo h:firmB ; e:scopedNetworkLinkDescriptionContext h:ctx ; e:scopedNetworkLinkDescriptionSource h:source ; e:scopedNetworkLinkDescriptionExposure h:exposure .
-h:l2 a e:CrossBorderNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:firmB ; e:scopedNetworkLinkDescriptionTo h:fundC ; e:scopedNetworkLinkDescriptionContext h:ctx ; e:scopedNetworkLinkDescriptionSource h:source .
+h:view a e:ScopedNetworkViewDescription ; e:scopedNetworkViewDescriptionContext h:ctx ; e:representationSource h:source ; e:scopedNetworkViewDescriptionLink h:l1,h:l2 .
+h:l1 a e:ScopedNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:bankA ; e:scopedNetworkLinkDescriptionTo h:firmB ; e:scopedNetworkLinkDescriptionContext h:ctx ; e:representationSource h:source ; e:scopedNetworkLinkDescriptionExposure h:exposure .
+h:l2 a e:ScopedNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:firmB ; e:scopedNetworkLinkDescriptionTo h:fundC ; e:scopedNetworkLinkDescriptionContext h:ctx ; e:representationSource h:source .
 # Non-financial comparative application, NOT auto-classified as a financial market or trade.
 h:careView a e:ScopedNetworkViewDescription ; e:scopedNetworkViewDescriptionContext h:careCtx ; e:scopedNetworkViewDescriptionLink h:cl1,h:cl2 .
 h:cl1 a e:ScopedNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:hospital ; e:scopedNetworkLinkDescriptionTo h:pharmacy ; e:scopedNetworkLinkDescriptionContext h:careCtx .
 h:cl2 a e:ScopedNetworkLinkDescription ; e:scopedNetworkLinkDescriptionFrom h:pharmacy ; e:scopedNetworkLinkDescriptionTo h:supplier ; e:scopedNetworkLinkDescriptionContext h:careCtx .
+
+<urn:effo:ief5:fixture:source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .

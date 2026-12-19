@@ -7,20 +7,20 @@ e:PreferenceAxiomProfileShape a sh:NodeShape ; sh:targetClass e:PreferenceAxiomP
   sh:property [ sh:path e:axiomProfileAssessment ; sh:minCount 0 ; sh:class e:AssumptionAssessment ] .
 e:UtilityRepresentationClaimShape a sh:NodeShape ; sh:targetSubjectsOf e:utilityRepresentationClaim ; sh:class e:UtilityRepresentation ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path e:utilityRepresentationClaim ; sh:maxCount 1 ; sh:class e:Proposition ] .
-e:OptimisationProblemDescriptionShape a sh:NodeShape ; sh:targetClass e:OptimisationProblemDescription ; sh:nodeKind sh:IRI ;
+e:OptimisationProblemDescriptionShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:OptimisationProblemDescriptionShape> ; sh:targetClass e:ConsumerExpenditureMinimisation, e:ConsumerUtilityMaximisation, e:FirmCostMinimisation, e:FirmProfitMaximisation ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path e:optimisationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
   sh:property [ sh:path e:optimisationFeasibleSet ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalSet ] ;
   sh:property [ sh:path e:optimisationObjective ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalFunction ] ;
   sh:property [ sh:path e:optimisationCharacterisation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
 e:OptimalityConditionDescriptionShape a sh:NodeShape ; sh:targetClass e:OptimalityConditionDescription ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path e:optimalityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
-  sh:property [ sh:path e:optimalityProblem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:OptimisationProblemDescription ] ;
+  sh:property [ sh:path e:optimalityProblem ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:class e:OptimisationProblem ; sh:property [ sh:path <http://purl.org/dc/terms/requires> ; sh:hasValue <https://w3id.org/effo/OptimisationProblemDescriptionShape> ] ] [ sh:class e:ConsumerExpenditureMinimisation ] [ sh:class e:ConsumerUtilityMaximisation ] [ sh:class e:FirmCostMinimisation ] [ sh:class e:FirmProfitMaximisation ] ) ] ;
   sh:property [ sh:path e:optimalityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
   sh:property [ sh:path e:optimalityConditionStrength ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 e:DemandDualityDescriptionShape a sh:NodeShape ; sh:targetClass e:DemandDualityDescription ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path e:dualityModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
-  sh:property [ sh:path e:dualityPrimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:OptimisationProblemDescription ] ;
-  sh:property [ sh:path e:dualityDual ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:OptimisationProblemDescription ] ;
+  sh:property [ sh:path e:dualityPrimal ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:class e:OptimisationProblem ; sh:property [ sh:path <http://purl.org/dc/terms/requires> ; sh:hasValue <https://w3id.org/effo/OptimisationProblemDescriptionShape> ] ] [ sh:class e:ConsumerExpenditureMinimisation ] [ sh:class e:ConsumerUtilityMaximisation ] [ sh:class e:FirmCostMinimisation ] [ sh:class e:FirmProfitMaximisation ] ) ] ;
+  sh:property [ sh:path e:dualityDual ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:class e:OptimisationProblem ; sh:property [ sh:path <http://purl.org/dc/terms/requires> ; sh:hasValue <https://w3id.org/effo/OptimisationProblemDescriptionShape> ] ] [ sh:class e:ConsumerExpenditureMinimisation ] [ sh:class e:ConsumerUtilityMaximisation ] [ sh:class e:FirmCostMinimisation ] [ sh:class e:FirmProfitMaximisation ] ) ] ;
   sh:property [ sh:path e:dualityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
 e:ConditionalTheoremApplicationShape a sh:NodeShape ; sh:targetClass e:ConditionalTheoremApplication ; sh:nodeKind sh:IRI ;
   sh:property [ sh:path e:theoremApplicationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
@@ -66,3 +66,6 @@ e:MicroTheoryUnsupportedPremise a sh:NodeShape ; sh:targetClass e:ConditionalThe
  ?a e:theoryApplicabilityStatus "supported" .
  FILTER NOT EXISTS { ?p e:assumptionDisposition "adopted" }
  }""" ] .
+
+<urn:effo:shacl:focus:OptimisationProblemDescriptionShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/OptimisationProblemDescriptionShape>)) }""" .

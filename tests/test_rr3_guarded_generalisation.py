@@ -43,7 +43,7 @@ def test_single_optional_rr3_extension_and_exact_import():
     assert not schema_check(ROOT)
     assert set(g.subjects(RDF.type,OWL.Class))=={E.ScopedGeneralisationAssessment}
     assert (E.ScopedGeneralisationAssessment,RDFS.subClassOf,E.InformationContent) in g
-    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==13
+    assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==12
     assert set(g.subjects(RDF.type,OWL.DatatypeProperty))=={E.scopedGeneralisationAssessmentDiagnosticStatus}
     assert len(set(g.subjects(RDF.type,OWL.NamedIndividual)))==0
 

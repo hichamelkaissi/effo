@@ -60,7 +60,7 @@ def schema_check(root=ROOT):
     if set(g.subjects(RDF.type, OWL.Class)) != {
         E.ScopedMechanismComposition, E.ConditionalCompositionStep}:
         errors.append('unexpected RR4 classes')
-    if len(set(g.subjects(RDF.type, OWL.ObjectProperty))) != 15:
+    if len(set(g.subjects(RDF.type, OWL.ObjectProperty))) != 13:
         errors.append('unexpected RR4 object-property count')
     if set(g.subjects(RDF.type, OWL.DatatypeProperty)) != {E.scopedMechanismCompositionDiagnosticStatus}:
         errors.append('unexpected RR4 datatype-property count')
@@ -115,7 +115,7 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
     for identity in ids:
         reasons = []
         ctx = _unique_uri(compositions, identity, E.scopedMechanismCompositionContext)
-        src = _unique_uri(compositions, identity, E.scopedMechanismCompositionSource)
+        src = _unique_uri(compositions, identity, E.representationSource)
         goal = _unique_uri(compositions, identity, E.scopedMechanismCompositionGoal)
         seeds = _uris(compositions, identity, E.scopedMechanismCompositionSeedPremise)
         alternatives = _uris(compositions, identity, E.scopedMechanismCompositionAlternativeExplanation)
@@ -144,7 +144,7 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
                     (direct_warrant_values and direct_warrant is None)):
                 errors.append('select exactly one unique RR3 assessment or direct Guardian warrant')
             step_ctx = _unique_uri(compositions, step, E.conditionalCompositionStepContext)
-            step_src = _unique_uri(compositions, step, E.conditionalCompositionStepSource)
+            step_src = _unique_uri(compositions, step, E.representationSource)
             step_conclusion = _unique_uri(compositions, step, E.conditionalCompositionStepConclusion)
             premises = _uris(compositions, step, E.conditionalCompositionStepPremise)
             parents = _uris(compositions, step, E.conditionalCompositionStepDependsOn)
@@ -172,7 +172,7 @@ def compose(rr3_report: dict, reviews: Graph, compositions: Graph,
                     errors.append('RR3 evaluation context differs')
                 if qualified['fields'].get('candidate_conclusion') != str(step_conclusion):
                     errors.append('step conclusion differs from RR3 proposal')
-                rr3_source = _unique_uri(reviews, review_iri, E.scopedGeneralisationAssessmentReviewSource)
+                rr3_source = _unique_uri(reviews, review_iri, E.representationSource)
                 if rr3_source != step_src:
                     errors.append('step source differs from RR3 review attribution')
                 rr3_premises = _uris(reviews, review_iri, E.scopedGeneralisationAssessmentProposedPremise)
@@ -336,7 +336,7 @@ def qualified_view(report: dict) -> Dataset:
         s = URIRef(row['composition'])
         graph.add((s, RDF.type, E.ScopedMechanismComposition))
         for k, predicate in [('context', E.scopedMechanismCompositionContext),
-                             ('source', E.scopedMechanismCompositionSource),
+                             ('source', E.representationSource),
                              ('goal', E.scopedMechanismCompositionGoal),
                              ('model', E.scopedMechanismCompositionModel)]:
             if row[k]:
@@ -353,7 +353,7 @@ def qualified_view(report: dict) -> Dataset:
                 graph.add((p, RDF.type, E.ConditionalCompositionStep))
             for field, pred in [('rr3_review', E.conditionalCompositionStepGeneralisationAssessment),
                                 ('context', E.conditionalCompositionStepContext),
-                                ('source', E.conditionalCompositionStepSource),
+                                ('source', E.representationSource),
                                 ('conclusion', E.conditionalCompositionStepConclusion),
                                 ('model', E.conditionalCompositionStepModel)]:
                 if parent[field]:

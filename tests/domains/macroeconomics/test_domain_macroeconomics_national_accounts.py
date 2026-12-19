@@ -84,8 +84,8 @@ def test_profile():assert check()==(31, len(list(Graph().parse(ONTO,format='turt
 def test_synthetic_positive():assert conforms(fixture())
 def test_distinct_standard_versions():
     g=fixture()
-    assert (T.sna2025,RDF.type,E.SNA2025Framework) in g
-    assert (T.uk2026,RDF.type,E.UKBlueBook2026Framework) in g
+    assert (T.sna2025,RDF.type,E.NationalAccountingFramework) in g
+    assert (T.uk2026,RDF.type,E.NationalAccountingFramework) in g
     assert T.sna2025!=T.uk2026
 
 def test_bad_measure_status_rejected():

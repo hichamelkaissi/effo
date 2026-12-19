@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 <https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-presentation-disclosure/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/accounting-recognition-presentation> ;
  rdfs:label "Accounting presentation and disclosures"@en ;
  rdfs:comment "Source- and framework-qualified accounting presentation, without globally fixed reporting layouts or claims of economic truth."@en .
@@ -17,9 +17,6 @@ e:AccountingPresentationAssessment a owl:Class ; rdfs:subClassOf e:InformationCo
 e:accountingDisclosureRecordStatement a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:AccountingFinancialStatement ;
  rdfs:label "accountingDisclosureRecordStatement"@en ; rdfs:comment "Financial statement to which this disclosed information belongs."@en .
 
-e:accountingDisclosureRecordSource a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:SourceVersion ;
- rdfs:label "accountingDisclosureRecordSource"@en ; rdfs:comment "Versioned provenance of the disclosed information, not a truth warrant."@en .
-
 e:accountingDisclosureRecordLine a owl:ObjectProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range e:AccountingStatementLine ;
  rdfs:label "accountingDisclosureRecordLine"@en ; rdfs:comment "Optional reported line to which this disclosure is attributed."@en .
 
@@ -29,9 +26,6 @@ e:accountingPresentationAssessmentStatement a owl:ObjectProperty ; rdfs:domain e
 e:accountingPresentationAssessmentFramework a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:AccountingFramework ;
  rdfs:label "accountingPresentationAssessmentFramework"@en ; rdfs:comment "Applicable accounting/reporting framework for this assessment."@en .
 
-e:accountingPresentationAssessmentSource a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:SourceVersion ;
- rdfs:label "accountingPresentationAssessmentSource"@en ; rdfs:comment "Versioned record documenting the presentation assessment."@en .
-
 e:accountingPresentationAssessmentPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range e:TemporalContext ;
  rdfs:label "accountingPresentationAssessmentPeriod"@en ; rdfs:comment "Time context in which this assessment applies."@en .
 
@@ -40,9 +34,6 @@ e:accountingDisclosureRecordTopic a owl:DatatypeProperty ; rdfs:domain e:Account
 
 e:accountingDisclosureRecordText a owl:DatatypeProperty ; rdfs:domain e:AccountingDisclosureRecord ; rdfs:range xsd:string ;
  rdfs:label "accountingDisclosureRecordText"@en ; rdfs:comment "Optional descriptive disclosure text. Does not imply independent corroboration."@en .
-
-e:accountingPresentationAssessmentRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range xsd:string ;
- rdfs:label "accountingPresentationAssessmentRationale"@en ; rdfs:comment "Explanation for the chosen presentation and interpretation."@en .
 
 e:accountingPresentationAssessmentConvention a owl:DatatypeProperty ; rdfs:domain e:AccountingPresentationAssessment ; rdfs:range xsd:string ;
  rdfs:label "accountingPresentationAssessmentConvention"@en ; rdfs:comment "Named or versioned reporting convention when the framework alone is insufficient; not a hardcoded IFRS version."@en .

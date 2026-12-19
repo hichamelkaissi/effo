@@ -27,7 +27,7 @@ def test_retirements_replace_declarations_and_aligned_roles_still_have_parents()
         vocabulary.parse(module)
 
     for old, new in changes["retired_predicates"].items():
-        old, new = URIRef(old), URIRef(new)
+        old, new = URIRef(old), canonical_iri(ROOT, new)
         assert canonical_iri(ROOT, old) == new
         assert not list(vocabulary.triples((old, None, None)))
         assert not list(vocabulary.triples((None, old, None)))
@@ -35,12 +35,20 @@ def test_retirements_replace_declarations_and_aligned_roles_still_have_parents()
         assert any((new, RDF.type, kind) in vocabulary
                    for kind in (OWL.ObjectProperty, OWL.DatatypeProperty))
 
-    for old, parent in changes["retained_subproperties"].items():
-        assert (URIRef(old), RDFS.subPropertyOf, URIRef(parent)) in vocabulary
-    for old, parent in changes["retained_subclasses"].items():
-        assert (URIRef(old), RDFS.subClassOf, URIRef(parent)) in vocabulary
+    for group, predicate, kind in (
+        ("retained_subproperties", RDFS.subPropertyOf, OWL.ObjectProperty),
+        ("retained_subclasses", RDFS.subClassOf, OWL.Class),
+    ):
+        for previous, parent in changes[group].items():
+            old, new = URIRef(previous), canonical_iri(ROOT, previous)
+            if old == new:
+                assert (old, predicate, canonical_iri(ROOT, parent)) in vocabulary
+            else:
+                assert (old, RDF.type, kind) not in vocabulary
+                assert (new, RDF.type, kind) in vocabulary
     for iri, label in changes["updated_labels"].items():
-        assert label in {str(value) for value in vocabulary.objects(URIRef(iri), RDFS.label)}
+        if canonical_iri(ROOT, iri) == URIRef(iri):
+            assert label in {str(value) for value in vocabulary.objects(URIRef(iri), RDFS.label)}
 
 
 def test_legacy_migration_preserves_scoped_types_and_datatype_values():

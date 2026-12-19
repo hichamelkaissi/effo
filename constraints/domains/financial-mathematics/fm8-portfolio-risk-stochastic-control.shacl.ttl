@@ -1,9 +1,9 @@
 # Advisory quality prompts, not closed-world admissibility or compliance judgments.
 @prefix e: <https://w3id.org/effo/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-e:FM8ProblemAssumptionsPrompt a sh:NodeShape ; sh:targetClass e:FinancialOptimisationProblemAccount ; sh:severity sh:Warning ; sh:property [ sh:path e:financialOptimisationProblemAccountAssumption ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider documenting the optimisation premises."@en ] .
+e:FM8ProblemAssumptionsPrompt a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM8ProblemAssumptionsPrompt> ; sh:severity sh:Warning ; sh:property [ sh:path e:financialOptimisationProblemAccountAssumption ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider documenting the optimisation premises."@en ] .
 e:FM8ProblemDescriptionPrompt a sh:NodeShape ;
-  sh:targetClass e:FinancialOptimisationProblemAccount ;
+  sh:target <urn:effo:shacl:focus:FM8ProblemAssumptionsPrompt> ;
   sh:severity sh:Warning ;
   sh:property [ sh:path e:optimisationModel ; sh:class e:ModelSpecification ; sh:severity sh:Warning ] ;
   sh:property [ sh:path e:financialOptimisationProblemAccountObjective ; sh:class e:FinancialDecisionObjectiveAccount ; sh:severity sh:Warning ] ;
@@ -12,4 +12,9 @@ e:FM8ProblemDescriptionPrompt a sh:NodeShape ;
 e:FM8OptimalityQualificationPrompt a sh:NodeShape ; sh:targetClass e:FinancialCandidateOptimalityAssessment ; sh:severity sh:Warning ; sh:property [ sh:path e:financialCandidateOptimalityAssessmentCondition ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider recording assumptions for a proposed optimum."@en ] .
 e:FM8RiskEvidencePrompt a sh:NodeShape ; sh:targetClass e:FinancialRiskEvidenceAssessment ; sh:severity sh:Warning ; sh:property [ sh:path e:financialRiskEvidenceAssessmentSource ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider a versioned source for the assessment."@en ] .
 e:FM8RegulatoryContextPrompt a sh:NodeShape ; sh:targetClass e:FinancialDecisionRegulatoryReview ; sh:severity sh:Warning ; sh:property [ sh:path e:financialMathematicalRegulatoryAssessmentContext ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider specifying relevant jurisdiction and effective context."@en ] .
-e:FM8GeneralisationBridgePrompt a sh:NodeShape ; sh:targetClass e:FinancialDecisionGeneralisationAssessment ; sh:severity sh:Warning ; sh:property [ sh:path e:financialDecisionGeneralisationAssessmentBridge ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider documenting assumptions underlying this transfer."@en ] .
+e:FM8GeneralisationBridgePrompt a sh:NodeShape ; sh:target <urn:effo:shacl:focus:FM8GeneralisationBridgePrompt> ; sh:severity sh:Warning ; sh:property [ sh:path e:transferBridgePremise ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Consider documenting assumptions underlying this transfer."@en ] .
+
+<urn:effo:shacl:focus:FM8GeneralisationBridgePrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM8GeneralisationBridgePrompt>)) }""" .
+<urn:effo:shacl:focus:FM8ProblemAssumptionsPrompt> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/FM8ProblemAssumptionsPrompt>)) }""" .

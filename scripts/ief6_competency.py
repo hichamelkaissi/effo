@@ -102,7 +102,7 @@ def assess(root=ROOT):
        'no_policy_execution':(H.facility,RDF.type,E.PaymentActivity),
        'no_policy_success':(H.policyEffect,RDF.type,E.ScientificResult),
        'care_not_financial_crisis':(H.care,RDF.type,E.InternationalCrisisAssessment),
-       'care_not_financial_network':(H.careView,RDF.type,E.InternationalFinancialNetworkView),
+       'care_not_financial_network':(H.careView,RDF.type,E.FinancialNetworkSnapshot),
        'no_auto_adopted_premise':(H.crisis,E.applicationPremise,H.fundingConstraintPremise),
        'no_contagion_event':(H.fin1,RDF.type,E.ContagionTransmissionHypothesis),
     }

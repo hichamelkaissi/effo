@@ -73,8 +73,8 @@ def test_domain_signature_is_additive_with_no_punning_or_collision(domain_graphs
             for term in g.subjects(RDF.type,kind):
                 declarations[term].append((iri,kind))
     assert all(len(owners)==1 for owners in declarations.values()), {str(k):v for k,v in declarations.items() if len(v)!=1}
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==72
-    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==422
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.Class])==71
+    assert len([x for x,v in declarations.items() if v[0][1]==OWL.ObjectProperty])==412
     assert not any(v[0][1]==OWL.DatatypeProperty for v in declarations.values())
 
 
@@ -112,10 +112,14 @@ def test_local_references_to_domain_classes_are_declared(graph,domain_graphs):
     ('InstitutionalTransitionAssessment','InstitutionalConfigurationAccount','institutionalTransitionAssessmentBefore'),
     ('InstitutionalPowerMechanismComparison','InstitutionalPowerConfigurationAccount','institutionalPowerMechanismComparisonPower'),
     ('HistoricalCausalIdentificationAssessment','HistoricalSelectionBiasAssessment','historicalCausalIdentificationAssessmentThreat'),
-    ('InstitutionalCrossContextTransferAssessment','InstitutionalNovelMechanismAccount','institutionalCrossContextTransferAssessmentMechanism'),
+    ('ContextTransferAssessment','InstitutionalNovelMechanismAccount','institutionalCrossContextTransferAssessmentMechanism'),
 ))
 def test_declared_cross_phase_property_contract(graph,domain,range_,predicate):
-    assert (E[domain],RDF.type,OWL.Class) in graph
+    if E[domain] == E.ContextTransferAssessment:
+        evaluation=Graph().parse(ROOT/'ontology/extensions/epistemology/epistemic-evaluation.ttl')
+        assert (E[domain],RDF.type,OWL.Class) in evaluation
+    else:
+        assert (E[domain],RDF.type,OWL.Class) in graph
     assert (E[predicate],RDF.type,OWL.ObjectProperty) in graph
     assert (E[predicate],RDFS.domain,E[domain]) in graph
     assert (E[predicate],RDFS.range,E[range_]) in graph
@@ -166,7 +170,7 @@ def test_unseen_scenarios_allow_rival_claims_without_auto_truth(graph,scenario):
     result=_rdfs_infer_types(graph,triples)
     assert (ex.account,RDF.type,E.InstitutionalConfigurationAccount) in result
     assert (ex.review,RDF.type,E.HistoricalCausalIdentificationAssessment) in result
-    assert (ex.transfer,RDF.type,E.InstitutionalCrossContextTransferAssessment) in result
+    assert (ex.transfer,RDF.type,E.ContextTransferAssessment) in result
     assert (ex.align,RDF.type,E.InstitutionalKnowledgeGraphAlignmentAssessment) in result
     assert (ex.newTheory,RDF.type,E.Proposition) in result
     assert (ex.selectionThreat,RDF.type,E.HistoricalSelectionBiasAssessment) in result

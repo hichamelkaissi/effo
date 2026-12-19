@@ -83,7 +83,8 @@ def test_proposed_policy_is_not_verified_success(graphs):
 def test_no_cross_domain_financial_classification(graphs):
     schema,g=graphs;c=schema_closure(schema,g)
     assert (H.care,RDF.type,E.InternationalCrisisAssessment) not in c
-    assert (H.careView,RDF.type,E.InternationalFinancialNetworkView) not in c
+    assert (H.careView,RDF.type,E.ScopedNetworkViewDescription) in c
+    assert (H.careView,RDF.type,E.FinancialNetworkSnapshot) not in c
 
 def test_shacl_warnings_soft_and_bounded(graphs):
     schema,_=graphs

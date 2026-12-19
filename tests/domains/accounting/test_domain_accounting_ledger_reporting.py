@@ -41,7 +41,7 @@ def test_open_ended_account_names_and_framework_scoping():
     assert (A.entry,E.accountingJournalEntryFramework,A.framework) in g
     assert (A.entry,E.accountingJournalEntryUnderlyingOccurrence,None) not in g
     assert (A.statement,E.accountingFinancialStatementPeriod,A.period) in g
-    assert (A.statement,E.accountingFinancialStatementSource,A.source) in g
+    assert (A.statement,E.representationSource,A.source) in g
     # The ledger records information; it does not assert a particular firm's transactions occurred.
     assert (A.entry,RDF.type,E.Occurrence) not in g
 
@@ -57,7 +57,7 @@ def test_real_shacl_positive():
     ('entry','accountingJournalEntryFramework'),('entry','accountingJournalEntrySource'),('entry','accountingJournalEntryPosting'),
     ('postingA','accountingPostingAccount'),('postingA','accountingPostingAmount'),
     ('statement','accountingFinancialStatementFramework'),('statement','accountingFinancialStatementPeriod'),
-    ('statement','accountingFinancialStatementSource'),('statement','accountingFinancialStatementLine'),
+    ('statement','representationSource'),('statement','accountingFinancialStatementLine'),
     ('line','accountingStatementLineCaption')])
 def test_required_record_fields(node,pred):
     g=graph();g.remove((A[node],E[pred],None));ok,report=validate(g)

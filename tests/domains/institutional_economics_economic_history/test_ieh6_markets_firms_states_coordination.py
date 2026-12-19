@@ -36,7 +36,6 @@ PROPERTIES={'institutionalBoundaryInteractionAssessmentAuthority': ('Institution
  'institutionalCoordinationMechanismComparisonSource': ('InstitutionalCoordinationMechanismComparison', 'SourceVersion'),
  'institutionalCoordinationComplementarityAssessmentClaim': ('InstitutionalCoordinationComplementarityAssessment', 'Proposition'),
  'institutionalCoordinationComplementarityAssessmentContext': ('InstitutionalCoordinationComplementarityAssessment', 'Context'),
- 'institutionalCoordinationComplementarityAssessmentEvidence': ('InstitutionalCoordinationComplementarityAssessment', 'EvidenceItem'),
  'institutionalCoordinationComplementarityAssessmentFirst': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
  'institutionalCoordinationComplementarityAssessmentMechanism': ('InstitutionalCoordinationComplementarityAssessment', 'EconomicMechanismRecord'),
  'institutionalCoordinationComplementarityAssessmentSecond': ('InstitutionalCoordinationComplementarityAssessment', 'InformationContent'),
@@ -66,7 +65,6 @@ PROPERTIES={'institutionalBoundaryInteractionAssessmentAuthority': ('Institution
  'institutionalPublicAuthorityAccountSource': ('InstitutionalPublicAuthorityAccount', 'SourceVersion'),
  'institutionalCoordinationSubstitutionAssessmentClaim': ('InstitutionalCoordinationSubstitutionAssessment', 'Proposition'),
  'institutionalCoordinationSubstitutionAssessmentContext': ('InstitutionalCoordinationSubstitutionAssessment', 'Context'),
- 'institutionalCoordinationSubstitutionAssessmentEvidence': ('InstitutionalCoordinationSubstitutionAssessment', 'EvidenceItem'),
  'institutionalCoordinationSubstitutionAssessmentFirst': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent'),
  'institutionalCoordinationSubstitutionAssessmentMechanism': ('InstitutionalCoordinationSubstitutionAssessment', 'EconomicMechanismRecord'),
  'institutionalCoordinationSubstitutionAssessmentSecond': ('InstitutionalCoordinationSubstitutionAssessment', 'InformationContent')}

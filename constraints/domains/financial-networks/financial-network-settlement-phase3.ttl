@@ -55,11 +55,11 @@ v:SettlementEventRecordShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkS
  sh:property [ sh:path e:financialNetworkSettlementEventRecordPayment ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
  sh:property [ sh:path e:financialNetworkSettlementEventRecordAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
  sh:property [ sh:path e:financialNetworkSettlementEventRecordAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
- sh:property [ sh:path e:financialNetworkSettlementEventRecordUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
- sh:property [ sh:path e:financialNetworkSettlementEventRecordStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("model-assumed" "source-reported" "disputed") ] ;
+ sh:property [ sh:path e:financialNetworkPaymentInstructionUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkLiquidityStateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("model-assumed" "source-reported" "disputed") ] ;
  sh:sparql [ sh:message "Settlement-event report must refer to the liability's window and unit." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
-SELECT $this WHERE { $this e:financialNetworkSettlementEventRecordEntry ?entry ; e:financialNetworkSettlementEventRecordWindow ?window ; e:financialNetworkSettlementEventRecordUnit ?unit .
+SELECT $this WHERE { $this e:financialNetworkSettlementEventRecordEntry ?entry ; e:financialNetworkSettlementEventRecordWindow ?window ; e:financialNetworkPaymentInstructionUnit ?unit .
  FILTER NOT EXISTS { ?entry e:financialNetworkLiabilityEntryWindow ?window ; e:financialNetworkLiabilityEntryCurrency ?unit } }""" ] ;
  sh:sparql [ sh:message "Reported event timestamp must fall within the stated settlement window." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
@@ -68,7 +68,7 @@ SELECT $this WHERE { $this e:financialNetworkSettlementEventRecordWindow ?window
  sh:sparql [ sh:message "An event attributed to an instruction must match that instruction and cannot exceed its amount." ;
  sh:select """PREFIX e: <https://w3id.org/effo/>
 SELECT $this WHERE { $this e:financialNetworkSettlementEventRecordInstruction ?instruction ; e:financialNetworkSettlementEventRecordEntry ?entry ;
- e:financialNetworkSettlementEventRecordWindow ?window ; e:financialNetworkSettlementEventRecordUnit ?unit ; e:financialNetworkSettlementEventRecordAmount ?paid ; e:financialNetworkSettlementEventRecordAt ?at .
+ e:financialNetworkSettlementEventRecordWindow ?window ; e:financialNetworkPaymentInstructionUnit ?unit ; e:financialNetworkSettlementEventRecordAmount ?paid ; e:financialNetworkSettlementEventRecordAt ?at .
  FILTER NOT EXISTS { ?instruction e:financialNetworkPaymentInstructionEntry ?entry ; e:financialNetworkPaymentInstructionWindow ?window ;
  e:financialNetworkPaymentInstructionUnit ?unit ; e:financialNetworkPaymentInstructionSubmittedAt ?submitted ; e:financialNetworkPaymentInstructionAmount ?amount .
  FILTER (?at >= ?submitted && ?paid <= ?amount) } }""" ] ;

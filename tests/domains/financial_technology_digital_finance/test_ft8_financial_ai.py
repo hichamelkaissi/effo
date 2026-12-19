@@ -30,7 +30,7 @@ def test_ft8_imports_and_entry(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in x
 
 def test_ft8_inventory_and_no_redefinitions(g,r):
- expected={'FT1':(20,15),'FT2':(26,23),'FT3':(21,25),'FT4':(22,32),'FT5':(22,37),'FT6':(24,45),'FT7':(23,48),'FT8':(23,48)}
+ expected={'FT1':(20,15),'FT2':(26,23),'FT3':(20,25),'FT4':(21,32),'FT5':(21,37),'FT6':(23,44),'FT7':(22,47),'FT8':(22,47)}
  assert r['stage'] in {'FT8','FT9','FT10'}
  assert all(r['stage_counts'][k]=={'classes':a,'properties':b} for k,(a,b) in expected.items())
  for stage,(a,b) in expected.items():
@@ -56,7 +56,7 @@ def test_ft8_inference_generalises_beyond_finance(g):
  assert E.InformationContent in supers(g,E.AlgorithmicDecisionAccount)
  assert E.DigitalFinancialArrangementAccount in supers(g,E.WealthTechnologyArrangementAccount)
  assert E.FinancialRecommendationAccount in supers(g,E.AlgorithmicPortfolioProposalAccount)
- assert E.ContextTransferAssessment in supers(g,E.FinancialAITransferAssessment)
+ assert (E.financialAITransferTarget,RDFS.domain,E.ContextTransferAssessment) in g
  assert (E.financialAITransferTarget,RDFS.range,E.Entity) in g
  assert (E.financialAITransferCondition,RDFS.range,E.Proposition) in g
 

@@ -25,7 +25,7 @@ def test_ft4_exact_term_inventory_and_noncollision(graph):
  cs={URIRef(x['iri']) for x in r['classes'] if x.get('introduced_in')=='FT4'}
  ps={URIRef(x['iri']) for x in r['object_properties'] if x.get('introduced_in')=='FT4'}
  assert r['stage_counts']['FT4']=={'classes':len(cs),'properties':len(ps)}
- assert len(cs)==22 and len(ps)==32
+ assert len(cs)==21 and len(ps)==32
  assert cs==set(graph.subjects(RDF.type,OWL.Class))
  assert ps==set(graph.subjects(RDF.type,OWL.ObjectProperty))
  for name in ['foundations','payments','open-banking']:
@@ -39,7 +39,7 @@ def test_ft4_reuse_existing_financial_core(graph):
  assert (E.LoanPerformanceAssessment,RDFS.subClassOf,E.EvidenceAssessment) in graph
  assert (E.loanServicingObligation,RDFS.range,E.EconomicObligation) in graph
  assert (E.fundingArrangementPlatform,RDFS.range,E.Entity) in graph
- assert (E.AlternativeFinanceGeneralisationAssessment,RDFS.subClassOf,E.ContextTransferAssessment) in graph
+ assert (E.alternativeFinanceTransferTarget,RDFS.domain,E.ContextTransferAssessment) in graph
 
 def test_ft4_claim_does_not_create_transaction_or_credit(graph):
  # Demonstrate that a claim-only example is not silently typed as real payment or debt.
@@ -68,8 +68,8 @@ def test_ft4_generalisation_conditions_remain_propositions(graph):
 
 def test_ft4_previous_stage_term_counts_remain_exact(graph):
  r=json.loads(REG.read_text())
- assert sum(x.get('introduced_in') in {'FT1','FT2','FT3','FT4'} for x in r['classes'])==89
+ assert sum(x.get('introduced_in') in {'FT1','FT2','FT3','FT4'} for x in r['classes'])==87
  assert sum(x.get('introduced_in') in {'FT1','FT2','FT3','FT4'} for x in r['object_properties'])==95
- for stage,c,p in [('FT1',20,15),('FT2',26,23),('FT3',21,25),('FT4',22,32)]:
+ for stage,c,p in [('FT1',20,15),('FT2',26,23),('FT3',20,25),('FT4',21,32)]:
   assert sum(x.get('introduced_in')==stage for x in r['classes'])==c
   assert sum(x.get('introduced_in')==stage for x in r['object_properties'])==p

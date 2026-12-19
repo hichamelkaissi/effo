@@ -21,7 +21,7 @@ The following can be soundly inferred from the RR3 TBox:
 
 - `scopedGeneralisationAssessmentCandidateConclusion rdfs:subPropertyOf representationProposition` (a candidate proposition is referenced by this assessment; it is **not** asserted true).
 - `scopedGeneralisationAssessmentProposedPremise rdfs:subPropertyOf representationProposition` (a premise is being considered).
-- `scopedGeneralisationAssessmentReviewSource rdfs:subPropertyOf representationSource` (review attribution, not source authentication).
+- `representationSource rdfs:subPropertyOf representationSource` (review attribution, not source authentication).
 - Domain/range types for correctly used assessment records and referenced RR2 interpretations.
 
 The following are **not** OWL consequences:

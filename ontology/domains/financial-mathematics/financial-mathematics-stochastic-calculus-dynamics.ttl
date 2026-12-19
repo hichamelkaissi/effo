@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information> ;
  rdfs:label "EFFO FM4 stochastic calculus and mathematical dynamics"@en ;
  rdfs:comment "Optional mathematically scoped dynamic models, candidate integration conventions, differential equations, jumps, solution concepts, approximations and epistemic evaluations. No default diffusion, Brownian motion, semimartingale, risk-neutral measure, existence theorem, market validity or realised process is implied."@en ;
@@ -95,11 +95,6 @@ e:FinancialDynamicRegulatoryAssessment a owl:Class ;
  rdfs:label "FinancialDynamicRegulatoryAssessment"@en ;
  rdfs:comment "Scoped assessment of mathematical-model use against identified supervisory requirements, guidance or standards. This is not a universal compliance assertion."@en .
 
-e:FinancialDynamicGeneralisationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalGeneralisationAssessment ;
- rdfs:label "FinancialDynamicGeneralisationAssessment"@en ;
- rdfs:comment "Review of proposed transfer of a mathematical mechanism to a new problem or domain, with explicit bridging assumptions and potential counterexamples."@en .
-
 e:financialDynamicModelAccountSubject a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:Entity ;
  rdfs:label "financialDynamicModelAccountSubject"@en ;
@@ -124,11 +119,6 @@ e:financialDynamicModelAccountContext a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:Context ;
  rdfs:label "financialDynamicModelAccountContext"@en ;
  rdfs:comment "Setting in which the model is interpreted."@en .
-
-e:financialDynamicModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialDynamicModelAccountSource"@en ;
- rdfs:comment "Attributed research source."@en .
 
 e:financialDynamicModelAccountResult a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:FinancialDynamicSolutionAccount ;
@@ -275,11 +265,6 @@ e:financialCalculusInterpretationAccountAssumption a owl:ObjectProperty ;
  rdfs:label "financialCalculusInterpretationAccountAssumption"@en ;
  rdfs:comment "Applicability conditions."@en .
 
-e:financialCalculusInterpretationAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialCalculusInterpretationAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialCalculusInterpretationAccountSource"@en ;
- rdfs:comment "Source describing interpretation."@en .
-
 e:financialDynamicTransformationAccountTransformSource a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:FinancialMathematicalStructureAccount ;
  rdfs:label "financialDynamicTransformationAccountTransformSource"@en ;
@@ -340,11 +325,6 @@ e:financialPathRegularityAssessmentClaim a owl:ObjectProperty ;
  rdfs:label "financialPathRegularityAssessmentClaim"@en ;
  rdfs:comment "Regularity claim requiring conditions."@en .
 
-e:financialPathRegularityAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialPathRegularityAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPathRegularityAssessmentEvidence"@en ;
- rdfs:comment "Mathematical evidence or counterexample."@en .
-
 e:financialPathRegularityAssessmentContext a owl:ObjectProperty ;
  rdfs:domain e:FinancialPathRegularityAssessment ; rdfs:range e:Context ;
  rdfs:label "financialPathRegularityAssessmentContext"@en ;
@@ -384,11 +364,6 @@ e:financialDynamicConvergenceAssessmentCriterion a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:InformationContent ;
  rdfs:label "financialDynamicConvergenceAssessmentCriterion"@en ;
  rdfs:comment "Definition of error or convergence mode."@en .
-
-e:financialDynamicConvergenceAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicConvergenceAssessmentEvidence"@en ;
- rdfs:comment "Proof, simulation or counterexample."@en .
 
 e:financialDynamicConvergenceAssessmentChallenge a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:Proposition ;
@@ -445,11 +420,6 @@ e:financialDynamicEmpiricalAssessmentObservation a owl:ObjectProperty ;
  rdfs:label "financialDynamicEmpiricalAssessmentObservation"@en ;
  rdfs:comment "Reported or reconstructed observed trajectory."@en .
 
-e:financialDynamicEmpiricalAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicEmpiricalAssessmentEvidence"@en ;
- rdfs:comment "Evidence that bears on empirical adequacy."@en .
-
 e:financialDynamicEmpiricalAssessmentChallenge a owl:ObjectProperty ;
  rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialDynamicEmpiricalAssessmentChallenge"@en ;
@@ -477,26 +447,26 @@ e:financialDynamicRegulatoryAssessmentClaim a owl:ObjectProperty ;
 
 
 e:financialDynamicGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicGeneralisationAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
  rdfs:label "financialDynamicGeneralisationAssessmentSource"@en ;
  rdfs:comment "Original mathematical dynamic account."@en .
 
 e:financialDynamicGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicGeneralisationAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
  rdfs:label "financialDynamicGeneralisationAssessmentTarget"@en ;
  rdfs:comment "New domain or proposed application."@en .
 
 e:financialDynamicGeneralisationAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicGeneralisationAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
  rdfs:label "financialDynamicGeneralisationAssessmentCondition"@en ;
  rdfs:comment "Transfer and bridge assumptions."@en .
 
 e:financialDynamicGeneralisationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicGeneralisationAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialDynamicGeneralisationAssessmentEvidence"@en ;
  rdfs:comment "Evidence of possible portability."@en .
 
 e:financialDynamicGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicGeneralisationAssessment ; rdfs:range e:Proposition ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialDynamicGeneralisationAssessmentChallenge"@en ;
  rdfs:comment "Counterexample or limiting condition."@en .

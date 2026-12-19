@@ -1,59 +1,84 @@
-# Fixture only: synthetic ABox data, NEVER imported by the production TBox.
 @prefix e: <https://w3id.org/effo/> .
 @prefix f: <urn:effo:rr5:case:> .
 @prefix rr: <urn:effo:rr5:graph:> .
 
-rr:attributions {
-    f:financialAssertion a e:AssertionRecord ; e:assertsContent f:financingClaim ; e:hasProvenance f:financeProvenance .
-    f:financeProvenance a e:ProvenanceRecord ; e:sourceVersion f:paperFinanceV1 .
-    f:paperFinanceV1 a e:SourceVersion .
-    f:financingClaim a e:Proposition .
-    f:biologicalAssertion a e:AssertionRecord ; e:assertsContent f:biologicalClaim ; e:hasProvenance f:biologyProvenance .
-    f:biologyProvenance a e:ProvenanceRecord ; e:sourceVersion f:paperBiologyV1 .
-    f:paperBiologyV1 a e:SourceVersion .
-    f:biologicalClaim a e:Proposition .
-}
-rr:interpretations {
-    f:financialInterpretation a e:ScopedReferentInterpretationRecord ;
-        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfFunding ;
-        e:scopedReferentInterpretationRecordCandidateReferent f:hypotheticalFundingRelation ;
-        e:scopedReferentInterpretationRecordContext f:reviewContext ;
-        e:scopedReferentInterpretationRecordSource f:paperFinanceV1 ;
-        e:scopedReferentInterpretationRecordProposition f:financingClaim .
-    f:biologicalInterpretation a e:ScopedReferentInterpretationRecord ;
-        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfInteraction ;
-        e:scopedReferentInterpretationRecordCandidateReferent f:hypotheticalInteraction ;
-        e:scopedReferentInterpretationRecordContext f:reviewContext ;
-        e:scopedReferentInterpretationRecordSource f:paperBiologyV1 ;
-        e:scopedReferentInterpretationRecordProposition f:biologicalClaim ;
-        e:scopedReferentInterpretationRecordCompetingInterpretation f:otherBiologicalInterpretation .
-    f:otherBiologicalInterpretation a e:ScopedReferentInterpretationRecord ;
-        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfInteraction ;
-        e:scopedReferentInterpretationRecordCandidateReferent f:alternativeHypotheticalInteraction ;
-        e:scopedReferentInterpretationRecordContext f:reviewContext ;
-        e:scopedReferentInterpretationRecordSource f:paperBiologyV1 ;
-        e:scopedReferentInterpretationRecordProposition f:biologicalClaim .
-}
-rr:reviews {
-    f:initialReview a e:GuardianEpistemicDisposition ;
-        e:guardianDispositionProposition f:biologicalClaim ;
-        e:guardianDispositionContext f:reviewContext ;
-        e:guardianDispositionStatus "supported" .
-    f:revisedReview a e:GuardianEpistemicDisposition ;
-        e:guardianDispositionProposition f:biologicalClaim ;
-        e:guardianDispositionContext f:reviewContext ;
-        e:guardianDispositionStatus "challenged" .
-}
 rr:conditionals {
     f:composition a e:ScopedMechanismComposition ;
+        e:representationSource f:paperFinanceV1 ;
         e:scopedMechanismCompositionContext f:reviewContext ;
-        e:scopedMechanismCompositionSource f:paperFinanceV1 ;
         e:scopedMechanismCompositionGoal f:conditionalConclusion ;
         e:scopedMechanismCompositionStep f:step .
+
     f:step a e:ConditionalCompositionStep ;
-        e:conditionalCompositionStepContext f:reviewContext ;
-        e:conditionalCompositionStepSource f:paperFinanceV1 ;
-        e:conditionalCompositionStepPremise f:financingClaim ;
         e:conditionalCompositionStepConclusion f:conditionalConclusion ;
-        e:conditionalCompositionStepGeneralisationAssessment f:separatelyReviewedAnalogy .
+        e:conditionalCompositionStepContext f:reviewContext ;
+        e:conditionalCompositionStepGeneralisationAssessment f:separatelyReviewedAnalogy ;
+        e:conditionalCompositionStepPremise f:financingClaim ;
+        e:representationSource f:paperFinanceV1 .
+
+    f:paperFinanceV1 a e:SourceVersion .
+}
+
+rr:reviews {
+    f:initialReview a e:GuardianEpistemicDisposition ;
+        e:guardianDispositionContext f:reviewContext ;
+        e:guardianDispositionProposition f:biologicalClaim ;
+        e:guardianDispositionStatus "supported" .
+
+    f:revisedReview a e:GuardianEpistemicDisposition ;
+        e:guardianDispositionContext f:reviewContext ;
+        e:guardianDispositionProposition f:biologicalClaim ;
+        e:guardianDispositionStatus "challenged" .
+}
+
+rr:interpretations {
+    f:biologicalInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource f:paperBiologyV1 ;
+        e:scopedReferentInterpretationRecordCandidateReferent f:hypotheticalInteraction ;
+        e:scopedReferentInterpretationRecordCompetingInterpretation f:otherBiologicalInterpretation ;
+        e:scopedReferentInterpretationRecordContext f:reviewContext ;
+        e:scopedReferentInterpretationRecordProposition f:biologicalClaim ;
+        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfInteraction .
+
+    f:financialInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource f:paperFinanceV1 ;
+        e:scopedReferentInterpretationRecordCandidateReferent f:hypotheticalFundingRelation ;
+        e:scopedReferentInterpretationRecordContext f:reviewContext ;
+        e:scopedReferentInterpretationRecordProposition f:financingClaim ;
+        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfFunding .
+
+    f:otherBiologicalInterpretation a e:ScopedReferentInterpretationRecord ;
+        e:representationSource f:paperBiologyV1 ;
+        e:scopedReferentInterpretationRecordCandidateReferent f:alternativeHypotheticalInteraction ;
+        e:scopedReferentInterpretationRecordContext f:reviewContext ;
+        e:scopedReferentInterpretationRecordProposition f:biologicalClaim ;
+        e:scopedReferentInterpretationRecordRepresentation f:descriptionOfInteraction .
+
+    f:paperBiologyV1 a e:SourceVersion .
+
+    f:paperFinanceV1 a e:SourceVersion .
+}
+
+rr:attributions {
+    f:biologicalAssertion a e:AssertionRecord ;
+        e:assertsContent f:biologicalClaim ;
+        e:hasProvenance f:biologyProvenance .
+
+    f:financialAssertion a e:AssertionRecord ;
+        e:assertsContent f:financingClaim ;
+        e:hasProvenance f:financeProvenance .
+
+    f:biologyProvenance a e:ProvenanceRecord ;
+        e:sourceVersion f:paperBiologyV1 .
+
+    f:financeProvenance a e:ProvenanceRecord ;
+        e:sourceVersion f:paperFinanceV1 .
+
+    f:financingClaim a e:Proposition .
+
+    f:paperBiologyV1 a e:SourceVersion .
+
+    f:biologicalClaim a e:Proposition .
+
+    f:paperFinanceV1 a e:SourceVersion .
 }

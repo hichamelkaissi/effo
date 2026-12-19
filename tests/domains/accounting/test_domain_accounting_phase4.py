@@ -74,9 +74,9 @@ def test_positive_real_engine():
  ok,report=real_conforms(fixture());assert ok,report
 @pytest.mark.skipif(importlib.util.find_spec('pyshacl') is None,reason='real pySHACL needed')
 @pytest.mark.parametrize('who,path',[
- ('disclosure','accountingDisclosureRecordStatement'),('disclosure','accountingDisclosureRecordSource'),
+ ('disclosure','accountingDisclosureRecordStatement'),('disclosure','representationSource'),
  ('assessment','accountingPresentationAssessmentStatement'),('assessment','accountingPresentationAssessmentFramework'),
- ('assessment','accountingPresentationAssessmentSource')])
+ ('assessment','representationSource')])
 def test_missing_required_fields_rejected(who,path):
  g=fixture();g.remove((X[who],E[path],None));ok,report=real_conforms(g)
  assert not ok,(who,path,report)

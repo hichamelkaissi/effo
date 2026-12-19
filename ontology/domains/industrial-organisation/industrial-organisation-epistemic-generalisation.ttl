@@ -3,7 +3,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation/0.1.0-alpha.5> ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation/0.1.0-alpha.6> ;
   owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy> ;
   rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
     <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
@@ -15,31 +15,6 @@ e:IndustrialHypothesisAssessment a owl:Class ;
   rdfs:subClassOf e:EvidenceAssessment ;
   rdfs:label "industrial hypothesis assessment"@en ;
   rdfs:comment "An identified, attributable assessment of an industrial-conduct explanation in an inquiry. Neither truth, proof nor causal confirmation follows from a candidate assessment."@en .
-
-e:IndustrialEvidenceDisagreement a owl:Class ;
-  rdfs:subClassOf e:EvidenceDisagreementRecord ;
-  rdfs:label "industrial evidence disagreement"@en ;
-  rdfs:comment "Description of potentially incompatible evidence or interpretations about an industrial phenomenon; does not assert logical contradiction or that either finding is false."@en .
-
-e:IndustrialTransferAssessment a owl:Class ;
-  rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "industrial transfer assessment"@en ;
-  rdfs:comment "Assessment of the conditions under which a model or explanation could be transferred between different contexts; no automatic transportability."@en .
-
-e:IndustrialDefeaterAccount a owl:Class ;
-  rdfs:subClassOf e:CandidateDefeaterRecord ;
-  rdfs:label "industrial defeater account"@en ;
-  rdfs:comment "Explicit candidate undercutting or rebutting consideration against a claimed inference, interpretation, assumption or assessment; its effectiveness is assessed separately."@en .
-
-e:IndustrialNovelCaseMapping a owl:Class ;
-  rdfs:subClassOf e:NovelCaseMapping ;
-  rdfs:label "industrial novel case mapping"@en ;
-  rdfs:comment "Provisional, source-attributed mapping from an unfamiliar industry, mechanism or platform to existing EFFO representations; mapping is not identity or semantic equivalence."@en .
-
-e:IndustrialEpistemicRevision a owl:Class ;
-  rdfs:subClassOf e:EpistemicRevisionRecord ;
-  rdfs:label "industrial epistemic revision"@en ;
-  rdfs:comment "A record linking a previous and updated assessment; change is not automatically an epistemic improvement or retraction."@en .
 
 e:IndustrialInferenceCandidate a owl:Class ;
   rdfs:subClassOf e:InformationContent ;
@@ -90,7 +65,7 @@ e:industrialHypothesisAssessmentSource a owl:ObjectProperty ;
 
 e:industrialHypothesisAssessmentDefeater a owl:ObjectProperty ;
   rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:IndustrialDefeaterAccount ;
+  rdfs:range e:CandidateDefeaterRecord ;
   rdfs:label "assessment defeater"@en ;
   rdfs:comment "Potential defeater registered for the assessed account."@en .
 
@@ -108,87 +83,53 @@ e:industrialOrganisationInquiryReferencedEvidence a owl:ObjectProperty ;
   rdfs:comment "Evidence referenced by assessments belonging to this inquiry; evidence is not thereby confirmed, supportive or sufficient."@en .
 
 e:industrialEvidenceDisagreementAssessment a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialEvidenceDisagreement ;
+  rdfs:domain e:EvidenceDisagreementRecord ;
   rdfs:range e:IndustrialHypothesisAssessment ;
   rdfs:label "disagreement assessment"@en ;
   rdfs:comment "Assessment whose interpretation or evidence is involved in a recorded disagreement."@en .
 
 e:industrialEvidenceDisagreementEvidence a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialEvidenceDisagreement ;
+  rdfs:domain e:EvidenceDisagreementRecord ;
   rdfs:range e:EvidenceItem ;
   rdfs:label "disagreement evidence"@en ;
   rdfs:comment "Evidence source contributing to the recorded disagreement; no automatic contradiction inference."@en .
 
 e:industrialEvidenceDisagreementClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialEvidenceDisagreement ;
+  rdfs:domain e:EvidenceDisagreementRecord ;
   rdfs:range e:Proposition ;
   rdfs:label "disagreement claim"@en ;
   rdfs:comment "Candidate competing claim associated with an evidential disagreement."@en .
 
 e:industrialTransferAssessmentAccount a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialTransferAssessment ;
+  rdfs:domain e:ContextTransferAssessment ;
   rdfs:range e:IndustrialConductAccount ;
   rdfs:label "transfer account"@en ;
   rdfs:comment "Candidate explanation whose transfer conditions are being assessed."@en .
 
 e:industrialTransferAssessmentCandidateClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialTransferAssessment ;
+  rdfs:domain e:ContextTransferAssessment ;
   rdfs:range e:Proposition ;
   rdfs:label "transfer candidate claim"@en ;
   rdfs:comment "Conditional candidate conclusion in the new context; not an inferred real-world fact."@en .
 
 e:industrialTransferAssessmentDefeater a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialTransferAssessment ;
-  rdfs:range e:IndustrialDefeaterAccount ;
+  rdfs:domain e:ContextTransferAssessment ;
+  rdfs:range e:CandidateDefeaterRecord ;
   rdfs:label "transfer defeater"@en ;
   rdfs:comment "A potential blocker or limitation to transporting the mechanism."@en .
 
 
 e:industrialDefeaterAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDefeaterAccount ;
+  rdfs:domain e:CandidateDefeaterRecord ;
   rdfs:range e:EvidenceItem ;
   rdfs:label "defeater evidence"@en ;
   rdfs:comment "Cited evidence for considering a particular defeater."@en .
 
 e:industrialNovelCaseMappingInquiry a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialNovelCaseMapping ;
+  rdfs:domain e:NovelCaseMapping ;
   rdfs:range e:IndustrialOrganisationInquiry ;
   rdfs:label "mapping inquiry"@en ;
   rdfs:comment "Investigation in which the unfamiliar-case mapping is proposed."@en .
-
-e:industrialNovelCaseMappingTargetAccount a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:novelCandidateConcept ;
-  rdfs:domain e:IndustrialNovelCaseMapping ;
-  rdfs:range e:IndustrialConductAccount ;
-  rdfs:label "mapping target account"@en ;
-  rdfs:comment "A reusable mechanism account proposed for novel-case interpretation, not equivalence."@en .
-
-e:industrialNovelCaseMappingClaim a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:novelMappingClaim ;
-  rdfs:domain e:IndustrialNovelCaseMapping ;
-  rdfs:range e:Proposition ;
-  rdfs:label "mapping claim"@en ;
-  rdfs:comment "Attributed candidate mapping claim subject to separate evaluation."@en .
-
-e:industrialEpistemicRevisionPrevious a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:revisionEarlierAssessment ;
-  rdfs:domain e:IndustrialEpistemicRevision ;
-  rdfs:range e:IndustrialHypothesisAssessment ;
-  rdfs:label "revision previous"@en ;
-  rdfs:comment "Assessment considered before a recorded revision."@en .
-
-e:industrialEpistemicRevisionUpdated a owl:ObjectProperty ;
-  rdfs:subPropertyOf e:revisionLaterAssessment ;
-  rdfs:domain e:IndustrialEpistemicRevision ;
-  rdfs:range e:IndustrialHypothesisAssessment ;
-  rdfs:label "revision updated"@en ;
-  rdfs:comment "Updated candidate assessment, not necessarily more reliable or true."@en .
-
-e:industrialEpistemicRevisionSource a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialEpistemicRevision ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "revision source"@en ;
-  rdfs:comment "Provenance for a record of epistemic revision."@en .
 
 e:industrialInferenceCandidateAssessment a owl:ObjectProperty ;
   rdfs:domain e:IndustrialInferenceCandidate ;

@@ -48,8 +48,10 @@ def test_nonfinancial_case_reuses_structure_without_financial_flow(graphs):
     c=closure(schema,data)
     assert (H.cl1,RDF.type,E.InternationalFinancialFlowDescription) not in c
     assert (H.cl1,RDF.type,E.InformationContent) in c
-    assert (H.cl1,RDF.type,E.CrossBorderNetworkLinkDescription) not in c
-    assert (H.careView,RDF.type,E.InternationalFinancialNetworkView) not in c
+    assert (H.cl1,RDF.type,E.ScopedNetworkLinkDescription) in c
+    assert (H.cl1,RDF.type,E.InternationalEconomicRelationDescription) not in c
+    assert (H.careView,RDF.type,E.ScopedNetworkViewDescription) in c
+    assert (H.careView,RDF.type,E.FinancialNetworkSnapshot) not in c
 
 
 def test_sources_and_risk_claims_not_facts(graphs):

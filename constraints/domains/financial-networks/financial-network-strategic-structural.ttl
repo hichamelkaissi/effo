@@ -11,12 +11,12 @@ s:ModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicRepaymen
   sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSnapshot ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ] ;
   sh:property [ sh:path e:financialNetworkStrategicRepaymentModelWindow ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
   sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
-  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelUnit ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelMechanism ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+  sh:property [ sh:path e:financialNetworkENModelUnit ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:financialNetworkENModelMechanism ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
 s:AssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicAssumption ;
   sh:property [ sh:path e:financialNetworkStrategicAssumptionSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
-  sh:property [ sh:path e:financialNetworkStrategicAssumptionKind ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+  sh:property [ sh:path e:financialNetworkENAssumptionKind ; sh:maxCount 1 ; sh:datatype xsd:string ] .
 
 s:ParameterShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicBankParameters ;
   sh:property [ sh:path e:financialNetworkStrategicBankParametersAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
@@ -37,7 +37,7 @@ s:DecisionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicNodeD
   sh:property [ sh:path e:financialNetworkStrategicNodeDecisionFraction ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
   sh:property [ sh:path e:financialNetworkStrategicNodeDecisionEarlyPayment ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
 
-s:ReviewShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicComputationReview ;
+s:ReviewShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> ;
   sh:property [ sh:path e:financialNetworkStrategicComputationReviewCandidate ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ] ;
   sh:property [ sh:path e:numericalReviewSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
 
@@ -45,3 +45,6 @@ s:FragilityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLatentFragili
   sh:not [ sh:class e:FinancialLossEvent ] ;
   sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityModel ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ] ;
   sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityGammaZero ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+<urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<urn:effo:financial-networks:phase5:StrategicReviewShape>)) }""" .

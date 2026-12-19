@@ -4,7 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication/0.1.0-alpha.3> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication/0.1.0-alpha.4> ;
  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing>,
              <https://w3id.org/effo/ontology/domains/asset-pricing-payoffs>,
              <https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights> ;
@@ -87,11 +87,6 @@ e:FinancialDerivativeRegulatoryReview a owl:Class ;
  rdfs:label "FinancialDerivativeRegulatoryReview"@en ;
  rdfs:comment "Context- and date-qualified interpretation of derivatives reporting, margin or other standards; not a declaration of compliance or legal obligation."@en .
 
-e:FinancialClaimTransferAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalGeneralisationAssessment ;
- rdfs:label "FinancialClaimTransferAssessment"@en ;
- rdfs:comment "Review of whether a payoff or replication mechanism transfers to an unfamiliar financial or non-financial domain; analogies require explicit bridging assumptions."@en .
-
 e:financialContingentClaimModelAccountSubject a owl:ObjectProperty ;
  rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:Entity ;
  rdfs:label "financialContingentClaimModelAccountSubject"@en ;
@@ -116,11 +111,6 @@ e:financialContingentClaimModelAccountAssumption a owl:ObjectProperty ;
  rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
  rdfs:label "financialContingentClaimModelAccountAssumption"@en ;
  rdfs:comment "Model-local hypotheses, including exercise and market assumptions."@en .
-
-e:financialContingentClaimModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialContingentClaimModelAccountSource"@en ;
- rdfs:comment "Attribution to a particular versioned source."@en .
 
 e:financialContingentClaimModelAccountContext a owl:ObjectProperty ;
  rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:Context ;
@@ -472,34 +462,27 @@ e:financialDerivativeRegulatoryReviewRequirement a owl:ObjectProperty ;
  rdfs:label "financialDerivativeRegulatoryReviewRequirement"@en ;
  rdfs:comment "Attributed reporting, margin or other requirement; not unconditional law."@en .
 
-
-e:financialDerivativeRegulatoryReviewEvidence a owl:ObjectProperty ;
- rdfs:subPropertyOf e:hasEvidence ;
- rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDerivativeRegulatoryReviewEvidence"@en ;
- rdfs:comment "Basis for scope and application judgement."@en .
-
 e:financialClaimTransferAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
  rdfs:label "financialClaimTransferAssessmentSource"@en ;
  rdfs:comment "Source claim model for a proposed analogy."@en .
 
 e:financialClaimTransferAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
  rdfs:label "financialClaimTransferAssessmentTarget"@en ;
  rdfs:comment "Novel model in another market or domain."@en .
 
 e:financialClaimTransferAssessmentBridge a owl:ObjectProperty ;
- rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
  rdfs:label "financialClaimTransferAssessmentBridge"@en ;
  rdfs:comment "Explicit transfer condition."@en .
 
 e:financialClaimTransferAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
  rdfs:label "financialClaimTransferAssessmentEvidence"@en ;
  rdfs:comment "Evidence for shared mechanism."@en .
 
 e:financialClaimTransferAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:Proposition ;
+ rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
  rdfs:label "financialClaimTransferAssessmentChallenge"@en ;
  rdfs:comment "Counterexample or domain mismatch."@en .

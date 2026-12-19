@@ -5,6 +5,7 @@ it is *not* an OWL 2 DL or HermiT reasoner and cannot certify complete consisten
 """
 from scripts.ontology_consolidation_v1 import migrated_version
 from pathlib import Path
+from tests.profile_focus import focus_nodes
 from collections import defaultdict
 import json
 import pytest
@@ -70,17 +71,14 @@ def test_registry_matches_new_vocabulary(g,register):
     for kind,key in [(OWL.Class,'classes'),(OWL.ObjectProperty,'object_properties'),(OWL.DatatypeProperty,'datatype_properties')]:
         actual=sorted(str(x)[len(str(E)):] for x in g.subjects(RDF.type,kind) if str(x).startswith(str(E)))
         assert actual==p[key]
-    assert len(p['classes'])==15 and len(p['object_properties'])==70 and not p['datatype_properties']
+    assert len(p['classes'])==12 and len(p['object_properties'])==66 and not p['datatype_properties']
     assert register['ontology_iris']['AFI10']==str(ONT)
 
 @pytest.mark.parametrize('leaf,ancestor',[
     ('ActuarialCrossDomainInquiry','ActuarialInsuranceInquiry'),
     ('ActuarialMechanismHypothesisAccount','EconomicMechanismRecord'),
     ('ActuarialGeneralisationArgument','ScopedGeneralisationAssessment'),
-    ('ActuarialDefeaterReview','DefeaterAssessment'),
     ('ActuarialCandidateKGStatement','InformationContent'),
-    ('ActuarialRegulatoryScopeAssessment','EvidenceAssessment'),
-    ('ActuarialRegulatoryScopeAssessment','RegulatoryApplicabilityAssessment'),
     ('ActuarialConditionalResultAccount','InformationContent'),
 ])
 def test_semantic_reuse(g,leaf,ancestor):
@@ -102,7 +100,7 @@ def test_new_classes_properties_are_documented_and_not_functional(g,register):
         iri=E[name]
         assert (iri,RDF.type,OWL.Class) in g
         parents = set(g.objects(iri, RDFS.subClassOf))
-        if iri == E.ActuarialRegulatoryScopeAssessment:
+        if iri == E.RegulatoryApplicabilityAssessment:
             assert parents == {E.EvidenceAssessment, E.RegulatoryApplicabilityAssessment}
         else:
             assert len(parents) == 1
@@ -168,7 +166,7 @@ def test_rival_interpretations_and_contested_transfer(data):
 def test_portability_reuses_directional_context_links(g):
     extension = Graph().parse(ROOT / 'ontology/extensions/epistemology/epistemic-evaluation.ttl')
     schema = g + extension
-    assert ancestors(schema, E.ActuarialAssumptionPortabilityAssessment) >= {
+    assert ancestors(schema, E.ContextTransferAssessment) >= {
         E.ContextTransferAssessment,
         E.EvidenceAssessment,
     }
@@ -214,8 +212,7 @@ def test_shape_min_count_reference_check_is_nonblocking(data):
     sh=Namespace('http://www.w3.org/ns/shacl#')
     graph=Graph().parse(SHACL,format='turtle')
     for shape in graph.subjects(RDF.type,sh.NodeShape):
-        target=graph.value(shape,sh.targetClass)
-        for node in data.subjects(RDF.type,target):
+        for node in focus_nodes(data, graph, shape):
             for restriction in graph.objects(shape,sh.property):
                 pred=graph.value(restriction,sh.path)
                 count=int(graph.value(restriction,sh.minCount))

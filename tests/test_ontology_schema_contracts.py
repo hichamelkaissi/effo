@@ -56,7 +56,7 @@ def test_module_vocabulary_documented(topic, filename, import_iri):
             assert g.value(term, RDFS.comment), (topic, term)
     if topic == "crises":
         assert len(set(g.subjects(RDF.type, OWL.Class))) == 8
-        assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 25
+        assert len(set(g.subjects(RDF.type, OWL.ObjectProperty))) == 23
 
 
 @pytest.mark.parametrize(

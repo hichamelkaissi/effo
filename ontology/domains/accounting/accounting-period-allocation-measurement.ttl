@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement/0.1.0-alpha.2> ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-period-allocation-measurement/0.1.0-alpha.3> ;
  owl:imports <https://w3id.org/effo/ontology/domains/accounting-ledger-reporting> ;
  rdfs:label "Accounting period allocation and measurement assessment"@en ;
  rdfs:comment "Reusable record semantics for accrual timing and accounting measurement judgement, not a complete IFRS standard, chart of accounts or reporting knowledge graph."@en .
@@ -36,9 +36,6 @@ e:accountingPeriodAllocationRecognition a owl:ObjectProperty ; rdfs:domain e:Acc
 e:accountingMeasurementAssessmentFramework a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:AccountingFramework ;
  rdfs:label "accountingMeasurementAssessmentFramework"@en ; rdfs:comment "Reporting framework scoped to the measurement assessment."@en .
 
-e:accountingMeasurementAssessmentSource a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:SourceVersion ;
- rdfs:label "accountingMeasurementAssessmentSource"@en ; rdfs:comment "Source version documenting the measurement assessment."@en .
-
 e:accountingMeasurementAssessmentPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:TemporalContext ;
  rdfs:label "accountingMeasurementAssessmentPeriod"@en ; rdfs:comment "Period for which the assessment is reported; not necessarily the valuation date."@en .
 
@@ -48,11 +45,10 @@ e:accountingMeasurementAssessmentMeasurement a owl:ObjectProperty ; rdfs:domain 
 e:accountingMeasurementAssessmentRecognition a owl:ObjectProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range e:AccountingRecognitionRecord ;
  rdfs:label "accountingMeasurementAssessmentRecognition"@en ; rdfs:comment "Optional recognition decision with which the measurement is associated."@en .
 
-e:accountingPeriodAllocationRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingPeriodAllocation ; rdfs:range xsd:string ;
- rdfs:label "accountingPeriodAllocationRationale"@en ; rdfs:comment "Explanation of the period allocation, qualified by its source and framework."@en .
-
-e:accountingMeasurementAssessmentRationale a owl:DatatypeProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range xsd:string ;
- rdfs:label "accountingMeasurementAssessmentRationale"@en ; rdfs:comment "Description of the measurement decision, its scope and limitations."@en .
+e:accountingMeasurementAssessmentRationale a owl:DatatypeProperty ;
+  rdfs:domain e:InformationContent ; rdfs:range xsd:string ;
+  rdfs:label "accounting record rationale"@en ;
+  rdfs:comment "Source-qualified explanation of the accounting choice, interpretation, treatment or change recorded here."@en .
 
 e:accountingMeasurementAssessmentUncertainty a owl:DatatypeProperty ; rdfs:domain e:AccountingMeasurementAssessment ; rdfs:range xsd:string ;
  rdfs:label "accountingMeasurementAssessmentUncertainty"@en ; rdfs:comment "Optional description of measurement uncertainty; not a probability or certification of correctness."@en .

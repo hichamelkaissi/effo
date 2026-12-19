@@ -97,7 +97,7 @@ SELECT ?bond ?source WHERE {
 
 SOURCED_REPORTS = '''PREFIX e: <https://w3id.org/effo/>
 SELECT ?report ?source WHERE {
-  ?report a e:AccountingFinancialStatement ; e:accountingFinancialStatementSource ?source ; e:accountingFinancialStatementLine ?line .
+  ?report a e:AccountingFinancialStatement ; e:representationSource ?source ; e:accountingFinancialStatementLine ?line .
   ?composition a e:PositionCompositionSpecification ; e:positionCompositionSource ?source ;
                e:positionCompositionMeasurement ?measurement .
   ?line e:accountingStatementLineMeasurement ?measurement .
@@ -256,7 +256,7 @@ def test_model_and_price_sources_have_exact_multidomain_join(finance):
     (F.termStructure,E.termStructureSource,F.researchSource,SOURCED_MODELS),
     (F.corporateScenario,E.scenarioSource,F.researchSource,SOURCED_MODELS),
     (F.liquidityScenario,E.liquidityScenarioSource,F.researchSource,SOURCED_MODELS),
-    (F.statement,E.accountingFinancialStatementSource,F.filingSource,SOURCED_REPORTS),
+    (F.statement,E.representationSource,F.filingSource,SOURCED_REPORTS),
     (F.composition,E.positionCompositionSource,F.filingSource,SOURCED_REPORTS),
     (F.networkEntry,E.financialNetworkLiabilityEntrySource,F.networkSource,SOURCED_NETWORK),
     (F.networkSnapshot,E.financialNetworkSnapshotSource,F.networkSource,SOURCED_NETWORK),

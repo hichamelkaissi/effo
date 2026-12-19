@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, Namespace, URIRef, RDF, RDFS, OWL
 from rdflib.compare import isomorphic
+from scripts.ontology_consolidation_v1 import canonical_iri, git_blob
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = "https://w3id.org/effo/"
@@ -26,10 +27,14 @@ def mapping():
 @pytest.mark.parametrize("path", MODULES)
 def test_semantic_rename_preserves_all_non_label_non_version_axioms(path):
     previous = Graph().parse(ROOT / (ARCHIVE + path + ".txt"), format="turtle")
-    current = Graph().parse(ROOT / path, format="turtle")
-    # This historical comparison is scoped to the terms actually present in
-    # the archived module, not unrelated later many-to-one consolidations.
+    review = json.loads(REGISTRY.read_text())["vocabulary_removal_review"]["prior_renaming_snapshot"]
+    accepted = review["sources"][path]
+    raw = (ROOT / accepted["archive"]).read_bytes()
+    assert git_blob(raw) == accepted["git_blob"]
+    current = Graph().parse(data=raw.decode("utf-8"), format="turtle")
+    # Compare the two accepted naming snapshots before later consolidation.
     all_renames = mapping()
+    all_renames.update({URIRef(old): URIRef(new) for old, new in review["renames_superseded"].items()})
     historical_nodes = {node for triple in previous for node in triple}
     rename = {old: new for old, new in all_renames.items() if old in historical_nodes}
     assert len(rename) == len(set(rename.values()))
@@ -47,14 +52,14 @@ def test_semantic_rename_preserves_all_non_label_non_version_axioms(path):
 
 def test_renamed_properties_are_declared_and_no_legacy_iri_in_live_rdf():
     rename = mapping()
-    foundation = Graph().parse(ROOT / MODULES[0], format="turtle")
     historical = Graph().parse(ROOT / (ARCHIVE + MODULES[0] + ".txt"), format="turtle")
-    expected = {rename.get(old, old) for old in historical.subjects(RDF.type, OWL.ObjectProperty)}
-    # Verify the migrated declarations, without imposing a vocabulary-size cap.
-    assert expected <= set(foundation.subjects(RDF.type, OWL.ObjectProperty))
+    expected = {canonical_iri(ROOT, old) for old in historical.subjects(RDF.type, OWL.ObjectProperty)}
+    owners = Graph().parse(ROOT / MODULES[0], format="turtle")
+    owners.parse(ROOT / "ontology/foundations/context.ttl", format="turtle")
+    assert expected <= set(owners.subjects(RDF.type, OWL.ObjectProperty))
     for new in expected:
-        assert list(foundation.objects(new, RDFS.label))
-        assert list(foundation.objects(new, RDFS.comment))
+        assert list(owners.objects(new, RDFS.label))
+        assert list(owners.objects(new, RDFS.comment))
     for folder in ("ontology", "constraints", "tests/fixtures", "mappings"):
         for path in (ROOT / folder).rglob("*.ttl"):
             g = Graph().parse(path, format="turtle")

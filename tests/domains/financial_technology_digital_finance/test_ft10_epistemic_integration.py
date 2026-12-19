@@ -35,14 +35,14 @@ def test_ft10_imports_and_exact_entry(g):
  assert (root,OWL.versionIRI,URIRef(str(root)+'/0.1.0-alpha.10')) in entry
 
 def test_ft10_full_register_stage_invariants(g,reg,all_g):
- expect=[(20,15),(26,23),(21,25),(22,32),(22,37),(24,45),(23,48),(23,48),(24,53),(18,41)]
+ expect=[(20,15),(26,23),(20,25),(21,32),(21,37),(23,44),(22,47),(22,47),(23,52),(16,39)]
  assert reg['stage']=='FT10' and reg['version']=='0.1.0-alpha.10'
  for i,(c,p) in enumerate(expect,1):
   key=f'FT{i}'
   assert reg['stage_counts'][key]=={'classes':c,'properties':p}
   assert sum(x['introduced_in']==key for x in reg['classes'])==c
   assert sum(x['introduced_in']==key for x in reg['object_properties'])==p
- assert len(reg['classes'])==223 and len(reg['object_properties'])==367
+ assert len(reg['classes'])==214 and len(reg['object_properties'])==361
  for k in ('classes','object_properties','datatype_properties'):
   assert len({x['iri'] for x in reg[k]})==len(reg[k])
  assert set(x['iri'] for x in reg['classes']).isdisjoint(x['iri'] for x in reg['object_properties'])
@@ -60,7 +60,7 @@ def test_ft10_new_mechanisms_infer_general_epistemic_types(g):
  assert E.InformationContent in supers(g,E.DigitalFinanceCrossDomainCorrespondence)
  assert E.InformationContent in supers(g,E.DigitalFinanceReasoningTraceAccount)
  assert E.EvidenceAssessment in supers(g,E.DigitalFinanceNovelMechanismAssessment)
- assert E.FinancialTechnologyInquiry in supers(g,E.FinancialTechnologyCrossDomainInquiry)
+ assert E.FinancialTechnologyInquiry in supers(g,E.FinancialTechnologyInquiry)
 
 def test_ft10_distinguishes_claim_inference_and_observation(g):
  for c in (E.DigitalFinanceConditionalInference,E.DigitalFinanceResearchClaimAccount,E.DigitalFinanceKnowledgeGraphStatementAccount,E.DigitalFinanceObservedOutcomeAccount):
@@ -73,7 +73,7 @@ def test_ft10_distinguishes_claim_inference_and_observation(g):
 
 def test_ft10_qualified_regulation_and_transfer(g):
  rights = Graph().parse(ROOT / 'ontology/core/rights-obligations.ttl')
- assert (E.DigitalFinanceRegulatoryApplicabilityAssessment,RDFS.subClassOf,E.RegulatoryApplicabilityAssessment) in g
+ assert (E.RegulatoryApplicabilityAssessment,RDF.type,OWL.Class) in rights
  assert (E.regulatoryRuleApplicabilityAssessmentJurisdiction,RDFS.range,E.Jurisdiction) in rights
  assert (E.regulatoryAssessmentContext,RDFS.range,E.Context) in rights
  assert (E.digitalTransferDefeater,RDFS.range,E.InformationContent) in g

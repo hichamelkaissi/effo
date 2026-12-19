@@ -344,7 +344,7 @@ def test_35_rr4_export_cannot_discard_its_source_attribution():
     ds=qualified_view(r)
     g=next(g for g in ds.graphs() if len(g))
     row=r['compositions'][0]
-    g.remove((URIRef(row['composition']),E.scopedMechanismCompositionSource,URIRef(row['source'])))
+    g.remove((URIRef(row['composition']),E.representationSource,URIRef(row['source'])))
     assert audit_rr4_view(r,ds)['status']=='blocked'
 
 
@@ -429,7 +429,7 @@ def test_42_rr5_does_not_require_ief_financial_vocabulary_for_new_domains():
     g.add((U.oceanInterpretation,RDF.type,E.ScopedReferentInterpretationRecord))
     for p,o in ((E.scopedReferentInterpretationRecordRepresentation,U.oceanTemperatureHypothesis),
                 (E.scopedReferentInterpretationRecordCandidateReferent,U.iceShelfState),
-                (E.scopedReferentInterpretationRecordSource,U.scientificReportV3),
+                (E.representationSource,U.scientificReportV3),
                 (E.scopedReferentInterpretationRecordContext,U.iceSheetScenario)):
         g.add((U.oceanInterpretation,p,o))
     r=audit_dataset(ds,contract)

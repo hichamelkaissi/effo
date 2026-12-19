@@ -5,15 +5,15 @@
 
 # The RR3 and directly warranted routes can be combined in one composition.
 r:hybridQuestion a e:ScopedMechanismComposition ;
- e:scopedMechanismCompositionContext r:studyContext ; e:scopedMechanismCompositionSource r:sourceBundleHybrid ;
+ e:scopedMechanismCompositionContext r:studyContext ; e:representationSource r:sourceBundleHybrid ;
  e:scopedMechanismCompositionGoal r:hybridConclusion ;
  e:scopedMechanismCompositionStep r:hybridRR3, r:hybridDirect .
 r:hybridRR3 a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepGeneralisationAssessment r:financeBiologyReview ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:sourceVersionA ; e:conditionalCompositionStepConclusion r:conditionalBio .
+ e:representationSource r:sourceVersionA ; e:conditionalCompositionStepConclusion r:conditionalBio .
 r:hybridDirect a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepWarrant r:hybridWarrant ; e:conditionalCompositionStepContext r:studyContext ;
- e:conditionalCompositionStepSource r:directSourceV1 ; e:conditionalCompositionStepConclusion r:hybridConclusion ;
+ e:representationSource r:directSourceV1 ; e:conditionalCompositionStepConclusion r:hybridConclusion ;
  e:conditionalCompositionStepPremise r:conditionalBio ; e:conditionalCompositionStepDependsOn r:hybridRR3 .
 r:hybridWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:hybridConclusion ; e:guardianWarrantContext r:studyContext ;
@@ -22,12 +22,12 @@ r:hybridWarrant a e:GuardianInferenceWarrant ;
 
 # A wholly direct, domain-neutral conditional mechanism with an explicit seed.
 r:directQuestion a e:ScopedMechanismComposition ;
- e:scopedMechanismCompositionContext r:directContext ; e:scopedMechanismCompositionSource r:directSourceBundle ;
+ e:scopedMechanismCompositionContext r:directContext ; e:representationSource r:directSourceBundle ;
  e:scopedMechanismCompositionSeedPremise r:assumedCondition ; e:scopedMechanismCompositionGoal r:directFinalClaim ;
  e:scopedMechanismCompositionStep r:directRoot, r:directChild .
 r:directRoot a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepWarrant r:rootWarrant ; e:conditionalCompositionStepContext r:directContext ;
- e:conditionalCompositionStepSource r:sourceDirectA ; e:conditionalCompositionStepPremise r:assumedCondition ;
+ e:representationSource r:sourceDirectA ; e:conditionalCompositionStepPremise r:assumedCondition ;
  e:conditionalCompositionStepConclusion r:intermediateClaim .
 r:rootWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:intermediateClaim ; e:guardianWarrantContext r:directContext ;
@@ -35,9 +35,16 @@ r:rootWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantDisposition "supported" .
 r:directChild a e:ConditionalCompositionStep ;
  e:conditionalCompositionStepWarrant r:childWarrant ; e:conditionalCompositionStepContext r:directContext ;
- e:conditionalCompositionStepSource r:sourceDirectB ; e:conditionalCompositionStepPremise r:intermediateClaim ;
+ e:representationSource r:sourceDirectB ; e:conditionalCompositionStepPremise r:intermediateClaim ;
  e:conditionalCompositionStepConclusion r:directFinalClaim ; e:conditionalCompositionStepDependsOn r:directRoot .
 r:childWarrant a e:GuardianInferenceWarrant ;
  e:guardianWarrantConclusion r:directFinalClaim ; e:guardianWarrantContext r:directContext ;
  e:guardianWarrantPremise r:intermediateClaim ; e:guardianWarrantEvidence r:directEvidenceB ;
  e:guardianWarrantDisposition "supported" .
+
+<urn:effo:rr4:example:directSourceBundle> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:directSourceV1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceBundleHybrid> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceDirectA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceDirectB> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .
+<urn:effo:rr4:example:sourceVersionA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/effo/SourceVersion> .

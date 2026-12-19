@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[3]
 FOLDER=ROOT/"ontology/domains/behavioural-economics"
 FILE=FOLDER/"behavioural-economics-epistemic-generalisation.ttl"
 PREV=["behavioural-economics-foundations.ttl","behavioural-economics-choice.ttl","behavioural-economics-cognition-beliefs.ttl","behavioural-economics-time-learning.ttl","behavioural-economics-social-strategic.ttl","behavioural-economics-finance-policy.ttl"]
-CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","BehaviouralEvidenceConflict":"EvidenceDisagreementRecord","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","BehaviouralDefeaterRecord":"CandidateDefeaterRecord","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
+CLASSES={"BehaviouralInquiryCase":"InformationContent","CandidateTheoryAssessment":"EvidenceAssessment","ContextTransferAssessment":"EvidenceAssessment","NovelCaseMapping":"InformationContent","EpistemicRevisionRecord":"InformationContent","BehaviouralGeneralisationComparison":"BehaviouralModelComparison"}
 PROPERTIES={"caseObservation":"ObservedChoiceRecord","caseQuestion":"Proposition","caseCandidateAccount":"BehaviouralExplanationRecord","caseScope":"Context","caseSource":"SourceVersion","assessedCandidate":"BehaviouralExplanationRecord","assessmentCase":"BehaviouralInquiryCase","assessmentPremise":"Proposition","assessmentEvidenceItem":"EvidenceItem","assessmentFinding":"Proposition","conflictFirstFinding":"Proposition","conflictSecondFinding":"Proposition","conflictContext":"Context","transferSourceContext":"Context","transferTargetContext":"Context","transferCandidate":"BehaviouralExplanationRecord","transferBridgePremise":"Proposition","transferEvaluationClaim":"Proposition","novelMappedCase":"BehaviouralInquiryCase","novelCandidateConcept":"Entity","novelMappingClaim":"Proposition","candidateDefeaterTargetProposition":"Proposition","defeaterEvidence":"EvidenceItem","revisionEarlierAssessment":"EvidenceAssessment","revisionLaterAssessment":"EvidenceAssessment","revisionNewEvidence":"EvidenceItem","generalisationCase":"BehaviouralInquiryCase","generalisationTransfer":"ContextTransferAssessment","caseCandidateEvidence":"EvidenceItem"}
 
 @pytest.fixture(scope="module")
@@ -48,7 +48,7 @@ def test_version_iri(g):
     assert (URIRef(BASE+"behavioural-economics-epistemic-generalisation"),OWL.versionIRI,migrated_version(ROOT, BASE+"behavioural-economics-epistemic-generalisation/0.1.0-alpha.1")) in g
 
 def test_exact_counts(g):
-    assert len(set(g.subjects(RDF.type,OWL.Class)))==5
+    assert len(set(g.subjects(RDF.type,OWL.Class)))==3
     assert len(set(g.subjects(RDF.type,OWL.ObjectProperty)))==19
     assert len(set(g.subjects(RDF.type,OWL.DatatypeProperty)))==0
 
@@ -115,7 +115,7 @@ def test_cross_domain_transfer_is_conditioned():
 
 def test_conflicting_evidence_is_not_logical_negation():
     G=Graph();c=E["be7_conflict_c"]
-    G.add((c,RDF.type,E.BehaviouralEvidenceConflict))
+    G.add((c,RDF.type,E.EvidenceDisagreementRecord))
     G.add((c,E.conflictFirstFinding,E["finding_a_c"]))
     G.add((c,E.conflictSecondFinding,E["finding_b_c"]))
     assert E["finding_a_c"]!=E["finding_b_c"]

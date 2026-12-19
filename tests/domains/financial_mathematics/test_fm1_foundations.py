@@ -26,8 +26,8 @@ def test_ontology_identity_and_minimal_import(g):
 def test_registry_matches_declarations_exactly(g,reg):
  cs={str(x).split('/')[-1] for x in g.subjects(RDF.type,OWL.Class)}
  ps={str(x).split('/')[-1] for x in g.subjects(RDF.type,OWL.ObjectProperty)}
- assert cs==set(reg['phase_history']['FM1']['new_classes']) and len(cs)==13
- assert ps==set(reg['phase_history']['FM1']['new_object_properties']) and len(ps)==44
+ assert cs==set(reg['phase_history']['FM1']['new_classes']) and len(cs)==12
+ assert ps==set(reg['phase_history']['FM1']['new_object_properties']) and len(ps)==41
  assert reg['phase_history']['FM1']['new_classes']==reg['phase_history']['FM1']['new_classes']
  assert reg['phase_history']['FM1']['new_object_properties']==reg['phase_history']['FM1']['new_object_properties']
  assert not list(g.subjects(RDF.type,OWL.DatatypeProperty))
@@ -59,7 +59,7 @@ def test_synthetic_unseen_mechanism_is_representable(g):
  data.add((x.novel,E.financialMathematicalModelAccountStructure,x.unfamiliar_structure))
  data.add((x.novel,E.financialMathematicalModelAccountAssumption,x.assumption))
  data.add((x.alternative,RDF.type,E.FinancialMathematicalModelAccount))
- data.add((x.review,RDF.type,E.FinancialMathematicalGeneralisationAssessment))
+ data.add((x.review,RDF.type,E.ContextTransferAssessment))
  data.add((x.review,E.financialMathematicalGeneralisationAssessmentSource,x.novel))
  data.add((x.review,E.financialMathematicalGeneralisationAssessmentTarget,x.alternative))
  data.add((x.review,E.transferBridgePremise,x.conditional_bridge))
