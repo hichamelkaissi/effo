@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-evidence-reasoning> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-evidence-reasoning/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-investment-appraisal>,
+             <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference> ;
+ rdfs:label "Resource research, evidence and conditional reasoning"@en ;
+ rdfs:comment "Optional bridge for source-attributed research, evidence and model-scoped inference, reusing existing EFFO generalisation and conditional-reasoning vocabulary. A linked source, premise, rule, application or result does not establish an empirical fact, legal applicability or valid transfer."@en ;
+ rdfs:seeAlso <https://doi.org/10.4324/9781003213734>, <https://doi.org/10.1007/978-3-662-53022-1>, <https://www.legislation.gov.uk/ukpga/2020/22/section/1>, <https://www.legislation.gov.uk/ukpga/2008/27/section/10> .
+
+e:ResourceResearchAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Resource research account"@en ; rdfs:comment "Contextual account bringing together a resource-related research question, models, claims, evidence assessments or conditional inference applications. It may describe proposed, rival, incomplete, historical or hypothetical research; it is not proof of the claims, an observed event or a scientific consensus."@en .
+
+e:resourceResearchSubject a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:Entity ;
+ rdfs:label "has resource research subject"@en ; rdfs:comment "Resource, system, institution, activity or other subject considered, without implying ownership or occurrence."@en .
+e:resourceResearchContext a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:Context ;
+ rdfs:label "has resource research context"@en ; rdfs:comment "Context qualifying the research account, distinct from the scope of each separately identified model application or evidence assessment."@en .
+e:resourceResearchClaim a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has resource research claim"@en ; rdfs:comment "Proposition considered in the account, potentially conflicting, unsupported or hypothetical; the relation does not assert its truth."@en .
+e:resourceResearchSource a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has resource research source"@en ; rdfs:comment "Versioned source associated with the account; source association does not establish provenance of each claim or empirical reliability."@en .
+e:resourceResearchEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has resource research evidence assessment"@en ; rdfs:comment "Separate assessment concerning evidence or a claim, whose support, challenge and context must be represented independently."@en .
+e:resourceResearchModel a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "has resource research model"@en ; rdfs:comment "A model considered in the research account; neither empirical adequacy nor use in a particular application follows."@en .
+e:resourceResearchInferenceRule a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:ScopedInferenceRule ;
+ rdfs:label "considers scoped inference rule"@en ; rdfs:comment "A conditional rule considered by the account; its premises are not thereby adopted and the rule does not automatically fire."@en .
+e:resourceResearchModelApplication a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:ModelApplication ;
+ rdfs:label "considers resource research model application"@en ; rdfs:comment "Model application considered by the research account; linking it neither executes it nor endorses the result."@en .
+e:resourceResearchGeneralisationAssessment a owl:ObjectProperty ; rdfs:domain e:ResourceResearchAccount ; rdfs:range e:ScopedGeneralisationAssessment ;
+ rdfs:label "considers resource research generalisation assessment"@en ; rdfs:comment "Review of a proposed transfer between scoped interpretations; the link does not establish a warrant, truth or a new model premise."@en .

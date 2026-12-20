@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/energy-systems/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Fictional evidence records: the propositions below are considered, not asserted.
+ex:regionalElectricityMarket a e:ElectricityMarket .
+ex:regionalElectricitySystem a e:EnergySystem ;
+ e:energySystemInfrastructure ex:pumpedStorageFacility .
+ex:futureDemandAccount a e:EnergyDemandAccount ;
+ e:energySystemAccountSubject ex:regionalElectricitySystem ;
+ e:energySystemAccountContext ex:futureScenario ;
+ e:energySystemAccountProposition ex:futureDemandProposition ;
+ e:energySystemAccountObservation ex:futureDemandObservation .
+ex:futureDemandProposition a e:Proposition .
+ex:futureScenario a e:Context .
+ex:futureDemandObservation a e:PhysicalFlowObservation .
+ex:regionalHeatNetwork a e:EnergySystem .
+ex:heatSupplyAccount a e:EnergySupplyAccount ;
+ e:energySystemAccountSubject ex:regionalHeatNetwork ;
+ e:energySystemAccountContext ex:winterScenario .
+ex:winterScenario a e:Context .
+# An actual storage process is recorded independently of the future demand account.
+ex:pumpedStorageOperation a e:EnergyStorage ;
+ e:energyStorageInfrastructure ex:pumpedStorageFacility ;
+ e:energyStorageCarrier ex:storedWaterEnergyCarrier .

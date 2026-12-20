@@ -1,0 +1,46 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/integrated-resource-reasoning/> .
+
+# Fictional example: all conditions are stipulated for one model application.
+ex:energySystem a e:EnergySystem ; e:energySystemInfrastructure ex:facility .
+ex:energyDemand a e:EnergyDemandAccount ;
+ e:energySystemAccountSubject ex:energySystem ; e:energySystemAccountContext ex:scenario .
+ex:environmentalImpact a e:EnvironmentalImpactAccount ;
+ e:environmentalReferent ex:river ; e:environmentalInteractionContext ex:scenario ;
+ e:environmentalInteractionProposition ex:impactClaim .
+ex:governance a e:ResourceGovernanceAccount ;
+ e:resourceGovernanceSubject ex:energySystem ; e:resourceGovernanceContext ex:scenario ;
+ e:resourceGovernanceLimitAccount ex:limitDescription .
+ex:limitDescription a e:EnvironmentalLimitAccount ; e:environmentalLimitContext ex:scenario .
+ex:investmentAppraisal a e:ResourceInvestmentAppraisal ;
+ e:resourceInvestmentAppraisalSubject ex:energySystem ; e:resourceInvestmentAppraisalContext ex:scenario ;
+ e:resourceInvestmentAppraisalEnvironmentalValuation ex:environmentalValuation ;
+ e:resourceInvestmentAppraisalUncertainty ex:uncertainty .
+ex:environmentalValuation a e:EnvironmentalValuationAccount ; e:environmentalInteractionContext ex:scenario .
+ex:uncertainty a e:UncertaintyDescription .
+ex:research a e:ResourceResearchAccount ; e:resourceResearchSubject ex:energySystem ;
+ e:resourceResearchContext ex:scenario ; e:resourceResearchModel ex:model ;
+ e:resourceResearchClaim ex:impactClaim ; e:resourceResearchEvidenceAssessment ex:evidenceReview ;
+ e:resourceResearchModelApplication ex:application ; e:resourceResearchInferenceRule ex:conditionalRule .
+ex:evidenceReview a e:EvidenceAssessment .
+ex:impactClaim a e:Proposition .
+ex:scenario a e:Context .
+ex:application a e:ModelApplication ; e:usesSpecification ex:model ; e:applicationContext ex:scenario ;
+ e:applicationRule ex:conditionalRule, ex:followOnRule ;
+ e:applicationPremise ex:resourceInputPremise, ex:ecologicalBridgePremise .
+ex:conditionalRule a e:ScopedInferenceRule ; e:ruleSpecification ex:model ; e:ruleContext ex:scenario ;
+ e:rulePremise ex:resourceInputPremise, ex:ecologicalBridgePremise ; e:ruleConclusion ex:conditionalImpactConclusion .
+ex:followOnRule a e:ScopedInferenceRule ; e:ruleSpecification ex:model ; e:ruleContext ex:scenario ;
+ e:rulePremise ex:conditionalImpactConclusion ; e:ruleConclusion ex:conditionalAppraisalConclusion .
+# An external source reports a claim; this is not an adopted premise.
+ex:assertion a e:AssertionRecord ; e:assertsContent ex:impactClaim .
+
+# Fictional independent, non-energy comparison: no automatic transfer from the first application.
+ex:otherResearch a e:ResourceResearchAccount ; e:resourceResearchSubject ex:libraryNetwork ;
+ e:resourceResearchContext ex:otherScenario ; e:resourceResearchModel ex:otherModel ;
+ e:resourceResearchModelApplication ex:otherApplication .
+ex:otherScenario a e:Context .
+ex:otherApplication a e:ModelApplication ; e:usesSpecification ex:otherModel ; e:applicationContext ex:otherScenario ;
+ e:applicationRule ex:otherRule ; e:applicationPremise ex:otherInputPremise, ex:otherBridgePremise .
+ex:otherRule a e:ScopedInferenceRule ; e:ruleSpecification ex:otherModel ; e:ruleContext ex:otherScenario ;
+ e:rulePremise ex:otherInputPremise, ex:otherBridgePremise ; e:ruleConclusion ex:otherConclusion .

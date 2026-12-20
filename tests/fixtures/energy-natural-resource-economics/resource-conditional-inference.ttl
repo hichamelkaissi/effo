@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/resource-conditional-reasoning/> .
+
+# Authored, fictional conditional model, not a claim of a physical law.
+ex:research a e:ResourceResearchAccount ;
+ e:resourceResearchSubject ex:reservoir ; e:resourceResearchContext ex:resourceContext ;
+ e:resourceResearchModel ex:resourceModel ; e:resourceResearchInferenceRule ex:resourceRule ;
+ e:resourceResearchModelApplication ex:resourceApplication ; e:resourceResearchClaim ex:reportedClaim .
+ex:resourceApplication a e:ModelApplication ;
+ e:usesSpecification ex:resourceModel ; e:applicationContext ex:resourceContext ;
+ e:applicationRule ex:resourceRule, ex:consequenceRule ;
+ e:applicationPremise ex:observedTrendPremise, ex:bridgePremise .
+ex:resourceRule a e:ScopedInferenceRule ;
+ e:ruleSpecification ex:resourceModel ; e:ruleContext ex:resourceContext ;
+ e:rulePremise ex:observedTrendPremise, ex:bridgePremise ;
+ e:ruleConclusion ex:conditionalAvailabilityConclusion .
+ex:consequenceRule a e:ScopedInferenceRule ;
+ e:ruleSpecification ex:resourceModel ; e:ruleContext ex:resourceContext ;
+ e:rulePremise ex:conditionalAvailabilityConclusion ; e:ruleConclusion ex:conditionalPlanningConclusion .
+
+# Independently stated analogue in another domain: no automatic transfer.
+ex:otherResearch a e:ResourceResearchAccount ;
+ e:resourceResearchSubject ex:medicalSupplySystem ; e:resourceResearchContext ex:otherContext ;
+ e:resourceResearchModel ex:otherModel ; e:resourceResearchModelApplication ex:otherApplication .
+ex:otherApplication a e:ModelApplication ;
+ e:usesSpecification ex:otherModel ; e:applicationContext ex:otherContext ;
+ e:applicationRule ex:otherRule ; e:applicationPremise ex:otherTrendPremise, ex:otherBridgePremise .
+ex:otherRule a e:ScopedInferenceRule ;
+ e:ruleSpecification ex:otherModel ; e:ruleContext ex:otherContext ;
+ e:rulePremise ex:otherTrendPremise, ex:otherBridgePremise ; e:ruleConclusion ex:otherConditionalConclusion .
+
+# A source claim does not adopt a premise in either model application.
+ex:reportedClaim a e:Proposition .
+ex:sourceAssertion a e:AssertionRecord ; e:assertsContent ex:reportedClaim .

@@ -1,0 +1,42 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/resource-appraisal/> .
+
+# Fictional examples, not evidence of completed projects or validated estimates.
+ex:energyAppraisal a e:ResourceInvestmentAppraisal ;
+ e:resourceInvestmentAppraisalSubject ex:energyProject ;
+ e:resourceInvestmentAppraisalContext ex:energyContext ;
+ e:resourceInvestmentAppraisalClaim ex:projectClaim ;
+ e:resourceInvestmentAppraisalEnvironmentalValuation ex:ecosystemValuation ;
+ e:resourceInvestmentAppraisalFinancialScenario ex:financialScenario ;
+ e:resourceInvestmentAppraisalTimeConvention ex:discountConvention ;
+ e:resourceInvestmentAppraisalRiskSpecification ex:riskSpecification ;
+ e:resourceInvestmentAppraisalUncertainty ex:uncertaintyDescription ;
+ e:resourceInvestmentAppraisalGeneralisationAssessment ex:proposedTransfer .
+ex:ecosystemValuation a e:EnvironmentalValuationAccount ;
+ e:environmentalInteractionContext ex:energyContext .
+ex:financialScenario a e:ValuationScenarioSpecification ; e:scenarioContext ex:energyContext .
+ex:discountConvention a e:FinancialDiscountConventionAccount .
+ex:riskSpecification a e:RiskMeasurementSpecification .
+ex:uncertaintyDescription a e:UncertaintyDescription .
+ex:projectClaim a e:Proposition .
+ex:energyContext a e:Context .
+
+# Transfer is proposed, not warranted or asserted as true.
+ex:proposedTransfer a e:ScopedGeneralisationAssessment ;
+ e:scopedGeneralisationAssessmentSourceContext ex:sourceContext ;
+ e:scopedGeneralisationAssessmentTargetContext ex:energyContext ;
+ e:scopedGeneralisationAssessmentProposedPremise ex:transferPremise ;
+ e:scopedGeneralisationAssessmentCandidateConclusion ex:transferConclusion .
+ex:sourceContext a e:Context .
+ex:transferPremise a e:Proposition .
+ex:transferConclusion a e:Proposition .
+
+# A second non-energy case shares the appraisal pattern without assuming monetary valuation.
+ex:waterAppraisal a e:ResourceInvestmentAppraisal ;
+ e:resourceInvestmentAppraisalSubject ex:waterProject ;
+ e:resourceInvestmentAppraisalContext ex:waterContext ;
+ e:resourceInvestmentAppraisalEnvironmentalValuation ex:wetlandValuation ;
+ e:resourceInvestmentAppraisalUncertainty ex:waterUncertainty .
+ex:wetlandValuation a e:EnvironmentalValuationAccount ; e:environmentalInteractionContext ex:waterContext .
+ex:waterUncertainty a e:UncertaintyDescription .
+ex:waterContext a e:Context .

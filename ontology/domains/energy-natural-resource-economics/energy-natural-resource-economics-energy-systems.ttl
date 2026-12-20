@@ -1,0 +1,43 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-energy-systems> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-energy-systems/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-resource-allocation> ;
+ rdfs:label "Energy systems and markets"@en ;
+ rdfs:comment "An opt-in representation of energy systems, infrastructure, storage and contextual supply, demand, balance and security accounts. Accounts are distinct from actual processes and do not establish their claims or legal status."@en ;
+ rdfs:seeAlso <https://doi.org/10.1007/978-3-662-53022-1>, <https://www.legislation.gov.uk/ukpga/2023/52/section/213>, <https://www.legislation.gov.uk/ukpga/1989/29/section/4>, <https://www.legislation.gov.uk/ukpga/2023/52/section/163> .
+
+e:EnergySystem a owl:Class ; rdfs:subClassOf e:PersistentEntity ;
+ rdfs:label "Energy system"@en ; rdfs:comment "Identifiable arrangement involved in producing, converting, transporting, storing, distributing or using energy, at a stated scale. A system need not be centrally owned, operated, connected or economically optimal."@en .
+e:EnergyInfrastructure a owl:Class ; rdfs:subClassOf e:PersistentEntity ;
+ rdfs:label "Energy infrastructure"@en ; rdfs:comment "Identifiable physical facility, network or equipment used or intended for energy activities. Its classification does not establish operational status, ownership or legal authorisation."@en .
+e:EnergyStorage a owl:Class ; rdfs:subClassOf e:Process ;
+ rdfs:label "Energy storage"@en ; rdfs:comment "Actual retention of energy for a period through an identifiable physical medium or arrangement. It is distinct from storage capacity, a facility, a plan and a report; it need not be electricity storage."@en .
+e:EnergyDelivery a owl:Class ; rdfs:subClassOf e:Process ;
+ rdfs:label "Energy delivery"@en ; rdfs:comment "Actual movement or delivery of an energy carrier between locations or system components; it does not imply sale, transfer of ownership or a particular regulatory role."@en .
+e:EnergyMarket a owl:Class ; rdfs:subClassOf e:Market ;
+ rdfs:label "Energy market"@en ; rdfs:comment "An identified exchange setting involving an energy carrier or energy-related product, without assuming a market design, competition, price or equilibrium."@en .
+e:ElectricityMarket a owl:Class ; rdfs:subClassOf e:EnergyMarket ;
+ rdfs:label "Electricity market"@en ; rdfs:comment "Energy market in which electricity or an electricity-related product is exchanged; its classification does not identify a specific market mechanism or legal jurisdiction."@en .
+e:EnergySystemAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Energy system account"@en ; rdfs:comment "Contextual account describing or hypothesising features of an energy system, energy market or related activity. It can describe an observed, estimated, prospective or counterfactual case and is not itself that case."@en .
+e:EnergySupplyAccount a owl:Class ; rdfs:subClassOf e:EnergySystemAccount ;
+ rdfs:label "Energy supply account"@en ; rdfs:comment "An account considering actual, potential, offered or modelled energy supply in a specified setting; these interpretations must not be equated without evidence."@en .
+e:EnergyDemandAccount a owl:Class ; rdfs:subClassOf e:EnergySystemAccount ;
+ rdfs:label "Energy demand account"@en ; rdfs:comment "An account considering actual use, required energy, willingness to purchase or modelled demand in a specified setting; these interpretations must not be equated without evidence."@en .
+e:EnergyBalanceAccount a owl:Class ; rdfs:subClassOf e:EnergySystemAccount ;
+ rdfs:label "Energy balance account"@en ; rdfs:comment "An account considering the relationship among supply, demand, storage, losses or other changes for a stated boundary and period; neither physical balance nor market clearing is asserted by its existence."@en .
+e:EnergySecurityAssessment a owl:Class ; rdfs:subClassOf e:EnergySystemAccount ;
+ rdfs:label "Energy security assessment"@en ; rdfs:comment "A contextual assessment of continuity, availability, resilience or other specified dimensions of energy provision; no conclusion of security, affordability or statutory compliance is automatic."@en .
+
+e:energySystemInfrastructure a owl:ObjectProperty ; rdfs:domain e:EnergySystem ; rdfs:range e:EnergyInfrastructure ; rdfs:label "has energy system infrastructure"@en ; rdfs:comment "Infrastructure identified as part of an energy system; membership does not imply operation, exclusivity or ownership."@en .
+e:energyStorageCarrier a owl:ObjectProperty ; rdfs:domain e:EnergyStorage ; rdfs:range e:EnergyCarrier ; rdfs:label "has stored energy carrier"@en ; rdfs:comment "Energy carrier associated with an actual storage process; it need not have the same form as the input or final output."@en .
+e:energyStorageInfrastructure a owl:ObjectProperty ; rdfs:domain e:EnergyStorage ; rdfs:range e:EnergyInfrastructure ; rdfs:label "uses energy storage infrastructure"@en ; rdfs:comment "Infrastructure explicitly involved in an actual energy storage process; not all infrastructure is storage infrastructure."@en .
+e:energyDeliveryCarrier a owl:ObjectProperty ; rdfs:domain e:EnergyDelivery ; rdfs:range e:EnergyCarrier ; rdfs:label "has delivered energy carrier"@en ; rdfs:comment "Carrier associated with an actual energy delivery process, without a presumption of sale or ownership."@en .
+e:energySystemAccountSubject a owl:ObjectProperty ; rdfs:domain e:EnergySystemAccount ; rdfs:range e:Entity ; rdfs:label "has energy system account subject"@en ; rdfs:comment "System, market, activity or other entity considered in the account; using this relation does not assert it is an energy system."@en .
+e:energySystemAccountContext a owl:ObjectProperty ; rdfs:domain e:EnergySystemAccount ; rdfs:range e:Context ; rdfs:label "has energy system account context"@en ; rdfs:comment "Context qualifying the account, such as time, geography, institutional scope or scenario."@en .
+e:energySystemAccountProposition a owl:ObjectProperty ; rdfs:domain e:EnergySystemAccount ; rdfs:range e:Proposition ; rdfs:label "has energy system account proposition"@en ; rdfs:comment "Propositional content considered in the account, without asserting its truth, observed occurrence or support."@en .
+e:energySystemAccountModel a owl:ObjectProperty ; rdfs:domain e:EnergySystemAccount ; rdfs:range e:ModelSpecification ; rdfs:label "has energy system account model"@en ; rdfs:comment "A model considered or used by the account, without establishing predictive validity or the applicability of its assumptions."@en .
+e:energySystemAccountObservation a owl:ObjectProperty ; rdfs:domain e:EnergySystemAccount ; rdfs:range e:PhysicalQuantityObservation ; rdfs:label "has energy system physical observation"@en ; rdfs:comment "A physical observation considered in the account, not necessarily validated, current or comparable with other observations."@en .

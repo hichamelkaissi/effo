@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/environmental-interactions/> .
+
+# Fictional scenarios, not reports of actual events or proven causal effects.
+ex:energyImpact a e:EnvironmentalImpactAccount ;
+ e:environmentalReferent ex:river ;
+ e:environmentalInteractionHumanReferent ex:community ;
+ e:environmentalInteractionContext ex:energyScenario ;
+ e:environmentalInteractionProposition ex:temperatureChangeClaim ;
+ e:environmentalImpactPressureAccount ex:coolingPressure ;
+ e:environmentalImpactExposureAccount ex:riverExposure ;
+ e:environmentalImpactExternalityAccount ex:externalityAssessment ;
+ e:environmentalImpactObservation ex:riverMeasurement .
+ex:coolingPressure a e:EnvironmentalPressureAccount ;
+ e:environmentalInteractionContext ex:energyScenario .
+ex:riverExposure a e:EnvironmentalExposureAccount ;
+ e:environmentalReferent ex:river ; e:environmentalInteractionContext ex:energyScenario .
+ex:externalityAssessment a e:EnvironmentalExternalityAccount ;
+ e:provisionSubject ex:energyFacility ; e:provisionAffectedParty ex:community ;
+ e:provisionContext ex:energyScenario .
+ex:riverMeasurement a e:PhysicalQuantityObservation .
+ex:temperatureChangeClaim a e:Proposition .
+ex:energyScenario a e:Context .
+
+# A second scenario reuses the same impact pattern outside energy and finance.
+ex:agriculturalImpact a e:EnvironmentalImpactAccount ;
+ e:environmentalReferent ex:wetland ;
+ e:environmentalInteractionContext ex:landScenario ;
+ e:environmentalInteractionProposition ex:wetlandChangeClaim ;
+ e:environmentalImpactPressureAccount ex:landPressure .
+ex:landPressure a e:EnvironmentalPressureAccount .
+ex:landScenario a e:Context .
+ex:wetlandChangeClaim a e:Proposition .

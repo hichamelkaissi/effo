@@ -1,0 +1,11 @@
+# Energy and natural resource economics: foundations
+
+This opt-in extension is designed for EFFO main commit 78d47c48cd0e0d8fbe657593e1a61ac20c7ecd80. Copy the archive contents into the repository root. It imports EFFO's existing environmental resource dynamics and core measurement modules; resolve imports using the local ontology index, not by assuming W3ID has been updated.
+
+The foundation reuses NaturalResource, NaturalResourceExtraction, ResourceRegeneration, ResourceDynamicsAccount, environmentalInteractionProposition, environmentalInteractionContext, QuantityValue and existing economic activities. Physical stock and flow observations are information records and deliberately do not subclass the existing monetary StockMeasurement and FlowMeasurement. An energy carrier is not necessarily a material object: electricity is a carrier, not automatically a NaturalResource. Actual conversion is distinct from a report, forecast or model of it. Scarcity is assessed in context; it is not inferred solely from finite availability or a price.
+
+Use EFFO's existing epistemic and generalisation mechanisms to identify claims, evidence, scope, assumptions, and warrant. This module does not automatically infer a claim is true or a warrant applies to a novel case. The contribution supports knowledge graph representation; it does not by itself establish predictive validity or independent out-of-sample generalisation.
+
+Sources consulted for scope: Conrad, Resource Economics, second edition (2009), introductory description; Zweifel, Praktiknjo and Erdmann, Energy Economics (2017); Tietenberg and Lewis, Environmental and Natural Resource Economics (2023), introductory description; UK Energy Act 2023 and Climate Change Act 2008 section 4. The referenced legislation informs scope only and is not a rule engine or determination of legal applicability. Philosophy of science and epistemology guide separation of claims, evidence, models and actual occurrences; no formal theory of knowledge is asserted by classification.
+
+Run `python -m unittest discover -s tests/domains/energy-natural-resource-economics -p 'test_*.py'` in a complete checkout with RDFLib installed. Full repository and OWL reasoner validation is still required before merging. No W3ID publication is included.
