@@ -1,0 +1,38 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/political-economy-power-and-distribution> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-power-and-distribution/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/political-economy-representation-and-accountability>, <https://w3id.org/effo/ontology/domains/public-economics/expenditure-distribution-assessments> ;
+ rdfs:label "Political economy power and distribution"@en ;
+ rdfs:comment "Contextual accounts of political power and assessments of distribution and distributional conflict, with optional links to existing fiscal assessments."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2010/15/section/149>, <https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026> .
+
+e:PoliticalPowerAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
+ rdfs:label "Political power account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical capacity, opportunity or authority to affect collective decisions, institutions or outcomes; no actual power, control or successful influence follows."@en .
+e:PoliticalDistributionAssessment a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAssessment ;
+ rdfs:label "Political distribution assessment"@en ; rdfs:comment "A contextual assessment of reported, projected, proposed, modelled or hypothetical distribution or redistribution of resources, opportunities, costs, benefits, risks or influence in collective affairs. It does not establish actual effects, equity or intent."@en .
+e:PoliticalDistributionalConflictAssessment a owl:Class ; rdfs:subClassOf e:PoliticalDistributionAssessment ;
+ rdfs:label "Political distributional conflict assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical conflict or disagreement concerning a distribution or redistribution; it does not establish disagreement, common group preferences, intent or a zero-sum outcome."@en .
+
+e:politicalPowerSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalPowerAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
+ rdfs:label "considers subject in political power account"@en ; rdfs:comment "A subject whose possible or attributed political power is discussed, without establishing that subject has actual authority or influence."@en .
+e:politicalPowerInstitutionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalPowerAccount ; rdfs:range e:PoliticalInstitutionAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
+ rdfs:label "considers institution in political power account"@en ; rdfs:comment "An institutional description considered in an account of power, without establishing a rule, control or its effect."@en .
+e:politicalPowerDecisionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalPowerAccount ; rdfs:range e:CollectiveDecisionAccount ;
+ rdfs:label "considers collective decision in political power account"@en ; rdfs:comment "A related collective decision description, without asserting a decision occurred or that any subject influenced it."@en .
+e:politicalPowerProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalPowerAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
+ rdfs:label "considers proposition in political power account"@en ; rdfs:comment "A claim or assumption about power or influence; association does not establish its truth, direction or causality."@en .
+e:politicalDistributionAffectedSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
+ rdfs:label "considers affected subject in political distribution assessment"@en ; rdfs:comment "A subject described as potentially or actually affected within an assessment; no actual burden, benefit, entitlement, identity or group preference is established."@en .
+e:politicalDistributionPolicyAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:PublicPolicyAccount ; rdfs:subPropertyOf e:politicalEconomyPolicyAccount ;
+ rdfs:label "considers policy in political distribution assessment"@en ; rdfs:comment "A policy description considered in an assessment; no enactment, implementation or distributional effect follows."@en .
+e:politicalDistributionPowerAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:PoliticalPowerAccount ;
+ rdfs:label "considers power account in political distribution assessment"@en ; rdfs:comment "A power description considered alongside a distribution assessment, without establishing that power caused any distribution or the reverse."@en .
+e:politicalDistributionProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
+ rdfs:label "considers proposition in political distribution assessment"@en ; rdfs:comment "A claim, scenario or assumption concerning distribution, burden, benefit or conflict; neither its truth nor its evaluative standard follows."@en .
+e:politicalDistributionExpenditureAssessment a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:ExpenditureDistributionAssessmentSpecification ;
+ rdfs:label "considers expenditure distribution assessment in political distribution"@en ; rdfs:comment "A related public-economics assessment specification of expenditure or redistribution, without asserting that the assessments agree or that payments occurred."@en .
+e:politicalDistributionTaxIncidenceAssessment a owl:ObjectProperty ; rdfs:domain e:PoliticalDistributionAssessment ; rdfs:range e:TaxIncidenceAssessmentSpecification ;
+ rdfs:label "considers tax incidence assessment in political distribution"@en ; rdfs:comment "A related tax incidence assessment specification, without equating statutory and economic incidence or asserting an actual tax burden."@en .
