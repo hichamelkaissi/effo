@@ -1,0 +1,29 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-sources> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-sources/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-foundations> ;
+ rdfs:label "Entrepreneurial financing sources"@en ;
+ rdfs:comment "Open-ended contextual descriptions of financing sources and arrangements for entrepreneurial activities, distinct from actual funding or binding agreements."@en ;
+ rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/making-business-finance-work-for-you/starting-a-business>, <https://handbook.fca.org.uk/handbook/cobs4> .
+e:EntrepreneurialFundingSourceAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial funding source account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical source of resources for entrepreneurial activity. Sources may include founders, investors, lenders, public bodies, communities, internal operations or unfamiliar participants; no actual provision or ownership is implied."@en .
+e:EntrepreneurialFundingArrangementAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial funding arrangement account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financial or resource-provision arrangements associated with entrepreneurial activity. It may consider equity, debt, grants, crowdfunding or mixed and unfamiliar arrangements; it does not establish a binding agreement, transfer or entitlement."@en .
+e:EntrepreneurialFundingSourceAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial funding source assessment"@en ; rdfs:comment "A contextual assessment of possible or reported sources, availability, constraints or alternatives for entrepreneurial resources. It does not establish accessibility, an approved application, funding receipt or an optimal choice."@en .
+e:entrepreneurialFundingSourceSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingSourceAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
+ rdfs:label "has entrepreneurial funding source subject"@en ; rdfs:comment "A subject considered as a possible or reported resource source, including a person, organisation, activity or pool; the link does not establish actual provision, identity of a contracting party or beneficial ownership."@en .
+e:entrepreneurialFundingArrangementSourceAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingArrangementAccount ; rdfs:range e:EntrepreneurialFundingSourceAccount ;
+ rdfs:label "considers funding source in entrepreneurial funding arrangement"@en ; rdfs:comment "A source description considered within an arrangement account; no actual transaction, grant, lending or ownership follows."@en .
+e:entrepreneurialFundingSourceAssessmentSourceAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingSourceAssessment ; rdfs:range e:EntrepreneurialFundingSourceAccount ;
+ rdfs:label "considers funding source in entrepreneurial funding assessment"@en ; rdfs:comment "A source description considered by an assessment, without asserting availability, eligibility or funding."@en .
+e:entrepreneurialFundingSourceAssessmentArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingSourceAssessment ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
+ rdfs:label "considers funding arrangement in entrepreneurial funding assessment"@en ; rdfs:comment "An arrangement description considered by an assessment, without establishing approval, performance or agreement."@en .
+e:entrepreneurialFundingArrangementInstrument a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingArrangementAccount ; rdfs:range e:FinancialInstrument ;
+ rdfs:label "considers financial instrument in entrepreneurial funding arrangement"@en ; rdfs:comment "An identified financial instrument considered by an arrangement account, without asserting that it is issued, owned by a particular party, legally effective or involved in an actual funding event."@en .
+e:entrepreneurialFundingArrangementDecisionSituation a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingArrangementAccount ; rdfs:range e:DecisionSituation ; rdfs:subPropertyOf e:entrepreneurialFinanceDecisionSituation ;
+ rdfs:label "considers decision situation in entrepreneurial funding arrangement"@en ; rdfs:comment "A decision-situation description considered in the arrangement account; it does not imply a choice, actual agreement or transfer."@en .
+e:entrepreneurialFundingAssessmentNeedAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingSourceAssessment ; rdfs:range e:EntrepreneurialFinancingNeedAssessment ;
+ rdfs:label "considers financing need in entrepreneurial funding assessment"@en ; rdfs:comment "A related financing-need assessment, without implying an objective shortfall or that any source is available."@en .

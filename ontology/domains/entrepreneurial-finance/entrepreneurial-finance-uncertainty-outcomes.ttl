@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-uncertainty-outcomes> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-uncertainty-outcomes/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-over-time> ;
+ rdfs:label "Entrepreneurial finance uncertainty and outcomes"@en ;
+ rdfs:comment "Contextual descriptions of entrepreneurial financial uncertainty, venture outcomes and exits, without assuming actual events, universal pathways or causal effects."@en ;
+ rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/preparing-for-investor-exits>, <https://www.legislation.gov.uk/ukpga/1986/45> .
+e:EntrepreneurialUncertaintyAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial uncertainty assessment"@en ; rdfs:comment "A contextual assessment of reported, modelled or hypothetical uncertainty affecting entrepreneurial activity or its financing, without assuming a probability model, actual loss, failure or a particular outcome."@en .
+e:EntrepreneurialOutcomeAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial outcome account"@en ; rdfs:comment "A contextual description of a reported, observed-as-reported, proposed, projected or hypothetical outcome of entrepreneurial activity or financing, including growth, continuation, closure or other outcomes. It is not itself the outcome or proof of its cause."@en .
+e:EntrepreneurialExitAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialOutcomeAccount ;
+ rdfs:label "Entrepreneurial exit account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical exit or change in participation associated with an entrepreneurial venture. It is not itself an acquisition, sale, public offering, dissolution or realised gain or loss."@en .
+e:EntrepreneurialOutcomeAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial outcome assessment"@en ; rdfs:comment "A contextual assessment of reported, modelled, prospective or hypothetical entrepreneurial outcomes, interpretations or consequences, without asserting that an outcome occurred, a venture succeeded or failed, or a cause is established."@en .
+e:entrepreneurialOutcomeAssessmentOutcomeAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOutcomeAssessment ; rdfs:range e:EntrepreneurialOutcomeAccount ;
+ rdfs:label "considers outcome in entrepreneurial outcome assessment"@en ; rdfs:comment "An outcome description considered by an assessment; no actual outcome, classification or causal claim follows."@en .
+e:entrepreneurialOutcomeAssessmentUncertaintyAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOutcomeAssessment ; rdfs:range e:EntrepreneurialUncertaintyAssessment ;
+ rdfs:label "considers uncertainty in entrepreneurial outcome assessment"@en ; rdfs:comment "An uncertainty assessment considered with an outcome, without asserting a risk estimate or establishing causation."@en .
+e:entrepreneurialUncertaintyDescription a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialUncertaintyAssessment ; rdfs:range e:UncertaintyDescription ;
+ rdfs:label "considers uncertainty description in entrepreneurial uncertainty assessment"@en ; rdfs:comment "An uncertainty description considered in the assessment, not a realised loss or verified probability."@en .
+e:entrepreneurialUncertaintyFinancialRiskEstimate a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialUncertaintyAssessment ; rdfs:range e:FinancialRiskEstimate ;
+ rdfs:label "considers financial risk estimate in entrepreneurial uncertainty assessment"@en ; rdfs:comment "A method-qualified financial risk estimate considered in an uncertainty assessment; this does not imply that all uncertainty is probabilistic or that loss occurred."@en .
+e:entrepreneurialOutcomeMechanismRecord a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOutcomeAssessment ; rdfs:range e:EconomicMechanismRecord ;
+ rdfs:label "considers mechanism record in entrepreneurial outcome assessment"@en ; rdfs:comment "A model-local or attributed mechanism considered in an outcome assessment; association, hypothesis and established causation are not equated."@en .
+e:entrepreneurialOutcomeInvestmentAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOutcomeAccount ; rdfs:range e:EntrepreneurialInvestmentAccount ;
+ rdfs:label "considers investment in entrepreneurial outcome account"@en ; rdfs:comment "An investment description considered with an outcome account, without asserting that investment occurred or caused the outcome."@en .
+e:entrepreneurialExitSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialExitAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
+ rdfs:label "has entrepreneurial exit subject"@en ; rdfs:comment "A venture, investor, asset, organisation or other subject considered in an exit description, without asserting ownership, departure or a completed transaction."@en .
+e:entrepreneurialOutcomeRecordedResult a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOutcomeAccount ; rdfs:range e:RealisedOutcomeRecord ;
+ rdfs:label "considers realised outcome record in entrepreneurial outcome account"@en ; rdfs:comment "An identified recorded observation considered by an account, not an inference from the account that its claims are verified or caused by financing."@en .

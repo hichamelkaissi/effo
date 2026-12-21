@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-over-time> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-over-time/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-contracts-governance> ;
+ rdfs:label "Entrepreneurial financing over time"@en ;
+ rdfs:comment "Contextual descriptions of financing rounds, milestones, follow-on investments and changing arrangements without imposing a universal sequence."@en ;
+ rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/finance/a-guide-to-equity-funding-stages-for-your-business>, <https://www.legislation.gov.uk/ukpga/2006/46/section/551> .
+e:EntrepreneurialFundingRoundAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial funding round account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical fundraising round or financing episode associated with entrepreneurial activity; it is not itself a funding event, completed transaction or evidence of investment."@en .
+e:EntrepreneurialFinancingMilestoneAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial financing milestone account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical milestone relevant to entrepreneurial financing, including financial, operational or other conditions; its existence does not establish achievement, causation or contractual applicability."@en .
+e:EntrepreneurialFollowOnInvestmentAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialInvestmentAccount ;
+ rdfs:label "Entrepreneurial follow-on investment account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical investment considered in relation to earlier investment or financing; it need not be a separate funding round and is not an executed investment."@en .
+e:EntrepreneurialFinancingChangeAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial financing change assessment"@en ; rdfs:comment "A contextual assessment of reported, modelled, prospective or hypothetical changes in entrepreneurial financing arrangements or terms. It does not establish that any change occurred, is legally effective or caused an outcome."@en .
+e:entrepreneurialFundingRoundArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingRoundAccount ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
+ rdfs:label "considers funding arrangement in entrepreneurial funding round"@en ; rdfs:comment "An arrangement description considered in a round account; no funding, agreement or implementation follows."@en .
+e:entrepreneurialFundingRoundMilestone a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingRoundAccount ; rdfs:range e:EntrepreneurialFinancingMilestoneAccount ;
+ rdfs:label "considers milestone in entrepreneurial funding round"@en ; rdfs:comment "A milestone description considered in a round account, without establishing achievement or a binding funding condition."@en .
+e:entrepreneurialFinancingMilestoneProposition a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingMilestoneAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:entrepreneurialFinanceProposition ;
+ rdfs:label "has entrepreneurial financing milestone proposition"@en ; rdfs:comment "A proposition considered in a milestone account; the link does not assert its truth or that a milestone occurred."@en .
+e:entrepreneurialFinancingReferencePeriod a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:TemporalContext ; rdfs:subPropertyOf e:entrepreneurialFinanceContext ;
+ rdfs:label "has entrepreneurial financing reference period"@en ; rdfs:comment "A temporal context associated with a financing description, not proof that the described action occurred during that period."@en .
+e:entrepreneurialFollowOnPriorInvestment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFollowOnInvestmentAccount ; rdfs:range e:EntrepreneurialInvestmentAccount ;
+ rdfs:label "considers prior investment in entrepreneurial follow-on investment"@en ; rdfs:comment "A related earlier investment description; the link is directional and does not prove execution, identity of investors or a later outcome."@en .
+e:entrepreneurialFundingRoundInvestment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFundingRoundAccount ; rdfs:range e:EntrepreneurialInvestmentAccount ;
+ rdfs:label "considers investment in entrepreneurial funding round"@en ; rdfs:comment "An investment description considered in a round account, without asserting an executed investment or requiring that all round financing is investment."@en .
+e:entrepreneurialFinancingChangeEarlierArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingChangeAssessment ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
+ rdfs:label "considers earlier arrangement in entrepreneurial financing change assessment"@en ; rdfs:comment "An earlier arrangement description considered in a comparison, without asserting that it existed or changed."@en .
+e:entrepreneurialFinancingChangeLaterArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingChangeAssessment ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
+ rdfs:label "considers later arrangement in entrepreneurial financing change assessment"@en ; rdfs:comment "A later arrangement description considered in a comparison, without asserting that it existed or changed."@en .
