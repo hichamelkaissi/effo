@@ -1,0 +1,40 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/law-and-economics-contracts-and-exchange> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-contracts-and-exchange/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-property-rights>, <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-transaction-costs-contracts-organisation>, <https://w3id.org/effo/ontology/domains/fixed-income-credit/obligation-performance-assessments> ;
+ rdfs:label "Law and economics contracts and exchange"@en ;
+ rdfs:comment "Contextual accounts of contractual arrangements, terms and performance, and economic assessments, reusing existing agreement, institutional and performance vocabulary."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2015/15/section/62>, <https://www.legislation.gov.uk/ukpga/1977/50/section/11>, <https://doi.org/10.1017/9781009396059> .
+
+e:ContractualArrangementAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount, e:InstitutionalContractGovernanceAccount ;
+ rdfs:label "Contractual arrangement account"@en ; rdfs:comment "A contextual description of reported, proposed, disputed, modelled or hypothetical contractual or non-contractual arrangements governing exchange. It is not itself an agreement, acceptance, transaction or determination of legal validity or enforceability."@en .
+e:ContractTermsAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Contract terms account"@en ; rdfs:comment "A contextual description of reported, proposed, disputed, modelled or hypothetical contractual terms or contingencies. It does not establish that terms were agreed, exhaustive, fair, valid or enforceable."@en .
+e:ContractPerformanceAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Contract performance account"@en ; rdfs:comment "A contextual description of reported, proposed, disputed, modelled or hypothetical performance, non-performance, adjustment or renegotiation; it does not establish an action, obligation, breach or remedy."@en .
+e:ContractEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
+ rdfs:label "Contract economic assessment"@en ; rdfs:comment "A contextual assessment of possible economic, legal or social aspects of contractual or non-contractual exchange, including incentives, incompleteness and renegotiation; it does not establish effects, optimality, motives or legal conclusions."@en .
+
+e:contractualArrangementIdentifiedAgreement a owl:ObjectProperty ; rdfs:domain e:ContractualArrangementAccount ; rdfs:range e:EconomicAgreement ; rdfs:subPropertyOf e:institutionalContractGovernanceAccountAgreement ;
+ rdfs:label "considers identified agreement in contractual arrangement"@en ; rdfs:comment "An identified agreement considered by an account. This relation types its target as an EconomicAgreement; it does not establish legal enforceability. Use a proposition or account for a merely alleged or hypothetical agreement."@en .
+e:contractualArrangementTermsAccount a owl:ObjectProperty ; rdfs:domain e:ContractualArrangementAccount ; rdfs:range e:ContractTermsAccount ;
+ rdfs:label "considers terms account in contractual arrangement"@en ; rdfs:comment "A description of terms considered in the arrangement; no acceptance, completeness, fairness or enforceability follows."@en .
+e:contractualArrangementProposition a owl:ObjectProperty ; rdfs:domain e:ContractualArrangementAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition, e:institutionalContractGovernanceAccountClaim ;
+ rdfs:label "considers proposition in contractual arrangement"@en ; rdfs:comment "A claim or assumption about terms, agreement or governance; neither the proposition nor its legal interpretation is asserted as fact."@en .
+e:contractualArrangementPerformanceAccount a owl:ObjectProperty ; rdfs:domain e:ContractualArrangementAccount ; rdfs:range e:ContractPerformanceAccount ;
+ rdfs:label "considers performance account in contractual arrangement"@en ; rdfs:comment "A performance description related to the arrangement; it does not establish performance, breach or legal consequence."@en .
+e:contractualArrangementEnforceabilityAssessment a owl:ObjectProperty ; rdfs:domain e:ContractualArrangementAccount ; rdfs:range e:LegalEnforceabilityAssessment ;
+ rdfs:label "considers enforceability assessment in contractual arrangement"@en ; rdfs:comment "An identified existing legal enforceability assessment considered by an account. The link types its target as a LegalEnforceabilityAssessment; its conclusion and scope must be represented separately."@en .
+e:contractTermsProposition a owl:ObjectProperty ; rdfs:domain e:ContractTermsAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in contract terms account"@en ; rdfs:comment "A reported, proposed, disputed or hypothetical term, contingency or interpretation expressed as a proposition; its legal effect is not established."@en .
+e:contractEconomicAssessmentArrangement a owl:ObjectProperty ; rdfs:domain e:ContractEconomicAssessment ; rdfs:range e:ContractualArrangementAccount ;
+ rdfs:label "considers contractual arrangement in contract economic assessment"@en ; rdfs:comment "An arrangement description considered in an assessment, without establishing agreement, actual exchange or its effects."@en .
+e:contractEconomicAssessmentIncompleteAgreement a owl:ObjectProperty ; rdfs:domain e:ContractEconomicAssessment ; rdfs:range e:InstitutionalIncompleteAgreementAssessment ;
+ rdfs:label "considers incomplete agreement assessment in contract economics"@en ; rdfs:comment "An identified assessment of contractual incompleteness; this link does not establish omissions, reasons for them, or that incompleteness is desirable."@en .
+e:contractEconomicAssessmentPerformance a owl:ObjectProperty ; rdfs:domain e:ContractEconomicAssessment ; rdfs:range e:ObligationPerformanceAssessment ;
+ rdfs:label "considers obligation performance assessment in contract economics"@en ; rdfs:comment "An identified assessment concerning an obligation and its performance; this link does not prove an obligation, default, breach or loss."@en .
+e:contractEconomicAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:ContractEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in contract economic assessment"@en ; rdfs:comment "A claim or assumption about contractual behaviour, costs, benefits, completeness or outcomes; association does not imply truth or causation."@en .

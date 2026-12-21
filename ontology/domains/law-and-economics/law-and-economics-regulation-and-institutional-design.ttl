@@ -1,0 +1,38 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/law-and-economics-regulation-and-institutional-design> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-regulation-and-institutional-design/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-enforcement-and-dispute-resolution> ;
+ rdfs:label "Law and economics regulation and institutional design"@en ;
+ rdfs:comment "Contextual accounts of institutional and regulatory design, implementation and economic assessment, reusing institutional configurations and applicability and compliance assessments."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2006/51/section/21>, <https://www.legislation.gov.uk/ukpga/2015/20/section/108> .
+
+e:InstitutionalDesignAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount, e:InstitutionalConfigurationAccount ;
+ rdfs:label "Institutional design account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical arrangements of rules, actors and practices, formal or informal. It is not itself an institution, an implemented design or evidence that a design is effective."@en .
+e:RegulatoryDesignAccount a owl:Class ; rdfs:subClassOf e:InstitutionalDesignAccount ;
+ rdfs:label "Regulatory design account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical arrangements for regulatory objectives, instruments, oversight or enforcement; it does not establish authority, applicability, adoption, compliance or effect."@en .
+e:RegulatoryImplementationAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Regulatory implementation account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical implementation or administration of a regulatory arrangement; no action, compliance, legal applicability or outcome follows."@en .
+e:RegulatoryEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
+ rdfs:label "Regulatory economic assessment"@en ; rdfs:comment "A contextual assessment of possible economic, legal or social implications of an institutional or regulatory design, including costs, benefits, risks, distribution or behavioural responses; it does not establish causation, efficiency, compliance or a normative conclusion."@en .
+
+e:institutionalDesignSubject a owl:ObjectProperty ; rdfs:domain e:InstitutionalDesignAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in institutional design account"@en ; rdfs:comment "A person, organisation, population, rule, resource or model representation considered in the account, without establishing authority, participation or actual institutional effect."@en .
+e:institutionalDesignProposition a owl:ObjectProperty ; rdfs:domain e:InstitutionalDesignAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition, e:institutionalConfigurationAccountClaim ;
+ rdfs:label "considers proposition in institutional design account"@en ; rdfs:comment "An attributed, disputed, model-relative or hypothetical proposition about a design, rule or practice; association does not establish its truth, adoption or applicability."@en .
+e:regulatoryDesignImplementationAccount a owl:ObjectProperty ; rdfs:domain e:RegulatoryDesignAccount ; rdfs:range e:RegulatoryImplementationAccount ;
+ rdfs:label "considers implementation in regulatory design"@en ; rdfs:comment "A related implementation description; neither the design nor its implementation is established as actual or legally effective."@en .
+e:regulatoryDesignEnforcementAccount a owl:ObjectProperty ; rdfs:domain e:RegulatoryDesignAccount ; rdfs:range e:EnforcementAccount ;
+ rdfs:label "considers enforcement in regulatory design"@en ; rdfs:comment "An enforcement description considered in a regulatory design, without establishing actual enforcement or effectiveness."@en .
+e:regulatoryDesignApplicabilityAssessment a owl:ObjectProperty ; rdfs:domain e:RegulatoryDesignAccount ; rdfs:range e:RegulatoryApplicabilityAssessment ;
+ rdfs:label "considers applicability assessment in regulatory design"@en ; rdfs:comment "An identified regulatory applicability assessment considered in a design account; its scope and conclusion require separate representation and no legal applicability follows from this link."@en .
+e:regulatoryImplementationComplianceAssessment a owl:ObjectProperty ; rdfs:domain e:RegulatoryImplementationAccount ; rdfs:range e:InstitutionalComplianceAssessment ;
+ rdfs:label "considers compliance assessment in regulatory implementation"@en ; rdfs:comment "An identified assessment of reported conduct against a rule or agreement; the link does not establish conduct, a binding duty, compliance or breach."@en .
+e:regulatoryImplementationProposition a owl:ObjectProperty ; rdfs:domain e:RegulatoryImplementationAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in regulatory implementation"@en ; rdfs:comment "An attributed or hypothetical claim about implementation, administration or effects; neither the claim nor its legal interpretation is established."@en .
+e:regulatoryEconomicAssessmentDesignAccount a owl:ObjectProperty ; rdfs:domain e:RegulatoryEconomicAssessment ; rdfs:range e:InstitutionalDesignAccount ;
+ rdfs:label "considers institutional design in regulatory economic assessment"@en ; rdfs:comment "A design description considered in an economic assessment, without establishing adoption, applicability, implementation or consequences."@en .
+e:regulatoryEconomicAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:RegulatoryEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in regulatory economic assessment"@en ; rdfs:comment "A claim or assumption about regulatory costs, risks, benefits, distribution or outcomes; no observed effect, causality or evaluative standard follows."@en .

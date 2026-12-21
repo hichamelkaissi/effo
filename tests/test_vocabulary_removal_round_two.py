@@ -31,7 +31,7 @@ def test_round_two_declarations_and_reviewed_holds():
                      if isinstance(term, URIRef) and str(term).startswith(str(E))]
             declarations.update(terms)
             # The reviewed migration inventory predates these later domains.
-            if not {'energy-natural-resource-economics', 'real-estate-urban-economics', 'health-economics', 'household-finance', 'entrepreneurial-finance', 'political-economy'}.intersection(path.parts):
+            if not {'energy-natural-resource-economics', 'real-estate-urban-economics', 'health-economics', 'household-finance', 'entrepreneurial-finance', 'political-economy', 'law-and-economics'}.intersection(path.parts):
                 migration_baseline.update(terms)
 
     assert Counter(kind for kind, _ in migration_baseline) == {
@@ -136,5 +136,6 @@ def test_shared_string_fields_preserve_model_and_temporal_reference_types():
     assert (CASE.interval, RDF.type, E.StatisticalReferencePeriod) in data
     assert (CASE.observation, RDF.type, E.StatisticalReferencePeriod) not in data
     assert (CASE.interval, RDF.type, E.StatisticalReferenceInstant) not in data
+
 
 

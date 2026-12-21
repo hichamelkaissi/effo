@@ -1,0 +1,19 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/legal-economic-transfer/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:assessment a e:LawAndEconomicsContextTransferAssessment ;
+ e:transferSourceEntity ex:sourceArrangement ; e:transferTargetEntity ex:healthAllocationCase ;
+ e:transferSourceContext ex:sourceContext ; e:transferTargetContext ex:targetContext ;
+ e:transferBridgePremise ex:bridgeClaim ; e:transferEvaluationClaim ex:transferClaim ;
+ e:lawAndEconomicsProposition ex:mechanismClaim ; e:lawAndEconomicsMechanismRecord ex:mechanism ;
+ e:lawAndEconomicsEvidenceAssessment ex:evidenceReview ; e:lawAndEconomicsSource ex:sourceVersion .
+ex:sourceArrangement a e:LegalArrangementAccount .
+ex:healthAllocationCase a e:Entity ; rdfs:comment "A fictional health resource-allocation case considered as a target."@en .
+ex:sourceContext a e:Context .
+ex:targetContext a e:Context .
+ex:bridgeClaim a e:Proposition ; rdfs:comment "A fictional hypothesis asks whether similar incentives are present in both contexts."@en .
+ex:transferClaim a e:Proposition ; rdfs:comment "A fictional source questions whether the proposed transfer is warranted."@en .
+ex:mechanismClaim a e:Proposition ; rdfs:comment "A model-relative claim about rules and resource allocation, not an established causal effect."@en .
+ex:mechanism a e:EconomicMechanismRecord ; e:mechanismClaim ex:mechanismClaim .
+ex:evidenceReview a e:EvidenceAssessment ; e:assessmentTarget ex:transferClaim .
+ex:sourceVersion a e:SourceVersion .

@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/law-and-economics-property-rights> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-property-rights/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-foundations>, <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets> ;
+ rdfs:label "Law and economics property rights"@en ;
+ rdfs:comment "Contextual accounts of property rights and resource use, and assessments of their economic implications, using existing institutional and real-estate vocabulary."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/Geo5/15-16/20/section/1>, <https://www.legislation.gov.uk/ukpga/2002/9/contents> .
+
+e:PropertyRightsAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount, e:InstitutionalRightsArrangementAccount ;
+ rdfs:label "Property rights account"@en ; rdfs:comment "A contextual description of reported, claimed, contested, proposed, modelled or hypothetical allocation, use, transfer or exclusion concerning resources and entitlements. It is not itself a right, title, possession, resource transfer or legal determination; it can describe formal or informal arrangements."@en .
+e:PropertyUseAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Property use account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical access, possession, control or use of a resource, without establishing actual use, authority, title or exclusivity."@en .
+e:PropertyRightsEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
+ rdfs:label "Property rights economic assessment"@en ; rdfs:comment "A contextual assessment of possible legal, social or economic implications of an allocation of rights, access or resource use, without establishing validity, actual behaviour, causation, efficiency or a normative conclusion."@en .
+
+e:propertyRightsSubject a owl:ObjectProperty ; rdfs:domain e:PropertyRightsAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in property rights account"@en ; rdfs:comment "A subject such as a resource, person, population or model case considered in a property rights account; no ownership, legal personality or participation follows."@en .
+e:propertyRightsProposition a owl:ObjectProperty ; rdfs:domain e:PropertyRightsAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition, e:institutionalRightsArrangementAccountClaim ;
+ rdfs:label "considers proposition in property rights account"@en ; rdfs:comment "An attributed, contested, hypothetical or model-relative proposition about property, access, exclusion or transfer; linking it does not assert its truth or an actual entitlement."@en .
+e:propertyRightsIdentifiedRight a owl:ObjectProperty ; rdfs:domain e:PropertyRightsAccount ; rdfs:range e:EconomicRight ; rdfs:subPropertyOf e:institutionalRightsArrangementAccountRight ;
+ rdfs:label "considers identified right in property rights account"@en ; rdfs:comment "An identifiable entitlement considered by the account. This relation types its target as an EconomicRight; no legal title, applicability, validity or satisfaction follows. Use a proposition for a merely alleged or hypothetical entitlement."@en .
+e:propertyRightsTenureAccount a owl:ObjectProperty ; rdfs:domain e:PropertyRightsAccount ; rdfs:range e:PropertyTenureAccount ;
+ rdfs:label "considers tenure in property rights account"@en ; rdfs:comment "A related land or built-space tenure description; it does not establish occupancy, title or an enforceable lease."@en .
+e:propertyRightsUseAccount a owl:ObjectProperty ; rdfs:domain e:PropertyRightsAccount ; rdfs:range e:PropertyUseAccount ;
+ rdfs:label "considers use in property rights account"@en ; rdfs:comment "A related description of access, possession or resource use, without establishing that it occurred or that a right permits it."@en .
+e:propertyUseSubject a owl:ObjectProperty ; rdfs:domain e:PropertyUseAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in property use account"@en ; rdfs:comment "A person, resource or other subject described in an account of use; no actual control or use follows."@en .
+e:propertyRightsAssessmentAccount a owl:ObjectProperty ; rdfs:domain e:PropertyRightsEconomicAssessment ; rdfs:range e:PropertyRightsAccount ;
+ rdfs:label "considers property rights account in economic assessment"@en ; rdfs:comment "A property-rights description considered by an economic assessment, without establishing an entitlement or economic consequence."@en .
+e:propertyRightsAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:PropertyRightsEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in property rights economic assessment"@en ; rdfs:comment "A claim or assumption about effects, allocation or welfare considered in an assessment; no truth, causality or evaluative standard is implied."@en .

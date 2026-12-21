@@ -1,0 +1,42 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/law-and-economics-enforcement-and-dispute-resolution> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-enforcement-and-dispute-resolution/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-liability-and-harm> ;
+ rdfs:label "Law and economics enforcement and dispute resolution"@en ;
+ rdfs:comment "Contextual accounts of enforcement, disputes and their resolution, and assessments of their possible economic consequences, including formal and informal arrangements."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1996/23/section/1>, <https://www.justice.gov.uk/courts/procedure-rules/civil/rules/pd_pre-action_conduct> .
+
+e:EnforcementAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount, e:InstitutionalEnforcementArrangementAccount ;
+ rdfs:label "Enforcement account"@en ; rdfs:comment "A contextual description of reported, proposed, contested, modelled or hypothetical formal or informal arrangements to secure observance, compliance or performance; it is not itself an enforcement action and does not establish applicability, compliance or effectiveness."@en .
+e:DisputeAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Dispute account"@en ; rdfs:comment "A contextual description of reported, alleged, proposed, modelled or hypothetical disagreement, complaint or conflict; it is not itself a dispute occurrence or a determination of the merits."@en .
+e:DisputeResolutionAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Dispute resolution account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical formal or informal processes or outcomes for handling disputes, including negotiation, adjudication or community processes; no process, decision, settlement or legal effect follows."@en .
+e:DisputeResolutionEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
+ rdfs:label "Dispute resolution economic assessment"@en ; rdfs:comment "A contextual assessment of possible legal, social or economic implications of enforcement or dispute resolution, including incentives, costs, access and outcomes; it does not establish effectiveness, fairness, causation or actual behaviour."@en .
+
+e:enforcementProposition a owl:ObjectProperty ; rdfs:domain e:EnforcementAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition, e:institutionalEnforcementArrangementAccountClaim ;
+ rdfs:label "considers proposition in enforcement account"@en ; rdfs:comment "An attributed or hypothetical claim concerning enforcement, monitoring or compliance; neither its truth nor an enforcement occurrence follows."@en .
+e:enforcementSubject a owl:ObjectProperty ; rdfs:domain e:EnforcementAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in enforcement account"@en ; rdfs:comment "A person, organisation, community or other subject considered in an enforcement description; no authority, participation or action follows."@en .
+e:disputeProposition a owl:ObjectProperty ; rdfs:domain e:DisputeAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in dispute account"@en ; rdfs:comment "A claim, allegation or competing interpretation considered in a dispute description; the link does not assert the claim."@en .
+e:disputeSubject a owl:ObjectProperty ; rdfs:domain e:DisputeAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in dispute account"@en ; rdfs:comment "A subject described as involved or potentially involved in a dispute; participation, legal standing and responsibility are not established."@en .
+e:disputeRightsAccount a owl:ObjectProperty ; rdfs:domain e:DisputeAccount ; rdfs:range e:InstitutionalRightsDisputeAccount ;
+ rdfs:label "considers rights dispute account"@en ; rdfs:comment "A related description of competing claims concerning institutional rights or rules; no actual dispute, right or adjudication follows."@en .
+e:disputeResolutionDisputeAccount a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionAccount ; rdfs:range e:DisputeAccount ;
+ rdfs:label "considers dispute in dispute resolution account"@en ; rdfs:comment "A dispute description considered by a resolution description, without asserting that the dispute or process occurred or was resolved."@en .
+e:disputeResolutionRemedyAccount a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionAccount ; rdfs:range e:RemedyAccount ;
+ rdfs:label "considers remedy in dispute resolution account"@en ; rdfs:comment "A related description of a remedy or proposed corrective measure, without establishing an award, settlement, entitlement or payment."@en .
+e:disputeResolutionEnforcementAccount a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionAccount ; rdfs:range e:EnforcementAccount ;
+ rdfs:label "considers enforcement in dispute resolution account"@en ; rdfs:comment "A related enforcement description, without establishing an enforcement action, compliance or efficacy."@en .
+e:disputeResolutionProposition a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in dispute resolution account"@en ; rdfs:comment "A claim or assumption concerning a process, decision or outcome; it is not thereby established."@en .
+e:disputeResolutionAssessmentAccount a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionEconomicAssessment ; rdfs:range e:DisputeResolutionAccount ;
+ rdfs:label "considers dispute resolution in economic assessment"@en ; rdfs:comment "A resolution description considered in an assessment, without establishing that a process or outcome occurred."@en .
+e:disputeResolutionAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:DisputeResolutionEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in dispute resolution economic assessment"@en ; rdfs:comment "An attributed or hypothetical claim about costs, incentives, access, fairness or outcomes; neither truth nor causation follows."@en .

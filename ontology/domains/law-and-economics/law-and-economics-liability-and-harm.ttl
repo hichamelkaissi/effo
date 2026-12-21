@@ -1,0 +1,42 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/law-and-economics-liability-and-harm> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-liability-and-harm/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-contracts-and-exchange> ;
+ rdfs:label "Law and economics liability and harm"@en ;
+ rdfs:comment "Contextual descriptions of harm, liability and remedies and assessments of their possible economic implications, without inferring actual loss, legal responsibility, causation or payment."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2006/29/section/1>, <https://www.legislation.gov.uk/ukpga/1978/47/section/1> .
+
+e:HarmAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Harm account"@en ; rdfs:comment "A contextual description of reported, alleged, proposed, modelled or hypothetical harm, loss or adverse consequence; it is not itself an injury, loss occurrence or proof of causation."@en .
+e:LiabilityAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Liability account"@en ; rdfs:comment "A contextual description of reported, alleged, proposed, modelled or hypothetical legal responsibility or financial liability; it is not itself a binding duty, financial position, legal determination or proof of fault."@en .
+e:RemedyAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
+ rdfs:label "Remedy account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical remedy, compensation or corrective measure; it does not establish entitlement, award, payment or effectiveness."@en .
+e:LiabilityEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
+ rdfs:label "Liability economic assessment"@en ; rdfs:comment "A contextual assessment of possible legal, social or economic implications of liability, risk, harm or remedies, including precautions and deterrence; it does not establish actual harm, legal responsibility, causal effects, efficient behaviour or a normative conclusion."@en .
+
+e:harmAffectedSubject a owl:ObjectProperty ; rdfs:domain e:HarmAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers affected subject in harm account"@en ; rdfs:comment "A subject described as possibly or actually affected, such as a person, population, resource or model case; actual harm and victim status are not established."@en .
+e:harmProposition a owl:ObjectProperty ; rdfs:domain e:HarmAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in harm account"@en ; rdfs:comment "An attributed or hypothetical claim concerning harm, loss, risk or causation; the proposition is not thereby established."@en .
+e:liabilitySubject a owl:ObjectProperty ; rdfs:domain e:LiabilityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:lawAndEconomicsSubject ;
+ rdfs:label "considers subject in liability account"@en ; rdfs:comment "A subject considered in relation to possible, alleged or reported liability; no legal responsibility or fault follows."@en .
+e:liabilityHarmAccount a owl:ObjectProperty ; rdfs:domain e:LiabilityAccount ; rdfs:range e:HarmAccount ;
+ rdfs:label "considers harm in liability account"@en ; rdfs:comment "A related description of harm; association alone does not establish harm, causation, duty, liability or a legal claim."@en .
+e:liabilityRemedyAccount a owl:ObjectProperty ; rdfs:domain e:LiabilityAccount ; rdfs:range e:RemedyAccount ;
+ rdfs:label "considers remedy in liability account"@en ; rdfs:comment "A related remedy description, without establishing an entitlement, award or payment."@en .
+e:liabilityProposition a owl:ObjectProperty ; rdfs:domain e:LiabilityAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in liability account"@en ; rdfs:comment "An attributed, disputed, proposed or hypothetical claim about responsibility, duty or liability; no finding or truth is asserted."@en .
+e:remedyProposition a owl:ObjectProperty ; rdfs:domain e:RemedyAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in remedy account"@en ; rdfs:comment "A claim or assumption concerning a possible remedy, award or corrective action; no entitlement or action follows."@en .
+e:liabilityEconomicAssessmentLiabilityAccount a owl:ObjectProperty ; rdfs:domain e:LiabilityEconomicAssessment ; rdfs:range e:LiabilityAccount ;
+ rdfs:label "considers liability in economic assessment"@en ; rdfs:comment "A liability description considered in an economic assessment; no liability, harm or behavioural consequence follows."@en .
+e:liabilityEconomicAssessmentHarmAccount a owl:ObjectProperty ; rdfs:domain e:LiabilityEconomicAssessment ; rdfs:range e:HarmAccount ;
+ rdfs:label "considers harm in liability economic assessment"@en ; rdfs:comment "A harm description considered in an economic assessment, without establishing a realised loss or its cause."@en .
+e:liabilityEconomicAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:LiabilityEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
+ rdfs:label "considers proposition in liability economic assessment"@en ; rdfs:comment "A claim or assumption about risk, causation, incentives, remedies or consequences, without asserting its truth or normative validity."@en .
+e:liabilityContractPerformanceAccount a owl:ObjectProperty ; rdfs:domain e:LiabilityAccount ; rdfs:range e:ContractPerformanceAccount ;
+ rdfs:label "considers contract performance in liability account"@en ; rdfs:comment "A contract performance description considered in a liability account; no contract, breach, liability or causal link is established."@en .
