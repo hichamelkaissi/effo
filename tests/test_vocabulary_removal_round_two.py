@@ -22,14 +22,19 @@ def test_round_two_declarations_and_reviewed_holds():
     retired = {URIRef(row['iri']) for row in decisions}
     assert len(decisions) == len(retired) == 62
     declarations = Counter()
+    migration_baseline = Counter()
     for path in (ROOT / 'ontology').rglob('*.ttl'):
         graph = Graph().parse(path)
         assert all(retired.isdisjoint(triple) for triple in graph), path
         for kind in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty):
-            declarations.update((kind, term) for term in graph.subjects(RDF.type, kind)
-                                if isinstance(term, URIRef) and str(term).startswith(str(E)))
+            terms = [(kind, term) for term in graph.subjects(RDF.type, kind)
+                     if isinstance(term, URIRef) and str(term).startswith(str(E))]
+            declarations.update(terms)
+            # The reviewed migration inventory predates the energy domain.
+            if 'energy-natural-resource-economics' not in path.parts:
+                migration_baseline.update(terms)
 
-    assert Counter(kind for kind, _ in declarations) == {
+    assert Counter(kind for kind, _ in migration_baseline) == {
         OWL.Class: 1638, OWL.ObjectProperty: 5059, OWL.DatatypeProperty: 251,
     }
     for row in decisions:
