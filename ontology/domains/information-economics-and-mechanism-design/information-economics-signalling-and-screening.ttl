@@ -1,0 +1,37 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/information-economics-signalling-and-screening> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-signalling-and-screening/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/information-economics-asymmetry-and-agency> ;
+ rdfs:label "Information economics signalling and screening"@en ;
+ rdfs:comment "Contextual accounts of signalling and screening linked to existing model specifications without asserting actual communication, inference or outcomes."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2012/21/section/89>, <https://www.legislation.gov.uk/ukpga/2012/6/section/2> .
+e:SignallingAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Signalling account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical communication or action considered as potentially informative; no actual message, intent, credible signal or inference follows."@en .
+e:ScreeningAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Screening account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical attempts or arrangements to distinguish subjects, information or characteristics; no actual screening, self-selection or accurate classification follows."@en .
+e:SignallingScreeningAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
+ rdfs:label "Signalling and screening assessment"@en ; rdfs:comment "A contextual assessment of possible information, incentive or economic implications of signalling or screening; it does not establish communication, separation, equilibrium, causation, efficiency or truth."@en .
+e:signallingSubject a owl:ObjectProperty ; rdfs:domain e:SignallingAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in signalling account"@en ; rdfs:comment "A sender, receiver, population, model participant or other subject considered in the account; no actual role, action or knowledge follows."@en .
+e:signallingProposition a owl:ObjectProperty ; rdfs:domain e:SignallingAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in signalling account"@en ; rdfs:comment "An attributed or hypothetical claim about a signal, interpretation, response or disclosure, without asserting its truth or communication."@en .
+e:signallingGameSpecification a owl:ObjectProperty ; rdfs:domain e:SignallingAccount ; rdfs:range e:SignallingGame ;
+ rdfs:label "considers signalling game specification"@en ; rdfs:comment "An existing modelled signalling game considered by the account; it does not establish that the game represents real behaviour or an equilibrium."@en .
+e:signallingSignalChoice a owl:ObjectProperty ; rdfs:domain e:SignallingAccount ; rdfs:range e:SignalChoice ;
+ rdfs:label "considers signal choice in signalling account"@en ; rdfs:comment "A model-specific candidate signal or action, not an actual observed choice or proof of credibility."@en .
+e:screeningSubject a owl:ObjectProperty ; rdfs:domain e:ScreeningAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in screening account"@en ; rdfs:comment "A person, group, option, model participant or other subject considered in screening; no actual classification or participation follows."@en .
+e:screeningProposition a owl:ObjectProperty ; rdfs:domain e:ScreeningAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in screening account"@en ; rdfs:comment "A claim or assumption about screening, attributes or selection, without asserting its truth or a realised selection."@en .
+e:screeningGameSpecification a owl:ObjectProperty ; rdfs:domain e:ScreeningAccount ; rdfs:range e:ScreeningGame ;
+ rdfs:label "considers screening game specification"@en ; rdfs:comment "An existing modelled screening game considered in an account; no actual process, equilibrium or verified inference follows."@en .
+e:screeningContractSpecification a owl:ObjectProperty ; rdfs:domain e:ScreeningAccount ; rdfs:range e:ScreeningContract ;
+ rdfs:label "considers screening contract specification"@en ; rdfs:comment "An abstract contract or allocation in a screening model, distinct from an actual agreement or a legally binding contract."@en .
+e:signallingScreeningAssessmentSignallingAccount a owl:ObjectProperty ; rdfs:domain e:SignallingScreeningAssessment ; rdfs:range e:SignallingAccount ;
+ rdfs:label "considers signalling in signalling and screening assessment"@en ; rdfs:comment "A signalling description considered by an assessment, without establishing communication or effect."@en .
+e:signallingScreeningAssessmentScreeningAccount a owl:ObjectProperty ; rdfs:domain e:SignallingScreeningAssessment ; rdfs:range e:ScreeningAccount ;
+ rdfs:label "considers screening in signalling and screening assessment"@en ; rdfs:comment "A screening description considered by an assessment, without establishing screening or effect."@en .
+e:signallingScreeningAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SignallingScreeningAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in signalling and screening assessment"@en ; rdfs:comment "An attributed, model-relative or hypothetical claim about signals, selection or outcomes; no claim is established by the link."@en .

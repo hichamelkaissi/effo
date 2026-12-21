@@ -1,0 +1,35 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/information-economics-acquisition-and-disclosure> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-acquisition-and-disclosure/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/information-economics-auctions-and-matching> ;
+ rdfs:label "Information acquisition and disclosure"@en ;
+ rdfs:comment "Contextual accounts of information acquisition and disclosure and assessments of information quality, without asserting actual communication, access or accuracy."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/eur/2014/596/article/17>, <https://www.legislation.gov.uk/ukpga/2018/12/section/38> .
+e:InformationAcquisitionAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Information acquisition account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical information acquisition, observation or learning; it does not establish actual access, knowledge, learning or accuracy."@en .
+e:InformationDisclosureAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Information disclosure account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, disputed or hypothetical communication or disclosure; it does not establish actual disclosure, audience access, truth, consent or legal compliance."@en .
+e:InformationQualityAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
+ rdfs:label "Information quality assessment"@en ; rdfs:comment "A contextual assessment of possible accuracy, reliability, relevance, completeness, timeliness or other qualities of information; it does not establish truth, an objective universal standard or empirical validity."@en .
+e:informationAcquisitionSubject a owl:ObjectProperty ; rdfs:domain e:InformationAcquisitionAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in information acquisition account"@en ; rdfs:comment "A person, population, model participant or other subject considered in an acquisition account; no actual access, knowledge or action follows."@en .
+e:informationAcquisitionProposition a owl:ObjectProperty ; rdfs:domain e:InformationAcquisitionAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in information acquisition account"@en ; rdfs:comment "An attributed or hypothetical claim concerning acquisition, observation or learning; association does not establish the claim or an acquisition event."@en .
+e:informationAcquisitionBeliefRecord a owl:ObjectProperty ; rdfs:domain e:InformationAcquisitionAccount ; rdfs:range e:BeliefRecord ; rdfs:subPropertyOf e:informationEconomicsBeliefRecord ;
+ rdfs:label "considers belief record in information acquisition"@en ; rdfs:comment "A related attributed belief record; no actual belief update, accuracy or rationality follows."@en .
+e:informationDisclosureSubject a owl:ObjectProperty ; rdfs:domain e:InformationDisclosureAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in information disclosure account"@en ; rdfs:comment "A source, audience, model participant or other subject considered in a disclosure account; no actual communication, access or legal duty follows."@en .
+e:informationDisclosureProposition a owl:ObjectProperty ; rdfs:domain e:InformationDisclosureAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in information disclosure account"@en ; rdfs:comment "A proposition considered in connection with disclosure; the proposition is not asserted or necessarily communicated."@en .
+e:informationDisclosureSource a owl:ObjectProperty ; rdfs:domain e:InformationDisclosureAccount ; rdfs:range e:SourceVersion ; rdfs:subPropertyOf e:informationEconomicsSource ;
+ rdfs:label "considers source version in information disclosure"@en ; rdfs:comment "A source version associated with a disclosure description; no public availability, accuracy or legal status follows."@en .
+e:informationQualityAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:InformationQualityAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in information quality assessment"@en ; rdfs:comment "Information, a source, a model representation or other subject considered in a quality assessment, without certifying quality or truth."@en .
+e:informationQualityAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:InformationQualityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in information quality assessment"@en ; rdfs:comment "An attributed or hypothetical claim about information quality or its consequences; neither the claim nor the quality is established."@en .
+e:informationQualityAssessmentAcquisitionAccount a owl:ObjectProperty ; rdfs:domain e:InformationQualityAssessment ; rdfs:range e:InformationAcquisitionAccount ;
+ rdfs:label "considers acquisition in information quality assessment"@en ; rdfs:comment "An acquisition description considered in an assessment, without implying it occurred or produced accurate information."@en .
+e:informationQualityAssessmentDisclosureAccount a owl:ObjectProperty ; rdfs:domain e:InformationQualityAssessment ; rdfs:range e:InformationDisclosureAccount ;
+ rdfs:label "considers disclosure in information quality assessment"@en ; rdfs:comment "A disclosure description considered in an assessment; no disclosure, legal compliance or quality conclusion follows."@en .

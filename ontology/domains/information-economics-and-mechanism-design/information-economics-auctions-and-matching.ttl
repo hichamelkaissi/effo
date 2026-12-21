@@ -1,0 +1,37 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/information-economics-auctions-and-matching> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-auctions-and-matching/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/information-economics-mechanisms-and-allocation>, <https://w3id.org/effo/ontology/domains/labour-economics-matching>, <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms> ;
+ rdfs:label "Information economics auctions and matching"@en ;
+ rdfs:comment "Descriptions of auctions, bids and matching mechanisms, outcomes and assessments, without assuming actual exchange, participation, implementation or optimality."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/uksi/2014/2011/body>, <https://www.legislation.gov.uk/ukpga/2023/54/section/19> .
+e:AuctionMechanismSpecification a owl:Class ; rdfs:subClassOf e:MechanismDesignSpecification ;
+ rdfs:label "Auction mechanism specification"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical allocation arrangement involving bids or competitive offers; no actual auction, exchange, price, winning bid or efficiency follows."@en .
+e:MatchingMechanismSpecification a owl:Class ; rdfs:subClassOf e:MechanismDesignSpecification ;
+ rdfs:label "Matching mechanism specification"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical process for pairing or assigning participants, resources or opportunities; no money, actual match, stability or efficiency is presumed."@en .
+e:AuctionBidAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Auction bid account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical bid or competitive offer; it does not establish an actual bid, truthful valuation, acceptance or legal commitment."@en .
+e:MatchingOutcomeAccount a owl:Class ; rdfs:subClassOf e:MechanismOutcomeAccount ;
+ rdfs:label "Matching outcome account"@en ; rdfs:comment "A contextual description of a proposed, reported, predicted or hypothetical matching or assignment outcome; no actual match, acceptance, stability or optimality follows."@en .
+e:MarketDesignAssessment a owl:Class ; rdfs:subClassOf e:MechanismDesignAssessment ;
+ rdfs:label "Market design assessment"@en ; rdfs:comment "A contextual assessment of proposed, modelled or reported allocation arrangements including auctions or matching; no market operation, feasibility, efficiency, stability or legal compliance follows."@en .
+e:auctionMechanismBidAccount a owl:ObjectProperty ; rdfs:domain e:AuctionMechanismSpecification ; rdfs:range e:AuctionBidAccount ;
+ rdfs:label "considers bid account in auction mechanism"@en ; rdfs:comment "A bid description considered in an auction mechanism; it does not establish a bid, ranking, award or transaction."@en .
+e:auctionBidSubject a owl:ObjectProperty ; rdfs:domain e:AuctionBidAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in auction bid account"@en ; rdfs:comment "A subject considered in relation to a bid description, without establishing actual participation, a bid or agency."@en .
+e:auctionBidProposition a owl:ObjectProperty ; rdfs:domain e:AuctionBidAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in auction bid account"@en ; rdfs:comment "A claim or assumption about a bid, valuation or offer; the claim is not asserted."@en .
+e:auctionMechanismMarketSpecification a owl:ObjectProperty ; rdfs:domain e:AuctionMechanismSpecification ; rdfs:range e:MarketMechanismSpecification ;
+ rdfs:label "considers market mechanism in auction specification"@en ; rdfs:comment "A related market mechanism specification, without asserting a functioning market, actual auction or transaction."@en .
+e:matchingMechanismLabourSpecification a owl:ObjectProperty ; rdfs:domain e:MatchingMechanismSpecification ; rdfs:range e:LabourMatchingMechanism ;
+ rdfs:label "considers labour matching mechanism in matching specification"@en ; rdfs:comment "A related labour-matching description, without establishing a vacancy, hire or real match."@en .
+e:matchingMechanismOutcomeAccount a owl:ObjectProperty ; rdfs:domain e:MatchingMechanismSpecification ; rdfs:range e:MatchingOutcomeAccount ; rdfs:subPropertyOf e:mechanismDesignOutcomeAccount ;
+ rdfs:label "considers matching outcome in matching mechanism"@en ; rdfs:comment "A matching-outcome description, without establishing an actual pairing, equilibrium or stability."@en .
+e:matchingOutcomeSubject a owl:ObjectProperty ; rdfs:domain e:MatchingOutcomeAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in matching outcome account"@en ; rdfs:comment "A subject considered in a matching outcome description, without establishing actual participation, pairing or acceptance."@en .
+e:marketDesignAssessmentMechanism a owl:ObjectProperty ; rdfs:domain e:MarketDesignAssessment ; rdfs:range e:MechanismDesignSpecification ; rdfs:subPropertyOf e:mechanismDesignAssessmentSpecification ;
+ rdfs:label "considers mechanism in market design assessment"@en ; rdfs:comment "A mechanism description considered in an assessment, without establishing operation, validity or outcome."@en .
+e:marketDesignAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:MarketDesignAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:mechanismDesignAssessmentProposition ;
+ rdfs:label "considers proposition in market design assessment"@en ; rdfs:comment "An attributed, model-relative or hypothetical claim concerning allocation, incentives or outcomes, without asserting truth or proof."@en .

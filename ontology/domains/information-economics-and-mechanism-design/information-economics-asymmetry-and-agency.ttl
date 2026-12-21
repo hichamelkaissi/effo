@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/information-economics-asymmetry-and-agency> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-asymmetry-and-agency/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/information-economics-foundations> ;
+ rdfs:label "Information asymmetry and agency"@en ;
+ rdfs:comment "Contextual descriptions and assessments of information asymmetry and agency; model-specific mechanisms do not become empirical or legal facts."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2015/4/section/3>, <https://www.legislation.gov.uk/ukpga/2012/6/section/2> .
+e:InformationAsymmetryAccount a owl:Class ; rdfs:subClassOf e:InformationStructureAccount ;
+ rdfs:label "Information asymmetry account"@en ; rdfs:comment "A contextual description of reported, proposed, disputed, modelled or hypothetical differences in information, observability or access across subjects; it does not establish actual knowledge, concealment, exploitation or adverse outcomes."@en .
+e:PrincipalAgentAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
+ rdfs:label "Principal agent account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical relationship in which one party's actions or information are considered relevant to another; no actual delegation, legal agency, motive or conflicting preference follows."@en .
+e:InformationAsymmetryAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
+ rdfs:label "Information asymmetry assessment"@en ; rdfs:comment "A contextual assessment of possible implications of information differences or limited observability; it does not establish actual asymmetry, strategic conduct, causation, welfare loss or a universal model."@en .
+e:informationAsymmetrySubject a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in information asymmetry account"@en ; rdfs:comment "A person, group, model participant or other subject considered in an account, without asserting knowledge, participation or information access."@en .
+e:informationAsymmetryProposition a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in information asymmetry account"@en ; rdfs:comment "An attributed or hypothetical claim concerning information, hidden characteristics, unobserved actions or observability; the claim is not asserted."@en .
+e:principalAgentPrincipalSubject a owl:ObjectProperty ; rdfs:domain e:PrincipalAgentAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers principal subject in principal agent account"@en ; rdfs:comment "A subject described in a principal role in the account; it does not establish actual authority, legal standing or a mandate."@en .
+e:principalAgentAgentSubject a owl:ObjectProperty ; rdfs:domain e:PrincipalAgentAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers agent subject in principal agent account"@en ; rdfs:comment "A subject described in an agent role in the account; it does not establish an actual agent, delegated action or legal agency."@en .
+e:principalAgentInformationAsymmetryAccount a owl:ObjectProperty ; rdfs:domain e:PrincipalAgentAccount ; rdfs:range e:InformationAsymmetryAccount ; rdfs:subPropertyOf e:informationEconomicsStructureAccount ;
+ rdfs:label "considers information asymmetry in principal agent account"@en ; rdfs:comment "A related information-asymmetry description; no actual information difference, incentive conflict or outcome follows."@en .
+e:informationAsymmetryAssessmentAccount a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAssessment ; rdfs:range e:InformationAsymmetryAccount ; rdfs:subPropertyOf e:informationEconomicsStructureAccount ;
+ rdfs:label "considers information asymmetry account in assessment"@en ; rdfs:comment "A description considered by an assessment, without establishing that the described difference exists."@en .
+e:informationAsymmetryAssessmentAdverseSelectionMechanism a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAssessment ; rdfs:range e:AdverseSelectionMechanism ;
+ rdfs:label "considers adverse selection mechanism in information asymmetry assessment"@en ; rdfs:comment "An existing modelled selection mechanism considered by an assessment; no empirical selection or loss follows."@en .
+e:informationAsymmetryAssessmentMoralHazardMechanism a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAssessment ; rdfs:range e:MoralHazardMechanism ;
+ rdfs:label "considers moral hazard mechanism in information asymmetry assessment"@en ; rdfs:comment "An existing modelled hidden-action mechanism considered by an assessment; no actual action, misconduct or causal effect follows."@en .
+e:informationAsymmetryAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:InformationAsymmetryAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in information asymmetry assessment"@en ; rdfs:comment "A model-relative, attributed or hypothetical claim about information and outcomes; its truth or causal status is not established."@en .

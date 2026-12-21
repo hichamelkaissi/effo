@@ -1,0 +1,31 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/information-economics-incentives-and-participation> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-incentives-and-participation/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/information-economics-signalling-and-screening> ;
+ rdfs:label "Information economics incentives and participation"@en ;
+ rdfs:comment "Contextual assessments of incentive and participation conditions using existing model-relative condition specifications without asserting their satisfaction."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2015/15/section/62>, <https://www.legislation.gov.uk/ukpga/2018/12/section/40A>, <https://doi.org/10.1017/CBO9780511835216.004> .
+e:IncentiveCompatibilityAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
+ rdfs:label "Incentive compatibility assessment"@en ; rdfs:comment "A contextual assessment of a reported, proposed, modelled or hypothetical incentive-compatibility claim or condition under specified assumptions; it does not establish satisfaction, truthful conduct, rationality, equilibrium or empirical validity."@en .
+e:ParticipationConditionAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
+ rdfs:label "Participation condition assessment"@en ; rdfs:comment "A contextual assessment of a reported, proposed, modelled or hypothetical participation condition or outside option; it does not establish satisfaction, actual participation, informed consent, legality or welfare."@en .
+e:incentiveCompatibilityAssessmentCondition a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityAssessment ; rdfs:range e:IncentiveCompatibilityCondition ;
+ rdfs:label "considers condition in incentive compatibility assessment"@en ; rdfs:comment "An existing model-relative incentive-compatibility condition considered by an assessment; its presence does not assert it is satisfied or applicable outside its model."@en .
+e:incentiveCompatibilityAssessmentModel a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityAssessment ; rdfs:range e:ModelSpecification ;
+ rdfs:label "considers model in incentive compatibility assessment"@en ; rdfs:comment "An identified model specification considered by an assessment, without establishing mathematical correctness, empirical fit or a condition's satisfaction."@en .
+e:incentiveCompatibilityAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in incentive compatibility assessment"@en ; rdfs:comment "A model participant, person, mechanism or other subject considered in an assessment; no action, preference or rationality follows."@en .
+e:incentiveCompatibilityAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in incentive compatibility assessment"@en ; rdfs:comment "An attributed, disputed or model-relative claim about incentives or deviations; association does not assert the claim or its proof."@en .
+e:participationConditionAssessmentCondition a owl:ObjectProperty ; rdfs:domain e:ParticipationConditionAssessment ; rdfs:range e:ParticipationCondition ;
+ rdfs:label "considers condition in participation condition assessment"@en ; rdfs:comment "An existing model-relative participation condition considered by an assessment; the link does not establish that it is satisfied or that anyone participates."@en .
+e:participationConditionAssessmentModel a owl:ObjectProperty ; rdfs:domain e:ParticipationConditionAssessment ; rdfs:range e:ModelSpecification ;
+ rdfs:label "considers model in participation condition assessment"@en ; rdfs:comment "An identified model specification considered in an assessment, without establishing its correctness, applicability or a participation outcome."@en .
+e:participationConditionAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:ParticipationConditionAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
+ rdfs:label "considers subject in participation condition assessment"@en ; rdfs:comment "A model participant, person, group or other subject considered by the assessment; no actual participation, consent or legal capacity follows."@en .
+e:participationConditionAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:ParticipationConditionAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
+ rdfs:label "considers proposition in participation condition assessment"@en ; rdfs:comment "An attributed or hypothetical claim about participation, alternatives, costs or benefits; no truth, satisfaction or normative conclusion follows."@en .
+e:incentiveCompatibilityAssessmentParticipationAssessment a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityAssessment ; rdfs:range e:ParticipationConditionAssessment ;
+ rdfs:label "considers participation assessment in incentive compatibility assessment"@en ; rdfs:comment "A related participation assessment; neither condition's satisfaction nor a logical implication between conditions follows."@en .
