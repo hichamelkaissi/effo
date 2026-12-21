@@ -1,0 +1,35 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-ecosystems-access> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-ecosystems-access/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-uncertainty-outcomes> ;
+ rdfs:label "Entrepreneurial finance ecosystems and access"@en ;
+ rdfs:comment "Contextual descriptions of entrepreneurial financing ecosystems, participants, networks and access, without assuming actual relationships, funding or causal effects."@en ;
+ rdfs:seeAlso <https://www.british-business-bank.co.uk/fund-managers/our-investment-strategy/regional-angels-programme>, <https://www.legislation.gov.uk/uksi/2001/544> .
+e:EntrepreneurialFinanceEcosystemAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial finance ecosystem account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical environment, network or institutional setting relevant to entrepreneurial finance. Its scope may be local, regional, global or otherwise defined; it is not proof of a complete or functioning ecosystem."@en .
+e:EntrepreneurialFinanceParticipantAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial finance participant account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical participant or role in entrepreneurial finance, including entrepreneurs, funders, intermediaries and other actors. It does not establish actual participation, authorisation or a particular legal status."@en .
+e:EntrepreneurialFinanceNetworkAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial finance network account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical relationships among entrepreneurial finance participants or other subjects. It does not establish actual connections, network completeness, influence or causal effects."@en .
+e:EntrepreneurialFinanceAccessAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
+ rdfs:label "Entrepreneurial finance access assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical access to finance, opportunities or intermediaries for entrepreneurial activity. It does not establish funding, exclusion, discrimination, approval or a universal access criterion."@en .
+e:entrepreneurialEcosystemParticipantAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceEcosystemAccount ; rdfs:range e:EntrepreneurialFinanceParticipantAccount ;
+ rdfs:label "considers participant account in entrepreneurial finance ecosystem"@en ; rdfs:comment "A participant description considered in an ecosystem account; the link does not establish actual membership or legal status."@en .
+e:entrepreneurialParticipantSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceParticipantAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
+ rdfs:label "has entrepreneurial finance participant subject"@en ; rdfs:comment "A person, organisation, model representation, population or other subject considered by a participant description, without establishing a specific role or actual participation."@en .
+e:entrepreneurialEcosystemNetworkAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceEcosystemAccount ; rdfs:range e:EntrepreneurialFinanceNetworkAccount ;
+ rdfs:label "considers network account in entrepreneurial finance ecosystem"@en ; rdfs:comment "A network description considered in the ecosystem account; no connection, financing or causation follows."@en .
+e:entrepreneurialNetworkParticipantAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceNetworkAccount ; rdfs:range e:EntrepreneurialFinanceParticipantAccount ;
+ rdfs:label "considers participant account in entrepreneurial finance network"@en ; rdfs:comment "A participant description considered in a network account; it does not establish a tie, membership or a complete network."@en .
+e:entrepreneurialEcosystemInstitutionalRule a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceEcosystemAccount ; rdfs:range e:InstitutionalRule ;
+ rdfs:label "considers institutional rule in entrepreneurial finance ecosystem"@en ; rdfs:comment "An identified rule considered in an ecosystem account; its applicability, enforcement and legal effect are not inferred."@en .
+e:entrepreneurialEcosystemAccessAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceEcosystemAccount ; rdfs:range e:EntrepreneurialFinanceAccessAssessment ;
+ rdfs:label "considers access assessment in entrepreneurial finance ecosystem"@en ; rdfs:comment "An access assessment considered in an ecosystem description, without establishing a particular access or distributional finding."@en .
+e:entrepreneurialAccessFundingSourceAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccessAssessment ; rdfs:range e:EntrepreneurialFundingSourceAccount ;
+ rdfs:label "considers funding source in entrepreneurial finance access assessment"@en ; rdfs:comment "A funding source description considered in an access assessment; this does not establish eligibility, accessibility or funding."@en .
+e:entrepreneurialAccessSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccessAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
+ rdfs:label "has entrepreneurial finance access assessment subject"@en ; rdfs:comment "A venture, person, population, place or other subject considered in the assessment, without establishing actual exclusion, access or a group-wide outcome."@en .
+e:entrepreneurialNetworkRelationshipAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceNetworkAccount ; rdfs:range e:EntrepreneurialFinancingRelationshipAccount ;
+ rdfs:label "considers relationship account in entrepreneurial finance network"@en ; rdfs:comment "A relationship description considered in the network account; the link does not establish an actual tie or contract."@en .
