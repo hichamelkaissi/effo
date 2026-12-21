@@ -1,0 +1,53 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/integrated-urban-reasoning/> .
+
+# Fictional integrated knowledge-graph example; claims are not observations.
+ex:land a e:LandArea .
+ex:building a e:BuiltStructure .
+ex:useDescription a e:LandUseAccount ; e:landUseAccountSubject ex:land ;
+ e:landUseAccountContext ex:urbanContext ; e:landUseAccountProposition ex:landUseClaim .
+ex:occupancy a e:PropertyOccupancyAccount ; e:propertyOccupancySubject ex:building ;
+ e:propertyOccupancyContext ex:urbanContext ; e:propertyOccupancyProposition ex:occupancyClaim .
+ex:accessibility a e:SpatialAccessibilityAssessment ; e:spatialInteractionReferent ex:building, ex:station ;
+ e:spatialInteractionContext ex:urbanContext ; e:spatialInteractionProposition ex:accessibilityClaim .
+ex:housingNeed a e:HousingNeedAssessment ; e:housingAssessmentSubject ex:population ;
+ e:housingAssessmentContext ex:urbanContext ; e:housingAssessmentProposition ex:housingClaim .
+ex:valuation a e:PropertyValuationAccount ; e:propertyValuationSubject ex:building ;
+ e:propertyValuationContext ex:urbanContext ; e:propertyValuationProposition ex:valuationClaim .
+ex:policy a e:LandUsePolicyAccount ; e:spatialPlanningSubject ex:land ;
+ e:spatialPlanningContext ex:urbanContext ; e:spatialPlanningProposition ex:policyClaim .
+# Existing energy-domain concepts are loaded independently for this cross-domain example.
+ex:energySystem a e:EnergySystem .
+ex:energySupply a e:EnergySupplyAccount ; e:energySystemAccountSubject ex:energySystem ;
+ e:energySystemAccountContext ex:urbanContext ; e:energySystemAccountProposition ex:energyClaim .
+ex:research a e:SpatialResearchAccount ; e:spatialResearchSubject ex:land ;
+ e:spatialResearchContext ex:urbanContext ; e:spatialResearchModel ex:urbanModel ;
+ e:spatialResearchClaim ex:accessibilityClaim ; e:spatialResearchEvidenceAssessment ex:evidenceReview ;
+ e:spatialResearchModelApplication ex:urbanApplication ; e:spatialResearchInferenceRule ex:urbanRule .
+ex:evidenceReview a e:EvidenceAssessment .
+ex:urbanContext a e:Context .
+ex:urbanApplication a e:ModelApplication ; e:usesSpecification ex:urbanModel ; e:applicationContext ex:urbanContext ;
+ e:applicationRule ex:urbanRule, ex:followOnRule ; e:applicationPremise ex:spatialPremise, ex:energyBridgePremise .
+ex:urbanRule a e:ScopedInferenceRule ; e:ruleSpecification ex:urbanModel ; e:ruleContext ex:urbanContext ;
+ e:rulePremise ex:spatialPremise, ex:energyBridgePremise ; e:ruleConclusion ex:conditionalAccessConclusion .
+ex:followOnRule a e:ScopedInferenceRule ; e:ruleSpecification ex:urbanModel ; e:ruleContext ex:urbanContext ;
+ e:rulePremise ex:conditionalAccessConclusion ; e:ruleConclusion ex:conditionalPlanningConclusion .
+# A claim reported by a source is not automatically adopted as a premise.
+ex:assertion a e:AssertionRecord ; e:assertsContent ex:accessibilityClaim .
+ex:landUseClaim a e:Proposition .
+ex:occupancyClaim a e:Proposition .
+ex:accessibilityClaim a e:Proposition .
+ex:housingClaim a e:Proposition .
+ex:valuationClaim a e:Proposition .
+ex:policyClaim a e:Proposition .
+ex:energyClaim a e:Proposition .
+
+# Independently authored non-urban case; no cross-context transfer is presumed.
+ex:otherResearch a e:SpatialResearchAccount ; e:spatialResearchSubject ex:medicalSupplyNetwork ;
+ e:spatialResearchContext ex:otherContext ; e:spatialResearchModel ex:otherModel ;
+ e:spatialResearchModelApplication ex:otherApplication .
+ex:otherContext a e:Context .
+ex:otherApplication a e:ModelApplication ; e:usesSpecification ex:otherModel ; e:applicationContext ex:otherContext ;
+ e:applicationRule ex:otherRule ; e:applicationPremise ex:otherInputPremise, ex:otherBridgePremise .
+ex:otherRule a e:ScopedInferenceRule ; e:ruleSpecification ex:otherModel ; e:ruleContext ex:otherContext ;
+ e:rulePremise ex:otherInputPremise, ex:otherBridgePremise ; e:ruleConclusion ex:otherConclusion .

@@ -1,0 +1,11 @@
+# Real estate valuation and investment
+
+Install stages 1–4, then overlay this archive at the EFFO repository root. Explicitly import `https://w3id.org/effo/ontology/domains/real-estate-urban-economics-valuation-investment` and resolve imports locally. Local validation uses EFFO ontology baseline `d868d3cadead9fcf023c3afca34d9cca1a97d986`, plus stages 1–5. W3ID and existing profiles are not changed.
+
+The module connects property valuation accounts and investment appraisals to existing `ValuationRecord`, `ValuationScenarioSpecification`, `FinancialCashFlowScheduleAccount`, `RiskSituationSpecification`, `UncertaintyDescription` and `ScopedGeneralisationAssessment`. A valuation record is a monetary assessment; a property valuation account can discuss one without being that result. Modelled cash flows are not payments, and a valuation is not necessarily the transaction price. No one valuation formula, discount rate, probability, risk-return relationship, market-clearing outcome or global accounting standard is asserted.
+
+Use separately scoped claims, evidence assessments, context, method, proposed transfer premise and source attribution. An assessment or analogy does not supply an empirical warrant or adopt a model premise. The included fictional investment examples describe alternative contexts; they are not independent evaluations on unseen research.
+
+Sources: Geltner, *Commercial Real Estate Analysis and Investments* (2010), pp. 187–188, for risk, return and portfolio context; IFRS 13 and the RICS valuation standards for context-dependent valuation practices. IFRS 13 concerns fair-value measurement when applicable; neither IFRS applicability nor professional compliance follows from using this vocabulary. The attached philosophy references inform the separation of claims, valuations, evidence, assumptions and actual transactions.
+
+With stages 1–5 overlaid and RDFLib available, run `python -m unittest discover -s tests/domains/real-estate-urban-economics -p 'test_*.py'`. Full repository Python/SHACL, independent OWL reasoner and blinded unseen-paper evaluation remain outstanding. Stage 1 contains a historical inventory test update; reconcile it with any upstream changes before overlaying.

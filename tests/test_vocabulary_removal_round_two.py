@@ -31,7 +31,7 @@ def test_round_two_declarations_and_reviewed_holds():
                      if isinstance(term, URIRef) and str(term).startswith(str(E))]
             declarations.update(terms)
             # The reviewed migration inventory predates the energy domain.
-            if 'energy-natural-resource-economics' not in path.parts:
+            if not {'energy-natural-resource-economics', 'real-estate-urban-economics'}.intersection(path.parts):
                 migration_baseline.update(terms)
 
     assert Counter(kind for kind, _ in migration_baseline) == {

@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/spatial-reasoning/> .
+
+# Authored conditional example, not a claimed empirical urban law.
+ex:urbanResearch a e:SpatialResearchAccount ; e:spatialResearchSubject ex:urbanArea ;
+ e:spatialResearchContext ex:urbanContext ; e:spatialResearchModel ex:urbanModel ;
+ e:spatialResearchClaim ex:reportedClaim ; e:spatialResearchInferenceRule ex:urbanRule ;
+ e:spatialResearchModelApplication ex:urbanApplication .
+ex:urbanApplication a e:ModelApplication ; e:usesSpecification ex:urbanModel ;
+ e:applicationContext ex:urbanContext ; e:applicationRule ex:urbanRule, ex:followOnRule ;
+ e:applicationPremise ex:spatialInputPremise, ex:accessibilityBridgePremise .
+ex:urbanRule a e:ScopedInferenceRule ; e:ruleSpecification ex:urbanModel ; e:ruleContext ex:urbanContext ;
+ e:rulePremise ex:spatialInputPremise, ex:accessibilityBridgePremise ; e:ruleConclusion ex:conditionalAccessibilityConclusion .
+ex:followOnRule a e:ScopedInferenceRule ; e:ruleSpecification ex:urbanModel ; e:ruleContext ex:urbanContext ;
+ e:rulePremise ex:conditionalAccessibilityConclusion ; e:ruleConclusion ex:conditionalPlanningConclusion .
+# An independently authored non-urban analogue; no automatic premise transfer.
+ex:otherResearch a e:SpatialResearchAccount ; e:spatialResearchSubject ex:supplyNetwork ;
+ e:spatialResearchContext ex:otherContext ; e:spatialResearchModel ex:otherModel ;
+ e:spatialResearchModelApplication ex:otherApplication .
+ex:otherApplication a e:ModelApplication ; e:usesSpecification ex:otherModel ; e:applicationContext ex:otherContext ;
+ e:applicationRule ex:otherRule ; e:applicationPremise ex:otherInputPremise, ex:otherBridgePremise .
+ex:otherRule a e:ScopedInferenceRule ; e:ruleSpecification ex:otherModel ; e:ruleContext ex:otherContext ;
+ e:rulePremise ex:otherInputPremise, ex:otherBridgePremise ; e:ruleConclusion ex:otherConditionalConclusion .
+# Reporting a proposition does not adopt it as a model premise.
+ex:reportedClaim a e:Proposition .
+ex:sourceAssertion a e:AssertionRecord ; e:assertsContent ex:reportedClaim .

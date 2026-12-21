@@ -1,0 +1,38 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-planning-policy> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-planning-policy/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-valuation-investment> ;
+ rdfs:label "Spatial planning and public policy"@en ;
+ rdfs:comment "Opt-in accounts of spatial planning, policy instruments and reported decisions. Descriptions do not establish an actual decision, legal applicability, authorisation, compliance, implementation or policy effect."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1990/8/section/57>, <https://www.legislation.gov.uk/ukpga/2004/5/section/38>, <https://www.gov.uk/guidance/national-planning-policy-framework> .
+
+e:SpatialPlanningAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Spatial planning account"@en ; rdfs:comment "Contextual account of proposed, reported, contested or hypothetical planning, land-use governance or public policy concerning a place or spatial system. It is not itself a legal instrument, actual decision, approval or evidence of implementation."@en .
+e:LandUsePolicyAccount a owl:Class ; rdfs:subClassOf e:SpatialPlanningAccount ;
+ rdfs:label "Land use policy account"@en ; rdfs:comment "A planning account considering proposed, reported or hypothetical policy instruments, land-use controls or spatial strategies. No adoption, legal applicability, enforcement or efficacy is implied."@en .
+e:PlanningDecisionAccount a owl:Class ; rdfs:subClassOf e:SpatialPlanningAccount ;
+ rdfs:label "Planning decision account"@en ; rdfs:comment "A contextual description of a reported, proposed, contested or hypothetical planning decision. It is neither the decision itself nor proof that a permission, refusal, duty or appeal exists."@en .
+
+e:spatialPlanningSubject a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:Entity ;
+ rdfs:label "has spatial planning subject"@en ; rdfs:comment "Place, land, proposal, actor, policy or other subject considered, without asserting ownership, authority or legal status."@en .
+e:spatialPlanningContext a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:Context ;
+ rdfs:label "has spatial planning context"@en ; rdfs:comment "Context qualifying the account, including time, place, jurisdiction, source or scenario, without establishing applicability."@en .
+e:spatialPlanningProposition a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has spatial planning proposition"@en ; rdfs:comment "Claim or condition under consideration, potentially disputed, forecast or counterfactual; not an asserted truth or legal ruling."@en .
+e:spatialPlanningSource a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has spatial planning source"@en ; rdfs:comment "Versioned source associated with the account, not proof of a policy's adoption, accuracy or applicability."@en .
+e:spatialPlanningRuleInterpretation a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:InstitutionalRuleInterpretationAccount ;
+ rdfs:label "considers spatial planning rule interpretation"@en ; rdfs:comment "Separate interpretation of a formal or informal rule, without asserting its validity, scope or application to a case."@en .
+e:spatialPlanningComplianceAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:InstitutionalComplianceAssessment ;
+ rdfs:label "considers spatial planning compliance assessment"@en ; rdfs:comment "Separate and potentially unresolved assessment of conduct relative to an interpreted rule; neither compliance nor breach follows."@en .
+e:spatialPlanningDevelopmentAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:PropertyDevelopmentAccount ;
+ rdfs:label "considers property development account in planning"@en ; rdfs:comment "Development description considered by a planning account, without establishing an actual project, permission or implementation."@en .
+e:spatialPlanningPolicyAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:LandUsePolicyAccount ;
+ rdfs:label "considers land use policy account"@en ; rdfs:comment "Related policy account considered for comparison or interpretation; no adoption or efficacy follows."@en .
+e:spatialPlanningDecisionAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:PlanningDecisionAccount ;
+ rdfs:label "considers planning decision account"@en ; rdfs:comment "Related account of a proposed or reported decision; the link does not establish a decision, permission or refusal."@en .
+e:spatialPlanningEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialPlanningAccount ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has spatial planning evidence assessment"@en ; rdfs:comment "Separately identified evidence assessment that may support, challenge or leave unresolved a claim; no causal validity or policy effectiveness follows automatically."@en .

@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-evidence-reasoning> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-evidence-reasoning/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-planning-policy>,
+             <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference> ;
+ rdfs:label "Spatial research, evidence and conditional reasoning"@en ;
+ rdfs:comment "Optional bridge connecting spatial research descriptions to EFFO evidence, model-scoped inference and cross-context generalisation. A linked source, claim, premise or rule does not establish empirical truth, causal validity, legal applicability or an automatic transfer."@en ;
+ rdfs:seeAlso <https://mitpress.mit.edu/9780262016360/lectures-on-urban-economics/>, <https://www.legislation.gov.uk/ukpga/2004/5/section/13>, <https://www.gov.uk/guidance/plan-making> .
+
+e:SpatialResearchAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Spatial research account"@en ; rdfs:comment "Contextual description bringing together spatial research questions, attributed claims, models, evidence assessments or conditional applications. It can concern property, cities, regions or other settings, and may be incomplete, rival or hypothetical; it is not itself proof, a real-world occurrence or a consensus."@en .
+
+e:spatialResearchSubject a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:Entity ;
+ rdfs:label "has spatial research subject"@en ; rdfs:comment "Place, system, property, population or other referent considered, without asserting ownership, existence of an event or causal participation."@en .
+e:spatialResearchContext a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:Context ;
+ rdfs:label "has spatial research context"@en ; rdfs:comment "Context qualifying the research account, distinct from the scope of a model application or evidence review."@en .
+e:spatialResearchClaim a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has spatial research claim"@en ; rdfs:comment "Proposition considered in the account, potentially reported, disputed, hypothetical or modelled; the relation does not assert its truth."@en .
+e:spatialResearchSource a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has spatial research source"@en ; rdfs:comment "Versioned source associated with the account, without proving attribution of every claim, authenticity or empirical accuracy."@en .
+e:spatialResearchEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has spatial research evidence assessment"@en ; rdfs:comment "A separate, potentially incomplete or contested assessment of evidence; no support or causal validity follows merely from the link."@en .
+e:spatialResearchModel a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:ModelSpecification ;
+ rdfs:label "has spatial research model"@en ; rdfs:comment "Model considered in the research account, without implying that its assumptions hold or that it is empirically adequate."@en .
+e:spatialResearchInferenceRule a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:ScopedInferenceRule ;
+ rdfs:label "considers spatial research inference rule"@en ; rdfs:comment "A model-scoped conditional rule under consideration; its premises are not thereby adopted and the rule is not automatically applied."@en .
+e:spatialResearchModelApplication a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:ModelApplication ;
+ rdfs:label "considers spatial research model application"@en ; rdfs:comment "A model application considered in the account; linking it does not execute the model or endorse its results."@en .
+e:spatialResearchGeneralisationAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialResearchAccount ; rdfs:range e:ScopedGeneralisationAssessment ;
+ rdfs:label "considers spatial research generalisation assessment"@en ; rdfs:comment "A review of a proposed transfer across interpretations or contexts; the link alone supplies neither a warrant nor an adopted premise."@en .

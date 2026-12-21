@@ -1,0 +1,40 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-foundations>,
+             <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-rights-enforcement>,
+             <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms> ;
+ rdfs:label "Property tenure and real estate markets"@en ;
+ rdfs:comment "Opt-in bridge for tenure, occupancy, property markets and institutional accounts. Descriptions do not establish rights, occupancy, contractual validity, market outcomes or legal applicability."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2002/9/contents>, <https://www.legislation.gov.uk/ukpga/1985/70/section/11>, <https://search.worldcat.org/title/commercial-real-estate-analysis-and-investments/oclc/903049244> .
+
+e:PropertyTenureAccount a owl:Class ; rdfs:subClassOf e:InstitutionalRightsArrangementAccount ;
+ rdfs:label "Property tenure account"@en ; rdfs:comment "A contextual account of reported, proposed, disputed or hypothetical possession, access, tenure or property interests concerning land or structures. It is not itself a title, lease, actual possession or a determination of legal effectiveness."@en .
+e:PropertyTenancyAgreement a owl:Class ; rdfs:subClassOf e:EconomicAgreement ;
+ rdfs:label "Property tenancy agreement"@en ; rdfs:comment "An identified agreement concerning occupation or use of land or built space, distinct from the document describing it and from a claim that an agreement exists. Its classification does not establish validity, exclusive possession or a particular jurisdictional legal status."@en .
+e:PropertyOccupancyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Property occupancy account"@en ; rdfs:comment "A contextual description of observed, reported, proposed or hypothetical occupation or vacancy of land or built space. It does not establish an actual occupier, tenancy, ownership or legal entitlement."@en .
+e:RealEstateMarketAnalysis a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Real estate market analysis"@en ; rdfs:comment "A scoped description or assessment of a property-related exchange setting, potentially involving the use of space or interests in property. Neither the operation of a market, a completed transaction, equilibrium nor a price is inferred."@en .
+
+e:propertyTenureSubject a owl:ObjectProperty ; rdfs:domain e:PropertyTenureAccount ; rdfs:range e:Entity ;
+ rdfs:label "has property tenure subject"@en ; rdfs:comment "Land, structure, interest or other subject considered in the tenure account; does not assert ownership, an actual right or a specific legal classification."@en .
+e:propertyTenureSource a owl:ObjectProperty ; rdfs:domain e:PropertyTenureAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has property tenure source"@en ; rdfs:comment "Versioned source associated with the tenure account; no truth, authenticity or legal effect follows."@en .
+e:propertyOccupancySubject a owl:ObjectProperty ; rdfs:domain e:PropertyOccupancyAccount ; rdfs:range e:Entity ;
+ rdfs:label "has property occupancy subject"@en ; rdfs:comment "Land, structure or other subject considered in the occupancy account, without asserting occupation or legal rights."@en .
+e:propertyOccupancyContext a owl:ObjectProperty ; rdfs:domain e:PropertyOccupancyAccount ; rdfs:range e:Context ;
+ rdfs:label "has property occupancy context"@en ; rdfs:comment "Temporal, geographic, institutional or other scope qualifying the account."@en .
+e:propertyOccupancyProposition a owl:ObjectProperty ; rdfs:domain e:PropertyOccupancyAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has property occupancy proposition"@en ; rdfs:comment "Claim considered about occupation, vacancy or related conditions; not an assertion that the claim is true."@en .
+e:realEstateMarketAnalysisMarket a owl:ObjectProperty ; rdfs:domain e:RealEstateMarketAnalysis ; rdfs:range e:Market ;
+ rdfs:label "has analysed real estate market"@en ; rdfs:comment "Market setting considered by the analysis, without implying actual exchange, operation or classification as a specific market subtype."@en .
+e:realEstateMarketAnalysisContext a owl:ObjectProperty ; rdfs:domain e:RealEstateMarketAnalysis ; rdfs:range e:Context ;
+ rdfs:label "has real estate market analysis context"@en ; rdfs:comment "Scope of the market analysis, including geography, time, institutional setting or scenario."@en .
+e:realEstateMarketAnalysisProposition a owl:ObjectProperty ; rdfs:domain e:RealEstateMarketAnalysis ; rdfs:range e:Proposition ;
+ rdfs:label "has real estate market analysis proposition"@en ; rdfs:comment "Claim about supply, demand, pricing or another market feature under consideration; no empirical truth follows."@en .
+e:realEstateMarketAnalysisMechanism a owl:ObjectProperty ; rdfs:domain e:RealEstateMarketAnalysis ; rdfs:range e:MarketMechanismSpecification ;
+ rdfs:label "considers real estate market mechanism"@en ; rdfs:comment "Market mechanism description considered by an analysis, not a claim of actual trade, market operation or mechanism validity."@en .

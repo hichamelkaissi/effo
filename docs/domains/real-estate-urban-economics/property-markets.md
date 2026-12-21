@@ -1,0 +1,11 @@
+# Property tenure and markets
+
+Install stage 1 before overlaying this stage at the EFFO repository root. Explicitly import `https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets` and resolve imports from the local checkout. Validation uses the EFFO ontology baseline at main commit `d868d3cadead9fcf023c3afca34d9cca1a97d986` plus stages 1 and 2. This package does not publish W3ID or modify a global profile.
+
+The module reuses `InstitutionalRightsArrangementAccount`, its existing rule, claim, agreement and context relations, the core rights/obligations vocabulary, and `MarketMechanismSpecification`. A tenure account is an account, not a right or agreement. `PropertyTenancyAgreement` represents an identified agreement, not merely a reported claim about one. A land area, structure, occupancy account and legal interest remain distinct. `RealEstateMarketAnalysis` can describe occupancy or asset-market perspectives, with their interpretation explicitly stated in context and propositions; this module does not assume the two markets, prices or equilibria coincide.
+
+The Land Registration Act 2002 and Landlord and Tenant Act 1985 illustrate jurisdiction- and period-dependent property interests and lease obligations. They do not make any particular rule globally applicable. Separate EFFO rule-interpretation and compliance assessments should capture legal scope and evidence. Absence of a claimed agreement or right in a graph is not proof of its absence in the world.
+
+Reference: Geltner, *Commercial Real Estate Analysis and Investments*, contents and chapters on space and asset markets and leasing; the cited statutes. The example is fictional and is not evidence of successful transfer to an unseen research paper. The philosophy references guide the separation of records, claims, evidential assessments and actual referents.
+
+With stages 1 and 2 overlaid, run `python -m unittest discover -s tests/domains/real-estate-urban-economics -p 'test_*.py'` with RDFLib installed. Full repository regression, OWL reasoning and independent unseen-paper evaluation remain outstanding. Stage 1 contains an update to the historical inventory test; reconcile it with any upstream changes before overlaying.
