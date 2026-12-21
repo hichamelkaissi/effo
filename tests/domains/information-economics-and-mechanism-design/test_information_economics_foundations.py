@@ -47,7 +47,7 @@ class InformationEconomicsFoundationTests(unittest.TestCase):
    self.assertTrue(all(isinstance(x,URIRef) for x in self.module.objects(typ,RDFS.subClassOf)))
   for prop in self.module.subjects(RDF.type,OWL.ObjectProperty):self.assertNotIn((prop,RDF.type,OWL.FunctionalProperty),self.module)
  def test_historical_inventory(self):
-  excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics','information-economics-and-mechanism-design'};counts=Counter()
+  excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics','information-economics-and-mechanism-design','economic-geography-and-spatial-economics','systemic-risk-and-financial-contagion'};counts=Counter()
   for p,g in self.files.items():
    if excluded.intersection(p.parts):continue
    for kind in KINDS:counts[kind]+=sum(1 for t in g.subjects(RDF.type,kind) if isinstance(t,URIRef) and str(t).startswith(str(E)))

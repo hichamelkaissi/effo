@@ -1,0 +1,46 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/systemic-risk-measurement-and-stress-analysis> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-risk-measurement-and-stress-analysis/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/systemic-market-liquidity-and-asset-sale-feedback>, <https://w3id.org/effo/ontology/domains/risk-management/stress-analysis> ;
+ rdfs:label "Systemic risk measurement and stress analysis"@en ;
+ rdfs:comment "Contextual specifications of systemic risk measurement and system-wide stress analysis. Reported measures, scenarios and results do not establish real-world losses, causal effects, predictive validity or regulatory findings."@en ;
+ rdfs:seeAlso <https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/30>, <https://www.bankofengland.co.uk/financial-stability/boe-system-wide-exploratory-scenario-exercise/boe-swes-exercise-final-report>, <https://doi.org/10.1007/978-3-319-33930-6> .
+
+e:SystemicRiskMeasurementSpecification a owl:Class ; rdfs:subClassOf e:RiskMeasurementSpecification ;
+ rdfs:label "Systemic risk measurement specification"@en ; rdfs:comment "A contextual description of a proposed or reported method for measuring or characterising risk concerning a system or significant part of it. Measures may be qualitative, quantitative, modelled, empirical, partial or contested; no actual calculation, loss, prediction or regulatory status follows."@en .
+e:SystemicStressAnalysisSpecification a owl:Class ; rdfs:subClassOf e:StressAnalysisSpecification ;
+ rdfs:label "Systemic stress analysis specification"@en ; rdfs:comment "A contextual description of an exercise considering how a system or significant part might respond under specified scenarios or changes. It may concern interconnected financial or non-financial subjects and does not establish that the analysis was executed or that its hypothetical outcomes occurred."@en .
+
+e:systemicRiskMeasurementSituation a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:SystemicRiskSituationSpecification ; rdfs:subPropertyOf e:riskMeasurementSituation ;
+ rdfs:label "considers systemic risk situation in systemic risk measurement"@en ; rdfs:comment "A risk situation considered in a measurement specification, without establishing an actual risk event or measure."@en .
+e:systemicRiskMeasurementTarget a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:riskMeasurementTarget ;
+ rdfs:label "considers target in systemic risk measurement"@en ; rdfs:comment "A system, institution, network, function or other target of a measurement description; no systemic significance or measurement value follows."@en .
+e:systemicRiskMeasurementNetworkTopologyMeasure a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:FinancialNetworkTopologyMeasure ;
+ rdfs:label "considers network topology measure in systemic risk measurement"@en ; rdfs:comment "An optional network statistic considered for risk measurement; topology alone does not establish risk, causation, contagion or importance."@en .
+e:systemicRiskMeasurementResult a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:InformationContent ; rdfs:subPropertyOf e:riskMeasurementEstimate ;
+ rdfs:label "considers result in systemic risk measurement"@en ; rdfs:comment "A separately described indicator, estimate, ordering or other result, without asserting accuracy, comparability, observed loss or a compulsory numerical representation."@en .
+e:systemicRiskMeasurementCondition a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:riskMeasurementCondition ;
+ rdfs:label "considers condition in systemic risk measurement"@en ; rdfs:comment "A proposition specifying a possible measurement assumption or scope condition, which is not established by the link."@en .
+e:systemicRiskMeasurementEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicRiskMeasurementSpecification ; rdfs:range e:EvidenceAssessment ; rdfs:subPropertyOf e:riskMeasurementEvaluation ;
+ rdfs:label "considers evidence assessment in systemic risk measurement"@en ; rdfs:comment "An evaluation of evidence, method or results, which may be incomplete or disputed; the link does not certify the measurement."@en .
+e:systemicStressAnalysisSubject a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:stressAnalysisSubject ;
+ rdfs:label "considers subject in systemic stress analysis"@en ; rdfs:comment "A system, market, network, function, subject or model representation considered by the analysis, without establishing an actual disturbance or institutional classification."@en .
+e:systemicStressAnalysisRiskSituation a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:SystemicRiskSituationSpecification ; rdfs:subPropertyOf e:stressAnalysisRisk ;
+ rdfs:label "considers systemic risk situation in systemic stress analysis"@en ; rdfs:comment "A risk situation considered in an analysis, without implying that the risk crystallised or that the analysis was executed."@en .
+e:systemicStressAnalysisScenario a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:InformationContent ; rdfs:subPropertyOf e:stressAnalysisScenario ;
+ rdfs:label "considers scenario in systemic stress analysis"@en ; rdfs:comment "A modelled, hypothetical, historical or counterfactual scenario description; association does not assert its occurrence or completeness."@en .
+e:systemicStressAnalysisCondition a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:stressAnalysisCondition ;
+ rdfs:label "considers condition in systemic stress analysis"@en ; rdfs:comment "An explicit assumption or proposed condition for interpreting the analysis; it is not asserted to hold."@en .
+e:systemicStressAnalysisResult a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:InformationContent ; rdfs:subPropertyOf e:stressAnalysisResult ;
+ rdfs:label "considers result in systemic stress analysis"@en ; rdfs:comment "A result, estimate or qualitative finding considered by the analysis, not an actual loss, payment, crisis or validated prediction."@en .
+e:systemicStressAnalysisMeasurementSpecification a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:SystemicRiskMeasurementSpecification ;
+ rdfs:label "considers systemic risk measurement specification in systemic stress analysis"@en ; rdfs:comment "An optional specification of a measurement considered by the analysis; neither a computation nor a verified result follows."@en .
+e:systemicStressAnalysisTransmissionHypothesis a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:SystemicStressTransmissionHypothesis ;
+ rdfs:label "considers transmission hypothesis in systemic stress analysis"@en ; rdfs:comment "A possible transmission mechanism considered by an analysis; no realised transmission or causation is asserted."@en .
+e:systemicStressAnalysisAmplificationAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:StressAmplificationAssessment ;
+ rdfs:label "considers amplification assessment in systemic stress analysis"@en ; rdfs:comment "An assessment concerning possible amplification; association does not establish amplification or its magnitude."@en .
+e:systemicStressAnalysisNetworkSnapshot a owl:ObjectProperty ; rdfs:domain e:SystemicStressAnalysisSpecification ; rdfs:range e:FinancialNetworkSnapshot ;
+ rdfs:label "considers network snapshot in systemic stress analysis"@en ; rdfs:comment "An optional modelled or attributed network view considered by the analysis, without establishing completeness, actual connections or effects."@en .

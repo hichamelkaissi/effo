@@ -1,0 +1,44 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/systemic-stress-transmission-and-amplification> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-stress-transmission-and-amplification/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/systemic-risk-vulnerability-and-interdependence>, <https://w3id.org/effo/ontology/domains/international-economics-finance/international-crises-integration> ;
+ rdfs:label "Systemic stress transmission and amplification"@en ;
+ rdfs:comment "Contextual hypotheses and assessments of possible stress transmission and amplification. No described shock, pathway, effect, causal mechanism, crisis or regulatory breach is asserted by association."@en ;
+ rdfs:seeAlso <https://www.fsb.org/2024/12/liquidity-preparedness-for-margin-and-collateral-calls-final-report/>, <https://www.fsb.org/2025/07/leverage-in-nonbank-financial-intermediation-final-report/>, <https://doi.org/10.1007/978-3-319-33930-6> .
+
+e:SystemicStressTransmissionHypothesis a owl:Class ; rdfs:subClassOf e:RiskTransmissionSpecification, e:ScopedMechanismHypothesis ;
+ rdfs:label "Systemic stress transmission hypothesis"@en ;
+ rdfs:comment "A contextual hypothesis about how stress could propagate between subjects or systems under considered conditions. It may describe direct, indirect, financial, operational or other channels. Neither a realised pathway, contagion nor the truth of its premises follows."@en .
+e:StressAmplificationAssessment a owl:Class ; rdfs:subClassOf e:SystemicRiskAssessment ;
+ rdfs:label "Stress amplification assessment"@en ;
+ rdfs:comment "A contextual evaluation of whether or how a disturbance or its consequences may increase through interactions, feedback or responses, compared with an appropriately specified basis. It does not establish an actual increase, causal pathway or unique benchmark."@en .
+
+e:systemicStressTransmissionOrigin a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:Entity ; rdfs:subPropertyOf e:riskTransmissionFrom ;
+ rdfs:label "considers origin in systemic stress transmission hypothesis"@en ; rdfs:comment "A possible origin or source-side subject in a proposed pathway; no actual impact, causal direction or financial role is asserted."@en .
+e:systemicStressTransmissionRecipient a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:Entity ; rdfs:subPropertyOf e:riskTransmissionTo ;
+ rdfs:label "considers recipient in systemic stress transmission hypothesis"@en ; rdfs:comment "A possible recipient or affected subject; no actual impact, distinctness from the origin or causal connection is asserted."@en .
+e:systemicStressTransmissionDisturbance a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:DisturbanceDescription ;
+ rdfs:label "considers disturbance in systemic stress transmission hypothesis"@en ; rdfs:comment "An attributed, modelled or hypothetical disturbance considered by the hypothesis; this is a description, not an event."@en .
+e:systemicStressTransmissionInterdependenceAccount a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:SystemicInterdependenceAccount ;
+ rdfs:label "considers interdependence in systemic stress transmission hypothesis"@en ; rdfs:comment "An interdependence account considered in the hypothesis; neither the interdependence nor transmission is established."@en .
+e:systemicStressTransmissionSharedExposureAccount a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:SharedExposureAccount ;
+ rdfs:label "considers shared exposure in systemic stress transmission hypothesis"@en ; rdfs:comment "A shared exposure account considered in a proposed pathway, without inferring that shared exposure itself constitutes contagion."@en .
+e:systemicStressTransmissionNetworkHypothesis a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:FinancialNetworkStressTransmissionHypothesis ;
+ rdfs:label "considers financial network hypothesis in systemic stress transmission"@en ; rdfs:comment "An optional existing network-specific transmission hypothesis, without establishing a network, a realised effect or an equality of direction with legal obligations."@en .
+e:systemicStressTransmissionProposition a owl:ObjectProperty ; rdfs:domain e:SystemicStressTransmissionHypothesis ; rdfs:range e:Proposition ;
+ rdfs:label "considers proposition in systemic stress transmission hypothesis"@en ; rdfs:comment "A proposed, attributed or disputed proposition about transmission, its premises or its consequences; the proposition is not thereby asserted."@en .
+e:contagionAssessmentStressTransmissionHypothesis a owl:ObjectProperty ; rdfs:domain e:FinancialContagionAssessment ; rdfs:range e:SystemicStressTransmissionHypothesis ; rdfs:subPropertyOf e:financialContagionAssessmentTransmissionSpecification ;
+ rdfs:label "considers stress transmission hypothesis in financial contagion assessment"@en ; rdfs:comment "A transmission hypothesis considered in a contagion assessment; neither financial contagion nor the truth of the hypothesis follows."@en .
+e:stressAmplificationAssessmentInitialDisturbance a owl:ObjectProperty ; rdfs:domain e:StressAmplificationAssessment ; rdfs:range e:DisturbanceDescription ;
+ rdfs:label "considers initial disturbance in stress amplification assessment"@en ; rdfs:comment "A described initial condition or perturbation used in the assessment, not proof that it occurred or that any subsequent effect is larger."@en .
+e:stressAmplificationAssessmentResultingDisturbance a owl:ObjectProperty ; rdfs:domain e:StressAmplificationAssessment ; rdfs:range e:DisturbanceDescription ;
+ rdfs:label "considers resulting disturbance in stress amplification assessment"@en ; rdfs:comment "A described, modelled or attributed resulting condition considered by the assessment; the link does not establish occurrence, causation or amplification."@en .
+e:stressAmplificationAssessmentTransmissionHypothesis a owl:ObjectProperty ; rdfs:domain e:StressAmplificationAssessment ; rdfs:range e:SystemicStressTransmissionHypothesis ;
+ rdfs:label "considers transmission hypothesis in stress amplification assessment"@en ; rdfs:comment "A possible pathway considered in an assessment, without proving transmission, feedback or amplification."@en .
+e:stressAmplificationAssessmentVulnerabilityAssessment a owl:ObjectProperty ; rdfs:domain e:StressAmplificationAssessment ; rdfs:range e:SystemicVulnerabilityAssessment ;
+ rdfs:label "considers vulnerability assessment in stress amplification assessment"@en ; rdfs:comment "A related vulnerability assessment; no causal contribution or realised loss follows."@en .
+e:stressAmplificationAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:StressAmplificationAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicRiskAssessmentProposition ;
+ rdfs:label "considers proposition in stress amplification assessment"@en ; rdfs:comment "An attributed, modelled or disputed proposition about amplification, its comparison basis or its limitations; it is not asserted by the link."@en .

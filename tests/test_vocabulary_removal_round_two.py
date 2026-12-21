@@ -31,7 +31,7 @@ def test_round_two_declarations_and_reviewed_holds():
                      if isinstance(term, URIRef) and str(term).startswith(str(E))]
             declarations.update(terms)
             # The reviewed migration inventory predates these later domains.
-            if not {'energy-natural-resource-economics', 'real-estate-urban-economics', 'health-economics', 'household-finance', 'entrepreneurial-finance', 'political-economy', 'law-and-economics', 'information-economics-and-mechanism-design', 'economic-geography-and-spatial-economics'}.intersection(path.parts):
+            if not {'energy-natural-resource-economics', 'real-estate-urban-economics', 'health-economics', 'household-finance', 'entrepreneurial-finance', 'political-economy', 'law-and-economics', 'information-economics-and-mechanism-design', 'economic-geography-and-spatial-economics', 'systemic-risk-and-financial-contagion'}.intersection(path.parts):
                 migration_baseline.update(terms)
 
     assert Counter(kind for kind, _ in migration_baseline) == {

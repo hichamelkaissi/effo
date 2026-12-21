@@ -70,7 +70,7 @@ class LawAndEconomicsFoundationTests(unittest.TestCase):
         for prop in self.module.subjects(RDF.type,OWL.ObjectProperty): self.assertNotIn((prop,RDF.type,OWL.FunctionalProperty),self.module)
 
     def test_historical_inventory_scope(self):
-        excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics'}
+        excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics','information-economics-and-mechanism-design','economic-geography-and-spatial-economics','systemic-risk-and-financial-contagion'}
         counts=Counter()
         for path,g in self.files.items():
             if excluded.intersection(path.parts): continue
