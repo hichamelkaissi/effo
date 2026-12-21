@@ -1,7 +1,0 @@
-# Health technology and market economics
-
-This extension describes health technology and market assessments in context, including pharmaceuticals, devices, diagnostics and unfamiliar technologies. It can link to existing health economic evaluations, evidence assessments and financing descriptions. It does not assert that a technology exists, is authorised, effective, available, purchased or reimbursed; market assessments do not imply any particular price, competition or outcome. Evaluation, regulatory authorisation and funding decisions remain distinct. The fictional fixture illustrates separate descriptions and claims; it does not prove causality or infer a legal decision.
-
-Sources: Drummond et al., Methods for the Economic Evaluation of Health Care Programmes (2017), supplied reference; NICE, technology appraisal and highly specialised technologies manual, https://www.nice.org.uk/process/pmg36/chapter/evidence-2/ ; Medicines and Medical Devices Act 2021, https://www.legislation.gov.uk/ukpga/2021/3 . The UK materials are contextual examples, not universal legal axioms. The supplied epistemology references motivate distinguishing claims and descriptions from the events they concern.
-
-Install revised health stage 1 and stages 2–5 first, against the compatible EFFO baseline. With RDFLib installed, run `python -m unittest discover -s tests/domains/health-economics -p 'test_*.py'`. Focused structural tests do not replace an independent OWL reasoner, complete repository Python/SHACL regression or evaluation against unseen papers.
