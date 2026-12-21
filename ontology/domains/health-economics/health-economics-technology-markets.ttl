@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/health-economics-technology-markets> a owl:Ontology ;
+ owl:imports <https://w3id.org/effo/ontology/domains/health-economics-workforce> ;
+ rdfs:label "Health technology and market economics"@en ;
+ rdfs:comment "Contextual accounts of health technologies and their markets, linked to existing evaluation, financing and evidence descriptions."@en ;
+ rdfs:seeAlso <https://www.nice.org.uk/process/pmg36/chapter/evidence-2/>, <https://www.legislation.gov.uk/ukpga/2021/3> .
+e:HealthTechnologyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Health technology account"@en ; rdfs:comment "A description of a reported, proposed, modelled or hypothetical technology used for health or care, including medicines, devices, diagnostics or other interventions. It does not imply existence, effectiveness, approval or use."@en .
+e:HealthTechnologyMarketAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Health technology market assessment"@en ; rdfs:comment "A contextual assessment of actual, proposed or modelled economic conditions relating to health technologies, such as pricing, competition, access or innovation; none of these outcomes is presumed."@en .
+e:healthTechnologyAccountSubject a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyAccount ; rdfs:range e:Entity ;
+ rdfs:label "has health technology account subject"@en ; rdfs:comment "A technology or other subject considered in the description; the link does not establish its existence as an approved product."@en .
+e:healthTechnologyAccountContext a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyAccount ; rdfs:range e:Context ;
+ rdfs:label "has health technology account context"@en ; rdfs:comment "The time, location, institutional setting or other scope of the description."@en .
+e:healthTechnologyAccountProposition a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has health technology account proposition"@en ; rdfs:comment "A claim or assumption considered in the account, without asserting its truth."@en .
+e:healthTechnologyAccountSource a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has health technology account source"@en ; rdfs:comment "A versioned source associated with the description; this does not establish the truth of its contents."@en .
+e:healthTechnologyMarketSubject a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:Entity ;
+ rdfs:label "has health technology market subject"@en ; rdfs:comment "A product, market, organisation, population or other subject considered in a contextual assessment."@en .
+e:healthTechnologyMarketContext a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:Context ;
+ rdfs:label "has health technology market context"@en ; rdfs:comment "The scope of the assessment, such as jurisdiction, period, model or population."@en .
+e:healthTechnologyMarketProposition a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "has health technology market proposition"@en ; rdfs:comment "A proposition under consideration, not an assertion that it is true."@en .
+e:healthTechnologyMarketTechnologyAccount a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:HealthTechnologyAccount ;
+ rdfs:label "considers health technology account in market assessment"@en ; rdfs:comment "A description of a technology considered by a market assessment; the link does not establish availability or transactions."@en .
+e:healthTechnologyMarketEconomicEvaluation a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:HealthEconomicEvaluation ;
+ rdfs:label "considers health economic evaluation in technology market assessment"@en ; rdfs:comment "An economic evaluation considered by the market assessment, not an endorsement of its findings or a funding decision."@en .
+e:healthTechnologyMarketFinancingAccount a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:HealthFinancingAccount ;
+ rdfs:label "considers financing in health technology market assessment"@en ; rdfs:comment "A related description of health financing, without implying reimbursement or payment."@en .
+e:healthTechnologyMarketEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:HealthTechnologyMarketAssessment ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has health technology market evidence assessment"@en ; rdfs:comment "An assessment of evidence; the link does not imply that evidence supports any particular claim."@en .

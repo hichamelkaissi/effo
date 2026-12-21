@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/health-foundations/> .
+# Fictional descriptions only, not patient records, clinical recommendations or actual outcomes.
+ex:careDescription a e:HealthServiceAccount ; e:healthServiceAccountSubject ex:communityService ;
+ e:healthServiceAccountContext ex:communityContext ; e:healthServiceAccountProposition ex:serviceClaim .
+ex:healthOutcome a e:HealthOutcomeAccount ; e:healthOutcomeAccountSubject ex:communityPopulation ;
+ e:healthOutcomeAccountContext ex:communityContext ; e:healthOutcomeAccountProposition ex:outcomeClaim .
+ex:healthAppraisal a e:HealthEconomicAssessment ; e:healthEconomicAssessmentSubject ex:communityService ;
+ e:healthEconomicAssessmentContext ex:communityContext ; e:healthEconomicAssessmentOutcome ex:healthOutcome ;
+ e:healthEconomicAssessmentProposition ex:appraisalClaim .
+ex:communityContext a e:Context .
+ex:serviceClaim a e:Proposition .
+ex:outcomeClaim a e:Proposition .
+ex:appraisalClaim a e:Proposition .
+# Fictional alternatives and resource use: separate descriptions, no implied delivery or cost.
+ex:healthAppraisal e:healthEconomicAssessmentAlternative ex:proposedCare, ex:existingCare ;
+ e:healthEconomicAssessmentResourceUse ex:resourceUseDescription .
+ex:proposedCare a e:HealthEconomicAlternativeAccount ;
+ e:healthEconomicAlternativeSubject ex:communityService ; e:healthEconomicAlternativeContext ex:communityContext .
+ex:existingCare a e:HealthEconomicAlternativeAccount ;
+ e:healthEconomicAlternativeSubject ex:existingService ; e:healthEconomicAlternativeContext ex:communityContext .
+ex:resourceUseDescription a e:HealthResourceUseAccount ;
+ e:healthResourceUseSubject ex:staffTime ; e:healthResourceUseContext ex:communityContext .

@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/health-financing/> .
+# Fictional descriptions, not insurance policies, patient records or entitlement determinations.
+ex:insuranceFinancing a e:HealthFinancingAccount ; e:healthFinancingAccountSubject ex:population ;
+ e:healthFinancingAccountContext ex:insuranceContext ; e:healthFinancingAccountProposition ex:insuranceClaim ;
+ e:healthFinancingInsuranceArrangement ex:insuranceDescription ; e:healthFinancingInsuranceCoverage ex:coverageSpecification ;
+ e:healthFinancingCoverageAssessment ex:coverageAssessment ; e:healthFinancingServiceAccount ex:serviceDescription .
+ex:insuranceDescription a e:InsuranceArrangementAccount .
+ex:coverageSpecification a e:InsuranceCoverageSpecification .
+ex:coverageAssessment a e:HealthCoverageAssessment ; e:healthFinancingAccountContext ex:insuranceContext .
+ex:serviceDescription a e:HealthServiceAccount ; e:healthServiceAccountContext ex:insuranceContext .
+ex:insuranceClaim a e:Proposition .
+ex:insuranceContext a e:Context .
+# An independently scoped public-financing case uses the same broad account pattern.
+ex:publicFinancing a e:HealthFinancingAccount ; e:healthFinancingAccountSubject ex:otherPopulation ;
+ e:healthFinancingAccountContext ex:publicContext ; e:healthFinancingPublicArrangement ex:publicArrangement ;
+ e:healthFinancingAccountProposition ex:publicClaim ; e:healthFinancingCostAccount ex:costDescription .
+ex:publicArrangement a e:PublicFinanceArrangementSpecification .
+ex:costDescription a e:HealthCostAccount .
+ex:publicClaim a e:Proposition .
+ex:publicContext a e:Context .

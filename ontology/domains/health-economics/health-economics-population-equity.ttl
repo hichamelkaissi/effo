@@ -1,0 +1,35 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/health-economics-population-equity> a owl:Ontology ;
+ owl:imports <https://w3id.org/effo/ontology/domains/health-economics-technology-markets> ;
+ rdfs:label "Population health and equity economics"@en ;
+ rdfs:comment "Contextual descriptions of population health, distributional comparisons and equity assessments; normative, causal and legal judgements are not automatic."@en ;
+ rdfs:seeAlso <https://www.who.int/data/inequality-monitor>, <https://www.legislation.gov.uk/ukpga/2010/15/section/149> .
+e:PopulationHealthAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Population health assessment"@en ; rdfs:comment "A contextual assessment of reported, observed-as-reported, modelled, proposed or hypothetical health or related outcomes for a population; it is distinct from the outcomes themselves."@en .
+e:HealthDistributionAssessment a owl:Class ; rdfs:subClassOf e:PopulationHealthAssessment ;
+ rdfs:label "Health distribution assessment"@en ; rdfs:comment "A contextual assessment of the distribution of health, its determinants, resources or care across populations or within one population; no inequality, causation or injustice follows automatically."@en .
+e:HealthEquityAssessment a owl:Class ; rdfs:subClassOf e:PopulationHealthAssessment ;
+ rdfs:label "Health equity assessment"@en ; rdfs:comment "A contextual assessment considering equity or fairness in health, its determinants, resources or care. The relevant ethical or legal criteria may vary; it does not establish injustice, discrimination or legal noncompliance."@en .
+e:populationHealthAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:Entity ;
+ rdfs:label "has population health assessment subject"@en ; rdfs:comment "A population, community, organisation, setting or other subject considered in the assessment."@en .
+e:populationHealthAssessmentContext a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:Context ;
+ rdfs:label "has population health assessment context"@en ; rdfs:comment "The period, geography, population definition, institutional setting, model or other scope of the assessment."@en .
+e:populationHealthAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "has population health assessment proposition"@en ; rdfs:comment "A proposition considered in the assessment; the link does not establish its truth, cause or ethical status."@en .
+e:populationHealthAssessmentSource a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:SourceVersion ;
+ rdfs:label "has population health assessment source"@en ; rdfs:comment "A versioned source associated with the assessment without establishing that its claims are correct."@en .
+e:populationHealthOutcomeMeasure a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:HealthOutcomeMeasureAccount ;
+ rdfs:label "considers population health outcome measure"@en ; rdfs:comment "A contextual outcome measure description considered in an assessment; it does not assert that the outcome occurred or was correctly measured."@en .
+e:populationHealthServiceAccessAssessment a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:HealthServiceAccessAssessment ;
+ rdfs:label "considers population health service access assessment"@en ; rdfs:comment "A related assessment of service access, without assuming actual service receipt or a causal relationship."@en .
+e:populationHealthEconomicAssessment a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:HealthEconomicAssessment ;
+ rdfs:label "considers population health economic assessment"@en ; rdfs:comment "An economic assessment considered in relation to population health, without endorsing its assumptions or conclusions."@en .
+e:populationHealthEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:PopulationHealthAssessment ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has population health evidence assessment"@en ; rdfs:comment "An assessment of supporting or challenging evidence; the link does not imply a particular conclusion."@en .
+e:healthDistributionComparisonSubject a owl:ObjectProperty ; rdfs:domain e:HealthDistributionAssessment ; rdfs:range e:Entity ;
+ rdfs:subPropertyOf e:populationHealthAssessmentSubject ;
+ rdfs:label "has health distribution comparison subject"@en ; rdfs:comment "A population, group or other subject considered in the distributional comparison; multiple subjects can be recorded without assuming they are mutually exclusive or exhaustive."@en .
+e:healthEquityDistributionAssessment a owl:ObjectProperty ; rdfs:domain e:HealthEquityAssessment ; rdfs:range e:HealthDistributionAssessment ;
+ rdfs:label "considers health distribution in equity assessment"@en ; rdfs:comment "A distributional assessment considered in an equity assessment. A distributional difference alone does not establish unfairness or illegality."@en .
