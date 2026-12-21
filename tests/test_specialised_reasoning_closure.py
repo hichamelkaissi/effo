@@ -83,10 +83,11 @@ def test_complete_local_owl_import_closure():
     # An independently importable module may become a dependency of a later
     # optional domain (e.g. C4 imports AP2, FIM5 imports AP4, FIC3 imports AP5).
     assert PAYOFF in modules
+    assert PORTFOLIO in modules  # May be imported by household finance; exact closure checked below.
     # E3 and E6 are reused by ML1; E4 by D5; E5 by DE8; support by DE7.
     # Independent importability is not global import-graph head status.
     # Exact standalone statistical closures remain mandatory below.
-    assert (expected_old_roots - {PAYOFF, PRICING, INTERTEMPORAL,
+    assert (expected_old_roots - {PAYOFF, PORTFOLIO, PRICING, INTERTEMPORAL,
                                   INFERENCE, ESTIMATION, EVALUATION, IDENTIFICATION,
                                   SUPPORT}) <= heads
     supplemental_heads = heads - expected_old_roots
