@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/spatial-economics-accessibility-and-connectivity> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-accessibility-and-connectivity/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-foundations> ;
+ rdfs:label "Spatial economics accessibility and connectivity"@en ;
+ rdfs:comment "Contextual descriptions and assessments of connectivity, accessibility and travel costs, reusing the existing spatial accessibility assessment."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/38/section/108>, <https://www.gov.uk/guidance/transport-analysis-guidance> .
+e:SpatialConnectivityAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:SpatialInteractionAccount ;
+ rdfs:label "Spatial connectivity account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical connections or separation between places, networks or subjects; no actual route, movement, access or causal effect follows."@en .
+e:EconomicAccessibilityAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment, e:SpatialAccessibilityAssessment ;
+ rdfs:label "Economic accessibility assessment"@en ; rdfs:comment "A contextual assessment of potential, reported, modelled or hypothetical access to places, services, resources or opportunities and its possible economic implications; no actual access, journey, welfare effect or equality follows."@en .
+e:SpatialTravelCostAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Spatial travel cost assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical monetary or non-monetary costs, time or barriers associated with movement or interaction; no incurred expense, actual journey or causal effect follows."@en .
+e:spatialConnectivityOriginSubject a owl:ObjectProperty ; rdfs:domain e:SpatialConnectivityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers origin subject in spatial connectivity"@en ; rdfs:comment "A subject playing an origin role in an account; the link does not establish an actual location, route or journey."@en .
+e:spatialConnectivityDestinationSubject a owl:ObjectProperty ; rdfs:domain e:SpatialConnectivityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers destination subject in spatial connectivity"@en ; rdfs:comment "A subject playing a destination role in an account; no actual location, access or movement follows."@en .
+e:spatialConnectivityProposition a owl:ObjectProperty ; rdfs:domain e:SpatialConnectivityAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition, e:spatialInteractionProposition ;
+ rdfs:label "considers proposition in spatial connectivity"@en ; rdfs:comment "An attributed, model-relative or hypothetical claim about connectivity or distance; the claim is not asserted."@en .
+e:economicAccessibilityConnectivityAccount a owl:ObjectProperty ; rdfs:domain e:EconomicAccessibilityAssessment ; rdfs:range e:SpatialConnectivityAccount ;
+ rdfs:label "considers connectivity in economic accessibility assessment"@en ; rdfs:comment "A connectivity description considered in an assessment; no route, accessibility or causal link is established."@en .
+e:economicAccessibilitySubject a owl:ObjectProperty ; rdfs:domain e:EconomicAccessibilityAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers subject in economic accessibility assessment"@en ; rdfs:comment "A person, place, service, opportunity or model representation considered in the assessment, without establishing actual access."@en .
+e:economicAccessibilityProposition a owl:ObjectProperty ; rdfs:domain e:EconomicAccessibilityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition, e:spatialInteractionProposition ;
+ rdfs:label "considers proposition in economic accessibility assessment"@en ; rdfs:comment "An attributed or hypothetical claim concerning access, barriers or economic consequences; no truth or causal effect follows."@en .
+e:spatialTravelCostConnectivityAccount a owl:ObjectProperty ; rdfs:domain e:SpatialTravelCostAssessment ; rdfs:range e:SpatialConnectivityAccount ;
+ rdfs:label "considers connectivity in spatial travel cost assessment"@en ; rdfs:comment "A connectivity description considered in a travel cost assessment, without asserting a trip, realised cost or causal link."@en .
+e:spatialTravelCostProposition a owl:ObjectProperty ; rdfs:domain e:SpatialTravelCostAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial travel cost assessment"@en ; rdfs:comment "An attributed or model-relative claim about time, cost, barriers or movement; the link does not establish its truth."@en .
+e:economicAccessibilityTravelCostAssessment a owl:ObjectProperty ; rdfs:domain e:EconomicAccessibilityAssessment ; rdfs:range e:SpatialTravelCostAssessment ;
+ rdfs:label "considers travel cost assessment in economic accessibility"@en ; rdfs:comment "A related travel cost assessment; no expense, actual movement or effect on access is established."@en .

@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/spatial-economics-agglomeration-and-spillovers> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-agglomeration-and-spillovers/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-accessibility-and-connectivity> ;
+ rdfs:label "Spatial economics agglomeration and spillovers"@en ;
+ rdfs:comment "Contextual descriptions of spatial concentration and dispersion and assessments of agglomeration and spillovers, without deriving causation from proximity or clustering."@en ;
+ rdfs:seeAlso <https://www.gov.uk/government/publications/tag-unit-a2-4-productivity-impacts>, <https://www.legislation.gov.uk/ukpga/2004/5/part/1A> .
+e:SpatialConcentrationAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:SpatialInteractionAccount ;
+ rdfs:label "Spatial concentration account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical concentration, clustering or dispersion of activities, subjects or resources across places; no actual pattern, economic effect or optimal scale follows."@en .
+e:AgglomerationAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Agglomeration assessment"@en ; rdfs:comment "A contextual assessment of possible causes or consequences of spatial concentration, dispersion or proximity, including benefits, costs and alternative explanations; it does not establish actual clustering, productivity effects, causation or efficiency."@en .
+e:SpatialSpilloverAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Spatial spillover assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical effects or interactions across places, subjects or networks; no actual spillover, causal direction or beneficial effect follows."@en .
+e:spatialConcentrationSubject a owl:ObjectProperty ; rdfs:domain e:SpatialConcentrationAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers subject in spatial concentration account"@en ; rdfs:comment "A place, firm, population, activity or model representation considered in a spatial description; no actual location or cluster follows."@en .
+e:spatialConcentrationProposition a owl:ObjectProperty ; rdfs:domain e:SpatialConcentrationAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition, e:spatialInteractionProposition ;
+ rdfs:label "considers proposition in spatial concentration account"@en ; rdfs:comment "An attributed or hypothetical claim about spatial concentration or dispersion; the link does not assert the claim."@en .
+e:agglomerationAssessmentConcentrationAccount a owl:ObjectProperty ; rdfs:domain e:AgglomerationAssessment ; rdfs:range e:SpatialConcentrationAccount ;
+ rdfs:label "considers concentration in agglomeration assessment"@en ; rdfs:comment "A concentration or dispersion description considered by an assessment, without establishing the pattern or its cause and effects."@en .
+e:agglomerationAssessmentAccessibilityAssessment a owl:ObjectProperty ; rdfs:domain e:AgglomerationAssessment ; rdfs:range e:EconomicAccessibilityAssessment ;
+ rdfs:label "considers accessibility in agglomeration assessment"@en ; rdfs:comment "A related accessibility assessment; no actual access or effect on concentration or productivity follows."@en .
+e:agglomerationAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:AgglomerationAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in agglomeration assessment"@en ; rdfs:comment "An attributed, disputed or hypothetical claim about clustering, dispersion or consequences; association does not establish truth or causality."@en .
+e:spatialSpilloverSourceSubject a owl:ObjectProperty ; rdfs:domain e:SpatialSpilloverAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers source subject in spatial spillover assessment"@en ; rdfs:comment "A subject described in a possible source role in an assessment; no actual causal influence is established."@en .
+e:spatialSpilloverRecipientSubject a owl:ObjectProperty ; rdfs:domain e:SpatialSpilloverAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers recipient subject in spatial spillover assessment"@en ; rdfs:comment "A subject described in a possible recipient role; no actual receipt, effect or distinctness from another subject follows."@en .
+e:spatialSpilloverProposition a owl:ObjectProperty ; rdfs:domain e:SpatialSpilloverAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial spillover assessment"@en ; rdfs:comment "An attributed or hypothetical claim about spillovers, their direction or their effects; no causal finding follows."@en .
+e:agglomerationAssessmentSpilloverAssessment a owl:ObjectProperty ; rdfs:domain e:AgglomerationAssessment ; rdfs:range e:SpatialSpilloverAssessment ;
+ rdfs:label "considers spatial spillover in agglomeration assessment"@en ; rdfs:comment "A related spillover assessment; association does not establish any spillover or a causal connection to agglomeration."@en .

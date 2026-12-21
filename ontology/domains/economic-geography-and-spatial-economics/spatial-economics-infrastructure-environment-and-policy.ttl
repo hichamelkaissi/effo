@@ -1,0 +1,38 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/spatial-economics-infrastructure-environment-and-policy> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-infrastructure-environment-and-policy/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-settlements-and-regional-development>, <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-planning-policy>, <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-environmental-impacts> ;
+ rdfs:label "Spatial economics infrastructure, environment and policy"@en ;
+ rdfs:comment "Contextual descriptions connecting infrastructure, spatial connectivity, environmental impacts and policy assessments without asserting infrastructure exists or a policy has been adopted or had an effect."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2008/29/section/14>, <https://www.legislation.gov.uk/uksi/2017/572/regulation/5>, <https://www.legislation.gov.uk/uksi/2017/572/schedule/4/paragraph/5> .
+
+e:SpatialInfrastructureAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount ;
+ rdfs:label "Spatial infrastructure account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical infrastructure and its spatial relationships; it does not establish construction, operation or effects."@en .
+e:SpatialEnvironmentalImpactAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:EnvironmentalImpactAccount ;
+ rdfs:label "Spatial environmental impact account"@en ; rdfs:comment "An account of possible, modelled, reported or observed environmental consequences considered in spatial context; occurrence, direction and cause remain open."@en .
+e:SpatialPolicyAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Spatial policy assessment"@en ; rdfs:comment "An assessment of a reported, proposed, modelled or hypothetical spatial policy and its possible consequences. It does not establish adoption, implementation, legal applicability or an effect."@en .
+
+e:spatialInfrastructureSubject a owl:ObjectProperty ; rdfs:domain e:SpatialInfrastructureAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers subject in spatial infrastructure account"@en ; rdfs:comment "A place, network, project, facility, community or model representation considered in the account, without establishing a facility or project actually exists."@en .
+e:spatialInfrastructureProposition a owl:ObjectProperty ; rdfs:domain e:SpatialInfrastructureAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial infrastructure account"@en ; rdfs:comment "An attributed, modelled or hypothetical proposition concerning infrastructure; the proposition is not thereby asserted."@en .
+e:spatialInfrastructureConnectivityAccount a owl:ObjectProperty ; rdfs:domain e:SpatialInfrastructureAccount ; rdfs:range e:SpatialConnectivityAccount ;
+ rdfs:label "considers connectivity in spatial infrastructure account"@en ; rdfs:comment "A connectivity account considered with an infrastructure account; neither a route nor an effect on connectivity follows."@en .
+e:spatialEnvironmentalImpactSubject a owl:ObjectProperty ; rdfs:domain e:SpatialEnvironmentalImpactAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers subject in spatial environmental impact account"@en ; rdfs:comment "A subject considered in an environmental impact account, without establishing exposure, effect or causation."@en .
+e:spatialEnvironmentalImpactProposition a owl:ObjectProperty ; rdfs:domain e:SpatialEnvironmentalImpactAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial environmental impact account"@en ; rdfs:comment "A reported, modelled or hypothetical environmental proposition, without asserting its truth or establishing a legal finding."@en .
+e:spatialPolicySubject a owl:ObjectProperty ; rdfs:domain e:SpatialPolicyAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers subject in spatial policy assessment"@en ; rdfs:comment "A policy, place, actor or other subject considered in the assessment, without implying legal effect or implementation."@en .
+e:spatialPolicyProposition a owl:ObjectProperty ; rdfs:domain e:SpatialPolicyAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial policy assessment"@en ; rdfs:comment "An attributed or hypothetical proposition considered by an assessment; the proposition is not asserted by the link."@en .
+e:spatialPolicyPlanningAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPolicyAssessment ; rdfs:range e:SpatialPlanningAccount ;
+ rdfs:label "considers planning account in spatial policy assessment"@en ; rdfs:comment "A planning description considered in an assessment, without implying authorisation, policy adoption or implementation."@en .
+e:spatialPolicyInfrastructureAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPolicyAssessment ; rdfs:range e:SpatialInfrastructureAccount ;
+ rdfs:label "considers infrastructure account in spatial policy assessment"@en ; rdfs:comment "An infrastructure description considered in an assessment, without implying the described infrastructure was constructed or caused an outcome."@en .
+e:spatialPolicyEnvironmentalImpactAccount a owl:ObjectProperty ; rdfs:domain e:SpatialPolicyAssessment ; rdfs:range e:EnvironmentalImpactAccount ;
+ rdfs:label "considers environmental impact account in spatial policy assessment"@en ; rdfs:comment "An environmental impact account considered in an assessment; no impact, causation, significance or compliance conclusion is asserted."@en .

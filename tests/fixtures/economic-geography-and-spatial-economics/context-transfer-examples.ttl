@@ -1,0 +1,20 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <https://example.org/spatial-economics-transfer/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:assessment a e:SpatialEconomicsContextTransferAssessment ;
+ e:transferSourceEntity ex:sourceAgglomeration ; e:transferTargetEntity ex:targetHealthSystem ;
+ e:transferSourceContext ex:sourceContext ; e:transferTargetContext ex:targetContext ;
+ e:transferBridgePremise ex:bridgeClaim ; e:transferEvaluationClaim ex:transferClaim ;
+ e:spatialEconomicsProposition ex:mechanismClaim ; e:spatialEconomicsMechanismRecord ex:mechanism ;
+ e:spatialEconomicsEvidenceAssessment ex:evidenceReview ; e:spatialEconomicsSource ex:sourceVersion .
+ex:sourceAgglomeration a e:AgglomerationAssessment ; e:agglomerationAssessmentProposition ex:mechanismClaim ; e:agglomerationAssessmentAccessibilityAssessment ex:accessibility .
+ex:targetHealthSystem a e:Entity ; rdfs:comment "A fictional health service system considered as a target for examining spatial access."@en .
+ex:sourceContext a e:Context .
+ex:targetContext a e:Context .
+ex:bridgeClaim a e:Proposition ; rdfs:comment "A hypothetical premise asks whether relevant accessibility and institutional conditions are comparable."@en .
+ex:transferClaim a e:Proposition ; rdfs:comment "A fictional evaluation questions whether the mechanism applies in the target context."@en .
+ex:mechanismClaim a e:Proposition ; rdfs:comment "A model-relative claim linking travel costs and spatial concentration, not an established effect."@en .
+ex:mechanism a e:EconomicMechanismRecord ; e:mechanismClaim ex:mechanismClaim .
+ex:evidenceReview a e:EvidenceAssessment ; e:assessmentTarget ex:transferClaim .
+ex:sourceVersion a e:SourceVersion .

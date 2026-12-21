@@ -1,0 +1,35 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/spatial-economics-markets-and-trade> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-markets-and-trade/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-agglomeration-and-spillovers>, <https://w3id.org/effo/ontology/domains/international-economics-finance/international-relations-foundations>, <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms> ;
+ rdfs:label "Spatial economics markets and trade"@en ;
+ rdfs:comment "Contextual descriptions of spatial trade and assessments of market integration and competition, without asserting actual transactions or universal economic effects."@en ;
+ rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2020/27/section/1>, <https://www.legislation.gov.uk/ukpga/2021/10/introduction> .
+e:SpatialTradeFlowAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:SpatialInteractionAccount ;
+ rdfs:label "Spatial trade flow account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical exchange or flow across places, areas or networks. It does not establish an actual transaction, delivery, crossing of national borders or causal effect."@en .
+e:SpatialMarketIntegrationAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Spatial market integration assessment"@en ; rdfs:comment "A contextual assessment of possible connections, differences or integration across markets or areas, including local, regional and cross-border settings; no actual trade, common price, convergence, efficiency or welfare conclusion follows."@en .
+e:SpatialCompetitionAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
+ rdfs:label "Spatial competition assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical competition across locations or participants; it does not establish actual rivalry, market power, price effects or legal findings."@en .
+e:spatialTradeOriginSubject a owl:ObjectProperty ; rdfs:domain e:SpatialTradeFlowAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers origin subject in spatial trade flow"@en ; rdfs:comment "A subject described in a possible origin role, without establishing an actual location, dispatch, export or transaction."@en .
+e:spatialTradeDestinationSubject a owl:ObjectProperty ; rdfs:domain e:SpatialTradeFlowAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
+ rdfs:label "considers destination subject in spatial trade flow"@en ; rdfs:comment "A subject described in a possible destination role, without establishing delivery, import or movement."@en .
+e:spatialTradeFlowProposition a owl:ObjectProperty ; rdfs:domain e:SpatialTradeFlowAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition, e:spatialInteractionProposition ;
+ rdfs:label "considers proposition in spatial trade flow"@en ; rdfs:comment "An attributed or hypothetical claim about spatial exchange or flow; the proposition is not asserted."@en .
+e:spatialTradeInternationalFlowDescription a owl:ObjectProperty ; rdfs:domain e:SpatialTradeFlowAccount ; rdfs:range e:InternationalTradeFlowDescription ;
+ rdfs:label "considers international trade flow description"@en ; rdfs:comment "An existing description of cross-area trade considered in an account, without establishing an actual transaction, import or export."@en .
+e:spatialMarketIntegrationFlowAccount a owl:ObjectProperty ; rdfs:domain e:SpatialMarketIntegrationAssessment ; rdfs:range e:SpatialTradeFlowAccount ;
+ rdfs:label "considers trade flow account in spatial market integration"@en ; rdfs:comment "A flow description considered by an integration assessment; neither trade nor integration follows."@en .
+e:spatialMarketIntegrationMarketMechanism a owl:ObjectProperty ; rdfs:domain e:SpatialMarketIntegrationAssessment ; rdfs:range e:MarketMechanismSpecification ;
+ rdfs:label "considers market mechanism in spatial market integration"@en ; rdfs:comment "A market mechanism specification considered in an assessment; no operational market or realised outcome follows."@en .
+e:spatialMarketIntegrationProposition a owl:ObjectProperty ; rdfs:domain e:SpatialMarketIntegrationAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial market integration"@en ; rdfs:comment "An attributed or hypothetical claim about connections, price relationships or barriers; no truth or causal effect follows."@en .
+e:spatialCompetitionSubject a owl:ObjectProperty ; rdfs:domain e:SpatialCompetitionAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
+ rdfs:label "considers subject in spatial competition assessment"@en ; rdfs:comment "A market, place, person, firm or model participant considered in an assessment; no actual rivalry or market role follows."@en .
+e:spatialCompetitionProposition a owl:ObjectProperty ; rdfs:domain e:SpatialCompetitionAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
+ rdfs:label "considers proposition in spatial competition assessment"@en ; rdfs:comment "An attributed or hypothetical claim about competition or its effects; the claim is not asserted."@en .
+e:spatialMarketIntegrationCompetitionAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialMarketIntegrationAssessment ; rdfs:range e:SpatialCompetitionAssessment ;
+ rdfs:label "considers competition assessment in spatial market integration"@en ; rdfs:comment "A related competition assessment, without establishing integration, competition or causation."@en .
