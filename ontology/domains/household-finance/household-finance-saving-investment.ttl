@@ -1,0 +1,30 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/household-finance-saving-investment> a owl:Ontology ;
+ owl:imports <https://w3id.org/effo/ontology/domains/household-finance-income-expenditure>, <https://w3id.org/effo/ontology/domains/asset-pricing-portfolio> ;
+ rdfs:label "Household saving, investment and wealth"@en ;
+ rdfs:comment "Contextual household saving, investment, portfolio and wealth descriptions, distinct from actual holdings, transactions and realised returns."@en ;
+ rdfs:seeAlso <https://mitpress.mit.edu/9780262536813/household-portfolios/>, <https://handbook.fca.org.uk/handbook/cobs9a/cobs9as2>, <https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/methodologies/householdtotalwealthingreatbritainqualityandmethodsguide> .
+e:HouseholdSavingAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household saving account"@en ; rdfs:comment "A contextual description of reported, planned, modelled or hypothetical household saving under a specified or implicit concept; it is not necessarily a deposit account, an actual payment or a change in wealth."@en .
+e:HouseholdInvestmentAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household investment account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical investment concerning a household, including financial or nonfinancial investment; the description does not establish a trade, holding, profit or optimal choice."@en .
+e:HouseholdPortfolioAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household portfolio account"@en ; rdfs:comment "A contextual household-related description of a portfolio or allocation, which may be hypothetical, prospective, reported or incomplete. It need not establish ownership, diversification or a complete balance sheet."@en .
+e:HouseholdWealthAccount a owl:Class ; rdfs:subClassOf e:HouseholdResourceAccount ;
+ rdfs:label "Household wealth account"@en ; rdfs:comment "A contextual description of reported, estimated, modelled or hypothetical household wealth under a specified or implicit valuation and scope, which may include financial and nonfinancial components and liabilities. It is not itself a stock measurement or proof of ownership."@en .
+e:householdInvestmentPortfolioAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdInvestmentAccount ; rdfs:range e:HouseholdPortfolioAccount ;
+ rdfs:label "considers household portfolio in investment account"@en ; rdfs:comment "A portfolio description considered for household investment; the link does not establish actual ownership, transactions or suitability."@en .
+e:householdPortfolioSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdPortfolioAccount ; rdfs:range e:PortfolioSpecification ;
+ rdfs:label "considers portfolio specification in household portfolio account"@en ; rdfs:comment "A general portfolio composition or allocation description considered in a household portfolio account; the link does not establish that the portfolio exists or was implemented."@en .
+e:householdPortfolioFinancialPositionAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdPortfolioAccount ; rdfs:range e:HouseholdFinancialPositionAccount ;
+ rdfs:label "considers financial position account in household portfolio"@en ; rdfs:comment "A related financial position description; no ownership, asset classification, valuation or complete allocation follows."@en .
+e:householdWealthResourceAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdWealthAccount ; rdfs:range e:HouseholdResourceAccount ;
+ rdfs:label "considers resource account in household wealth"@en ; rdfs:comment "A resource description considered in the wealth account, without presuming ownership, liquidity, valuation or additivity."@en .
+e:householdFinanceStockMeasurement a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:StockMeasurement ; rdfs:subPropertyOf e:householdFinanceMonetaryMeasurement ;
+ rdfs:label "considers stock measurement in household finance account"@en ; rdfs:comment "A monetary stock measurement considered under its own reference instant and valuation basis; no correctness, ownership or accounting identity is implied."@en .
+e:householdInvestmentRiskEstimate a owl:ObjectProperty ; rdfs:domain e:HouseholdInvestmentAccount ; rdfs:range e:FinancialRiskEstimate ;
+ rdfs:label "considers financial risk estimate in household investment account"@en ; rdfs:comment "A method-qualified financial risk estimate considered in the account; no actual loss, suitability or universal risk metric follows."@en .
+e:householdInvestmentReturnSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdInvestmentAccount ; rdfs:range e:ReturnSpecification ;
+ rdfs:label "considers return specification in household investment account"@en ; rdfs:comment "A description or definition of return considered in the account, without establishing a realised return or expected performance."@en .

@@ -1,0 +1,29 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/household-finance-income-expenditure> a owl:Ontology ;
+ owl:imports <https://w3id.org/effo/ontology/domains/household-finance-foundations> ;
+ rdfs:label "Household income, expenditure and cash flows"@en ;
+ rdfs:comment "Contextual descriptions of household income, expenditure, cash flows and budgets, including alternative definitions and measurement bases."@en ;
+ rdfs:seeAlso <https://handbook.fca.org.uk/handbook/conc5/conc5s6>, <https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/articles/householdincomespendingandwealthgreatbritain/april2016tomarch2018> .
+e:HouseholdIncomeAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household income account"@en ; rdfs:comment "A contextual description of reported, modelled, prospective or hypothetical income relevant to a household. The income concept, population, period and treatment of cash and noncash components may vary; receipt is not implied."@en .
+e:HouseholdExpenditureAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household expenditure account"@en ; rdfs:comment "A contextual description of reported, modelled, prospective or hypothetical household expenditure, whose accounting basis and scope may vary. It does not establish payment or consumption."@en .
+e:HouseholdCashFlowAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household cash flow account"@en ; rdfs:comment "A contextual description of reported, planned, modelled or hypothetical cash inflows or outflows associated with a household. It is not an actual payment, nor necessarily a contractual cash flow."@en .
+e:HouseholdBudgetAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household budget account"@en ; rdfs:comment "A contextual description of a household budget, including possible planned, observed-as-reported or modelled resources and uses. It does not establish feasibility, completeness, a financial decision or solvency."@en .
+e:householdBudgetIncomeAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdBudgetAccount ; rdfs:range e:HouseholdIncomeAccount ;
+ rdfs:label "considers income in household budget"@en ; rdfs:comment "An income description considered in a budget; no income receipt, aggregation or consistent accounting basis is implied."@en .
+e:householdBudgetExpenditureAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdBudgetAccount ; rdfs:range e:HouseholdExpenditureAccount ;
+ rdfs:label "considers expenditure in household budget"@en ; rdfs:comment "An expenditure description considered in a budget; the link does not imply payment, affordability or completeness."@en .
+e:householdBudgetCashFlowAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdBudgetAccount ; rdfs:range e:HouseholdCashFlowAccount ;
+ rdfs:label "considers cash flow in household budget"@en ; rdfs:comment "A cash-flow description considered in a budget; it need not be a receipt or expenditure and does not imply an executed payment."@en .
+e:householdFinanceFlowMeasurement a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:FlowMeasurement ;
+ rdfs:label "considers flow measurement in household finance account"@en ; rdfs:comment "A monetary flow measurement considered by an account under its own period, unit and measurement basis. The link does not assert correctness, payment or an accounting identity."@en .
+e:householdFinanceMonetaryMeasurement a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:MonetaryMeasurement ;
+ rdfs:label "considers monetary measurement in household finance account"@en ; rdfs:comment "A monetary measurement considered in an account; its accounting basis, period and valuation need separate qualification."@en .
+e:householdFinanceFlowMeasurement rdfs:subPropertyOf e:householdFinanceMonetaryMeasurement .
+e:householdCashFlowContractualCashFlow a owl:ObjectProperty ; rdfs:domain e:HouseholdCashFlowAccount ; rdfs:range e:ContractualCashFlow ;
+ rdfs:label "considers contractual cash flow in household cash flow account"@en ; rdfs:comment "A contractual flow description considered in the account; it does not establish that the payment occurred, the household is a party, or the terms are legally applicable."@en .

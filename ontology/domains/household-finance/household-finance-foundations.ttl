@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<https://w3id.org/effo/ontology/domains/household-finance-foundations> a owl:Ontology ;
+ owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/financial-instruments>, <https://w3id.org/effo/ontology/core/decisions> ;
+ rdfs:label "Household finance foundations"@en ;
+ rdfs:comment "Contextual descriptions of household finance, resources, financial positions and assessments, with no presumption of rationality, ownership, solvency or realised payments."@en ;
+ rdfs:seeAlso <https://link.springer.com/book/10.1007/978-981-15-5526-8>, <https://handbook.fca.org.uk/handbook/prin2a> .
+e:HouseholdFinanceAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Household finance account"@en ; rdfs:comment "A contextual description of reported, modelled, prospective or hypothetical financial circumstances, choices or activities concerning a household or household representation. It is distinct from the household and does not assert that its contents are true."@en .
+e:HouseholdResourceAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household resource account"@en ; rdfs:comment "A description of resources relevant to a household, including monetary or nonmonetary resources, without asserting ownership, availability or valuation."@en .
+e:HouseholdFinancialPositionAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household financial position account"@en ; rdfs:comment "A contextual description of financial assets, liabilities or other aspects of financial position. It is not itself an actual financial position or a complete balance sheet."@en .
+e:HouseholdFinancialAssessment a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
+ rdfs:label "Household financial assessment"@en ; rdfs:comment "A contextual assessment of household finances or financial alternatives, which may reflect assumptions, incomplete information or contested evidence and need not establish a decision or outcome."@en .
+e:householdFinanceAccountSubject a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:Entity ;
+ rdfs:label "has household finance account subject"@en ; rdfs:comment "A household, model representation, population, individual or other subject considered in the account. The link does not assert that the subject is an actual household."@en .
+e:householdFinanceAccountContext a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:Context ;
+ rdfs:label "has household finance account context"@en ; rdfs:comment "The relevant temporal, geographical, institutional, modelling or other scope of the account."@en .
+e:householdFinanceAccountProposition a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:Proposition ;
+ rdfs:label "has household finance account proposition"@en ; rdfs:comment "A claim or assumption considered in the account; the link does not establish its truth."@en .
+e:householdFinanceAccountSource a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "has household finance account source"@en ; rdfs:comment "A versioned source associated with the account, without asserting the correctness of its contents."@en .
+e:householdFinanceEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "has household finance evidence assessment"@en ; rdfs:comment "A related assessment of supporting or challenging evidence; no particular evidential finding is implied."@en .
+e:householdFinanceResourceAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:HouseholdResourceAccount ;
+ rdfs:label "considers household resource account"@en ; rdfs:comment "A related description of resources, without implying ownership, possession, access or sufficiency."@en .
+e:householdFinancePositionAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:HouseholdFinancialPositionAccount ;
+ rdfs:label "considers household financial position account"@en ; rdfs:comment "A related description of a financial position, not proof of a position or its valuation."@en .
+e:householdFinanceRelatedFinancialPosition a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:FinancialPosition ;
+ rdfs:label "considers financial position in household finance account"@en ; rdfs:comment "An explicitly identified financial position considered in the account; the link does not establish that the household owns or bears it."@en .
+e:householdFinanceDecisionSituation a owl:ObjectProperty ; rdfs:domain e:HouseholdFinanceAccount ; rdfs:range e:DecisionSituation ;
+ rdfs:label "considers decision situation in household finance account"@en ; rdfs:comment "A decision situation description considered in an account, without implying an actual choice, implementation, optimality or a particular outcome."@en .
