@@ -3,82 +3,52 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:ExchangeComparisonResultDescription a owl:Class ;
-    rdfs:label "Exchange comparison result description"@en ;
-    rdfs:comment "Scoped arithmetic assessment generated under stated assumptions; not an assertion about a live market, realised gain, scientific truth or contract execution."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ExchangePathAssessment a owl:Class ;
-    rdfs:label "Exchange path assessment"@en ;
-    rdfs:comment "Description of an ordered sequence of exchange quotes used for hypothetical conversion comparisons; not a traded, executable or profitable arbitrage."@en ;
-    rdfs:subClassOf e:InternationalMechanismDescription .
-
-e:ExpectedExchangeRateDescription a owl:Class ;
-    rdfs:label "Expected exchange rate description"@en ;
-    rdfs:comment "A source- and model-qualified expectation for a future exchange rate; not a forward quote or observation."@en ;
-    rdfs:subClassOf e:ExchangeQuotationDescription .
-
-e:ForwardExchangeQuotationDescription a owl:Class ;
-    rdfs:label "Forward exchange quotation description"@en ;
-    rdfs:comment "A quotation for a specified future settlement horizon, not a realised future spot rate or enforceable contract."@en ;
-    rdfs:subClassOf e:ExchangeQuotationDescription .
-
-e:InterestParityAssessment a owl:Class ;
-    rdfs:label "Interest parity assessment"@en ;
-    rdfs:comment "Conditional comparison of two matched-maturity returns and a spot/forward or expected rate, with convention, market access, risk and funding conditions explicit."@en ;
-    rdfs:subClassOf e:InternationalMechanismDescription .
-
-e:RelativePriceParityAssessment a owl:Class ;
-    rdfs:label "Relative price parity assessment"@en ;
-    rdfs:comment "A reviewed or hypothetical relationship between compatible prices and an exchange-rate convention. Purchasing-power parity is not assumed empirically true."@en ;
-    rdfs:subClassOf e:InternationalMechanismDescription .
-
 e:exchangeQuotationDescriptionNumericRate a owl:DatatypeProperty ;
     rdfs:label "numeric units per base unit"@en ;
     rdfs:comment "Positive rate in counter units per one base unit. A mid quote is not an executable bid or ask."@en ;
-    rdfs:domain e:ExchangeQuotationDescription ;
+    rdfs:domain _:typeExchangeQuotationDescription ;
     rdfs:range xsd:decimal .
 
 e:exchangeQuotationDescriptionRateKind a owl:DatatypeProperty ;
     rdfs:label "rate kind"@en ;
     rdfs:comment "Unrestricted recorded label such as spot, forward, expectation, bid, ask, or hypothetical."@en ;
-    rdfs:domain e:ExchangeQuotationDescription ;
+    rdfs:domain _:typeExchangeQuotationDescription ;
     rdfs:range xsd:string .
 
 e:exchangeQuotationDescriptionSettlementHorizon a owl:DatatypeProperty ;
     rdfs:label "settlement horizon"@en ;
     rdfs:comment "Explicit tenor/maturity or valuation horizon; matching is application-specific."@en ;
-    rdfs:domain e:ExchangeQuotationDescription ;
+    rdfs:domain _:typeExchangeQuotationDescription ;
     rdfs:range xsd:string .
 
 e:internationalMechanismDescriptionAssessmentHorizon a owl:DatatypeProperty ;
     rdfs:label "assessment horizon"@en ;
     rdfs:comment "Declared forward or expected-rate horizon, matched with return-compounding or price comparison period in a particular application."@en ;
-    rdfs:domain e:InternationalMechanismDescription ;
+    rdfs:domain _:typeInternationalMechanismDescription ;
     rdfs:range xsd:string .
 
 e:internationalMechanismDescriptionCalculationConvention a owl:DatatypeProperty ;
     rdfs:label "calculation convention"@en ;
     rdfs:comment "Explicit direction and formula contract, never inferred from a name or unqualified observation."@en ;
-    rdfs:domain e:InternationalMechanismDescription ;
+    rdfs:domain _:typeInternationalMechanismDescription ;
     rdfs:range xsd:string .
 
 e:internationalMechanismDescriptionComparableRatio a owl:DatatypeProperty ;
     rdfs:label "comparable ratio"@en ;
     rdfs:comment "Positive, context-qualified model input: matching holding-period gross-return ratio for CIP/UIP, or matching price-level ratio for PPP. Not an empirical identity or annualised interest rate."@en ;
-    rdfs:domain e:InternationalMechanismDescription ;
+    rdfs:domain _:typeInternationalMechanismDescription ;
     rdfs:range xsd:decimal .
 
 e:internationalMechanismDescriptionComparisonKind a owl:DatatypeProperty ;
     rdfs:label "comparison kind"@en ;
     rdfs:comment "Selected procedural calculation: covered-interest, uncovered-interest, purchasing-power, or exchange-path."@en ;
-    rdfs:domain e:InternationalMechanismDescription ;
+    rdfs:domain _:typeInternationalMechanismDescription ;
     rdfs:range xsd:string .
 
 e:internationalMechanismDescriptionModelCondition a owl:DatatypeProperty ;
     rdfs:label "model condition"@en ;
     rdfs:comment "Application-defined adopted scenario condition; not an OWL law."@en ;
-    rdfs:domain e:InternationalMechanismDescription ;
+    rdfs:domain _:typeInternationalMechanismDescription ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/international-economics-finance/exchange-rates-parity-arbitrage> a owl:Ontology ;
@@ -86,8 +56,44 @@ e:internationalMechanismDescriptionModelCondition a owl:DatatypeProperty ;
     rdfs:comment "Compositional context-bound currency quotations, comparative parity and hypothetical exchange-path assessments. Not a market-data feed or an assertion that arbitrage is executable. No parity hypothesis, capital mobility, causal mechanism, or market efficiency is declared universal; numerical calculations are explicitly scoped procedural evaluations."@en ;
     owl:imports <urn:effo:general-consolidation:domains/international-economics-finance/external-accounts-positions-valuation> .
 
-e:ExchangeQuotationDescription a owl:Class ;
-    rdfs:label "Exchange quotation description"@en ;
-    rdfs:comment "A directionally specified exchange-ratio quotation or hypothesis, distinct from a transaction, a money instrument or a future realised rate."@en ;
-    rdfs:subClassOf e:InternationalRelativeComparisonDescription .
+_:typeExchangeQuotationDescription a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 _:qualifier2 _:qualifier3 ) .
 
+_:typeInternationalMechanismDescription a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier2 _:qualifier4 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/international-economics-finance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/exchange-quotation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/international-economics-finance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/international-economic-relation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/international-economics-finance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/international-relative-comparison> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/international-economics-finance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/international-mechanism> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .

@@ -3,31 +3,16 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:LabourTaskReallocationAssessment a owl:Class ;
-    rdfs:label "Labour Task Reallocation Assessment"@en ;
-    rdfs:comment "Assessment of observed or hypothetical redistribution of tasks between people, organisations and systems."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LabourTaskTechnologyRelation a owl:Class ;
-    rdfs:label "Labour Task Technology Relation"@en ;
-    rdfs:comment "Qualified description of possible or observed task-level automation, augmentation or complementarity."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:LabourTechnologyDescription a owl:Class ;
     rdfs:label "Labour Technology Description"@en ;
     rdfs:comment "Description of a technique, tool, automation or AI capability in a defined context; not an actual deployment."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:LabourTechnologyAdoptionEpisode .
 
-e:LabourTechnologyEffectHypothesis a owl:Class ;
-    rdfs:label "Labour Technology Effect Hypothesis"@en ;
-    rdfs:comment "Hypothesis concerning technology, productivity, employment, wages or job quality; not an inevitable consequence."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:labourExposureEngagement a owl:ObjectProperty ;
     rdfs:label "labourExposureEngagement"@en ;
     rdfs:comment "Derived or explicitly asserted structural connection to an engagement; not proof of displacement."@en ;
-    rdfs:domain e:LabourTechnologyExposureAssessment ;
+    rdfs:domain _:typeLabourTechnologyExposureAssessment ;
     rdfs:range e:LabourEngagement ;
     owl:propertyChainAxiom ( e:labourTechnologyAffectedTask e:labourTaskAssociatedEngagement ) .
 
@@ -44,22 +29,35 @@ e:LabourTechnologyAdoptionEpisode a owl:Class ;
 e:labourTaskAssociatedEngagement a owl:ObjectProperty ;
     rdfs:label "labourTaskAssociatedEngagement"@en ;
     rdfs:comment "Engagement involving the task, when explicitly documented."@en ;
-    rdfs:domain e:LabourTaskDescription ;
+    rdfs:domain _:typeLabourTaskDescription ;
     rdfs:range e:LabourEngagement .
 
 e:labourTechnologyAffectedTask a owl:ObjectProperty ;
     rdfs:label "labourTechnologyAffectedTask"@en ;
     rdfs:comment "Task considered in a scoped technology-exposure assessment."@en ;
-    rdfs:domain e:LabourTechnologyExposureAssessment ;
-    rdfs:range e:LabourTaskDescription .
+    rdfs:domain _:typeLabourTechnologyExposureAssessment ;
+    rdfs:range _:typeLabourTaskDescription .
 
-e:LabourTaskDescription a owl:Class ;
-    rdfs:label "Labour Task Description"@en ;
-    rdfs:comment "Description of a work task independently of its performer, technology or classification code."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeLabourTaskDescription a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier2 ) .
 
-e:LabourTechnologyExposureAssessment a owl:Class ;
-    rdfs:label "Labour Technology Exposure Assessment"@en ;
-    rdfs:comment "Model- or evidence-qualified extent to which tasks or engagements might be affected by a technology."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeLabourTechnologyExposureAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/labour-economics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/labour-technology-exposure> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/labour-economics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/labour-task> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .

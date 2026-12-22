@@ -3,70 +3,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:AgentBeliefOperatorAttribution a owl:Class ;
-    rdfs:label "AgentBeliefOperatorAttribution"@en ;
-    rdfs:comment "A model-scoped belief operator attributed to a participant, distinct from justified true belief."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:AgentKnowledgeAttribution a owl:Class ;
-    rdfs:label "AgentKnowledgeAttribution"@en ;
-    rdfs:comment "An agent-specific model claim of knowledge; such attribution is not proof of the proposition."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:CommonBeliefAttribution a owl:Class ;
-    rdfs:label "CommonBeliefAttribution"@en ;
-    rdfs:comment "A common-belief hypothesis not inferred from individual belief attributions."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:CommonKnowledgeAttribution a owl:Class ;
-    rdfs:label "CommonKnowledgeAttribution"@en ;
-    rdfs:comment "A distinct common-knowledge hypothesis whose interpretation requires every finite level, or a verified fixed-point condition."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:CommonPriorHypothesis a owl:Class ;
-    rdfs:label "CommonPriorHypothesis"@en ;
-    rdfs:comment "A shared-prior modelling assumption, not an inference from Bayesian rationality."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EpistemicAccessibilityRelation a owl:Class ;
-    rdfs:label "EpistemicAccessibilityRelation"@en ;
-    rdfs:comment "A model-indexed accessibility relation; properties such as reflexivity are assumptions to register explicitly."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EpistemicConditionalRule a owl:Class ;
-    rdfs:label "EpistemicConditionalRule"@en ;
-    rdfs:comment "A sourced conditional epistemic result with explicit premises and conclusion."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EpistemicEvent a owl:Class ;
-    rdfs:label "EpistemicEvent"@en ;
-    rdfs:comment "An event represented within a model-defined state space."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EpistemicGameModel a owl:Class ;
-    rdfs:label "EpistemicGameModel"@en ;
-    rdfs:comment "A game with an explicit epistemic state space and specified agents, beliefs and interpretation."@en ;
-    rdfs:subClassOf e:GameSpecification .
-
-e:EpistemicStateSpace a owl:Class ;
-    rdfs:label "EpistemicStateSpace"@en ;
-    rdfs:comment "The model-defined possible worlds or states, not automatically empirical states of nature."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EpistemicVerificationAssessment a owl:Class ;
-    rdfs:label "EpistemicVerificationAssessment"@en ;
-    rdfs:comment "A qualified assessment of epistemic semantics in one model, separate from empirical support."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:EveryoneKnowsAttribution a owl:Class ;
-    rdfs:label "EveryoneKnowsAttribution"@en ;
-    rdfs:comment "One-level group knowledge claim; never sufficient alone for common knowledge."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:nestedEpistemicAttributionNestingDepth a owl:DatatypeProperty ;
     rdfs:label "nestedEpistemicAttributionNestingDepth"@en ;
     rdfs:comment "Finite operator nesting depth, not evidence of common knowledge."@en ;
-    rdfs:domain e:NestedEpistemicAttribution ;
+    rdfs:domain _:typeNestedEpistemicAttribution ;
     rdfs:range xsd:positiveInteger .
 
 <urn:effo:general-consolidation:domains/epistemic-game-theory> a owl:Ontology ;
@@ -74,8 +14,14 @@ e:nestedEpistemicAttributionNestingDepth a owl:DatatypeProperty ;
     rdfs:comment "Finite model-relative epistemic operators, nested beliefs, common knowledge hypotheses and common prior claims; no automatic knowledge or veridicality."@en ;
     owl:imports <urn:effo:general-consolidation:domains/game-theory> .
 
-e:NestedEpistemicAttribution a owl:Class ;
-    rdfs:label "NestedEpistemicAttribution"@en ;
-    rdfs:comment "An explicit higher-order belief or knowledge statement with finite nesting depth."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeNestedEpistemicAttribution a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/nested-epistemic> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .

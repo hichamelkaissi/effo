@@ -2,91 +2,9 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:FinancialAdmissibleStrategyAccount a owl:Class ;
-    rdfs:label "FinancialAdmissibleStrategyAccount"@en ;
-    rdfs:comment "Candidate trading strategy with explicitly scoped admissibility; self-financing, boundedness or executable trading are not default assumptions."@en ;
-    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
-
-e:FinancialArbitrageAssessment a owl:Class ;
-    rdfs:label "FinancialArbitrageAssessment"@en ;
-    rdfs:comment "Conditional evaluation of whether a specified strategy satisfies an identified arbitrage notion in a model and trading context; no realised or executable profit follows."@en ;
-    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
-
-e:FinancialMarketCompletenessAssessment a owl:Class ;
-    rdfs:label "FinancialMarketCompletenessAssessment"@en ;
-    rdfs:comment "Conditional assessment of which contingent claims may be replicated, spanned or hedged in a nominated model; no universal completeness or uniqueness."@en ;
-    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
-
-e:FinancialMartingaleMeasureAccount a owl:Class ;
-    rdfs:label "FinancialMartingaleMeasureAccount"@en ;
-    rdfs:comment "Specification of a candidate probability measure under which a selected discounted or numeraire-denominated process has an identified martingale property; not necessarily unique or empirical."@en ;
-    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
-
-e:FinancialMartingalePropertyAssessment a owl:Class ;
-    rdfs:label "FinancialMartingalePropertyAssessment"@en ;
-    rdfs:comment "Evaluation of local martingale, true martingale, supermartingale or other selected conditional properties under a model, measure and information structure."@en ;
-    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
-
-e:FinancialMeasureChangeAccount a owl:Class ;
-    rdfs:label "FinancialMeasureChangeAccount"@en ;
-    rdfs:comment "Candidate transition between measure specifications, with equivalence, absolute-continuity, density or other conditions made explicit and not presumed."@en ;
-    rdfs:subClassOf e:FinancialModelApplicationAccount .
-
-e:FinancialModelImpliedValueAccount a owl:Class ;
-    rdfs:label "FinancialModelImpliedValueAccount"@en ;
-    rdfs:comment "A conditional value or valuation set produced by a specified pricing framework, without asserting market price, fair value or actual transaction."@en ;
-    rdfs:subClassOf e:FinancialMathematicalResultAccount .
-
-e:FinancialNoArbitrageConditionAccount a owl:Class ;
-    rdfs:label "FinancialNoArbitrageConditionAccount"@en ;
-    rdfs:comment "Candidate no-arbitrage or weaker market condition with specified definitions and prerequisites; not an empirically established market property."@en ;
-    rdfs:subClassOf e:FinancialModelAssumptionAccount .
-
-e:FinancialNumeraireSpecification a owl:Class ;
-    rdfs:label "FinancialNumeraireSpecification"@en ;
-    rdfs:comment "Proposed valuation numeraire or benchmark process, with assumptions about its interpretation and admissibility; not necessarily risk-free or positive."@en ;
-    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
-
-e:FinancialPricingBoundsAccount a owl:Class ;
-    rdfs:label "FinancialPricingBoundsAccount"@en ;
-    rdfs:comment "Candidate upper, lower or set-valued price restrictions with assumptions, claim class and market scope explicit; not a quoted or realised market price."@en ;
-    rdfs:subClassOf e:FinancialMathematicalResultAccount .
-
-e:FinancialPricingDiscrepancyAssessment a owl:Class ;
-    rdfs:label "FinancialPricingDiscrepancyAssessment"@en ;
-    rdfs:comment "Review of differences between model-implied values, observed quotations or alternative valuations; difference does not entail exploitable arbitrage."@en ;
-    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
-
-e:FinancialPricingFrameworkAccount a owl:Class ;
-    rdfs:label "FinancialPricingFrameworkAccount"@en ;
-    rdfs:comment "Source-attributed valuation or pricing framework, including arbitrage-based, preference-based, equilibrium, robust, incomplete-market or unfamiliar approaches; no uniquely valid price is implied."@en ;
-    rdfs:subClassOf e:FinancialMathematicalModelAccount .
-
-e:FinancialPricingMechanismComparison a owl:Class ;
-    rdfs:label "FinancialPricingMechanismComparison"@en ;
-    rdfs:comment "Comparison of competing pricing mechanisms with explicit evaluation criteria, sources, and defeaters; transferable to previously unseen models."@en ;
-    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
-
-e:FinancialPricingTheoremApplication a owl:Class ;
-    rdfs:label "FinancialPricingTheoremApplication"@en ;
-    rdfs:comment "Recorded candidate application of a pricing or representation theorem, retaining prerequisites and possible failure of application; not an unconditional theorem guarantee."@en ;
-    rdfs:subClassOf e:FinancialModelApplicationAccount .
-
-e:FinancialReplicationAssessment a owl:Class ;
-    rdfs:label "FinancialReplicationAssessment"@en ;
-    rdfs:comment "Evidence-qualified comparison of a candidate strategy payoff with a specified target under a model; equality, execution and successful hedge are not automatic."@en ;
-    rdfs:subClassOf e:FinancialMathematicalValidationAssessment,
-        e:PayoffReplicationAssessment .
-
-e:FinancialTradingEnvironmentSpecification a owl:Class ;
-    rdfs:label "FinancialTradingEnvironmentSpecification"@en ;
-    rdfs:comment "Model-local trading environment describing eligible instruments, trading opportunities, costs, liquidity or other restrictions. Does not assert actual market access."@en ;
-    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
-
 <urn:effo:general-consolidation:domains/financial-mathematics-arbitrage-martingales-pricing> a owl:Ontology ;
     rdfs:label "EFFO FM5 arbitrage, martingales and pricing theory"@en ;
     rdfs:comment "Optional interpretation of pricing theorems and models, candidate arbitrage conditions, strategies, numeraires, martingale measures, incompleteness, valuation bounds and cross-domain transfer. Conditional mathematical results never establish executable arbitrage, real-world prices, actual transactions or universally applicable market assumptions."@en ;
     rdfs:seeAlso <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
         <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm> ;
     owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-stochastic-calculus-dynamics> .
-

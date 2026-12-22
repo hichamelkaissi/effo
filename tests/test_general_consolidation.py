@@ -5,9 +5,10 @@ from tempfile import TemporaryDirectory
 
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
+from scripts.authoring_generalisation import predicate_rules
 from scripts.effo_migrate import (
     DEFAULT, EFFO, FIELDS, META, METADATA_GRAPH, ROOT, catalog, graph_at, legacy_view,
-    mappings, migrate, read_data, read_schema, restore, save_data, target_signatures,
+    mappings, migrate, migrate_workbook, read_data, read_schema, restore, save_data, target_signatures,
 )
 
 CASE = Namespace("urn:effo:implementation-test:")
@@ -30,11 +31,14 @@ def verify_coverage():
     schema = read_schema([entries["lean"]], "lean")
     legacy = read_schema([entries["legacy"]], "legacy")
     object_properties = set(schema.subjects(RDF.type, OWL.ObjectProperty))
-    assert len(object_properties) == 493
-    assert len({str(p).casefold() for p in object_properties}) == 493
+    assert len(object_properties) == 246
+    assert len({str(p).casefold() for p in object_properties}) == 246
     assert set(legacy.subjects(RDF.type, OWL.ObjectProperty)) == registry.keys()
     assert all(p not in object_properties for p, r in registry.items() if r["status"] != "keep")
-    assert all(URIRef(r["replacement"]) in object_properties for r in registry.values() if r["replacement"])
+    for row in registry.values():
+        if row["replacement"]:
+            target = URIRef(row["replacement"])
+            assert target in object_properties or target in predicate_rules()
     assert len(set(schema.subjects(RDF.type, OWL.DatatypeProperty))) == 251
 
     # Every approved row aligns to a retained parent in a selected closure.
@@ -62,7 +66,7 @@ def every_predicate():
     dataset.graph(CASE["graph/1"]).add((shared, RDFS.label, Literal("example", lang="en-GB")))
     original = normalised_fixture(dataset.quads())
     allowed = frozenset(p for p, row in registry.items() if row["status"] == "proposed")
-    result = migrate(dataset, [catalog()["entry_points"]["legacy"]], allowed)
+    result = migrate_workbook(dataset, [catalog()["entry_points"]["legacy"]], allowed)
     assert result["replaced"] == 5313 and result["records_only"] == 2315
     assert result["broader_outside_scope"] == result["proposal_not_enabled"] == 0
     for p, row in registry.items():
@@ -98,7 +102,7 @@ def scope_and_role_checks():
     dataset.default_context.add((s, a, o))
     dataset.default_context.add((s, b, o))
     dataset.default_context.add((s, URIRef(target), o))
-    result = migrate(dataset, [catalog()["entry_points"]["legacy"]])
+    result = migrate_workbook(dataset, [catalog()["entry_points"]["legacy"]])
     assert result["projected"] == 2 and result["collisions"] == 2 and result["qualified_records"] == 2
     assert len(list(dataset.default_context.triples((s, URIRef(target), o)))) == 1
     assert restore(dataset) == 2
@@ -106,7 +110,7 @@ def scope_and_role_checks():
 
     dataset = Dataset()
     dataset.default_context.add((s, a, o))
-    result = migrate(dataset)
+    result = migrate_workbook(dataset)
     assert result["broader_outside_scope"] == 1 and result["qualified_records"] == 1
     assert (s, URIRef(target), o) not in dataset.default_context
     assert legacy_view(dataset) == 1 and (s, a, o) in dataset.default_context
@@ -114,7 +118,7 @@ def scope_and_role_checks():
     reviewed = next(p for p, row in registry.items() if row["status"] == "reviewed")
     dataset = Dataset()
     dataset.default_context.add((s, reviewed, o))
-    result = migrate(dataset)
+    result = migrate_workbook(dataset)
     assert result["projected"] == 1 and result["qualified_records"] == 0
     assert (s, EFFO.hasEvidence, o) in dataset.default_context
     assert all((s, RDF.type, URIRef(c)) in dataset.default_context for c in registry[reviewed]["subject_types"])
@@ -126,7 +130,7 @@ def scope_and_role_checks():
     assert target_signatures()[str(EFFO.hasAccountingFramework)]["range"]
     dataset = Dataset()
     dataset.default_context.add((s, proposal, o))
-    result = migrate(dataset, accepted=frozenset({proposal}))
+    result = migrate_workbook(dataset, accepted=frozenset({proposal}))
     assert result["proposal_signature_blocked"] == 1 and (s, EFFO.hasAccountingFramework, o) not in dataset.default_context
 
     dataset = Dataset()
@@ -135,7 +139,7 @@ def scope_and_role_checks():
     for node, side in ((s, "domain"), (o, "range")):
         for type_iri in signature[side]:
             dataset.default_context.add((node, RDF.type, URIRef(type_iri)))
-    result = migrate(dataset, accepted=frozenset({proposal}))
+    result = migrate_workbook(dataset, accepted=frozenset({proposal}))
     assert result["projected"] == 1 and (s, EFFO.hasAccountingFramework, o) in dataset.default_context
 
 
@@ -162,7 +166,7 @@ def test_active_inventory_and_duplicate_merges():
     lean = read_schema([catalog()["entry_points"]["lean"]], "lean")
     active = set(lean.subjects(RDF.type, OWL.ObjectProperty))
     all_iris = [str(value).casefold() for value in active]
-    assert len(all_iris) == len(set(all_iris)) == 493
+    assert len(all_iris) == len(set(all_iris)) == 246
     merged = workbook_release()["registry"]["merges"]
     assert len(merged) == 5 and all(URIRef(alias) not in active for alias in merged)
     assert all(URIRef(target) in active for target in merged.values())

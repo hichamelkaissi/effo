@@ -3,80 +3,17 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:scopedGeneralisationAssessmentAlternativeExplanation a owl:ObjectProperty ;
-    rdfs:label "alternative explanation considered"@en ;
-    rdfs:comment "A possible competing explanation or model; no universal contradiction or exclusion follows."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Proposition ;
-    rdfs:subPropertyOf e:representationProposition .
-
-e:scopedGeneralisationAssessmentCandidateConclusion a owl:ObjectProperty ;
-    rdfs:label "candidate conditional conclusion"@en ;
-    rdfs:comment "Proposition being considered, without asserting it or supplying a rule proving it."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Proposition ;
-    rdfs:subPropertyOf e:representationProposition .
-
 e:scopedGeneralisationAssessmentDiagnosticStatus a owl:DatatypeProperty ;
     rdfs:label "reported generalisation diagnostic status"@en ;
     rdfs:comment "Application-side workflow status for a scoped review. Not an OWL truth value, verified mechanism, scientific acceptance, or inferred global claim."@en ;
     rdfs:domain e:ScopedGeneralisationAssessment ;
     rdfs:range xsd:string .
 
-e:scopedGeneralisationAssessmentProposedPremise a owl:ObjectProperty ;
-    rdfs:label "proposed transfer premise"@en ;
-    rdfs:comment "Premise requiring explicit independent adoption in any later model-local conditional inference."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Proposition ;
-    rdfs:subPropertyOf e:representationProposition .
-
-e:scopedGeneralisationAssessmentReviewContext a owl:ObjectProperty ;
-    rdfs:label "generalisation evaluation context"@en ;
-    rdfs:comment "Local question and review setting, which is neither a source nor target empirical observation."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Context .
-
-e:scopedGeneralisationAssessmentReviewModel a owl:ObjectProperty ;
-    rdfs:label "generalisation review model"@en ;
-    rdfs:comment "Optional model used for the comparison, without declaring either source or target model empirically adequate."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:ModelSpecification .
-
-e:scopedGeneralisationAssessmentReviewWarrant a owl:ObjectProperty ;
-    rdfs:label "recorded review warrant"@en ;
-    rdfs:comment "Optional reference to a separately typed GuardianInferenceWarrant. The minimal RR3 TBox does not require importing the full Guardian profile; procedural validation checks the actual warrant type, disposition and challenge. Linking it never guarantees its correctness."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:InformationContent .
-
-e:scopedGeneralisationAssessmentSourceContext a owl:ObjectProperty ;
-    rdfs:label "source interpretation context"@en ;
-    rdfs:comment "Explicit reference context for the source interpretation, independently checked by an application."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Context .
-
-e:scopedGeneralisationAssessmentSourceInterpretation a owl:ObjectProperty ;
-    rdfs:label "source interpretation under review"@en ;
-    rdfs:comment "Specific RR2 interpretation furnishing a proposed analogue, not its underlying reality or all claims of its source."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:ScopedReferentInterpretationRecord .
-
 e:scopedGeneralisationAssessmentSourceStructuralApplication a owl:ObjectProperty ;
     rdfs:label "nominated source structural application"@en ;
     rdfs:comment "Optional source G5 StructuralApplication IRI, for independently authored pattern graphs; application-specific, not a global mapping or fact."@en ;
     rdfs:domain e:ScopedGeneralisationAssessment ;
     rdfs:range e:Entity .
-
-e:scopedGeneralisationAssessmentTargetContext a owl:ObjectProperty ;
-    rdfs:label "target interpretation context"@en ;
-    rdfs:comment "Explicit reference context for the target interpretation; not assumed equivalent to the source context."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:Context .
-
-e:scopedGeneralisationAssessmentTargetInterpretation a owl:ObjectProperty ;
-    rdfs:label "target interpretation under review"@en ;
-    rdfs:comment "Specific possibly unfamiliar RR2 interpretation; no corresponding empirical event is entailed."@en ;
-    rdfs:domain e:ScopedGeneralisationAssessment ;
-    rdfs:range e:ScopedReferentInterpretationRecord .
 
 e:scopedGeneralisationAssessmentTargetStructuralApplication a owl:ObjectProperty ;
     rdfs:label "nominated target structural application"@en ;
@@ -93,4 +30,3 @@ e:ScopedGeneralisationAssessment a owl:Class ;
     rdfs:label "scoped generalisation assessment"@en ;
     rdfs:comment "Reviewable claim that two particular RR2 interpretation records may share a transferable structure under explicitly stated assumptions. An assessment is not an economic relation, causal event, verified proposition or scientific proof."@en ;
     rdfs:subClassOf e:InformationContent .
-

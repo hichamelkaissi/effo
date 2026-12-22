@@ -2,50 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:CredibilityAssessment a owl:Class ;
-    rdfs:label "CredibilityAssessment"@en ;
-    rdfs:comment "Qualified assessment of the weight and transferability of individual, group and prior experience under explicit modelling assumptions."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:CredibilityMethodSpecification a owl:Class ;
-    rdfs:label "CredibilityMethodSpecification"@en ;
-    rdfs:comment "Description of an experience-combination or partial pooling method; no universal credibility formula, prior, independence or stationarity is entailed."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ExperienceRatingAccount a owl:Class ;
-    rdfs:label "ExperienceRatingAccount"@en ;
-    rdfs:comment "Pricing-model account that explicitly considers historical claims or other experience, without requiring any particular credibility model or algorithm."@en ;
-    rdfs:subClassOf e:NonLifePricingModelAccount .
-
-e:InsuranceRatingBasisAccount a owl:Class ;
-    rdfs:label "InsuranceRatingBasisAccount"@en ;
-    rdfs:comment "Source- and context-specific account of the exposure, risk, benefit, unit, accounting horizon and comparison basis used to formulate prices."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:InsuranceRatingFactorSpecification a owl:Class ;
-    rdfs:label "InsuranceRatingFactorSpecification"@en ;
-    rdfs:comment "An attributed characteristic or constructed variable proposed for rating; observed predictive association alone does not establish causality, lawfulness or normative suitability."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:InsuranceRiskClassificationAccount a owl:Class ;
-    rdfs:label "InsuranceRiskClassificationAccount"@en ;
-    rdfs:comment "A model-relative proposed grouping or differentiation of exposures by characteristics; not a fact about an individual, an approved practice or evidence of fairness."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:InsuranceRiskSelectionAssessment a owl:Class ;
-    rdfs:label "InsuranceRiskSelectionAssessment"@en ;
-    rdfs:comment "Evaluation of selection, anti-selection or changes in portfolio composition, qualified by evidence and scope; not an assertion about any person."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
 e:NonLifePricingInquiry a owl:Class ;
     rdfs:label "NonLifePricingInquiry"@en ;
     rdfs:comment "Investigation of insurance prices, expected outcomes, differential pricing or new mechanisms, without prescribing a rating methodology or legal conclusion."@en ;
     rdfs:subClassOf e:ActuarialInsuranceInquiry .
-
-e:PremiumConstructionAccount a owl:Class ;
-    rdfs:label "PremiumConstructionAccount"@en ;
-    rdfs:comment "Description of a pricing decomposition or decision process involving risk cost, expenses, margins, distribution or other components; none is universally mandatory."@en ;
-    rdfs:subClassOf e:InformationContent .
 
 e:PremiumOfferAccount a owl:Class ;
     rdfs:label "PremiumOfferAccount"@en ;
@@ -53,40 +13,10 @@ e:PremiumOfferAccount a owl:Class ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:PaymentActivity .
 
-e:PremiumRenewalComparisonAccount a owl:Class ;
-    rdfs:label "PremiumRenewalComparisonAccount"@en ;
-    rdfs:comment "Source-qualified comparison between new business and renewal offers under a declared product, market, date and consumer context, not a legal breach finding."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:PricingAdequacyAssessment a owl:Class ;
-    rdfs:label "PricingAdequacyAssessment"@en ;
-    rdfs:comment "Scope-limited appraisal of price sufficiency, uncertainty and expenses; neither insurer profitability nor compliance is deduced."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:PricingExperienceAccount a owl:Class ;
-    rdfs:label "PricingExperienceAccount"@en ;
-    rdfs:comment "Attributed account of historical rating, exposure, losses, expenses, claims or behavioural experience with reporting and selection limitations."@en ;
-    rdfs:subClassOf e:InsuranceExperienceAccount .
-
-e:PricingFairnessAssessment a owl:Class ;
-    rdfs:label "PricingFairnessAssessment"@en ;
-    rdfs:comment "Explicit contextual evaluation of treatment, differential outcomes or applicable conduct standards; predictive accuracy does not entail fairness."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:PricingMechanismComparisonAccount a owl:Class ;
-    rdfs:label "PricingMechanismComparisonAccount"@en ;
-    rdfs:comment "Comparison among competing, unfamiliar or cross-domain pricing mechanisms with source, criteria and validity scope."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:PricingModelChallengeAssessment a owl:Class ;
-    rdfs:label "PricingModelChallengeAssessment"@en ;
-    rdfs:comment "Evidence-aware challenge to external validity, causal claims, drift, selection, bias, model limits or transfer of a proposed price mechanism."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
 e:TechnicalPremiumEstimate a owl:Class ;
     rdfs:label "TechnicalPremiumEstimate"@en ;
     rdfs:comment "Qualified estimate of a technical premium or expected risk cost under a specified modelling basis, distinct from any charged or contractually agreed price."@en ;
-    rdfs:subClassOf e:ActuarialValuationAssessment ;
+    rdfs:subClassOf _:typeActuarialValuationAssessment ;
     owl:disjointWith e:PaymentActivity .
 
 e:UnderwritingDecisionAccount a owl:Class ;
@@ -103,8 +33,14 @@ e:UnderwritingDecisionAccount a owl:Class ;
         <https://handbook.fca.org.uk/handbook/icobs6b> ;
     owl:imports <urn:effo:general-consolidation:domains/actuarial-finance-insurance-loss-models-authoring> .
 
-e:NonLifePricingModelAccount a owl:Class ;
-    rdfs:label "NonLifePricingModelAccount"@en ;
-    rdfs:comment "Model account for insurance pricing, potentially technical, behavioural, market-based or novel; may disagree with other candidate accounts."@en ;
-    rdfs:subClassOf e:ActuarialModelAccount .
+_:typeActuarialValuationAssessment a owl:Class ;
+    owl:intersectionOf ( e:EvidenceAssessment _:qualifier1 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/valuation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EvidenceAssessment> ]
+        ) ] .

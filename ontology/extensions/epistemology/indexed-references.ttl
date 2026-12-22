@@ -1,0 +1,51 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:effo:general-consolidation:extensions/epistemology/indexed-references> a owl:Ontology ;
+    rdfs:label "Shared indexing of statements, sources and defeaters"@en .
+
+e:indexesStatementRecord a owl:ObjectProperty ;
+    rdfs:label "indexes statement record"@en ;
+    rdfs:comment "Indexes a candidate or attributed statement record for retrieval."@en ;
+    rdfs:range e:InformationContent .
+
+e:indexedStatementProposition a owl:ObjectProperty ;
+    rdfs:label "indexed statement proposition"@en ;
+    rdfs:comment "Identifies the proposition represented by a statement record."@en ;
+    rdfs:range e:Proposition .
+
+e:indexedStatementSource a owl:ObjectProperty ;
+    rdfs:label "indexed statement source"@en ;
+    rdfs:comment "Identifies the versioned source of an indexed statement."@en ;
+    rdfs:range e:SourceVersion .
+
+e:indexesQualificationAssessment a owl:ObjectProperty ;
+    rdfs:label "indexes qualification assessment"@en ;
+    rdfs:comment "Indexes a qualification or validation assessment for retrieval."@en ;
+    rdfs:range e:EvidenceAssessment .
+
+e:qualificationDefeater a owl:ObjectProperty ;
+    rdfs:label "qualification defeater"@en ;
+    rdfs:comment "Identifies a potential defeater registered by a qualification assessment."@en ;
+    rdfs:range e:Entity .
+
+e:indexesDefeater a owl:ObjectProperty ;
+    rdfs:label "indexes defeater"@en ;
+    rdfs:comment "References a potential defeater indexed through a qualification assessment."@en ;
+    rdfs:range e:Entity .
+
+e:indexesSourceVersion a owl:ObjectProperty ;
+    rdfs:label "indexes source version"@en ;
+    rdfs:comment "References the source of an indexed statement. It need not be the source of the index."@en ;
+    rdfs:range e:SourceVersion .
+
+e:indexedStatementProposition rdfs:subPropertyOf e:referencesProposition .
+
+e:referencesProposition owl:propertyChainAxiom ( e:indexesStatementRecord e:indexedStatementProposition ) .
+
+e:indexesSourceVersion owl:propertyChainAxiom ( e:indexesStatementRecord e:indexedStatementSource ) .
+
+e:indexesDefeater owl:propertyChainAxiom ( e:indexesQualificationAssessment e:qualificationDefeater ) .
+
+<urn:effo:general-consolidation:extensions/epistemology/indexed-references> owl:imports <urn:effo:general-consolidation:context> .

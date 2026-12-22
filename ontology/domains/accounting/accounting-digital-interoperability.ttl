@@ -6,49 +6,49 @@
 e:accountingFrameworkApplicabilityAssessmentJurisdiction a owl:DatatypeProperty ;
     rdfs:label "accountingFrameworkApplicabilityAssessmentJurisdiction"@en ;
     rdfs:comment "Jurisdiction descriptor of a sourced applicability judgement; not a global law assertion."@en ;
-    rdfs:domain e:AccountingFrameworkApplicabilityAssessment ;
+    rdfs:domain _:typeAccountingFrameworkApplicabilityAssessment ;
     rdfs:range xsd:string .
 
 e:accountingTaggedFactText a owl:DatatypeProperty ;
     rdfs:label "accountingTaggedFactText"@en ;
     rdfs:comment "Optional reported nonnumeric fact value, not independently verified."@en ;
-    rdfs:domain e:AccountingTaggedFact ;
+    rdfs:domain _:typeAccountingTaggedFact ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyConceptExternalConceptLocalName a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyConceptExternalConceptLocalName"@en ;
     rdfs:comment "Optional lexical QName or short name, insufficient by itself to determine identity."@en ;
-    rdfs:domain e:AccountingTaxonomyConcept ;
+    rdfs:domain _:typeAccountingTaxonomyConcept ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyConceptExternalConceptURI a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyConceptExternalConceptURI"@en ;
     rdfs:comment "Full external taxonomy element identifier, with a versioned release association."@en ;
-    rdfs:domain e:AccountingTaxonomyConcept ;
+    rdfs:domain _:typeAccountingTaxonomyConcept ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyMappingMethod a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyMappingMethod"@en ;
     rdfs:comment "Open-ended mapping method such as manual or tool-assisted, not a guarantee of semantic identity."@en ;
-    rdfs:domain e:AccountingTaxonomyMapping ;
+    rdfs:domain _:typeAccountingTaxonomyMapping ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyReleaseEntryPointURI a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyReleaseEntryPointURI"@en ;
     rdfs:comment "Explicit published entry point URI expressed as a string, without dereferencing or validating the schema."@en ;
-    rdfs:domain e:AccountingTaxonomyRelease ;
+    rdfs:domain _:typeAccountingTaxonomyRelease ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyReleaseIdentifier a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyReleaseIdentifier"@en ;
     rdfs:comment "Public identifier for the taxonomy release; not proof of installation or schema validity."@en ;
-    rdfs:domain e:AccountingTaxonomyRelease ;
+    rdfs:domain _:typeAccountingTaxonomyRelease ;
     rdfs:range xsd:string .
 
 e:accountingTaxonomyReleaseVersion a owl:DatatypeProperty ;
     rdfs:label "accountingTaxonomyReleaseVersion"@en ;
     rdfs:comment "External taxonomy version label, not inferred from the calendar year of filing."@en ;
-    rdfs:domain e:AccountingTaxonomyRelease ;
+    rdfs:domain _:typeAccountingTaxonomyRelease ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/accounting-digital-interoperability> a owl:Ontology ;
@@ -56,28 +56,62 @@ e:accountingTaxonomyReleaseVersion a owl:DatatypeProperty ;
     rdfs:comment "Generic records for versioned reporting taxonomy mappings, tagged facts and applicability assessments; not IFRS compliance or economic-truth verification."@en ;
     owl:imports <urn:effo:general-consolidation:domains/accounting-advanced-assessments> .
 
-e:AccountingFrameworkApplicabilityAssessment a owl:Class ;
-    rdfs:label "AccountingFrameworkApplicabilityAssessment"@en ;
-    rdfs:comment "A sourced assessment that a particular reporting framework or taxonomy release applies in a stated jurisdiction and period; does not establish legal compliance."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingFrameworkApplicabilityAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
 
-e:AccountingTaggedFact a owl:Class ;
-    rdfs:label "AccountingTaggedFact"@en ;
-    rdfs:comment "A reported tagging record for a fact, entity, period and unit; its machine-readable validity does not establish economic truth."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingTaggedFact a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
 
-e:AccountingTaxonomyMapping a owl:Class ;
-    rdfs:label "AccountingTaxonomyMapping"@en ;
-    rdfs:comment "An attributed, versioned association between a reporting statement line and an external taxonomy concept; mapping alone does not establish semantic equivalence."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingTaxonomyConcept a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier3 ) .
 
-e:AccountingTaxonomyConcept a owl:Class ;
-    rdfs:label "AccountingTaxonomyConcept"@en ;
-    rdfs:comment "A concept identifier within a particular versioned reporting taxonomy, not an EFFO OWL class or universal accounting meaning."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingTaxonomyMapping a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier4 ) .
 
-e:AccountingTaxonomyRelease a owl:Class ;
-    rdfs:label "AccountingTaxonomyRelease"@en ;
-    rdfs:comment "An identified version of a digital reporting taxonomy, including its published entry point and provenance; it is not the governing accounting standard."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingTaxonomyRelease a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier5 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-framework-applicability> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-tagged-fact> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-taxonomy-concept> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-taxonomy-mapping> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier5 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-taxonomy-release> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .

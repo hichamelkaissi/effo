@@ -3,84 +3,64 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:RamseyBalancedGrowthCandidate a owl:Class ;
-    rdfs:label "RamseyBalancedGrowthCandidate"@en ;
-    rdfs:comment "A proposed balanced-growth solution which requires separate derivation, stability and optimality assessment."@en ;
-    rdfs:subClassOf e:MacroEquilibriumCandidate .
-
-e:RamseyCassKoopmansModel a owl:Class ;
-    rdfs:label "RamseyCassKoopmansModel"@en ;
-    rdfs:comment "A particular infinite-horizon competitive-economy growth model with optimising households, not a claim about observed economies."@en ;
-    rdfs:subClassOf e:MacroeconomicModelCase .
-
-e:RamseyComparativeStaticClaim a owl:Class ;
-    rdfs:label "RamseyComparativeStaticClaim"@en ;
-    rdfs:comment "A source-qualified, assumption-dependent in-model comparative-static proposition."@en ;
-    rdfs:subClassOf e:MacroTheoreticalClaim .
-
-e:RamseyParameter a owl:Class ;
-    rdfs:label "RamseyParameter"@en ;
-    rdfs:comment "A model-scoped parameter such as discount rate, CRRA curvature or growth rate."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:ramseyBoundaryText a owl:DatatypeProperty ;
     rdfs:label "ramseyBoundaryText"@en ;
     rdfs:comment "The stated transversality or boundary condition."@en ;
-    rdfs:domain e:RamseyTransversalityCondition ;
+    rdfs:domain _:typeRamseyTransversalityCondition ;
     rdfs:range xsd:string .
 
 e:ramseyComparisonScope a owl:DatatypeProperty ;
     rdfs:label "ramseyComparisonScope"@en ;
     rdfs:comment "The precise modelling difference and validity conditions of comparison."@en ;
-    rdfs:domain e:RamseySolowComparison ;
+    rdfs:domain _:typeRamseySolowComparison ;
     rdfs:range xsd:string .
 
 e:ramseyEquationText a owl:DatatypeProperty ;
     rdfs:label "ramseyEquationText"@en ;
     rdfs:comment "A symbolic equation with stated units and conventions, not machine-checked."@en ;
-    rdfs:domain e:RamseyDynamicEquation ;
+    rdfs:domain _:typeRamseyDynamicEquation ;
     rdfs:range xsd:string .
 
 e:ramseyEulerText a owl:DatatypeProperty ;
     rdfs:label "ramseyEulerText"@en ;
     rdfs:comment "The necessary Euler first-order condition, not an optimality guarantee."@en ;
-    rdfs:domain e:RamseyEulerCondition ;
+    rdfs:domain _:typeRamseyEulerCondition ;
     rdfs:range xsd:string .
 
 e:ramseyFeasibilityText a owl:DatatypeProperty ;
     rdfs:label "ramseyFeasibilityText"@en ;
     rdfs:comment "Feasibility and nonnegative capital restrictions."@en ;
-    rdfs:domain e:RamseyFeasibilityConstraint ;
+    rdfs:domain _:typeRamseyFeasibilityConstraint ;
     rdfs:range xsd:string .
 
 e:ramseyFirmObjective a owl:DatatypeProperty ;
     rdfs:label "ramseyFirmObjective"@en ;
     rdfs:comment "The competitive firm maximisation objective."@en ;
-    rdfs:domain e:RamseyFirmProblem ;
+    rdfs:domain _:typeRamseyFirmProblem ;
     rdfs:range xsd:string .
 
 e:ramseyHouseholdObjective a owl:DatatypeProperty ;
     rdfs:label "ramseyHouseholdObjective"@en ;
     rdfs:comment "The household objective and intertemporal budget set."@en ;
-    rdfs:domain e:RamseyHouseholdProblem ;
+    rdfs:domain _:typeRamseyHouseholdProblem ;
     rdfs:range xsd:string .
 
 e:ramseyOptimalityLimitations a owl:DatatypeProperty ;
     rdfs:label "ramseyOptimalityLimitations"@en ;
     rdfs:comment "Limitations of a reported optimality assessment."@en ;
-    rdfs:domain e:RamseyOptimalityAssessment ;
+    rdfs:domain _:typeRamseyOptimalityAssessment ;
     rdfs:range xsd:string .
 
 e:ramseyOptimalityStatus a owl:DatatypeProperty ;
     rdfs:label "ramseyOptimalityStatus"@en ;
     rdfs:comment "An epistemic checking status, not an objectively established truth value."@en ;
-    rdfs:domain e:RamseyOptimalityAssessment ;
+    rdfs:domain _:typeRamseyOptimalityAssessment ;
     rdfs:range xsd:string .
 
 e:ramseyPreferenceText a owl:DatatypeProperty ;
     rdfs:label "ramseyPreferenceText"@en ;
     rdfs:comment "Preference specification and discounting assumptions."@en ;
-    rdfs:domain e:RamseyPreferenceSpecification ;
+    rdfs:domain _:typeRamseyPreferenceSpecification ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/ramsey-cass-koopmans-growth> a owl:Ontology ;
@@ -88,48 +68,110 @@ e:ramseyPreferenceText a owl:DatatypeProperty ;
     rdfs:comment "Model-indexed infinite-horizon growth theory: necessary Euler and boundary conditions, feasibility and empirical inference are separate; no source is accorded automatic truth."@en ;
     owl:imports <urn:effo:general-consolidation:domains/solow-swan-growth> .
 
-e:RamseyDynamicEquation a owl:Class ;
-    rdfs:label "RamseyDynamicEquation"@en ;
-    rdfs:comment "A model-indexed equation specifying resource or optimal-control dynamics; its text is not a proof."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyDynamicEquation a owl:Class ;
+    owl:intersectionOf ( e:DynamicLawSpecification _:qualifier3 ) .
 
-e:RamseyEulerCondition a owl:Class ;
-    rdfs:label "RamseyEulerCondition"@en ;
-    rdfs:comment "A first-order intertemporal optimality condition; necessary but not by itself sufficient for an optimum."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyEulerCondition a owl:Class ;
+    owl:intersectionOf ( e:ModelOptimalityCondition _:qualifier4 ) .
 
-e:RamseyFeasibilityConstraint a owl:Class ;
-    rdfs:label "RamseyFeasibilityConstraint"@en ;
-    rdfs:comment "An economy-specific nonnegative-capital and resource feasibility restriction."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyFeasibilityConstraint a owl:Class ;
+    owl:intersectionOf ( e:ModelFeasibilityConstraint _:qualifier5 ) .
 
-e:RamseyFirmProblem a owl:Class ;
-    rdfs:label "RamseyFirmProblem"@en ;
-    rdfs:comment "The competitive firm profit-maximisation problem under a specified technology."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyFirmProblem a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier6 ) .
 
-e:RamseyHouseholdProblem a owl:Class ;
-    rdfs:label "RamseyHouseholdProblem"@en ;
-    rdfs:comment "An intertemporal household consumption and saving problem with specified preferences, discounting and feasibility."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyHouseholdProblem a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier7 ) .
 
-e:RamseyPreferenceSpecification a owl:Class ;
-    rdfs:label "RamseyPreferenceSpecification"@en ;
-    rdfs:comment "The utility and discounting specification, including CRRA parameters and admissibility conditions."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyOptimalityAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier8 ) .
 
-e:RamseySolowComparison a owl:Class ;
-    rdfs:label "RamseySolowComparison"@en ;
-    rdfs:comment "A comparison of model specifications, particularly exogenous saving versus optimised consumption, not an equivalence statement."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyPreferenceSpecification a owl:Class ;
+    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier9 ) .
 
-e:RamseyTransversalityCondition a owl:Class ;
-    rdfs:label "RamseyTransversalityCondition"@en ;
-    rdfs:comment "An explicitly specified infinite-horizon boundary condition needed to assess optimality."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseySolowComparison a owl:Class ;
+    owl:intersectionOf ( e:ComparisonRecord _:qualifier2 ) .
 
-e:RamseyOptimalityAssessment a owl:Class ;
-    rdfs:label "RamseyOptimalityAssessment"@en ;
-    rdfs:comment "A recorded check of necessary conditions, feasibility and transversality; does not assert a mechanically verified theorem."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRamseyTransversalityCondition a owl:Class ;
+    owl:intersectionOf ( e:ModelOptimalityCondition _:qualifier1 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/transversality-condition> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelOptimalityCondition> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/solow> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ComparisonRecord> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/dynamic-equation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DynamicLawSpecification> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/euler-condition> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelOptimalityCondition> ]
+        ) ] .
+
+_:qualifier5 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/feasibility-constraint> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelFeasibilityConstraint> ]
+        ) ] .
+
+_:qualifier6 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/firm-problem> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier7 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/household-problem> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier8 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/optimality> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier9 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/preference> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
+        ) ] .

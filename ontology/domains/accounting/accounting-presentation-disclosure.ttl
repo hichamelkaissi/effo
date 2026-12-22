@@ -6,19 +6,19 @@
 e:accountingDisclosureRecordText a owl:DatatypeProperty ;
     rdfs:label "accountingDisclosureRecordText"@en ;
     rdfs:comment "Optional descriptive disclosure text. Does not imply independent corroboration."@en ;
-    rdfs:domain e:AccountingDisclosureRecord ;
+    rdfs:domain _:typeAccountingDisclosureRecord ;
     rdfs:range xsd:string .
 
 e:accountingDisclosureRecordTopic a owl:DatatypeProperty ;
     rdfs:label "accountingDisclosureRecordTopic"@en ;
     rdfs:comment "Open-ended descriptor of the disclosure subject, not a closed taxonomy."@en ;
-    rdfs:domain e:AccountingDisclosureRecord ;
+    rdfs:domain _:typeAccountingDisclosureRecord ;
     rdfs:range xsd:string .
 
 e:accountingPresentationAssessmentConvention a owl:DatatypeProperty ;
     rdfs:label "accountingPresentationAssessmentConvention"@en ;
     rdfs:comment "Named or versioned reporting convention when the framework alone is insufficient; not a hardcoded IFRS version."@en ;
-    rdfs:domain e:AccountingPresentationAssessment ;
+    rdfs:domain _:typeAccountingPresentationAssessment ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/accounting-presentation-disclosure> a owl:Ontology ;
@@ -26,13 +26,26 @@ e:accountingPresentationAssessmentConvention a owl:DatatypeProperty ;
     rdfs:comment "Source- and framework-qualified accounting presentation, without globally fixed reporting layouts or claims of economic truth."@en ;
     owl:imports <urn:effo:general-consolidation:domains/accounting-recognition-presentation> .
 
-e:AccountingPresentationAssessment a owl:Class ;
-    rdfs:label "AccountingPresentationAssessment"@en ;
-    rdfs:comment "Framework-qualified assessment of how a financial statement is organised or presented, independently of the economic truth of its reported claims."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingDisclosureRecord a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
 
-e:AccountingDisclosureRecord a owl:Class ;
-    rdfs:label "AccountingDisclosureRecord"@en ;
-    rdfs:comment "Versioned, identifiable disclosure included in or associated with a reported financial statement. This record is not proof of the accuracy of the content or of compliance with a reporting standard."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingPresentationAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier2 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-disclosure> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-presentation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .

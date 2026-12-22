@@ -6,49 +6,31 @@
 e:accountingConsolidationAssessmentBasis a owl:DatatypeProperty ;
     rdfs:label "accountingConsolidationAssessmentBasis"@en ;
     rdfs:comment "Reported reasoning for the selected consolidation perimeter, not a determination of control."@en ;
-    rdfs:domain e:AccountingConsolidationAssessment ;
+    rdfs:domain _:typeAccountingConsolidationAssessment ;
     rdfs:range xsd:string .
-
-e:accountingConsolidationAssessmentElimination a owl:ObjectProperty ;
-    rdfs:label "accountingConsolidationAssessmentElimination"@en ;
-    rdfs:comment "An attributed consolidation elimination record."@en ;
-    rdfs:domain e:AccountingConsolidationAssessment ;
-    rdfs:range e:AccountingConsolidationElimination .
-
-e:accountingConsolidationAssessmentMember a owl:ObjectProperty ;
-    rdfs:label "accountingConsolidationAssessmentMember"@en ;
-    rdfs:comment "Entity reported in a proposed consolidation perimeter."@en ;
-    rdfs:domain e:AccountingConsolidationAssessment ;
-    rdfs:range e:Entity .
-
-e:accountingConsolidationAssessmentParent a owl:ObjectProperty ;
-    rdfs:label "accountingConsolidationAssessmentParent"@en ;
-    rdfs:comment "Reported parent or group head; does not infer control."@en ;
-    rdfs:domain e:AccountingConsolidationAssessment ;
-    rdfs:range e:Entity .
 
 e:accountingImpairmentAssessmentUnitKind a owl:DatatypeProperty ;
     rdfs:label "accountingImpairmentAssessmentUnitKind"@en ;
     rdfs:comment "Description of individual asset or cash-generating unit scope."@en ;
-    rdfs:domain e:AccountingImpairmentAssessment ;
+    rdfs:domain _:typeAccountingImpairmentAssessment ;
     rdfs:range xsd:string .
 
 e:accountingLeaseAssessmentTreatment a owl:DatatypeProperty ;
     rdfs:label "accountingLeaseAssessmentTreatment"@en ;
     rdfs:comment "Recorded lease treatment, which can depend on role, policy and effective framework."@en ;
-    rdfs:domain e:AccountingLeaseAssessment ;
+    rdfs:domain _:typeAccountingLeaseAssessment ;
     rdfs:range xsd:string .
 
 e:accountingProvisionAssessmentDisposition a owl:DatatypeProperty ;
     rdfs:label "accountingProvisionAssessmentDisposition"@en ;
     rdfs:comment "Recorded treatment, e.g. provision, disclosure or unrecognised; not a global enumeration."@en ;
-    rdfs:domain e:AccountingProvisionAssessment ;
+    rdfs:domain _:typeAccountingProvisionAssessment ;
     rdfs:range xsd:string .
 
 e:accountingTaxAssessmentTreatment a owl:DatatypeProperty ;
     rdfs:label "accountingTaxAssessmentTreatment"@en ;
     rdfs:comment "Reported tax treatment and exception rationale."@en ;
-    rdfs:domain e:AccountingTaxAssessment ;
+    rdfs:domain _:typeAccountingTaxAssessment ;
     rdfs:range xsd:string .
 
 e:advancedAccountingAssessmentKind a owl:DatatypeProperty ;
@@ -61,33 +43,62 @@ e:advancedAccountingAssessmentKind a owl:DatatypeProperty ;
     rdfs:comment "General attributed assessments independent of standard-specific arithmetic, legal truth and economic validation."@en ;
     owl:imports <urn:effo:general-consolidation:domains/accounting-identities-cashflows> .
 
-e:AccountingConsolidationElimination a owl:Class ;
-    rdfs:label "AccountingConsolidationElimination"@en ;
-    rdfs:comment "A recorded elimination or adjustment within a consolidation assessment; not an actual transfer or proof of an intercompany balance."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingConsolidationAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
 
-e:AccountingImpairmentAssessment a owl:Class ;
-    rdfs:label "AccountingImpairmentAssessment"@en ;
-    rdfs:comment "A reported asset impairment evaluation using stated carrying and valuation quantities; not a warranted market value or cash-flow forecast."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingImpairmentAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier2 ) .
 
-e:AccountingLeaseAssessment a owl:Class ;
-    rdfs:label "AccountingLeaseAssessment"@en ;
-    rdfs:comment "An attributed accounting treatment of an identified lease arrangement, its recognised asset and obligation amounts; does not prove an enforceable lease or prescribe measurement."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingLeaseAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier3 ) .
 
-e:AccountingProvisionAssessment a owl:Class ;
-    rdfs:label "AccountingProvisionAssessment"@en ;
-    rdfs:comment "A source-qualified assessment of a reported provision or contingent obligation with uncertain timing or amount; no automatic assertion of actual obligation or probable cash outflow."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingProvisionAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier4 ) .
 
-e:AccountingTaxAssessment a owl:Class ;
-    rdfs:label "AccountingTaxAssessment"@en ;
-    rdfs:comment "A versioned assessment of current or deferred tax positions, temporary differences and applicable tax assumptions; not a determination of legal liability."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeAccountingTaxAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier5 ) .
 
-e:AccountingConsolidationAssessment a owl:Class ;
-    rdfs:label "AccountingConsolidationAssessment"@en ;
-    rdfs:comment "A source- and framework-qualified assertion about an accounting consolidation perimeter and reported combination; not proof of economic control or IFRS compliance."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-consolidation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
 
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-impairment> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-lease> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-provision> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier5 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-tax> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .

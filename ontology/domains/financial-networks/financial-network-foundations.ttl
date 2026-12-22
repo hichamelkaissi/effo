@@ -18,26 +18,14 @@ e:financialNetworkAssumptionScope a owl:DatatypeProperty ;
 e:financialNetworkExposureAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "financialNetworkExposureAssessmentStatus"@en ;
     rdfs:comment "Reported or model-assumed exposure state, not independently verified."@en ;
-    rdfs:domain e:FinancialNetworkExposureAssessment ;
+    rdfs:domain _:typeFinancialNetworkExposureAssessment ;
     rdfs:range xsd:string .
-
-e:financialNetworkLiabilityEntryCreditor a owl:ObjectProperty ;
-    rdfs:label "financialNetworkLiabilityEntryCreditor"@en ;
-    rdfs:comment "Creditor j for the attributed liability L_ij."@en ;
-    rdfs:domain e:FinancialNetworkLiabilityEntry ;
-    rdfs:range e:EconomicAgent .
 
 e:financialNetworkLiabilityEntryCurrency a owl:DatatypeProperty ;
     rdfs:label "financialNetworkLiabilityEntryCurrency"@en ;
     rdfs:comment "Currency and scale code, e.g. GBP-millions; no implicit cross-currency aggregation."@en ;
     rdfs:domain e:FinancialNetworkLiabilityEntry ;
     rdfs:range xsd:string .
-
-e:financialNetworkLiabilityEntryDebtor a owl:ObjectProperty ;
-    rdfs:label "financialNetworkLiabilityEntryDebtor"@en ;
-    rdfs:comment "Debtor i for an attributed liability L_ij owed to j."@en ;
-    rdfs:domain e:FinancialNetworkLiabilityEntry ;
-    rdfs:range e:EconomicAgent .
 
 e:financialNetworkLiabilityEntryNominalAmount a owl:DatatypeProperty ;
     rdfs:label "financialNetworkLiabilityEntryNominalAmount"@en ;
@@ -72,49 +60,49 @@ e:financialNetworkModelUnit a owl:DatatypeProperty ;
 e:financialNetworkSettlementRecordDefault a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementRecordDefault"@en ;
     rdfs:comment "Modelled or reported residual principal unpaid at final cut-off, not an automatically realised default event."@en ;
-    rdfs:domain e:FinancialNetworkSettlementRecord ;
+    rdfs:domain _:typeFinancialNetworkSettlementRecord ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkSettlementRecordDeferred a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementRecordDeferred"@en ;
     rdfs:comment "Unpaid at early cut-off and deferred; not synonymous with principal default."@en ;
-    rdfs:domain e:FinancialNetworkSettlementRecord ;
+    rdfs:domain _:typeFinancialNetworkSettlementRecord ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkSettlementRecordEarlyPaid a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementRecordEarlyPaid"@en ;
     rdfs:comment "Modelled or reported amount paid by the early cut-off, not an actual payment entailment."@en ;
-    rdfs:domain e:FinancialNetworkSettlementRecord ;
+    rdfs:domain _:typeFinancialNetworkSettlementRecord ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkSettlementRecordFinalPaid a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementRecordFinalPaid"@en ;
     rdfs:comment "Modelled or reported cumulative total principal settled by the final cut-off."@en ;
-    rdfs:domain e:FinancialNetworkSettlementRecord ;
+    rdfs:domain _:typeFinancialNetworkSettlementRecord ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkSettlementRecordStatus a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementRecordStatus"@en ;
     rdfs:comment "Interpretive status of record, model-only or source-reported; neither automatically certifies actual payment."@en ;
-    rdfs:domain e:FinancialNetworkSettlementRecord ;
+    rdfs:domain _:typeFinancialNetworkSettlementRecord ;
     rdfs:range xsd:string .
 
 e:financialNetworkSettlementWindowEarlyCutoff a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementWindowEarlyCutoff"@en ;
     rdfs:comment "Early settlement cut-off."@en ;
-    rdfs:domain e:FinancialNetworkSettlementWindow ;
+    rdfs:domain _:typeFinancialNetworkSettlementWindow ;
     rdfs:range xsd:dateTime .
 
 e:financialNetworkSettlementWindowFinalCutoff a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementWindowFinalCutoff"@en ;
     rdfs:comment "Final settlement cut-off."@en ;
-    rdfs:domain e:FinancialNetworkSettlementWindow ;
+    rdfs:domain _:typeFinancialNetworkSettlementWindow ;
     rdfs:range xsd:dateTime .
 
 e:financialNetworkSettlementWindowOpen a owl:DatatypeProperty ;
     rdfs:label "financialNetworkSettlementWindowOpen"@en ;
     rdfs:comment "Opening of the stated settlement interval."@en ;
-    rdfs:domain e:FinancialNetworkSettlementWindow ;
+    rdfs:domain _:typeFinancialNetworkSettlementWindow ;
     rdfs:range xsd:dateTime .
 
 e:financialNetworkSnapshotAsOf a owl:DatatypeProperty ;
@@ -138,34 +126,19 @@ e:financialNetworkSnapshotUnit a owl:DatatypeProperty ;
 e:financialNetworkStressTransmissionHypothesisChannel a owl:DatatypeProperty ;
     rdfs:label "financialNetworkStressTransmissionHypothesisChannel"@en ;
     rdfs:comment "Proposed channel, e.g. credit, funding, information, collateral or price."@en ;
-    rdfs:domain e:FinancialNetworkStressTransmissionHypothesis ;
+    rdfs:domain _:typeFinancialNetworkStressTransmissionHypothesis ;
     rdfs:range xsd:string .
 
 e:financialNetworkStressTransmissionHypothesisLimitations a owl:DatatypeProperty ;
     rdfs:label "financialNetworkStressTransmissionHypothesisLimitations"@en ;
     rdfs:comment "Unresolved assumptions and evidence limitations of the transmission hypothesis."@en ;
-    rdfs:domain e:FinancialNetworkStressTransmissionHypothesis ;
+    rdfs:domain _:typeFinancialNetworkStressTransmissionHypothesis ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/financial-network-foundations> a owl:Ontology ;
     rdfs:label "EFFO financial network contractual and settlement foundations"@en ;
     rdfs:comment "Source-attributed directed liability entries and model-local settlement semantics; no financial truth, execution, legal enforceability, or contagion inferred."@en ;
     owl:imports <urn:effo:general-consolidation:core/financial-instruments> .
-
-e:FinancialNetworkExposureAssessment a owl:Class ;
-    rdfs:label "FinancialNetworkExposureAssessment"@en ;
-    rdfs:comment "Attributed assessment of a financial exposure associated with a network liability entry, not the exposure or loss itself."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:FinancialNetworkStressTransmissionHypothesis a owl:Class ;
-    rdfs:label "FinancialNetworkStressTransmissionHypothesis"@en ;
-    rdfs:comment "Explicit model-local direction and proposed channel of stress transmission, not a legal liability arrow or realised contagion."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:FinancialNetworkSettlementWindow a owl:Class ;
-    rdfs:label "FinancialNetworkSettlementWindow"@en ;
-    rdfs:comment "Explicit early and final settlement cut-offs in a model or source-attributed record."@en ;
-    rdfs:subClassOf e:InformationContent .
 
 e:FinancialNetworkSnapshot a owl:Class ;
     rdfs:label "FinancialNetworkSnapshot"@en ;
@@ -177,8 +150,52 @@ e:FinancialNetworkLiabilityEntry a owl:Class ;
     rdfs:comment "Directed debtor-to-creditor nominal liability entry, distinct from an underlying legal obligation, a claim, and actual payment."@en ;
     rdfs:subClassOf e:InformationContent .
 
-e:FinancialNetworkSettlementRecord a owl:Class ;
-    rdfs:label "FinancialNetworkSettlementRecord"@en ;
-    rdfs:comment "Record of a modelled or reported settlement profile; not in itself a payment, discharge, loss or default occurrence."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeFinancialNetworkExposureAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
 
+_:typeFinancialNetworkSettlementRecord a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+
+_:typeFinancialNetworkSettlementWindow a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier3 ) .
+
+_:typeFinancialNetworkStressTransmissionHypothesis a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier4 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/financial-networks> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/financial-network-exposure> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/financial-networks> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/financial-network-settlement> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/financial-networks> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/financial-network-settlement-window> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/financial-networks> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/financial-network-stress-transmission-hypothesis> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+<urn:effo:general-consolidation:domains/financial-network-foundations> owl:imports <urn:effo:general-consolidation:foundations/authoring-classification> .
