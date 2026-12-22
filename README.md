@@ -167,6 +167,10 @@ The [module inspector](scripts/inspect_ontology_modules.py) and [alpha-candidate
 
 EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
 
+When a graph opts into [documentary source role review](constraints/profiles/epistemology/documentary-source-role-review.ttl) or [supported transfer with asserted evidence](constraints/profiles/epistemology/supported-transfer-asserted-evidence.ttl), run these shapes on asserted data before domain or range materialisation. Include the named class hierarchy so explicitly typed subclasses can be recognised. Use `hasDocumentarySource` for a versioned document attached to a review outside the assumption-assessment role; `assessmentSource` is specific to that role. Apply the supported-transfer shapes alongside the [base epistemic validation](constraints/extensions/epistemology/epistemic-evaluation.ttl).
+
+The optional [contextual review recorded-grounds shapes](constraints/profiles/epistemology/contextual-review-recorded-grounds.ttl) supplement the [contextual applicability profile](constraints/profiles/epistemology/contextual-applicability-review.ttl). They check self-premises and shared evidence identities on recorded warrant chains. Acceptance establishes the specified graph condition; evidential independence still requires provenance review.
+
 ```bash
 python -m pip install -r requirements-ci.txt
 python scripts/run_strict_validation.py

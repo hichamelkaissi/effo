@@ -1,0 +1,10 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt in on asserted data, with the class hierarchy available but before
+# domain/range materialisation. The legacy predicate supplies this same type
+# through its domain, so checking afterwards cannot distinguish misuse.
+e:AssumptionAssessmentSourceRoleShape a sh:NodeShape ;
+  sh:targetSubjectsOf e:assessmentSource ;
+  sh:class e:AssumptionAssessment ;
+  sh:message "Use assessmentSource on an explicitly typed assumption assessment; use hasDocumentarySource for documentary attribution on other reviews."@en .
