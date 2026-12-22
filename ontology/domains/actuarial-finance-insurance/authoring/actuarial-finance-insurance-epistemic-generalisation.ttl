@@ -1,0 +1,417 @@
+# EFFO AFI10: guarded generalisation, conditional reasoning and qualified KG integration.
+# All classes represent accounts/assessments. Indexed links entail only retrieval relations, never truth.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation-authoring> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation-authoring/1.0.0> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-valuation-hedging-authoring>,
+              <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies>,
+              <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
+              <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference>,
+              <https://w3id.org/effo/ontology/epistemic-evaluation> ;
+  rdfs:label "EFFO actuarial finance and insurance: epistemic generalisation (AFI10)"@en ;
+  rdfs:comment "Optional, domain-sensitive evaluation of novel actuarial claims, cross-context explanatory bridges, defeated assumptions, competing mechanisms, model-local inference and attributed candidate knowledge-graph statements. Only documentation indexes are derivable from declared property chains. Neither hypothetical reports nor cited regulations become world-level facts, payments, proof of causality, universal pricing rules, compliance decisions or automatic KG publication."@en ;
+  rdfs:seeAlso <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/>,
+              <https://www.eiopa.europa.eu/browse/regulation-and-policy/solvency-ii_en>,
+              <https://www.iais.org/icp-online-tool/> .
+
+e:ActuarialCrossDomainInquiry a owl:Class ;
+  rdfs:subClassOf e:ActuarialInsuranceInquiry ;
+  rdfs:label "ActuarialCrossDomainInquiry"@en ;
+  rdfs:comment "Investigation that compares actuarial, financial or other domain claims while leaving competing theories and unfamiliar referents open."@en .
+
+e:ActuarialProblemFramingAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialProblemFramingAccount"@en ;
+  rdfs:comment "Attributed formulation of a problem, relevant alternatives, boundary, assumptions and questions; no automatic truth or completeness."@en .
+
+e:ActuarialClaimInterpretationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialClaimInterpretationAccount"@en ;
+  rdfs:comment "Source- and context-qualified interpretation of a research proposition with possibly unfamiliar referents; not an unconditional world-level claim."@en .
+
+e:ActuarialMechanismHypothesisAccount a owl:Class ;
+  rdfs:subClassOf e:EconomicMechanismRecord ;
+  rdfs:label "ActuarialMechanismHypothesisAccount"@en ;
+  rdfs:comment "Candidate actuarial or cross-domain mechanism that may be new, partial, rival or untested, distinct from observed events and proven causation."@en .
+
+e:ActuarialGeneralisationArgument a owl:Class ;
+  rdfs:subClassOf e:ScopedGeneralisationAssessment ;
+  rdfs:label "ActuarialGeneralisationArgument"@en ;
+  rdfs:comment "Reviewable source-to-target transfer argument specifying interpretive bridge, assumptions, warrants, differences and objections; no transfer theorem."@en .
+
+e:ActuarialCounterfactualAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialCounterfactualAccount"@en ;
+  rdfs:comment "Representation of an antecedent and model-dependent alternative outcome; does not establish what actually happened or a causal effect."@en .
+
+e:ActuarialAlternativeExplanationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialAlternativeExplanationAccount"@en ;
+  rdfs:comment "Candidate explanation competing with a focal mechanism, including non-causal or previously unseen accounts."@en .
+
+e:ActuarialReasoningDossier a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialReasoningDossier"@en ;
+  rdfs:comment "Versionable context-qualified collection of candidate claims, arguments, evidence, alternatives, objections and conditional results for an enquiry."@en .
+
+e:ActuarialCandidateKGStatement a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialCandidateKGStatement"@en ;
+  rdfs:comment "Scoped candidate knowledge-graph statement with an explicitly identified proposition or quoted expression; not a default-graph world fact."@en .
+
+e:ActuarialKGQualificationAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "ActuarialKGQualificationAssessment"@en ;
+  rdfs:comment "Evaluation of whether a proposed KG representation is supported, caveated, contested or unsuitable in an identified context; no automatic publication."@en .
+
+e:ActuarialGeneralisationChallenge a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "ActuarialGeneralisationChallenge"@en ;
+  rdfs:comment "Evidence-qualified challenge to similarity, transferability, identification, mechanism inference or the scope of a purported generalisation."@en .
+
+e:ActuarialConditionalResultAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ActuarialConditionalResultAccount"@en ;
+  rdfs:comment "Report of an explicitly model- and context-conditional inference or estimate, without asserting real-world truth or authorising action."@en .
+
+e:actuarialCrossDomainInquiryFraming a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCrossDomainInquiry ; rdfs:range e:ActuarialProblemFramingAccount ;
+  rdfs:label "actuarialCrossDomainInquiryFraming"@en ;
+  rdfs:comment "Problem framing used by an inquiry."@en .
+
+e:actuarialCrossDomainInquiryQuestion a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCrossDomainInquiry ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialCrossDomainInquiryQuestion"@en ;
+  rdfs:comment "Unsettled proposition examined by the inquiry."@en .
+
+e:actuarialCrossDomainInquiryContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCrossDomainInquiry ; rdfs:range e:Context ;
+  rdfs:label "actuarialCrossDomainInquiryContext"@en ;
+  rdfs:comment "Context of the particular inquiry."@en .
+
+e:actuarialCrossDomainInquirySource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCrossDomainInquiry ; rdfs:range e:SourceVersion ;
+  rdfs:label "actuarialCrossDomainInquirySource"@en ;
+  rdfs:comment "Versioned document or source informing the inquiry."@en .
+
+e:actuarialProblemFramingAccountAlternative a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialProblemFramingAccount ; rdfs:range e:ActuarialAlternativeExplanationAccount ;
+  rdfs:label "actuarialProblemFramingAccountAlternative"@en ;
+  rdfs:comment "Alternative that remains open in the framing."@en .
+
+e:actuarialProblemFramingAccountBoundary a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialProblemFramingAccount ; rdfs:range e:Context ;
+  rdfs:label "actuarialProblemFramingAccountBoundary"@en ;
+  rdfs:comment "Boundary or population defining the problem."@en .
+
+e:actuarialProblemFramingAccountAssumption a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialProblemFramingAccount ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "actuarialProblemFramingAccountAssumption"@en ;
+  rdfs:comment "Assumption invoked in framing, not asserted as fact."@en .
+
+e:actuarialClaimInterpretationAccountProposition a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialClaimInterpretationAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialClaimInterpretationAccountProposition"@en ;
+  rdfs:comment "Proposition as interpreted in this explicit account."@en .
+
+e:actuarialClaimInterpretationAccountReferent a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialClaimInterpretationAccount ; rdfs:range e:Entity ;
+  rdfs:label "actuarialClaimInterpretationAccountReferent"@en ;
+  rdfs:comment "Candidate real or model referent; association does not confirm it exists as described."@en .
+
+e:actuarialClaimInterpretationAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialClaimInterpretationAccount ; rdfs:range e:Context ;
+  rdfs:label "actuarialClaimInterpretationAccountContext"@en ;
+  rdfs:comment "Interpretive and temporal scope."@en .
+
+e:actuarialClaimInterpretationAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialClaimInterpretationAccount ; rdfs:range e:SourceVersion ;
+  rdfs:label "actuarialClaimInterpretationAccountSource"@en ;
+  rdfs:comment "Version of source supporting this interpretation, not proof of its claim."@en .
+
+e:actuarialClaimInterpretationAccountModel a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialClaimInterpretationAccount ; rdfs:range e:ModelSpecification ;
+  rdfs:label "actuarialClaimInterpretationAccountModel"@en ;
+  rdfs:comment "Model under which the proposition is interpreted, if any."@en .
+
+e:actuarialMechanismHypothesisAccountClaim a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialMechanismHypothesisAccountClaim"@en ;
+  rdfs:comment "Proposition expressing the candidate mechanism without establishing causality."@en .
+
+e:actuarialMechanismHypothesisAccountModel a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:ActuarialModelAccount ;
+  rdfs:label "actuarialMechanismHypothesisAccountModel"@en ;
+  rdfs:comment "Actuarial modelling account associated with this hypothesis."@en .
+
+e:actuarialMechanismHypothesisAccountEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "actuarialMechanismHypothesisAccountEvidence"@en ;
+  rdfs:comment "Evidence relevant to the mechanism, including evidence against it."@en .
+
+e:actuarialMechanismHypothesisAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialMechanismHypothesisAccount ; rdfs:range e:Context ;
+  rdfs:label "actuarialMechanismHypothesisAccountContext"@en ;
+  rdfs:comment "Setting in which the mechanism is proposed."@en .
+
+e:actuarialGeneralisationArgumentSourceInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:ActuarialClaimInterpretationAccount ;
+  rdfs:label "actuarialGeneralisationArgumentSourceInterpretation"@en ;
+  rdfs:comment "Specific source-side interpretation for the transfer claim."@en .
+
+e:actuarialGeneralisationArgumentTargetInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:ActuarialClaimInterpretationAccount ;
+  rdfs:label "actuarialGeneralisationArgumentTargetInterpretation"@en ;
+  rdfs:comment "Specific possibly unseen target-side interpretation."@en .
+
+e:actuarialGeneralisationArgumentWarrant a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:InformationContent ;
+  rdfs:label "actuarialGeneralisationArgumentWarrant"@en ;
+  rdfs:comment "Explicit structural or evidential warrant to be evaluated, not presumed true."@en .
+
+e:actuarialGeneralisationArgumentAssumptions a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "actuarialGeneralisationArgumentAssumptions"@en ;
+  rdfs:comment "Assumptions necessary for an alleged transfer."@en .
+
+e:actuarialGeneralisationArgumentConclusion a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialGeneralisationArgumentConclusion"@en ;
+  rdfs:comment "Conditional conclusion under review; not entailed as a world fact."@en .
+
+e:actuarialGeneralisationArgumentChallenge a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationArgument ; rdfs:range e:ActuarialGeneralisationChallenge ;
+  rdfs:label "actuarialGeneralisationArgumentChallenge"@en ;
+  rdfs:comment "Objection or counterexample to the proposed transfer."@en .
+
+e:actuarialAssumptionPortabilityAssessmentAssumption a owl:ObjectProperty ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "actuarialAssumptionPortabilityAssessmentAssumption"@en ;
+  rdfs:comment "Assumption whose applicability to a new setting is assessed."@en .
+
+e:actuarialAssumptionPortabilityAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialAssumptionPortabilityAssessmentClaim"@en ;
+  rdfs:comment "Proposition concerning scope or transportability being assessed."@en .
+
+e:actuarialDefeaterReviewClaim a owl:ObjectProperty ;
+  rdfs:domain e:DefeaterAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialDefeaterReviewClaim"@en ;
+  rdfs:comment "Candidate rebuttal or undercutting proposition."@en .
+
+e:actuarialCounterfactualAccountAntecedent a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCounterfactualAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialCounterfactualAccountAntecedent"@en ;
+  rdfs:comment "Hypothetical antecedent without assertion that it occurred."@en .
+
+e:actuarialCounterfactualAccountOutcome a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCounterfactualAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialCounterfactualAccountOutcome"@en ;
+  rdfs:comment "Candidate conditional consequence; not observed outcome."@en .
+
+e:actuarialCounterfactualAccountModel a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCounterfactualAccount ; rdfs:range e:ModelSpecification ;
+  rdfs:label "actuarialCounterfactualAccountModel"@en ;
+  rdfs:comment "Model defining the hypothetical analysis."@en .
+
+e:actuarialCounterfactualAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCounterfactualAccount ; rdfs:range e:Context ;
+  rdfs:label "actuarialCounterfactualAccountContext"@en ;
+  rdfs:comment "Counterfactual scope and setting."@en .
+
+e:actuarialAlternativeExplanationAccountMechanism a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialAlternativeExplanationAccount ; rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "actuarialAlternativeExplanationAccountMechanism"@en ;
+  rdfs:comment "Mechanism used in a rival explanation, which need not be true."@en .
+
+e:actuarialAlternativeExplanationAccountClaim a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialAlternativeExplanationAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialAlternativeExplanationAccountClaim"@en ;
+  rdfs:comment "Proposition expressing a rival account."@en .
+
+e:actuarialAlternativeExplanationAccountEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialAlternativeExplanationAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "actuarialAlternativeExplanationAccountEvidence"@en ;
+  rdfs:comment "Evidence for or against the alternative."@en .
+
+e:actuarialReasoningDossierCaseInquiry a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialCrossDomainInquiry ;
+  rdfs:label "actuarialReasoningDossierCaseInquiry"@en ;
+  rdfs:comment "Inquiry for which the case dossier is assembled."@en .
+
+e:actuarialReasoningDossierCaseInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialClaimInterpretationAccount ;
+  rdfs:label "actuarialReasoningDossierCaseInterpretation"@en ;
+  rdfs:comment "Interpretation considered in the dossier."@en .
+
+e:actuarialReasoningDossierCaseMechanism a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "actuarialReasoningDossierCaseMechanism"@en ;
+  rdfs:comment "Candidate mechanism among the assessed accounts."@en .
+
+e:actuarialReasoningDossierCaseGeneralisation a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialGeneralisationArgument ;
+  rdfs:label "actuarialReasoningDossierCaseGeneralisation"@en ;
+  rdfs:comment "Specific proposed bridge reviewed in the dossier."@en .
+
+e:actuarialReasoningDossierCaseEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:EvidenceItem ;
+  rdfs:label "actuarialReasoningDossierCaseEvidence"@en ;
+  rdfs:comment "Evidence considered by the dossier, not automatically confirming a claim."@en .
+
+e:actuarialReasoningDossierCaseEvidenceDependence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:EvidenceDependenceRecord ;
+  rdfs:label "actuarialReasoningDossierCaseEvidenceDependence"@en ;
+  rdfs:comment "Possible common-source or correlated evidence record."@en .
+
+e:actuarialReasoningDossierCaseDefeater a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:DefeaterAssessment ;
+  rdfs:label "actuarialReasoningDossierCaseDefeater"@en ;
+  rdfs:comment "Defeater considered; it need not be successful."@en .
+
+e:actuarialReasoningDossierCaseCandidateStatement a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialCandidateKGStatement ;
+  rdfs:label "actuarialReasoningDossierCaseCandidateStatement"@en ;
+  rdfs:comment "Candidate qualified statement indexed by the dossier."@en .
+
+e:actuarialReasoningDossierCaseAssessment a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialKGQualificationAssessment ;
+  rdfs:label "actuarialReasoningDossierCaseAssessment"@en ;
+  rdfs:comment "Assessment of a candidate representation."@en .
+
+e:actuarialReasoningDossierCaseResult a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:ActuarialConditionalResultAccount ;
+  rdfs:label "actuarialReasoningDossierCaseResult"@en ;
+  rdfs:comment "Model-local result considered; not a world-level assertion."@en .
+
+e:actuarialReasoningDossierCaseContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:Context ;
+  rdfs:label "actuarialReasoningDossierCaseContext"@en ;
+  rdfs:comment "Context of this casefile, not necessarily contexts of individual claims."@en .
+
+e:actuarialReasoningDossierCaseSource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:SourceVersion ;
+  rdfs:label "actuarialReasoningDossierCaseSource"@en ;
+  rdfs:comment "Document version associated with dossier compilation."@en .
+
+e:actuarialCandidateKGStatementExpression a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:AtomicContent ;
+  rdfs:label "actuarialCandidateKGStatementExpression"@en ;
+  rdfs:comment "Quoted RDF-like expression, not an asserted triple in the world graph."@en .
+
+e:actuarialCandidateKGStatementProposition a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialCandidateKGStatementProposition"@en ;
+  rdfs:comment "Proposition represented by the candidate statement."@en .
+
+e:actuarialCandidateKGStatementInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:ActuarialClaimInterpretationAccount ;
+  rdfs:label "actuarialCandidateKGStatementInterpretation"@en ;
+  rdfs:comment "Bounded interpretation that gives the candidate its meaning."@en .
+
+e:actuarialCandidateKGStatementSource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:SourceVersion ;
+  rdfs:label "actuarialCandidateKGStatementSource"@en ;
+  rdfs:comment "Versioned source; attribution is not endorsement."@en .
+
+e:actuarialCandidateKGStatementContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:Context ;
+  rdfs:label "actuarialCandidateKGStatementContext"@en ;
+  rdfs:comment "Scope of proposed KG statement."@en .
+
+e:actuarialCandidateKGStatementEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:EvidenceItem ;
+  rdfs:label "actuarialCandidateKGStatementEvidence"@en ;
+  rdfs:comment "Item offered in assessment, which may oppose the proposition."@en .
+
+e:actuarialCandidateKGStatementModelApplication a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialCandidateKGStatement ; rdfs:range e:ModelApplication ;
+  rdfs:label "actuarialCandidateKGStatementModelApplication"@en ;
+  rdfs:comment "Optional model-local application; result is not exported as unqualified fact."@en .
+
+e:actuarialKGQualificationAssessmentStatement a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:ActuarialCandidateKGStatement ;
+  rdfs:label "actuarialKGQualificationAssessmentStatement"@en ;
+  rdfs:comment "Statement being evaluated for qualified KG use."@en .
+
+e:actuarialKGQualificationAssessmentDefeater a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:DefeaterAssessment ;
+  rdfs:label "actuarialKGQualificationAssessmentDefeater"@en ;
+  rdfs:comment "Potential undercutter or rebuttal in the assessment."@en .
+
+e:actuarialKGQualificationAssessmentCriterion a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:InformationContent ;
+  rdfs:label "actuarialKGQualificationAssessmentCriterion"@en ;
+  rdfs:comment "Explicit standard or criterion used for review."@en .
+
+e:actuarialKGQualificationAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialKGQualificationAssessment ; rdfs:range e:Context ;
+  rdfs:label "actuarialKGQualificationAssessmentContext"@en ;
+  rdfs:comment "Context of the epistemic assessment."@en .
+
+e:actuarialRegulatoryScopeAssessmentRule a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:InformationContent ;
+  rdfs:label "actuarialRegulatoryScopeAssessmentRule"@en ;
+  rdfs:comment "Identified versioned accounting, prudential or supervisory rule text."@en .
+
+
+e:actuarialRegulatoryScopeAssessmentQuestion a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialRegulatoryScopeAssessmentQuestion"@en ;
+  rdfs:comment "Question of interpretation or applicability, not legal compliance."@en .
+
+e:actuarialGeneralisationChallengeTarget a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationChallenge ; rdfs:range e:ActuarialGeneralisationArgument ;
+  rdfs:label "actuarialGeneralisationChallengeTarget"@en ;
+  rdfs:comment "Transfer argument targeted by this challenge."@en .
+
+e:actuarialGeneralisationChallengeEvidence a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationChallenge ; rdfs:range e:EvidenceItem ;
+  rdfs:label "actuarialGeneralisationChallengeEvidence"@en ;
+  rdfs:comment "Evidence motivating the challenge."@en .
+
+e:actuarialGeneralisationChallengeClaim a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialGeneralisationChallenge ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialGeneralisationChallengeClaim"@en ;
+  rdfs:comment "Claim concerning a weakness of the proposed generalisation."@en .
+
+e:actuarialConditionalResultAccountModel a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialConditionalResultAccount ; rdfs:range e:ModelApplication ;
+  rdfs:label "actuarialConditionalResultAccountModel"@en ;
+  rdfs:comment "Model application producing or motivating this result."@en .
+
+e:actuarialConditionalResultAccountProposition a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialConditionalResultAccount ; rdfs:range e:Proposition ;
+  rdfs:label "actuarialConditionalResultAccountProposition"@en ;
+  rdfs:comment "Result reported only in the stated model and context."@en .
+
+e:actuarialConditionalResultAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialConditionalResultAccount ; rdfs:range e:Context ;
+  rdfs:label "actuarialConditionalResultAccountContext"@en ;
+  rdfs:comment "Result scope; transfer to other domains requires separate review."@en .
+
+e:actuarialReasoningDossierCaseIndexedProposition a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:Proposition ;
+  owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseCandidateStatement e:actuarialCandidateKGStatementProposition ) ;
+  rdfs:label "actuarialReasoningDossierCaseIndexedProposition"@en ;
+  rdfs:comment "Information-only index of candidate propositions, obtained from case-to-statement-to-proposition; never an unqualified assertion."@en .
+
+e:actuarialReasoningDossierCaseIndexedSource a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:SourceVersion ;
+  owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseCandidateStatement e:actuarialCandidateKGStatementSource ) ;
+  rdfs:label "actuarialReasoningDossierCaseIndexedSource"@en ;
+  rdfs:comment "Information-only index of statement source versions for provenance retrieval."@en .
+
+e:actuarialReasoningDossierCaseIndexedDefeater a owl:ObjectProperty ;
+  rdfs:domain e:ActuarialReasoningDossier ; rdfs:range e:DefeaterAssessment ;
+  owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseAssessment e:actuarialKGQualificationAssessmentDefeater ) ;
+  rdfs:label "actuarialReasoningDossierCaseIndexedDefeater"@en ;
+  rdfs:comment "Information-only index of defeaters registered by an assessment of a candidate."@en .
+
+e:ActuarialCandidateKGStatement owl:disjointWith e:PaymentActivity .
+e:ActuarialCounterfactualAccount owl:disjointWith e:PaymentActivity .
+e:ActuarialConditionalResultAccount owl:disjointWith e:PaymentActivity .
+e:ActuarialMechanismHypothesisAccount owl:disjointWith e:PaymentActivity .

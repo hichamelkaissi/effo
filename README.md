@@ -36,11 +36,14 @@ flowchart TB
 | --- | --- |
 | Shared foundations | [EFFO entry point](ontology/effo.ttl) and [economic and financial core](ontology/core/economic-financial-core.ttl) |
 | A specialist vocabulary | [Domain modules](ontology/domains/) for economic theory, banking, accounting, markets, networks, risk, regulation and more |
+| New actuarial records | [Actuarial finance and insurance authoring profile](ontology/profiles/effo-actuarial-finance-and-insurance-authoring.ttl) |
 | Evidence, assumptions and transfer | [Integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) |
 | Cross-domain queries | [Shared knowledge-graph query profile](ontology/profiles/effo-shared-knowledge-graph-queries.ttl) |
 | Instance data validation | [SHACL shapes and review profiles](constraints/) |
 
 The shared query profile groups reviewed roles for scope, propositions, documentary sources, subject matter, evidence, model specifications and assessment methods. For new records, use a shared predicate where it fits and assert the required domain types explicitly. Use the specialised path wherever its shape requires it. Validate asserted data before materialising shared query links.
+
+For new actuarial evidence records, use `hasEvidence`, assert the specialised assessment type and supply the standard assessment fields. Existing graphs can keep using the [published actuarial entry point](ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance.ttl) and the shared query profile with their original predicates.
 
 ## Run the checks
 

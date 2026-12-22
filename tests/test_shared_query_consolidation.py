@@ -12,6 +12,7 @@ MODULES = (
     "ontology/extensions/epistemology/proposition-reference-query-mappings.ttl",
     "ontology/extensions/epistemology/source-and-subject-query-mappings.ttl",
     "ontology/extensions/epistemology/analytical-reference-query-mappings.ttl",
+    "ontology/compatibility/actuarial-finance-insurance/evidence-query-mappings.ttl",
 )
 
 

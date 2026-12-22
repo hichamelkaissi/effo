@@ -1,0 +1,425 @@
+# EFFO AFI4: non-life rating, underwriting and credibility, open-world and source-qualified.
+# Models/estimates/offers/decisions are distinct from realised insurance arrangements and payments.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing-authoring> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing-authoring/1.0.0> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models-authoring> ;
+  rdfs:label "EFFO actuarial finance and insurance non-life pricing (AFI4)"@en ;
+  rdfs:comment "Open-world conceptual apparatus for pricing, underwriting, experience rating, credibility and regulatory appraisal, without treating an estimate as a quote, quote as a contract, prediction as causal, or classification as fair. Accommodates unfamiliar rating mechanisms, competing frameworks, uncertain evidence and cross-context transfer. Regulatory applicability requires explicit jurisdiction, product, period and version assessment; no universal rating algorithm or legal conclusion is asserted."@en ;
+  rdfs:seeAlso <https://handbook.fca.org.uk/handbook/icobs6b>,
+               <https://content.naic.org/sites/default/files/inline-files/castf-rate-reg-white-paper-adopted-2026_0.pdf>,
+               <https://eur-lex.europa.eu/eli/dir/2009/138/2025-01-17/eng> .
+
+e:NonLifePricingInquiry a owl:Class ;
+  rdfs:subClassOf e:ActuarialInsuranceInquiry ;
+  rdfs:label "NonLifePricingInquiry"@en ;
+  rdfs:comment "Investigation of insurance prices, expected outcomes, differential pricing or new mechanisms, without prescribing a rating methodology or legal conclusion."@en .
+
+e:InsuranceRatingBasisAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceRatingBasisAccount"@en ;
+  rdfs:comment "Source- and context-specific account of the exposure, risk, benefit, unit, accounting horizon and comparison basis used to formulate prices."@en .
+
+e:InsuranceRiskClassificationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceRiskClassificationAccount"@en ;
+  rdfs:comment "A model-relative proposed grouping or differentiation of exposures by characteristics; not a fact about an individual, an approved practice or evidence of fairness."@en .
+
+e:InsuranceRatingFactorSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InsuranceRatingFactorSpecification"@en ;
+  rdfs:comment "An attributed characteristic or constructed variable proposed for rating; observed predictive association alone does not establish causality, lawfulness or normative suitability."@en .
+
+e:NonLifePricingModelAccount a owl:Class ;
+  rdfs:subClassOf e:ActuarialModelAccount ;
+  rdfs:label "NonLifePricingModelAccount"@en ;
+  rdfs:comment "Model account for insurance pricing, potentially technical, behavioural, market-based or novel; may disagree with other candidate accounts."@en .
+
+e:TechnicalPremiumEstimate a owl:Class ;
+  rdfs:subClassOf e:ActuarialValuationAssessment ;
+  rdfs:label "TechnicalPremiumEstimate"@en ;
+  rdfs:comment "Qualified estimate of a technical premium or expected risk cost under a specified modelling basis, distinct from any charged or contractually agreed price."@en .
+
+e:PremiumConstructionAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "PremiumConstructionAccount"@en ;
+  rdfs:comment "Description of a pricing decomposition or decision process involving risk cost, expenses, margins, distribution or other components; none is universally mandatory."@en .
+
+e:PremiumOfferAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "PremiumOfferAccount"@en ;
+  rdfs:comment "Attributed description of a quoted or proposed premium; does not establish policy inception, paid premium or accepted terms."@en .
+
+e:UnderwritingDecisionAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "UnderwritingDecisionAccount"@en ;
+  rdfs:comment "Attributed record of an eligibility, acceptance, declination, restriction or terms decision; not the actual legal status of an insurance arrangement."@en .
+
+e:InsuranceRiskSelectionAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "InsuranceRiskSelectionAssessment"@en ;
+  rdfs:comment "Evaluation of selection, anti-selection or changes in portfolio composition, qualified by evidence and scope; not an assertion about any person."@en .
+
+e:PricingExperienceAccount a owl:Class ;
+  rdfs:subClassOf e:InsuranceExperienceAccount ;
+  rdfs:label "PricingExperienceAccount"@en ;
+  rdfs:comment "Attributed account of historical rating, exposure, losses, expenses, claims or behavioural experience with reporting and selection limitations."@en .
+
+e:CredibilityMethodSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "CredibilityMethodSpecification"@en ;
+  rdfs:comment "Description of an experience-combination or partial pooling method; no universal credibility formula, prior, independence or stationarity is entailed."@en .
+
+e:CredibilityAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "CredibilityAssessment"@en ;
+  rdfs:comment "Qualified assessment of the weight and transferability of individual, group and prior experience under explicit modelling assumptions."@en .
+
+e:ExperienceRatingAccount a owl:Class ;
+  rdfs:subClassOf e:NonLifePricingModelAccount ;
+  rdfs:label "ExperienceRatingAccount"@en ;
+  rdfs:comment "Pricing-model account that explicitly considers historical claims or other experience, without requiring any particular credibility model or algorithm."@en .
+
+e:PricingAdequacyAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "PricingAdequacyAssessment"@en ;
+  rdfs:comment "Scope-limited appraisal of price sufficiency, uncertainty and expenses; neither insurer profitability nor compliance is deduced."@en .
+
+e:PricingFairnessAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "PricingFairnessAssessment"@en ;
+  rdfs:comment "Explicit contextual evaluation of treatment, differential outcomes or applicable conduct standards; predictive accuracy does not entail fairness."@en .
+
+e:PricingModelChallengeAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "PricingModelChallengeAssessment"@en ;
+  rdfs:comment "Evidence-aware challenge to external validity, causal claims, drift, selection, bias, model limits or transfer of a proposed price mechanism."@en .
+
+e:PricingMechanismComparisonAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "PricingMechanismComparisonAccount"@en ;
+  rdfs:comment "Comparison among competing, unfamiliar or cross-domain pricing mechanisms with source, criteria and validity scope."@en .
+
+e:PremiumRenewalComparisonAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "PremiumRenewalComparisonAccount"@en ;
+  rdfs:comment "Source-qualified comparison between new business and renewal offers under a declared product, market, date and consumer context, not a legal breach finding."@en .
+
+e:nonLifePricingInquiryQuestion a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingInquiry ; rdfs:range e:Proposition ;
+  rdfs:label "nonLifePricingInquiryQuestion"@en ;
+  rdfs:comment "Question under examination, not a settled claim"@en .
+
+e:nonLifePricingInquiryContext a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingInquiry ; rdfs:range e:Context ;
+  rdfs:label "nonLifePricingInquiryContext"@en ;
+  rdfs:comment "Question context and target domain"@en .
+
+e:nonLifePricingInquiryCandidate a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingInquiry ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "nonLifePricingInquiryCandidate"@en ;
+  rdfs:comment "Candidate model being investigated"@en .
+
+e:insuranceRatingBasisAccountExposure a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingBasisAccount ; rdfs:range e:LossExposureAccount ;
+  rdfs:label "insuranceRatingBasisAccountExposure"@en ;
+  rdfs:comment "Relevant experience/exposure basis; may be incomplete"@en .
+
+e:insuranceRatingBasisAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingBasisAccount ; rdfs:range e:Context ;
+  rdfs:label "insuranceRatingBasisAccountContext"@en ;
+  rdfs:comment "Time, geography, coverage and unit basis"@en .
+
+e:insuranceRatingBasisAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingBasisAccount ; rdfs:range e:SourceVersion ;
+  rdfs:label "insuranceRatingBasisAccountSource"@en ;
+  rdfs:comment "Versioned evidence or specification"@en .
+
+e:insuranceRatingBasisAccountCoverage a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingBasisAccount ; rdfs:range e:InsuranceCoverageSpecification ;
+  rdfs:label "insuranceRatingBasisAccountCoverage"@en ;
+  rdfs:comment "Described coverage, not actual entitlement"@en .
+
+e:insuranceRiskClassificationAccountFactor a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskClassificationAccount ; rdfs:range e:InsuranceRatingFactorSpecification ;
+  rdfs:label "insuranceRiskClassificationAccountFactor"@en ;
+  rdfs:comment "Candidate classification factor, not necessarily a cause"@en .
+
+e:insuranceRiskClassificationAccountModel a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskClassificationAccount ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "insuranceRiskClassificationAccountModel"@en ;
+  rdfs:comment "Pricing model within which the classification is proposed"@en .
+
+e:insuranceRiskClassificationAccountEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskClassificationAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "insuranceRiskClassificationAccountEvidence"@en ;
+  rdfs:comment "Evidence relevant to classification, not proof of fairness"@en .
+
+e:insuranceRiskClassificationAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskClassificationAccount ; rdfs:range e:Context ;
+  rdfs:label "insuranceRiskClassificationAccountContext"@en ;
+  rdfs:comment "Scope of grouping and transportability"@en .
+
+e:insuranceRatingFactorSpecificationAssumption a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingFactorSpecification ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "insuranceRatingFactorSpecificationAssumption"@en ;
+  rdfs:comment "Qualification for feature meaning and measurement"@en .
+
+e:insuranceRatingFactorSpecificationEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingFactorSpecification ; rdfs:range e:EvidenceItem ;
+  rdfs:label "insuranceRatingFactorSpecificationEvidence"@en ;
+  rdfs:comment "Relevant empirical or theoretical evidence"@en .
+
+e:insuranceRatingFactorSpecificationContext a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRatingFactorSpecification ; rdfs:range e:Context ;
+  rdfs:label "insuranceRatingFactorSpecificationContext"@en ;
+  rdfs:comment "Valid measurement and use scope"@en .
+
+e:nonLifePricingModelAccountBasis a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:InsuranceRatingBasisAccount ;
+  rdfs:label "nonLifePricingModelAccountBasis"@en ;
+  rdfs:comment "Rate basis specified for model"@en .
+
+e:nonLifePricingModelAccountExperience a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:PricingExperienceAccount ;
+  rdfs:label "nonLifePricingModelAccountExperience"@en ;
+  rdfs:comment "Observed or reported experience, not guaranteed representative"@en .
+
+e:nonLifePricingModelAccountLossModel a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:ActuarialLossModelAccount ;
+  rdfs:label "nonLifePricingModelAccountLossModel"@en ;
+  rdfs:comment "Underlying model account; may be novel or replaced"@en .
+
+e:nonLifePricingModelAccountAssumptions a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "nonLifePricingModelAccountAssumptions"@en ;
+  rdfs:comment "Assumptions of the candidate model"@en .
+
+e:nonLifePricingModelAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:SourceVersion ;
+  rdfs:label "nonLifePricingModelAccountSource"@en ;
+  rdfs:comment "Source of model specification"@en .
+
+e:nonLifePricingModelAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:NonLifePricingModelAccount ; rdfs:range e:Context ;
+  rdfs:label "nonLifePricingModelAccountContext"@en ;
+  rdfs:comment "Applicable population, setting and horizon"@en .
+
+e:technicalPremiumEstimateModel a owl:ObjectProperty ;
+  rdfs:domain e:TechnicalPremiumEstimate ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "technicalPremiumEstimateModel"@en ;
+  rdfs:comment "Model giving conditional estimate"@en .
+
+e:technicalPremiumEstimateAmount a owl:ObjectProperty ;
+  rdfs:domain e:TechnicalPremiumEstimate ; rdfs:range e:MonetaryValueRecord ;
+  rdfs:label "technicalPremiumEstimateAmount"@en ;
+  rdfs:comment "Context-specific monetary valuation, not agreed charge"@en .
+
+e:technicalPremiumEstimateEvidence a owl:ObjectProperty ;
+  rdfs:domain e:TechnicalPremiumEstimate ; rdfs:range e:EvidenceItem ;
+  rdfs:label "technicalPremiumEstimateEvidence"@en ;
+  rdfs:comment "Evidence informing expected cost estimate"@en .
+
+e:premiumConstructionAccountComponent a owl:ObjectProperty ;
+  rdfs:domain e:PremiumConstructionAccount ; rdfs:range e:InformationContent ;
+  rdfs:label "premiumConstructionAccountComponent"@en ;
+  rdfs:comment "Expense, profit loading, capital charge, demand, or unforeseen pricing component"@en .
+
+e:premiumConstructionAccountTechnicalEstimate a owl:ObjectProperty ;
+  rdfs:domain e:PremiumConstructionAccount ; rdfs:range e:TechnicalPremiumEstimate ;
+  rdfs:label "premiumConstructionAccountTechnicalEstimate"@en ;
+  rdfs:comment "Candidate technical premium input"@en .
+
+e:premiumConstructionAccountAssumption a owl:ObjectProperty ;
+  rdfs:domain e:PremiumConstructionAccount ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "premiumConstructionAccountAssumption"@en ;
+  rdfs:comment "Pricing decision and decomposition assumptions"@en .
+
+e:premiumConstructionAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:PremiumConstructionAccount ; rdfs:range e:Context ;
+  rdfs:label "premiumConstructionAccountContext"@en ;
+  rdfs:comment "Scope of price construction"@en .
+
+e:premiumOfferAccountConstruction a owl:ObjectProperty ;
+  rdfs:domain e:PremiumOfferAccount ; rdfs:range e:PremiumConstructionAccount ;
+  rdfs:label "premiumOfferAccountConstruction"@en ;
+  rdfs:comment "Proposed construction of offer; not evidence of acceptance"@en .
+
+e:premiumOfferAccountAmount a owl:ObjectProperty ;
+  rdfs:domain e:PremiumOfferAccount ; rdfs:range e:MonetaryValueRecord ;
+  rdfs:label "premiumOfferAccountAmount"@en ;
+  rdfs:comment "Proposed premium amount with currency and period supplied separately"@en .
+
+e:premiumOfferAccountArrangement a owl:ObjectProperty ;
+  rdfs:domain e:PremiumOfferAccount ; rdfs:range e:InsuranceArrangementAccount ;
+  rdfs:label "premiumOfferAccountArrangement"@en ;
+  rdfs:comment "Related arrangement description; not actual coverage"@en .
+
+e:premiumOfferAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:PremiumOfferAccount ; rdfs:range e:SourceVersion ;
+  rdfs:label "premiumOfferAccountSource"@en ;
+  rdfs:comment "Source or communication version of offered premium"@en .
+
+e:underwritingDecisionAccountOffer a owl:ObjectProperty ;
+  rdfs:domain e:UnderwritingDecisionAccount ; rdfs:range e:PremiumOfferAccount ;
+  rdfs:label "underwritingDecisionAccountOffer"@en ;
+  rdfs:comment "Offer considered in decision; may be absent"@en .
+
+e:underwritingDecisionAccountProposition a owl:ObjectProperty ;
+  rdfs:domain e:UnderwritingDecisionAccount ; rdfs:range e:Proposition ;
+  rdfs:label "underwritingDecisionAccountProposition"@en ;
+  rdfs:comment "Recorded proposed decision or eligibility proposition"@en .
+
+e:underwritingDecisionAccountEvidence a owl:ObjectProperty ;
+  rdfs:domain e:UnderwritingDecisionAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "underwritingDecisionAccountEvidence"@en ;
+  rdfs:comment "Evidence considered for decision; no automatic approval or refusal"@en .
+
+e:underwritingDecisionAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:UnderwritingDecisionAccount ; rdfs:range e:Context ;
+  rdfs:label "underwritingDecisionAccountContext"@en ;
+  rdfs:comment "Decision timing, rules and population"@en .
+
+e:insuranceRiskSelectionAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:InsuranceRiskSelectionAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "insuranceRiskSelectionAssessmentClaim"@en ;
+  rdfs:comment "Candidate statement about selection without stigma or causality inference"@en .
+
+e:pricingExperienceAccountObservation a owl:ObjectProperty ;
+  rdfs:domain e:PricingExperienceAccount ; rdfs:range e:LossObservationAccount ;
+  rdfs:label "pricingExperienceAccountObservation"@en ;
+  rdfs:comment "Experience observations including censoring and claims lag"@en .
+
+e:pricingExperienceAccountExposure a owl:ObjectProperty ;
+  rdfs:domain e:PricingExperienceAccount ; rdfs:range e:LossExposureAccount ;
+  rdfs:label "pricingExperienceAccountExposure"@en ;
+  rdfs:comment "Experience exposure base"@en .
+
+e:pricingExperienceAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:PricingExperienceAccount ; rdfs:range e:SourceVersion ;
+  rdfs:label "pricingExperienceAccountSource"@en ;
+  rdfs:comment "Provenance of historic experience"@en .
+
+e:pricingExperienceAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:PricingExperienceAccount ; rdfs:range e:Context ;
+  rdfs:label "pricingExperienceAccountContext"@en ;
+  rdfs:comment "Relevant historical window and observation scope"@en .
+
+e:credibilityMethodSpecificationInput a owl:ObjectProperty ;
+  rdfs:domain e:CredibilityMethodSpecification ; rdfs:range e:InformationContent ;
+  rdfs:label "credibilityMethodSpecificationInput"@en ;
+  rdfs:comment "Any admissible experience, prior, cluster or external evidence input"@en .
+
+e:credibilityMethodSpecificationAssumptions a owl:ObjectProperty ;
+  rdfs:domain e:CredibilityMethodSpecification ; rdfs:range e:ActuarialAssumptionSet ;
+  rdfs:label "credibilityMethodSpecificationAssumptions"@en ;
+  rdfs:comment "Assumptions permitting particular pooling or shrinkage"@en .
+
+e:credibilityAssessmentTarget a owl:ObjectProperty ;
+  rdfs:domain e:CredibilityAssessment ; rdfs:range e:PricingExperienceAccount ;
+  rdfs:label "credibilityAssessmentTarget"@en ;
+  rdfs:comment "Target experience to assess"@en .
+
+e:credibilityAssessmentMethod a owl:ObjectProperty ;
+  rdfs:domain e:CredibilityAssessment ; rdfs:range e:CredibilityMethodSpecification ;
+  rdfs:label "credibilityAssessmentMethod"@en ;
+  rdfs:comment "Method under assessment, not universally warranted"@en .
+
+e:credibilityAssessmentConclusion a owl:ObjectProperty ;
+  rdfs:domain e:CredibilityAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "credibilityAssessmentConclusion"@en ;
+  rdfs:comment "Model-relative credibility proposition without guaranteed truth"@en .
+
+e:experienceRatingAccountCredibility a owl:ObjectProperty ;
+  rdfs:domain e:ExperienceRatingAccount ; rdfs:range e:CredibilityAssessment ;
+  rdfs:label "experienceRatingAccountCredibility"@en ;
+  rdfs:comment "Qualified credibility assessment used by model"@en .
+
+e:pricingAdequacyAssessmentPrice a owl:ObjectProperty ;
+  rdfs:domain e:PricingAdequacyAssessment ; rdfs:range e:PremiumOfferAccount ;
+  rdfs:label "pricingAdequacyAssessmentPrice"@en ;
+  rdfs:comment "Premium whose adequacy is evaluated"@en .
+
+e:pricingAdequacyAssessmentEvidence a owl:ObjectProperty ;
+  rdfs:domain e:PricingAdequacyAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "pricingAdequacyAssessmentEvidence"@en ;
+  rdfs:comment "Evidence of cost, expenses and uncertainty"@en .
+
+e:pricingAdequacyAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingAdequacyAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "pricingAdequacyAssessmentClaim"@en ;
+  rdfs:comment "Scope-qualified adequacy proposition"@en .
+
+e:pricingFairnessAssessmentPricingModel a owl:ObjectProperty ;
+  rdfs:domain e:PricingFairnessAssessment ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "pricingFairnessAssessmentPricingModel"@en ;
+  rdfs:comment "Model evaluated for fairness, not already fair"@en .
+
+e:pricingFairnessAssessmentEvidence a owl:ObjectProperty ;
+  rdfs:domain e:PricingFairnessAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "pricingFairnessAssessmentEvidence"@en ;
+  rdfs:comment "Relevant ethical, empirical or conduct evidence"@en .
+
+e:pricingFairnessAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingFairnessAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "pricingFairnessAssessmentClaim"@en ;
+  rdfs:comment "Qualified fairness or potential discrimination claim"@en .
+
+e:pricingRegulatoryApplicabilityAssessmentRule a owl:ObjectProperty ;
+  rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:InformationContent ;
+  rdfs:label "pricingRegulatoryApplicabilityAssessmentRule"@en ;
+  rdfs:comment "Referenced rule text or obligation description, not judicial ruling"@en .
+
+
+e:pricingModelChallengeAssessmentModel a owl:ObjectProperty ;
+  rdfs:domain e:PricingModelChallengeAssessment ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "pricingModelChallengeAssessmentModel"@en ;
+  rdfs:comment "Model under external validity challenge"@en .
+
+e:pricingModelChallengeAssessmentEvidence a owl:ObjectProperty ;
+  rdfs:domain e:PricingModelChallengeAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "pricingModelChallengeAssessmentEvidence"@en ;
+  rdfs:comment "Evidence for/against generalisation"@en .
+
+e:pricingModelChallengeAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingModelChallengeAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "pricingModelChallengeAssessmentClaim"@en ;
+  rdfs:comment "Revisable model challenge proposition"@en .
+
+e:pricingMechanismComparisonAccountCandidate a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismComparisonAccount ; rdfs:range e:NonLifePricingModelAccount ;
+  rdfs:label "pricingMechanismComparisonAccountCandidate"@en ;
+  rdfs:comment "Competing candidate including unfamiliar mechanisms"@en .
+
+e:pricingMechanismComparisonAccountEvidence a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismComparisonAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "pricingMechanismComparisonAccountEvidence"@en ;
+  rdfs:comment "Evidence relevant to rival candidates"@en .
+
+e:pricingMechanismComparisonAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:PricingMechanismComparisonAccount ; rdfs:range e:Context ;
+  rdfs:label "pricingMechanismComparisonAccountContext"@en ;
+  rdfs:comment "Comparison domain and cross-context limits"@en .
+
+e:premiumRenewalComparisonAccountOffer a owl:ObjectProperty ;
+  rdfs:domain e:PremiumRenewalComparisonAccount ; rdfs:range e:PremiumOfferAccount ;
+  rdfs:label "premiumRenewalComparisonAccountOffer"@en ;
+  rdfs:comment "Compared offered price (renewal or new business), not necessarily sold"@en .
+
+e:premiumRenewalComparisonAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:PremiumRenewalComparisonAccount ; rdfs:range e:Context ;
+  rdfs:label "premiumRenewalComparisonAccountContext"@en ;
+  rdfs:comment "Product, tenure, channel and applicability basis"@en .
+
+e:premiumRenewalComparisonAccountRegulatoryAssessment a owl:ObjectProperty ;
+  rdfs:domain e:PremiumRenewalComparisonAccount ; rdfs:range e:RegulatoryApplicabilityAssessment ;
+  rdfs:label "premiumRenewalComparisonAccountRegulatoryAssessment"@en ;
+  rdfs:comment "Optional legally scoped appraisal, not a legal finding"@en .
+
+# Contrasting informational and actual conduct is a semantic boundary; no individual is asserted.
+e:PremiumOfferAccount owl:disjointWith e:PaymentActivity .
+e:TechnicalPremiumEstimate owl:disjointWith e:PaymentActivity .
+e:UnderwritingDecisionAccount owl:disjointWith e:PaymentActivity .
