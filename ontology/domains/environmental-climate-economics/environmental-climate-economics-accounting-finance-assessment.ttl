@@ -12,7 +12,7 @@ e:EnvironmentalFinanceAllocationAccount a owl:Class ;
     rdfs:label "Environmental finance allocation account"@en ;
     rdfs:comment "Reported or contemplated allocation of finance in an environmental context, including mitigation, adaptation or other purposes. Reuses allocation sources, uses, conditions and decisions. Does not establish transfer, eligibility, additionality, environmental benefit or compliance."@en ;
     rdfs:subClassOf e:EnvironmentEconomyInteractionAccount,
-        _:typeResourceAllocationSpecification ;
+        e:ResourceAllocationSpecification ;
     owl:disjointWith e:Occurrence .
 
 e:IntegratedEnvironmentEconomyAssessment a owl:Class ;
@@ -34,14 +34,3 @@ e:IntegratedEnvironmentEconomyAssessment a owl:Class ;
         <urn:effo:general-consolidation:domains/environmental-climate-economics-valuation-welfare>,
         <urn:effo:general-consolidation:domains/risk-management/stress-analysis> .
 
-_:typeResourceAllocationSpecification a owl:Class ;
-    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier1 ) .
-
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/corporate-finance> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/resource-allocation> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
-        ) ] .

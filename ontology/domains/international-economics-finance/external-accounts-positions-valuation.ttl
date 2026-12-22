@@ -3,46 +3,71 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:ExternalAccountComponentDescription a owl:Class ;
+    rdfs:label "External account component description"@en ;
+    rdfs:comment "A reported or hypothetical component interpreted under explicit accounting coverage and sign conventions; current, capital, financial and other accounts are not assumed exhaustive or harmonised."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ExternalAccountStatementDescription a owl:Class ;
+    rdfs:label "External account statement description"@en ;
+    rdfs:comment "Source- and framework-qualified description of external-account presentation; not itself a realised external economic flow or certified statement."@en ;
+    rdfs:subClassOf e:ExternalAccountingDescription .
+
+e:ExternalBalanceDescription a owl:Class ;
+    rdfs:label "External balance description"@en ;
+    rdfs:comment "A description of an external-account balancing quantity, not an observed flow or a theorem about its value."@en ;
+    rdfs:subClassOf e:ExternalAccountingDescription .
+
+e:ExternalPositionSnapshotDescription a owl:Class ;
+    rdfs:label "External position snapshot description"@en ;
+    rdfs:comment "Time-specific recorded or modelled position; source, location, valuation and coverage must be independently qualified."@en ;
+    rdfs:subClassOf e:ExternalPositionDescription .
+
+e:ExternalValuationChangeDescription a owl:Class ;
+    rdfs:label "External valuation change description"@en ;
+    rdfs:comment "Attributed change due to valuation, including exchange-rate and asset-price remeasurement where applicable; not automatically an accounting transaction or realised profit."@en ;
+    rdfs:subClassOf e:ExternalPositionChangeDescription .
+
 e:externalStockFlowReconciliationDescriptionClosingAmount a owl:DatatypeProperty ;
     rdfs:label "closing amount"@en ;
     rdfs:comment "Signed closing figure under the declared reconciliation convention."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:decimal .
 
 e:externalStockFlowReconciliationDescriptionEquationConvention a owl:DatatypeProperty ;
     rdfs:label "equation convention"@en ;
     rdfs:comment "Named adopted calculation convention; IEF3 supports explicit additive signed stock-flow examples but does not assert they govern every account."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:string .
 
 e:externalStockFlowReconciliationDescriptionOpeningAmount a owl:DatatypeProperty ;
     rdfs:label "opening amount"@en ;
     rdfs:comment "Signed opening figure under the declared reconciliation convention."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:decimal .
 
 e:externalStockFlowReconciliationDescriptionOtherChangeAmount a owl:DatatypeProperty ;
     rdfs:label "other change amount"@en ;
     rdfs:comment "Signed non-transaction, non-valuation adjustment. An explicit zero is distinct from an unknown value."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:decimal .
 
 e:externalStockFlowReconciliationDescriptionTransactionAmount a owl:DatatypeProperty ;
     rdfs:label "transaction amount"@en ;
     rdfs:comment "Signed net transactions under the chosen accounting convention; not universally identical to the current-account balance."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:decimal .
 
 e:externalStockFlowReconciliationDescriptionUnitIdentifier a owl:DatatypeProperty ;
     rdfs:label "unit identifier"@en ;
     rdfs:comment "Declared shared unit for numeric terms, such as USD millions, with conversion handled separately."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:string .
 
 e:externalStockFlowReconciliationDescriptionValuationAmount a owl:DatatypeProperty ;
     rdfs:label "valuation amount"@en ;
     rdfs:comment "Signed net valuation change under the chosen accounting convention."@en ;
-    rdfs:domain _:typeExternalStockFlowReconciliationDescription ;
+    rdfs:domain e:ExternalStockFlowReconciliationDescription ;
     rdfs:range xsd:decimal .
 
 <urn:effo:general-consolidation:domains/international-economics-finance/external-accounts-positions-valuation> a owl:Ontology ;
@@ -50,14 +75,13 @@ e:externalStockFlowReconciliationDescriptionValuationAmount a owl:DatatypeProper
     rdfs:comment "General, open-world, theory-neutral descriptions. No default balance-of-payments equation, statistical framework, national residence rule, additive decomposition, measurement truth or observed transaction is entailed. IEF1 is imported; other account and measurement modules can be used alongside this one without changing their vocabularies."@en ;
     owl:imports <urn:effo:general-consolidation:domains/international-economics-finance/international-relations-foundations> .
 
-_:typeExternalStockFlowReconciliationDescription a owl:Class ;
-    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
+e:ExternalPositionChangeDescription a owl:Class ;
+    rdfs:label "External position change description"@en ;
+    rdfs:comment "Description of a position change, not a realised transaction or the position itself."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/international-economics-finance> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/external-stock-flow-reconciliation> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
-        ) ] .
+e:ExternalStockFlowReconciliationDescription a owl:Class ;
+    rdfs:label "External stock-flow reconciliation description"@en ;
+    rdfs:comment "A proposed or tested reconciliation of opening and closing positions with period changes under a declared convention. Numerical residuals require aligned scope, currency or unit, periods and methodology; not a universal equation."@en ;
+    rdfs:subClassOf e:InformationContent .
+

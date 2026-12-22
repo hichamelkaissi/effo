@@ -3,10 +3,55 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:GameDisclosurePolicy a owl:Class ;
+    rdfs:label "GameDisclosurePolicy"@en ;
+    rdfs:comment "A model-level public or selective disclosure mechanism."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameInformationCell a owl:Class ;
+    rdfs:label "GameInformationCell"@en ;
+    rdfs:comment "A cell in an information partition."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameInformationConditionalRule a owl:Class ;
+    rdfs:label "GameInformationConditionalRule"@en ;
+    rdfs:comment "A sourced rule about information or updating with registered premises."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameInformationObservation a owl:Class ;
+    rdfs:label "GameInformationObservation"@en ;
+    rdfs:comment "An observation of a model signal by an attributed participant."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameInformationPartition a owl:Class ;
+    rdfs:label "GameInformationPartition"@en ;
+    rdfs:comment "A model-scoped partition of states representing an information structure, not necessarily observed by any real agent."@en ;
+    rdfs:subClassOf e:GameInformationStructure .
+
+e:GamePosteriorBelief a owl:Class ;
+    rdfs:label "GamePosteriorBelief"@en ;
+    rdfs:comment "A participant-specific posterior attribution, not necessarily an empirically justified probability."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GamePrivateSignal a owl:Class ;
+    rdfs:label "GamePrivateSignal"@en ;
+    rdfs:comment "An agent-indexed private signal under a specified observation process."@en ;
+    rdfs:subClassOf e:GameSignalSpecification .
+
+e:GamePublicSignal a owl:Class ;
+    rdfs:label "GamePublicSignal"@en ;
+    rdfs:comment "A public signal attributed to an explicit audience; public observability does not itself imply common knowledge."@en ;
+    rdfs:subClassOf e:GameSignalSpecification .
+
+e:GameSignalDistribution a owl:Class ;
+    rdfs:label "GameSignalDistribution"@en ;
+    rdfs:comment "A model-indexed conditional signal law, with prior and likelihood assumptions recorded separately."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:gameBayesianUpdateStatus a owl:DatatypeProperty ;
     rdfs:label "gameBayesianUpdateStatus"@en ;
     rdfs:comment "Update status: proposed, checked-in-model or unresolved; not a universal Bayesian validity claim."@en ;
-    rdfs:domain _:typeGameBayesianUpdate ;
+    rdfs:domain e:GameBayesianUpdate ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/game-information-structures> a owl:Ontology ;
@@ -14,14 +59,8 @@ e:gameBayesianUpdateStatus a owl:DatatypeProperty ;
     rdfs:comment "Model-specific information partitions, private and public signals, conditional probability updates and information disclosure, without identifying agent beliefs with truth."@en ;
     owl:imports <urn:effo:general-consolidation:domains/epistemic-game-theory> .
 
-_:typeGameBayesianUpdate a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:GameBayesianUpdate a owl:Class ;
+    rdfs:label "GameBayesianUpdate"@en ;
+    rdfs:comment "An explicit conditional prior-to-posterior operation with a rule and its premises."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/game-bayesian-update> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .

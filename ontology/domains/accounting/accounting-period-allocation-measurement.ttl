@@ -3,6 +3,11 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:AccountingPeriodAllocation a owl:Class ;
+    rdfs:label "AccountingPeriodAllocation"@en ;
+    rdfs:comment "Framework-qualified record attributing an accounting recognition or entry to a period, separately from any cash receipt or payment period. Does not establish that the underlying economic occurrence happened."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:accountingMeasurementAssessmentRationale a owl:DatatypeProperty ;
     rdfs:label "accounting record rationale"@en ;
     rdfs:comment "Source-qualified explanation of the accounting choice, interpretation, treatment or change recorded here."@en ;
@@ -12,7 +17,7 @@ e:accountingMeasurementAssessmentRationale a owl:DatatypeProperty ;
 e:accountingMeasurementAssessmentUncertainty a owl:DatatypeProperty ;
     rdfs:label "accountingMeasurementAssessmentUncertainty"@en ;
     rdfs:comment "Optional description of measurement uncertainty; not a probability or certification of correctness."@en ;
-    rdfs:domain _:typeAccountingMeasurementAssessment ;
+    rdfs:domain e:AccountingMeasurementAssessment ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/accounting-period-allocation-measurement> a owl:Ontology ;
@@ -20,14 +25,8 @@ e:accountingMeasurementAssessmentUncertainty a owl:DatatypeProperty ;
     rdfs:comment "Reusable record semantics for accrual timing and accounting measurement judgement, not a complete IFRS standard, chart of accounts or reporting knowledge graph."@en ;
     owl:imports <urn:effo:general-consolidation:domains/accounting-ledger-reporting> .
 
-_:typeAccountingMeasurementAssessment a owl:Class ;
-    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
+e:AccountingMeasurementAssessment a owl:Class ;
+    rdfs:label "AccountingMeasurementAssessment"@en ;
+    rdfs:comment "Provenance-qualified assessment of a reported monetary measurement under an accounting framework, distinct from the measurement itself and from the economic value of the subject."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-measurement> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
-        ) ] .

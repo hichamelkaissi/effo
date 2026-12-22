@@ -3,52 +3,67 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:SolowBalancedGrowthCandidate a owl:Class ;
+    rdfs:label "SolowBalancedGrowthCandidate"@en ;
+    rdfs:comment "A candidate balanced-growth solution requiring the model assumptions and a separate derivation assessment."@en ;
+    rdfs:subClassOf e:MacroEquilibriumCandidate .
+
+e:SolowComparativeStaticClaim a owl:Class ;
+    rdfs:label "SolowComparativeStaticClaim"@en ;
+    rdfs:comment "A conditional theoretical claim about changes to a parameter or model outcome, not a real-economy observation."@en ;
+    rdfs:subClassOf e:MacroTheoreticalClaim .
+
+e:SolowSwanModel a owl:Class ;
+    rdfs:label "SolowSwanModel"@en ;
+    rdfs:comment "A particular Solow-Swan growth specification; has exogenous saving and technology assumptions and is not an empirical claim about all economies."@en ;
+    rdfs:subClassOf e:MacroeconomicModelCase .
+
 e:solowAssumptionDescription a owl:DatatypeProperty ;
     rdfs:label "solowAssumptionDescription"@en ;
     rdfs:comment "Explicit assumptions on returns to scale, effective labour, monotonicity and curvature."@en ;
-    rdfs:domain _:typeSolowProductionFunction ;
+    rdfs:domain e:SolowProductionFunction ;
     rdfs:range xsd:string .
 
 e:solowCalibrationMethod a owl:DatatypeProperty ;
     rdfs:label "solowCalibrationMethod"@en ;
     rdfs:comment "The estimation or calibration method, not independent evidence of validity."@en ;
-    rdfs:domain _:typeSolowCalibration ;
+    rdfs:domain e:SolowCalibration ;
     rdfs:range xsd:string .
 
 e:solowEquation a owl:DatatypeProperty ;
     rdfs:label "solowEquation"@en ;
     rdfs:comment "Symbolic expression with an explicitly described mathematical convention; text is not an executed proof."@en ;
-    rdfs:domain _:typeSolowDynamicLaw ;
+    rdfs:domain e:SolowDynamicLaw ;
     rdfs:range xsd:string .
 
 e:solowParameterValue a owl:DatatypeProperty ;
     rdfs:label "solowParameterValue"@en ;
     rdfs:comment "Optional numerical value, interpreted only with identified units and model."@en ;
-    rdfs:domain _:typeSolowGrowthParameter ;
+    rdfs:domain e:SolowGrowthParameter ;
     rdfs:range xsd:decimal .
 
 e:solowProductionExpression a owl:DatatypeProperty ;
     rdfs:label "solowProductionExpression"@en ;
     rdfs:comment "Symbolic production mapping; not executable source code."@en ;
-    rdfs:domain _:typeSolowProductionFunction ;
+    rdfs:domain e:SolowProductionFunction ;
     rdfs:range xsd:string .
 
 e:solowSensitivityResult a owl:DatatypeProperty ;
     rdfs:label "solowSensitivityResult"@en ;
     rdfs:comment "Recorded outcome or unresolved impact of an assumption change."@en ;
-    rdfs:domain _:typeSolowSensitivityAssessment ;
+    rdfs:domain e:SolowSensitivityAssessment ;
     rdfs:range xsd:string .
 
 e:solowVariableMeaning a owl:DatatypeProperty ;
     rdfs:label "solowVariableMeaning"@en ;
     rdfs:comment "Interpretation and denominator, distinguishing per capita and per effective labour."@en ;
-    rdfs:domain _:typeSolowVariableSpecification ;
+    rdfs:domain e:SolowVariableSpecification ;
     rdfs:range xsd:string .
 
 e:solowVariableSymbol a owl:DatatypeProperty ;
     rdfs:label "solowVariableSymbol"@en ;
     rdfs:comment "Notation such as k or y and explicit interpretation."@en ;
-    rdfs:domain _:typeSolowVariableSpecification ;
+    rdfs:domain e:SolowVariableSpecification ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/solow-swan-growth> a owl:Ontology ;
@@ -56,74 +71,33 @@ e:solowVariableSymbol a owl:DatatypeProperty ;
     rdfs:comment "A model-indexed Solow growth vocabulary. Theoretical equations, conditional derivations and empirical transfer warrants remain separate; neither publication nor citation count establishes truth."@en ;
     owl:imports <urn:effo:general-consolidation:epistemic-guardian> .
 
-_:typeSolowCalibration a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:SolowCalibration a owl:Class ;
+    rdfs:label "SolowCalibration"@en ;
+    rdfs:comment "A model-specific calibration and its parameter provenance; no calibration implies empirical validation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeSolowDynamicLaw a owl:Class ;
-    owl:intersectionOf ( e:DynamicLawSpecification _:qualifier3 ) .
+e:SolowDynamicLaw a owl:Class ;
+    rdfs:label "SolowDynamicLaw"@en ;
+    rdfs:comment "A specified differential equation or other law that governs a Solow model under its assumptions."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeSolowGrowthParameter a owl:Class ;
-    owl:intersectionOf ( e:ModelParameterSpecification _:qualifier4 ) .
+e:SolowGrowthParameter a owl:Class ;
+    rdfs:label "SolowGrowthParameter"@en ;
+    rdfs:comment "A model parameter such as saving, depreciation, labour or technology growth with an identified model."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeSolowProductionFunction a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:SolowSensitivityAssessment a owl:Class ;
+    rdfs:label "SolowSensitivityAssessment"@en ;
+    rdfs:comment "An assessment of how a stated model conclusion changes when identified assumptions or parameters change."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeSolowSensitivityAssessment a owl:Class ;
-    owl:intersectionOf ( e:AssessmentRecord _:qualifier5 ) .
+e:SolowProductionFunction a owl:Class ;
+    rdfs:label "SolowProductionFunction"@en ;
+    rdfs:comment "A declared production function Y=F(K,AL); constant returns and curvature assumptions remain model-conditional."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeSolowVariableSpecification a owl:Class ;
-    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier6 ) .
+e:SolowVariableSpecification a owl:Class ;
+    rdfs:label "SolowVariableSpecification"@en ;
+    rdfs:comment "A precisely identified variable in one Solow model, with scale, denominator and interpretation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/production-function> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/calibration> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier3 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/dynamic-law> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DynamicLawSpecification> ]
-        ) ] .
-
-_:qualifier4 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/growth-parameter> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelParameterSpecification> ]
-        ) ] .
-
-_:qualifier5 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/sensitivity> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
-        ) ] .
-
-_:qualifier6 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/solow-swan> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/variable> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
-        ) ] .

@@ -27,11 +27,41 @@ e:ProductiveCapitalUse a owl:NamedIndividual,
     rdfs:label "ProductiveCapitalUse"@en ;
     rdfs:comment "Use of a resource as a productive capital input in a context."@en .
 
+e:entitlementResource a owl:ObjectProperty ;
+    rdfs:label "entitlementResource"@en ;
+    rdfs:comment "Resource to which the recorded entitlement relates."@en ;
+    rdfs:domain e:ResourceEntitlement ;
+    rdfs:range e:EconomicResource .
+
+e:resourceUseContext a owl:ObjectProperty ;
+    rdfs:label "resourceUseContext"@en ;
+    rdfs:comment "Context qualifying the resource use."@en ;
+    rdfs:domain e:ResourceUseRecord ;
+    rdfs:range e:Context .
+
 e:resourceUseKind a owl:ObjectProperty ;
     rdfs:label "has resource use kind"@en ;
     rdfs:comment "Designation of the economic use in this record."@en ;
     rdfs:domain e:ResourceUseRecord ;
     rdfs:range e:ResourceUseKind .
+
+e:resourceUseOccurrence a owl:ObjectProperty ;
+    rdfs:label "resourceUseOccurrence"@en ;
+    rdfs:comment "Occurrence in which the resource is used."@en ;
+    rdfs:domain e:ResourceUseRecord ;
+    rdfs:range e:Occurrence .
+
+e:resourceUseValidity a owl:ObjectProperty ;
+    rdfs:label "resourceUseValidity"@en ;
+    rdfs:comment "Temporal qualification of the resource use record."@en ;
+    rdfs:domain e:ResourceUseRecord ;
+    rdfs:range e:TemporalContext .
+
+e:usedResource a owl:ObjectProperty ;
+    rdfs:label "usedResource"@en ;
+    rdfs:comment "Resource identified in the contextual use record."@en ;
+    rdfs:domain e:ResourceUseRecord ;
+    rdfs:range e:EconomicResource .
 
 <urn:effo:general-consolidation:core/resources> a owl:Ontology ;
     owl:imports <urn:effo:general-consolidation:effo> .
@@ -86,7 +116,3 @@ e:ResourceUseRecord a owl:Class ;
     owl:disjointWith e:ResourceEntitlement,
         e:ServiceProvision .
 
-e:referencesResource a owl:ObjectProperty ;
-    rdfs:label "references resource"@en ;
-    rdfs:comment "References a resource involved in a recorded holding, use, transfer or entitlement."@en ;
-    rdfs:range e:EconomicResource .

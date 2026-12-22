@@ -1,5 +1,6 @@
 """Migrate legacy EFFO graphs using the implemented 498-predicate workbook."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from functools import cache
 import gzip
@@ -11,7 +12,6 @@ from tempfile import NamedTemporaryFile
 import rdflib
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
-from scripts import authoring_generalisation as authoring
 from scripts.general_consolidation_source import git_source, source_commit
 from scripts.inspect_ontology_modules import inventory, plan
 
@@ -21,6 +21,15 @@ ROOT = Path(__file__).resolve().parents[1]
 EFFO = Namespace("https://w3id.org/effo/")
 META = Namespace("urn:effo:migration-metadata:")
 METADATA_GRAPH = META.dataset
+AUTHORING_LEDGER = URIRef("urn:effo:authoring-generalisation:dataset")
+TRANSFER_PROFILE = URIRef("urn:effo:authoring-generalisation:context-transfer")
+TRANSFER_TYPES = {
+    EFFO.InformationEconomicsContextTransferAssessment: EFFO.InformationEconomicsAssessment,
+    EFFO.LawAndEconomicsContextTransferAssessment: EFFO.LawAndEconomicsAssessment,
+    EFFO.PoliticalEconomyContextTransferAssessment: EFFO.PoliticalEconomyAssessment,
+    EFFO.SpatialEconomicsContextTransferAssessment: EFFO.SpatialEconomicsAssessment,
+    EFFO.SystemicRiskContextTransferAssessment: EFFO.SystemicRiskAssessment,
+}
 DEFAULT = URIRef("urn:x-rdflib:default")
 FIELDS = (EFFO.qualifiedRelationSubject, EFFO.qualifiedRelationObject, EFFO.qualifiedRelationDesignator)
 DATA_FORMATS = {"ttl": "turtle", "trig": "trig", "nt": "nt", "nq": "nquads"}
@@ -290,7 +299,7 @@ def undo_plan(dataset, ledger):
         for row in metadata.subjects(RDF.type, entry_type):
             g = one(metadata, row, META.graph)
             triple = tuple(one(metadata, row, p) for p in (RDF.subject, RDF.predicate, RDF.object))
-            if g in (METADATA_GRAPH, authoring.LEDGER) or not isinstance(triple[1], URIRef):
+            if g in (METADATA_GRAPH, AUTHORING_LEDGER) or not isinstance(triple[1], URIRef):
                 raise ValueError("Invalid migration ledger entry")
             entries.append((g, triple))
         changes[entry_type] = entries
@@ -307,29 +316,34 @@ def undo(dataset, ledger, changes):
 
 
 def generalise(dataset):
-    """Upgrade 493-vocabulary data, preserving an existing workbook migration ledger."""
-    metadata = graph_at(dataset, authoring.LEDGER)
-    if metadata and (META.manifest, META.version, Literal(1)) not in metadata:
-        raise ValueError("The dataset already uses the authoring generalisation ledger IRI")
-    ignored = {METADATA_GRAPH, authoring.LEDGER}
-    additions, removals, counts = authoring.plan_changes(dataset, ignored)
-    # A controlled identifier with incompatible user-supplied facets must never acquire
-    # the migration's values. Check every graph before publishing any part of the plan.
-    functional = {EFFO.classificationScope, EFFO.classificationTopic, EFFO.classificationForm, EFFO.predicateIRI}
-    for graph_id, (s, p, o) in additions:
-        if p in functional and str(s).startswith(str(authoring.VOCAB)):
-            if any(existing != o for existing in graph_at(dataset, graph_id).objects(s, p)):
-                raise ValueError(f"Conflicting {p} for the controlled identifier {s} in {graph_id}")
+    """Recover ledger-backed PR 37 data and consolidate only context-transfer types."""
+    metadata = graph_at(dataset, AUTHORING_LEDGER)
+    marker = (META.manifest, META.profile, TRANSFER_PROFILE)
+    if metadata:
+        if (META.manifest, META.version, Literal(1)) not in metadata:
+            raise ValueError("Unsupported authoring generalisation ledger")
+        profiles = set(metadata.objects(META.manifest, META.profile))
+        if profiles and profiles != {TRANSFER_PROFILE}:
+            raise ValueError("Unknown authoring generalisation profile")
+        if not profiles:
+            # PR 37 recorded every removed assertion and every addition it owned.
+            undo(dataset, AUTHORING_LEDGER, undo_plan(dataset, AUTHORING_LEDGER))
+
+    removals = [(s, o, g) for s, _, o, g in dataset.quads((None, RDF.type, None, None))
+                if g not in (AUTHORING_LEDGER, METADATA_GRAPH) and o in TRANSFER_TYPES]
     metadata.add((META.manifest, META.version, Literal(1)))
-    for graph_id, triple in removals:
-        graph_at(dataset, graph_id).remove(triple)
-        record_triple(metadata, META.RemovedTriple, graph_id, triple)
-    for graph_id, triple in additions:
+    metadata.add(marker)
+    for subject, old_type, graph_id in removals:
         graph = graph_at(dataset, graph_id)
-        if triple not in graph:
-            graph.add(triple)
-            record_triple(metadata, META.AddedTriple, graph_id, triple)
-    return counts
+        original = (subject, RDF.type, old_type)
+        graph.remove(original)
+        record_triple(metadata, META.RemovedTriple, graph_id, original)
+        for parent in (EFFO.ContextTransferAssessment, TRANSFER_TYPES[old_type]):
+            triple = (subject, RDF.type, parent)
+            if triple not in graph:
+                graph.add(triple)
+                record_triple(metadata, META.AddedTriple, graph_id, triple)
+    return {"retired_type_assertions": len(removals), "retired_relation_assertions": 0}
 
 
 def migrate(dataset, roots=(), accepted=frozenset()):
@@ -337,9 +351,8 @@ def migrate(dataset, roots=(), accepted=frozenset()):
     historic = graph_at(dataset, METADATA_GRAPH)
     if historic and (META.manifest, META.version, Literal(1)) not in historic:
         raise ValueError("The dataset already uses the migration metadata graph")
-    if historic or graph_at(dataset, authoring.LEDGER):
+    if historic or graph_at(dataset, AUTHORING_LEDGER):
         return generalise(dataset)
-    authoring.check_data(dataset, {METADATA_GRAPH, authoring.LEDGER})
     counts = migrate_workbook(dataset, roots, accepted)
     try:
         counts.update(generalise(dataset))
@@ -351,25 +364,34 @@ def migrate(dataset, roots=(), accepted=frozenset()):
 
 def restore(dataset, authoring_only=False):
     """Restore the graph before generalisation, or undo both generations of migration."""
-    ledgers = [ledger for ledger in (authoring.LEDGER, METADATA_GRAPH)
-               if graph_at(dataset, ledger) and (not authoring_only or ledger == authoring.LEDGER)]
+    ledgers = [ledger for ledger in (AUTHORING_LEDGER, METADATA_GRAPH)
+               if graph_at(dataset, ledger) and (not authoring_only or ledger == AUTHORING_LEDGER)]
     if not ledgers:
         raise ValueError("No supported migration metadata found")
     plans = [(ledger, undo_plan(dataset, ledger)) for ledger in ledgers]
     return sum(undo(dataset, ledger, changes) for ledger, changes in plans)
 
 
+@cache
+def retired_pr37_predicates():
+    """Recognise qualified records written by the 528-class release."""
+    path = ROOT / "registry/compatibility/pr37-predicates.tsv"
+    with path.open(encoding="utf-8") as stream:
+        return {EFFO[row["predicate"]] for row in csv.DictReader(stream, delimiter="\t")}
+
+
 def legacy_view(dataset):
     """Add legacy edges from qualified records, including newly authored ones."""
     additions = []
     rules = mappings()
+    previous_predicates = retired_pr37_predicates()
     for record, _, _, g in list(dataset.quads((None, RDF.type, EFFO.QualifiedRelationRecord, None))):
         graph = graph_at(dataset, g)
         subject, value, designator = (one(graph, record, field) for field in FIELDS)
         if not list(graph.objects(designator, EFFO.predicateIRI)) and (designator, EFFO.classificationTopic, None) in graph:
             continue  # A newly authored role has no historical IRI to reconstruct.
         legacy = URIRef(str(one(graph, designator, EFFO.predicateIRI)))
-        if legacy not in authoring.predicate_rules() and (legacy not in rules or rules[legacy]["status"] == "keep"):
+        if legacy not in previous_predicates and (legacy not in rules or rules[legacy]["status"] == "keep"):
             raise ValueError(f"No retired predicate in the registry for {designator}")
         if not isinstance(subject, (URIRef, BNode)) or not isinstance(value, (URIRef, BNode)):
             raise ValueError(f"Invalid endpoints on {record}")
@@ -379,8 +401,8 @@ def legacy_view(dataset):
         graph_id = one(metadata, row, META.graph)
         triple = tuple(one(metadata, row, p) for p in (RDF.subject, RDF.predicate, RDF.object))
         additions.append((graph_id, triple))
-    if graph_at(dataset, authoring.LEDGER):
-        additions.extend(undo_plan(dataset, authoring.LEDGER)[META.RemovedTriple])
+    if graph_at(dataset, AUTHORING_LEDGER):
+        additions.extend(undo_plan(dataset, AUTHORING_LEDGER)[META.RemovedTriple])
     unique = set(additions)
     for graph_id, triple in unique:
         graph_at(dataset, graph_id).add(triple)

@@ -2,6 +2,11 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:SamplingDesign a owl:Class ;
+    rdfs:label "SamplingDesign"@en ;
+    rdfs:comment "Specification of how units or draws are selected, including observational or non-probability designs where applicable; not evidence of execution."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:StatisticalPopulation a owl:Class ;
     rdfs:label "StatisticalPopulation"@en ;
     rdfs:comment "Collection or conceptual population of units or outcomes specified for a statistical question; not necessarily finite or enumerated."@en ;
@@ -12,25 +17,22 @@ e:StatisticalSample a owl:Class ;
     rdfs:comment "Identified collection or sequence of selected units or draws; selection does not establish independence or representativeness."@en ;
     rdfs:subClassOf e:Entity .
 
+e:StatisticalVariable a owl:Class ;
+    rdfs:label "StatisticalVariable"@en ;
+    rdfs:comment "Definition of a characteristic, measurement or derived attribute used in a statistical investigation; not its value or mathematical symbol."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:statisticalDatumLiteral a owl:DatatypeProperty ;
     rdfs:label "statisticalDatumLiteral"@en ;
     rdfs:comment "Literal-valued recorded representation; absence of a value does not imply zero, falsehood or a particular missingness mechanism."@en ;
-    rdfs:domain _:typeStatisticalDatum .
+    rdfs:domain e:StatisticalDatum .
 
 <urn:effo:general-consolidation:domains/statistical-data> a owl:Ontology ;
     rdfs:comment "Domain-neutral statistical data semantics. No empirical truth or sampling assumptions are asserted."@en ;
     owl:imports <urn:effo:general-consolidation:effo> .
 
-_:typeStatisticalDatum a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:StatisticalDatum a owl:Class ;
+    rdfs:label "StatisticalDatum"@en ;
+    rdfs:comment "Identified record of a value or missing-value information for a statistical variable; may be measured, reported, simulated, imputed or transformed; not a world-level fact."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/statistics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/statistical-datum> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-<urn:effo:general-consolidation:domains/statistical-data> owl:imports <urn:effo:general-consolidation:foundations/authoring-classification> .

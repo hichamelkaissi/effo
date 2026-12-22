@@ -3,6 +3,16 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:ActuarialAlternativeExplanationAccount a owl:Class ;
+    rdfs:label "ActuarialAlternativeExplanationAccount"@en ;
+    rdfs:comment "Candidate explanation competing with a focal mechanism, including non-causal or previously unseen accounts."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ActuarialClaimInterpretationAccount a owl:Class ;
+    rdfs:label "ActuarialClaimInterpretationAccount"@en ;
+    rdfs:comment "Source- and context-qualified interpretation of a research proposition with possibly unfamiliar referents; not an unconditional world-level claim."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:ActuarialConditionalResultAccount a owl:Class ;
     rdfs:label "ActuarialConditionalResultAccount"@en ;
     rdfs:comment "Report of an explicitly model- and context-conditional inference or estimate, without asserting real-world truth or authorising action."@en ;
@@ -20,11 +30,47 @@ e:ActuarialCrossDomainInquiry a owl:Class ;
     rdfs:comment "Investigation that compares actuarial, financial or other domain claims while leaving competing theories and unfamiliar referents open."@en ;
     rdfs:subClassOf e:ActuarialInsuranceInquiry .
 
+e:ActuarialGeneralisationArgument a owl:Class ;
+    rdfs:label "ActuarialGeneralisationArgument"@en ;
+    rdfs:comment "Reviewable source-to-target transfer argument specifying interpretive bridge, assumptions, warrants, differences and objections; no transfer theorem."@en ;
+    rdfs:subClassOf e:ScopedGeneralisationAssessment .
+
+e:ActuarialGeneralisationChallenge a owl:Class ;
+    rdfs:label "ActuarialGeneralisationChallenge"@en ;
+    rdfs:comment "Evidence-qualified challenge to similarity, transferability, identification, mechanism inference or the scope of a purported generalisation."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
 e:ActuarialMechanismHypothesisAccount a owl:Class ;
     rdfs:label "ActuarialMechanismHypothesisAccount"@en ;
     rdfs:comment "Candidate actuarial or cross-domain mechanism that may be new, partial, rival or untested, distinct from observed events and proven causation."@en ;
     rdfs:subClassOf e:EconomicMechanismRecord ;
     owl:disjointWith e:PaymentActivity .
+
+e:ActuarialProblemFramingAccount a owl:Class ;
+    rdfs:label "ActuarialProblemFramingAccount"@en ;
+    rdfs:comment "Attributed formulation of a problem, relevant alternatives, boundary, assumptions and questions; no automatic truth or completeness."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:actuarialReasoningDossierCaseIndexedDefeater a owl:ObjectProperty ;
+    rdfs:label "actuarialReasoningDossierCaseIndexedDefeater"@en ;
+    rdfs:comment "Information-only index of defeaters registered by an assessment of a candidate."@en ;
+    rdfs:domain e:ActuarialReasoningDossier ;
+    rdfs:range e:DefeaterAssessment ;
+    owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseAssessment e:actuarialKGQualificationAssessmentDefeater ) .
+
+e:actuarialReasoningDossierCaseIndexedProposition a owl:ObjectProperty ;
+    rdfs:label "actuarialReasoningDossierCaseIndexedProposition"@en ;
+    rdfs:comment "Information-only index of candidate propositions, obtained from case-to-statement-to-proposition; never an unqualified assertion."@en ;
+    rdfs:domain e:ActuarialReasoningDossier ;
+    rdfs:range e:Proposition ;
+    owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseCandidateStatement e:actuarialCandidateKGStatementProposition ) .
+
+e:actuarialReasoningDossierCaseIndexedSource a owl:ObjectProperty ;
+    rdfs:label "actuarialReasoningDossierCaseIndexedSource"@en ;
+    rdfs:comment "Information-only index of statement source versions for provenance retrieval."@en ;
+    rdfs:domain e:ActuarialReasoningDossier ;
+    rdfs:range e:SourceVersion ;
+    owl:propertyChainAxiom ( e:actuarialReasoningDossierCaseCandidateStatement e:actuarialCandidateKGStatementSource ) .
 
 <urn:effo:general-consolidation:domains/actuarial-finance-insurance-epistemic-generalisation-authoring> a owl:Ontology ;
     rdfs:label "EFFO actuarial finance and insurance: epistemic generalisation (AFI10)"@en ;
@@ -38,19 +84,49 @@ e:ActuarialMechanismHypothesisAccount a owl:Class ;
         <urn:effo:general-consolidation:extensions/epistemology/guarded-cross-domain-generalisation>,
         <urn:effo:general-consolidation:extensions/scoped-conditional-inference> .
 
-_:typeActuarialCandidateKGStatement
+e:actuarialCandidateKGStatementProposition a owl:ObjectProperty ;
+    rdfs:label "actuarialCandidateKGStatementProposition"@en ;
+    rdfs:comment "Proposition represented by the candidate statement."@en ;
+    rdfs:domain e:ActuarialCandidateKGStatement ;
+    rdfs:range e:Proposition .
+
+e:actuarialCandidateKGStatementSource a owl:ObjectProperty ;
+    rdfs:label "actuarialCandidateKGStatementSource"@en ;
+    rdfs:comment "Versioned source; attribution is not endorsement."@en ;
+    rdfs:domain e:ActuarialCandidateKGStatement ;
+    rdfs:range e:SourceVersion .
+
+e:actuarialKGQualificationAssessmentDefeater a owl:ObjectProperty ;
+    rdfs:label "actuarialKGQualificationAssessmentDefeater"@en ;
+    rdfs:comment "Potential undercutter or rebuttal in the assessment."@en ;
+    rdfs:domain e:ActuarialKGQualificationAssessment ;
+    rdfs:range e:DefeaterAssessment .
+
+e:actuarialReasoningDossierCaseAssessment a owl:ObjectProperty ;
+    rdfs:label "actuarialReasoningDossierCaseAssessment"@en ;
+    rdfs:comment "Assessment of a candidate representation."@en ;
+    rdfs:domain e:ActuarialReasoningDossier ;
+    rdfs:range e:ActuarialKGQualificationAssessment .
+
+e:ActuarialKGQualificationAssessment a owl:Class ;
+    rdfs:label "ActuarialKGQualificationAssessment"@en ;
+    rdfs:comment "Evaluation of whether a proposed KG representation is supported, caveated, contested or unsuitable in an identified context; no automatic publication."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:actuarialReasoningDossierCaseCandidateStatement a owl:ObjectProperty ;
+    rdfs:label "actuarialReasoningDossierCaseCandidateStatement"@en ;
+    rdfs:comment "Candidate qualified statement indexed by the dossier."@en ;
+    rdfs:domain e:ActuarialReasoningDossier ;
+    rdfs:range e:ActuarialCandidateKGStatement .
+
+e:ActuarialCandidateKGStatement a owl:Class ;
+    rdfs:label "ActuarialCandidateKGStatement"@en ;
+    rdfs:comment "Scoped candidate knowledge-graph statement with an explicitly identified proposition or quoted expression; not a default-graph world fact."@en ;
+    rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:PaymentActivity .
 
-_:typeActuarialCandidateKGStatement a owl:Class ;
-    owl:intersectionOf ( e:CandidateStatementRecord _:qualifier1 ) .
+e:ActuarialReasoningDossier a owl:Class ;
+    rdfs:label "ActuarialReasoningDossier"@en ;
+    rdfs:comment "Versionable context-qualified collection of candidate claims, arguments, evidence, alternatives, objections and conditional results for an enquiry."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/candidate-statement> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CandidateStatementRecord> ]
-        ) ] .
-
-<urn:effo:general-consolidation:domains/actuarial-finance-insurance-epistemic-generalisation-authoring> owl:imports <urn:effo:general-consolidation:extensions/epistemology/indexed-references> .

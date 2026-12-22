@@ -6,13 +6,13 @@
 e:accountingRecognitionTransitionKind a owl:DatatypeProperty ;
     rdfs:label "accountingRecognitionTransitionKind"@en ;
     rdfs:comment "Open-ended description of the recognition change, not a universal enumeration of accounting treatments."@en ;
-    rdfs:domain _:typeAccountingRecognitionTransition ;
+    rdfs:domain e:AccountingRecognitionTransition ;
     rdfs:range xsd:string .
 
 e:accountingStatementRelationKind a owl:DatatypeProperty ;
     rdfs:label "accountingStatementRelationKind"@en ;
     rdfs:comment "Open-ended presentation relationship classification, for example a subtotal or disclosure grouping."@en ;
-    rdfs:domain _:typeAccountingStatementRelation ;
+    rdfs:domain e:AccountingStatementRelation ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/accounting-recognition-presentation> a owl:Ontology ;
@@ -20,26 +20,13 @@ e:accountingStatementRelationKind a owl:DatatypeProperty ;
     rdfs:comment "Reusable reporting records, not a catalogue of IAS/IFRS requirements or particular firms. Earlier recognition and subsequent assessment remain independent records."@en ;
     owl:imports <urn:effo:general-consolidation:domains/accounting-period-allocation-measurement> .
 
-_:typeAccountingRecognitionTransition a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:AccountingRecognitionTransition a owl:Class ;
+    rdfs:label "AccountingRecognitionTransition"@en ;
+    rdfs:comment "Source- and framework-qualified record relating successive recognition assessments, including initial recognition, derecognition and reconsideration. Does not assert that an underlying economic asset or liability exists or has ceased to exist."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeAccountingStatementRelation a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:AccountingStatementRelation a owl:Class ;
+    rdfs:label "AccountingStatementRelation"@en ;
+    rdfs:comment "A relationship between identified presentation lines in one reported financial statement, such as an aggregation or disclosure organisation. Does not assert arithmetic correctness or compliance with a particular reporting regime."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-recognition-transition> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-statement-relation> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .

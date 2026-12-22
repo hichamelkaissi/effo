@@ -2,18 +2,48 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:InsuranceCapitalAdequacyAssessment a owl:Class ;
+    rdfs:label "InsuranceCapitalAdequacyAssessment"@en ;
+    rdfs:comment "Evidence- and regime-qualified comparison of capital resources and capital needs; it does not itself establish compliance."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
 e:InsuranceCapitalAllocationAccount a owl:Class ;
     rdfs:label "InsuranceCapitalAllocationAccount"@en ;
     rdfs:comment "Attributed allocation of a computed capital amount to risks, activities or agents under an explicit allocation rule."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:PaymentActivity .
 
+e:InsuranceCapitalGovernanceAccount a owl:Class ;
+    rdfs:label "InsuranceCapitalGovernanceAccount"@en ;
+    rdfs:comment "Source-qualified governance, control, accountability or review arrangements related to risk and capital."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:InsuranceCapitalModelAccount a owl:Class ;
     rdfs:label "InsuranceCapitalModelAccount"@en ;
     rdfs:comment "Capital computation model distinct from its result, a regulatory formula or a firm's legally recognised capital."@en ;
-    rdfs:subClassOf _:typeActuarialModelAccount ;
+    rdfs:subClassOf e:ActuarialModelAccount ;
     owl:disjointWith e:FinancialLossEvent,
         e:PaymentActivity .
+
+e:InsuranceCapitalModelChallenge a owl:Class ;
+    rdfs:label "InsuranceCapitalModelChallenge"@en ;
+    rdfs:comment "Attributable falsifier, objection, validation result or alternative hypothesis concerning capital and aggregation conclusions."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:InsuranceDiversificationAssessment a owl:Class ;
+    rdfs:label "InsuranceDiversificationAssessment"@en ;
+    rdfs:comment "Qualified comparison of aggregated and component risks under a stated dependence model and risk metric."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:InsuranceEconomicCapitalAssessment a owl:Class ;
+    rdfs:label "InsuranceEconomicCapitalAssessment"@en ;
+    rdfs:comment "Assumption- and horizon-scoped economic capital estimate for a chosen risk and solvency definition."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:InsuranceEnterpriseMitigationAssessment a owl:Class ;
+    rdfs:label "InsuranceEnterpriseMitigationAssessment"@en ;
+    rdfs:comment "Evidence-qualified analysis of diversification, reinsurance, hedging, liquidity, capital or other risk responses."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
 e:InsuranceEnterpriseRiskInquiry a owl:Class ;
     rdfs:label "InsuranceEnterpriseRiskInquiry"@en ;
@@ -33,17 +63,52 @@ e:InsuranceOwnFundsAssessment a owl:Class ;
     rdfs:subClassOf e:EvidenceAssessment ;
     owl:disjointWith e:PaymentActivity .
 
+e:InsuranceOwnRiskSolvencyAssessment a owl:Class ;
+    rdfs:label "InsuranceOwnRiskSolvencyAssessment"@en ;
+    rdfs:comment "Entity-specific forward-looking risk and solvency assessment, without presuming a statutory ORSA or regulatory acceptance."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
 e:InsuranceRegulatoryCapitalAssessment a owl:Class ;
     rdfs:label "InsuranceRegulatoryCapitalAssessment"@en ;
     rdfs:comment "Assessment of capital requirements under a specified regime, version, jurisdiction, entity and effective date."@en ;
     rdfs:subClassOf e:EvidenceAssessment ;
     owl:disjointWith e:PaymentActivity .
 
+e:InsuranceRiskAggregationModelAccount a owl:Class ;
+    rdfs:label "InsuranceRiskAggregationModelAccount"@en ;
+    rdfs:comment "Model-dependent aggregation of risk components under stated dependence and measurement assumptions, without default independence or universal diversification."@en ;
+    rdfs:subClassOf e:ActuarialModelAccount .
+
+e:InsuranceRiskAppetiteSpecification a owl:Class ;
+    rdfs:label "InsuranceRiskAppetiteSpecification"@en ;
+    rdfs:comment "Governance-stated willingness to bear risk, not evidence of board adoption or of risk compliance."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:InsuranceRiskDependenceAccount a owl:Class ;
+    rdfs:label "InsuranceRiskDependenceAccount"@en ;
+    rdfs:comment "Attributed description of cross-risk dependence, possible common drivers and alternative joint structures."@en ;
+    rdfs:subClassOf e:LossDependenceSpecification .
+
+e:InsuranceRiskToleranceSpecification a owl:Class ;
+    rdfs:label "InsuranceRiskToleranceSpecification"@en ;
+    rdfs:comment "Limit or tolerance description tied to scope, basis and risk, not evidence that the limit is binding or met."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:InsuranceRiskUniverseAccount a owl:Class ;
+    rdfs:label "InsuranceRiskUniverseAccount"@en ;
+    rdfs:comment "Open catalogue of observed, proposed and emerging risks, never a closed enumeration of insurance hazards."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:InsuranceStressResultsAssessment a owl:Class ;
     rdfs:label "InsuranceStressResultsAssessment"@en ;
     rdfs:comment "Model-dependent assessment of response to a stress scenario, not a realised loss or actual solvency outcome."@en ;
     rdfs:subClassOf e:EvidenceAssessment ;
     owl:disjointWith e:FinancialLossEvent .
+
+e:InsurerRiskProfileAccount a owl:Class ;
+    rdfs:label "InsurerRiskProfileAccount"@en ;
+    rdfs:comment "Versioned and context-specific account of risk exposures and interactions, not a certification of actual risk levels."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 <urn:effo:general-consolidation:domains/actuarial-finance-insurance-enterprise-risk-capital-authoring> a owl:Ontology ;
     rdfs:label "EFFO insurance enterprise risk and capital (AFI8)"@en ;
@@ -53,14 +118,3 @@ e:InsuranceStressResultsAssessment a owl:Class ;
         <https://www.iaisweb.org/> ;
     owl:imports <urn:effo:general-consolidation:domains/actuarial-finance-insurance-pensions-longevity-authoring> .
 
-_:typeActuarialModelAccount a owl:Class ;
-    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
-
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/model> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
-        ) ] .

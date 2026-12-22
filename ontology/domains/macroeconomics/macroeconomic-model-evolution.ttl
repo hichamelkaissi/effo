@@ -4,54 +4,59 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:EconomicModelLineage a owl:Class ;
+    rdfs:label "EconomicModelLineage"@en ;
+    rdfs:comment "A documented genealogy of model specifications that may include novel, hybrid and renamed economic theories; no canonical list is exhaustive."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:economicAssumptionChangeOperation a owl:DatatypeProperty ;
     rdfs:label "economic model edit operation"@en ;
     rdfs:comment "Recorded kind of the proposed model edit. Each local edit profile checks its own permitted operations and endpoints."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( _:typeEconomicAssumptionChange _:typeEconomicEquationChange ) ] ;
+            owl:unionOf ( e:EconomicAssumptionChange e:EconomicEquationChange ) ] ;
     rdfs:range xsd:string .
 
 e:economicAssumptionChangeRationale a owl:DatatypeProperty ;
     rdfs:label "economic model edit rationale"@en ;
     rdfs:comment "Explanation and scope of the particular assumption or equation change."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( _:typeEconomicAssumptionChange _:typeEconomicEquationChange ) ] ;
+            owl:unionOf ( e:EconomicAssumptionChange e:EconomicEquationChange ) ] ;
     rdfs:range xsd:string .
 
 e:economicModelChangeImpactLimitations a owl:DatatypeProperty ;
     rdfs:label "economicModelChangeImpactLimitations"@en ;
     rdfs:comment "What has not been checked, including necessary proof obligations."@en ;
-    rdfs:domain _:typeEconomicModelChangeImpact ;
+    rdfs:domain e:EconomicModelChangeImpact ;
     rdfs:range xsd:string .
 
 e:economicModelChangeImpactStatus a owl:DatatypeProperty ;
     rdfs:label "economicModelChangeImpactStatus"@en ;
     rdfs:comment "unresolved, supported, challenged or withdrawn, not a truth value."@en ;
-    rdfs:domain _:typeEconomicModelChangeImpact ;
+    rdfs:domain e:EconomicModelChangeImpact ;
     rdfs:range xsd:string .
 
 e:economicModelEquivalenceAssessmentScope a owl:DatatypeProperty ;
     rdfs:label "economicModelEquivalenceAssessmentScope"@en ;
     rdfs:comment "Precisely scoped equivalence criteria, assumptions and variables."@en ;
-    rdfs:domain _:typeEconomicModelEquivalenceAssessment ;
+    rdfs:domain e:EconomicModelEquivalenceAssessment ;
     rdfs:range xsd:string .
 
 e:economicModelEquivalenceAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "economicModelEquivalenceAssessmentStatus"@en ;
     rdfs:comment "unresolved, supported or challenged, never implied by lineage."@en ;
-    rdfs:domain _:typeEconomicModelEquivalenceAssessment ;
+    rdfs:domain e:EconomicModelEquivalenceAssessment ;
     rdfs:range xsd:string .
 
 e:economicModelRevisionKind a owl:DatatypeProperty ;
     rdfs:label "economicModelRevisionKind"@en ;
     rdfs:comment "Proposed lineage description, e.g. revision, extension, hybrid, or reinterpretation; not equivalence."@en ;
-    rdfs:domain _:typeEconomicModelRevision ;
+    rdfs:domain e:EconomicModelRevision ;
     rdfs:range xsd:string .
 
 e:economicNovelModelRegistrationIdentifier a owl:DatatypeProperty ;
     rdfs:label "economicNovelModelRegistrationIdentifier"@en ;
     rdfs:comment "Identifier assigned to this distinct model registration."@en ;
-    rdfs:domain _:typeEconomicNovelModelRegistration ;
+    rdfs:domain e:EconomicNovelModelRegistration ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/macroeconomic-model-evolution> a owl:Ontology ;
@@ -59,74 +64,33 @@ e:economicNovelModelRegistrationIdentifier a owl:DatatypeProperty ;
     rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en ;
     owl:imports <urn:effo:general-consolidation:domains/ramsey-cass-koopmans-growth> .
 
-_:typeEconomicAssumptionChange a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:EconomicModelRevision a owl:Class ;
+    rdfs:label "EconomicModelRevision"@en ;
+    rdfs:comment "An evidence-attributed relation from one model specification to another with explicit changes; revision is not automatic equivalence."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeEconomicEquationChange a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:EconomicNovelModelRegistration a owl:Class ;
+    rdfs:label "EconomicNovelModelRegistration"@en ;
+    rdfs:comment "An attributed new economic model whose relation to published model families may be unknown, mixed or entirely original."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeEconomicModelChangeImpact a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier3 ) .
+e:EconomicAssumptionChange a owl:Class ;
+    rdfs:label "EconomicAssumptionChange"@en ;
+    rdfs:comment "One specified alteration to a model assumption, with a typed change operation and an explanation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeEconomicModelEquivalenceAssessment a owl:Class ;
-    owl:intersectionOf ( e:AssessmentRecord _:qualifier4 ) .
+e:EconomicEquationChange a owl:Class ;
+    rdfs:label "EconomicEquationChange"@en ;
+    rdfs:comment "One alteration of a model equation, condition or solution concept without implying validity of new results."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeEconomicModelRevision a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier5 ) .
+e:EconomicModelChangeImpact a owl:Class ;
+    rdfs:label "EconomicModelChangeImpact"@en ;
+    rdfs:comment "Assessment of which earlier theorems or empirical interpretations survive changed assumptions; unresolved is admissible."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeEconomicNovelModelRegistration a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier6 ) .
+e:EconomicModelEquivalenceAssessment a owl:Class ;
+    rdfs:label "EconomicModelEquivalenceAssessment"@en ;
+    rdfs:comment "Context-bound comparative analysis of two model specifications; semantic equivalence is not assumed."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-assumption-change> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-equation-change> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier3 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-model-change-impact> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier4 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-model-equivalence> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
-        ) ] .
-
-_:qualifier5 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-model-revision> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier6 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/macroeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/economic-novel-model-registration> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .

@@ -92,6 +92,48 @@ e:SellerRole a owl:NamedIndividual,
     rdfs:label "SellerRole"@en ;
     rdfs:comment "Role of supplying through sale in a context."@en .
 
+e:applicableInstitutionalRule a owl:ObjectProperty ;
+    rdfs:label "applicableInstitutionalRule"@en ;
+    rdfs:comment "Rule identified in the applicability record."@en ;
+    rdfs:domain e:InstitutionalApplicability ;
+    rdfs:range e:InstitutionalRule .
+
+e:choicePatternAgent a owl:ObjectProperty ;
+    rdfs:label "choicePatternAgent"@en ;
+    rdfs:comment "Actual participant whose choices are described by the record."@en ;
+    rdfs:domain e:ChoicePatternRecord ;
+    rdfs:range e:EconomicAgent .
+
+e:choicePatternProposition a owl:ObjectProperty ;
+    rdfs:label "choicePatternProposition"@en ;
+    rdfs:comment "Proposition expressing the recorded pattern, not an automatically established fact."@en ;
+    rdfs:domain e:ChoicePatternRecord ;
+    rdfs:range e:Proposition .
+
+e:economicRoleValidity a owl:ObjectProperty ;
+    rdfs:label "economicRoleValidity"@en ;
+    rdfs:comment "Validity qualification of an economic role assignment, not the validity of a proposition."@en ;
+    rdfs:domain e:EconomicRoleAssignment ;
+    rdfs:range e:TemporalContext .
+
+e:institutionalParticipant a owl:ObjectProperty ;
+    rdfs:label "institutionalParticipant"@en ;
+    rdfs:comment "Participant to which the recorded rule applicability relates."@en ;
+    rdfs:domain e:InstitutionalApplicability ;
+    rdfs:range e:EconomicAgent .
+
+e:institutionalValidity a owl:ObjectProperty ;
+    rdfs:label "institutionalValidity"@en ;
+    rdfs:comment "Qualified period of recorded institutional applicability."@en ;
+    rdfs:domain e:InstitutionalApplicability ;
+    rdfs:range e:TemporalContext .
+
+e:representedInSpecification a owl:ObjectProperty ;
+    rdfs:label "representedInSpecification"@en ;
+    rdfs:comment "Model specification containing the participant representation."@en ;
+    rdfs:domain e:ModelAgentRepresentation ;
+    rdfs:range e:ModelSpecification .
+
 e:representsActualAgent a owl:ObjectProperty ;
     rdfs:label "representsActualAgent"@en ;
     rdfs:comment "Explicit association to an actual participant where such a correspondence is established; not identity."@en ;
@@ -165,12 +207,3 @@ e:EconomicRoleType a owl:Class ;
     rdfs:comment "Controlled designation of an economic participation role."@en ;
     rdfs:subClassOf e:RoleType .
 
-e:referencesAgent a owl:ObjectProperty ;
-    rdfs:label "references agent"@en ;
-    rdfs:comment "References an economic agent. Direction, responsibility and participant role are specified by the underlying record."@en ;
-    rdfs:range e:EconomicAgent .
-
-e:referencesInstitutionalRule a owl:ObjectProperty ;
-    rdfs:label "references institutional rule"@en ;
-    rdfs:comment "References an institutional rule. Applicability and legal effect depend on the source record."@en ;
-    rdfs:range e:InstitutionalRule .
