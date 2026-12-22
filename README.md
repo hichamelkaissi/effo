@@ -17,6 +17,16 @@
 - **Keep claims traceable.** Record who claimed what, which versioned source it came from, and the evidence, assumptions, models and objections that bear on it.
 - **Reason across contexts.** Make the conditions for transferring a result explicit. Represent conditional inferences, alternative explanations and unknowns under open-world semantics.
 
+## Ontology at a glance
+
+| Active authoring vocabulary | Count |
+| --- | ---: |
+| Named classes | 1,905 |
+| Object properties (relationships between entities) | 493 |
+| Datatype properties (attributes with literal values) | 251 |
+
+These counts cover the [complete authoring ontology](ontology/effo-general-consolidation.ttl) and its imports.
+
 ## Get started
 
 Clone the repository and install the dependencies with Python 3.12:
@@ -27,7 +37,7 @@ cd effo
 python -m pip install -r requirements-dev.txt
 ```
 
-The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **1,905 classes, 493 object properties and 251 datatype properties**. The [shared predicates](ontology/shared-authoring-predicates.ttl) and [migration registry](registry/general-consolidation/release.json) support authoring and migration.
+The [shared predicates](ontology/shared-authoring-predicates.ttl) and [migration registry](registry/general-consolidation/release.json) support authoring and migration.
 
 | For | Start with |
 | --- | --- |
