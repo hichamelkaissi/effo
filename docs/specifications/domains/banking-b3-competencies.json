@@ -1,0 +1,117 @@
+{
+  "stage": "B3",
+  "domain": "banking",
+  "name": "Context-qualified position composition and funding-liquidity scenarios",
+  "policy": "reuse-before-minting; theory-neutral; optional-validation; open-world",
+  "ontology_module": "ontology/domains/banking/banking-balance-sheet-liquidity.ttl",
+  "owl_imports": ["https://w3id.org/effo/ontology/core/measurement"],
+  "optional_review": "constraints/domains/banking/banking-balance-sheet-liquidity-review.ttl",
+  "reused_graphs": [
+    "tests/fixtures/domains/banking/b1_intermediation.ttl",
+    "tests/fixtures/domains/banking/b1_unseen_intermediary.ttl",
+    "tests/fixtures/domains/banking/b2_banking_arrangement.ttl",
+    "tests/fixtures/domains/banking/b2_unseen_arrangement.ttl"
+  ],
+  "instance_graphs": [
+    "tests/fixtures/domains/banking/b3_banking_liquidity.ttl",
+    "tests/fixtures/domains/banking/b3_unseen_liquidity.ttl"
+  ],
+  "new_vocabulary": {
+    "classes": ["PositionCompositionSpecification", "FundingLiquidityScenarioSpecification"],
+    "properties": [
+      "positionCompositionSubject",
+      "positionCompositionPosition",
+      "positionCompositionMeasurement",
+      "positionCompositionContext",
+      "positionCompositionSource",
+      "positionCompositionModel",
+      "liquidityScenarioSubject",
+      "liquidityScenarioComposition",
+      "liquidityScenarioCondition",
+      "liquidityScenarioFlow",
+      "liquidityScenarioAssessment",
+      "liquidityScenarioContext",
+      "liquidityScenarioSource",
+      "liquidityScenarioModel"
+    ]
+  },
+  "reused_concepts": [
+    "FinancialPosition", "FinancialAssetPosition", "FinancialLiabilityPosition",
+    "FinancialInstrument", "EconomicMeasurementRecord", "StockMeasurement",
+    "ContractualCashFlow", "PotentialLossEstimate", "Context", "Proposition",
+    "SourceVersion", "ModelSpecification", "EvidenceAssessment"
+  ],
+  "scope": "Small, additive OWL semantics with instance-level symbolic competencies and an opt-in SHACL documentary review. RDFS closure tests are not OWL 2 DL proof certificates.",
+  "not_established": [
+    "real_world_liquidity", "balance_sheet_completeness", "accounting_recognition",
+    "numerical_balance_sheet_identity", "regulatory_compliance", "risk_model_accuracy",
+    "financial_solvency", "causal_funding_mechanism", "bank_licensing",
+    "scientific_truth", "general_unseen_paper_performance"
+  ],
+  "reference_orientation": {
+    "banking": [
+      "Casu, Girardone and Molyneux, Introduction to Banking, third edition, chapters 9-12",
+      "Bessis, Risk Management in Banking, fourth edition, chapters 3-7",
+      "Mishkin and Eakins, Financial Markets and Institutions, tenth edition, banking management and risk chapters",
+      "Hubbard and O'Brien, Money, Banking, and the Financial System, third edition, banking and payments chapters",
+      "Mishkin, The Economics of Money, Banking, and Financial Markets, twelfth edition, banking and regulation chapters"
+    ],
+    "epistemological": [
+      "Nagel, Knowledge: A Very Short Introduction",
+      "Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science"
+    ],
+    "role": "Conceptual and epistemological motivation, not a claim that a textbook or source proves every represented assertion."
+  },
+  "competencies": [
+    {
+      "id": "B3-01",
+      "question": "Can separately identified financial positions be described together without declaring a complete or balanced financial statement?",
+      "boundary": "A position-composition specification is InformationContent and carries no accounting identity, exhaustive enumeration or compelled statement format."
+    },
+    {
+      "id": "B3-02",
+      "question": "Can an attributed balance-sheet-oriented view retain its subject, context, source and any measurement without equating positions to measured numbers?",
+      "boundary": "Financial positions, financial instruments, measurement records and source versions remain distinct."
+    },
+    {
+      "id": "B3-03",
+      "question": "Can a scenario associate positions, prospective contractual flows, assumptions and estimates without classifying it as an actual event?",
+      "boundary": "Neither a hypothetical scenario nor a contingent cash-flow description entails payment, settlement, default or a realised loss."
+    },
+    {
+      "id": "B3-04",
+      "question": "Do subclass and property range/domain semantics infer only the advertised classifications?",
+      "boundary": "Bounded RDFS entails InformationContent, EconomicMeasurementRecord or FinancialPosition where licensed, without inferring bank status or empirical truth."
+    },
+    {
+      "id": "B3-05",
+      "question": "Can B1, B2 and B3 structures compose using shared positions, sources and contexts rather than compulsory module imports?",
+      "boundary": "Cross-domain joins only find linked instances and do not prove causal deposit-loan funding or solvency."
+    },
+    {
+      "id": "B3-06",
+      "question": "Does a changed context or source block an inappropriate join while preserving the original source claim?",
+      "boundary": "A failed application does not remove the source claim or make it false."
+    },
+    {
+      "id": "B3-07",
+      "question": "Can unfamiliar non-bank and interdisciplinary arrangements reuse the exact same classes and relationships?",
+      "boundary": "No commercial-bank, deposit, marketability, accounting framework or familiar scenario taxonomy is required."
+    },
+    {
+      "id": "B3-08",
+      "question": "Can incomplete or contradictory descriptions coexist under open-world semantics?",
+      "boundary": "Optional SHACL only checks explicitly declared inspection records and does not globally reject incomplete ontology instances."
+    },
+    {
+      "id": "B3-09",
+      "question": "Does voluntary documentary review detect mismatched context, sources, position, measurements and flows?",
+      "boundary": "A ready-for-review label checks graph linkage only; it never asserts liquidity, truth, solvency, accounting or legal compliance."
+    },
+    {
+      "id": "B3-10",
+      "question": "Do epistemic assessments and competing hypotheses remain distinct from observed banking outcomes?",
+      "boundary": "Assessment provenance, applicability and uncertainty survive changes in the downstream scenario."
+    }
+  ]
+}

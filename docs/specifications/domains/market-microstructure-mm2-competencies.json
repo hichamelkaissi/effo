@@ -1,0 +1,396 @@
+{
+  "phase": "MM2",
+  "title": "Market microstructure — trading interests, quotes and partial market views",
+  "version": "0.1.0-alpha.1",
+  "status": "local-validation-pending-full-ci",
+  "design_principles": [
+    "Canonical ontology is TBox only, not a market-data KG.",
+    "Neither a quote, an order candidate, a revised interest nor an order-book-like view entails an actual transaction or settlement.",
+    "Absence of RDF triples is not OWL negation; test non-entailments are bounded positive RDFS-only checks.",
+    "Explicit source, model and market scope distinguish competing or incomplete reports.",
+    "MarketInterestView is broad enough for order books, dealer quotations, partial discovery and unfamiliar allocation contexts.",
+    "Price-time priority, continuous trading, firm availability, central venue, participant intent, legal duty and causation are not universal assumptions.",
+    "SHACL warning queries are optional documentary inspections; no minimum cardinalities or closed-world mandates.",
+    "True model-scoped deductions, if performed, require explicit adopted premises and must not be promoted to world facts."
+  ],
+  "sources": {
+    "HARRIS2003": {
+      "work": "Larry Harris, Trading and Exchanges: Market Microstructure for Practitioners (2003)",
+      "location": "Part II on trading instruments, order types and trading mechanics; opening market narratives",
+      "supports": "Trading intentions differ from execution; quotes, orders, revisions and market protocols need not imply a realised transaction."
+    },
+    "OHARA1995": {
+      "work": "Maureen O'Hara, Market Microstructure Theory (1995)",
+      "location": "Chapter 1 Markets and Market Making; chapters 2-3 inventory and information-based models",
+      "supports": "Trades, quote decisions and market rules belong to theoretical frameworks; a model is not an empirically certified fact."
+    },
+    "HASBROUCK2007": {
+      "work": "Joel Hasbrouck, Empirical Market Microstructure (2007)",
+      "location": "Chapter 2 Trading Mechanisms, including limit-order markets and the dynamic book; chapter 12 Limit Order Markets",
+      "supports": "A limit-order book is the evolving collection of unexecuted limit orders; trading mechanisms include alternatives and hybrids."
+    },
+    "FOUCAULT2013": {
+      "work": "Thierry Foucault, Marco Pagano and Ailsa Roell, Market Liquidity: Theory, Evidence, and Policy (2013)",
+      "location": "Chapter 1 Trading Mechanics and Market Structure, particularly dealer and limit-order market comparisons",
+      "supports": "Quotes can be undisplayed or costly to obtain; venue and mechanism context matter for comparisons."
+    },
+    "LYONS2001": {
+      "work": "Richard K. Lyons, The Microstructure Approach to Exchange Rates (2001)",
+      "location": "Chapter 3 Institutional Setting, discussion of auction and dealer quotes (PDF page 53)",
+      "supports": "Foreign exchange provides auction/dealer counterexamples to mandatory equity-style order books."
+    },
+    "CARTEA2015": {
+      "work": "Alvaro Cartea, Sebastian Jaimungal and Jose Penalva, Algorithmic and High-Frequency Trading (2015)",
+      "location": "Chapter 1 Electronic Markets and the Limit Order Book, §§1.3-1.4",
+      "supports": "Electronic order types, exchange structures and order books are market-specific mechanisms; implementation details are not universal."
+    },
+    "LEHALLE2013": {
+      "work": "Charles-Albert Lehalle and Sophie Laruelle (eds.), Market Microstructure in Practice (2013)",
+      "location": "Chapter 1 on fragmentation and smart order routing; introduction",
+      "supports": "Displayed market information and routes may be fragmented and time-sensitive; not every view is complete."
+    },
+    "DACOROGNA2001": {
+      "work": "Michel Dacorogna et al., An Introduction to High-Frequency Finance (2001)",
+      "location": "Scanned table of contents pp. 6-8 (PDF), Chapters 2 Markets and Data, 4 Adaptive Data Cleaning",
+      "supports": "Data views reflect instruments, source, sampling and cleaning; PDF is scanned so grounding limited to inspected contents."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "location": "Chapter 4 The Analysis of Knowledge; Chapter 6 Testimony; Chapter 7 Shifting Standards?",
+      "supports": "Attributed market observations and quoted terms need justification; source assertion is not automatically knowledge."
+    },
+    "GODFREY": {
+      "work": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science (2nd ed.)",
+      "location": "Chapter 3 Evidence and Induction; Chapter 12 Bayesianism and New Views of Evidence",
+      "supports": "Inference needs explicit assumptions and evidence; model claims cannot silently become observed facts."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "MM2-01",
+      "question": "Can MM2 one ontology iri without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_one_ontology_iri",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-02",
+      "question": "Can MM2 imports mm1 only without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_imports_mm1_only",
+      "source_ids": [
+        "HARRIS2003",
+        "LEHALLE2013"
+      ]
+    },
+    {
+      "id": "MM2-03",
+      "question": "Can MM2 two reusable information classes without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_two_reusable_information_classes",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-04",
+      "question": "Can MM2 fourteen optional object properties without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_fourteen_optional_object_properties",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-05",
+      "question": "Can MM2 no datatypes or ontology individuals without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_no_datatypes_or_ontology_individuals",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-06",
+      "question": "Can MM2 no rigid or unsafe axioms without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_no_rigid_or_unsafe_axioms",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-07",
+      "question": "Can MM2 properties labelled and documented without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_properties_labelled_and_documented",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-08",
+      "question": "Can MM2 relationships use existing descriptions without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_relationships_use_existing_descriptions",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-09",
+      "question": "Can MM2 views are partial information not events without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_views_are_partial_information_not_events",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-10",
+      "question": "Can MM2 revisions do not use owl identity without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_revisions_do_not_use_owl_identity",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-11",
+      "question": "Can MM2 positive interest classification without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_positive_interest_classification",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-12",
+      "question": "Can MM2 positive view classification without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_positive_view_classification",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-13",
+      "question": "Can MM2 range inferences are description qualified without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_range_inferences_are_description_qualified",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-14",
+      "question": "Can MM2 financial same market joins without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_financial_same_market_joins",
+      "source_ids": [
+        "FOUCAULT2013",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM2-15",
+      "question": "Can MM2 book membership not automatically all available without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_book_membership_not_automatically_all_available",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-16",
+      "question": "Can MM2 revised view explicit membership without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_revised_view_explicit_membership",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-17",
+      "question": "Can MM2 revisions do not erase original descriptions without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_revisions_do_not_erase_original_descriptions",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-18",
+      "question": "Can MM2 mutated market prevents false mechanism join without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_mutated_market_prevents_false_mechanism_join",
+      "source_ids": [
+        "FOUCAULT2013",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM2-19",
+      "question": "Can MM2 dealer quotation not promoted to book execution without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_dealer_quotation_not_promoted_to_book_execution",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-20",
+      "question": "Can MM2 quote and instruction are not transaction without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_quote_and_instruction_are_not_transaction",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-21",
+      "question": "Can MM2 no automated quote firmness or execution without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_no_automated_quote_firmness_or_execution",
+      "source_ids": [
+        "HARRIS2003",
+        "HASBROUCK2007"
+      ]
+    },
+    {
+      "id": "MM2-22",
+      "question": "Can MM2 competing model sources retained without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_competing_model_sources_retained",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-23",
+      "question": "Can MM2 positive subclass inference unseen without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_positive_subclass_inference_unseen",
+      "source_ids": [
+        "LYONS2001",
+        "GODFREY",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM2-24",
+      "question": "Can MM2 nonfinancial subject is not forced into finance without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_nonfinancial_subject_is_not_forced_into_finance",
+      "source_ids": [
+        "FOUCAULT2013",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM2-25",
+      "question": "Can MM2 mm1 cross module reuse without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_mm1_cross_module_reuse",
+      "source_ids": [
+        "HARRIS2003",
+        "LEHALLE2013"
+      ]
+    },
+    {
+      "id": "MM2-26",
+      "question": "Can MM2 unseen revisions are source distinct without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_unseen_revisions_are_source_distinct",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-27",
+      "question": "Can MM2 unknown model stays separate without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_unknown_model_stays_separate",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-28",
+      "question": "Can MM2 unseen kg serialisation without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_unseen_kg_serialisation",
+      "source_ids": [
+        "DACOROGNA2001",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM2-29",
+      "question": "Can MM2 shacl warnings are non normative without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_shacl_warnings_are_non_normative",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-30",
+      "question": "Can MM2 review source warnings detect missing only without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_review_source_warnings_detect_missing_only",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-31",
+      "question": "Can MM2 optional pyshacl review of synthetic incomplete without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_optional_pyshacl_review_of_synthetic_incomplete",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-32",
+      "question": "Can MM2 competency sources cover all eight books without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_competency_sources_cover_all_eight_books",
+      "source_ids": [
+        "NAGEL",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-33",
+      "question": "Can MM2 register references real tests without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_register_references_real_tests",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM2-34",
+      "question": "Can MM2 import closure full repo optional without asserting undocumented events or universal market rules?",
+      "test": "test_mm2_import_closure_full_repo_optional",
+      "source_ids": [
+        "HARRIS2003",
+        "LEHALLE2013"
+      ]
+    }
+  ],
+  "implementation": {
+    "module": "ontology/domains/market-microstructure/trading-interests.ttl",
+    "optional_review": "constraints/domains/market-microstructure/trading-interests-review.ttl",
+    "test": "tests/domains/market_microstructure/test_market_microstructure_mm2.py",
+    "fixtures": [
+      "tests/fixtures/domains/market-microstructure/mm2_financial.ttl",
+      "tests/fixtures/domains/market-microstructure/mm2_unseen.ttl"
+    ],
+    "new_classes": 2,
+    "new_object_properties": 14,
+    "new_datatype_properties": 0,
+    "canonical_named_individuals": 0
+  },
+  "limitations": [
+    "Local bounded RDFS and SPARQL do not establish OWL DL entailment, mechanism correctness or market observability.",
+    "pySHACL and full import planning require full environment and remain separate gates.",
+    "Sources underpin semantic design; no textbook-specific market taxonomy has been canonised.",
+    "Scanned Dacorogna source inspected only at contents level."
+  ]
+}

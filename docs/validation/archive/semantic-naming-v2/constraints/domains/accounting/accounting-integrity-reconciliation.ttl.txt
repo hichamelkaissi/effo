@@ -1,0 +1,19 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:AccountingReconciliationAssessmentShape a sh:NodeShape ;
+ sh:targetClass e:AccountingReconciliationAssessment ;
+ sh:property [ sh:path e:accReconciliationStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accReconciliationFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accReconciliationPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accReconciliationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accReconciliationReported ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accReconciliationCalculated ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accReconciliationAccount ; sh:class e:AccountingLedgerAccount ] ;
+ sh:sparql [ sh:message "Reconciliation framework and period must match the referenced statement." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accReconciliationStatement ?statement ; e:accReconciliationFramework ?framework ; e:accReconciliationPeriod ?period .
+  FILTER NOT EXISTS { ?statement e:accStatementFramework ?framework ; e:accStatementPeriod ?period . }
+ }""" ] .

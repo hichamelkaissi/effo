@@ -1,0 +1,70 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/activities> ;
+    rdfs:label "EFFO contextual market trading"@en ;
+    rdfs:comment "Optional, reusable market-trading descriptions. Complements the core Market, ActivityPlan, MarketTransaction, SettlementActivity, and FinancialInstrument concepts without a mandatory exchange, order book, bilateral dealer, asset taxonomy, market efficiency assumption, or restriction on unfamiliar markets. Importing this module does not import populated market data."@en .
+
+e:MarketTradingSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Market trading specification"@en ;
+    rdfs:comment "Information about a reported, intended, hypothetical, disputed or executed market interaction. A trading specification is not itself an offer, match, execution, transfer, payment or settlement event. The same generic structure accommodates financial and non-financial subjects, and novel trading arrangements."@en .
+
+e:tradingSubject a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described trading subject"@en ;
+    rdfs:comment "The instrument, commodity, entitlement, service, model entity or other subject described. This does not classify the subject as a financial instrument, tradable property, or legally transferable asset."@en .
+
+e:tradingMarket a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:Market ;
+    rdfs:label "Described trading market"@en ;
+    rdfs:comment "An identified market setting. No requirement for a centralised exchange, auction, dealer, order book, market-clearing equilibrium or even a completed trade."@en .
+
+e:tradingParticipant a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described participant"@en ;
+    rdfs:comment "An attributed actual or represented participant; identity, capacity, role, consent and participation in any executed trade require independent support."@en .
+
+e:tradingPlan a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:ActivityPlan ;
+    rdfs:label "Associated trading plan"@en ;
+    rdfs:comment "An independently identified intended instruction, order or proposed trading activity. A plan is not a match, completed transaction or settlement."@en .
+
+e:tradingQuotation a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Associated quotation content"@en ;
+    rdfs:comment "A reported, proposed or modelled quote or trading terms; not necessarily firm, executable, accepted, observed or a realised transaction price."@en .
+
+e:tradingAgreement a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:EconomicAgreement ;
+    rdfs:label "Associated economic agreement"@en ;
+    rdfs:comment "Optional separately identified agreement; no legal enforceability, completed trade or payment follows automatically."@en .
+
+e:tradingTransaction a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:MarketTransaction ;
+    rdfs:label "Independently identified market transaction"@en ;
+    rdfs:comment "Explicitly associates a separately identified actual transaction when evidence supports that classification. Its range implies MarketTransaction for the named object; do not assert this property for unexecuted instructions or uncertain reports. No settlement or title transfer follows."@en .
+
+e:tradingContext a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:Context ;
+    rdfs:label "Trading description context"@en ;
+    rdfs:comment "Market, period, legal, model, reporting or inquiry qualification. No globally unique context is presumed."@en .
+
+e:tradingSource a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Trading description source"@en ;
+    rdfs:comment "Versioned attribution of the trading account; provenance and documentary credibility are not empirical or legal truth."@en .
+
+e:tradingProposition a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Associated trading proposition"@en ;
+    rdfs:comment "May describe a claim, disputed interpretation, hypothetical mechanism or expectation. No automatic truth, efficiency, best-execution or no-arbitrage conclusion."@en .
+
+e:tradingModel a owl:ObjectProperty ;
+    rdfs:domain e:MarketTradingSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Associated market model"@en ;
+    rdfs:comment "Optional theory or model representation; results need explicit assumptions, applicability and empirical assessment."@en .

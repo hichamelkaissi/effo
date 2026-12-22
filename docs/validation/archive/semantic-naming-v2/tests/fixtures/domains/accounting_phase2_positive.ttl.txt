@@ -1,0 +1,28 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:accounting-phase2-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Illustrative allocations are NOT claims about a particular real firm's accounts.
+a:framework a e:AccountingFramework .
+a:secondFramework a e:AccountingFramework .
+a:period a e:TemporalContext ; e:qualificationState e:Unknown .
+a:cashPeriod a e:TemporalContext ; e:qualificationState e:Unknown .
+a:source a e:SourceVersion ; e:sourceIdentifier "synthetic-accounting-phase2-v1"^^xsd:string .
+a:subject a e:Entity .
+a:context a e:Context .
+a:basis a e:MeasurementBasis .
+a:conclusion a e:InformationContent .
+a:recognition a e:AccountingRecognitionRecord ; e:recognitionSubject a:subject ;
+ e:recognitionFramework a:framework ; e:recognitionContext a:context ; e:recognitionTime a:period ; e:recognitionConclusion a:conclusion .
+a:allocation a e:AccountingPeriodAllocation ;
+ e:accAllocationFramework a:framework ; e:accAllocationSource a:source ;
+ e:accAllocationRecognisedPeriod a:period ; e:accAllocationCashPeriod a:cashPeriod ;
+ e:accAllocationRecognition a:recognition ;
+ e:accAllocationRationale "Accrual timing is not necessarily the receipt-of-cash timing."^^xsd:string .
+a:amount a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "500.00"^^xsd:decimal .
+a:measurement a e:MonetaryMeasurement ; e:measurementSubject a:subject ; e:measurementContext a:context ;
+ e:measurementBasis a:basis ; e:measurementTime a:period ; e:measurementAmount a:amount .
+a:assessment a e:AccountingMeasurementAssessment ;
+ e:accAssessmentFramework a:framework ; e:accAssessmentSource a:source ;
+ e:accAssessmentPeriod a:period ; e:accAssessmentMeasurement a:measurement ;
+ e:accAssessmentRecognition a:recognition ; e:accAssessmentUncertainty "Measurement uncertainty remains unresolved."^^xsd:string .

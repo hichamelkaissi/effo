@@ -1,0 +1,205 @@
+{
+  "phase": "R4",
+  "title": "Stress testing, scenario analysis and model risk",
+  "baseline": "R3 risk-aggregation.ttl on main commit a53125aec214",
+  "design": "One optional information-level stress-analysis specification, no mandatory stress test architecture, model, probability distribution, risk category, causal assumption, realised loss or regulatory rule.",
+  "added_vocabulary": {
+    "classes": [
+      "StressAnalysisSpecification"
+    ],
+    "object_properties": [
+      "stressAnalysisSubject",
+      "stressAnalysisRisk",
+      "stressAnalysisScenario",
+      "stressAnalysisShock",
+      "stressAnalysisModel",
+      "stressAnalysisCondition",
+      "stressAnalysisHorizon",
+      "stressAnalysisMethod",
+      "stressAnalysisResult",
+      "stressAnalysisEvaluation",
+      "stressAnalysisUncertainty",
+      "stressAnalysisSource"
+    ],
+    "datatype_properties": [],
+    "named_individuals": []
+  },
+  "source_map": [
+    {
+      "authors": "Alexander J. McNeil, Ruediger Frey and Paul Embrechts",
+      "work": "Quantitative Risk Management: Concepts, Techniques and Tools (revised edition)",
+      "sections_examined": "Chapters 2 (risk measurement), 8 (aggregate risk) and 9 (market risk, especially Section 9.3 backtesting); Section 11.1.5 model risk issues",
+      "relevance": "Stress estimates are model- and distribution-dependent; aggregation, validation, risk-factor mappings and dependence assumptions matter.",
+      "does_not_justify": "A stress projection is not a realised loss; a VaR backtest is not universal validation of every scenario."
+    },
+    {
+      "authors": "Hans Foellmer and Alexander Schied",
+      "work": "Stochastic Finance: An Introduction in Discrete Time, fourth edition",
+      "sections_examined": "Chapter 4 Sections 4.1-4.3 and Chapter 11 Sections 11.1-11.2",
+      "relevance": "Acceptance sets, alternative risk functionals, conditional risk evaluations and time-consistency distinctions.",
+      "does_not_justify": "Every risk situation need not admit one fixed probability measure, monetary metric or time-consistent dynamic model."
+    },
+    {
+      "authors": "Philippe Jorion",
+      "work": "Value at Risk: The New Benchmark for Managing Financial Risk, third edition",
+      "sections_examined": "Chapter 14: Stress Testing (including distinction between normal-condition VaR and scenario stress tests)",
+      "relevance": "VaR and scenario-based stress analysis are complementary perspectives on possible adverse outcomes.",
+      "does_not_justify": "A single scenario, historical worst case or VaR summary establishes the future loss distribution."
+    },
+    {
+      "authors": "John C. Hull",
+      "work": "Risk Management and Financial Institutions (2023)",
+      "sections_examined": "Chapter 22: Model Risk Management, Sections 22.1-22.3; related risk management chapters",
+      "relevance": "Risks of model use, inputs, assumptions, governance and incorrect interpretation.",
+      "does_not_justify": "Recording a limitation is proof of failure, or implementation of an identified mitigation."
+    },
+    {
+      "authors": "Michel Crouhy, Dan Galai and Robert Mark",
+      "work": "The Essentials of Risk Management, third edition",
+      "sections_examined": "Chapter 15 Model Risk and Chapter 16 Stress Testing and Scenario Analysis",
+      "relevance": "Counterfactual stress exercises, modelling choices, scenarios and risk-management review.",
+      "does_not_justify": "A historical reconstruction and a hypothetical forecast are the same sort of observed event."
+    },
+    {
+      "authors": "Jennifer Nagel",
+      "work": "Knowledge: A Very Short Introduction",
+      "sections_examined": "Chapters 4-7: analysis of knowledge, internalism/externalism, testimony and shifting standards",
+      "relevance": "Source attribution, methodological justification and epistemic context do not automatically establish knowledge.",
+      "does_not_justify": "Model output, testimony or documented assertion is automatically true."
+    },
+    {
+      "authors": "Peter Godfrey-Smith",
+      "work": "Theory and Reality: An Introduction to the Philosophy of Science, second edition",
+      "sections_examined": "Chapters 3, 5 and 6: evidence and induction, anomalies and theory change, theories and frameworks",
+      "relevance": "Separate model-world correspondence, hypothesis, evidence and competing models; evaluate assumptions and revision.",
+      "does_not_justify": "Conditional model deduction validates its premises or identifies a real-world causal mechanism."
+    }
+  ],
+  "competency_questions": [
+    {
+      "id": "R4-CQ01",
+      "question": "Can an attributed stress specification be used without asserting a realised shock?"
+    },
+    {
+      "id": "R4-CQ02",
+      "question": "Can the stress subject be a bank, portfolio, system or unfamiliar ecological entity?"
+    },
+    {
+      "id": "R4-CQ03",
+      "question": "Can historical reconstruction and hypothetical scenario descriptions remain different nodes?"
+    },
+    {
+      "id": "R4-CQ04",
+      "question": "Can multiple scenario shocks be associated without assuming independence or joint occurrence?"
+    },
+    {
+      "id": "R4-CQ05",
+      "question": "Can the same risk situation be tested under competing model specifications?"
+    },
+    {
+      "id": "R4-CQ06",
+      "question": "Can different source versions be attached to competing stress analyses?"
+    },
+    {
+      "id": "R4-CQ07",
+      "question": "Can the risk model and temporal horizon be queried without imposing a time unit?"
+    },
+    {
+      "id": "R4-CQ08",
+      "question": "Can a stress method be entirely novel and still represented?"
+    },
+    {
+      "id": "R4-CQ09",
+      "question": "Can results be linked without inferring actual losses?"
+    },
+    {
+      "id": "R4-CQ10",
+      "question": "Can an evaluation disagree with another evaluation without OWL inconsistency?"
+    },
+    {
+      "id": "R4-CQ11",
+      "question": "Can model uncertainty be represented without proving the model false?"
+    },
+    {
+      "id": "R4-CQ12",
+      "question": "Can a partial stress report remain representable under open-world semantics?"
+    },
+    {
+      "id": "R4-CQ13",
+      "question": "Can a scenario without model/method generate an optional documentary warning?"
+    },
+    {
+      "id": "R4-CQ14",
+      "question": "Can a result without source/review generate an optional documentary warning?"
+    },
+    {
+      "id": "R4-CQ15",
+      "question": "Can two models on one specification trigger a warning for scope review?"
+    },
+    {
+      "id": "R4-CQ16",
+      "question": "Can a bank stress analysis join existing risk situations and liquidity scenarios?"
+    },
+    {
+      "id": "R4-CQ17",
+      "question": "Can the same bank stress analysis join network liability entries by bank subject?"
+    },
+    {
+      "id": "R4-CQ18",
+      "question": "Can model-scoped reasoning yield a conditional liquidity proposition only from adopted premises?"
+    },
+    {
+      "id": "R4-CQ19",
+      "question": "Does removing a necessary premise prevent the model-local inference?"
+    },
+    {
+      "id": "R4-CQ20",
+      "question": "Does a mismatched model prevent the model-local inference?"
+    },
+    {
+      "id": "R4-CQ21",
+      "question": "Can result provenance be retained after graph serialisation?"
+    },
+    {
+      "id": "R4-CQ22",
+      "question": "Can RDF domain/range inference type an otherwise untyped stress-analysis node?"
+    },
+    {
+      "id": "R4-CQ23",
+      "question": "Can a marine/ecological stress study use the same canonical vocabulary?"
+    },
+    {
+      "id": "R4-CQ24",
+      "question": "Does an ecological stress analysis avoid financial-agent classification?"
+    },
+    {
+      "id": "R4-CQ25",
+      "question": "Do hypothetical stress and model evaluation remain distinct from actual observations?"
+    },
+    {
+      "id": "R4-CQ26",
+      "question": "Can distinct risk methods coexist without equating their statistical properties?"
+    },
+    {
+      "id": "R4-CQ27",
+      "question": "Do all R4 properties carry explicit OWL domain and range?"
+    },
+    {
+      "id": "R4-CQ28",
+      "question": "Does the R4 ontology import precisely R3 rather than an application fixture?"
+    },
+    {
+      "id": "R4-CQ29",
+      "question": "Are no R4 canonical individuals or fixed VaR/ES values inserted?"
+    },
+    {
+      "id": "R4-CQ30",
+      "question": "Are the source citations traceable to chapters actually consulted?"
+    }
+  ],
+  "acceptance_notes": [
+    "No claim of arbitrary paper extraction, scientific truth or universal computational completeness.",
+    "Positive RDFS closure is not HermiT OWL DL.",
+    "Full-repository pySHACL, imports and CI remain to be tested after upload."
+  ]
+}

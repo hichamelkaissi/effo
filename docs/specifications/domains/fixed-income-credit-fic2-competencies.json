@@ -1,0 +1,246 @@
+{
+  "stage": "FIC2",
+  "workstream": "fixed-income-credit",
+  "baseline_commit": "7a97d621fb36",
+  "title": "Debt instruments, contractual cash flows and identified obligations — minimal semantic bridge",
+  "policy": "reuse-before-minting; open-world; theory-neutral; source-qualified; cross-domain",
+  "phase_character": "one-gap-driven-reusable-property; no specialist product taxonomy",
+  "module": "ontology/domains/fixed-income-credit/debt-cash-flow-obligations.ttl",
+  "optional_review": "constraints/domains/fixed-income-credit/debt-cash-flow-obligations-review.ttl",
+  "fixtures": [
+    "tests/fixtures/domains/fixed-income-credit/fic2_debt_cash_flow_obligations.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic2_unseen_obligations.ttl"
+  ],
+  "reused_fixture": "tests/fixtures/domains/fixed-income-credit/fic1_bond_credit_research.ttl",
+  "reused_contract": "docs/specifications/domains/fixed-income-credit-fic1-competencies.json",
+  "reused_ontology": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/resources.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/value-money.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/measurement.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-payoffs.ttl",
+    "ontology/domains/financial-instruments-markets/instrument-issuance.ttl"
+  ],
+  "new_vocabulary": {
+    "classes": [],
+    "properties": [
+      "cashFlowObligation"
+    ]
+  },
+  "why_gap_exists": "An agreement may contain distinct coupon, principal, contingent, recovery or other obligations. Existing cashFlowInstrument/cashFlowTerms and agreementObligation cannot select which obligation a specific cash flow addresses; simple shared-agreement SPARQL produces false cross-products. One optional direct relation permits an explicit disambiguating association without importing a credit-product taxonomy.",
+  "semantics": {
+    "domain": "ContractualCashFlow",
+    "range": "EconomicObligation",
+    "optional": true,
+    "functional": false,
+    "inverse_functional": false,
+    "creates_payments": false,
+    "creates_defaults": false,
+    "creates_legal_effect": false
+  },
+  "reference_basis": [
+    {
+      "work": "Bruce Tuckman and Angel Serrat, Fixed Income Securities: Tools for Today’s Markets, 4th ed. (2022)",
+      "sections": "Ch 0–3 and 14: instrument, pricing, contractual rates, credit exposures",
+      "status": "finance reference, not legal/evidentiary authority"
+    },
+    {
+      "work": "Frank J. Fabozzi (ed.), Handbook of Fixed Income Securities, 9th ed. (2021)",
+      "sections": "Ch 1 and 4: fixed-income features and payment descriptions; Ch 10–14: bonds, loans, notes and floating rates",
+      "status": "source of heterogeneous instrument examples, not a required exhaustive taxonomy"
+    },
+    {
+      "work": "Damiano Brigo and Fabio Mercurio, Interest Rate Models: Theory and Practice, 2nd ed. (2006)",
+      "sections": "Preface and Parts I, III and VII: model assumptions, interest-rate and credit-risk applications",
+      "status": "model-specific conclusions are not reality"
+    },
+    {
+      "work": "Sidney Homer and Martin L. Leibowitz, Inside the Yield Book, 3rd ed. (2013)",
+      "sections": "Preface and Part I: bond versus portfolio/horizon descriptions",
+      "status": "portfolio models do not imply payment performance"
+    },
+    {
+      "work": "Doug Huggins and Christian Schaller, Fixed Income Relative Value Analysis (supplied EPUB)",
+      "sections": "Foundational fixed-income yield/relative-value discussion",
+      "status": "relative value is model-qualified, not empirical confirmation"
+    },
+    {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "sections": "cross-cutting epistemological guiding reference",
+      "status": "source reports/evidence are not automatically knowledge"
+    },
+    {
+      "work": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science",
+      "sections": "cross-cutting philosophy-of-science guiding reference",
+      "status": "theoretical representation differs from observations and reality"
+    }
+  ],
+  "not_established": [
+    "payment_from_contractual_flow",
+    "default_from_due_date",
+    "full_discharge_from_partial_payment",
+    "legal_enforceability",
+    "realised_recovery",
+    "automatic_cashflow_from_obligation",
+    "automatic_cashflow_from_nonmonetary_duty",
+    "current_terms_from_proposed_terms",
+    "model_truth",
+    "empirical_truth_from_source",
+    "all_products_are_bonds",
+    "unique_instrument_obligation_mapping",
+    "new_class_taxonomy",
+    "complete_OWL_DL_proof_from_RDFS",
+    "complete_open_world_inference_from_finite_SPARQL_tests"
+  ],
+  "replaces_existing_files": false,
+  "competencies": [
+    {
+      "id": "FIC2-01",
+      "question": "Join an instrument to its identified agreement and debt obligations without assuming performance.",
+      "boundary": "A documented agreement is not itself a payment or court finding."
+    },
+    {
+      "id": "FIC2-02",
+      "question": "Identify which obligation within one agreement a particular contractual cash flow concerns.",
+      "boundary": "A shared instrument and terms are insufficient to identify a distinct obligation."
+    },
+    {
+      "id": "FIC2-03",
+      "question": "Join a flow to the matching counterparty-directed claim without matching an unrelated claim.",
+      "boundary": "No universal equivalence between obligation and holder entitlement is inferred."
+    },
+    {
+      "id": "FIC2-04",
+      "question": "Preserve multiple independently identified obligations under one bond agreement.",
+      "boundary": "No mandatory one-to-one link or functional property."
+    },
+    {
+      "id": "FIC2-05",
+      "question": "Represent multiple coupon flows servicing the same duty.",
+      "boundary": "No implicit uniqueness or aggregation of payments."
+    },
+    {
+      "id": "FIC2-06",
+      "question": "Represent a principal flow servicing a different duty under the same indenture.",
+      "boundary": "A principal amount is a described future flow, not principal repaid."
+    },
+    {
+      "id": "FIC2-07",
+      "question": "Identify a separately recorded partial payment related to one described flow.",
+      "boundary": "The payment record alone does not certify full discharge."
+    },
+    {
+      "id": "FIC2-08",
+      "question": "Keep an unpaid future coupon distinct from a past coupon with an associated payment.",
+      "boundary": "No automatic payment from due dates or terms."
+    },
+    {
+      "id": "FIC2-09",
+      "question": "Represent a loan using the same flow-obligation relation without a bond-only class.",
+      "boundary": "Do not make every debt arrangement a security or bond."
+    },
+    {
+      "id": "FIC2-10",
+      "question": "Distinguish stated original terms and a proposed amendment using separate versions.",
+      "boundary": "A source-attributed proposal is not automatically an effective change of contract."
+    },
+    {
+      "id": "FIC2-11",
+      "question": "Exclude proposed revised flows from a join constrained to currently asserted instrument terms.",
+      "boundary": "No assumption that a superseded or alternative version is in force."
+    },
+    {
+      "id": "FIC2-12",
+      "question": "Represent competing accounts of a proposed amendment with separate provenance.",
+      "boundary": "Opposed reports do not establish which account is true."
+    },
+    {
+      "id": "FIC2-13",
+      "question": "Attach a conditional flow to a duty while keeping the condition as a proposition.",
+      "boundary": "An event does not occur because its conditional payoff is described."
+    },
+    {
+      "id": "FIC2-14",
+      "question": "Permit a flow with incomplete obligation details.",
+      "boundary": "Open-world incompleteness is not a violation by default."
+    },
+    {
+      "id": "FIC2-15",
+      "question": "Infer RDFS types from the new property domain and range in a bounded closure.",
+      "boundary": "RDFS type consequence is not empirical truth or complete OWL 2 DL proof."
+    },
+    {
+      "id": "FIC2-16",
+      "question": "Preserve source/context distinction between documentary flow descriptions and actual occurrences.",
+      "boundary": "No execution, settlement, default, recovery or enforceability follows from a link."
+    },
+    {
+      "id": "FIC2-17",
+      "question": "Reject accidental cross-joins when a shared instrument carries multiple debt duties.",
+      "boundary": "Tests cannot prove a unique legal interpretation of the agreement."
+    },
+    {
+      "id": "FIC2-18",
+      "question": "Show that removing the link to a selected duty breaks that duty-specific query.",
+      "boundary": "A missing join does not prove no obligation exists."
+    },
+    {
+      "id": "FIC2-19",
+      "question": "Show that changing instrument/terms identity breaks a specific contractual join.",
+      "boundary": "Same labels or amounts are not identity or equivalence."
+    },
+    {
+      "id": "FIC2-20",
+      "question": "Represent a novel cooperative financing instrument without classifying it as a bond.",
+      "boundary": "Unseen arrangements are not forced into closed product categories."
+    },
+    {
+      "id": "FIC2-21",
+      "question": "Represent a nonmonetary ecological delivery duty without a monetary cash-flow description.",
+      "boundary": "Do not equate all obligations with finance, money or legal debt."
+    },
+    {
+      "id": "FIC2-22",
+      "question": "Represent cooperative financial and ecological obligations in one agreement while matching only a specific monetary flow.",
+      "boundary": "No inference of cash-flow servicing an unrelated environmental duty."
+    },
+    {
+      "id": "FIC2-23",
+      "question": "Represent a scientific proposition associated with an ecological project with documentary provenance.",
+      "boundary": "A scientific report does not establish physical delivery or finance performance."
+    },
+    {
+      "id": "FIC2-24",
+      "question": "Test that stable joins remain under renaming an unfamiliar instrument.",
+      "boundary": "A finite identity mutation does not guarantee universal transfer."
+    },
+    {
+      "id": "FIC2-25",
+      "question": "Provide an optional SHACL review of user-selected flow-obligation-agreement-instrument joins.",
+      "boundary": "SHACL review is opt-in, not a universal open-world condition."
+    },
+    {
+      "id": "FIC2-26",
+      "question": "Detect a mismatch in a voluntarily reviewed obligation or terms record.",
+      "boundary": "Review inconsistency is not falsity, legal invalidity or a payment failure."
+    },
+    {
+      "id": "FIC2-27",
+      "question": "Allow unreviewed incomplete data without applying the review to all records.",
+      "boundary": "Neither missing values nor unmatched content are closed-world errors unless selected."
+    },
+    {
+      "id": "FIC2-28",
+      "question": "Preserve inherited FIC1 semantics and unchanged earlier ontology vocabularies.",
+      "boundary": "No changes to historical locks or claims of compatibility with outside ontologies."
+    }
+  ]
+}

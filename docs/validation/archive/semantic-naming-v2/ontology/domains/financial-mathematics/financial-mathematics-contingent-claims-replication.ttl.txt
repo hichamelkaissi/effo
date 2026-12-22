@@ -1,0 +1,514 @@
+# FM6 optional financial mathematics interface: contingent claims, optional exercise and replication.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing>,
+             <https://w3id.org/effo/ontology/domains/asset-pricing-payoffs>,
+             <https://w3id.org/effo/ontology/domains/derivatives/options-contingent-rights> ;
+ rdfs:label "EFFO FM6 contingent claims, derivatives and replication"@en ;
+ rdfs:comment "Optional model-neutral bridge linking mathematical claim models, existing payoff specifications and contractual rights, candidate exercise/hedging/replication policies, and qualified financial assessments. No claim, payoff or hedge entails exercised rights, executed trades, true market values, settled payments, complete markets or actual risk reduction."@en ;
+ rdfs:seeAlso <https://www.esma.europa.eu/data-reporting/emir-reporting>, <https://www.bis.org/publications/review-implementation-margin-requirements-non-centrally-cleared-derivatives> .
+
+e:FinancialContingentClaimModelAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalModelAccount ;
+ rdfs:label "FinancialContingentClaimModelAccount"@en ;
+ rdfs:comment "Model-local account of contingent financial outcomes, including contracts and hypothetical claims; not itself a legally enforceable claim or an observed payment."@en .
+
+e:FinancialPayoffMappingAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialPayoffMappingAccount"@en ;
+ rdfs:comment "Specified mapping from candidate states, paths, actions or information to outcomes; path dependence or nonlinearities are optional, not universal."@en .
+
+e:FinancialExercisePolicyAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialExercisePolicyAccount"@en ;
+ rdfs:comment "Proposed decision or exercise policy in a specified model, distinct from an exercisable legal right or an executed election."@en .
+
+e:FinancialPathContingencyAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialPathContingencyAccount"@en ;
+ rdfs:comment "Description of which aspects of a path matter to a candidate payoff or decision rule, including previously unseen features."@en .
+
+e:FinancialSettlementMechanismAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialSettlementMechanismAccount"@en ;
+ rdfs:comment "Model or contractual account of possible settlement terms, collateral, delivery or cash conversion; not proof of realised settlement."@en .
+
+e:FinancialClaimValuationAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalResultAccount ;
+ rdfs:label "FinancialClaimValuationAccount"@en ;
+ rdfs:comment "Conditional estimate, interval or set-valued valuation of a claim under selected methods and assumptions, not a quoted price."@en .
+
+e:FinancialHedgingPolicyAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialHedgingPolicyAccount"@en ;
+ rdfs:comment "Proposed hedging policy possibly dependent on state and information; no actual position, trade or reduction in risk is inferred."@en .
+
+e:FinancialHedgeRebalancingAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialHedgeRebalancingAccount"@en ;
+ rdfs:comment "Modelled schedule or rule for adjusting a hedge; execution, liquidity and self-financing must be assessed separately."@en .
+
+e:FinancialReplicationCriterionAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialModelAssumptionAccount ;
+ rdfs:label "FinancialReplicationCriterionAccount"@en ;
+ rdfs:comment "Explicit target relation between claimed and strategy payoffs, including exact, approximate, pathwise, stochastic or weaker criteria."@en .
+
+e:FinancialHedgeErrorAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialHedgeErrorAssessment"@en ;
+ rdfs:comment "Model-local evaluation of the difference or risk between target and hedge outcomes, without asserting realised loss."@en .
+
+e:FinancialReplicationFeasibilityAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialReplicationFeasibilityAssessment"@en ;
+ rdfs:comment "Conditional feasibility of a proposed hedge under trading restrictions, collateral, liquidity and admissibility assumptions."@en .
+
+e:FinancialOptionalityAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialOptionalityAssessment"@en ;
+ rdfs:comment "Evaluation of possible exercise, cancellation, extension or other discretionary features, not an assertion that a right exists or was exercised."@en .
+
+e:FinancialNonlinearPayoffAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
+ rdfs:label "FinancialNonlinearPayoffAssessment"@en ;
+ rdfs:comment "Evidence-qualified account of nonlinear, discontinuous, non-smooth or otherwise unfamiliar payoff behaviour."@en .
+
+e:FinancialClaimModelComparison a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
+ rdfs:label "FinancialClaimModelComparison"@en ;
+ rdfs:comment "Comparison of rival contingent-claim models, valuation rules or hedging policies with explicit evidence, challenges and context."@en .
+
+e:FinancialDerivativeRegulatoryReview a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalRegulatoryAssessment ;
+ rdfs:label "FinancialDerivativeRegulatoryReview"@en ;
+ rdfs:comment "Context- and date-qualified interpretation of derivatives reporting, margin or other standards; not a declaration of compliance or legal obligation."@en .
+
+e:FinancialClaimTransferAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalGeneralisationAssessment ;
+ rdfs:label "FinancialClaimTransferAssessment"@en ;
+ rdfs:comment "Review of whether a payoff or replication mechanism transfers to an unfamiliar financial or non-financial domain; analogies require explicit bridging assumptions."@en .
+
+e:fm6ClaimSubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:Entity ;
+ rdfs:label "fm6ClaimSubject"@en ;
+ rdfs:comment "Object under study; not necessarily an exchange-traded derivative."@en .
+
+e:fm6ClaimInstrument a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:FinancialInstrument ;
+ rdfs:label "fm6ClaimInstrument"@en ;
+ rdfs:comment "Optional related financial instrument; does not establish its issue or trade."@en .
+
+e:fm6ClaimPayoff a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:PayoffSpecification ;
+ rdfs:label "fm6ClaimPayoff"@en ;
+ rdfs:comment "Existing EFFO payoff specification, not a cash transfer."@en .
+
+e:fm6ClaimMapping a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:FinancialPayoffMappingAccount ;
+ rdfs:label "fm6ClaimMapping"@en ;
+ rdfs:comment "Mathematical candidate payoff mechanism."@en .
+
+e:fm6ClaimAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm6ClaimAssumption"@en ;
+ rdfs:comment "Model-local hypotheses, including exercise and market assumptions."@en .
+
+e:fm6ClaimSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm6ClaimSource"@en ;
+ rdfs:comment "Attribution to a particular versioned source."@en .
+
+e:fm6ClaimContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6ClaimContext"@en ;
+ rdfs:comment "Application domain and modelling context."@en .
+
+e:fm6ClaimValuation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialContingentClaimModelAccount ; rdfs:range e:FinancialClaimValuationAccount ;
+ rdfs:label "fm6ClaimValuation"@en ;
+ rdfs:comment "Conditional valuation claim; not market price."@en .
+
+e:fm6MappingInput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6MappingInput"@en ;
+ rdfs:comment "Candidate input variable, path, state or event description."@en .
+
+e:fm6MappingOutput a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6MappingOutput"@en ;
+ rdfs:comment "Mathematical payoff outcome, including symbolic or set-valued representation."@en .
+
+e:fm6MappingCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6MappingCondition"@en ;
+ rdfs:comment "Hypothesised trigger or eligibility condition; not asserted true."@en .
+
+e:fm6MappingPath a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:FinancialPathContingencyAccount ;
+ rdfs:label "fm6MappingPath"@en ;
+ rdfs:comment "Optional dependence on path or history."@en .
+
+e:fm6MappingSettlement a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:FinancialSettlementMechanismAccount ;
+ rdfs:label "fm6MappingSettlement"@en ;
+ rdfs:comment "Possible settlement mechanism, not execution."@en .
+
+e:fm6MappingSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPayoffMappingAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm6MappingSource"@en ;
+ rdfs:comment "Source of the specified mapping."@en .
+
+e:fm6ExerciseRule a owl:ObjectProperty ;
+ rdfs:domain e:FinancialExercisePolicyAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ExerciseRule"@en ;
+ rdfs:comment "Candidate decision rule or optimal-stopping solution."@en .
+
+e:fm6ExerciseInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialExercisePolicyAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm6ExerciseInformation"@en ;
+ rdfs:comment "Conditional information available to the modelled actor."@en .
+
+e:fm6ExerciseEligibility a owl:ObjectProperty ;
+ rdfs:domain e:FinancialExercisePolicyAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6ExerciseEligibility"@en ;
+ rdfs:comment "Stated eligibility or exercise hypothesis, not a finding of legal entitlement."@en .
+
+e:fm6ExercisePayoff a owl:ObjectProperty ;
+ rdfs:domain e:FinancialExercisePolicyAccount ; rdfs:range e:FinancialPayoffMappingAccount ;
+ rdfs:label "fm6ExercisePayoff"@en ;
+ rdfs:comment "Modelled payoff associated with a possible exercise."@en .
+
+e:fm6ExerciseContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialExercisePolicyAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6ExerciseContext"@en ;
+ rdfs:comment "Horizon and exercise context."@en .
+
+e:fm6PathProcess a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathContingencyAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
+ rdfs:label "fm6PathProcess"@en ;
+ rdfs:comment "Modelled underlying process, potentially discontinuous or non-Markovian."@en .
+
+e:fm6PathFeature a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathContingencyAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6PathFeature"@en ;
+ rdfs:comment "Feature of a trajectory, state history or observation path."@en .
+
+e:fm6PathCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathContingencyAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6PathCondition"@en ;
+ rdfs:comment "Condition on path features without asserting it was met."@en .
+
+e:fm6PathContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathContingencyAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6PathContext"@en ;
+ rdfs:comment "Domain and horizon of path dependence."@en .
+
+e:fm6SettlementFlow a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSettlementMechanismAccount ; rdfs:range e:ContractualCashFlow ;
+ rdfs:label "fm6SettlementFlow"@en ;
+ rdfs:comment "Referenced contractual cash flow, not executed transfer."@en .
+
+e:fm6SettlementCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSettlementMechanismAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6SettlementCondition"@en ;
+ rdfs:comment "Specified settlement prerequisite."@en .
+
+e:fm6SettlementMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSettlementMechanismAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6SettlementMethod"@en ;
+ rdfs:comment "Cash, physical, net, collateral or unfamiliar settlement description."@en .
+
+e:fm6SettlementContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSettlementMechanismAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6SettlementContext"@en ;
+ rdfs:comment "Contractual and settlement context."@en .
+
+e:fm6ValuationClaim a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6ValuationClaim"@en ;
+ rdfs:comment "Claim represented in the model."@en .
+
+e:fm6ValuationMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ValuationMethod"@en ;
+ rdfs:comment "Pricing, simulation, preference or bound method."@en .
+
+e:fm6ValuationAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm6ValuationAssumption"@en ;
+ rdfs:comment "Valuation-specific conditions."@en .
+
+e:fm6ValuationResult a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ValuationResult"@en ;
+ rdfs:comment "Numeric, expression, range or set-valued valuation output."@en .
+
+e:fm6ValuationEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6ValuationEvidence"@en ;
+ rdfs:comment "Reasoned support or calibration evidence."@en .
+
+e:fm6ValuationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimValuationAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6ValuationContext"@en ;
+ rdfs:comment "Valuation time and purpose."@en .
+
+e:fm6HedgeTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6HedgeTarget"@en ;
+ rdfs:comment "Target claim, without claiming exact offset."@en .
+
+e:fm6HedgeStrategy a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:FinancialAdmissibleStrategyAccount ;
+ rdfs:label "fm6HedgeStrategy"@en ;
+ rdfs:comment "Candidate strategy whose admissibility depends on an environment."@en .
+
+e:fm6HedgeRebalancing a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:FinancialHedgeRebalancingAccount ;
+ rdfs:label "fm6HedgeRebalancing"@en ;
+ rdfs:comment "Candidate state/time-dependent adjustment rule."@en .
+
+e:fm6HedgeCriterion a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:FinancialReplicationCriterionAccount ;
+ rdfs:label "fm6HedgeCriterion"@en ;
+ rdfs:comment "Selected exact or partial replication criterion."@en .
+
+e:fm6HedgeInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm6HedgeInformation"@en ;
+ rdfs:comment "Information relevant to adjusting the hedge."@en .
+
+e:fm6HedgeContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgingPolicyAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6HedgeContext"@en ;
+ rdfs:comment "Model and financial environment."@en .
+
+e:fm6RebalancingRule a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeRebalancingAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6RebalancingRule"@en ;
+ rdfs:comment "Adjustment expression or strategy."@en .
+
+e:fm6RebalancingTrigger a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeRebalancingAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6RebalancingTrigger"@en ;
+ rdfs:comment "Proposed rebalance condition, not a realised event."@en .
+
+e:fm6RebalancingConstraint a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeRebalancingAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6RebalancingConstraint"@en ;
+ rdfs:comment "Transaction costs, limits or execution restriction."@en .
+
+e:fm6RebalancingContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeRebalancingAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6RebalancingContext"@en ;
+ rdfs:comment "Timing and scenario assumptions."@en .
+
+e:fm6CriterionTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationCriterionAccount ; rdfs:range e:FinancialPayoffMappingAccount ;
+ rdfs:label "fm6CriterionTarget"@en ;
+ rdfs:comment "Candidate payoff to reproduce."@en .
+
+e:fm6CriterionComparison a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationCriterionAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm6CriterionComparison"@en ;
+ rdfs:comment "Model-local relation or equality criterion."@en .
+
+e:fm6CriterionAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationCriterionAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm6CriterionAssumption"@en ;
+ rdfs:comment "Conditions needed to invoke criterion."@en .
+
+e:fm6CriterionContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationCriterionAccount ; rdfs:range e:Context ;
+ rdfs:label "fm6CriterionContext"@en ;
+ rdfs:comment "Domain of the matching claim."@en .
+
+e:fm6ErrorHedge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:FinancialHedgingPolicyAccount ;
+ rdfs:label "fm6ErrorHedge"@en ;
+ rdfs:comment "Proposed hedge policy."@en .
+
+e:fm6ErrorTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6ErrorTarget"@en ;
+ rdfs:comment "Claim or contingent payoff under evaluation."@en .
+
+e:fm6ErrorMeasure a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ErrorMeasure"@en ;
+ rdfs:comment "Residual risk or error functional; no universal norm is imposed."@en .
+
+e:fm6ErrorResult a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ErrorResult"@en ;
+ rdfs:comment "Model-local error estimate."@en .
+
+e:fm6ErrorEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6ErrorEvidence"@en ;
+ rdfs:comment "Mathematical derivation or empirical evidence."@en .
+
+e:fm6ErrorChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialHedgeErrorAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm6ErrorChallenge"@en ;
+ rdfs:comment "Possible limitation or counterexample."@en .
+
+e:fm6FeasibilityHedge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:FinancialHedgingPolicyAccount ;
+ rdfs:label "fm6FeasibilityHedge"@en ;
+ rdfs:comment "Proposed hedge being evaluated."@en .
+
+e:fm6FeasibilityEnvironment a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:FinancialTradingEnvironmentSpecification ;
+ rdfs:label "fm6FeasibilityEnvironment"@en ;
+ rdfs:comment "Financing, liquidity and trading environment."@en .
+
+e:fm6FeasibilityConstraint a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6FeasibilityConstraint"@en ;
+ rdfs:comment "Restrictions relevant to proposed replication."@en .
+
+e:fm6FeasibilityEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6FeasibilityEvidence"@en ;
+ rdfs:comment "Conditional mathematical or empirical support."@en .
+
+e:fm6FeasibilityChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm6FeasibilityChallenge"@en ;
+ rdfs:comment "Counterargument or overlooked friction."@en .
+
+e:fm6FeasibilityContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialReplicationFeasibilityAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm6FeasibilityContext"@en ;
+ rdfs:comment "Applicability setting."@en .
+
+e:fm6OptionalityClaim a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOptionalityAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6OptionalityClaim"@en ;
+ rdfs:comment "Financial claim or modelled option under review."@en .
+
+e:fm6OptionalityPolicy a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOptionalityAssessment ; rdfs:range e:FinancialExercisePolicyAccount ;
+ rdfs:label "fm6OptionalityPolicy"@en ;
+ rdfs:comment "Proposed model exercise policy."@en .
+
+e:fm6OptionalityRight a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOptionalityAssessment ; rdfs:range e:ElectiveContractualRight ;
+ rdfs:label "fm6OptionalityRight"@en ;
+ rdfs:comment "Optional existing EFFO entitlement when separately established."@en .
+
+e:fm6OptionalityEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOptionalityAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6OptionalityEvidence"@en ;
+ rdfs:comment "Relevant contractual or mathematical evidence."@en .
+
+e:fm6OptionalityContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOptionalityAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm6OptionalityContext"@en ;
+ rdfs:comment "Setting of option interpretation."@en .
+
+e:fm6NonlinearMapping a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNonlinearPayoffAssessment ; rdfs:range e:FinancialPayoffMappingAccount ;
+ rdfs:label "fm6NonlinearMapping"@en ;
+ rdfs:comment "Candidate nonlinear or irregular payoff relation."@en .
+
+e:fm6NonlinearFeature a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNonlinearPayoffAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6NonlinearFeature"@en ;
+ rdfs:comment "Assessed discontinuity, nonlinearity or other characteristic."@en .
+
+e:fm6NonlinearEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNonlinearPayoffAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6NonlinearEvidence"@en ;
+ rdfs:comment "Mathematical evidence supporting assessment."@en .
+
+e:fm6NonlinearChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialNonlinearPayoffAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm6NonlinearChallenge"@en ;
+ rdfs:comment "Counterexample or domain limitation."@en .
+
+e:fm6ComparisonCandidate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimModelComparison ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6ComparisonCandidate"@en ;
+ rdfs:comment "Competing known or unfamiliar model."@en .
+
+e:fm6ComparisonCriterion a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimModelComparison ; rdfs:range e:InformationContent ;
+ rdfs:label "fm6ComparisonCriterion"@en ;
+ rdfs:comment "Selected comparison method."@en .
+
+e:fm6ComparisonEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimModelComparison ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6ComparisonEvidence"@en ;
+ rdfs:comment "Validation or model-specific supporting evidence."@en .
+
+e:fm6ComparisonChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimModelComparison ; rdfs:range e:Proposition ;
+ rdfs:label "fm6ComparisonChallenge"@en ;
+ rdfs:comment "Potential invalidating counterargument."@en .
+
+e:fm6ComparisonContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimModelComparison ; rdfs:range e:Context ;
+ rdfs:label "fm6ComparisonContext"@en ;
+ rdfs:comment "Comparison setting."@en .
+
+e:fm6RegulatoryClaim a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6RegulatoryClaim"@en ;
+ rdfs:comment "Model, instrument description or reporting subject being assessed."@en .
+
+e:fm6RegulatorySource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm6RegulatorySource"@en ;
+ rdfs:comment "Regulatory document version; jurisdiction and effective dates must be separately established."@en .
+
+e:fm6RegulatoryRequirement a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:Proposition ;
+ rdfs:label "fm6RegulatoryRequirement"@en ;
+ rdfs:comment "Attributed reporting, margin or other requirement; not unconditional law."@en .
+
+e:fm6RegulatoryContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:Context ;
+ rdfs:label "fm6RegulatoryContext"@en ;
+ rdfs:comment "Regulatory jurisdiction, institution and period."@en .
+
+e:fm6RegulatoryEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDerivativeRegulatoryReview ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6RegulatoryEvidence"@en ;
+ rdfs:comment "Basis for scope and application judgement."@en .
+
+e:fm6TransferSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6TransferSource"@en ;
+ rdfs:comment "Source claim model for a proposed analogy."@en .
+
+e:fm6TransferTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialContingentClaimModelAccount ;
+ rdfs:label "fm6TransferTarget"@en ;
+ rdfs:comment "Novel model in another market or domain."@en .
+
+e:fm6TransferBridge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm6TransferBridge"@en ;
+ rdfs:comment "Explicit transfer condition."@en .
+
+e:fm6TransferEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm6TransferEvidence"@en ;
+ rdfs:comment "Evidence for shared mechanism."@en .
+
+e:fm6TransferChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm6TransferChallenge"@en ;
+ rdfs:comment "Counterexample or domain mismatch."@en .
+
+e:fm6TransferContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialClaimTransferAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm6TransferContext"@en ;
+ rdfs:comment "Setting of transfer assessment."@en .
+

@@ -1,0 +1,13 @@
+# Optional MM5 documentary and model-qualification warnings; SHACL is not OWL entailment.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix m: <urn:effo:mm5:review:> .
+m:UnattributedStrategicExplanation a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ; sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "A model-qualified explanation lacks a versioned source; review provenance." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:mechanismSpecification ?model . FILTER NOT EXISTS { $this e:pricingSource ?source } }""" ] .
+m:UnassessedStrategicExplanation a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ; sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "The attributed pricing explanation lacks an explicit evidence assessment; review only." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:pricingSource ?source . FILTER NOT EXISTS { $this e:pricingAssessment ?assessment } }""" ] .
+m:UnqualifiedGameModel a sh:NodeShape ; sh:targetClass e:GameSpecification ; sh:severity sh:Warning ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "An attributed game has no explicitly identified model; inspect model scope." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { FILTER NOT EXISTS { $this e:gtGameModel ?model } }""" ] .

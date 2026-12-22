@@ -1,0 +1,104 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:derivatives:d7:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# ONLY nominated review records are targets. SHACL is an opt-in integrity
+# check over ASSERTED joins, not a closed-world requirement on derivatives,
+# research publications, or future unanticipated arrangements.
+r:ContractNetworkValuationReviewShape a sh:NodeShape ;
+    sh:targetClass r:ContractNetworkValuationReview ;
+    sh:property [ sh:path r:reviewInstrument ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewAgreement ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewPlan ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewFlow ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewObligation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEntry ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewScenario ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewValuation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewPayoff ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewModel ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+      sh:message "The nominated contract, plan, flow and obligation links must match." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewInstrument ?i ; r:reviewAgreement ?a ; r:reviewPlan ?p ;
+       r:reviewFlow ?f ; r:reviewObligation ?o .
+ FILTER NOT EXISTS {
+  ?i e:instrumentAgreement ?a .
+  ?a e:arrangementPerformancePlan ?p ; e:agreementObligation ?o .
+  ?p e:performancePlanComponent ?f .
+  ?f e:cashFlowInstrument ?i ; e:cashFlowObligation ?o .
+ }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "The nominated network entry and liquidity assessment must reference this flow and obligation." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewFlow ?f ; r:reviewObligation ?o ;
+       r:reviewEntry ?entry ; r:reviewScenario ?s ; r:reviewModel ?m .
+ FILTER NOT EXISTS {
+  ?entry e:fnEntryScheduledFlow ?f ; e:fnEntryObligation ?o .
+  ?s e:liquidityScenarioFlow ?f ; e:liquidityScenarioModel ?m ;
+     e:liquidityScenarioAssessment/e:fnAssessmentEntry ?entry .
+ }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "The nominated valuation must use the same subject, payoff, model and context." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewInstrument ?i ; r:reviewValuation ?v ;
+       r:reviewPayoff ?p ; r:reviewModel ?m ; r:reviewContext ?c .
+ FILTER NOT EXISTS {
+  ?v e:valueSubject ?i ; e:valuationPayoff ?p ;
+     e:valuationSpecification ?m ; e:valueContext ?c .
+  ?p e:payoffSubject ?i .
+ }
+}"""
+    ] .
+
+r:EvidenceTraceReviewShape a sh:NodeShape ;
+    sh:targetClass r:EvidenceTraceReview ;
+    sh:property [ sh:path r:reviewAssertion ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewProposition ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewAssessment ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewAssessmentTarget ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEvidence ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEvidenceSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+      sh:message "The nominated assertion must carry this proposition and exact versioned source." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewAssertion ?a ; r:reviewProposition ?p ; r:reviewSource ?src .
+ FILTER NOT EXISTS { ?a e:assertsContent ?p ; e:hasProvenance/e:sourceVersion ?src . }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "The nominated assessment must target the correct subject and reference this evidence with its source." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewAssessment ?a ; r:reviewAssessmentTarget ?target ;
+       r:reviewEvidence ?evidence ; r:reviewEvidenceSource ?source .
+ FILTER NOT EXISTS {
+  ?a e:assessmentTarget ?target ; e:hasEvidence ?evidence .
+  ?evidence e:evidenceSource ?source .
+ }
+}"""
+    ] ;
+    sh:sparql [
+      sh:message "When a defeater and challenged assessment are explicitly nominated, their link must match." ;
+      sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d7:review:>
+SELECT $this WHERE {
+ $this r:reviewDefeater ?defeater ; r:reviewChallengedAssessment ?earlier .
+ FILTER NOT EXISTS { ?defeater e:defeaterTargetAssessment ?earlier . }
+}"""
+    ] .

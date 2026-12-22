@@ -1,0 +1,12 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+# Soft checks on application data. Incompleteness produces warnings, never OWL inconsistency.
+<urn:effo:ief5:funding-review> a sh:NodeShape ; sh:targetClass e:InternationalFundingArrangementDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5FundingProvider ; sh:minCount 1 ; sh:message "Identify attributed funding provider, if known." ] ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5FundingRecipient ; sh:minCount 1 ; sh:message "Identify attributed funding recipient, if known." ] .
+<urn:effo:ief5:link-review> a sh:NodeShape ; sh:targetClass e:ScopedNetworkLinkDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5LinkFrom ; sh:minCount 1 ; sh:message "The attributed link has no explicit origin." ] ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5LinkTo ; sh:minCount 1 ; sh:message "The attributed link has no explicit destination." ] ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5LinkContext ; sh:minCount 1 ; sh:message "Qualify each link with its interpretation context." ] .
+<urn:effo:ief5:view-review> a sh:NodeShape ; sh:targetClass e:ScopedNetworkViewDescription ; sh:severity sh:Warning ;
+ sh:property [ sh:severity sh:Warning ; sh:path e:ief5ViewContext ; sh:minCount 1 ; sh:message "Record snapshot/scenario context." ] .

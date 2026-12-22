@@ -1,0 +1,440 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/context> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/context/0.1.0-alpha.11> ; owl:imports <https://w3id.org/effo/ontology/epistemology> .
+e:TemporalContext a owl:Class ; rdfs:label "TemporalContext"@en ; rdfs:comment "Qualification of temporal validity."@en ; rdfs:subClassOf e:Context .
+e:ApplicabilityContext a owl:Class ; rdfs:label "ApplicabilityContext"@en ; rdfs:comment "Qualification of applicability."@en ; rdfs:subClassOf e:Context .
+e:ProvenanceRecord a owl:Class ; rdfs:label "ProvenanceRecord"@en ; rdfs:comment "Identified record of origin and attribution."@en ; rdfs:subClassOf e:InformationContent .
+e:SourceVersion a owl:Class ; rdfs:label "SourceVersion"@en ; rdfs:comment "Identified version of a source."@en ; rdfs:subClassOf e:InformationArtefact .
+e:hasValidity a owl:ObjectProperty ; rdfs:label "hasValidity"@en ; rdfs:comment "Truth relevant temporal context."@en ; rdfs:domain e:Proposition ; rdfs:range e:TemporalContext .
+e:hasApplicability a owl:ObjectProperty ; rdfs:label "hasApplicability"@en ; rdfs:comment "Truth relevant applicability context."@en ; rdfs:domain e:Proposition ; rdfs:range e:ApplicabilityContext .
+e:hasProvenance a owl:ObjectProperty ; rdfs:label "hasProvenance"@en ; rdfs:comment "Provenance of the assertion record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:ProvenanceRecord .
+e:qualificationState a owl:ObjectProperty ; rdfs:label "qualificationState"@en ; rdfs:comment "Whether qualification is specified, unknown or inapplicable."@en ; rdfs:domain e:Context .
+e:sourceVersion a owl:ObjectProperty ; rdfs:label "sourceVersion"@en ; rdfs:comment "Identified source version."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:SourceVersion .
+e:sourceLocator a owl:DatatypeProperty ; rdfs:label "sourceLocator"@en ; rdfs:comment "Location within source."@en ; rdfs:domain e:ProvenanceRecord ; rdfs:range xsd:string .
+e:recordedAt a owl:DatatypeProperty ; rdfs:label "recordedAt"@en ; rdfs:comment "Time of recording, with precision retained."@en ; rdfs:domain e:AssertionRecord .
+
+# Alpha 3 temporal profile; validation is procedural as well as SHACL.
+e:TemporalEndpoint a owl:Class ; rdfs:label "TemporalEndpoint"@en ; rdfs:comment "Endpoint specification, distinct from the time it denotes."@en ; rdfs:subClassOf e:InformationContent .
+e:AvailabilityRecord a owl:Class ; rdfs:label "AvailabilityRecord"@en ; rdfs:comment "Evidence of availability of a source version to a particular audience."@en ; rdfs:subClassOf e:InformationContent .
+e:RevisionActivity a owl:Class ; rdfs:label "RevisionActivity"@en ; rdfs:comment "Correction activity distinct from real-world change."@en ; rdfs:subClassOf e:Occurrence .
+e:temporalDomain a owl:ObjectProperty ; rdfs:label "temporalDomain"@en ; rdfs:comment "CivilDate or OffsetInstant comparison domain."@en ; rdfs:domain e:TemporalContext .
+e:temporalKind a owl:ObjectProperty ; rdfs:label "temporalKind"@en ; rdfs:comment "Instant or Interval extent kind."@en ; rdfs:domain e:TemporalContext .
+e:startEndpoint a owl:ObjectProperty ; rdfs:label "startEndpoint"@en ; rdfs:comment "Start bound or instant value."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalEndpoint .
+e:endEndpoint a owl:ObjectProperty ; rdfs:label "endEndpoint"@en ; rdfs:comment "Exclusive end bound."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalEndpoint .
+e:endpointMode a owl:ObjectProperty ; rdfs:label "endpointMode"@en ; rdfs:comment "Exact, Imprecise, Unknown or Unbounded."@en ; rdfs:domain e:TemporalEndpoint .
+e:observationTime a owl:ObjectProperty ; rdfs:label "observationTime"@en ; rdfs:comment "Time at which observation occurred."@en ; rdfs:range e:TemporalContext .
+e:referencePeriod a owl:ObjectProperty ; rdfs:label "referencePeriod"@en ; rdfs:comment "Period to which measurement refers."@en ; rdfs:range e:TemporalContext .
+e:publicationTime a owl:ObjectProperty ; rdfs:label "publicationTime"@en ; rdfs:comment "Publication time, not proof of availability."@en ; rdfs:domain e:SourceVersion ; rdfs:range e:TemporalContext .
+e:recordingTime a owl:ObjectProperty ; rdfs:label "recordingTime"@en ; rdfs:comment "Local recording time, independently qualified."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:TemporalContext .
+e:hasAvailability a owl:ObjectProperty ; rdfs:label "hasAvailability"@en ; rdfs:comment "Audience-specific availability record."@en ; rdfs:domain e:SourceVersion ; rdfs:range e:AvailabilityRecord .
+e:audience a owl:ObjectProperty ; rdfs:label "audience"@en ; rdfs:comment "Audience explicitly covered by availability evidence."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:Entity .
+e:availabilityEvidence a owl:ObjectProperty ; rdfs:label "availabilityEvidence"@en ; rdfs:comment "Evidence supporting the availability record."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:Entity .
+e:availabilityTime a owl:ObjectProperty ; rdfs:label "availabilityTime"@en ; rdfs:comment "Earliest evidenced availability time or bounded possibilities."@en ; rdfs:domain e:AvailabilityRecord ; rdfs:range e:TemporalContext .
+e:supersedes a owl:ObjectProperty ; rdfs:label "supersedes"@en ; rdfs:comment "Explicit correction of another assertion record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:AssertionRecord .
+e:revisionActivity a owl:ObjectProperty ; rdfs:label "revisionActivity"@en ; rdfs:comment "Correction activity associated with successor record."@en ; rdfs:domain e:AssertionRecord ; rdfs:range e:RevisionActivity .
+e:revisionEffectiveTime a owl:ObjectProperty ; rdfs:label "revisionEffectiveTime"@en ; rdfs:comment "Time at which correction takes effect."@en ; rdfs:domain e:RevisionActivity ; rdfs:range e:TemporalContext .
+e:ongoingAsOf a owl:ObjectProperty ; rdfs:label "ongoingAsOf"@en ; rdfs:comment "Observation of ongoing status, not unboundedness."@en ; rdfs:domain e:TemporalContext ; rdfs:range e:TemporalContext .
+e:endpointValue a owl:DatatypeProperty ; rdfs:label "endpointValue"@en ; rdfs:comment "Exact temporal value in the declared comparison domain."@en ; rdfs:domain e:TemporalEndpoint .
+e:earliestValue a owl:DatatypeProperty ; rdfs:label "earliestValue"@en ; rdfs:comment "Inclusive earliest possible endpoint value."@en ; rdfs:domain e:TemporalEndpoint .
+e:latestValue a owl:DatatypeProperty ; rdfs:label "latestValue"@en ; rdfs:comment "Inclusive latest possible endpoint value."@en ; rdfs:domain e:TemporalEndpoint .
+e:temporalGranularity a owl:DatatypeProperty ; rdfs:label "temporalGranularity"@en ; rdfs:comment "Declared granularity of endpoint representation."@en ; rdfs:domain e:TemporalEndpoint ; rdfs:range xsd:string .
+e:CivilDate a owl:NamedIndividual ; rdfs:label "CivilDate"@en .
+e:OffsetInstant a owl:NamedIndividual ; rdfs:label "OffsetInstant"@en .
+e:Instant a owl:NamedIndividual ; rdfs:label "Instant"@en .
+e:Interval a owl:NamedIndividual ; rdfs:label "Interval"@en .
+e:Exact a owl:NamedIndividual ; rdfs:label "Exact"@en .
+e:Imprecise a owl:NamedIndividual ; rdfs:label "Imprecise"@en .
+e:Unknown a owl:NamedIndividual ; rdfs:label "Unknown"@en .
+e:Unbounded a owl:NamedIndividual ; rdfs:label "Unbounded"@en .
+e:Specified a owl:NamedIndividual ; rdfs:label "Specified"@en .
+e:NotApplicable a owl:NamedIndividual ; rdfs:label "NotApplicable"@en .
+
+# Alpha 4 provenance and assessment profile.
+e:SourceWork a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SourceWork"@en ; rdfs:comment "Identifiable source work independent of a particular version."@en .
+e:ContributorAssignment a owl:Class ; rdfs:subClassOf e:Entity ; rdfs:label "ContributorAssignment"@en ; rdfs:comment "Identified contribution to a source version in a specified role."@en .
+e:ExtractionActivity a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ExtractionActivity"@en ; rdfs:comment "Activity extracting an assertion from a source."@en .
+e:DerivationActivity a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "DerivationActivity"@en ; rdfs:comment "Activity deriving a record from input assertions."@en .
+e:EvidenceItem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EvidenceItem"@en ; rdfs:comment "Identified evidence item cited in an assessment."@en .
+e:AssessmentMethod a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentMethod"@en ; rdfs:comment "Identified version of an assessment or derivation method."@en .
+e:AssessmentScale a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AssessmentScale"@en ; rdfs:comment "Identified numeric scale with declared inclusive bounds and unit designation."@en .
+e:sourceWork a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:SourceWork ; rdfs:label "sourceWork"@en ; rdfs:comment "Work instantiated by a source version."@en .
+e:hasContributor a owl:ObjectProperty ; rdfs:domain e:SourceVersion ; rdfs:range e:ContributorAssignment ; rdfs:label "hasContributor"@en ; rdfs:comment "Contributor assignment for this version."@en .
+e:contributor a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:range e:Entity ; rdfs:label "contributor"@en ; rdfs:comment "Agent credited with a contribution."@en .
+e:contributorRole a owl:ObjectProperty ; rdfs:domain e:ContributorAssignment ; rdfs:label "contributorRole"@en ; rdfs:comment "Designation of contribution role, not invention."@en .
+e:sourceProfile a owl:ObjectProperty ; rdfs:domain e:AssertionRecord ; rdfs:label "sourceProfile"@en ; rdfs:comment "Provenance profile of an assertion record."@en .
+e:originalAct a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:AssertionAct ; rdfs:label "originalAct"@en ; rdfs:comment "Original assertion act, if known."@en .
+e:extractionActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:ExtractionActivity ; rdfs:label "extractionActivity"@en ; rdfs:comment "Separate extraction activity."@en .
+e:derivationActivity a owl:ObjectProperty ; rdfs:domain e:ProvenanceRecord ; rdfs:range e:DerivationActivity ; rdfs:label "derivationActivity"@en ; rdfs:comment "Separate derivation activity."@en .
+e:inputAssertion a owl:ObjectProperty ; rdfs:domain e:DerivationActivity ; rdfs:range e:AssertionRecord ; rdfs:label "inputAssertion"@en ; rdfs:comment "Input record used by derivation."@en .
+e:activityMethod a owl:ObjectProperty ; rdfs:range e:AssessmentMethod ; rdfs:label "activityMethod"@en ; rdfs:comment "Versioned method used by activity."@en .
+e:assessmentTarget a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessmentTarget"@en ; rdfs:comment "Target evaluated by the assessment."@en .
+e:assessor a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessor"@en ; rdfs:comment "Identified assessor."@en .
+e:assessmentMethod a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "assessmentMethod"@en ; rdfs:comment "Versioned method used for assessment."@en .
+e:assessmentConclusion a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentConclusion"@en ; rdfs:comment "Explicit qualitative conclusion, not truth."@en .
+e:hasEvidence a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "hasEvidence"@en ; rdfs:comment "Identified evidence used in evaluation."@en .
+e:assessmentKind a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessmentKind"@en ; rdfs:comment "Kind of evaluation determining admissible targets."@en .
+e:assessmentScale a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:AssessmentScale ; rdfs:label "assessmentScale"@en ; rdfs:comment "Numeric scale of this assessment."@en .
+e:evidenceSource a owl:ObjectProperty ; rdfs:domain e:EvidenceItem ; rdfs:range e:SourceVersion ; rdfs:label "evidenceSource"@en ; rdfs:comment "Source version supplying an evidence item."@en .
+e:scaleUnit a owl:ObjectProperty ; rdfs:domain e:AssessmentScale ; rdfs:label "scaleUnit"@en ; rdfs:comment "Explicit unit designation, including dimensionless."@en .
+e:sourceIdentifier a owl:DatatypeProperty ; rdfs:domain e:SourceVersion ; rdfs:range xsd:string ; rdfs:label "sourceIdentifier"@en ; rdfs:comment "External source identifier as recorded."@en .
+e:methodVersion a owl:DatatypeProperty ; rdfs:domain e:AssessmentMethod ; rdfs:range xsd:string ; rdfs:label "methodVersion"@en ; rdfs:comment "Version identifier of method."@en .
+e:assessmentValue a owl:DatatypeProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range xsd:decimal ; rdfs:label "assessmentValue"@en ; rdfs:comment "Numeric value on its identified scale."@en .
+e:scaleMinimum a owl:DatatypeProperty ; rdfs:domain e:AssessmentScale ; rdfs:range xsd:decimal ; rdfs:label "scaleMinimum"@en ; rdfs:comment "Inclusive lower bound of scale."@en .
+e:scaleMaximum a owl:DatatypeProperty ; rdfs:domain e:AssessmentScale ; rdfs:range xsd:decimal ; rdfs:label "scaleMaximum"@en ; rdfs:comment "Inclusive upper bound of scale."@en .
+e:CorpusDerived a owl:NamedIndividual ; rdfs:label "CorpusDerived"@en .
+e:Derived a owl:NamedIndividual ; rdfs:label "Derived"@en .
+e:Direct a owl:NamedIndividual ; rdfs:label "Direct"@en .
+e:ExtractionConfidence a owl:NamedIndividual ; rdfs:label "ExtractionConfidence"@en .
+e:SourceReliability a owl:NamedIndividual ; rdfs:label "SourceReliability"@en .
+e:StatisticalUncertainty a owl:NamedIndividual ; rdfs:label "StatisticalUncertainty"@en .
+e:ModelUncertainty a owl:NamedIndividual ; rdfs:label "ModelUncertainty"@en .
+e:EpistemicEvaluation a owl:NamedIndividual ; rdfs:label "EpistemicEvaluation"@en .
+e:Supports a owl:NamedIndividual ; rdfs:label "Supports"@en .
+e:Challenges a owl:NamedIndividual ; rdfs:label "Challenges"@en .
+e:Inconclusive a owl:NamedIndividual ; rdfs:label "Inconclusive"@en .
+e:Author a owl:NamedIndividual ; rdfs:label "Author"@en .
+e:Editor a owl:NamedIndividual ; rdfs:label "Editor"@en .
+e:Affirmed a owl:NamedIndividual ; rdfs:label "Affirmed"@en .
+e:Denied a owl:NamedIndividual ; rdfs:label "Denied"@en .
+e:Reported a owl:NamedIndividual ; rdfs:label "Reported"@en .
+e:Questioned a owl:NamedIndividual ; rdfs:label "Questioned"@en .
+e:Candidate a owl:NamedIndividual ; rdfs:label "Candidate"@en .
+e:Approved a owl:NamedIndividual ; rdfs:label "Approved"@en .
+e:Dimensionless a owl:NamedIndividual ; rdfs:label "Dimensionless"@en .
+e:assertingAgent a owl:ObjectProperty ; rdfs:domain e:AssertionAct ; rdfs:range e:Entity ; rdfs:label "assertingAgent"@en ; rdfs:comment "Agent making the original assertion act, distinct from an extractor or reviewer."@en .
+
+# Alpha 5 experimental scientific profile.
+e:ScientificModel a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificModel"@en ; rdfs:comment "Identifiable scientific model, independent of a particular specification."@en .
+e:ScientificTheory a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificTheory"@en ; rdfs:comment "Identifiable explanatory or theoretical framework."@en .
+e:ModelFamily a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelFamily"@en ; rdfs:comment "Identifiable grouping of related scientific models."@en .
+e:ModelSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelSpecification"@en ; rdfs:comment "Identifiable formulation of a scientific model."@en .
+e:ScientificInvestigation a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ScientificInvestigation"@en ; rdfs:comment "Identifiable scientific investigation."@en .
+e:ModelApplication a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "ModelApplication"@en ; rdfs:comment "Identifiable use of a particular specification."@en .
+e:ScientificResult a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificResult"@en ; rdfs:comment "Identifiable result with associated proposition and scientific context."@en .
+e:ModelComparison a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ModelComparison"@en ; rdfs:comment "Attributed comparison of two specifications; not an identity assertion."@en .
+e:ScientificContribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScientificContribution"@en ; rdfs:comment "Attributed intellectual contribution distinct from authorship or citation."@en .
+e:specifiesModel a owl:ObjectProperty ; rdfs:domain e:ModelSpecification ; rdfs:range e:ScientificModel ; rdfs:label "specifiesModel"@en ; rdfs:comment "Model specified by this formulation."@en .
+e:memberOfFamily a owl:ObjectProperty ; rdfs:domain e:ScientificModel ; rdfs:range e:ModelFamily ; rdfs:label "memberOfFamily"@en ; rdfs:comment "Explicit model family membership."@en .
+e:usesSpecification a owl:ObjectProperty ; rdfs:domain e:ModelApplication ; rdfs:range e:ModelSpecification ; rdfs:label "usesSpecification"@en ; rdfs:comment "Specification used in the application."@en .
+e:resultContent a owl:ObjectProperty ; rdfs:domain e:ScientificResult ; rdfs:range e:Proposition ; rdfs:label "resultContent"@en ; rdfs:comment "Proposition expressed by the result."@en .
+e:resultSpecification a owl:ObjectProperty ; rdfs:domain e:ScientificResult ; rdfs:range e:ModelSpecification ; rdfs:label "resultSpecification"@en ; rdfs:comment "Specification within which the result is obtained."@en .
+e:comparisonBaseline a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:ModelSpecification ; rdfs:label "comparisonBaseline"@en ; rdfs:comment "Baseline specification in a comparison."@en .
+e:comparisonTarget a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:ModelSpecification ; rdfs:label "comparisonTarget"@en ; rdfs:comment "Target specification in a comparison."@en .
+e:comparisonKind a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:label "comparisonKind"@en ; rdfs:comment "Kind of attributed comparison."@en .
+e:comparisonAssertion a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:AssertionRecord ; rdfs:label "comparisonAssertion"@en ; rdfs:comment "Assertion record documenting the comparison."@en .
+e:comparisonCondition a owl:ObjectProperty ; rdfs:domain e:ModelComparison ; rdfs:range e:Proposition ; rdfs:label "comparisonCondition"@en ; rdfs:comment "Explicit condition qualifying a comparison."@en .
+e:contributionAgent a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:Entity ; rdfs:label "contributionAgent"@en ; rdfs:comment "Agent credited with the contribution."@en .
+e:contributionModel a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:ScientificModel ; rdfs:label "contributionModel"@en ; rdfs:comment "Model to which the contribution relates."@en .
+e:contributionSource a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:range e:SourceVersion ; rdfs:label "contributionSource"@en ; rdfs:comment "Source version documenting the attribution."@en .
+e:contributionKind a owl:ObjectProperty ; rdfs:domain e:ScientificContribution ; rdfs:label "contributionKind"@en ; rdfs:comment "Kind of contribution attributed."@en .
+e:specificationComponent a owl:ObjectProperty ; rdfs:domain e:ModelSpecification ; rdfs:range e:InformationContent ; rdfs:label "specificationComponent"@en ; rdfs:comment "Identified component of a specification; mathematical typing deferred."@en .
+e:ScientificModel owl:disjointWith e:ModelSpecification .
+e:AssumptionRole a owl:NamedIndividual ; rdfs:label "AssumptionRole"@en .
+e:HypothesisRole a owl:NamedIndividual ; rdfs:label "HypothesisRole"@en .
+e:DefinitionRole a owl:NamedIndividual ; rdfs:label "DefinitionRole"@en .
+e:LimitationRole a owl:NamedIndividual ; rdfs:label "LimitationRole"@en .
+e:NecessaryConditionRole a owl:NamedIndividual ; rdfs:label "NecessaryConditionRole"@en .
+e:SufficientConditionRole a owl:NamedIndividual ; rdfs:label "SufficientConditionRole"@en .
+e:ExtensionComparison a owl:NamedIndividual ; rdfs:label "ExtensionComparison"@en .
+e:GeneralisationComparison a owl:NamedIndividual ; rdfs:label "GeneralisationComparison"@en .
+e:SpecialisationComparison a owl:NamedIndividual ; rdfs:label "SpecialisationComparison"@en .
+e:RelaxationComparison a owl:NamedIndividual ; rdfs:label "RelaxationComparison"@en .
+e:ConditionalEquivalenceComparison a owl:NamedIndividual ; rdfs:label "ConditionalEquivalenceComparison"@en .
+e:AlternativeFormulationComparison a owl:NamedIndividual ; rdfs:label "AlternativeFormulationComparison"@en .
+e:IntroductionContribution a owl:NamedIndividual ; rdfs:label "IntroductionContribution"@en .
+e:ExtensionContribution a owl:NamedIndividual ; rdfs:label "ExtensionContribution"@en .
+e:FormalisationContribution a owl:NamedIndividual ; rdfs:label "FormalisationContribution"@en .
+
+# Alpha 6: bounded mathematical syntax profile.
+e:MathematicalObject a owl:Class ; rdfs:label "MathematicalObject"@en ; rdfs:comment "Abstract mathematical entity, distinct from its written representation."@en ; rdfs:subClassOf e:AbstractObject .
+e:MathematicalSet a owl:Class ; rdfs:label "MathematicalSet"@en ; rdfs:comment "Collection of mathematical elements considered as a set."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalScalar a owl:Class ; rdfs:label "MathematicalScalar"@en ; rdfs:comment "Element of a specified scalar system."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalVector a owl:Class ; rdfs:label "MathematicalVector"@en ; rdfs:comment "Element of a vector space, independent of coordinates."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalMatrix a owl:Class ; rdfs:label "MathematicalMatrix"@en ; rdfs:comment "Rectangular array of entries with ordered indices."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalFunction a owl:Class ; rdfs:label "MathematicalFunction"@en ; rdfs:comment "Mapping assigning each domain element exactly one codomain element."@en ; rdfs:subClassOf e:MathematicalObject .
+e:MathematicalSymbol a owl:Class ; rdfs:label "MathematicalSymbol"@en ; rdfs:comment "Identified symbol declaration with a local scope and sort."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalOperator a owl:Class ; rdfs:label "MathematicalOperator"@en ; rdfs:comment "Identified operation designator with a declared signature."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalExpression a owl:Class ; rdfs:label "MathematicalExpression"@en ; rdfs:comment "Structured mathematical syntax, not its denotation."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalExpressionRecord a owl:Class ; rdfs:label "MathematicalExpressionRecord"@en ; rdfs:comment "Root expression with explicit free symbols and interpretation context."@en ; rdfs:subClassOf e:InformationContent .
+e:MathematicalNotation a owl:Class ; rdfs:label "MathematicalNotation"@en ; rdfs:comment "Recorded notation for a mathematical expression."@en ; rdfs:subClassOf e:InformationArtefact .
+e:MathematicalSort a owl:Class ; rdfs:label "MathematicalSort"@en ; rdfs:comment "Declared type in a mathematical expression profile."@en ; rdfs:subClassOf e:AbstractObject .
+e:mathDomain a owl:ObjectProperty ; rdfs:label "mathDomain"@en ; rdfs:comment "Declared domain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathCodomain a owl:ObjectProperty ; rdfs:label "mathCodomain"@en ; rdfs:comment "Declared codomain of a mapping."@en ; rdfs:domain e:MathematicalFunction ; rdfs:range e:MathematicalSet .
+e:mathSort a owl:ObjectProperty ; rdfs:label "mathSort"@en ; rdfs:comment "Declared sort of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalSort .
+e:symbolScope a owl:ObjectProperty ; rdfs:label "symbolScope"@en ; rdfs:comment "Scope owning a symbol declaration."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:InformationContent .
+e:denotesMathObject a owl:ObjectProperty ; rdfs:label "denotesMathObject"@en ; rdfs:comment "Explicit interpretation of a symbol."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range e:MathematicalObject .
+e:mathRoot a owl:ObjectProperty ; rdfs:label "mathRoot"@en ; rdfs:comment "Root of a structured expression."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalExpression .
+e:mathFreeSymbol a owl:ObjectProperty ; rdfs:label "mathFreeSymbol"@en ; rdfs:comment "Explicitly declared free symbol."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:MathematicalSymbol .
+e:mathContext a owl:ObjectProperty ; rdfs:label "mathContext"@en ; rdfs:comment "Local interpretation context."@en ; rdfs:domain e:MathematicalExpressionRecord ; rdfs:range e:InformationContent .
+e:mathConstructor a owl:ObjectProperty ; rdfs:label "mathConstructor"@en ; rdfs:comment "Syntax constructor of an expression node."@en ; rdfs:domain e:MathematicalExpression .
+e:mathSymbol a owl:ObjectProperty ; rdfs:label "mathSymbol"@en ; rdfs:comment "Symbol referenced by a variable node."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathOperator a owl:ObjectProperty ; rdfs:label "mathOperator"@en ; rdfs:comment "Operator designated by an application or binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalOperator .
+e:mathArguments a owl:ObjectProperty ; rdfs:label "mathArguments"@en ; rdfs:comment "Ordered RDF list of expression operands."@en ; rdfs:domain e:MathematicalExpression .
+e:mathBoundSymbol a owl:ObjectProperty ; rdfs:label "mathBoundSymbol"@en ; rdfs:comment "Symbol introduced by a binder."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalSymbol .
+e:mathBody a owl:ObjectProperty ; rdfs:label "mathBody"@en ; rdfs:comment "Body within a binder scope."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range e:MathematicalExpression .
+e:notationFor a owl:ObjectProperty ; rdfs:label "notationFor"@en ; rdfs:comment "Structured expression represented by this notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range e:MathematicalExpressionRecord .
+e:mathExpressionRole a owl:ObjectProperty ; rdfs:label "mathExpressionRole"@en ; rdfs:comment "Declared purpose of an expression in its local context."@en ; rdfs:domain e:MathematicalExpressionRecord .
+e:symbolGlyph a owl:DatatypeProperty ; rdfs:label "symbolGlyph"@en ; rdfs:comment "Display glyph, not an identity key."@en ; rdfs:domain e:MathematicalSymbol ; rdfs:range xsd:string .
+e:mathNumber a owl:DatatypeProperty ; rdfs:label "mathNumber"@en ; rdfs:comment "Exact decimal literal in the scalar profile."@en ; rdfs:domain e:MathematicalExpression ; rdfs:range xsd:decimal .
+e:notationText a owl:DatatypeProperty ; rdfs:label "notationText"@en ; rdfs:comment "Recorded source notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
+e:notationFormat a owl:DatatypeProperty ; rdfs:label "notationFormat"@en ; rdfs:comment "Format of recorded notation."@en ; rdfs:domain e:MathematicalNotation ; rdfs:range xsd:string .
+e:RealSort a e:MathematicalSort .
+e:BooleanSort a e:MathematicalSort .
+e:Add a e:MathematicalOperator .
+e:Subtract a e:MathematicalOperator .
+e:Multiply a e:MathematicalOperator .
+e:Divide a e:MathematicalOperator .
+e:EqualReal a e:MathematicalOperator .
+e:LessReal a e:MathematicalOperator .
+e:AndMath a e:MathematicalOperator .
+e:NotMath a e:MathematicalOperator .
+e:ForAllReal a e:MathematicalOperator .
+e:ExistsReal a e:MathematicalOperator .
+e:NumberNode a owl:NamedIndividual .
+e:SymbolNode a owl:NamedIndividual .
+e:ApplicationNode a owl:NamedIndividual .
+e:BinderNode a owl:NamedIndividual .
+e:IdentityRole a owl:NamedIndividual .
+e:DefinitionRole a owl:NamedIndividual .
+e:ModelEquationRole a owl:NamedIndividual .
+e:InequalityRole a owl:NamedIndividual .
+e:ConstraintRole a owl:NamedIndividual .
+e:GeneralExpressionRole a owl:NamedIndividual .
+
+# Alpha 7 quantity profile
+e:QuantityKind a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityKind"@en ; rdfs:comment "Semantic kind of measurable magnitude, distinct from its dimension."@en .
+e:QuantityUnit a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityUnit"@en ; rdfs:comment "Unit or scale used to express a quantity kind."@en .
+e:QuantityValue a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "QuantityValue"@en ; rdfs:comment "Recorded numeric magnitude with explicit kind and unit."@en .
+e:QuantityDimension a owl:Class ; rdfs:subClassOf e:AbstractObject ; rdfs:label "QuantityDimension"@en ; rdfs:comment "Dimensional category in the bounded quantity profile."@en .
+e:quantityKind a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityKind ; rdfs:label "quantityKind"@en ; rdfs:comment "Semantic kind of recorded magnitude."@en .
+e:quantityUnit a owl:ObjectProperty ; rdfs:domain e:QuantityValue ; rdfs:range e:QuantityUnit ; rdfs:label "quantityUnit"@en ; rdfs:comment "Unit of the recorded magnitude."@en .
+e:kindDimension a owl:ObjectProperty ; rdfs:domain e:QuantityKind ; rdfs:range e:QuantityDimension ; rdfs:label "kindDimension"@en ; rdfs:comment "Dimension associated with a kind."@en .
+e:unitDimension a owl:ObjectProperty ; rdfs:domain e:QuantityUnit ; rdfs:range e:QuantityDimension ; rdfs:label "unitDimension"@en ; rdfs:comment "Dimension associated with a unit."@en .
+e:quantityNumber a owl:DatatypeProperty ; rdfs:domain e:QuantityValue ; rdfs:range xsd:decimal ; rdfs:label "quantityNumber"@en ; rdfs:comment "Exact finite decimal magnitude."@en .
+e:MoneyDimension a e:QuantityDimension .
+e:RatioDimension a e:QuantityDimension .
+e:TimeDimension a e:QuantityDimension .
+e:MonetaryAmount a e:QuantityKind ; e:kindDimension e:MoneyDimension .
+e:Probability a e:QuantityKind ; e:kindDimension e:RatioDimension .
+e:RateDifference a e:QuantityKind ; e:kindDimension e:RatioDimension .
+e:ElapsedDuration a e:QuantityKind ; e:kindDimension e:TimeDimension .
+e:GBP a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+e:USD a e:QuantityUnit ; e:unitDimension e:MoneyDimension .
+e:PureRatio a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:Percent a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:BasisPoint a e:QuantityUnit ; e:unitDimension e:RatioDimension .
+e:Second a e:QuantityUnit ; e:unitDimension e:TimeDimension .
+e:Minute a e:QuantityUnit ; e:unitDimension e:TimeDimension .
+
+# Alpha 8 bounded optimisation and probability profiles
+e:OptimisationProblem a owl:Class ; rdfs:label "OptimisationProblem"@en ; rdfs:comment "Specification of an objective, decision symbols and admissibility conditions."@en ; rdfs:subClassOf e:InformationContent .
+e:ProbabilitySpace a owl:Class ; rdfs:label "ProbabilitySpace"@en ; rdfs:comment "Sample space, event sigma algebra and probability measure."@en ; rdfs:subClassOf e:MathematicalObject .
+e:FiniteProbabilitySpace a owl:Class ; rdfs:label "FiniteProbabilitySpace"@en ; rdfs:comment "Finite nonempty sample space with its full power set and explicit atomic masses."@en ; rdfs:subClassOf e:ProbabilitySpace .
+e:ProbabilityAtom a owl:Class ; rdfs:label "ProbabilityAtom"@en ; rdfs:comment "Mass assignment to one outcome in a finite probability space."@en ; rdfs:subClassOf e:InformationContent .
+e:RandomVariable a owl:Class ; rdfs:label "RandomVariable"@en ; rdfs:comment "Measurable mapping from a probability space to a measurable target."@en ; rdfs:subClassOf e:MathematicalFunction .
+e:FiniteRandomVariable a owl:Class ; rdfs:label "FiniteRandomVariable"@en ; rdfs:comment "Real-valued random variable with explicit values on finite outcomes."@en ; rdfs:subClassOf e:RandomVariable .
+e:OutcomeValue a owl:Class ; rdfs:label "OutcomeValue"@en ; rdfs:comment "Assignment of a real value to an outcome."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalInference a owl:Class ; rdfs:label "StatisticalInference"@en ; rdfs:comment "Specified inferential procedure and its target."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalEstimate a owl:Class ; rdfs:label "StatisticalEstimate"@en ; rdfs:comment "Recorded estimate produced by an inferential procedure."@en ; rdfs:subClassOf e:InformationContent .
+e:StatisticalDataset a owl:Class ; rdfs:label "StatisticalDataset"@en ; rdfs:comment "Identified collection of observations."@en ; rdfs:subClassOf e:InformationContent .
+e:objectiveExpression a owl:ObjectProperty ; rdfs:label "objectiveExpression"@en ; rdfs:comment "Explicit objectiveExpression link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalExpressionRecord .
+e:decisionSymbol a owl:ObjectProperty ; rdfs:label "decisionSymbol"@en ; rdfs:comment "Explicit decisionSymbol link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalSymbol .
+e:constraintExpression a owl:ObjectProperty ; rdfs:label "constraintExpression"@en ; rdfs:comment "Explicit constraintExpression link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem ; rdfs:range e:MathematicalExpressionRecord .
+e:optimisationDirection a owl:ObjectProperty ; rdfs:label "optimisationDirection"@en ; rdfs:comment "Explicit optimisationDirection link in the bounded mathematical profile."@en ; rdfs:domain e:OptimisationProblem .
+e:sampleOutcome a owl:ObjectProperty ; rdfs:label "sampleOutcome"@en ; rdfs:comment "Explicit sampleOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteProbabilitySpace ; rdfs:range e:MathematicalObject .
+e:atomicMass a owl:ObjectProperty ; rdfs:label "atomicMass"@en ; rdfs:comment "Explicit atomicMass link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteProbabilitySpace ; rdfs:range e:ProbabilityAtom .
+e:massOutcome a owl:ObjectProperty ; rdfs:label "massOutcome"@en ; rdfs:comment "Explicit massOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range e:MathematicalObject .
+e:randomSpace a owl:ObjectProperty ; rdfs:label "randomSpace"@en ; rdfs:comment "Explicit randomSpace link in the bounded mathematical profile."@en ; rdfs:domain e:RandomVariable ; rdfs:range e:ProbabilitySpace .
+e:outcomeAssignment a owl:ObjectProperty ; rdfs:label "outcomeAssignment"@en ; rdfs:comment "Explicit outcomeAssignment link in the bounded mathematical profile."@en ; rdfs:domain e:FiniteRandomVariable ; rdfs:range e:OutcomeValue .
+e:assignedOutcome a owl:ObjectProperty ; rdfs:label "assignedOutcome"@en ; rdfs:comment "Explicit assignedOutcome link in the bounded mathematical profile."@en ; rdfs:domain e:OutcomeValue ; rdfs:range e:MathematicalObject .
+e:inferenceDataset a owl:ObjectProperty ; rdfs:label "inferenceDataset"@en ; rdfs:comment "Explicit inferenceDataset link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference ; rdfs:range e:StatisticalDataset .
+e:inferenceTarget a owl:ObjectProperty ; rdfs:label "inferenceTarget"@en ; rdfs:comment "Explicit inferenceTarget link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference ; rdfs:range e:MathematicalSymbol .
+e:inferenceMethod a owl:ObjectProperty ; rdfs:label "inferenceMethod"@en ; rdfs:comment "Explicit inferenceMethod link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalInference .
+e:estimateProcedure a owl:ObjectProperty ; rdfs:label "estimateProcedure"@en ; rdfs:comment "Explicit estimateProcedure link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:StatisticalInference .
+e:estimateQuantity a owl:ObjectProperty ; rdfs:label "estimateQuantity"@en ; rdfs:comment "Explicit estimateQuantity link in the bounded mathematical profile."@en ; rdfs:domain e:StatisticalEstimate ; rdfs:range e:QuantityValue .
+e:massNumber a owl:DatatypeProperty ; rdfs:label "massNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:ProbabilityAtom ; rdfs:range xsd:decimal .
+e:assignedNumber a owl:DatatypeProperty ; rdfs:label "assignedNumber"@en ; rdfs:comment "Exact finite decimal value."@en ; rdfs:domain e:OutcomeValue ; rdfs:range xsd:decimal .
+e:Minimise a owl:NamedIndividual .
+e:Maximise a owl:NamedIndividual .
+e:PointEstimation a owl:NamedIndividual .
+e:IntervalEstimation a owl:NamedIndividual .
+e:HypothesisTesting a owl:NamedIndividual .
+
+# Alpha 9: model-local causal graph and uncertainty descriptions
+e:CausalGraph a owl:Class ; rdfs:label "CausalGraph"@en ; rdfs:comment "Declared causal graph structure, not a verified causal theory."@en ; rdfs:subClassOf e:InformationContent .
+e:CausalEdge a owl:Class ; rdfs:label "CausalEdge"@en ; rdfs:comment "Directed causal assumption within a graph."@en ; rdfs:subClassOf e:InformationContent .
+e:CausalQuery a owl:Class ; rdfs:label "CausalQuery"@en ; rdfs:comment "Specification of a question under a declared causal graph."@en ; rdfs:subClassOf e:InformationContent .
+e:InterventionAssignment a owl:Class ; rdfs:label "InterventionAssignment"@en ; rdfs:comment "Variable-value assignment usable in an observation or hypothetical intervention."@en ; rdfs:subClassOf e:InformationContent .
+e:UncertaintyDescription a owl:Class ; rdfs:label "UncertaintyDescription"@en ; rdfs:comment "Method-qualified description of uncertainty, not a generic truth score."@en ; rdfs:subClassOf e:InformationContent .
+e:graphVariable a owl:ObjectProperty ; rdfs:label "graphVariable"@en ; rdfs:comment "Variable belonging to the specified graph."@en ; rdfs:domain e:CausalGraph ; rdfs:range e:MathematicalSymbol .
+e:graphEdge a owl:ObjectProperty ; rdfs:label "graphEdge"@en ; rdfs:comment "Model-local directed edge, not a world-level causal fact."@en ; rdfs:domain e:CausalGraph ; rdfs:range e:CausalEdge .
+e:graphProfile a owl:ObjectProperty ; rdfs:label "graphProfile"@en ; rdfs:comment "Declared graph validation profile."@en ; rdfs:domain e:CausalGraph .
+e:edgeCause a owl:ObjectProperty ; rdfs:label "edgeCause"@en ; rdfs:comment "Tail of a model-local causal edge."@en ; rdfs:domain e:CausalEdge ; rdfs:range e:MathematicalSymbol .
+e:edgeEffect a owl:ObjectProperty ; rdfs:label "edgeEffect"@en ; rdfs:comment "Head of a model-local causal edge."@en ; rdfs:domain e:CausalEdge ; rdfs:range e:MathematicalSymbol .
+e:queryGraph a owl:ObjectProperty ; rdfs:label "queryGraph"@en ; rdfs:comment "Graph assumed by a causal query."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:CausalGraph .
+e:queryMode a owl:ObjectProperty ; rdfs:label "queryMode"@en ; rdfs:comment "Observational, interventional or counterfactual query mode."@en ; rdfs:domain e:CausalQuery .
+e:queryOutcome a owl:ObjectProperty ; rdfs:label "queryOutcome"@en ; rdfs:comment "Outcome variable of the query."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:MathematicalSymbol .
+e:queryObservation a owl:ObjectProperty ; rdfs:label "queryObservation"@en ; rdfs:comment "Observed assignment, not an intervention."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:InterventionAssignment .
+e:queryIntervention a owl:ObjectProperty ; rdfs:label "queryIntervention"@en ; rdfs:comment "Hypothetical fixed assignment under intervention."@en ; rdfs:domain e:CausalQuery ; rdfs:range e:InterventionAssignment .
+e:assignmentVariable a owl:ObjectProperty ; rdfs:label "assignmentVariable"@en ; rdfs:comment "Variable assigned a value."@en ; rdfs:domain e:InterventionAssignment ; rdfs:range e:MathematicalSymbol .
+e:uncertaintyTarget a owl:ObjectProperty ; rdfs:label "uncertaintyTarget"@en ; rdfs:comment "Explicit target of uncertainty description."@en ; rdfs:domain e:UncertaintyDescription .
+e:uncertaintyKind a owl:ObjectProperty ; rdfs:label "uncertaintyKind"@en ; rdfs:comment "Declared uncertainty category."@en ; rdfs:domain e:UncertaintyDescription .
+e:uncertaintyMethod a owl:ObjectProperty ; rdfs:label "uncertaintyMethod"@en ; rdfs:comment "Method underlying the description."@en ; rdfs:domain e:UncertaintyDescription ; rdfs:range e:AssessmentMethod .
+e:assignmentNumber a owl:DatatypeProperty ; rdfs:label "assignmentNumber"@en ; rdfs:comment "Exact finite decimal assigned value."@en ; rdfs:domain e:InterventionAssignment ; rdfs:range xsd:decimal .
+e:AcyclicGraphProfile a owl:NamedIndividual .
+e:FeedbackGraphProfile a owl:NamedIndividual .
+e:ObservationalQuery a owl:NamedIndividual .
+e:InterventionalQuery a owl:NamedIndividual .
+e:CounterfactualQuery a owl:NamedIndividual .
+e:AleatoryUncertainty a owl:NamedIndividual .
+e:ParameterUncertainty a owl:NamedIndividual .
+e:StructuralUncertainty a owl:NamedIndividual .
+e:AmbiguityUncertainty a owl:NamedIndividual .
+
+# Proposed controlled-vocabulary annotations; pending review.
+<https://w3id.org/effo/AcyclicGraphProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Acyclic Graph Profile"@en .
+<https://w3id.org/effo/AcyclicGraphProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Causal graph profile requiring a directed acyclic structure."@en .
+<https://w3id.org/effo/Add> <http://www.w3.org/2000/01/rdf-schema#label> "Add"@en .
+<https://w3id.org/effo/Add> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary real addition operator designation."@en .
+<https://w3id.org/effo/Affirmed> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion stance advancing the referenced proposition."@en .
+<https://w3id.org/effo/AleatoryUncertainty> <http://www.w3.org/2000/01/rdf-schema#label> "Aleatory Uncertainty"@en .
+<https://w3id.org/effo/AleatoryUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Uncertainty category concerning variation or randomness in the represented process."@en .
+<https://w3id.org/effo/AlternativeFormulationComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for an alternative model formulation."@en .
+<https://w3id.org/effo/AmbiguityUncertainty> <http://www.w3.org/2000/01/rdf-schema#label> "Ambiguity Uncertainty"@en .
+<https://w3id.org/effo/AmbiguityUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Uncertainty category concerning incomplete specification of the probability or model description."@en .
+<https://w3id.org/effo/AndMath> <http://www.w3.org/2000/01/rdf-schema#label> "And Math"@en .
+<https://w3id.org/effo/AndMath> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary Boolean conjunction operator designation."@en .
+<https://w3id.org/effo/ApplicationNode> <http://www.w3.org/2000/01/rdf-schema#label> "Application Node"@en .
+<https://w3id.org/effo/ApplicationNode> <http://www.w3.org/2000/01/rdf-schema#comment> "Mathematical expression constructor applying an operator to an ordered argument list."@en .
+<https://w3id.org/effo/Approved> <http://www.w3.org/2000/01/rdf-schema#comment> "Record workflow status subject to the mandatory approved-record validation profile; not a guarantee of truth."@en .
+<https://w3id.org/effo/AssumptionRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific role of a proposition adopted as an assumption in a specified context."@en .
+<https://w3id.org/effo/Author> <http://www.w3.org/2000/01/rdf-schema#comment> "Contributor role designating authorship of the identified source version."@en .
+<https://w3id.org/effo/BasisPoint> <http://www.w3.org/2000/01/rdf-schema#label> "Basis Point"@en .
+<https://w3id.org/effo/BasisPoint> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for one ten-thousandth of a unit ratio."@en .
+<https://w3id.org/effo/BinderNode> <http://www.w3.org/2000/01/rdf-schema#label> "Binder Node"@en .
+<https://w3id.org/effo/BinderNode> <http://www.w3.org/2000/01/rdf-schema#comment> "Mathematical expression constructor introducing a bound symbol within its body."@en .
+<https://w3id.org/effo/BooleanSort> <http://www.w3.org/2000/01/rdf-schema#label> "Boolean Sort"@en .
+<https://w3id.org/effo/BooleanSort> <http://www.w3.org/2000/01/rdf-schema#comment> "Sort designating truth-valued mathematical expressions in the bounded profile."@en .
+<https://w3id.org/effo/Candidate> <http://www.w3.org/2000/01/rdf-schema#comment> "Review status indicating a record has not been approved under the applicable workflow."@en .
+<https://w3id.org/effo/Challenges> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment conclusion that the cited evidence challenges the specified target."@en .
+<https://w3id.org/effo/CivilDate> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison domain for calendar dates without time-of-day coordinates."@en .
+<https://w3id.org/effo/ConditionalEquivalenceComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for claimed equivalence under stated conditions, not unconditional identity."@en .
+<https://w3id.org/effo/ConstraintRole> <http://www.w3.org/2000/01/rdf-schema#label> "Constraint Role"@en .
+<https://w3id.org/effo/ConstraintRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared expression role designating a restriction on admissible values or decisions."@en .
+<https://w3id.org/effo/CorpusDerived> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion provenance profile for content extracted from an identified source."@en .
+<https://w3id.org/effo/CounterfactualQuery> <http://www.w3.org/2000/01/rdf-schema#label> "Counterfactual Query"@en .
+<https://w3id.org/effo/CounterfactualQuery> <http://www.w3.org/2000/01/rdf-schema#comment> "Causal query mode with recorded observation and intervention assignments in the same model; not a computed counterfactual result."@en .
+<https://w3id.org/effo/DefinitionRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Contextual role designating content or an expression used to define a term or mathematical object."@en .
+<https://w3id.org/effo/Denied> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion stance rejecting the referenced proposition, not an automatic affirmation of negated content."@en .
+<https://w3id.org/effo/Derived> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion provenance profile for a record derived from input assertions by an identified activity."@en .
+<https://w3id.org/effo/Dimensionless> <http://www.w3.org/2000/01/rdf-schema#comment> "Unit designation used for numerical assessment scales without a physical dimension; not a universal conversion rule."@en .
+<https://w3id.org/effo/Direct> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion provenance profile for a record attributed to an original assertion act."@en .
+<https://w3id.org/effo/Divide> <http://www.w3.org/2000/01/rdf-schema#label> "Divide"@en .
+<https://w3id.org/effo/Divide> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary real division operator designation, first operand divided by second, subject to a nonzero divisor."@en .
+<https://w3id.org/effo/Editor> <http://www.w3.org/2000/01/rdf-schema#comment> "Contributor role designating editorial contribution to the identified source version."@en .
+<https://w3id.org/effo/ElapsedDuration> <http://www.w3.org/2000/01/rdf-schema#label> "Elapsed Duration"@en .
+<https://w3id.org/effo/ElapsedDuration> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity kind for elapsed time rather than a calendar date or instant."@en .
+<https://w3id.org/effo/EpistemicEvaluation> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment category evaluating a proposition or assertion record using explicit evidence."@en .
+<https://w3id.org/effo/EqualReal> <http://www.w3.org/2000/01/rdf-schema#label> "Equal Real"@en .
+<https://w3id.org/effo/EqualReal> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary real equality operator designation returning a Boolean expression."@en .
+<https://w3id.org/effo/Exact> <http://www.w3.org/2000/01/rdf-schema#comment> "Endpoint mode with one declared value in its comparison domain."@en .
+<https://w3id.org/effo/ExistsReal> <http://www.w3.org/2000/01/rdf-schema#label> "Exists Real"@en .
+<https://w3id.org/effo/ExistsReal> <http://www.w3.org/2000/01/rdf-schema#comment> "Existential quantifier designation binding a real-valued symbol in a Boolean body."@en .
+<https://w3id.org/effo/ExtensionComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for a claimed extension of a model formulation."@en .
+<https://w3id.org/effo/ExtensionContribution> <http://www.w3.org/2000/01/rdf-schema#comment> "Contribution designation for a claimed extension of scientific content."@en .
+<https://w3id.org/effo/ExtractionConfidence> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment category concerning the extraction activity, not the truth of the proposition."@en .
+<https://w3id.org/effo/FeedbackGraphProfile> <http://www.w3.org/2000/01/rdf-schema#label> "Feedback Graph Profile"@en .
+<https://w3id.org/effo/FeedbackGraphProfile> <http://www.w3.org/2000/01/rdf-schema#comment> "Causal graph profile permitting directed feedback cycles under the declared model."@en .
+<https://w3id.org/effo/ForAllReal> <http://www.w3.org/2000/01/rdf-schema#label> "For All Real"@en .
+<https://w3id.org/effo/ForAllReal> <http://www.w3.org/2000/01/rdf-schema#comment> "Universal quantifier designation binding a real-valued symbol in a Boolean body."@en .
+<https://w3id.org/effo/FormalisationContribution> <http://www.w3.org/2000/01/rdf-schema#comment> "Contribution designation for a claimed formalisation of scientific content."@en .
+<https://w3id.org/effo/GBP> <http://www.w3.org/2000/01/rdf-schema#label> "GBP"@en .
+<https://w3id.org/effo/GBP> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for pounds sterling in the bounded monetary profile."@en .
+<https://w3id.org/effo/GeneralExpressionRole> <http://www.w3.org/2000/01/rdf-schema#label> "General Expression Role"@en .
+<https://w3id.org/effo/GeneralExpressionRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared role of a mathematical expression without a more specific listed purpose."@en .
+<https://w3id.org/effo/GeneralisationComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for a claimed generalisation of a model formulation."@en .
+<https://w3id.org/effo/HypothesisRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific role of a proposition put forward for investigation in a specified context."@en .
+<https://w3id.org/effo/HypothesisTesting> <http://www.w3.org/2000/01/rdf-schema#label> "Hypothesis Testing"@en .
+<https://w3id.org/effo/HypothesisTesting> <http://www.w3.org/2000/01/rdf-schema#comment> "Statistical procedure designation for testing a stated hypothesis."@en .
+<https://w3id.org/effo/IdentityRole> <http://www.w3.org/2000/01/rdf-schema#label> "Identity Role"@en .
+<https://w3id.org/effo/IdentityRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared expression role designating a mathematical identity without independently establishing its truth."@en .
+<https://w3id.org/effo/Imprecise> <http://www.w3.org/2000/01/rdf-schema#comment> "Endpoint mode with inclusive earliest and latest possible values."@en .
+<https://w3id.org/effo/Inconclusive> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment conclusion that the cited evidence does not resolve the evaluation."@en .
+<https://w3id.org/effo/InequalityRole> <http://www.w3.org/2000/01/rdf-schema#label> "Inequality Role"@en .
+<https://w3id.org/effo/InequalityRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared expression role designating an inequality."@en .
+<https://w3id.org/effo/Instant> <http://www.w3.org/2000/01/rdf-schema#comment> "Temporal extent represented by a single endpoint."@en .
+<https://w3id.org/effo/Interval> <http://www.w3.org/2000/01/rdf-schema#comment> "Temporal extent with a start endpoint and an exclusive end endpoint; endpoint modes separately determine precision or boundedness."@en .
+<https://w3id.org/effo/IntervalEstimation> <http://www.w3.org/2000/01/rdf-schema#label> "Interval Estimation"@en .
+<https://w3id.org/effo/IntervalEstimation> <http://www.w3.org/2000/01/rdf-schema#comment> "Statistical procedure designation for estimating a target by an interval."@en .
+<https://w3id.org/effo/InterventionalQuery> <http://www.w3.org/2000/01/rdf-schema#label> "Interventional Query"@en .
+<https://w3id.org/effo/InterventionalQuery> <http://www.w3.org/2000/01/rdf-schema#comment> "Causal query mode specifying a hypothetical intervention in a model."@en .
+<https://w3id.org/effo/IntroductionContribution> <http://www.w3.org/2000/01/rdf-schema#comment> "Contribution designation for a claimed introduction of scientific content."@en .
+<https://w3id.org/effo/LessReal> <http://www.w3.org/2000/01/rdf-schema#label> "Less Real"@en .
+<https://w3id.org/effo/LessReal> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary strict real less-than operator designation returning a Boolean expression."@en .
+<https://w3id.org/effo/LimitationRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific role of content describing a limitation of a specified context."@en .
+<https://w3id.org/effo/Maximise> <http://www.w3.org/2000/01/rdf-schema#label> "Maximise"@en .
+<https://w3id.org/effo/Maximise> <http://www.w3.org/2000/01/rdf-schema#comment> "Optimisation direction seeking the largest objective value over admissible decisions."@en .
+<https://w3id.org/effo/Minimise> <http://www.w3.org/2000/01/rdf-schema#label> "Minimise"@en .
+<https://w3id.org/effo/Minimise> <http://www.w3.org/2000/01/rdf-schema#comment> "Optimisation direction seeking the smallest objective value over admissible decisions."@en .
+<https://w3id.org/effo/Minute> <http://www.w3.org/2000/01/rdf-schema#label> "Minute"@en .
+<https://w3id.org/effo/Minute> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for elapsed minutes, each equal to sixty seconds."@en .
+<https://w3id.org/effo/ModelEquationRole> <http://www.w3.org/2000/01/rdf-schema#label> "Model Equation Role"@en .
+<https://w3id.org/effo/ModelEquationRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Declared expression role designating an equation of a model specification."@en .
+<https://w3id.org/effo/ModelUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment category concerning model-related uncertainty of a proposition."@en .
+<https://w3id.org/effo/MonetaryAmount> <http://www.w3.org/2000/01/rdf-schema#label> "Monetary Amount"@en .
+<https://w3id.org/effo/MonetaryAmount> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity kind for monetary magnitudes with an explicit currency unit."@en .
+<https://w3id.org/effo/MoneyDimension> <http://www.w3.org/2000/01/rdf-schema#label> "Money Dimension"@en .
+<https://w3id.org/effo/MoneyDimension> <http://www.w3.org/2000/01/rdf-schema#comment> "Dimensional category for monetary magnitudes in the bounded quantity profile."@en .
+<https://w3id.org/effo/Multiply> <http://www.w3.org/2000/01/rdf-schema#label> "Multiply"@en .
+<https://w3id.org/effo/Multiply> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary real multiplication operator designation."@en .
+<https://w3id.org/effo/NecessaryConditionRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific role designating a recorded necessary condition, not a verified necessity proof."@en .
+<https://w3id.org/effo/NotApplicable> <http://www.w3.org/2000/01/rdf-schema#comment> "Qualification state explicitly indicating that the qualification does not apply."@en .
+<https://w3id.org/effo/NotMath> <http://www.w3.org/2000/01/rdf-schema#label> "Not Math"@en .
+<https://w3id.org/effo/NotMath> <http://www.w3.org/2000/01/rdf-schema#comment> "Unary Boolean negation operator designation."@en .
+<https://w3id.org/effo/NumberNode> <http://www.w3.org/2000/01/rdf-schema#label> "Number Node"@en .
+<https://w3id.org/effo/NumberNode> <http://www.w3.org/2000/01/rdf-schema#comment> "Mathematical expression constructor for an explicitly recorded numeric literal."@en .
+<https://w3id.org/effo/ObservationalQuery> <http://www.w3.org/2000/01/rdf-schema#label> "Observational Query"@en .
+<https://w3id.org/effo/ObservationalQuery> <http://www.w3.org/2000/01/rdf-schema#comment> "Causal query mode concerning observations without a declared intervention."@en .
+<https://w3id.org/effo/OffsetInstant> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison domain for instants with an explicit UTC offset."@en .
+<https://w3id.org/effo/ParameterUncertainty> <http://www.w3.org/2000/01/rdf-schema#label> "Parameter Uncertainty"@en .
+<https://w3id.org/effo/ParameterUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Uncertainty category concerning unknown parameter values."@en .
+<https://w3id.org/effo/Percent> <http://www.w3.org/2000/01/rdf-schema#label> "Percent"@en .
+<https://w3id.org/effo/Percent> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for one hundredth of a unit ratio."@en .
+<https://w3id.org/effo/PointEstimation> <http://www.w3.org/2000/01/rdf-schema#label> "Point Estimation"@en .
+<https://w3id.org/effo/PointEstimation> <http://www.w3.org/2000/01/rdf-schema#comment> "Statistical procedure designation for estimating a target by a point value."@en .
+<https://w3id.org/effo/Probability> <http://www.w3.org/2000/01/rdf-schema#label> "Probability"@en .
+<https://w3id.org/effo/Probability> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity kind for a probability magnitude, distinct from a rate difference."@en .
+<https://w3id.org/effo/PureRatio> <http://www.w3.org/2000/01/rdf-schema#label> "Pure Ratio"@en .
+<https://w3id.org/effo/PureRatio> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for a ratio on the unit scale."@en .
+<https://w3id.org/effo/Questioned> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion stance expressing doubt or raising a question about the proposition."@en .
+<https://w3id.org/effo/RateDifference> <http://www.w3.org/2000/01/rdf-schema#label> "Rate Difference"@en .
+<https://w3id.org/effo/RateDifference> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity kind for a difference between rates, distinct from a probability."@en .
+<https://w3id.org/effo/RatioDimension> <http://www.w3.org/2000/01/rdf-schema#label> "Ratio Dimension"@en .
+<https://w3id.org/effo/RatioDimension> <http://www.w3.org/2000/01/rdf-schema#comment> "Dimensional category for ratio-valued magnitudes; different quantity kinds remain distinct."@en .
+<https://w3id.org/effo/RealSort> <http://www.w3.org/2000/01/rdf-schema#label> "Real Sort"@en .
+<https://w3id.org/effo/RealSort> <http://www.w3.org/2000/01/rdf-schema#comment> "Sort designating real-valued mathematical expressions in the bounded profile."@en .
+<https://w3id.org/effo/RelaxationComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for a claimed relaxation of restrictions in a formulation."@en .
+<https://w3id.org/effo/Reported> <http://www.w3.org/2000/01/rdf-schema#comment> "Assertion stance recording the proposition as reported without automatically endorsing it."@en .
+<https://w3id.org/effo/Second> <http://www.w3.org/2000/01/rdf-schema#label> "Second"@en .
+<https://w3id.org/effo/Second> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for elapsed seconds."@en .
+<https://w3id.org/effo/SourceReliability> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment category concerning the reliability of an identified source version."@en .
+<https://w3id.org/effo/SpecialisationComparison> <http://www.w3.org/2000/01/rdf-schema#comment> "Comparison designation for a claimed specialisation of a model formulation."@en .
+<https://w3id.org/effo/Specified> <http://www.w3.org/2000/01/rdf-schema#comment> "Qualification state indicating that a contextual specification is supplied; not a guarantee that all substantive conditions are known or satisfied."@en .
+<https://w3id.org/effo/StatisticalUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment category concerning statistical uncertainty of a proposition."@en .
+<https://w3id.org/effo/StructuralUncertainty> <http://www.w3.org/2000/01/rdf-schema#label> "Structural Uncertainty"@en .
+<https://w3id.org/effo/StructuralUncertainty> <http://www.w3.org/2000/01/rdf-schema#comment> "Uncertainty category concerning uncertainty about the model structure."@en .
+<https://w3id.org/effo/Subtract> <http://www.w3.org/2000/01/rdf-schema#label> "Subtract"@en .
+<https://w3id.org/effo/Subtract> <http://www.w3.org/2000/01/rdf-schema#comment> "Binary real subtraction operator designation, first operand minus second."@en .
+<https://w3id.org/effo/SufficientConditionRole> <http://www.w3.org/2000/01/rdf-schema#comment> "Scientific role designating a recorded sufficient condition, not a verified sufficiency proof."@en .
+<https://w3id.org/effo/Supports> <http://www.w3.org/2000/01/rdf-schema#comment> "Assessment conclusion that the cited evidence supports the specified target."@en .
+<https://w3id.org/effo/SymbolNode> <http://www.w3.org/2000/01/rdf-schema#label> "Symbol Node"@en .
+<https://w3id.org/effo/SymbolNode> <http://www.w3.org/2000/01/rdf-schema#comment> "Mathematical expression constructor referencing an identified symbol."@en .
+<https://w3id.org/effo/TimeDimension> <http://www.w3.org/2000/01/rdf-schema#label> "Time Dimension"@en .
+<https://w3id.org/effo/TimeDimension> <http://www.w3.org/2000/01/rdf-schema#comment> "Dimensional category for elapsed time magnitudes."@en .
+<https://w3id.org/effo/USD> <http://www.w3.org/2000/01/rdf-schema#label> "USD"@en .
+<https://w3id.org/effo/USD> <http://www.w3.org/2000/01/rdf-schema#comment> "Quantity unit designation for United States dollars in the bounded monetary profile."@en .
+<https://w3id.org/effo/Unbounded> <http://www.w3.org/2000/01/rdf-schema#comment> "Endpoint mode denoting the absence of a finite bound on the relevant side."@en .
+<https://w3id.org/effo/Unknown> <http://www.w3.org/2000/01/rdf-schema#comment> "Qualification state or endpoint mode indicating unresolved information; distinct from false, not applicable and unbounded."@en .

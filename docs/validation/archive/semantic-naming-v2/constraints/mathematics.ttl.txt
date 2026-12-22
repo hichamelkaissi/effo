@@ -1,0 +1,11 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+e:MathRecordShape a sh:NodeShape ; sh:targetClass e:MathematicalExpressionRecord ;
+ sh:nodeKind sh:IRI ; sh:property [ sh:path e:mathRoot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:MathematicalExpression ] ;
+ sh:property [ sh:path e:mathContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:mathExpressionRole ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:IdentityRole e:DefinitionRole e:ModelEquationRole e:InequalityRole e:ConstraintRole e:GeneralExpressionRole) ] .
+e:MathSymbolShape a sh:NodeShape ; sh:targetClass e:MathematicalSymbol ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:symbolScope ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:mathSort ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:RealSort e:BooleanSort) ] ;
+ sh:property [ sh:path e:symbolGlyph ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .

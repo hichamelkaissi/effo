@@ -1,0 +1,71 @@
+# Illustrative data, not factual market evidence. FIM1-FIM3 synthetic IDs are reused.
+# A specified settlement, separately identified activities and an alleged clearing result differ.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix t: <urn:effo:fim3:finance:> .
+@prefix s: <urn:effo:fim4:finance:> .
+@prefix r: <urn:effo:fim4:review:> .
+
+s:secondarySettlementSpecification a e:ClearingSettlementSpecification ;
+  e:clearingSubject f:bond ;
+  e:clearingInfrastructure s:independentRegistry ;
+  e:clearingParticipant f:subscriber, f:subsequentInvestor ;
+  e:clearingTradingAccount t:secondaryBondTrading ;
+  e:clearingInstruction s:paymentInstruction ;
+  e:clearingNettingRecord s:possibleNettingSet ;
+  e:clearingTransaction f:secondaryTransaction ;
+  e:clearingPayment s:independentlyRecordedPayment ;
+  e:clearingSettlementActivity s:independentlyRecordedSettlement ;
+  e:clearingObligation s:transferObligation ;
+  e:clearingContext f:secondaryContext ;
+  e:clearingSource f:dealerReport ;
+  e:clearingProposition s:reportedSettlementClaim ;
+  e:clearingModel s:conditionalMechanism .
+s:independentRegistry a e:Entity .
+s:transferObligation a e:EconomicObligation ; e:obligor f:subscriber .
+s:paymentInstruction a e:FinancialNetworkPaymentInstruction ;
+  e:fnInstructionSource f:dealerReport .
+s:possibleNettingSet a e:FinancialNetworkNettingSet ;
+  e:fnNetSetSource f:dealerReport .
+s:conditionalMechanism a e:ModelSpecification .
+s:independentlyRecordedPayment a e:PaymentActivity ;
+  e:paymentFrom f:subsequentInvestor ; e:paymentTo f:subscriber ;
+  e:activityContext f:secondaryContext .
+s:independentlyRecordedSettlement a e:SettlementActivity ;
+  e:settlementPayment s:independentlyRecordedPayment ;
+  e:activityContext f:secondaryContext .
+s:reportedSettlementClaim a e:Proposition ; e:hasApplicability f:publishedScope .
+s:settlementAssertion a e:AssertionRecord ; e:assertsContent s:reportedSettlementClaim ;
+  e:hasProvenance f:dealerTrail .
+s:settlementAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget s:reportedSettlementClaim ; e:hasEvidence f:dealerEvidence ;
+  e:assessmentConclusion e:Inconclusive .
+
+# A different source describes a possible process with NO independently identified events.
+s:proposedClearing a e:ClearingSettlementSpecification ;
+  e:clearingSubject f:bond ; e:clearingInfrastructure s:independentRegistry ;
+  e:clearingTradingAccount t:unmatchedOrder ;
+  e:clearingInstruction s:proposalInstruction ;
+  e:clearingNettingRecord s:modelledNetting ;
+  e:clearingContext f:secondaryContext ;
+  e:clearingSource f:pricingStudy ; e:clearingProposition f:modelValueClaim ;
+  e:clearingModel s:conditionalMechanism .
+s:proposalInstruction a e:InformationContent .
+s:modelledNetting a e:InformationContent .
+
+# No other account is silently promoted to settlement; this disputes the interpretation.
+s:contestedSettlement a e:ClearingSettlementSpecification ;
+  e:clearingSubject f:bond ; e:clearingContext f:secondaryContext ;
+  e:clearingSource f:pricingStudy ; e:clearingProposition f:modelValueClaim .
+
+# A property domain gives a genuine RDFS type inference for this previously untyped node.
+s:implicitClearing e:clearingSubject f:share ; e:clearingContext f:primaryContext .
+
+# Only explicitly selected evidence is checked; all other descriptions may be incomplete.
+s:secondarySettlementReview a r:ReadyForClearingReview ;
+  r:record s:secondarySettlementSpecification ;
+  r:source f:dealerReport ; r:context f:secondaryContext ;
+  r:subject f:bond ; r:trading t:secondaryBondTrading ;
+  r:transaction f:secondaryTransaction ; r:instruction s:paymentInstruction ;
+  r:payment s:independentlyRecordedPayment ;
+  r:settlement s:independentlyRecordedSettlement .

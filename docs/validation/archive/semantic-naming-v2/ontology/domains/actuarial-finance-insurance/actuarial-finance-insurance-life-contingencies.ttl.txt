@@ -1,0 +1,404 @@
+# EFFO AFI3: life-contingency and multistate accounts. Model specifications are not world-level events.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:LifeContingencyAssumptionAccount a owl:Class ;
+    rdfs:label "LifeContingencyAssumptionAccount"@en ;
+    rdfs:comment "Assumptions about selection, future improvement, dependency, extrapolation or economic scenarios for life-contingent models; not independently verified facts."@en ;
+    rdfs:subClassOf e:ActuarialAssumptionSet .
+
+e:afi3AnnuityBenefit a owl:ObjectProperty ;
+    rdfs:label "afi3AnnuityBenefit"@en ;
+    rdfs:comment "Modelled contingent annuity benefit."@en ;
+    rdfs:domain e:LifeAnnuityModelAccount ;
+    rdfs:range e:LifeContingentBenefitSpecification .
+
+e:afi3BenefitArrangement a owl:ObjectProperty ;
+    rdfs:label "afi3BenefitArrangement"@en ;
+    rdfs:comment "Referenced arrangement account, not proof an agreement exists."@en ;
+    rdfs:domain e:LifeContingentBenefitSpecification ;
+    rdfs:range e:InsuranceArrangementAccount .
+
+e:afi3BenefitContingency a owl:ObjectProperty ;
+    rdfs:label "afi3BenefitContingency"@en ;
+    rdfs:comment "Condition linked to a benefit description; not realised."@en ;
+    rdfs:domain e:LifeContingentBenefitSpecification ;
+    rdfs:range e:InsuredContingencySpecification .
+
+e:afi3BenefitState a owl:ObjectProperty ;
+    rdfs:label "afi3BenefitState"@en ;
+    rdfs:comment "Model state linked to a benefit description."@en ;
+    rdfs:domain e:LifeContingentBenefitSpecification ;
+    rdfs:range e:LifeCourseStateSpecification .
+
+e:afi3BenefitTransition a owl:ObjectProperty ;
+    rdfs:label "afi3BenefitTransition"@en ;
+    rdfs:comment "Model transition linked to a benefit description."@en ;
+    rdfs:domain e:LifeContingentBenefitSpecification ;
+    rdfs:range e:LifeCourseTransitionSpecification .
+
+e:afi3ComparisonCandidate a owl:ObjectProperty ;
+    rdfs:label "afi3ComparisonCandidate"@en ;
+    rdfs:comment "Competing model in comparison."@en ;
+    rdfs:domain e:LifeModelComparisonAccount ;
+    rdfs:range e:LifeContingencyModelAccount .
+
+e:afi3ComparisonContext a owl:ObjectProperty ;
+    rdfs:label "afi3ComparisonContext"@en ;
+    rdfs:comment "Scope of comparison."@en ;
+    rdfs:domain e:LifeModelComparisonAccount ;
+    rdfs:range e:Context .
+
+e:afi3ComparisonEvidence a owl:ObjectProperty ;
+    rdfs:label "afi3ComparisonEvidence"@en ;
+    rdfs:comment "Evidence relevant to model comparison."@en ;
+    rdfs:domain e:LifeModelComparisonAccount ;
+    rdfs:range e:EvidenceItem .
+
+e:afi3EvidenceGapClaim a owl:ObjectProperty ;
+    rdfs:label "afi3EvidenceGapClaim"@en ;
+    rdfs:comment "Proposition with insufficient or contested warrant."@en ;
+    rdfs:domain e:LifeContingencyEvidenceGapAssessment ;
+    rdfs:range e:Proposition .
+
+e:afi3EvidenceGapModel a owl:ObjectProperty ;
+    rdfs:label "afi3EvidenceGapModel"@en ;
+    rdfs:comment "Model subject to an evidence gap."@en ;
+    rdfs:domain e:LifeContingencyEvidenceGapAssessment ;
+    rdfs:range e:LifeContingencyModelAccount .
+
+e:afi3EvidenceGapSource a owl:ObjectProperty ;
+    rdfs:label "afi3EvidenceGapSource"@en ;
+    rdfs:comment "Source documenting a gap or caveat."@en ;
+    rdfs:domain e:LifeContingencyEvidenceGapAssessment ;
+    rdfs:range e:SourceVersion .
+
+
+e:afi3InsuranceBenefit a owl:ObjectProperty ;
+    rdfs:label "afi3InsuranceBenefit"@en ;
+    rdfs:comment "Modelled insurance benefit."@en ;
+    rdfs:domain e:LifeInsuranceBenefitModelAccount ;
+    rdfs:range e:LifeContingentBenefitSpecification .
+
+e:afi3IntensityContext a owl:ObjectProperty ;
+    rdfs:label "afi3IntensityContext"@en ;
+    rdfs:comment "Scope of transition-intensity specification."@en ;
+    rdfs:domain e:TransitionIntensitySpecification ;
+    rdfs:range e:Context .
+
+e:afi3IntensityMeasurement a owl:ObjectProperty ;
+    rdfs:label "afi3IntensityMeasurement"@en ;
+    rdfs:comment "Measured or estimated intensity represented with unit and context."@en ;
+    rdfs:domain e:TransitionIntensitySpecification ;
+    rdfs:range e:EconomicMeasurementRecord .
+
+e:afi3IntensityMethod a owl:ObjectProperty ;
+    rdfs:label "afi3IntensityMethod"@en ;
+    rdfs:comment "Method or family used to represent intensity."@en ;
+    rdfs:domain e:TransitionIntensitySpecification ;
+    rdfs:range e:AssessmentMethod .
+
+e:afi3ModelAssumptions a owl:ObjectProperty ;
+    rdfs:label "afi3ModelAssumptions"@en ;
+    rdfs:comment "Assumptions used in a life model; their truth is not assumed."@en ;
+    rdfs:domain e:LifeContingencyModelAccount ;
+    rdfs:range e:ActuarialAssumptionSet .
+
+e:afi3ModelContext a owl:ObjectProperty ;
+    rdfs:label "afi3ModelContext"@en ;
+    rdfs:comment "Context of life model applicability."@en ;
+    rdfs:domain e:LifeContingencyModelAccount ;
+    rdfs:range e:Context .
+
+e:afi3ModelContingency a owl:ObjectProperty ;
+    rdfs:label "afi3ModelContingency"@en ;
+    rdfs:comment "Represented contingency, without asserting its occurrence."@en ;
+    rdfs:domain e:LifeContingencyModelAccount ;
+    rdfs:range e:InsuredContingencySpecification .
+
+e:afi3ModelPopulation a owl:ObjectProperty ;
+    rdfs:label "afi3ModelPopulation"@en ;
+    rdfs:comment "Represented population or entity; no unrecorded membership inference."@en ;
+    rdfs:domain e:LifeContingencyModelAccount ;
+    rdfs:range e:Entity .
+
+e:afi3ModelSource a owl:ObjectProperty ;
+    rdfs:label "afi3ModelSource"@en ;
+    rdfs:comment "Versioned source of the model."@en ;
+    rdfs:domain e:LifeContingencyModelAccount ;
+    rdfs:range e:SourceVersion .
+
+e:afi3ModelState a owl:ObjectProperty ;
+    rdfs:label "afi3ModelState"@en ;
+    rdfs:comment "State included in a multistate model."@en ;
+    rdfs:domain e:MultiStateLifeModelAccount ;
+    rdfs:range e:LifeCourseStateSpecification ;
+    rdfs:subPropertyOf e:afi3ModelComponent .
+
+e:afi3ModelTransition a owl:ObjectProperty ;
+    rdfs:label "afi3ModelTransition"@en ;
+    rdfs:comment "Transition specification included in the model."@en ;
+    rdfs:domain e:MultiStateLifeModelAccount ;
+    rdfs:range e:LifeCourseTransitionSpecification ;
+    rdfs:subPropertyOf e:afi3ModelComponent .
+
+e:afi3MorbidityEvidence a owl:ObjectProperty ;
+    rdfs:label "afi3MorbidityEvidence"@en ;
+    rdfs:comment "Evidence associated with a morbidity observation."@en ;
+    rdfs:domain e:MorbidityExperienceAccount ;
+    rdfs:range e:EvidenceItem .
+
+e:afi3MortalityEvidence a owl:ObjectProperty ;
+    rdfs:label "afi3MortalityEvidence"@en ;
+    rdfs:comment "Evidence associated with a mortality observation."@en ;
+    rdfs:domain e:MortalityExperienceAccount ;
+    rdfs:range e:EvidenceItem .
+
+e:afi3ProjectionAmount a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionAmount"@en ;
+    rdfs:comment "Contextual monetary estimate, not actual transfer or booked liability."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:MonetaryValueRecord .
+
+e:afi3ProjectionAssumptions a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionAssumptions"@en ;
+    rdfs:comment "Financial, longevity and other projection assumptions."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:ActuarialAssumptionSet .
+
+e:afi3ProjectionBenefit a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionBenefit"@en ;
+    rdfs:comment "Contingent benefit used in projection."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:LifeContingentBenefitSpecification .
+
+e:afi3ProjectionContext a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionContext"@en ;
+    rdfs:comment "Valuation context and temporal scope."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:Context .
+
+e:afi3ProjectionModel a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionModel"@en ;
+    rdfs:comment "Life model used for a projection."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:LifeContingencyModelAccount .
+
+e:afi3ProjectionSource a owl:ObjectProperty ;
+    rdfs:label "afi3ProjectionSource"@en ;
+    rdfs:comment "Source of projected figures."@en ;
+    rdfs:domain e:LifeContingentCashFlowProjection ;
+    rdfs:range e:SourceVersion .
+
+e:afi3StressAssumptions a owl:ObjectProperty ;
+    rdfs:label "afi3StressAssumptions"@en ;
+    rdfs:comment "Assumptions defining stress scenario."@en ;
+    rdfs:domain e:LifeRiskStressScenario ;
+    rdfs:range e:ActuarialAssumptionSet .
+
+e:afi3StressClaim a owl:ObjectProperty ;
+    rdfs:label "afi3StressClaim"@en ;
+    rdfs:comment "Scenario statement not automatically predictive."@en ;
+    rdfs:domain e:LifeRiskStressScenario ;
+    rdfs:range e:Proposition .
+
+e:afi3StressModel a owl:ObjectProperty ;
+    rdfs:label "afi3StressModel"@en ;
+    rdfs:comment "Model in a hypothetical stress scenario."@en ;
+    rdfs:domain e:LifeRiskStressScenario ;
+    rdfs:range e:LifeContingencyModelAccount .
+
+e:afi3SurvivalExperience a owl:ObjectProperty ;
+    rdfs:label "afi3SurvivalExperience"@en ;
+    rdfs:comment "Experience referenced by survival model."@en ;
+    rdfs:domain e:SurvivalModelAccount ;
+    rdfs:range e:InsuranceExperienceAccount .
+
+e:afi3SurvivalTable a owl:ObjectProperty ;
+    rdfs:label "afi3SurvivalTable"@en ;
+    rdfs:comment "Table interpretation used by a survival model."@en ;
+    rdfs:domain e:SurvivalModelAccount ;
+    rdfs:range e:LifeTableInterpretation .
+
+e:afi3TableAssumptions a owl:ObjectProperty ;
+    rdfs:label "afi3TableAssumptions"@en ;
+    rdfs:comment "Table construction and extrapolation assumptions."@en ;
+    rdfs:domain e:LifeTableInterpretation ;
+    rdfs:range e:ActuarialAssumptionSet .
+
+e:afi3TableContext a owl:ObjectProperty ;
+    rdfs:label "afi3TableContext"@en ;
+    rdfs:comment "Time, territory, selection or other contextual scope."@en ;
+    rdfs:domain e:LifeTableInterpretation ;
+    rdfs:range e:Context .
+
+e:afi3TablePopulation a owl:ObjectProperty ;
+    rdfs:label "afi3TablePopulation"@en ;
+    rdfs:comment "Population described by a table."@en ;
+    rdfs:domain e:LifeTableInterpretation ;
+    rdfs:range e:Entity .
+
+e:afi3TableSource a owl:ObjectProperty ;
+    rdfs:label "afi3TableSource"@en ;
+    rdfs:comment "Version of the source for a life table."@en ;
+    rdfs:domain e:LifeTableInterpretation ;
+    rdfs:range e:SourceVersion .
+
+e:afi3TransitionAssumption a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionAssumption"@en ;
+    rdfs:comment "Conditional assumptions for transition."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:ActuarialAssumptionSet .
+
+e:afi3TransitionContext a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionContext"@en ;
+    rdfs:comment "Context, age or period of transition specification."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:Context .
+
+e:afi3TransitionDestination a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionDestination"@en ;
+    rdfs:comment "Destination model state; may be a previously unknown type."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:LifeCourseStateSpecification .
+
+e:afi3TransitionEvidence a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionEvidence"@en ;
+    rdfs:comment "Evidence informing candidate transition; not proof."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:EvidenceItem .
+
+e:afi3TransitionIntensity a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionIntensity"@en ;
+    rdfs:comment "Optional transition intensity representation."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:TransitionIntensitySpecification .
+
+e:afi3TransitionOrigin a owl:ObjectProperty ;
+    rdfs:label "afi3TransitionOrigin"@en ;
+    rdfs:comment "Originating model state."@en ;
+    rdfs:domain e:LifeCourseTransitionSpecification ;
+    rdfs:range e:LifeCourseStateSpecification .
+
+e:afi3ValidationClaim a owl:ObjectProperty ;
+    rdfs:label "afi3ValidationClaim"@en ;
+    rdfs:comment "Candidate adequacy or limitations proposition, not asserted as true."@en ;
+    rdfs:domain e:LifeModelValidationAssessment ;
+    rdfs:range e:Proposition .
+
+e:afi3ValidationEvidence a owl:ObjectProperty ;
+    rdfs:label "afi3ValidationEvidence"@en ;
+    rdfs:comment "Evidence considered during validation."@en ;
+    rdfs:domain e:LifeModelValidationAssessment ;
+    rdfs:range e:EvidenceItem .
+
+e:afi3ValidationModel a owl:ObjectProperty ;
+    rdfs:label "afi3ValidationModel"@en ;
+    rdfs:comment "Model being assessed."@en ;
+    rdfs:domain e:LifeModelValidationAssessment ;
+    rdfs:range e:LifeContingencyModelAccount .
+
+<https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies> a owl:Ontology ;
+    rdfs:label "EFFO life contingencies and multistate models (AFI3)"@en ;
+    rdfs:comment "Open-world descriptions of survival and multiple-state processes, life contingencies, benefit triggers, population experiences, cash-flow projections, model adequacy, assumptions, and scenarios. Modelling a person in a health state never entails their actual health status, insured event, benefit right, payment, mortality trend, or future outcome. Transition structure is not forced to be Markovian, time-homogeneous, exhaustive or irreversible."@en ;
+    rdfs:seeAlso <https://doi.org/10.1017/9781108784184>,
+        <https://www.eiopa.europa.eu/publications/revised-guidelines-application-life-underwriting-risk-module-solvency-ii-review_en>,
+        <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations> ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies/0.1.0-alpha.2> .
+
+e:LifeAnnuityModelAccount a owl:Class ;
+    rdfs:label "LifeAnnuityModelAccount"@en ;
+    rdfs:comment "Model account for payments linked to survival or other contingencies; does not assume payment frequency or benefit guarantee."@en ;
+    rdfs:subClassOf e:LifeContingencyModelAccount .
+
+e:LifeInsuranceBenefitModelAccount a owl:Class ;
+    rdfs:label "LifeInsuranceBenefitModelAccount"@en ;
+    rdfs:comment "Model account for insurance benefit timing and conditions, including new types of contingent benefits."@en ;
+    rdfs:subClassOf e:LifeContingencyModelAccount .
+
+e:MorbidityExperienceAccount a owl:Class ;
+    rdfs:label "MorbidityExperienceAccount"@en ;
+    rdfs:comment "Attributed observations or estimates of morbidity, disability or health-state outcomes, including uncertain and incomplete reports."@en ;
+    rdfs:subClassOf e:InsuranceExperienceAccount .
+
+e:MortalityExperienceAccount a owl:Class ;
+    rdfs:label "MortalityExperienceAccount"@en ;
+    rdfs:comment "Attributed observations or estimates of mortality with selection, reporting, cohort and censoring limitations."@en ;
+    rdfs:subClassOf e:InsuranceExperienceAccount .
+
+e:SurvivalModelAccount a owl:Class ;
+    rdfs:label "SurvivalModelAccount"@en ;
+    rdfs:comment "Source-qualified representation of future-lifetime or survival processes, permitting heterogeneous cohorts, selection and rival mortality hypotheses."@en ;
+    rdfs:subClassOf e:LifeContingencyModelAccount .
+
+e:afi3ModelComponent a owl:ObjectProperty ;
+    rdfs:label "afi3ModelComponent"@en ;
+    rdfs:comment "Generic informational component of multistate model, allowing graph queries over unfamiliar state and transition formulations."@en ;
+    rdfs:domain e:MultiStateLifeModelAccount ;
+    rdfs:range e:InformationContent .
+
+e:LifeContingencyEvidenceGapAssessment a owl:Class ;
+    rdfs:label "LifeContingencyEvidenceGapAssessment"@en ;
+    rdfs:comment "Documented limitations, missing information or contested warrants relevant to population, transition or valuation generalisation."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LifeModelComparisonAccount a owl:Class ;
+    rdfs:label "LifeModelComparisonAccount"@en ;
+    rdfs:comment "Comparison of rival life-contingency models or mechanisms within stated applicability conditions; resemblance does not establish transferability."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LifeModelValidationAssessment a owl:Class ;
+    rdfs:label "LifeModelValidationAssessment"@en ;
+    rdfs:comment "Evidence-qualified appraisal of predictive adequacy, identifiability, sensitivity or calibration of life-contingency models."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LifeRiskStressScenario a owl:Class ;
+    rdfs:label "LifeRiskStressScenario"@en ;
+    rdfs:comment "Hypothetical stress or alternative future path involving mortality, longevity, morbidity or other life risks; not a prediction or historical occurrence."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MultiStateLifeModelAccount a owl:Class ;
+    rdfs:label "MultiStateLifeModelAccount"@en ;
+    rdfs:comment "Life-contingent modelling account allowing arbitrary state spaces, time dependence, history dependence, competing transitions and transitions not captured by familiar Markov models."@en ;
+    rdfs:subClassOf e:LifeContingencyModelAccount .
+
+e:LifeCourseStateSpecification a owl:Class ;
+    rdfs:label "LifeCourseStateSpecification"@en ;
+    rdfs:comment "Model-relative description of a state such as alive, disabled, retired or an unforeseen state. Not the real-world condition of a particular person."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:FinancialLossEvent .
+
+e:TransitionIntensitySpecification a owl:Class ;
+    rdfs:label "TransitionIntensitySpecification"@en ;
+    rdfs:comment "Model-specific intensity or hazard specification over a transition, with optional time, covariate and state dependence; no numeric intensity is asserted by default."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LifeTableInterpretation a owl:Class ;
+    rdfs:label "LifeTableInterpretation"@en ;
+    rdfs:comment "Version-specific reading of a life table, including population definition and construction assumptions, not an assertion of universal mortality."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LifeContingentCashFlowProjection a owl:Class ;
+    rdfs:label "LifeContingentCashFlowProjection"@en ;
+    rdfs:comment "Valuation assessment of state-dependent projected cash flows under explicit model and financial assumptions; no actual cash flow or accounting recognition follows."@en ;
+    rdfs:subClassOf e:ActuarialValuationAssessment ;
+    owl:disjointWith e:PaymentActivity .
+
+e:LifeContingentBenefitSpecification a owl:Class ;
+    rdfs:label "LifeContingentBenefitSpecification"@en ;
+    rdfs:comment "Description of benefits whose amount or timing may depend on survival, death, disability, recovery or other states; not an enforceable promise of payment."@en ;
+    rdfs:subClassOf e:InsuranceCoverageSpecification .
+
+e:LifeCourseTransitionSpecification a owl:Class ;
+    rdfs:label "LifeCourseTransitionSpecification"@en ;
+    rdfs:comment "Candidate transition between model states with optional transition mechanism and temporal scope. No transition is inferred to have happened."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LifeContingencyModelAccount a owl:Class ;
+    rdfs:label "LifeContingencyModelAccount"@en ;
+    rdfs:comment "Qualified account of a model whose payoffs, durations or other variables depend on uncertain life or health contingencies. Does not establish an observed event or valid insurance entitlement."@en ;
+    rdfs:subClassOf e:ActuarialModelAccount ;
+    owl:disjointWith e:FinancialLossEvent .
+

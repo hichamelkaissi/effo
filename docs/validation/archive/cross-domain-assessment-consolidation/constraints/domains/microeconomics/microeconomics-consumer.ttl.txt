@@ -1,0 +1,112 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Explicit bounded data-entry profile. Unspecified economic regularity is never presumed.
+e:ConsumerUtilityMaximisationShape a sh:NodeShape ; sh:targetClass e:ConsumerUtilityMaximisation ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:optimisationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:optimisationFeasibleSet; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalSet];
+ sh:property [sh:path e:optimisationObjective; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction];
+ sh:property [sh:path e:optimisationCharacterisation; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerOptimisationChoice; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerChoiceProblem] .
+e:ConsumerExpenditureMinimisationShape a sh:NodeShape ; sh:targetClass e:ConsumerExpenditureMinimisation ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:optimisationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:optimisationFeasibleSet; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalSet];
+ sh:property [sh:path e:optimisationObjective; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction];
+ sh:property [sh:path e:optimisationCharacterisation; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerOptimisationChoice; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerChoiceProblem] .
+e:MarshallianDemandSpecificationShape a sh:NodeShape ; sh:targetClass e:MarshallianDemandSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:demandModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:demandProblem; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerChoiceProblem];
+ sh:property [sh:path e:demandClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:marshallianOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerUtilityMaximisation] .
+e:HicksianDemandSpecificationShape a sh:NodeShape ; sh:targetClass e:HicksianDemandSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:demandModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:demandProblem; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerChoiceProblem];
+ sh:property [sh:path e:demandClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:hicksianOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerExpenditureMinimisation] .
+e:IndirectUtilitySpecificationShape a sh:NodeShape ; sh:targetClass e:IndirectUtilitySpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:indirectUtilityModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:indirectUtilityOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerUtilityMaximisation];
+ sh:property [sh:path e:indirectUtilityMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction];
+ sh:property [sh:path e:indirectUtilityClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+e:ExpenditureFunctionSpecificationShape a sh:NodeShape ; sh:targetClass e:ExpenditureFunctionSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:expenditureFunctionModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:expenditureFunctionOptimisation; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerExpenditureMinimisation];
+ sh:property [sh:path e:expenditureFunctionMapping; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalFunction];
+ sh:property [sh:path e:expenditureFunctionClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition] .
+e:SlutskyDecompositionSpecificationShape a sh:NodeShape ; sh:targetClass e:SlutskyDecompositionSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:slutskyModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:slutskyMarshallian; sh:minCount 1; sh:maxCount 1; sh:class e:MarshallianDemandSpecification];
+ sh:property [sh:path e:slutskyHicksian; sh:minCount 1; sh:maxCount 1; sh:class e:HicksianDemandSpecification];
+ sh:property [sh:path e:slutskyClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:slutskyNotation; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalNotation] .
+e:ConsumerParameterSpecificationShape a sh:NodeShape ; sh:targetClass e:ConsumerParameterSpecification ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:consumerParameterModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:consumerParameterRestriction; sh:minCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerParameterNotation; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalNotation] .
+e:ConsumerTheoryRuleShape a sh:NodeShape ; sh:targetClass e:ConsumerTheoryRule ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:consumerRuleRequires; sh:minCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerRuleConclusion; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerRuleSource; sh:minCount 1; sh:maxCount 1; sh:class e:SourceVersion];
+ sh:property [sh:path e:consumerRuleFormula; sh:minCount 1; sh:maxCount 1; sh:class e:MathematicalNotation] .
+e:ConsumerRuleApplicationShape a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ; sh:nodeKind sh:IRI ;
+ sh:property [sh:path e:consumerApplicationModel; sh:minCount 1; sh:maxCount 1; sh:class e:ModelSpecification];
+ sh:property [sh:path e:consumerApplicationRule; sh:minCount 1; sh:maxCount 1; sh:class e:ConsumerTheoryRule];
+ sh:property [sh:path e:consumerApplicationAssessment; sh:minCount 1; sh:class e:AssumptionAssessment];
+ sh:property [sh:path e:consumerApplicationClaim; sh:minCount 1; sh:maxCount 1; sh:class e:Proposition];
+ sh:property [sh:path e:consumerApplicationEpistemicContext; sh:minCount 1; sh:maxCount 1; sh:class e:EpistemicEvaluationContext];
+ sh:property [sh:path e:consumerApplicationStatus; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string;
+              sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string)] .
+
+# Model-identity checks, deliberately structural rather than deductive.
+e:ConsumerMaximisationModelConsistency a sh:NodeShape ; sh:targetClass e:ConsumerUtilityMaximisation ;
+ sh:sparql [ a sh:SPARQLConstraint; sh:message "Utility optimisation links to a choice problem in a different model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:consumerOptimisationChoice ?c ; e:optimisationModel ?m . ?c e:microModel ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerExpenditureModelConsistency a sh:NodeShape ; sh:targetClass e:ConsumerExpenditureMinimisation ;
+ sh:sparql [ a sh:SPARQLConstraint; sh:message "Expenditure optimisation links to a choice problem in a different model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:consumerOptimisationChoice ?c ; e:optimisationModel ?m . ?c e:microModel ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerMarshallianConsistency a sh:NodeShape ; sh:targetClass e:MarshallianDemandSpecification ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Marshallian demand, optimisation and choice problem must share a model and choice problem.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:marshallianOptimisation ?o ; e:demandModel ?m ; e:demandProblem ?c . ?o e:optimisationModel ?om ; e:consumerOptimisationChoice ?oc . FILTER(?m != ?om || ?c != ?oc) }"""] .
+e:ConsumerHicksianConsistency a sh:NodeShape ; sh:targetClass e:HicksianDemandSpecification ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Hicksian demand, optimisation and choice problem must share a model and choice problem.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:hicksianOptimisation ?o ; e:demandModel ?m ; e:demandProblem ?c . ?o e:optimisationModel ?om ; e:consumerOptimisationChoice ?oc . FILTER(?m != ?om || ?c != ?oc) }"""] .
+e:ConsumerIndirectUtilityConsistency a sh:NodeShape ; sh:targetClass e:IndirectUtilitySpecification ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Indirect utility function and optimiser must have the same model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:indirectUtilityModel ?m ; e:indirectUtilityOptimisation ?o . ?o e:optimisationModel ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerExpenditureFunctionConsistency a sh:NodeShape ; sh:targetClass e:ExpenditureFunctionSpecification ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Expenditure function and optimiser must have the same model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:expenditureFunctionModel ?m ; e:expenditureFunctionOptimisation ?o . ?o e:optimisationModel ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerSlutskyConsistency a sh:NodeShape ; sh:targetClass e:SlutskyDecompositionSpecification ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Slutsky demand specifications must share a model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:slutskyModel ?m ; e:slutskyMarshallian ?x ; e:slutskyHicksian ?h . ?x e:demandModel ?xm . ?h e:demandModel ?hm . FILTER(?m != ?xm || ?m != ?hm) }"""] .
+e:ConsumerApplicationModelConsistency a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Premise assessment must refer to the same model as the application.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:consumerApplicationModel ?m ; e:consumerApplicationAssessment ?a . ?a e:modelAssumptionAssessment ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerApplicationEpistemicConsistency a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Epistemic context evaluates a different model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:consumerApplicationModel ?m ; e:consumerApplicationEpistemicContext ?c . ?c e:evaluationModel ?other . FILTER(?m != ?other) }"""] .
+e:ConsumerApplicationConclusionConsistency a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "Application conclusion must equal rule conclusion.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE { $this e:consumerApplicationRule ?r ; e:consumerApplicationClaim ?claim . ?r e:consumerRuleConclusion ?expected . FILTER(?claim != ?expected) }"""] .
+e:ConsumerApplicationSatisfiedPremiseCompleteness a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-satisfied application must explicitly adopt EVERY required rule proposition in the same model.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
+   $this e:consumerApplicationStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?rule ; e:consumerApplicationModel ?model .
+   ?rule e:consumerRuleRequires ?needed .
+   FILTER NOT EXISTS { $this e:consumerApplicationAssessment ?a . ?a e:assessedProposition ?needed ; e:modelAssumptionAssessment ?model ; e:assumptionDisposition "adopted"^^xsd:string . }
+ }"""] .
+e:ConsumerApplicationSatisfiedPremiseNoContradiction a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-satisfied application cannot contain a rejected or undecided assessment of a required premise.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
+   $this e:consumerApplicationStatus "assumptions-satisfied"^^xsd:string ; e:consumerApplicationRule ?r ; e:consumerApplicationAssessment ?a .
+   ?r e:consumerRuleRequires ?required . ?a e:assessedProposition ?required ; e:assumptionDisposition ?disposition .
+   FILTER(?disposition != "adopted"^^xsd:string)
+ }"""] .
+e:ConsumerApplicationViolatedRequiresRejection a sh:NodeShape ; sh:targetClass e:ConsumerRuleApplication ;
+ sh:sparql [a sh:SPARQLConstraint; sh:message "An assumptions-violated record requires a rejected assessment of at least one required premise.";
+ sh:select """PREFIX e: <https://w3id.org/effo/> PREFIX xsd: <http://www.w3.org/2001/XMLSchema#> SELECT $this WHERE {
+   $this e:consumerApplicationStatus "assumptions-violated"^^xsd:string ; e:consumerApplicationRule ?r .
+   FILTER NOT EXISTS { ?r e:consumerRuleRequires ?required . $this e:consumerApplicationAssessment ?a . ?a e:assessedProposition ?required ; e:assumptionDisposition "rejected"^^xsd:string . }
+ }"""] .

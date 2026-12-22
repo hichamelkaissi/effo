@@ -1,0 +1,59 @@
+# EFFO Phase 6: reusable, theory-neutral descriptions of contingent financial support.
+# An attributed description is not an actual agreement, available financing or payment.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/contingent-financial-support> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/contingent-financial-support/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> ;
+ rdfs:label "EFFO conditional financial support descriptions"@en ;
+ rdfs:comment "Opt-in conceptual vocabulary reusable for credit lines, guarantees, liquidity facilities, contingent funding and other support arrangements. No named theoretical repayment rule, empirical endorsement or automatic release certification."@en .
+
+# Two information roles, deliberately separate from real agreements or transfers.
+e:ContingentFinancialSupportSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "Contingent financial support specification"@en ;
+ rdfs:comment "Source-attributed specification of a potential conditional financing, guarantee or support mechanism. Does not entail that an enforceable commitment exists or funding is available."@en .
+
+e:FinancialSupportAvailabilityAssessment a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "Financial support availability assessment"@en ;
+ rdfs:comment "Attributed or model-local evaluation of access, eligibility, capacity, utilisation or contingent provision. Its conclusion neither executes a transfer nor verifies entitlement or solvency."@en .
+
+# Source, agent and condition links. All are optional: a theory or source may be incomplete.
+e:cfSupportSource a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:comment "Source or model version making the specification; authenticity does not imply truth."@en .
+e:cfSupportProvider a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:EconomicAgent ;
+ rdfs:comment "Attributed provider; does not establish acceptance, funding or an enforceable liability."@en .
+e:cfSupportBeneficiary a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:EconomicAgent ;
+ rdfs:comment "Attributed beneficiary, without presuming actual disbursement."@en .
+e:cfSupportCondition a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:InformationContent ;
+ rdfs:comment "Any conditional eligibility, contingent trigger or contractual condition description; no privileged formalism."@en .
+e:cfSupportRelatedInstrument a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:FinancialInstrument ;
+ rdfs:comment "An explicitly associated instrument, if identified, not automatically created by this specification."@en .
+e:cfSupportRelatedAgreement a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:EconomicAgreement ;
+ rdfs:comment "An explicitly identified agreement, if established separately; its legal enforceability is not inferred."@en .
+e:cfSupportNominalValueRecord a owl:ObjectProperty ;
+ rdfs:domain e:ContingentFinancialSupportSpecification ; rdfs:range e:MonetaryValueRecord ;
+ rdfs:comment "Optional source-qualified monetary valuation. Multiple amounts may coexist across scenarios, without assuming cross-unit addition."@en .
+
+# Assessment is always a description of a claim about availability, never a transfer.
+e:cfSupportAssessmentOf a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSupportAvailabilityAssessment ; rdfs:range e:ContingentFinancialSupportSpecification .
+e:cfSupportAssessmentSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSupportAvailabilityAssessment ; rdfs:range e:SourceVersion .
+e:cfSupportAssessmentModel a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSupportAvailabilityAssessment ; rdfs:range e:ModelSpecification ;
+ rdfs:comment "Optional theory or computational model, not assumed for non-model-based reports."@en .
+e:cfSupportAssessedAmount a owl:ObjectProperty ;
+ rdfs:domain e:FinancialSupportAvailabilityAssessment ; rdfs:range e:MonetaryValueRecord ;
+ rdfs:comment "Optional assessed capacity, draw, exposure or other amount, interpreted only with the supplied measurement context."@en .

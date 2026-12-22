@@ -1,0 +1,57 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix n: <urn:effo:ml1:unseen:> .
+
+# Hypothetical ecological research, unrelated to finance or trading.
+n:surveyLearning a e:MachineLearningActivity ;
+  e:learningProcedure n:newEcologyMethod ;
+  e:learningInput n:historicalObservations, n:simulationEnvironment ;
+  e:learningOutput n:habitatModel ;
+  e:learningObjective n:conservationObjective ;
+  e:learningCondition n:transportabilityClaim ;
+  e:learningEvaluation n:surveyEvaluation .
+n:newEcologyMethod a e:InformationContent .
+n:simulationEnvironment a e:Entity .
+n:conservationObjective a e:InformationContent .
+n:transportabilityClaim a e:Proposition .
+n:habitatModel a e:ModelSpecification .
+n:historicalObservations a e:StatisticalDataset ;
+  e:statDatasetSource n:archivedFieldNotes .
+n:heldoutObservations a e:StatisticalDataset ;
+  e:statDatasetSource n:independentSurvey .
+n:archivedFieldNotes a e:SourceVersion .
+n:independentSurvey a e:SourceVersion .
+n:surveyEvaluation a e:StatisticalEvaluation ;
+  e:assessmentTarget n:habitatModel ;
+  e:statEvaluationDataset n:heldoutObservations ;
+  e:statEvaluationCondition n:transportabilityClaim ;
+  e:statEvaluationCriterion n:habitatMetric ;
+  e:statEvaluationConclusionRecord n:newClaimRecord .
+n:habitatMetric a e:InformationContent .
+n:newClaimRecord a e:AssertionRecord ;
+  e:assertsContent n:ecologicalClaim ;
+  e:hasProvenance n:paperProvenance .
+n:ecologicalClaim a e:Proposition .
+n:paperProvenance a e:ProvenanceRecord ; e:sourceVersion n:paperVersionOne .
+n:paperVersionOne a e:SourceVersion .
+n:revisedClaimRecord a e:AssertionRecord ;
+  e:assertsContent n:revisedEcologicalClaim ;
+  e:hasProvenance n:revisedProvenance ;
+  e:supersedes n:newClaimRecord .
+n:revisedEcologicalClaim a e:Proposition .
+n:revisedProvenance a e:ProvenanceRecord ; e:sourceVersion n:paperVersionTwo .
+n:paperVersionTwo a e:SourceVersion .
+n:evaluationEvidence a e:EvidenceItem ;
+  e:evidenceSource n:independentSurvey .
+n:evidenceAssessment a e:EvidenceAssessment ;
+  e:assessmentTarget n:ecologicalClaim ;
+  e:hasEvidence n:evaluationEvidence ;
+  e:assessmentConclusion e:Inconclusive .
+
+# An output need not be a trained predictive model: clustering,
+# representations and later unknown families remain expressible.
+n:representationLearning a e:MachineLearningActivity ;
+  e:learningProcedure n:representationMethod ;
+  e:learningInput n:historicalObservations ;
+  e:learningOutput n:learnedRepresentation .
+n:representationMethod a e:InformationContent .
+n:learnedRepresentation a e:InformationContent .
