@@ -2,56 +2,11 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:BehaviouralStrategicAccount a owl:Class ;
-    rdfs:label "BehaviouralStrategicAccount"@en ;
-    rdfs:comment "Model-local account of strategic choice under potentially heterogeneous beliefs, norms and reasoning; equilibrium is not entailed."@en ;
-    rdfs:subClassOf e:BehaviouralExplanationRecord .
-
-e:CollectiveActionAccount a owl:Class ;
-    rdfs:label "CollectiveActionAccount"@en ;
-    rdfs:comment "Proposed explanation of coordinated or uncoordinated contributions to joint outcomes; neither cooperation nor free-riding is presumed."@en ;
-    rdfs:subClassOf e:BehaviouralExplanationRecord .
-
-e:ReciprocityAccount a owl:Class ;
-    rdfs:label "ReciprocityAccount"@en ;
-    rdfs:comment "Candidate account of conditional responses to attributed prior actions or intentions; no automatic reward, punishment or causal explanation."@en ;
-    rdfs:subClassOf e:BehaviouralExplanationRecord .
-
-e:SocialEvaluationSpecification a owl:Class ;
-    rdfs:label "SocialEvaluationSpecification"@en ;
-    rdfs:comment "Specified evaluation of an outcome, distribution, intention or interaction in a declared social setting; does not establish objective welfare or morality."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:SocialIdentityAccount a owl:Class ;
-    rdfs:label "SocialIdentityAccount"@en ;
-    rdfs:comment "Context-specific account of identification, membership or perceived group categories; no immutable trait, stereotype or motivational inference."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:SocialInteractionObservation a owl:Class ;
     rdfs:label "SocialInteractionObservation"@en ;
     rdfs:comment "Attributed record of an observed or reported interaction, distinct from underlying actions, normative classifications and inferred motives."@en ;
     rdfs:subClassOf e:InformationContent ;
-    owl:disjointWith e:BehaviouralExplanationRecord .
-
-e:SocialModelComparison a owl:Class ;
-    rdfs:label "SocialModelComparison"@en ;
-    rdfs:comment "Explicit comparison of rival social or strategic explanations and their evidential support; disagreement does not establish a preferred theory."@en ;
-    rdfs:subClassOf e:BehaviouralModelComparison .
-
-e:SocialNormAccount a owl:Class ;
-    rdfs:label "SocialNormAccount"@en ;
-    rdfs:comment "Attributed descriptive or prescriptive norm in an identified social context; not a globally applicable obligation or a claim that the norm is endorsed."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:SocialPreferenceAccount a owl:Class ;
-    rdfs:label "SocialPreferenceAccount"@en ;
-    rdfs:comment "Model-relative account of preferences involving other agents, distributions, intentions, relationships or norms; no altruism or fairness conclusion follows."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:TrustInteractionAccount a owl:Class ;
-    rdfs:label "TrustInteractionAccount"@en ;
-    rdfs:comment "Candidate account of vulnerability, expectations and reliance within an interaction; trust is not established merely from an observed transfer."@en ;
-    rdfs:subClassOf e:BehaviouralExplanationRecord .
+    owl:disjointWith _:typeBehaviouralExplanationRecord .
 
 <urn:effo:general-consolidation:domains/behavioural-economics-social-strategic> a owl:Ontology ;
     rdfs:label "EFFO behavioural economics: social preferences and strategic behaviour (BE5)"@en ;
@@ -61,3 +16,14 @@ e:TrustInteractionAccount a owl:Class ;
     owl:imports <urn:effo:general-consolidation:domains/behavioural-economics-time-learning>,
         <urn:effo:general-consolidation:domains/game-theory> .
 
+_:typeBehaviouralExplanationRecord a owl:Class ;
+    owl:intersectionOf ( e:EconomicMechanismRecord _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/behavioural-economics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/explanation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EconomicMechanismRecord> ]
+        ) ] .

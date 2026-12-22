@@ -2,40 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:DevelopmentCoordinationAccount a owl:Class ;
-    rdfs:label "DevelopmentCoordinationAccount"@en ;
-    rdfs:comment "A candidate account of interactions, complementarities and mutually dependent decisions that may matter to a development mechanism; no coordination failure is inferred."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:DevelopmentDiagnosticAssessment a owl:Class ;
-    rdfs:label "DevelopmentDiagnosticAssessment"@en ;
-    rdfs:comment "An evidence-dependent inquiry into possible binding constraints, complementary frictions or alternative explanations; an identified candidate is not proved binding or causal."@en ;
-    rdfs:subClassOf e:DevelopmentConstraintAssessment .
-
-e:DevelopmentEquilibriumAccount a owl:Class ;
-    rdfs:label "DevelopmentEquilibriumAccount"@en ;
-    rdfs:comment "A representation or comparison of candidate development equilibria under a named model and assumptions; neither existence, multiplicity nor stability is automatic."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:DevelopmentMechanismComparison a owl:Class ;
-    rdfs:label "DevelopmentMechanismComparison"@en ;
-    rdfs:comment "A source- and context-qualified comparison among rival structural or coordination accounts, with potentially incompatible premises and predictions."@en ;
-    rdfs:subClassOf e:DevelopmentComparisonRecord .
-
-e:DevelopmentSectorTransition a owl:Class ;
-    rdfs:label "DevelopmentSectorTransition"@en ;
-    rdfs:comment "A model-relative description of change in activities, employment, production, technology or organisation among specified sectors or other partitions; no predetermined direction or welfare gain."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:DevelopmentStructuralTransformation a owl:Class ;
     rdfs:label "DevelopmentStructuralTransformation"@en ;
     rdfs:comment "A proposed, observed-as-reported or hypothetical reconfiguration of economic or social structure, with direction, mechanisms and outcomes requiring independent specification."@en ;
-    rdfs:subClassOf e:DevelopmentPathwaySpecification .
-
-e:DevelopmentTheoryAccount a owl:Class ;
-    rdfs:label "DevelopmentTheoryAccount"@en ;
-    rdfs:comment "An attributed account of a development theory, model family or explanation, possibly historical, contested or novel; neither empirical truth nor universal validity follows."@en ;
-    rdfs:subClassOf e:InformationContent .
+    rdfs:subClassOf _:typeDevelopmentPathwaySpecification .
 
 <urn:effo:general-consolidation:domains/development-economics-theories-structural-change> a owl:Ontology ;
     rdfs:label "EFFO development economics: theories, structural change and coordination (DE3)"@en ;
@@ -45,3 +15,14 @@ e:DevelopmentTheoryAccount a owl:Class ;
         <https://www.worldbank.org/en/publication/wdr2024> ;
     owl:imports <urn:effo:general-consolidation:domains/development-economics-poverty-inequality> .
 
+_:typeDevelopmentPathwaySpecification a owl:Class ;
+    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/development-economics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/pathway> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
+        ) ] .

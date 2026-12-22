@@ -2,44 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:EmploymentPolicyAssessment a owl:Class ;
-    rdfs:label "Employment Policy Assessment"@en ;
-    rdfs:comment "Attributed policy-oriented assessment of an employment or unemployment measure, not a policy fact."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LabourBeveridgeRelationSpecification a owl:Class ;
-    rdfs:label "Labour Beveridge Relation Specification"@en ;
-    rdfs:comment "Model-dependent relation between vacancy and unemployment measures; no stable curve or slope assumed."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LabourMarketInactivityAssessment a owl:Class ;
-    rdfs:label "Labour Market Inactivity Assessment"@en ;
-    rdfs:comment "Context-specific statistical or administrative assessment of non-participation, not inability or unwillingness to work."@en ;
-    rdfs:subClassOf e:LabourStatusObservation .
-
-e:LabourUnderutilisationAssessment a owl:Class ;
-    rdfs:label "Labour Underutilisation Assessment"@en ;
-    rdfs:comment "Broader estimate or classification of labour underutilisation, possibly beyond unemployment."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:UnemploymentDurationObservation a owl:Class ;
-    rdfs:label "Unemployment Duration Observation"@en ;
-    rdfs:comment "Observed or estimated unemployment spell duration, conditional on spell and survey definitions."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:UnemploymentMechanismSpecification a owl:Class ;
     rdfs:label "Unemployment Mechanism Specification"@en ;
     rdfs:comment "Theoretical explanation of unemployment, which can compete with other explanatory accounts."@en ;
-    rdfs:subClassOf e:LabourMarketMechanismDescription ;
+    rdfs:subClassOf _:typeLabourMarketMechanismDescription ;
     owl:disjointWith e:LabourWorkActivity .
-
-e:UnemploymentStatusAssessment a owl:Class ;
-    rdfs:label "Unemployment Status Assessment"@en ;
-    rdfs:comment "Recorded classification of unemployment under a specified statistical scheme, period and population."@en ;
-    rdfs:subClassOf e:LabourStatusObservation .
 
 <urn:effo:general-consolidation:domains/labour-economics-unemployment> a owl:Ontology ;
     rdfs:label "EFFO LE3 unemployment and labour underutilisation"@en ;
     rdfs:comment "Distinguishes jurisdiction- and scheme-specific statistical statuses from dynamic economic mechanisms and policy interpretations."@en ;
     owl:imports <urn:effo:general-consolidation:domains/labour-economics-matching> .
 
+_:typeLabourMarketMechanismDescription a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/labour-economics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/labour-market-mechanism> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .

@@ -3,13 +3,8 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:FinancialNetworkENAssumption a owl:Class ;
-    rdfs:label "FinancialNetworkENAssumption"@en ;
-    rdfs:comment "Explicit contextual assumption of an EN model; its presence is not empirical corroboration."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:financialNetworkENCandidateStatus a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENCandidate ;
+    rdfs:domain _:typeFinancialNetworkENCandidate ;
     rdfs:range xsd:string .
 
 e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ;
@@ -23,23 +18,23 @@ e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkENNodePaymentPositionIncomingComputed a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:domain _:typeFinancialNetworkENNodePayment ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkENNodePaymentPositionOutgoingTotal a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:domain _:typeFinancialNetworkENNodePayment ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkENNodePaymentPositionOutsideCash a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:domain _:typeFinancialNetworkENNodePayment ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkENNodePaymentPositionProposedPayment a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:domain _:typeFinancialNetworkENNodePayment ;
     rdfs:range xsd:decimal .
 
 e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ;
-    rdfs:domain e:FinancialNetworkENRelativeWeight ;
+    rdfs:domain _:typeFinancialNetworkENRelativeWeight ;
     rdfs:range xsd:decimal .
 
 <urn:effo:general-consolidation:domains/financial-network-clearing> a owl:Ontology ;
@@ -47,46 +42,79 @@ e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ;
     rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en ;
     owl:imports <urn:effo:general-consolidation:domains/financial-network-topology> .
 
-e:FinancialNetworkENRelativeWeight a owl:Class ;
-    rdfs:label "FinancialNetworkENRelativeWeight"@en ;
-    rdfs:comment "Scoped relative liability Pi_ij=L_ij/pbar_i with debtor-to-creditor direction; a mathematical parameter, not an observed transaction."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:financialNetworkENCandidateModel a owl:ObjectProperty ;
-    rdfs:domain e:FinancialNetworkENCandidate ;
-    rdfs:range e:FinancialNetworkENModel .
+    rdfs:domain _:typeFinancialNetworkENCandidate ;
+    rdfs:range _:typeFinancialNetworkENModel .
 
 e:financialNetworkENModelSnapshot a owl:ObjectProperty ;
-    rdfs:domain e:FinancialNetworkENModel ;
+    rdfs:domain _:typeFinancialNetworkENModel ;
     rdfs:range e:FinancialNetworkSnapshot .
 
 e:financialNetworkENNodePaymentPositionCandidate a owl:ObjectProperty ;
-    rdfs:domain e:FinancialNetworkENNodePayment ;
-    rdfs:range e:FinancialNetworkENCandidate .
+    rdfs:domain _:typeFinancialNetworkENNodePayment ;
+    rdfs:range _:typeFinancialNetworkENCandidate .
 
-e:FinancialNetworkENModel a owl:Class ;
-    rdfs:label "FinancialNetworkENModel"@en ;
-    rdfs:comment "Specified proportional, simultaneous, limited-liability Eisenberg-Noe payment-clearing theory on a declared liability snapshot; assumptions are not global truths."@en ;
+_:typeFinancialNetworkENModel
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty e:financialNetworkENModelSnapshot ;
-            owl:someValuesFrom e:FinancialNetworkSnapshot ],
-        e:ModelSpecification .
+            owl:someValuesFrom e:FinancialNetworkSnapshot ] .
 
-e:FinancialNetworkENCandidate a owl:Class ;
-    rdfs:label "FinancialNetworkENCandidate"@en ;
-    rdfs:comment "Proposed payment vector, not an actual payment, a certified fixed point or a Nash equilibrium."@en ;
+_:typeFinancialNetworkENCandidate
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty e:financialNetworkENCandidateModel ;
-            owl:someValuesFrom e:FinancialNetworkENModel ],
-        e:InformationContent ;
+            owl:someValuesFrom _:typeFinancialNetworkENModel ] ;
     owl:disjointWith e:PaymentActivity .
 
-e:FinancialNetworkENNodePayment a owl:Class ;
-    rdfs:label "FinancialNetworkENNodePayment"@en ;
-    rdfs:comment "One model bank's candidate payment and attributed resources in a named vector, not a payment occurrence or discharge."@en ;
+_:typeFinancialNetworkENNodePayment
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty e:financialNetworkENNodePaymentPositionCandidate ;
-            owl:someValuesFrom e:FinancialNetworkENCandidate ],
-        e:InformationContent ;
+            owl:someValuesFrom _:typeFinancialNetworkENCandidate ] ;
     owl:disjointWith e:PaymentActivity .
 
+_:typeFinancialNetworkENCandidate a owl:Class ;
+    owl:intersectionOf ( e:CandidateDescription _:qualifier1 ) .
+
+_:typeFinancialNetworkENModel a owl:Class ;
+    owl:intersectionOf ( e:FinancialNetworkPaymentModel _:qualifier4 ) .
+
+_:typeFinancialNetworkENNodePayment a owl:Class ;
+    owl:intersectionOf ( e:CandidateDescription _:qualifier2 ) .
+
+_:typeFinancialNetworkENRelativeWeight a owl:Class ;
+    owl:intersectionOf ( e:ModelParameterSpecification _:qualifier3 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/eisenberg-noe> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/payment-vector> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CandidateDescription> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/eisenberg-noe> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/node-payment-position> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CandidateDescription> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/eisenberg-noe> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/relative-weight> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelParameterSpecification> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/eisenberg-noe> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/clearing-model> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/FinancialNetworkPaymentModel> ]
+        ) ] .

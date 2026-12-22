@@ -11,6 +11,7 @@ from tempfile import NamedTemporaryFile
 import rdflib
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
+from scripts import authoring_generalisation as authoring
 from scripts.general_consolidation_source import git_source, source_commit
 from scripts.inspect_ontology_modules import inventory, plan
 
@@ -182,7 +183,7 @@ def record_triple(metadata, entry_type, graph_id, triple):
         metadata.add((row, key, term))
 
 
-def migrate(dataset, roots=(), accepted=frozenset()):
+def migrate_workbook(dataset, roots=(), accepted=frozenset()):
     """Rewrite every retired edge and report projections withheld by policy."""
     rules = mappings()
     scope = Projection(tuple(roots), accepted)
@@ -279,27 +280,83 @@ def one(graph, subject, predicate):
     return values.pop()
 
 
-def restore(dataset):
-    """Undo one migration. Original general edges are left in place."""
-    metadata = graph_at(dataset, METADATA_GRAPH)
+def undo_plan(dataset, ledger):
+    metadata = graph_at(dataset, ledger)
     if (META.manifest, META.version, Literal(1)) not in metadata:
-        raise ValueError("No supported migration metadata found")
-    ledgers = {}
+        raise ValueError(f"No supported migration metadata found in {ledger}")
+    changes = {}
     for entry_type in (META.AddedTriple, META.RemovedTriple):
         entries = []
         for row in metadata.subjects(RDF.type, entry_type):
             g = one(metadata, row, META.graph)
             triple = tuple(one(metadata, row, p) for p in (RDF.subject, RDF.predicate, RDF.object))
-            if g == METADATA_GRAPH or not isinstance(triple[1], URIRef):
+            if g in (METADATA_GRAPH, authoring.LEDGER) or not isinstance(triple[1], URIRef):
                 raise ValueError("Invalid migration ledger entry")
             entries.append((g, triple))
-        ledgers[entry_type] = entries
-    for g, triple in ledgers[META.AddedTriple]:
-        graph_at(dataset, g).remove(triple)
-    for g, triple in ledgers[META.RemovedTriple]:
-        graph_at(dataset, g).add(triple)
-    metadata.remove((None, None, None))
-    return len(ledgers[META.RemovedTriple])
+        changes[entry_type] = entries
+    return changes
+
+
+def undo(dataset, ledger, changes):
+    for graph_id, triple in changes[META.AddedTriple]:
+        graph_at(dataset, graph_id).remove(triple)
+    for graph_id, triple in changes[META.RemovedTriple]:
+        graph_at(dataset, graph_id).add(triple)
+    graph_at(dataset, ledger).remove((None, None, None))
+    return len(changes[META.RemovedTriple])
+
+
+def generalise(dataset):
+    """Upgrade 493-vocabulary data, preserving an existing workbook migration ledger."""
+    metadata = graph_at(dataset, authoring.LEDGER)
+    if metadata and (META.manifest, META.version, Literal(1)) not in metadata:
+        raise ValueError("The dataset already uses the authoring generalisation ledger IRI")
+    ignored = {METADATA_GRAPH, authoring.LEDGER}
+    additions, removals, counts = authoring.plan_changes(dataset, ignored)
+    # A controlled identifier with incompatible user-supplied facets must never acquire
+    # the migration's values. Check every graph before publishing any part of the plan.
+    functional = {EFFO.classificationScope, EFFO.classificationTopic, EFFO.classificationForm, EFFO.predicateIRI}
+    for graph_id, (s, p, o) in additions:
+        if p in functional and str(s).startswith(str(authoring.VOCAB)):
+            if any(existing != o for existing in graph_at(dataset, graph_id).objects(s, p)):
+                raise ValueError(f"Conflicting {p} for the controlled identifier {s} in {graph_id}")
+    metadata.add((META.manifest, META.version, Literal(1)))
+    for graph_id, triple in removals:
+        graph_at(dataset, graph_id).remove(triple)
+        record_triple(metadata, META.RemovedTriple, graph_id, triple)
+    for graph_id, triple in additions:
+        graph = graph_at(dataset, graph_id)
+        if triple not in graph:
+            graph.add(triple)
+            record_triple(metadata, META.AddedTriple, graph_id, triple)
+    return counts
+
+
+def migrate(dataset, roots=(), accepted=frozenset()):
+    """Apply the original workbook, then normalise the resulting authoring assertions."""
+    historic = graph_at(dataset, METADATA_GRAPH)
+    if historic and (META.manifest, META.version, Literal(1)) not in historic:
+        raise ValueError("The dataset already uses the migration metadata graph")
+    if historic or graph_at(dataset, authoring.LEDGER):
+        return generalise(dataset)
+    authoring.check_data(dataset, {METADATA_GRAPH, authoring.LEDGER})
+    counts = migrate_workbook(dataset, roots, accepted)
+    try:
+        counts.update(generalise(dataset))
+    except ValueError:
+        undo(dataset, METADATA_GRAPH, undo_plan(dataset, METADATA_GRAPH))
+        raise
+    return counts
+
+
+def restore(dataset, authoring_only=False):
+    """Restore the graph before generalisation, or undo both generations of migration."""
+    ledgers = [ledger for ledger in (authoring.LEDGER, METADATA_GRAPH)
+               if graph_at(dataset, ledger) and (not authoring_only or ledger == authoring.LEDGER)]
+    if not ledgers:
+        raise ValueError("No supported migration metadata found")
+    plans = [(ledger, undo_plan(dataset, ledger)) for ledger in ledgers]
+    return sum(undo(dataset, ledger, changes) for ledger, changes in plans)
 
 
 def legacy_view(dataset):
@@ -309,8 +366,10 @@ def legacy_view(dataset):
     for record, _, _, g in list(dataset.quads((None, RDF.type, EFFO.QualifiedRelationRecord, None))):
         graph = graph_at(dataset, g)
         subject, value, designator = (one(graph, record, field) for field in FIELDS)
+        if not list(graph.objects(designator, EFFO.predicateIRI)) and (designator, EFFO.classificationTopic, None) in graph:
+            continue  # A newly authored role has no historical IRI to reconstruct.
         legacy = URIRef(str(one(graph, designator, EFFO.predicateIRI)))
-        if legacy not in rules or rules[legacy]["status"] == "keep":
+        if legacy not in authoring.predicate_rules() and (legacy not in rules or rules[legacy]["status"] == "keep"):
             raise ValueError(f"No retired predicate in the registry for {designator}")
         if not isinstance(subject, (URIRef, BNode)) or not isinstance(value, (URIRef, BNode)):
             raise ValueError(f"Invalid endpoints on {record}")
@@ -320,6 +379,8 @@ def legacy_view(dataset):
         graph_id = one(metadata, row, META.graph)
         triple = tuple(one(metadata, row, p) for p in (RDF.subject, RDF.predicate, RDF.object))
         additions.append((graph_id, triple))
+    if graph_at(dataset, authoring.LEDGER):
+        additions.extend(undo_plan(dataset, authoring.LEDGER)[META.RemovedTriple])
     unique = set(additions)
     for graph_id, triple in unique:
         graph_at(dataset, graph_id).add(triple)
@@ -331,6 +392,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     for name, description in (
         ("migrate", "Rewrite legacy graph edges into the lean data model."),
+        ("generalise", "Upgrade data from the 493-property authoring release."),
+        ("restore-generalisation", "Undo just the upgrade to the current authoring vocabulary."),
         ("restore", "Recover the original triples from migration metadata."),
         ("legacy-view", "Reconstruct legacy edges from qualified relation records."),
     ):
@@ -382,8 +445,12 @@ def main():
             if not accepted <= proposals:
                 raise ValueError("The approval list must contain only proposed legacy predicate IRIs")
             result = migrate(dataset, args.scope, frozenset(accepted))
-        elif args.command == "restore":
-            result = {"restored": restore(dataset)}
+        elif args.command == "generalise":
+            if args.output.suffix.lower() != ".trig":
+                raise ValueError("Use .trig to save the generalisation ledger")
+            result = generalise(dataset)
+        elif args.command in {"restore", "restore-generalisation"}:
+            result = {"restored": restore(dataset, authoring_only=args.command == "restore-generalisation")}
         else:
             result = {"reconstructed": legacy_view(dataset)}
         save_data(dataset, args.output)

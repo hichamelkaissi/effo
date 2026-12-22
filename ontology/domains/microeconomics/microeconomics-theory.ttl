@@ -9,37 +9,40 @@ e:ConditionalTheoremApplication a owl:Class ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:ObservedChoiceRecord .
 
-e:DemandDualityDescription a owl:Class ;
-    rdfs:label "demand duality description"@en ;
-    rdfs:comment "Model-indexed relation between maximisation and minimisation problems, not an unrestricted equivalence."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:PreferenceAxiomProfile a owl:Class ;
-    rdfs:label "preference axiom profile"@en ;
-    rdfs:comment "A model-indexed collection of explicitly assessed preference propositions; absent assessments remain unknown."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:optimalityConditionStrength a owl:DatatypeProperty ;
     rdfs:comment "necessary, sufficient, or necessary-and-sufficient; semantic rather than a solver certification."@en ;
-    rdfs:domain e:OptimalityConditionDescription ;
+    rdfs:domain _:typeOptimalityConditionDescription ;
     rdfs:range xsd:string .
 
 e:theoryApplicabilityStatus a owl:DatatypeProperty ;
     rdfs:comment "supported, refuted, or undetermined; supported records require explicit adopted assessments in a bounded SHACL profile."@en ;
-    rdfs:domain e:TheoryApplicabilityAssessment ;
+    rdfs:domain _:typeTheoryApplicabilityAssessment ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/microeconomics-theory> a owl:Ontology ;
     rdfs:comment "Phase 3.2b: model-indexed theoretical apparatus; axioms, optimality and duality apply only under assessed premises. No theorem truth or existential guarantee follows solely from class membership."@en ;
     owl:imports <urn:effo:general-consolidation:domains/microeconomics> .
 
-e:OptimalityConditionDescription a owl:Class ;
-    rdfs:label "optimality condition description"@en ;
-    rdfs:comment "A stated necessary, sufficient, or necessary-and-sufficient condition, model-relative and premise-dependent."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeOptimalityConditionDescription a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
 
-e:TheoryApplicabilityAssessment a owl:Class ;
-    rdfs:label "theory applicability assessment"@en ;
-    rdfs:comment "Documented determination of whether a result's scope and assumptions are supported, rejected or unresolved in a named model."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeTheoryApplicabilityAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier2 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/microeconomics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/optimality-condition> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/microeconomics> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/theory-applicability> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .

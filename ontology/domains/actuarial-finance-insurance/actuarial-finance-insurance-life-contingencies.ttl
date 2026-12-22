@@ -2,30 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:LifeAnnuityModelAccount a owl:Class ;
-    rdfs:label "LifeAnnuityModelAccount"@en ;
-    rdfs:comment "Model account for payments linked to survival or other contingencies; does not assume payment frequency or benefit guarantee."@en ;
-    rdfs:subClassOf e:LifeContingencyModelAccount .
-
-e:LifeContingencyAssumptionAccount a owl:Class ;
-    rdfs:label "LifeContingencyAssumptionAccount"@en ;
-    rdfs:comment "Assumptions about selection, future improvement, dependency, extrapolation or economic scenarios for life-contingent models; not independently verified facts."@en ;
-    rdfs:subClassOf e:ActuarialAssumptionSet .
-
-e:LifeContingencyEvidenceGapAssessment a owl:Class ;
-    rdfs:label "LifeContingencyEvidenceGapAssessment"@en ;
-    rdfs:comment "Documented limitations, missing information or contested warrants relevant to population, transition or valuation generalisation."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:LifeContingentBenefitSpecification a owl:Class ;
-    rdfs:label "LifeContingentBenefitSpecification"@en ;
-    rdfs:comment "Description of benefits whose amount or timing may depend on survival, death, disability, recovery or other states; not an enforceable promise of payment."@en ;
-    rdfs:subClassOf e:InsuranceCoverageSpecification .
-
 e:LifeContingentCashFlowProjection a owl:Class ;
     rdfs:label "LifeContingentCashFlowProjection"@en ;
     rdfs:comment "Valuation assessment of state-dependent projected cash flows under explicit model and financial assumptions; no actual cash flow or accounting recognition follows."@en ;
-    rdfs:subClassOf e:ActuarialValuationAssessment ;
+    rdfs:subClassOf _:typeActuarialValuationAssessment ;
     owl:disjointWith e:PaymentActivity .
 
 e:LifeCourseStateSpecification a owl:Class ;
@@ -33,61 +13,6 @@ e:LifeCourseStateSpecification a owl:Class ;
     rdfs:comment "Model-relative description of a state such as alive, disabled, retired or an unforeseen state. Not the real-world condition of a particular person."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:FinancialLossEvent .
-
-e:LifeCourseTransitionSpecification a owl:Class ;
-    rdfs:label "LifeCourseTransitionSpecification"@en ;
-    rdfs:comment "Candidate transition between model states with optional transition mechanism and temporal scope. No transition is inferred to have happened."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LifeInsuranceBenefitModelAccount a owl:Class ;
-    rdfs:label "LifeInsuranceBenefitModelAccount"@en ;
-    rdfs:comment "Model account for insurance benefit timing and conditions, including new types of contingent benefits."@en ;
-    rdfs:subClassOf e:LifeContingencyModelAccount .
-
-e:LifeModelComparisonAccount a owl:Class ;
-    rdfs:label "LifeModelComparisonAccount"@en ;
-    rdfs:comment "Comparison of rival life-contingency models or mechanisms within stated applicability conditions; resemblance does not establish transferability."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LifeModelValidationAssessment a owl:Class ;
-    rdfs:label "LifeModelValidationAssessment"@en ;
-    rdfs:comment "Evidence-qualified appraisal of predictive adequacy, identifiability, sensitivity or calibration of life-contingency models."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:LifeRiskStressScenario a owl:Class ;
-    rdfs:label "LifeRiskStressScenario"@en ;
-    rdfs:comment "Hypothetical stress or alternative future path involving mortality, longevity, morbidity or other life risks; not a prediction or historical occurrence."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:LifeTableInterpretation a owl:Class ;
-    rdfs:label "LifeTableInterpretation"@en ;
-    rdfs:comment "Version-specific reading of a life table, including population definition and construction assumptions, not an assertion of universal mortality."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:MorbidityExperienceAccount a owl:Class ;
-    rdfs:label "MorbidityExperienceAccount"@en ;
-    rdfs:comment "Attributed observations or estimates of morbidity, disability or health-state outcomes, including uncertain and incomplete reports."@en ;
-    rdfs:subClassOf e:InsuranceExperienceAccount .
-
-e:MortalityExperienceAccount a owl:Class ;
-    rdfs:label "MortalityExperienceAccount"@en ;
-    rdfs:comment "Attributed observations or estimates of mortality with selection, reporting, cohort and censoring limitations."@en ;
-    rdfs:subClassOf e:InsuranceExperienceAccount .
-
-e:MultiStateLifeModelAccount a owl:Class ;
-    rdfs:label "MultiStateLifeModelAccount"@en ;
-    rdfs:comment "Life-contingent modelling account allowing arbitrary state spaces, time dependence, history dependence, competing transitions and transitions not captured by familiar Markov models."@en ;
-    rdfs:subClassOf e:LifeContingencyModelAccount .
-
-e:SurvivalModelAccount a owl:Class ;
-    rdfs:label "SurvivalModelAccount"@en ;
-    rdfs:comment "Source-qualified representation of future-lifetime or survival processes, permitting heterogeneous cohorts, selection and rival mortality hypotheses."@en ;
-    rdfs:subClassOf e:LifeContingencyModelAccount .
-
-e:TransitionIntensitySpecification a owl:Class ;
-    rdfs:label "TransitionIntensitySpecification"@en ;
-    rdfs:comment "Model-specific intensity or hazard specification over a transition, with optional time, covariate and state dependence; no numeric intensity is asserted by default."@en ;
-    rdfs:subClassOf e:InformationContent .
 
 <urn:effo:general-consolidation:domains/actuarial-finance-insurance-life-contingencies> a owl:Ontology ;
     rdfs:label "EFFO life contingencies and multistate models (AFI3)"@en ;
@@ -100,6 +25,29 @@ e:TransitionIntensitySpecification a owl:Class ;
 e:LifeContingencyModelAccount a owl:Class ;
     rdfs:label "LifeContingencyModelAccount"@en ;
     rdfs:comment "Qualified account of a model whose payoffs, durations or other variables depend on uncertain life or health contingencies. Does not establish an observed event or valid insurance entitlement."@en ;
-    rdfs:subClassOf e:ActuarialModelAccount ;
+    rdfs:subClassOf _:typeActuarialModelAccount ;
     owl:disjointWith e:FinancialLossEvent .
 
+_:typeActuarialModelAccount a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier2 ) .
+
+_:typeActuarialValuationAssessment a owl:Class ;
+    owl:intersectionOf ( e:EvidenceAssessment _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/valuation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EvidenceAssessment> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/model> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .

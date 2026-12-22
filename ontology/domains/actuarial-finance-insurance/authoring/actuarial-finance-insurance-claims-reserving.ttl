@@ -2,102 +2,22 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:ClaimCohortAccount a owl:Class ;
-    rdfs:label "ClaimCohortAccount"@en ;
-    rdfs:comment "Source-scoped grouping of claims or exposures by origin, underwriting, event, report or another declared cohort definition; cohorts need not be exclusive."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ClaimDevelopmentDataStructure a owl:Class ;
-    rdfs:label "ClaimDevelopmentDataStructure"@en ;
-    rdfs:comment "Structured representation of development experience, including triangles, irregular panels, event-level histories and unfamiliar data arrangements."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:ClaimDevelopmentObservationAccount a owl:Class ;
     rdfs:label "ClaimDevelopmentObservationAccount"@en ;
     rdfs:comment "Attributed observation of claim count, amount, status or timing at an observation cut-off; not the underlying payment or loss event."@en ;
-    rdfs:subClassOf e:InsuranceExperienceAccount ;
+    rdfs:subClassOf _:typeInsuranceExperienceAccount ;
     owl:disjointWith e:PaymentActivity .
-
-e:ClaimSettlementProcessAccount a owl:Class ;
-    rdfs:label "ClaimSettlementProcessAccount"@en ;
-    rdfs:comment "Model- or source-qualified account of reporting, adjustment, litigation, payment, reopening or other claim evolution; not actual settled status."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ClaimsDevelopmentBasisSpecification a owl:Class ;
-    rdfs:label "ClaimsDevelopmentBasisSpecification"@en ;
-    rdfs:comment "Description of origin, maturity, calendar period, valuation date, censoring, currency and adjustment conventions for comparing observations."@en ;
-    rdfs:subClassOf e:InformationContent .
 
 e:ClaimsDevelopmentInquiry a owl:Class ;
     rdfs:label "ClaimsDevelopmentInquiry"@en ;
     rdfs:comment "Scientific investigation of claim emergence, settlement, development, uncertainty or new mechanisms, not an assertion of a uniquely correct reserve."@en ;
     rdfs:subClassOf e:ActuarialInsuranceInquiry .
 
-e:ClaimsDevelopmentMechanismAccount a owl:Class ;
-    rdfs:label "ClaimsDevelopmentMechanismAccount"@en ;
-    rdfs:comment "Candidate generative, statistical, structural, causal or data-driven explanation of claim development, including unknown mechanisms."@en ;
-    rdfs:subClassOf e:ActuarialModelAccount .
-
-e:ClaimsDevelopmentPatternAssessment a owl:Class ;
-    rdfs:label "ClaimsDevelopmentPatternAssessment"@en ;
-    rdfs:comment "Assessment of patterns or emergence under a defined observation mechanism; neither stationarity nor deterministic development is presumed."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:ClaimsExpenseEstimate a owl:Class ;
-    rdfs:label "ClaimsExpenseEstimate"@en ;
-    rdfs:comment "Assessment of claim adjustment, settlement or handling expense associated with defined claims; not a realised payment."@en ;
-    rdfs:subClassOf e:ActuarialValuationAssessment .
-
-e:ClaimsReserveAdequacyAssessment a owl:Class ;
-    rdfs:label "ClaimsReserveAdequacyAssessment"@en ;
-    rdfs:comment "Qualified assessment of adequacy or reasonableness of a reserve under a stated decision standard, evidence and materiality context."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:ClaimsReserveModelChallenge a owl:Class ;
-    rdfs:label "ClaimsReserveModelChallenge"@en ;
-    rdfs:comment "Evidence-aware challenge to model adequacy or transfer, including source bias, reporting shifts, latent claims and unforeseen patterns."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
 e:ClaimsReservePositionAccount a owl:Class ;
     rdfs:label "ClaimsReservePositionAccount"@en ;
     rdfs:comment "Attributed account of an amount recorded or proposed as a reserve or liability within a particular accounting, prudential or managerial basis."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:PaymentActivity .
-
-e:ClaimsReserveReconciliationAccount a owl:Class ;
-    rdfs:label "ClaimsReserveReconciliationAccount"@en ;
-    rdfs:comment "Versioned comparison of ultimate, paid, incurred, outstanding, gross/net or accounting figures, requiring explicit bases rather than default arithmetic identities."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ClaimsReserveRegulatoryInterpretation a owl:Class ;
-    rdfs:label "ClaimsReserveRegulatoryInterpretation"@en ;
-    rdfs:comment "Scope-qualified interpretation of relevant jurisdictional accounting, solvency or actuarial guidance; not proof of compliance."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:ClaimsReserveUncertaintyAssessment a owl:Class ;
-    rdfs:label "ClaimsReserveUncertaintyAssessment"@en ;
-    rdfs:comment "Assessment of predictive and parameter, process, tail, model, data or structural uncertainties, including unidentified sources."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
-
-e:ClaimsReservingModelAccount a owl:Class ;
-    rdfs:label "ClaimsReservingModelAccount"@en ;
-    rdfs:comment "Model account for the distribution or estimate of unpaid claim-related cash flows or losses, with competing approaches and assumptions."@en ;
-    rdfs:subClassOf e:ActuarialModelAccount .
-
-e:ReportedUnpaidClaimEstimate a owl:Class ;
-    rdfs:label "ReportedUnpaidClaimEstimate"@en ;
-    rdfs:comment "Estimate pertaining to claims already reported under a declared reporting and valuation cut-off."@en ;
-    rdfs:subClassOf e:UnpaidClaimEstimate .
-
-e:UltimateClaimsEstimate a owl:Class ;
-    rdfs:label "UltimateClaimsEstimate"@en ;
-    rdfs:comment "Conditional assessment of ultimate claims under a declared gross/net, reporting, expense, timing and valuation basis; not an observed final loss."@en ;
-    rdfs:subClassOf e:ActuarialValuationAssessment .
-
-e:UnreportedClaimEstimate a owl:Class ;
-    rdfs:label "UnreportedClaimEstimate"@en ;
-    rdfs:comment "Estimate pertaining to claims incurred but not yet reported or other unreported portions, defined under a specific reporting basis."@en ;
-    rdfs:subClassOf e:UnpaidClaimEstimate .
 
 <urn:effo:general-consolidation:domains/actuarial-finance-insurance-claims-reserving-authoring> a owl:Ontology ;
     rdfs:label "EFFO claims development and loss reserving (AFI5)"@en ;
@@ -111,6 +31,29 @@ e:UnreportedClaimEstimate a owl:Class ;
 e:UnpaidClaimEstimate a owl:Class ;
     rdfs:label "UnpaidClaimEstimate"@en ;
     rdfs:comment "Qualified estimate of future settlement amounts for a defined claims scope, not automatically a booked reserve or recognised liability."@en ;
-    rdfs:subClassOf e:ActuarialValuationAssessment ;
+    rdfs:subClassOf _:typeActuarialValuationAssessment ;
     owl:disjointWith e:PaymentActivity .
 
+_:typeActuarialValuationAssessment a owl:Class ;
+    owl:intersectionOf ( e:EvidenceAssessment _:qualifier2 ) .
+
+_:typeInsuranceExperienceAccount a owl:Class ;
+    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/insurance-experience> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/valuation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EvidenceAssessment> ]
+        ) ] .

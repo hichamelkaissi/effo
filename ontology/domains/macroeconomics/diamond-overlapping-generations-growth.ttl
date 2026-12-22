@@ -4,68 +4,53 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:DiamondConditionalClaim a owl:Class ;
-    rdfs:label "DiamondConditionalClaim"@en ;
-    rdfs:comment "A precise model-scoped proposition about growth, welfare or equilibrium, conditioned on explicit premises."@en ;
-    rdfs:subClassOf e:MacroTheoreticalClaim .
-
-e:DiamondOverlappingGenerationsModel a owl:Class ;
-    rdfs:label "DiamondOverlappingGenerationsModel"@en ;
-    rdfs:comment "Specific overlapping-generation competitive growth specification; the canonical two-period structure is a particular benchmark, not the definition of all OLG models."@en ;
-    rdfs:subClassOf e:MacroeconomicModelCase .
-
-e:DiamondSteadyStateCandidate a owl:Class ;
-    rdfs:label "DiamondSteadyStateCandidate"@en ;
-    rdfs:comment "Candidate capital per effective labour stationary point, not automatically unique, stable or efficient."@en ;
-    rdfs:subClassOf e:MacroEquilibriumCandidate .
-
 e:diamondBudgetConstraintText a owl:DatatypeProperty ;
     rdfs:label "diamondBudgetConstraintText"@en ;
     rdfs:comment "Lifetime household budget expression and unit conventions."@en ;
-    rdfs:domain e:DiamondBudgetConstraint ;
+    rdfs:domain _:typeDiamondBudgetConstraint ;
     rdfs:range xsd:string .
 
 e:diamondCapitalLawText a owl:DatatypeProperty ;
     rdfs:label "diamondCapitalLawText"@en ;
     rdfs:comment "Discrete-time capital transition, demographics, timing and depreciation."@en ;
-    rdfs:domain e:DiamondCapitalLaw ;
+    rdfs:domain _:typeDiamondCapitalLaw ;
     rdfs:range xsd:string .
 
 e:diamondCohortSpecificationTiming a owl:DatatypeProperty ;
     rdfs:label "diamondCohortSpecificationTiming"@en ;
     rdfs:comment "Cohort entry period, lifetime and lifecycle role in this particular model."@en ;
-    rdfs:domain e:DiamondCohortSpecification ;
+    rdfs:domain _:typeDiamondCohortSpecification ;
     rdfs:range xsd:string .
 
 e:diamondEfficiencyAssessmentCriterion a owl:DatatypeProperty ;
     rdfs:label "diamondEfficiencyAssessmentCriterion"@en ;
     rdfs:comment "Specified efficiency criterion such as Pareto efficiency or golden-rule comparison."@en ;
-    rdfs:domain e:DiamondEfficiencyAssessment ;
+    rdfs:domain _:typeDiamondEfficiencyAssessment ;
     rdfs:range xsd:string .
 
 e:diamondEfficiencyAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "Diamond assessment support status"@en ;
     rdfs:comment "Recorded support status for the claim evaluated in this Diamond assessment."@en ;
     rdfs:domain [ a owl:Class ;
-            owl:unionOf ( e:DiamondEfficiencyAssessment e:DiamondMultiplicityAssessment ) ] ;
+            owl:unionOf ( _:typeDiamondEfficiencyAssessment _:typeDiamondMultiplicityAssessment ) ] ;
     rdfs:range xsd:string .
 
 e:diamondEulerConditionText a owl:DatatypeProperty ;
     rdfs:label "diamondEulerConditionText"@en ;
     rdfs:comment "Euler equation and regularity assumptions; not a sufficient proof of the path."@en ;
-    rdfs:domain e:DiamondEulerCondition ;
+    rdfs:domain _:typeDiamondEulerCondition ;
     rdfs:range xsd:string .
 
 e:diamondHouseholdProblemObjective a owl:DatatypeProperty ;
     rdfs:label "diamondHouseholdProblemObjective"@en ;
     rdfs:comment "Cohort lifetime utility and savings objective with timing."@en ;
-    rdfs:domain e:DiamondHouseholdProblem ;
+    rdfs:domain _:typeDiamondHouseholdProblem ;
     rdfs:range xsd:string .
 
 e:diamondProductionSpecificationText a owl:DatatypeProperty ;
     rdfs:label "diamondProductionSpecificationText"@en ;
     rdfs:comment "Model technology and factor price conventions."@en ;
-    rdfs:domain e:DiamondProductionSpecification ;
+    rdfs:domain _:typeDiamondProductionSpecification ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/diamond-overlapping-generations-growth> a owl:Ontology ;
@@ -73,43 +58,98 @@ e:diamondProductionSpecificationText a owl:DatatypeProperty ;
     rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en ;
     owl:imports <urn:effo:general-consolidation:domains/macroeconomic-model-evolution> .
 
-e:DiamondBudgetConstraint a owl:Class ;
-    rdfs:label "DiamondBudgetConstraint"@en ;
-    rdfs:comment "Specified two-period lifetime resource constraint for a cohort; not an observed household budget."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondBudgetConstraint a owl:Class ;
+    owl:intersectionOf ( e:ModelFeasibilityConstraint _:qualifier1 ) .
 
-e:DiamondCapitalLaw a owl:Class ;
-    rdfs:label "DiamondCapitalLaw"@en ;
-    rdfs:comment "Model-indexed discrete-time capital dynamics from cohorts saving, with population and technology adjustments."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondCapitalLaw a owl:Class ;
+    owl:intersectionOf ( e:DynamicLawSpecification _:qualifier2 ) .
 
-e:DiamondCohortSpecification a owl:Class ;
-    rdfs:label "DiamondCohortSpecification"@en ;
-    rdfs:comment "Model-scoped generation or cohort, with life periods, timing and demographic conventions."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondCohortSpecification a owl:Class ;
+    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier3 ) .
 
-e:DiamondEulerCondition a owl:Class ;
-    rdfs:label "DiamondEulerCondition"@en ;
-    rdfs:comment "Model-specific intertemporal first-order condition, necessary under stated regularity assumptions."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondEfficiencyAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier4 ) .
 
-e:DiamondHouseholdProblem a owl:Class ;
-    rdfs:label "DiamondHouseholdProblem"@en ;
-    rdfs:comment "Cohort-indexed lifetime consumption and saving choice problem."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondEulerCondition a owl:Class ;
+    owl:intersectionOf ( e:ModelOptimalityCondition _:qualifier6 ) .
 
-e:DiamondMultiplicityAssessment a owl:Class ;
-    rdfs:label "DiamondMultiplicityAssessment"@en ;
-    rdfs:comment "Assessment of multiple stationary equilibria or indeterminate transition dynamics under a model."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondHouseholdProblem a owl:Class ;
+    owl:intersectionOf ( e:InformationContent _:qualifier7 ) .
 
-e:DiamondProductionSpecification a owl:Class ;
-    rdfs:label "DiamondProductionSpecification"@en ;
-    rdfs:comment "Production and factor remuneration specification, including depreciation and technology conventions."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondMultiplicityAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier5 ) .
 
-e:DiamondEfficiencyAssessment a owl:Class ;
-    rdfs:label "DiamondEfficiencyAssessment"@en ;
-    rdfs:comment "Assessment of dynamic inefficiency or a golden-rule comparison under a particular model and relevant conditions."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeDiamondProductionSpecification a owl:Class ;
+    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier8 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/budget-constraint> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelFeasibilityConstraint> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/capital-law> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DynamicLawSpecification> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/cohort> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/efficiency> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier5 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/multiplicity> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier6 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/euler-condition> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ModelOptimalityCondition> ]
+        ) ] .
+
+_:qualifier7 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/household-problem> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
+        ) ] .
+
+_:qualifier8 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/family/diamond-overlapping-generations> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/production> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
+        ) ] .

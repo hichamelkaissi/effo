@@ -2,15 +2,10 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:StressAmplificationAssessment a owl:Class ;
-    rdfs:label "Stress amplification assessment"@en ;
-    rdfs:comment "A contextual evaluation of whether or how a disturbance or its consequences may increase through interactions, feedback or responses, compared with an appropriately specified basis. It does not establish an actual increase, causal pathway or unique benchmark."@en ;
-    rdfs:subClassOf e:SystemicRiskAssessment .
-
 e:SystemicStressTransmissionHypothesis a owl:Class ;
     rdfs:label "Systemic stress transmission hypothesis"@en ;
     rdfs:comment "A contextual hypothesis about how stress could propagate between subjects or systems under considered conditions. It may describe direct, indirect, financial, operational or other channels. Neither a realised pathway, contagion nor the truth of its premises follows."@en ;
-    rdfs:subClassOf e:RiskTransmissionSpecification,
+    rdfs:subClassOf _:typeRiskTransmissionSpecification,
         e:ScopedMechanismHypothesis .
 
 <urn:effo:general-consolidation:domains/systemic-stress-transmission-and-amplification> a owl:Ontology ;
@@ -22,3 +17,14 @@ e:SystemicStressTransmissionHypothesis a owl:Class ;
     owl:imports <urn:effo:general-consolidation:domains/international-economics-finance/international-crises-integration>,
         <urn:effo:general-consolidation:domains/systemic-risk-vulnerability-and-interdependence> .
 
+_:typeRiskTransmissionSpecification a owl:Class ;
+    owl:intersectionOf ( e:AnalyticalSpecification _:qualifier1 ) .
+
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/banking> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/risk-transmission> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AnalyticalSpecification> ]
+        ) ] .

@@ -32,7 +32,24 @@ flowchart TB
 
 ## Active authoring ontology
 
-The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **493 object properties**. The [shared authoring module](ontology/shared-authoring-predicates.ttl) declares the 19 new predicates. The [release registry](registry/general-consolidation/release.json) records the five merged proposals and the source of the migration rules.
+The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **528 named classes, 246 object properties and 251 datatype properties**. The preceding authoring release exposed 1,907, 493 and 251 respectively. The [generalisation registry](registry/authoring-generalisation/) lists the exact retirement and migration of each term. The [predicate workbook release](registry/general-consolidation/release.json) records the earlier consolidation from 5,787 properties.
+
+Use a shared type for what the evidence describes. A political-economy transfer assessment and a spatial-economics transfer assessment both use `ContextTransferAssessment`. An inquiry spanning both fields can carry two classifications. A classification can identify an open subject, its scope and its function. The topic and scope on the **same classification node** belong together. The source settings, target settings, propositions and evidence of an actual assessment remain separate assertions.
+
+The five named model families have reusable identifiers. This example describes a particular Ramsey Euler condition and leaves its satisfaction open. Other papers and calibrations can use their own condition nodes.
+
+```turtle
+@prefix e: <https://w3id.org/effo/> .
+
+<urn:paper:condition-3> a e:ModelOptimalityCondition ;
+    e:hasClassification [
+        e:classificationScope <https://w3id.org/effo/vocabulary/family/ramsey-cass-koopmans> ;
+        e:classificationTopic <https://w3id.org/effo/vocabulary/topic/euler-condition> ;
+        e:classificationForm <https://w3id.org/effo/vocabulary/form/ModelOptimalityCondition>
+    ] .
+```
+
+Use `indexesSourceVersion` for a version retrieved through an indexed statement, and `hasDocumentarySource` for a record’s own source. Use `statesPremise` for a referenced premise. When its precise role matters, a `QualifiedRelationRecord` binds the subject, object and relation designator together. A designator can identify a shared role such as `vocabulary/role/required-premise` or `vocabulary/role/adopted-premise` using `classificationTopic`.
 
 | For | Start with |
 | --- | --- |
@@ -44,13 +61,17 @@ The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loa
 Generate a single import-free Turtle file or migrate and restore graph data from a full clone:
 
 ```bash
-python -m scripts.effo_migrate schema effo-493.ttl
+python -m scripts.effo_migrate schema effo-authoring.ttl
 python -m scripts.effo_migrate scopes
 python -m scripts.effo_migrate migrate original.ttl authoring.trig --scope LEGACY_ONTOLOGY_IRI
 python -m scripts.effo_migrate restore authoring.trig restored.ttl
+
+# Upgrade data already authored or migrated against the 493-property release.
+python -m scripts.effo_migrate generalise previous.trig current.trig
+python -m scripts.effo_migrate restore-generalisation current.trig previous-restored.trig
 ```
 
-The migration applies declared general relations where the selected historical import scope licenses them. Proposed relations can be enabled individually with `--accept-proposed`. The migrator checks the subject and value types and keeps exact roles in qualified records when a direct projection would lose them. Keep the migration metadata graph to restore the original triples.
+The migration applies declared general relations where the selected historical import scope licenses them. Proposed relations can be enabled individually with `--accept-proposed`. The migrator checks the subject and value types and keeps exact roles in qualified records when a direct projection would lose them. Keep both migration metadata graphs to restore the original dataset. The generalisation ledger preserves exact historical assertions, including multiple roles projected to the same edge and any canonical assertions already present. The registry’s scope describes the classification. An actual source, jurisdiction, model calibration or outcome requires evidence from the record. The optional detailed topics support compatibility and specialist queries; new records can introduce their own topics.
 
 ## Run the checks
 

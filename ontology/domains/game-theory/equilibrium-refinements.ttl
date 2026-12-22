@@ -3,74 +3,34 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-e:BayesianOnPathAssessment a owl:Class ;
-    rdfs:label "BayesianOnPathAssessment"@en ;
-    rdfs:comment "An assessment that specified on-path conditional beliefs follow the stipulated Bayesian rule."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:CompletelyMixedPerturbation a owl:Class ;
-    rdfs:label "CompletelyMixedPerturbation"@en ;
-    rdfs:comment "A fully mixed strategy perturbation used in an explicitly specified limiting-consistency argument."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:OffPathInformationAssessment a owl:Class ;
-    rdfs:label "OffPathInformationAssessment"@en ;
-    rdfs:comment "A record of belief and sequential-rationality assessment at an information set not reached by the candidate path."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:PerfectBayesianAssessment a owl:Class ;
-    rdfs:label "PerfectBayesianAssessment"@en ;
-    rdfs:comment "An assessment under a stated perfect Bayesian equilibrium definition (which can vary across sources)."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:ProperEquilibriumAssessment a owl:Class ;
-    rdfs:label "ProperEquilibriumAssessment"@en ;
-    rdfs:comment "An assessment of proper equilibrium under a specified relative-probability perturbation rule."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:RefinementConditionalRule a owl:Class ;
-    rdfs:label "RefinementConditionalRule"@en ;
-    rdfs:comment "A sourced conditional statement about refinement criteria, applicability, or existence, not an unconditional mathematical truth."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:SubgamePerfectionAssessment a owl:Class ;
-    rdfs:label "SubgamePerfectionAssessment"@en ;
-    rdfs:comment "An assessment of the Nash equilibrium condition on a specified proper subgame."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:TremblingHandPerfectionAssessment a owl:Class ;
-    rdfs:label "TremblingHandPerfectionAssessment"@en ;
-    rdfs:comment "An assessment of perfect equilibrium using a specified perturbation and limiting-best-response criterion."@en ;
-    rdfs:subClassOf e:InformationContent .
-
 e:beliefConsistencyAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "beliefConsistencyAssessmentStatus"@en ;
     rdfs:comment "Status of a model-specific consistency verification."@en ;
-    rdfs:domain e:BeliefConsistencyAssessment ;
+    rdfs:domain _:typeBeliefConsistencyAssessment ;
     rdfs:range xsd:string .
 
 e:informationSetAssessmentReachability a owl:DatatypeProperty ;
     rdfs:label "informationSetAssessmentReachability"@en ;
     rdfs:comment "Whether the information set is reached, off-path or not determined under the candidate."@en ;
-    rdfs:domain e:InformationSetAssessment ;
+    rdfs:domain _:typeInformationSetAssessment ;
     rdfs:range xsd:string .
 
 e:refinementCandidateStatus a owl:DatatypeProperty ;
     rdfs:label "refinementCandidateStatus"@en ;
     rdfs:comment "Editorial verification status, not a mathematical proof."@en ;
-    rdfs:domain e:RefinementCandidate ;
+    rdfs:domain _:typeRefinementCandidate ;
     rdfs:range xsd:string .
 
 e:sequentialEquilibriumAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "sequentialEquilibriumAssessmentStatus"@en ;
     rdfs:comment "Assessment status; a checked status is not an automatic mathematical proof."@en ;
-    rdfs:domain e:SequentialEquilibriumAssessment ;
+    rdfs:domain _:typeSequentialEquilibriumAssessment ;
     rdfs:range xsd:string .
 
 e:sequentialRationalityAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "sequentialRationalityAssessmentStatus"@en ;
     rdfs:comment "Status of the local best-response assessment, not a computation."@en ;
-    rdfs:domain e:SequentialRationalityAssessment ;
+    rdfs:domain _:typeSequentialRationalityAssessment ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/equilibrium-refinements> a owl:Ontology ;
@@ -78,28 +38,62 @@ e:sequentialRationalityAssessmentStatus a owl:DatatypeProperty ;
     rdfs:comment "Model-specific sequential rationality, belief consistency and equilibrium refinement assessments. No result is universally imposed."@en ;
     owl:imports <urn:effo:general-consolidation:domains/signalling-screening> .
 
-e:BeliefConsistencyAssessment a owl:Class ;
-    rdfs:label "BeliefConsistencyAssessment"@en ;
-    rdfs:comment "An assessment of compatibility between beliefs, the strategy profile and a specified consistency criterion."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeBeliefConsistencyAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
 
-e:InformationSetAssessment a owl:Class ;
-    rdfs:label "InformationSetAssessment"@en ;
-    rdfs:comment "An attributed information set together with its reachability classification under an explicit candidate strategy."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeInformationSetAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier2 ) .
 
-e:RefinementCandidate a owl:Class ;
-    rdfs:label "RefinementCandidate"@en ;
-    rdfs:comment "An assessment candidate pairing a strategy profile, conditional beliefs and a specified game; not an established equilibrium."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeRefinementCandidate a owl:Class ;
+    owl:intersectionOf ( e:CandidateDescription _:qualifier3 ) .
 
-e:SequentialEquilibriumAssessment a owl:Class ;
-    rdfs:label "SequentialEquilibriumAssessment"@en ;
-    rdfs:comment "An assessment of sequential rationality and consistency of an assessment under the model-specific sequential-equilibrium definition."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeSequentialEquilibriumAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier4 ) .
 
-e:SequentialRationalityAssessment a owl:Class ;
-    rdfs:label "SequentialRationalityAssessment"@en ;
-    rdfs:comment "A model-indexed evaluation of optimality at a specified information set, including information sets reached off the candidate path."@en ;
-    rdfs:subClassOf e:InformationContent .
+_:typeSequentialRationalityAssessment a owl:Class ;
+    owl:intersectionOf ( e:AssessmentRecord _:qualifier5 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/belief-consistency> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier2 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/information-set> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier3 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/refinement-candidate> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CandidateDescription> ]
+        ) ] .
+
+_:qualifier4 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/sequential-equilibrium> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .
+
+_:qualifier5 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/sequential-rationality> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
+        ) ] .

@@ -3,18 +3,6 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-e:IndustrialInferenceCandidate a owl:Class ;
-    rdfs:label "industrial inference candidate"@en ;
-    rdfs:comment "A conditional proposed conclusion associated with an evidence-qualified hypothesis assessment; not a proved theorem, established fact or legal decision."@en ;
-    rdfs:subClassOf e:InformationContent .
-
-e:industrialOrganisationInquiryReferencedEvidence a owl:ObjectProperty ;
-    rdfs:label "inquiry referenced evidence"@en ;
-    rdfs:comment "Evidence referenced by assessments belonging to this inquiry; evidence is not thereby confirmed, supportive or sufficient."@en ;
-    rdfs:domain e:IndustrialOrganisationInquiry ;
-    rdfs:range e:EvidenceItem ;
-    owl:propertyChainAxiom ( e:industrialOrganisationInquiryAssessment e:industrialHypothesisAssessmentEvidence ) .
-
 <urn:effo:general-consolidation:domains/industrial-organisation-epistemic-generalisation> a owl:Ontology ;
     rdfs:label "EFFO X: industrial organisation epistemic evaluation and novel-case generalisation"@en ;
     rdfs:comment "Opt-in, context-bound account of alternative theories, evidence conflict, defeaters, revision and transport to unfamiliar markets. Uses EFFO's pre-existing epistemic and model-representation primitives. Explicit assessment and evidence traceability do NOT entail scientific truth, proof, causal establishment, welfare effects or legal infringement. A property chain only surfaces referenced evidence. Current and historical competition guidance require independent versioned jurisdiction-specific applicability assessment."@en ;
@@ -26,17 +14,23 @@ e:industrialOrganisationInquiryReferencedEvidence a owl:ObjectProperty ;
 e:industrialHypothesisAssessmentEvidence a owl:ObjectProperty ;
     rdfs:label "assessment evidence"@en ;
     rdfs:comment "Evidence cited or examined in this assessment; does not imply that it supports the conclusion."@en ;
-    rdfs:domain e:IndustrialHypothesisAssessment ;
+    rdfs:domain _:typeIndustrialHypothesisAssessment ;
     rdfs:range e:EvidenceItem .
 
 e:industrialOrganisationInquiryAssessment a owl:ObjectProperty ;
     rdfs:label "inquiry assessment"@en ;
     rdfs:comment "An inquiry considers an identified hypothesis assessment; not an adoption of its conclusion."@en ;
     rdfs:domain e:IndustrialOrganisationInquiry ;
-    rdfs:range e:IndustrialHypothesisAssessment .
+    rdfs:range _:typeIndustrialHypothesisAssessment .
 
-e:IndustrialHypothesisAssessment a owl:Class ;
-    rdfs:label "industrial hypothesis assessment"@en ;
-    rdfs:comment "An identified, attributable assessment of an industrial-conduct explanation in an inquiry. Neither truth, proof nor causal confirmation follows from a candidate assessment."@en ;
-    rdfs:subClassOf e:EvidenceAssessment .
+_:typeIndustrialHypothesisAssessment a owl:Class ;
+    owl:intersectionOf ( e:EvidenceAssessment _:qualifier1 ) .
 
+_:qualifier1 a owl:Restriction ;
+    owl:onProperty e:hasClassification ;
+    owl:someValuesFrom [ a owl:Class ;
+        owl:intersectionOf (
+                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/industrial-organisation> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/industrial-hypothesis> ]
+                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EvidenceAssessment> ]
+        ) ] .
