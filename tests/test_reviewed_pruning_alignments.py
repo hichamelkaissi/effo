@@ -10,6 +10,8 @@ def test_reviewed_class_alignments_support_general_queries_without_reverse_infer
     graph = read_schema([catalog()["entry_points"]["lean"]], "lean")
     pairs = (
         (E.GameInformationStructure, E.InformationStructureSpecification),
+        (E.DigitalFinanceResearchClaimAccount, E.AssertionRecord),
+        (E.FinancialMathematicalClaimAttribution, E.AssertionRecord),
         (E.ProductionTechnologyDescription, E.ProductionTechnologySpecification),
     )
     for specific, general in pairs:
@@ -21,3 +23,11 @@ def test_reviewed_class_alignments_support_general_queries_without_reverse_infer
     inferred_types = {parent for kind in graph.objects(observed, RDF.type)
                       for parent in graph.transitive_objects(kind, RDFS.subClassOf)}
     assert E.InformationStructureSpecification in inferred_types
+
+
+def test_scoped_premises_are_queryable_without_reverse_inference():
+    graph = read_schema([catalog()["entry_points"]["lean"]], "lean")
+    for predicate in (E.applicationPremise, E.conditionalCompositionStepPremise):
+        assert E.statesPremise in set(graph.transitive_objects(predicate, RDFS.subPropertyOf))
+        assert predicate not in set(graph.transitive_objects(E.statesPremise, RDFS.subPropertyOf))
+        assert (predicate, RDFS.range, E.Proposition) in graph
