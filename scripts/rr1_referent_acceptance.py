@@ -16,8 +16,8 @@ E = Namespace('https://w3id.org/effo/')
 H = Namespace('urn:effo:rr1:example:')
 BASE = Path('ontology/extensions/epistemology/representation-referent-bridges.ttl')
 PROFILE = Path('ontology/profiles/effo-representation-referent-integration.ttl')
-DESCRIPTIONS = Path('tests/fixtures/representation-referent/qualified_descriptions.ttl')
-REFERENTS = Path('tests/fixtures/representation-referent/separately_asserted_referents.ttl')
+DESCRIPTIONS = Path('validation/examples/representation-referent/qualified_descriptions.ttl')
+REFERENTS = Path('validation/examples/representation-referent/separately_asserted_referents.ttl')
 
 
 def closure(schema: Graph, data: Graph) -> Graph:

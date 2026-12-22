@@ -29,7 +29,7 @@ from scripts.g8_independent_research import check_manifest, digest, predict as p
 from scripts.g9_integrated_reasoning import E, G9, KINDS, compare_snapshots, evaluate_snapshot
 
 G10 = Namespace('urn:effo:g10:')
-F = Path('tests/fixtures/evaluation')
+F = Path('validation/examples/evaluation')
 REQUIRED_SCRIPTS = (
     'scripts/scoped_conditional_reasoning.py',
     'scripts/g2_external_generalisation.py',

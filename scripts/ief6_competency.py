@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
 H = Namespace('urn:effo:ief6:fixture:')
 TBOX = Path('ontology/domains/international-economics-finance/international-crises-integration.ttl')
-DATA = Path('tests/fixtures/international-economics-finance/ief6_hypothetical_cases.ttl')
+DATA = Path('validation/examples/international-economics-finance/ief6_hypothetical_cases.ttl')
 SHAPES = Path('constraints/domains/international-economics-finance/international-crises-review.ttl')
 
 

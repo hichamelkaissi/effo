@@ -288,7 +288,7 @@ def extremal_strategic_iterates(data,*,tolerance=Decimal('1E-20'),iterations=200
 
 if __name__=='__main__':
     root=Path(__file__).resolve().parents[1]
-    graph=Graph().parse(root/'tests/fixtures/financial-networks/financial_network_strategic_repayment_phase5.ttl')
+    graph=Graph().parse(root/'validation/examples/financial-networks/financial_network_strategic_repayment_phase5.ttl')
     N=Namespace('urn:effo:strategic-repayment:phase5:')
     for name in ('zero','full','partial'):
         a=audit_candidate(graph,N[name])

@@ -23,8 +23,8 @@ R = Namespace('urn:effo:rr4:example:')
 MODULE = Path('ontology/extensions/epistemology/scoped-mechanism-composition.ttl')
 PROFILE = Path('ontology/profiles/effo-scoped-mechanism-composition-integration.ttl')
 SHAPES = Path('constraints/foundations/scoped-mechanism-composition-review.ttl')
-REVIEWS = Path('tests/fixtures/representation-referent/rr4_guarded_mechanisms.ttl')
-COMPOSITIONS = Path('tests/fixtures/representation-referent/rr4_composition_cases.ttl')
+REVIEWS = Path('validation/examples/representation-referent/rr4_guarded_mechanisms.ttl')
+COMPOSITIONS = Path('validation/examples/representation-referent/rr4_composition_cases.ttl')
 
 
 def _unique_uri(graph, subject, pred):

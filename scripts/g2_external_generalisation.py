@@ -26,7 +26,7 @@ from scripts.scoped_conditional_reasoning import derive_model_results_with_trace
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = Path('docs/specifications/evaluation/g2-research-challenges.json')
-SOURCE_FIXTURE = Path('tests/fixtures/evaluation/g2_published_source_records.ttl')
+SOURCE_FIXTURE = Path('validation/examples/evaluation/g2_published_source_records.ttl')
 G1_CODE = Path('scripts/scoped_conditional_reasoning.py')
 G1_SCHEMA = Path('ontology/extensions/reasoning/scoped-conditional-inference.ttl')
 E = Namespace('https://w3id.org/effo/')

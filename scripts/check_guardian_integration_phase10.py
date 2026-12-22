@@ -6,7 +6,7 @@ that any source, financial proposition, causal mechanism or release is trusted.
 from hashlib import sha256
 import json
 from pathlib import Path
-from scripts.ontology_consolidation_v1 import historical_bytes
+from scripts.ontology_consolidation_v1 import historical_asset_path, historical_bytes
 
 from rdflib import Graph, OWL, RDF, SH, URIRef
 
@@ -36,7 +36,7 @@ def checked_file(root, relative, expected_sha):
     path = Path(relative)
     require(bool(relative) and not path.is_absolute() and '..' not in path.parts,
             'invalid relative path: ' + relative)
-    file = root / path
+    file = historical_asset_path(root, path)
     require(file.is_file() and not file.is_symlink(), 'missing or symbolic-link input: ' + relative)
     require(file.resolve().is_relative_to(root), 'file escapes repository: ' + relative)
     raw = historical_bytes(root, relative)
@@ -123,7 +123,8 @@ def check(root=ROOT):
 
     data = Graph()
     for phase in sorted(manifest['phases'], key=int):
-        data.parse(root / manifest['phases'][phase]['fixture'], format='turtle')
+        fixture = historical_asset_path(root, manifest['phases'][phase]['fixture'])
+        data.parse(fixture, format='turtle')
     require(not list(data.triples((None, OWL.sameAs, None))),
             'synthetic fixture incorrectly equates records with facts')
     require(not list(data.triples((None, URIRef('https://w3id.org/effo/causes'), None))),
