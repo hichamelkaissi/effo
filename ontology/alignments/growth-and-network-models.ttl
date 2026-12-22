@@ -1,0 +1,56 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:effo:general-consolidation:alignments/growth-and-network-models> a owl:Ontology ;
+    rdfs:label "Generalised model component vocabulary"@en ;
+    rdfs:comment "Shared categories for model specifications and their components; classification does not establish truth, optimality, an observed payment or an equilibrium."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/diamond-overlapping-generations-growth>,
+        <urn:effo:general-consolidation:domains/ramsey-cass-koopmans-growth>,
+        <urn:effo:general-consolidation:domains/financial-network-clearing>,
+        <urn:effo:general-consolidation:domains/financial-network-strategic-repayment> .
+
+e:GrowthModelSpecification a owl:Class ;
+    rdfs:label "growth model specification"@en ;
+    rdfs:comment "A model case representing economic growth under explicitly scoped assumptions."@en ;
+    rdfs:subClassOf e:MacroeconomicModelCase .
+
+e:DynamicLawSpecification a owl:Class ;
+    rdfs:label "dynamic law specification"@en ;
+    rdfs:comment "An equation or other explicitly specified law describing how a quantity changes under model assumptions; it does not establish that those dynamics hold empirically."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ModelParameterSpecification a owl:Class ;
+    rdfs:label "model parameter specification"@en ;
+    rdfs:comment "A parameter or parameter set specified relative to a model; not a guarantee of calibration or empirical validity."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ModelOptimalityCondition a owl:Class ;
+    rdfs:label "model optimality condition"@en ;
+    rdfs:comment "A model-indexed condition used in assessing an optimum, which need not be sufficient or satisfied."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ModelFeasibilityConstraint a owl:Class ;
+    rdfs:label "model feasibility constraint"@en ;
+    rdfs:comment "A model-indexed constraint on feasible choices, resources or outcomes, not an assertion of feasibility in the world."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialNetworkPaymentModel a owl:Class ;
+    rdfs:label "financial network payment model"@en ;
+    rdfs:comment "A model of possible payment or repayment choices or outcomes in a financial network; it does not imply a payment has occurred or a clearing solution exists."@en ;
+    rdfs:subClassOf e:ModelSpecification .
+
+e:SolowSwanModel rdfs:subClassOf e:GrowthModelSpecification .
+e:RamseyCassKoopmansModel rdfs:subClassOf e:GrowthModelSpecification .
+e:DiamondOverlappingGenerationsModel rdfs:subClassOf e:GrowthModelSpecification .
+e:SolowDynamicLaw rdfs:subClassOf e:DynamicLawSpecification .
+e:RamseyDynamicEquation rdfs:subClassOf e:DynamicLawSpecification .
+e:DiamondCapitalLaw rdfs:subClassOf e:DynamicLawSpecification .
+e:SolowGrowthParameter rdfs:subClassOf e:ModelParameterSpecification .
+e:RamseyParameter rdfs:subClassOf e:ModelParameterSpecification .
+e:RamseyEulerCondition rdfs:subClassOf e:ModelOptimalityCondition .
+e:DiamondEulerCondition rdfs:subClassOf e:ModelOptimalityCondition .
+e:DiamondBudgetConstraint rdfs:subClassOf e:ModelFeasibilityConstraint .
+e:RamseyFeasibilityConstraint rdfs:subClassOf e:ModelFeasibilityConstraint .
+e:FinancialNetworkENModel rdfs:subClassOf e:FinancialNetworkPaymentModel .
+e:FinancialNetworkStrategicRepaymentModel rdfs:subClassOf e:FinancialNetworkPaymentModel .
