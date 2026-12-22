@@ -16,7 +16,7 @@ H = Namespace('urn:effo:ief1:example:')
 SH = Namespace('http://www.w3.org/ns/shacl#')
 TBOX = Path('ontology/domains/international-economics-finance/international-relations-foundations.ttl')
 SHAPES = Path('constraints/domains/international-economics-finance/international-relations-review.ttl')
-DATA = Path('tests/fixtures/international-economics-finance/ief1_hypothetical_cases.ttl')
+DATA = Path('validation/examples/international-economics-finance/ief1_hypothetical_cases.ttl')
 
 
 def closure(schema: Graph, data: Graph) -> Graph:

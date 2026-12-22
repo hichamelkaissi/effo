@@ -21,7 +21,7 @@ G5P = Namespace('urn:effo:rr2:g5:')
 MODULE = Path('ontology/extensions/epistemology/scoped-referent-interpretations.ttl')
 RR1 = Path('ontology/extensions/epistemology/representation-referent-bridges.ttl')
 PROFILE = Path('ontology/profiles/effo-scoped-referent-integration.ttl')
-DATA = Path('tests/fixtures/representation-referent/rr2_scoped_examples.trig')
+DATA = Path('validation/examples/representation-referent/rr2_scoped_examples.trig')
 SHAPES = Path('constraints/foundations/scoped-referent-review.ttl')
 
 REQUIRED = (

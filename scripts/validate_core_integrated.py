@@ -102,7 +102,7 @@ def fixture_graph(root=ROOT):
     """Union of the explicitly enumerated synthetic fixture graphs (not production data)."""
     g=Graph()
     for name in FIXTURES:
-        g += parse(Path(root)/f'tests/fixtures/core_{name}_positive.ttl')
+        g += parse(Path(root)/f'validation/examples/core_{name}_positive.ttl')
     return g
 
 

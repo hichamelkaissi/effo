@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'rr6-alpha.1'
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
 HEX40 = re.compile(r'^[0-9a-f]{40}$')
-PINNED_PREFIXES = ('ontology/', 'constraints/', 'scripts/', 'tests/',
+PINNED_PREFIXES = ('ontology/', 'constraints/', 'scripts/', 'tests/', 'validation/examples/',
                    'docs/specifications/', '.github/workflows/', 'tools/owl-validation/')
 REQUIRED = (
     'ontology/profiles/effo-ontology-kg-readiness.ttl',
@@ -36,10 +36,10 @@ REQUIRED = (
     'scripts/rr1_referent_acceptance.py', 'scripts/rr2_scoped_referents.py',
     'scripts/rr3_guarded_generalisation.py', 'scripts/rr4_mechanism_composition.py',
     'scripts/rr5_kg_readiness.py', 'scripts/rr6_final_acceptance.py',
-    'scripts/rr6_blind_stack.py', 'tests/test_rr6_blind_stack.py',
+    'scripts/rr6_blind_stack.py', 'tests/test_reasoning_pipeline.py',
     'scripts/g5_structural_generalisation.py', 'scripts/g7_assumption_discovery.py',
     'scripts/g8_independent_research.py', 'scripts/g9_integrated_reasoning.py',
-    'scripts/g10_final_acceptance.py', 'tests/test_rr6_final_acceptance.py',
+    'scripts/g10_final_acceptance.py',
     'requirements-dev.txt',
 )
 EXTERNAL_GROUPS = frozenset({'economics', 'finance', 'nonfinancial'})
@@ -97,7 +97,7 @@ def committed_snapshot(root: Path) -> dict:
         return {'commit': None, 'semantic_tree_clean': False,
                 'repository_kind': 'workspace_without_verified_git_commit'}
     dirty = _git(root, 'status', '--porcelain', '--untracked-files=all', '--',
-                 'ontology', 'constraints', 'scripts', 'tests', 'docs/specifications',
+                 'ontology', 'constraints', 'scripts', 'tests', 'validation/examples', 'docs/specifications',
                  '.github/workflows', 'tools/owl-validation', 'requirements-dev.txt')
     # Running pytest/imports on checkouts without a .gitignore may create
     # untracked interpreter caches; those are not semantic source changes.

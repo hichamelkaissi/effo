@@ -78,7 +78,7 @@ final class AssetPricingAP7Checks {
     static void run(Path root, OWLOntologyManager m, OWLOntology payoff, OWLOntology portfolio,
             OWLOntology pricing, OWLOntology intertemporal, OWLOntology network,
             OWLOntology estimation, OWLOntology evaluation, OWLOntology epistemic) throws Exception {
-        Path fixture = root.resolve("tests/fixtures/asset-pricing/ap7-competencies.tsv");
+        Path fixture = root.resolve("validation/examples/asset-pricing/ap7-competencies.tsv");
         Fixture finance = new Fixture(m, "finance", List.of(payoff, portfolio, pricing, intertemporal,
                 network, estimation, evaluation, epistemic));
         try {

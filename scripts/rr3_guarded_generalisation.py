@@ -26,7 +26,7 @@ RR3 = Namespace('urn:effo:rr3:')
 MODULE = Path('ontology/extensions/epistemology/guarded-cross-domain-generalisation.ttl')
 PROFILE = Path('ontology/profiles/effo-guarded-generalisation-integration.ttl')
 SHAPES = Path('constraints/foundations/guarded-generalisation-review.ttl')
-REVIEW = Path('tests/fixtures/representation-referent/rr3_review_cases.ttl')
+REVIEW = Path('validation/examples/representation-referent/rr3_review_cases.ttl')
 
 FIELDS = {
     'source_interpretation': E.scopedGeneralisationAssessmentSourceInterpretation,

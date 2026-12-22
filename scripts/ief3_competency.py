@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
 H = Namespace('urn:effo:ief3:example:')
 S = Path('ontology/domains/international-economics-finance/external-accounts-positions-valuation.ttl')
-D = Path('tests/fixtures/international-economics-finance/ief3_hypothetical_cases.ttl')
+D = Path('validation/examples/international-economics-finance/ief3_hypothetical_cases.ttl')
 CONVENTION = 'signed_opening_plus_transactions_plus_valuation_plus_other_equals_closing_v1'
 
 

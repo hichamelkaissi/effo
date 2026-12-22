@@ -31,13 +31,13 @@ public final class Validate {
                 return IRI.create(root.resolve("ontology/core/value-money.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/value")) {
-                return IRI.create(root.resolve("tests/fixtures/core_value_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_value_positive.ttl").toFile());
             }
             if (s.equals(NS + "ontology/core/rights-obligations")) {
                 return IRI.create(root.resolve("ontology/core/rights-obligations.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/rights")) {
-                return IRI.create(root.resolve("tests/fixtures/core_rights_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_rights_positive.ttl").toFile());
             }
             for (String module : new String[]{"entity", "relation", "epistemology", "context", "effo"}) {
                 if (s.equals(NS + "ontology/" + module)) {
@@ -48,31 +48,31 @@ public final class Validate {
                 return IRI.create(root.resolve("ontology/core/activities.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/activities")) {
-                return IRI.create(root.resolve("tests/fixtures/core_activities_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_activities_positive.ttl").toFile());
             }
             if (s.equals(NS + "ontology/core/financial-instruments")) {
                 return IRI.create(root.resolve("ontology/core/financial-instruments.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/instruments")) {
-                return IRI.create(root.resolve("tests/fixtures/core_instruments_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_instruments_positive.ttl").toFile());
             }
             if (s.equals(NS + "ontology/core/measurement")) {
                 return IRI.create(root.resolve("ontology/core/measurement.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/measurement")) {
-                return IRI.create(root.resolve("tests/fixtures/core_measurement_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_measurement_positive.ttl").toFile());
             }
             if (s.equals(NS + "ontology/core/decisions")) {
                 return IRI.create(root.resolve("ontology/core/decisions.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/decisions")) {
-                return IRI.create(root.resolve("tests/fixtures/core_decisions_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_decisions_positive.ttl").toFile());
             }
             if (s.equals(NS + "ontology/core/economic-financial-core")) {
                 return IRI.create(root.resolve("ontology/core/economic-financial-core.ttl").toFile());
             }
             if (s.equals(NS + "validation/core/integrated")) {
-                return IRI.create(root.resolve("tests/fixtures/core_integrated_positive.ttl").toFile());
+                return IRI.create(root.resolve("validation/examples/core_integrated_positive.ttl").toFile());
             }
             // OWLAPI uses the mapper when creating named in-memory ontologies too.
             // Give each synthetic fixture a separate local document identity.

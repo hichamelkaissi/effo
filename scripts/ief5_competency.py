@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 E = Namespace('https://w3id.org/effo/')
 H = Namespace('urn:effo:ief5:fixture:')
 TBOX = Path('ontology/domains/international-economics-finance/international-financial-markets-exposures.ttl')
-DATA = Path('tests/fixtures/international-economics-finance/ief5_hypothetical_cases.ttl')
+DATA = Path('validation/examples/international-economics-finance/ief5_hypothetical_cases.ttl')
 SHAPES = Path('constraints/domains/international-economics-finance/financial-markets-exposures-review.ttl')
 
 

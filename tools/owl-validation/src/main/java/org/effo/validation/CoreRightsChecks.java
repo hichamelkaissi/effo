@@ -31,7 +31,7 @@ final class CoreRightsChecks {
         var r=new ReasonerFactory().createReasoner(core);
         try{check(r.isConsistent(),"consistency");check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),"all named classes satisfiable");}finally{r.dispose();}
         // The same fixture is parsed by the Python tests; its only import is the rights module.
-        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("tests/fixtures/core_rights_positive.ttl").toFile());
+        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("validation/examples/core_rights_positive.ttl").toFile());
         expected.add(iri("validation/core/rights"));
         check(closure(fixture).equals(expected)&&expected.size()==9,"isolated fixture closure");
         profile=new OWL2DLProfile().checkOntology(fixture);profile.getViolations().forEach(System.out::println);

@@ -47,13 +47,24 @@ def _entries(path):
                                        st.st_mtime_ns, st.st_ctime_ns))
 
 
+def historical_asset_path(root, relative):
+    """Resolve the original path of a lock after an example has been relocated."""
+    root, relative = Path(root), Path(relative)
+    legacy = Path('tests/fixtures')
+    if relative.is_relative_to(legacy) and '..' not in relative.parts:
+        example = root / 'validation/examples' / relative.relative_to(legacy)
+        if example.is_file():
+            return example
+    return root / relative
+
+
 def historical_bytes(root, relative):
     """Resolve a historical lock only from the exact migrated live bytes.
     Unchanged or independently staged files are still checked by the caller.
     """
     root = Path(root).resolve()
     relative = Path(relative).as_posix()
-    live = (root / relative).read_bytes()
+    live = historical_asset_path(root, relative).read_bytes()
     archive_root = root if (root / REGISTRY).is_file() else ROOT
     manifest = archive_root / REGISTRY
     if not manifest.is_file():

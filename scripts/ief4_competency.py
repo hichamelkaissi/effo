@@ -15,7 +15,7 @@ E = Namespace('https://w3id.org/effo/')
 H = Namespace('urn:effo:ief4:test:')
 ROOT = Path(__file__).resolve().parents[1]
 TBOX = Path('ontology/domains/international-economics-finance/exchange-rates-parity-arbitrage.ttl')
-FIXTURE = Path('tests/fixtures/international-economics-finance/ief4_hypothetical_cases.ttl')
+FIXTURE = Path('validation/examples/international-economics-finance/ief4_hypothetical_cases.ttl')
 SHAPES = Path('constraints/domains/international-economics-finance/exchange-parity-review.ttl')
 
 

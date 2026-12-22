@@ -18,7 +18,7 @@ final class CoreMeasurementChecks {
         var profile=new OWL2DLProfile().checkOntology(core);profile.getViolations().forEach(System.out::println);check(profile.isInProfile(),"OWL 2 DL");
         var r=new ReasonerFactory().createReasoner(core);
         try{check(r.isConsistent(),"consistency");check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),"all named classes satisfiable");}finally{r.dispose();}
-        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("tests/fixtures/core_measurement_positive.ttl").toFile());expected.add(iri("validation/core/measurement"));
+        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("validation/examples/core_measurement_positive.ttl").toFile());expected.add(iri("validation/core/measurement"));
         check(closure(fixture).equals(expected),"isolated fixture closure");
         profile=new OWL2DLProfile().checkOntology(fixture);profile.getViolations().forEach(System.out::println);check(profile.isInProfile(),"fixture OWL 2 DL");
         r=new ReasonerFactory().createReasoner(fixture);

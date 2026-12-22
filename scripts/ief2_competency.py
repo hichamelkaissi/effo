@@ -13,8 +13,8 @@ X = Namespace('urn:effo:ief2:test:')
 MODULE = Path('ontology/domains/international-economics-finance/trade-production-networks.ttl')
 BASE = Path('ontology/domains/international-economics-finance/international-relations-foundations.ttl')
 SHAPES = Path('constraints/domains/international-economics-finance/trade-production-review.ttl')
-DATA = Path('tests/fixtures/international-economics-finance/ief2_hypothetical_cases.ttl')
-BRIDGE = Path('tests/fixtures/international-economics-finance/ief2_structural_bridge.ttl')
+DATA = Path('validation/examples/international-economics-finance/ief2_hypothetical_cases.ttl')
+BRIDGE = Path('validation/examples/international-economics-finance/ief2_structural_bridge.ttl')
 
 
 def assess(root: Path = ROOT):

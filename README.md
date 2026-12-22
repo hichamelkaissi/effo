@@ -174,41 +174,13 @@ When a graph opts into [documentary source role review](constraints/profiles/epi
 The optional [contextual review recorded-grounds shapes](constraints/profiles/epistemology/contextual-review-recorded-grounds.ttl) supplement the [contextual applicability profile](constraints/profiles/epistemology/contextual-applicability-review.ttl). They check self-premises and shared evidence identities on recorded warrant chains. Acceptance establishes the specified graph condition; evidential independence still requires provenance review.
 
 ```bash
-python -m pip install -r requirements-ci.txt
-python scripts/run_strict_validation.py
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q --strict-markers -o xfail_strict=true
 ```
 
-| CI responsibility | Workflow |
-| :--- | :--- |
-| Foundation, Python and OWL evidence | [Foundation validation](.github/workflows/foundation-validation.yml) |
-| Independent module reasoning | [Modular competency validation](.github/workflows/modular-competency-validation.yml) |
-| Symbolic reasoning and transfer | [Symbolic reasoning acceptance](.github/workflows/symbolic-reasoning-acceptance.yml) |
-| Interpretation, epistemic composition and KG qualification | [Epistemic stack acceptance](.github/workflows/epistemic-stack-acceptance.yml) |
-| International economic and financial competencies | [International economics acceptance](.github/workflows/international-economics-acceptance.yml) |
-| Specialist domain audits | [Specialist domain audits](.github/workflows/specialist-domain-audits.yml) |
+[Foundation validation](.github/workflows/validation.yml) runs the Python and SHACL contracts and an independent OWL 2 DL and HermiT job. The Python suite includes a positive and negative entailment case for each published domain, SHACL mutations of valid records, qualified graph export, and the historical architecture locks. Successful reasoning over these authored cases is engineering evidence. Scientific evaluation still requires independent cases.
 
-The Foundation Python/SHACL job now defaults to **four pytest-xdist workers** using `loadfile` scheduling. Override with `EFFO_PYTEST_WORKERS=2`, `6` or `8` locally, or use the Foundation workflow's manual `python_workers` input. Higher parallelism is a benchmark option, not a guarantee of faster runs: compare `validation-results/pytest-timings.json` and runner memory before raising the default further. Every worker setting retains strict test collection, JUnit reconciliation and no-skip acceptance checks.
-
-The test infrastructure supports **functional group selection** without erasing historical competency identifiers:
-
-```bash
-python -m pytest -q -m effo_ontology
-python -m pytest -q -m effo_domains
-python -m pytest -q -m effo_reasoning
-python -m pytest -q -m effo_epistemology
-python -m pytest -q -m effo_integration
-```
-
-Additional markers include `effo_validation` and `effo_crosscutting`. These local selections **do not replace the complete acceptance suite**. The strict runner checks test collection and execution evidence; OWL/HermiT remains an independent reasoning gate.
-
-Historical accounting closure checks have been consolidated into [one phase-aware validator](scripts/check_accounting_profiles.py), while preserving the underlying source locks:
-
-```bash
-python -m scripts.check_accounting_profiles --all
-python -m pytest -q tests/domains/accounting/test_accounting_profile_unification.py
-```
-
-A read-only [test-suite inventory](scripts/test_suite_inventory.py) identifies functional groupings and candidate duplications. Generated reports belong in CI artefacts, not in the active semantic repository; archival restoration metadata is kept under [validation archives](docs/validation/archive/).
+The standalone validation tools use shared examples from [`validation/examples/`](validation/examples/). Historical test reports and locks refer to the suite at the commit recorded in those artefacts.
 
 ## Repository map
 

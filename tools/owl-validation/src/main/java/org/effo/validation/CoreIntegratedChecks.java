@@ -32,7 +32,7 @@ final class CoreIntegratedChecks {
         var p=new OWL2DLProfile().checkOntology(core);p.getViolations().forEach(System.out::println);check(p.isInProfile(),"OWL 2 DL");
         var r=new ReasonerFactory().createReasoner(core);
         try{check(r.isConsistent(),"consistency");check(r.getUnsatisfiableClasses().getEntitiesMinusBottom().isEmpty(),"all named classes satisfiable");}finally{r.dispose();}
-        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("tests/fixtures/core_integrated_positive.ttl").toFile());
+        var fixture=m.loadOntologyFromOntologyDocument(root.resolve("validation/examples/core_integrated_positive.ttl").toFile());
         for(String x:new String[]{"rights","value","activities","instruments","measurement","decisions","integrated"})expected.add(iri("validation/core/"+x));
         check(closure(fixture).equals(expected)&&expected.size()==21,"joint fixture import closure");
         p=new OWL2DLProfile().checkOntology(fixture);p.getViolations().forEach(System.out::println);check(p.isInProfile(),"joint fixture OWL 2 DL");

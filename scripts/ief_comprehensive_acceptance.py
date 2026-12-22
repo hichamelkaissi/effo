@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 E=Namespace('https://w3id.org/effo/')
 DIR=Path('ontology/domains/international-economics-finance')
 REVIEW=Path('constraints/domains/international-economics-finance')
-FIX=Path('tests/fixtures/international-economics-finance')
+FIX=Path('validation/examples/international-economics-finance')
 PROFILE='international-economics-finance-integration-profile'
 EXPECTED_MODULES={
     'international-relations-foundations',

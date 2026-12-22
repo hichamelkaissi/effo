@@ -6,7 +6,9 @@ specialised-reasoning, accounting or Epistemic Guardian import closures.
 from hashlib import sha256
 import json
 from pathlib import Path
-from scripts.ontology_consolidation_v1 import canonical_iri, historical_bytes, historical_graph, migrated_version
+from scripts.ontology_consolidation_v1 import (
+    canonical_iri, historical_asset_path, historical_bytes, historical_graph, migrated_version,
+)
 from rdflib import Graph, OWL, RDF, RDFS, URIRef, SH
 
 from scripts.release_inventory import ontology_inventory
@@ -56,7 +58,7 @@ def check(root=ROOT):
     }, 'source import contract changed')
 
     for name,digest in {**lock['sha256'], **lock['phase1_dependencies']}.items():
-        file = root / name
+        file = historical_asset_path(root, name)
         require(file.is_file(), 'missing source: ' + name)
         require(sha256(historical_bytes(root, name)).hexdigest() == digest, 'source bytes changed: ' + name)
     historic = root / lock['historical_phase9_path']
