@@ -169,6 +169,8 @@ The [research account query mappings](ontology/extensions/epistemology/research-
 
 Use `hasScopeContext` to query the recorded scope of health economic assessments, household finance accounts and property valuation accounts together by loading the [domain scope query mappings](ontology/extensions/epistemology/domain-scope-query-mappings.ttl).
 
+For cross-domain knowledge graphs, the [shared query profile](ontology/profiles/effo-shared-knowledge-graph-queries.ttl) exposes common roles for scope, propositions, documentary sources, subject matter, model specifications, evidence and assessment methods. For new records, use the shared predicate where it expresses the intended role and assert the record's domain class explicitly. Author the specialised path where a validation shape requires it. Run asserted-data validation before materialising shared query links.
+
 ## Validation and developer workflows
 
 EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
