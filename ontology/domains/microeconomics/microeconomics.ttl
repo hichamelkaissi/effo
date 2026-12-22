@@ -2,11 +2,31 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:BudgetFeasibilityDescription a owl:Class ;
+    rdfs:label "BudgetFeasibilityDescription"@en ;
+    rdfs:comment "Model-local accessible alternatives under stated budget or other constraints; no universal linear budget assumed."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ConsumerChoiceProblem a owl:Class ;
+    rdfs:label "ConsumerChoiceProblem"@en ;
+    rdfs:comment "Specifies a decision situation, a model and the consumption and feasibility descriptions used."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ConsumptionSetDescription a owl:Class ;
+    rdfs:label "ConsumptionSetDescription"@en ;
+    rdfs:comment "A description of conceivable consumption alternatives for a specified model."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:DemandCorrespondenceDescription a owl:Class ;
     rdfs:label "DemandCorrespondenceDescription"@en ;
     rdfs:comment "Model-indexed correspondence of optimal or otherwise selected alternatives; not observed purchases and not assumed single-valued."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:ObservedChoiceRecord .
+
+e:MarketEquilibriumDescription a owl:Class ;
+    rdfs:label "MarketEquilibriumDescription"@en ;
+    rdfs:comment "Scoped equilibrium condition or candidate under specified model assumptions; not a universal existence assertion."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:MicroeconomicPrediction a owl:Class ;
     rdfs:label "MicroeconomicPrediction"@en ;
@@ -14,36 +34,24 @@ e:MicroeconomicPrediction a owl:Class ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:ObservedChoiceRecord .
 
-_:typeProductionTechnologyDescription
-    owl:disjointWith _:typeCostFunctionDescription .
+e:MicroeconomicResult a owl:Class ;
+    rdfs:label "MicroeconomicResult"@en ;
+    rdfs:comment "Conditional theoretical statement with explicit model and supporting provenance."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ProductionTechnologyDescription a owl:Class ;
+    rdfs:label "ProductionTechnologyDescription"@en ;
+    rdfs:comment "Model-local technological possibility description, distinct from realised production."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:CostFunctionDescription .
 
 <urn:effo:general-consolidation:domains/microeconomics> a owl:Ontology ;
     rdfs:comment "Phase 3.2a profile; model-specific descriptions, not universally valid economic postulates."@en ;
     owl:imports <urn:effo:general-consolidation:core/economic-financial-core>,
         <urn:effo:general-consolidation:epistemic-evaluation> .
 
-_:typeCostFunctionDescription a owl:Class ;
-    owl:intersectionOf ( e:CostFunctionSpecification _:qualifier2 ) .
+e:CostFunctionDescription a owl:Class ;
+    rdfs:label "CostFunctionDescription"@en ;
+    rdfs:comment "Model-indexed cost mapping with explicitly stated technology and price context."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeProductionTechnologyDescription a owl:Class ;
-    owl:intersectionOf ( e:ProductionTechnologySpecification _:qualifier1 ) .
-
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/microeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/production-technology> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/ProductionTechnologySpecification> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/microeconomics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/cost-function> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CostFunctionSpecification> ]
-        ) ] .
-
-<urn:effo:general-consolidation:domains/microeconomics> owl:imports <urn:effo:general-consolidation:foundations/authoring-classification> .

@@ -3,28 +3,38 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:AccountingFinancialStatement a owl:Class ;
+    rdfs:label "AccountingFinancialStatement"@en ;
+    rdfs:comment "Period-specific reported accounting presentation under an identifiable framework, not the economic situation itself."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:AccountingLedger a owl:Class ;
+    rdfs:label "AccountingLedger"@en ;
+    rdfs:comment "Versioned logical collection of accounting accounts; not the economic entities or transactions represented."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:accountingJournalEntryPosting a owl:ObjectProperty ;
     rdfs:label "accountingJournalEntryPosting"@en ;
     rdfs:comment "Posting recorded as part of the journal entry."@en ;
-    rdfs:domain _:typeAccountingJournalEntry ;
-    rdfs:range _:typeAccountingPosting .
+    rdfs:domain e:AccountingJournalEntry ;
+    rdfs:range e:AccountingPosting .
 
 e:accountingLedgerAccountIdentifier a owl:DatatypeProperty ;
     rdfs:label "accountingLedgerAccountIdentifier"@en ;
     rdfs:comment "Identifier under a chosen chart of accounts, not a universal numeric account code."@en ;
-    rdfs:domain _:typeAccountingLedgerAccount ;
+    rdfs:domain e:AccountingLedgerAccount ;
     rdfs:range xsd:string .
 
 e:accountingPostingDirection a owl:DatatypeProperty ;
     rdfs:label "accountingPostingDirection"@en ;
     rdfs:comment "Posting direction under its accounting convention; not restricted to a globally fixed list."@en ;
-    rdfs:domain _:typeAccountingPosting ;
+    rdfs:domain e:AccountingPosting ;
     rdfs:range xsd:string .
 
 e:accountingStatementLineCaption a owl:DatatypeProperty ;
     rdfs:label "accountingStatementLineCaption"@en ;
     rdfs:comment "Presentation caption under the reported accounting framework."@en ;
-    rdfs:domain _:typeAccountingStatementLine ;
+    rdfs:domain e:AccountingStatementLine ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/accounting-ledger-reporting> a owl:Ontology ;
@@ -32,52 +42,23 @@ e:accountingStatementLineCaption a owl:DatatypeProperty ;
     rdfs:comment "Reusable accounting-record vocabulary. Journal entries, economic events, accounting recognition and reported statement lines are distinct; no chart of accounts or standard is exhaustive."@en ;
     owl:imports <urn:effo:general-consolidation:core/economic-financial-core> .
 
-_:typeAccountingJournalEntry a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
+e:AccountingJournalEntry a owl:Class ;
+    rdfs:label "AccountingJournalEntry"@en ;
+    rdfs:comment "Accountable recording of one journal entry, distinct from the underlying economic event and from proof of its correctness."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeAccountingLedgerAccount a owl:Class ;
-    owl:intersectionOf ( e:DescriptiveAccount _:qualifier3 ) .
+e:AccountingLedgerAccount a owl:Class ;
+    rdfs:label "AccountingLedgerAccount"@en ;
+    rdfs:comment "Identified account within a ledger or chart of accounts; account category is framework-dependent and open-ended."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeAccountingPosting a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:AccountingStatementLine a owl:Class ;
+    rdfs:label "AccountingStatementLine"@en ;
+    rdfs:comment "An identified presentation item in a financial statement, not a universal asset or liability classification."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeAccountingStatementLine a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier4 ) .
+e:AccountingPosting a owl:Class ;
+    rdfs:label "AccountingPosting"@en ;
+    rdfs:comment "An individual posting to an accounting account under a specified entry and measurement basis."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-journal-entry> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-posting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier3 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/ledger-account> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
-        ) ] .
-
-_:qualifier4 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/accounting> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/accounting-statement-line> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-<urn:effo:general-consolidation:domains/accounting-ledger-reporting> owl:imports <urn:effo:general-consolidation:foundations/authoring-classification> .

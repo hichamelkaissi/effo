@@ -9,6 +9,13 @@ e:CandidateTheoryAssessment a owl:Class ;
     rdfs:subClassOf e:EvidenceAssessment ;
     owl:disjointWith e:ObservedChoiceRecord .
 
+e:caseCandidateEvidence a owl:ObjectProperty ;
+    rdfs:label "caseCandidateEvidence"@en ;
+    rdfs:comment "Evidence cited by a candidate explanatory account; may be inferred by a qualified property chain and is NOT evidence that the account is correct."@en ;
+    rdfs:domain e:BehaviouralInquiryCase ;
+    rdfs:range e:EvidenceItem ;
+    owl:propertyChainAxiom ( e:caseCandidateAccount e:mechanismEvidence ) .
+
 <urn:effo:general-consolidation:domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
     rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
     rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
@@ -20,29 +27,11 @@ e:CandidateTheoryAssessment a owl:Class ;
 e:caseCandidateAccount a owl:ObjectProperty ;
     rdfs:label "caseCandidateAccount"@en ;
     rdfs:comment "Candidate explanation considered in the case; competing explanations are permitted."@en ;
-    rdfs:domain _:typeBehaviouralInquiryCase ;
-    rdfs:range _:typeBehaviouralExplanationRecord .
+    rdfs:domain e:BehaviouralInquiryCase ;
+    rdfs:range e:BehaviouralExplanationRecord .
 
-_:typeBehaviouralExplanationRecord a owl:Class ;
-    owl:intersectionOf ( e:EconomicMechanismRecord _:qualifier2 ) .
+e:BehaviouralInquiryCase a owl:Class ;
+    rdfs:label "BehaviouralInquiryCase"@en ;
+    rdfs:comment "An identified inquiry spanning one or more observations, explanations and competing contexts. The inquiry itself has no implied answer."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeBehaviouralInquiryCase a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier1 ) .
-
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/behavioural-economics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/inquiry-case> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/behavioural-economics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/explanation> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/EconomicMechanismRecord> ]
-        ) ] .

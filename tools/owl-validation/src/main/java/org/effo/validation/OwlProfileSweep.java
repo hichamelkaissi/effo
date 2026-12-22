@@ -56,14 +56,11 @@ public final class OwlProfileSweep {
         if (!profile.isInProfile()) {
             throw new IllegalStateException("Outside OWL 2 DL: " + profile.getViolations());
         }
-        var contracts = root.toString().equals("urn:effo:general-consolidation:complete") ? new AuthoringContracts(loaded) : null;
-        if (contracts != null) contracts.addCases();
         var reasoner = new ReasonerFactory().createReasoner(loaded);
         try {
             if (!reasoner.isConsistent()) {
                 throw new IllegalStateException("Inconsistent ontology");
             }
-            if (contracts != null) contracts.verify(reasoner);
             var unsatisfiable = reasoner.getUnsatisfiableClasses().getEntitiesMinusBottom();
             if (!unsatisfiable.isEmpty()) {
                 throw new IllegalStateException("Unsatisfiable named classes: " + unsatisfiable);

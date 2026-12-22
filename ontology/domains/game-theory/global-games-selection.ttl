@@ -3,22 +3,72 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+e:FundamentalStateSpecification a owl:Class ;
+    rdfs:label "FundamentalStateSpecification"@en ;
+    rdfs:comment "A source- and model-scoped specification of a latent economic fundamental."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GlobalGameConditionalRule a owl:Class ;
+    rdfs:label "GlobalGameConditionalRule"@en ;
+    rdfs:comment "A versioned source-grounded conditional proposition about global games, explicitly listing every premise."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GlobalGameEquilibriumCandidate a owl:Class ;
+    rdfs:label "GlobalGameEquilibriumCandidate"@en ;
+    rdfs:comment "A candidate equilibrium of a specified global game, not a certified solution."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GlobalGameSpecification a owl:Class ;
+    rdfs:label "GlobalGameSpecification"@en ;
+    rdfs:comment "A model-indexed game with uncertain fundamentals and information-dependent strategic choices; not all such games have unique equilibria."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:HigherOrderBeliefMechanism a owl:Class ;
+    rdfs:label "HigherOrderBeliefMechanism"@en ;
+    rdfs:comment "A model-specific description of how observations generate beliefs about other participants beliefs."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:PayoffDifferenceSpecification a owl:Class ;
+    rdfs:label "PayoffDifferenceSpecification"@en ;
+    rdfs:comment "A model-indexed claim specifying the payoff difference between two actions for given information and opponents actions."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:PrivateSignalProcess a owl:Class ;
+    rdfs:label "PrivateSignalProcess"@en ;
+    rdfs:comment "An information process giving particular model participants private observations of a fundamental."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:PublicSignalProcess a owl:Class ;
+    rdfs:label "PublicSignalProcess"@en ;
+    rdfs:comment "A public information process under a specified information structure; public availability is not proof of common knowledge."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SignalNoiseSpecification a owl:Class ;
+    rdfs:label "SignalNoiseSpecification"@en ;
+    rdfs:comment "A model-specific specification of noise law, independence, scale, support or correlations; may be degenerate or nonstandard."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ThresholdStrategyCandidate a owl:Class ;
+    rdfs:label "ThresholdStrategyCandidate"@en ;
+    rdfs:comment "A proposed signal-contingent switching strategy for an attributed model participant."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:globalGameSelectionAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "globalGameSelectionAssessmentStatus"@en ;
     rdfs:comment "Status of the model-specific equilibrium selection claim."@en ;
-    rdfs:domain _:typeGlobalGameSelectionAssessment ;
+    rdfs:domain e:GlobalGameSelectionAssessment ;
     rdfs:range xsd:string .
 
 e:laplacianBeliefHeuristicStatus a owl:DatatypeProperty ;
     rdfs:label "laplacianBeliefHeuristicStatus"@en ;
     rdfs:comment "Whether heuristic equivalence is proposed, checked or unresolved."@en ;
-    rdfs:domain _:typeLaplacianBeliefHeuristic ;
+    rdfs:domain e:LaplacianBeliefHeuristic ;
     rdfs:range xsd:string .
 
 e:strategicComplementarityAssessmentStatus a owl:DatatypeProperty ;
     rdfs:label "strategicComplementarityAssessmentStatus"@en ;
     rdfs:comment "Whether complementarity has been checked, rejected or unresolved in the model."@en ;
-    rdfs:domain _:typeStrategicComplementarityAssessment ;
+    rdfs:domain e:StrategicComplementarityAssessment ;
     rdfs:range xsd:string .
 
 <urn:effo:general-consolidation:domains/global-games-selection> a owl:Ontology ;
@@ -26,38 +76,18 @@ e:strategicComplementarityAssessmentStatus a owl:DatatypeProperty ;
     rdfs:comment "Conditional global-game and information-based equilibrium-selection representations. No universal uniqueness or actual-belief assertions."@en ;
     owl:imports <urn:effo:general-consolidation:domains/equilibrium-refinements> .
 
-_:typeGlobalGameSelectionAssessment a owl:Class ;
-    owl:intersectionOf ( e:AssessmentRecord _:qualifier1 ) .
+e:GlobalGameSelectionAssessment a owl:Class ;
+    rdfs:label "GlobalGameSelectionAssessment"@en ;
+    rdfs:comment "A model-indexed assessment of existence, multiplicity, selection, uniqueness or robustness under an explicitly specified criterion."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeLaplacianBeliefHeuristic a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:LaplacianBeliefHeuristic a owl:Class ;
+    rdfs:label "LaplacianBeliefHeuristic"@en ;
+    rdfs:comment "A model-level uniform-belief heuristic, neither necessarily an actual agent belief nor automatically equal to its Bayesian posterior."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeStrategicComplementarityAssessment a owl:Class ;
-    owl:intersectionOf ( e:AssessmentRecord _:qualifier3 ) .
+e:StrategicComplementarityAssessment a owl:Class ;
+    rdfs:label "StrategicComplementarityAssessment"@en ;
+    rdfs:comment "An assessment of monotonic incentives with other agents actions in a particular game, not a universal assumption."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/global-game-selection> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/laplacian-belief-heuristic> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .
-
-_:qualifier3 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/game-theory> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/strategic-complementarity> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/AssessmentRecord> ]
-        ) ] .

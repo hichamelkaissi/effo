@@ -2,7 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:riskTransmissionFrom a owl:ObjectProperty ;
+    rdfs:label "Described transmission origin"@en ;
+    rdfs:comment "Subject considered as a possible origin of a proposed transmission pathway. Not necessarily a financial intermediary, bank, economic agent, debtor or empirically proven cause."@en ;
+    rdfs:domain e:RiskTransmissionSpecification ;
+    rdfs:range e:Entity .
+
+e:riskTransmissionTo a owl:ObjectProperty ;
+    rdfs:label "Described transmission recipient"@en ;
+    rdfs:comment "Potential recipient or affected subject in a proposed pathway; this link does not assert a realised impact, creditor relation or confirmed causal effect."@en ;
+    rdfs:domain e:RiskTransmissionSpecification ;
+    rdfs:range e:Entity .
+
 <urn:effo:general-consolidation:domains/banking-risk-transmission> a owl:Ontology ;
     rdfs:label "EFFO contextual risk-transmission descriptions"@en ;
     rdfs:comment "Optional, domain-reusable representation of proposed risk, funding or other stress-transmission relationships. Reuses B3 liquidity scenarios and the pre-existing core exposure, vulnerability and epistemic concepts. Financial-network hypotheses may be linked without importing their specialised module. No contagion, causality, payment, default, loss, insolvency, risk ranking, regulatory breach or empirical validity is entailed by a description."@en ;
     owl:imports <urn:effo:general-consolidation:domains/banking-balance-sheet-liquidity> .
+
+e:RiskTransmissionSpecification a owl:Class ;
+    rdfs:label "Risk transmission specification"@en ;
+    rdfs:comment "Attributed, contextual, possibly hypothetical or contested description of a candidate pathway through which a change affecting one subject could matter to another. Can cover institutions, model agents or unfamiliar non-financial cases; direction and mechanism are claims about the model, not observed causal arrows. Partial descriptions and competing models are permitted."@en ;
+    rdfs:subClassOf e:InformationContent .
+

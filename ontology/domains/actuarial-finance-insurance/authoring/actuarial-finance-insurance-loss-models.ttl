@@ -2,6 +2,81 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:AggregateLossModelAccount a owl:Class ;
+    rdfs:label "AggregateLossModelAccount"@en ;
+    rdfs:comment "Account of a joint, collective, individual-risk or other model of total losses; no independence or compound-frequency structure is imposed."@en ;
+    rdfs:subClassOf e:ActuarialLossModelAccount .
+
+e:ClaimFrequencyModelAccount a owl:Class ;
+    rdfs:label "ClaimFrequencyModelAccount"@en ;
+    rdfs:comment "Model account for event or claim counts over a specified exposure basis, not a count observation or a universal Poisson assumption."@en ;
+    rdfs:subClassOf e:ActuarialLossModelAccount .
+
+e:ClaimSeverityModelAccount a owl:Class ;
+    rdfs:label "ClaimSeverityModelAccount"@en ;
+    rdfs:comment "Model account for magnitudes conditional on specified occurrences or reporting conditions; does not presuppose positive finite moments."@en ;
+    rdfs:subClassOf e:ActuarialLossModelAccount .
+
+e:LossAggregationSpecification a owl:Class ;
+    rdfs:label "LossAggregationSpecification"@en ;
+    rdfs:comment "Description of how modelled loss components form an aggregate under stated scope, dependencies, units and conventions."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossCoverageAdjustmentSpecification a owl:Class ;
+    rdfs:label "LossCoverageAdjustmentSpecification"@en ;
+    rdfs:comment "Model- or contract-specific representation of deductibles, limits, inflation, co-insurance or other transformations of loss, without altering actual contractual rights."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossDependenceSpecification a owl:Class ;
+    rdfs:label "LossDependenceSpecification"@en ;
+    rdfs:comment "Description of dependence, contagion, common shocks or unspecified relationships among losses; independence must be explicitly assumed rather than defaulted."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossExposureAccount a owl:Class ;
+    rdfs:label "LossExposureAccount"@en ;
+    rdfs:comment "Account of units at risk, durations, insured amounts or other exposure bases with measurement scope; it does not establish insured coverage."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossModelAdequacyAssessment a owl:Class ;
+    rdfs:label "LossModelAdequacyAssessment"@en ;
+    rdfs:comment "Evidence-qualified diagnostic of predictive validity, misspecification, robustness and out-of-sample transfer, not a model guarantee."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LossModelCalibrationAssessment a owl:Class ;
+    rdfs:label "LossModelCalibrationAssessment"@en ;
+    rdfs:comment "Source- and context-qualified account of parameter estimation, fit or calibration from specified evidence, not proof of model truth."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LossModelComparisonAccount a owl:Class ;
+    rdfs:label "LossModelComparisonAccount"@en ;
+    rdfs:comment "Side-by-side account of rival frequency, severity, dependence, aggregation or novel models without a globally preferred theory."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossObservationAccount a owl:Class ;
+    rdfs:label "LossObservationAccount"@en ;
+    rdfs:comment "Attributed account of recorded, reported, censored, truncated or missing observations rather than the loss events themselves."@en ;
+    rdfs:subClassOf e:InsuranceExperienceAccount .
+
+e:LossObservationMechanismSpecification a owl:Class ;
+    rdfs:label "LossObservationMechanismSpecification"@en ;
+    rdfs:comment "Description of observation, reporting, selection, truncation, censoring or measurement mechanisms that may shape loss data."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LossRiskMeasureAssessment a owl:Class ;
+    rdfs:label "LossRiskMeasureAssessment"@en ;
+    rdfs:comment "Context-sensitive assessment of a risk functional or loss measurement, not an automatically applicable regulatory capital requirement."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LossTailAssessment a owl:Class ;
+    rdfs:label "LossTailAssessment"@en ;
+    rdfs:comment "Qualified examination of tail behaviour, large-loss frequency, extrapolation or severity tail risk; not an observed or necessarily finite risk measure."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:LossVariableSpecification a owl:Class ;
+    rdfs:label "LossVariableSpecification"@en ;
+    rdfs:comment "Model-relative description of a loss quantity and its event, horizon, currency, population and sign convention; it is not a realised loss."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 <urn:effo:general-consolidation:domains/actuarial-finance-insurance-loss-models-authoring> a owl:Ontology ;
     rdfs:label "EFFO actuarial finance and insurance loss models (AFI2)"@en ;
     rdfs:comment "Opt-in frequency, severity, exposure, observation, censoring, aggregation, dependence, tail, calibration and risk-functional modelling. Preserves model and referent separation, explicit observation mechanisms and assumptions, competing theories, and open-world extension to unknown loss structures. The ontology declares no universal distributions, default independence, regulatory thresholds or justified empirical result."@en ;
@@ -13,17 +88,6 @@
 e:ActuarialLossModelAccount a owl:Class ;
     rdfs:label "ActuarialLossModelAccount"@en ;
     rdfs:comment "A qualified account of a model for insured or economic losses. Model content is neither observed loss nor an unconditional claim of its fit."@en ;
-    rdfs:subClassOf _:typeActuarialModelAccount ;
+    rdfs:subClassOf e:ActuarialModelAccount ;
     owl:disjointWith e:FinancialLossEvent .
 
-_:typeActuarialModelAccount a owl:Class ;
-    owl:intersectionOf ( e:DescriptiveAccount _:qualifier1 ) .
-
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/actuarial-finance-insurance> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/model> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/DescriptiveAccount> ]
-        ) ] .

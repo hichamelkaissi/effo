@@ -3,11 +3,28 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:LabourEvidenceInterpretation a owl:Class ;
+    rdfs:label "Labour Evidence Interpretation"@en ;
+    rdfs:comment "Explicit interpretation of a finding as an association, conditional explanation or candidate causal inference."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourMechanismAnalogy a owl:Class ;
+    rdfs:label "Labour Mechanism Analogy"@en ;
+    rdfs:comment "Structural correspondence proposed between mechanisms without presuming identical causes or outcomes."@en ;
+    rdfs:subClassOf e:InformationContent .
+
 e:LabourUnseenClaimIntake a owl:Class ;
     rdfs:label "Labour Unseen Claim Intake"@en ;
     rdfs:comment "Attributed previously unencountered claim available for evaluation; novelty is not reliability."@en ;
     rdfs:subClassOf e:InformationContent ;
     owl:disjointWith e:LabourWorkActivity .
+
+e:labourInferenceApplicationTarget a owl:ObjectProperty ;
+    rdfs:label "labourInferenceApplicationTarget"@en ;
+    rdfs:comment "Structural link to the target proposition proposed by a candidate generalisation, not truth of that proposition."@en ;
+    rdfs:domain e:LabourCrossDomainInferenceApplication ;
+    rdfs:range e:Proposition ;
+    owl:propertyChainAxiom ( e:labourInferenceApplicationCandidate e:labourCandidateTarget ) .
 
 <urn:effo:general-consolidation:domains/labour-economics-epistemic-transfer> a owl:Ontology ;
     rdfs:label "EFFO LE5 epistemic reasoning and cross-domain transfer"@en ;
@@ -19,35 +36,22 @@ e:LabourUnseenClaimIntake a owl:Class ;
 e:labourCandidateTarget a owl:ObjectProperty ;
     rdfs:label "labourCandidateTarget"@en ;
     rdfs:comment "Candidate proposition in a new setting; remains conditional."@en ;
-    rdfs:domain _:typeLabourGeneralisationCandidate ;
+    rdfs:domain e:LabourGeneralisationCandidate ;
     rdfs:range e:Proposition .
 
 e:labourInferenceApplicationCandidate a owl:ObjectProperty ;
     rdfs:label "labourInferenceApplicationCandidate"@en ;
     rdfs:comment "Candidate transfer associated with an inference attempt."@en ;
-    rdfs:domain _:typeLabourCrossDomainInferenceApplication ;
-    rdfs:range _:typeLabourGeneralisationCandidate .
+    rdfs:domain e:LabourCrossDomainInferenceApplication ;
+    rdfs:range e:LabourGeneralisationCandidate .
 
-_:typeLabourCrossDomainInferenceApplication a owl:Class ;
-    owl:intersectionOf ( e:InformationContent _:qualifier2 ) .
+e:LabourCrossDomainInferenceApplication a owl:Class ;
+    rdfs:label "Labour Cross Domain Inference Application"@en ;
+    rdfs:comment "Traceable application of a model- and context-qualified reasoning step to a candidate target proposition."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:typeLabourGeneralisationCandidate a owl:Class ;
-    owl:intersectionOf ( e:CandidateDescription _:qualifier1 ) .
+e:LabourGeneralisationCandidate a owl:Class ;
+    rdfs:label "Labour Generalisation Candidate"@en ;
+    rdfs:comment "Proposed mapping of a labour claim to a new context or another economic domain; does not establish validity."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-_:qualifier1 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/labour-economics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/labour-generalisation-candidate> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/CandidateDescription> ]
-        ) ] .
-
-_:qualifier2 a owl:Restriction ;
-    owl:onProperty e:hasClassification ;
-    owl:someValuesFrom [ a owl:Class ;
-        owl:intersectionOf (
-                [ a owl:Restriction ; owl:onProperty e:classificationScope ; owl:hasValue <https://w3id.org/effo/vocabulary/scope/labour-economics> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationTopic ; owl:hasValue <https://w3id.org/effo/vocabulary/topic/labour-cross-domain-inference-application> ]
-                [ a owl:Restriction ; owl:onProperty e:classificationForm ; owl:hasValue <https://w3id.org/effo/vocabulary/form/InformationContent> ]
-        ) ] .

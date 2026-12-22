@@ -23,10 +23,22 @@ e:PayoffReplicationAssessment a owl:Class ;
     rdfs:comment "Assessment of how a proposed payoff or strategy compares with a target under stated assumptions, states and tolerances."@en ;
     rdfs:subClassOf e:EvidenceAssessment .
 
+e:assessedProposition a owl:ObjectProperty ;
+    rdfs:label "assessedProposition"@en ;
+    rdfs:comment "The proposition whose use as a premise is assessed."@en ;
+    rdfs:domain e:AssumptionAssessment ;
+    rdfs:range e:Proposition .
+
 e:assessmentCaveat a owl:DatatypeProperty ;
     rdfs:comment "A limitation of the evaluation (for example sampling, auxiliary hypotheses, source dependence or untested assumptions)."@en ;
     rdfs:domain e:EvidenceAssessment ;
     rdfs:range xsd:string .
+
+e:assessmentSource a owl:ObjectProperty ;
+    rdfs:label "assessmentSource"@en ;
+    rdfs:comment "The versioned source for the recorded assessment of an assumption."@en ;
+    rdfs:domain e:AssumptionAssessment ;
+    rdfs:range e:SourceVersion .
 
 e:assumptionDisposition a owl:DatatypeProperty ;
     rdfs:comment "One of adopted, rejected, undecided. Validation uses SHACL sh:in; no OWL truth entailment."@en ;
@@ -39,10 +51,32 @@ e:candidateDefeaterChallengeKind a owl:DatatypeProperty ;
     rdfs:domain e:CandidateDefeaterRecord ;
     rdfs:range xsd:string .
 
+e:candidateDefeaterTargetProposition a owl:ObjectProperty ;
+    rdfs:label "proposition at issue in candidate defeater"@en ;
+    rdfs:comment "Proposition at issue in the proposed challenge, either through a direct rebuttal or through a challenge to its warrant."@en ;
+    rdfs:domain e:CandidateDefeaterRecord ;
+    rdfs:range e:Proposition .
+
+e:defeaterTargetAssessment a owl:ObjectProperty ;
+    rdfs:comment "The assessment that a defeater is intended to challenge."@en ;
+    rdfs:domain e:DefeaterAssessment ;
+    rdfs:range e:EvidenceAssessment .
+
+e:dependenceBasis a owl:ObjectProperty ;
+    rdfs:comment "Documented shared source; do not infer dependence merely from shared wording."@en ;
+    rdfs:domain e:EvidenceDependenceRecord ;
+    rdfs:range e:SourceVersion .
+
 e:dependenceComment a owl:DatatypeProperty ;
     rdfs:comment "Explanation of a shared-source or other evidence dependence."@en ;
     rdfs:domain e:EvidenceDependenceRecord ;
     rdfs:range xsd:string .
+
+e:empiricalTransferPremise a owl:ObjectProperty ;
+    rdfs:label "empirical transfer premise"@en ;
+    rdfs:comment "Model proposition whose application to an empirical setting is being evaluated. Adoption and bridging conditions require separate assessments."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Proposition .
 
 e:empiricalTransferStatus a owl:DatatypeProperty ;
     rdfs:label "empirical transfer status"@en ;
@@ -50,10 +84,37 @@ e:empiricalTransferStatus a owl:DatatypeProperty ;
     rdfs:domain e:ContextTransferAssessment ;
     rdfs:range xsd:string .
 
+e:epistemicContext a owl:ObjectProperty ;
+    rdfs:comment "Evaluation standards and scope for this assessment, distinct from the economic model's assumptions."@en ;
+    rdfs:domain e:EvidenceAssessment ;
+    rdfs:range e:EpistemicEvaluationContext .
+
+e:evaluationModel a owl:ObjectProperty ;
+    rdfs:comment "Optional model specification whose claims are being evaluated; does not make the evaluation model universally valid."@en ;
+    rdfs:domain e:EpistemicEvaluationContext ;
+    rdfs:range e:ModelSpecification .
+
 e:evaluationQuestion a owl:DatatypeProperty ;
     rdfs:comment "The particular question used to evaluate evidence in the context."@en ;
     rdfs:domain e:EpistemicEvaluationContext ;
     rdfs:range xsd:string .
+
+e:evidenceDependenceMember a owl:ObjectProperty ;
+    rdfs:comment "An evidence item participating in a recorded source dependence."@en ;
+    rdfs:domain e:EvidenceDependenceRecord ;
+    rdfs:range e:EvidenceItem .
+
+e:modelAssumptionAssessment a owl:ObjectProperty ;
+    rdfs:label "modelAssumptionAssessment"@en ;
+    rdfs:comment "The model specification to which the assessed disposition applies."@en ;
+    rdfs:domain e:AssumptionAssessment ;
+    rdfs:range e:ModelSpecification .
+
+e:modelAssumptionRecord a owl:ObjectProperty ;
+    rdfs:label "modelAssumptionRecord"@en ;
+    rdfs:comment "The recorded scientific role of the assessed proposition in the specified model."@en ;
+    rdfs:domain e:AssumptionAssessment ;
+    rdfs:range e:ScientificRoleAssignment .
 
 e:novelCandidateConcept a owl:ObjectProperty ;
     rdfs:label "novelCandidateConcept"@en ;
@@ -61,11 +122,47 @@ e:novelCandidateConcept a owl:ObjectProperty ;
     rdfs:domain e:NovelCaseMapping ;
     rdfs:range e:Entity .
 
+e:novelMappingClaim a owl:ObjectProperty ;
+    rdfs:label "novelMappingClaim"@en ;
+    rdfs:comment "Claim specifying proposed structural correspondence and its limitations."@en ;
+    rdfs:domain e:NovelCaseMapping ;
+    rdfs:range e:Proposition .
+
 e:premiseApplicabilityStatus a owl:DatatypeProperty ;
     rdfs:label "premise applicability status"@en ;
     rdfs:comment "Overall premise status in the assessment: assumptions-satisfied, assumptions-violated or unresolved. It expresses neither proof nor empirical confirmation."@en ;
     rdfs:domain e:ConditionalRuleApplicationAssessment ;
     rdfs:range xsd:string .
+
+e:revisionEarlierAssessment a owl:ObjectProperty ;
+    rdfs:label "revisionEarlierAssessment"@en ;
+    rdfs:comment "Earlier attributable evaluation, not overwritten."@en ;
+    rdfs:domain e:EpistemicRevisionRecord ;
+    rdfs:range e:EvidenceAssessment .
+
+e:revisionLaterAssessment a owl:ObjectProperty ;
+    rdfs:label "revisionLaterAssessment"@en ;
+    rdfs:comment "Later evaluation, without assuming improvement or truth."@en ;
+    rdfs:domain e:EpistemicRevisionRecord ;
+    rdfs:range e:EvidenceAssessment .
+
+e:revisionNewEvidence a owl:ObjectProperty ;
+    rdfs:label "revisionNewEvidence"@en ;
+    rdfs:comment "Evidence newly considered or newly appraised when reconsidering the previous epistemic position."@en ;
+    rdfs:domain e:EpistemicRevisionRecord ;
+    rdfs:range e:EvidenceItem .
+
+e:ruleApplicationAssessmentContext a owl:ObjectProperty ;
+    rdfs:label "evaluates rule application in context"@en ;
+    rdfs:comment "Identifies the standards and scope of the application assessment. The evaluation context and the setting described by the model have distinct roles."@en ;
+    rdfs:domain e:ConditionalRuleApplicationAssessment ;
+    rdfs:range e:EpistemicEvaluationContext .
+
+e:ruleApplicationAssessmentModel a owl:ObjectProperty ;
+    rdfs:label "assesses rule application against model"@en ;
+    rdfs:comment "Identifies the model specification against which the applicability of the rule and its premises is assessed."@en ;
+    rdfs:domain e:ConditionalRuleApplicationAssessment ;
+    rdfs:range e:ModelSpecification .
 
 e:ruleApplicationAssessmentRule a owl:ObjectProperty ;
     rdfs:label "assesses application of rule"@en ;
@@ -73,17 +170,53 @@ e:ruleApplicationAssessmentRule a owl:ObjectProperty ;
     rdfs:domain e:ConditionalRuleApplicationAssessment ;
     rdfs:range e:InformationContent .
 
+e:ruleApplicationCandidateConclusion a owl:ObjectProperty ;
+    rdfs:label "reviews rule application candidate conclusion"@en ;
+    rdfs:comment "Identifies the conditional or registered conclusion whose applicability is under review. The proposition remains attributed to its rule and model."@en ;
+    rdfs:domain e:ConditionalRuleApplicationAssessment ;
+    rdfs:range e:Proposition .
+
 e:ruleApplicationPremiseAssessment a owl:ObjectProperty ;
     rdfs:label "records rule application premise assessment"@en ;
     rdfs:comment "Links the review to an assessment of a registered premise for the same model. The premise record can report adoption, rejection or an undecided disposition without itself asserting adoption in a model application."@en ;
     rdfs:domain e:ConditionalRuleApplicationAssessment ;
     rdfs:range e:AssumptionAssessment .
 
+e:transferBridgePremise a owl:ObjectProperty ;
+    rdfs:label "transferBridgePremise"@en ;
+    rdfs:comment "Proposed bridge condition for transfer; presence does not prove that it holds."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Proposition .
+
+e:transferEvaluationClaim a owl:ObjectProperty ;
+    rdfs:label "transferEvaluationClaim"@en ;
+    rdfs:comment "Claim evaluating a transfer under specific assumptions."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Proposition .
+
+e:transferReviewContext a owl:ObjectProperty ;
+    rdfs:label "transfer review context"@en ;
+    rdfs:comment "Setting and limits of the comparison used to evaluate a proposed transfer, distinct from either setting being compared."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Context .
+
+e:transferSourceContext a owl:ObjectProperty ;
+    rdfs:label "transferSourceContext"@en ;
+    rdfs:comment "Context from which transfer is considered."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Context .
+
 e:transferSourceEntity a owl:ObjectProperty ;
     rdfs:label "transfer source entity"@en ;
     rdfs:comment "Original entity, case, model, system or mechanism considered in a scoped transfer assessment. The proposed transfer keeps its own source and target contexts and bridge premises."@en ;
     rdfs:domain e:ContextTransferAssessment ;
     rdfs:range e:Entity .
+
+e:transferTargetContext a owl:ObjectProperty ;
+    rdfs:label "transferTargetContext"@en ;
+    rdfs:comment "Context into which transfer is considered."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:Context .
 
 e:transferTargetEntity a owl:ObjectProperty ;
     rdfs:label "transfer target entity"@en ;
@@ -141,7 +274,3 @@ e:ContextTransferAssessment a owl:Class ;
     rdfs:subClassOf e:EvidenceAssessment,
         e:InformationContent .
 
-e:referencesEvaluationContext a owl:ObjectProperty ;
-    rdfs:label "references evaluation context"@en ;
-    rdfs:comment "Identifies a recorded setting for epistemic evaluation."@en ;
-    rdfs:range e:EpistemicEvaluationContext .

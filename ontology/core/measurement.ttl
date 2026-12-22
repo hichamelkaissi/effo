@@ -9,11 +9,47 @@ e:NominalMeasurement a owl:Class ;
     rdfs:subClassOf e:MonetaryMeasurement ;
     owl:disjointWith e:RealMeasurement .
 
+e:aggregationComponent a owl:ObjectProperty ;
+    rdfs:label "aggregationComponent"@en ;
+    rdfs:comment "Explicit aggregationComponent field of AggregationRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AggregationRecord ;
+    rdfs:range e:MonetaryMeasurement .
+
+e:aggregationMethod a owl:ObjectProperty ;
+    rdfs:label "aggregationMethod"@en ;
+    rdfs:comment "Explicit aggregationMethod field of AggregationRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AggregationRecord ;
+    rdfs:range e:AssessmentMethod .
+
+e:aggregationResult a owl:ObjectProperty ;
+    rdfs:label "aggregationResult"@en ;
+    rdfs:comment "Explicit aggregationResult field of AggregationRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AggregationRecord ;
+    rdfs:range e:MonetaryMeasurement .
+
+e:aggregationScope a owl:ObjectProperty ;
+    rdfs:label "aggregationScope"@en ;
+    rdfs:comment "Explicit aggregationScope field of AggregationRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AggregationRecord ;
+    rdfs:range e:Context .
+
 e:consolidationElimination a owl:ObjectProperty ;
     rdfs:label "records consolidation elimination"@en ;
     rdfs:comment "Explicit consolidationElimination field of ConsolidationRecord; no implicit economic inference."@en ;
     rdfs:domain e:ConsolidationRecord ;
     rdfs:range e:ConsolidationElimination .
+
+e:eliminationAmount a owl:ObjectProperty ;
+    rdfs:label "eliminationAmount"@en ;
+    rdfs:comment "Explicit eliminationAmount field of ConsolidationElimination; no implicit economic inference."@en ;
+    rdfs:domain e:ConsolidationElimination ;
+    rdfs:range e:QuantityValue .
+
+e:eliminationComponent a owl:ObjectProperty ;
+    rdfs:label "eliminationComponent"@en ;
+    rdfs:comment "Explicit eliminationComponent field of ConsolidationElimination; no implicit economic inference."@en ;
+    rdfs:domain e:ConsolidationElimination ;
+    rdfs:range e:MonetaryMeasurement .
 
 e:measurementAmount a owl:ObjectProperty ;
     rdfs:label "measurementAmount"@en ;
@@ -27,11 +63,23 @@ e:measurementBasis a owl:ObjectProperty ;
     rdfs:domain e:EconomicMeasurementRecord ;
     rdfs:range e:MeasurementBasis .
 
+e:measurementContext a owl:ObjectProperty ;
+    rdfs:label "measurementContext"@en ;
+    rdfs:comment "Explicit measurementContext field of EconomicMeasurementRecord; no implicit economic inference."@en ;
+    rdfs:domain e:EconomicMeasurementRecord ;
+    rdfs:range e:Context .
+
 e:measurementSubject a owl:ObjectProperty ;
     rdfs:label "measurementSubject"@en ;
     rdfs:comment "Explicit measurementSubject field of EconomicMeasurementRecord; no implicit economic inference."@en ;
     rdfs:domain e:EconomicMeasurementRecord ;
     rdfs:range e:Entity .
+
+e:measurementTime a owl:ObjectProperty ;
+    rdfs:label "measurementTime"@en ;
+    rdfs:comment "Explicit measurementTime field of EconomicMeasurementRecord; no implicit economic inference."@en ;
+    rdfs:domain e:EconomicMeasurementRecord ;
+    rdfs:range e:TemporalContext .
 
 e:rateCalendarMonths a owl:DatatypeProperty ;
     rdfs:label "rateCalendarMonths"@en ;
@@ -80,6 +128,30 @@ e:recognitionConclusion a owl:ObjectProperty ;
     rdfs:comment "Explicit recognitionConclusion field of AccountingRecognitionRecord; no implicit economic inference."@en ;
     rdfs:domain e:AccountingRecognitionRecord ;
     rdfs:range e:InformationContent .
+
+e:recognitionContext a owl:ObjectProperty ;
+    rdfs:label "recognitionContext"@en ;
+    rdfs:comment "Explicit recognitionContext field of AccountingRecognitionRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AccountingRecognitionRecord ;
+    rdfs:range e:Context .
+
+e:recognitionFramework a owl:ObjectProperty ;
+    rdfs:label "recognitionFramework"@en ;
+    rdfs:comment "Explicit recognitionFramework field of AccountingRecognitionRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AccountingRecognitionRecord ;
+    rdfs:range e:AccountingFramework .
+
+e:recognitionSubject a owl:ObjectProperty ;
+    rdfs:label "recognitionSubject"@en ;
+    rdfs:comment "Explicit recognitionSubject field of AccountingRecognitionRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AccountingRecognitionRecord ;
+    rdfs:range e:Entity .
+
+e:recognitionTime a owl:ObjectProperty ;
+    rdfs:label "recognitionTime"@en ;
+    rdfs:comment "Explicit recognitionTime field of AccountingRecognitionRecord; no implicit economic inference."@en ;
+    rdfs:domain e:AccountingRecognitionRecord ;
+    rdfs:range e:TemporalContext .
 
 e:reconciliationAdjustment a owl:ObjectProperty ;
     rdfs:label "reconciliationAdjustment"@en ;
@@ -188,7 +260,3 @@ e:MonetaryMeasurement a owl:Class ;
     owl:disjointWith e:RateMeasurement,
         e:RatioMeasurement .
 
-e:hasAccountingFramework a owl:ObjectProperty ;
-    rdfs:label "has accounting framework"@en ;
-    rdfs:comment "Relates a resource to a framework for accounting interpretation, use or assessment. The association leaves compliance and the particular role of the framework open."@en ;
-    rdfs:range e:AccountingFramework .

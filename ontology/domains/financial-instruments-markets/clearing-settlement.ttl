@@ -2,7 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
+e:clearingNettingRecord a owl:ObjectProperty ;
+    rdfs:label "Associated netting or calculation record"@en ;
+    rdfs:comment "Optional description of hypothetical or recorded netting; no enforceable net position, novation, cleared debt or payment follows."@en ;
+    rdfs:domain e:ClearingSettlementSpecification ;
+    rdfs:range e:InformationContent .
+
+e:clearingObligation a owl:ObjectProperty ;
+    rdfs:label "Identified relevant obligation"@en ;
+    rdfs:comment "Optional relationship to an obligation; not evidence of extinguishment, enforceability, performance or collateral release."@en ;
+    rdfs:domain e:ClearingSettlementSpecification ;
+    rdfs:range e:EconomicObligation .
+
 <urn:effo:general-consolidation:domains/financial-instruments-markets/clearing-settlement> a owl:Ontology ;
     rdfs:label "EFFO context-qualified clearing and settlement descriptions"@en ;
     rdfs:comment "An optional bridge from trade accounts to clearing instructions, possible netting, independently recorded payments and settlement activities. Reuses FIM3 and the activity core. No mandatory clearing house, depository, central counterparty, netting convention, delivery-versus-payment mechanism, legal finality, or finance-only restriction. No instance data are imported."@en ;
     owl:imports <urn:effo:general-consolidation:domains/financial-instruments-markets/market-trading> .
+
+e:ClearingSettlementSpecification a owl:Class ;
+    rdfs:label "Clearing and settlement specification"@en ;
+    rdfs:comment "Contextual description of possible, planned, reported, disputed or realised clearing/settlement relationships. This record is not itself clearing, matching, novation, an instruction acceptance, a payment or a settlement occurrence. Any actual events must be independently identified and attributed."@en ;
+    rdfs:subClassOf e:InformationContent .
+
