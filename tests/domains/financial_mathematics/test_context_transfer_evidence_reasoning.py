@@ -7,7 +7,7 @@ from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 ROOT = Path(__file__).resolve().parents[3]
 E = Namespace('https://w3id.org/effo/')
 EXAMPLE = Namespace('https://example.org/evidence-generalisation/')
-ONTOLOGY = 'https://w3id.org/effo/ontology/domains/financial-mathematics-'
+BRIDGE = 'https://w3id.org/effo/ontology/extensions/context-transfer-evidence-generalisation'
 CASES = (
     ('stochastic-calculus-dynamics', E.financialDynamicGeneralisationAssessmentEvidence),
     ('arbitrage-martingales-pricing', E.financialPricingGeneralisationAssessmentEvidence),
@@ -37,8 +37,8 @@ def import_closure(root_iri):
 
 
 def test_context_transfer_evidence_generalises_without_factual_conclusions():
-    # All three modules have an import chain ending in the fixed-income module.
-    graph = import_closure(ONTOLOGY + 'fixed-income-term-structures')
+    # The optional bridge imports all three modules and their dependencies.
+    graph = import_closure(BRIDGE)
     for _, property_iri in CASES:
         assert (property_iri, RDFS.subPropertyOf, E.hasEvidence) in graph
     assert (E.ContextTransferAssessment, RDFS.subClassOf, E.EvidenceAssessment) in graph
