@@ -49,6 +49,9 @@ class SpatialEconomicsFoundationTests(unittest.TestCase):
  def test_historical_inventory(self):
   excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics','information-economics-and-mechanism-design','economic-geography-and-spatial-economics','systemic-risk-and-financial-contagion'};counts=Counter()
   for p,g in self.files.items():
+   # The optional reference vocabulary was added after this inventory.
+   if p == ROOT / 'ontology/extensions/epistemology/shared-reference-properties.ttl':
+       continue
    if excluded.intersection(p.parts):continue
    for kind in KINDS:counts[kind]+=sum(1 for t in g.subjects(RDF.type,kind) if isinstance(t,URIRef) and str(t).startswith(str(E)))
   self.assertEqual(counts,{OWL.Class:1638,OWL.ObjectProperty:5059,OWL.DatatypeProperty:251})
