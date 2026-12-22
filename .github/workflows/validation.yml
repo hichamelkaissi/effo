@@ -36,6 +36,8 @@ jobs:
           PY
       - name: Verify historical architecture locks
         run: python -m scripts.check_architecture_baseline --check --json > validation-results/architecture.json
+      - name: Check vocabulary and import coherence
+        run: python -m scripts.check_ontology_coherence --check --json > validation-results/ontology-coherence.json
       - name: Upload Python and SHACL evidence
         if: always()
         uses: actions/upload-artifact@v6
