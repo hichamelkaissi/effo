@@ -167,6 +167,8 @@ For cross-domain queries, opt into the [core scope and proposition mappings](ont
 
 The [research account query mappings](ontology/extensions/epistemology/research-account-query-mappings.ttl) add shared subject, scope and proposition queries for natural resource and spatial research accounts. Use `hasDocumentarySource` explicitly for a source that documents or informs an account. The legacy source slots record association with the account.
 
+Use `hasScopeContext` to query the recorded scope of health economic assessments, household finance accounts and property valuation accounts together by loading the [domain scope query mappings](ontology/extensions/epistemology/domain-scope-query-mappings.ttl).
+
 ## Validation and developer workflows
 
 EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
