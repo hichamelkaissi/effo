@@ -165,6 +165,8 @@ The [module inspector](scripts/inspect_ontology_modules.py) and [alpha-candidate
 
 For cross-domain queries, opt into the [core scope and proposition mappings](ontology/extensions/epistemology/core-scope-proposition-mappings.ttl), [transfer-review scope mapping](ontology/extensions/epistemology/transfer-review-scope-mapping.ttl), or [accounting framework mappings](ontology/extensions/epistemology/accounting-framework-query-mappings.ttl). Their shared predicates support retrieval through subproperty entailment. Continue writing specialised predicates where a data contract requires them, such as the journal-entry framework path.
 
+The [research account query mappings](ontology/extensions/epistemology/research-account-query-mappings.ttl) add shared subject, scope and proposition queries for natural resource and spatial research accounts. Use `hasDocumentarySource` explicitly for a source that documents or informs an account. The legacy source slots record association with the account.
+
 ## Validation and developer workflows
 
 EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
@@ -173,12 +175,16 @@ When a graph opts into [documentary source role review](constraints/profiles/epi
 
 The optional [contextual review recorded-grounds shapes](constraints/profiles/epistemology/contextual-review-recorded-grounds.ttl) supplement the [contextual applicability profile](constraints/profiles/epistemology/contextual-applicability-review.ttl). They check self-premises and shared evidence identities on recorded warrant chains. Acceptance establishes the specified graph condition; evidential independence still requires provenance review.
 
+Load [assertion record provenance review](constraints/profiles/epistemology/assertion-record-provenance-review.ttl) alongside the [base provenance shapes](constraints/provenance.ttl) to check that an assertion record and the act it documents use distinct resources. Include the named class hierarchy so explicit subclass types are recognised.
+
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest tests -q --strict-markers -o xfail_strict=true
 ```
 
 [Foundation validation](.github/workflows/validation.yml) runs the Python and SHACL contracts and an independent OWL 2 DL and HermiT job. The Python suite includes a positive and negative entailment case for each published domain, SHACL mutations of valid records, qualified graph export, and the historical architecture locks. Successful reasoning over these authored cases is engineering evidence. Scientific evaluation still requires independent cases.
+
+The separate [OWL profile validation](.github/workflows/owl-profile-validation.yml) workflow checks each standalone profile and any additional local import heads. It resolves each closure offline and reports OWL 2 DL conformance, consistency and named-class satisfiability for each entry point.
 
 The standalone validation tools use shared examples from [`validation/examples/`](validation/examples/). Historical test reports and locks refer to the suite at the commit recorded in those artefacts.
 
