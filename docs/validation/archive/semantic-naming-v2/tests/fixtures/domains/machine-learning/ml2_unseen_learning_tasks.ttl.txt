@@ -1,0 +1,56 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml2:unseen:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fictitious extra-financial investigations, not claims about actual nature.
+u:fieldObservations a e:StatisticalDataset ; e:statDatasetSource u:fieldVersion .
+u:fieldVersion a e:SourceVersion .
+u:syntheticObservations a e:StatisticalDataset ;
+  e:statDatasetDerivedFrom u:fieldObservations ;
+  e:statDatasetSource u:simulationVersion .
+u:simulationVersion a e:SourceVersion .
+u:plumeTarget a e:InformationContent .
+u:proposedConstraint a e:Proposition .
+u:selfDerivedApproach a e:InformationContent .
+u:physicsGuidedApproach a e:InformationContent .
+u:plumeTask a e:LearningTaskSpecification ;
+  e:taskInformation u:fieldObservations ;
+  e:taskTarget u:plumeTarget ;
+  e:taskFeedback u:syntheticObservations ;
+  e:taskApproach u:selfDerivedApproach, u:physicsGuidedApproach ;
+  e:taskAssumption u:proposedConstraint .
+u:plumeRun a e:MachineLearningActivity ;
+  e:learningTask u:plumeTask ;
+  e:learningInput u:fieldObservations ;
+  e:learningOutput u:plumeSpecification ;
+  e:learningEvaluation u:plumeReview .
+u:plumeSpecification a e:ModelSpecification .
+u:plumeReview a e:StatisticalEvaluation ;
+  e:assessmentTarget u:plumeSpecification ;
+  e:statEvaluationDataset u:syntheticObservations ;
+  e:statEvaluationCondition u:proposedConstraint ;
+  e:statEvaluationConclusionRecord u:interpretationRecord .
+u:interpretationRecord a e:AssertionRecord ;
+  e:assertsContent u:apparentFit ;
+  e:hasProvenance u:reviewProvenance .
+u:apparentFit a e:Proposition .
+u:reviewProvenance a e:ProvenanceRecord ; e:sourceVersion u:paperVersion .
+u:paperVersion a e:SourceVersion .
+u:challenge a e:DefeaterAssessment ; e:defeaterTargetAssessment u:plumeReview .
+
+# Completely unfamiliar, optionally targetless learning approach.
+u:NovelFieldProcedure a owl:Class ; rdfs:subClassOf e:InformationContent .
+u:rareProcedure a u:NovelFieldProcedure .
+u:novelSpec a e:LearningTaskSpecification ;
+  e:taskInformation u:unknownMaterial ; e:taskApproach u:rareProcedure .
+u:unknownMaterial a e:InformationContent .
+u:newRun a e:MachineLearningActivity ;
+  e:learningTask u:novelSpec ; e:learningOutput u:novelRepresentation .
+u:novelRepresentation a e:InformationContent .
+
+# Unexecuted task: description does not imply the existence of training.
+u:unexecutedTask a e:LearningTaskSpecification ;
+  e:taskInformation u:fieldObservations ;
+  e:taskTarget u:unansweredQuestion .
+u:unansweredQuestion a e:InformationContent .

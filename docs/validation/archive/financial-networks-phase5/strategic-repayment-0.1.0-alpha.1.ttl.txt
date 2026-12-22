@@ -1,0 +1,104 @@
+# EFFO Financial Networks Phase 5: model-scoped strategic repayment and latent fragility.
+# Conditional theory ontology. No source is presumed truthful and no payment is executed.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-network-strategic-repayment> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-network-strategic-repayment/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-network-clearing> ;
+ rdfs:label "EFFO conditional strategic repayment and latent fragility ontology"@en ;
+ rdfs:comment "Model-dependent repayment strategies, precautionary reserves, best-response assessments and latent-fragility hypotheses. Not Eisenberg-Noe clearing, a payment occurrence, a knowledge graph of observed banks, or a claim of equilibrium proof."@en .
+
+# The model is defined by source-qualified assumptions. A SHACL record check is not a theorem prover.
+e:FinancialNetworkStrategicRepaymentModel a owl:Class ; rdfs:subClassOf e:ModelSpecification ;
+ rdfs:subClassOf [ a owl:Restriction ; owl:onProperty e:fnSRModelSnapshot ; owl:someValuesFrom e:FinancialNetworkSnapshot ] ;
+ rdfs:label "FinancialNetworkStrategicRepaymentModel"@en ;
+ rdfs:comment "Generalised Nash payment-timing model with conditional funding-need scale and optimal cash retention, scoped to a specified liability snapshot and settlement window."@en .
+e:FinancialNetworkStrategicAssumption a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkStrategicAssumption"@en ;
+ rdfs:comment "Named modelling hypothesis; explicit inclusion is not independent empirical support for the hypothesis."@en .
+e:FinancialNetworkStrategicBankParameters a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkStrategicBankParameters"@en ;
+ rdfs:comment "Conditional parameters for one ACTIVE debtor: signed external liquidity e, obligations and incoming claims, funding scale omega and psi, chi and delta, critical retention quantile c, and derived h and nu."@en .
+e:FinancialNetworkStrategicCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:subClassOf [ a owl:Restriction ; owl:onProperty e:fnSRCandidateModel ; owl:someValuesFrom e:FinancialNetworkStrategicRepaymentModel ] ;
+ owl:disjointWith e:PaymentActivity, e:FinancialNetworkENCandidate ;
+ rdfs:label "FinancialNetworkStrategicCandidate"@en ;
+ rdfs:comment "Model-local early repayment fraction vector, possibly an unverified strategy or candidate equilibrium; neither an executed transfer nor a mechanical EN solution."@en .
+e:FinancialNetworkStrategicNodeDecision a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:PaymentActivity ;
+ rdfs:label "FinancialNetworkStrategicNodeDecision"@en ;
+ rdfs:comment "Named debtor's modelled early payment, reserve demand, feasible bound, retained cash and withholding wedge; never an occurrence of payment."@en .
+e:FinancialNetworkStrategicComputationReview a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialNetworkStrategicComputationReview"@en ;
+ rdfs:comment "Attributed numerical assessment; numerical consistency does not prove equilibrium selection, uniqueness, empirical validity, or source truth."@en .
+e:FinancialNetworkLatentFragilityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ owl:disjointWith e:FinancialLossEvent ;
+ rdfs:label "FinancialNetworkLatentFragilityAssessment"@en ;
+ rdfs:comment "Model-scoped diagnostic of hypothetical all-zero and full-early-payment coexistence, including Gamma_0; not a realised default, observed freeze or empirical fragility measurement."@en .
+
+# Object properties are confined to model and information roles; do not assert payments.
+e:fnSRModelSnapshot a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:FinancialNetworkSnapshot .
+e:fnSRModelWindow a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:FinancialNetworkSettlementWindow .
+e:fnSRModelSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:SourceVersion .
+e:fnSRModelAssumption a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:FinancialNetworkStrategicAssumption .
+e:fnSRModelParameters a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:FinancialNetworkStrategicBankParameters .
+e:fnSRModelMechanicalComparator a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range e:ModelSpecification ;
+ rdfs:comment "Optional separately specified EN or adapted EN-type model; model identity and payment equivalence are NOT entailed."@en .
+e:fnSRAssumptionSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicAssumption ; rdfs:range e:SourceVersion .
+e:fnSRParamAgent a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range e:EconomicAgent .
+e:fnSRParamSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range e:SourceVersion .
+e:fnSRCandidateModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicCandidate ; rdfs:range e:FinancialNetworkStrategicRepaymentModel .
+e:fnSRCandidateSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicCandidate ; rdfs:range e:SourceVersion .
+e:fnSRCandidateDecision a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicCandidate ; rdfs:range e:FinancialNetworkStrategicNodeDecision .
+e:fnSRDecisionCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range e:FinancialNetworkStrategicCandidate .
+e:fnSRDecisionParameters a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range e:FinancialNetworkStrategicBankParameters .
+e:fnSRDecisionAgent a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range e:EconomicAgent .
+e:fnSRReviewCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicComputationReview ; rdfs:range e:FinancialNetworkStrategicCandidate .
+e:fnSRReviewSource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkStrategicComputationReview ; rdfs:range e:SourceVersion .
+e:fnSRFragilityModel a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range e:FinancialNetworkStrategicRepaymentModel .
+e:fnSRFragilityZeroCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range e:FinancialNetworkStrategicCandidate .
+e:fnSRFragilityFullCandidate a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range e:FinancialNetworkStrategicCandidate .
+e:fnSRFragilitySource a owl:ObjectProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range e:SourceVersion .
+
+# Datatype properties use OWL 2 DL datatypes, NOT xsd:date (which is outside OWL 2 DL).
+e:fnSRModelUnit a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range xsd:string .
+e:fnSRModelMechanism a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range xsd:string .
+e:fnSRModelLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicRepaymentModel ; rdfs:range xsd:string .
+e:fnSRAssumptionKind a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicAssumption ; rdfs:range xsd:string .
+e:fnSRAssumptionScope a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicAssumption ; rdfs:range xsd:string .
+e:fnSRParamOutsideCash a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal ;
+ rdfs:comment "Signed net unrestricted time-zero resources, after senior near-term outside obligations; negative values allowed in the strategic model."@en .
+e:fnSRParamOutgoingTotal a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamIncomingClaims a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamOmega a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamPsi a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamChi a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamDelta a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal .
+e:fnSRParamCriticalQuantile a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal ;
+ rdfs:comment "Conditional inverse-survival quantile c = Gbar^{-1}(delta/chi) if delta<chi, otherwise zero; SHACL does not prove the shock law."@en .
+e:fnSRParamBaselineReserve a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal ;
+ rdfs:comment "h = omega*c, in the unit of the model."@en .
+e:fnSRParamConfidenceResponse a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:decimal ;
+ rdfs:comment "nu = psi*c; unit of additional desired cash reserve per missing unit of incoming cash."@en .
+e:fnSRParamShockLaw a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicBankParameters ; rdfs:range xsd:string ;
+ rdfs:comment "Declared normalised scale-family shock law and parameterisation, not an observed funding distribution."@en .
+e:fnSRCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicCandidate ; rdfs:range xsd:string .
+e:fnSRCandidateSelection a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicCandidate ; rdfs:range xsd:string ;
+ rdfs:comment "A claimed selection label is not evidence that a candidate is least, greatest or unique."@en .
+e:fnSRDecisionFraction a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionIncoming a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionAvailable a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionFeasibleMaximum a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionTargetReserve a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionEarlyPayment a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionRetainedCash a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRDecisionWithholding a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicNodeDecision ; rdfs:range xsd:decimal .
+e:fnSRReviewMethod a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicComputationReview ; rdfs:range xsd:string .
+e:fnSRReviewStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicComputationReview ; rdfs:range xsd:string .
+e:fnSRReviewLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkStrategicComputationReview ; rdfs:range xsd:string .
+e:fnSRFragilityGammaZero a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range xsd:decimal .
+e:fnSRFragilityStatus a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range xsd:string .
+e:fnSRFragilityLimitations a owl:DatatypeProperty ; rdfs:domain e:FinancialNetworkLatentFragilityAssessment ; rdfs:range xsd:string .

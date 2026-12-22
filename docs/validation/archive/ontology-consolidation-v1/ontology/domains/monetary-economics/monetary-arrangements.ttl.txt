@@ -1,0 +1,63 @@
+# MEC1 technology-, theory- and jurisdiction-neutral monetary arrangement descriptions.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/monetary-economics/monetary-arrangements> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-arrangements/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/core/measurement> ;
+ rdfs:label "EFFO MEC1 contextual monetary arrangements"@en ;
+ rdfs:comment "An open-world foundation for describing monetary functions, claims, arrangements, accepted media and monetary institutions without declaring any one model, commodity, bank liability, currency, central bank or law universal. Functions, denominations, financial instruments, measured monetary aggregates, actual payments, claims, models and institutional powers remain separate. All sources are testimony or evidence, not ground truth. This ontology is not a knowledge graph."@en .
+
+e:MonetaryArrangementSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Monetary arrangement specification"@en ;
+ rdfs:comment "An incomplete, historical, proposed, contested, modelled or observed-as-reported description of how a resource, claim, record or institutional system performs monetary functions in a context. This is information content, not money itself, an actual issuer, a realised payment, proof of legal tender, a central-bank mandate or an empirical theorem. May apply to previously unseen non-financial collective arrangements."@en .
+
+e:monetarySubject a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:Entity ;
+ rdfs:label "monetarySubject"@en ; rdfs:comment "The subject or monetary system under discussion; does not make it an agent, bank, sovereign or currency."@en .
+
+e:monetaryFunction a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "monetaryFunction"@en ; rdfs:comment "Attributed role or function, including exchange, account denomination, settlement or value storage, without declaring a universal monetary essence."@en .
+
+e:monetaryIssuerAccount a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "monetaryIssuerAccount"@en ; rdfs:comment "Description of an attributed issuing or liability relationship; not evidence of authorised issuance or that an actual entity issued money."@en .
+
+e:monetaryInstrument a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:FinancialInstrument ;
+ rdfs:label "monetaryInstrument"@en ; rdfs:comment "Relevant financial instrument if one is expressly identified; not every monetary medium is a financial instrument."@en .
+
+e:monetaryPaymentAccount a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:InformationContent ;
+ rdfs:label "monetaryPaymentAccount"@en ; rdfs:comment "Related payment, settlement or transfer description, plan or observation record; does not assert payment execution."@en .
+
+e:monetaryMeasurement a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:EconomicMeasurementRecord ;
+ rdfs:label "monetaryMeasurement"@en ; rdfs:comment "Related source-qualified monetary quantity, stock, flow or price measurement; not a universal definition of a monetary aggregate."@en .
+
+e:monetaryInstitutionalRule a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:InstitutionalRule ;
+ rdfs:label "monetaryInstitutionalRule"@en ; rdfs:comment "An institutional convention or rule relevant to an attributed monetary arrangement; does not establish legal tender or statutory applicability."@en .
+
+e:monetaryContext a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:Context ;
+ rdfs:label "monetaryContext"@en ; rdfs:comment "Jurisdiction, monetary regime, settlement setting, period or hypothetical situation restricting interpretation."@en .
+
+e:monetarySource a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:SourceVersion ;
+ rdfs:label "monetarySource"@en ; rdfs:comment "Versioned source for the monetary account; publication is not evidence that the propositions are true."@en .
+
+e:monetaryModel a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:ModelSpecification ;
+ rdfs:label "monetaryModel"@en ; rdfs:comment "A model used to interpret this arrangement, not a verified account of money creation or transmission."@en .
+
+e:monetaryProposition a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "monetaryProposition"@en ; rdfs:comment "A possibly competing claim concerning acceptability, monetary function, creation, convertibility or institutional scope; not an asserted fact."@en .
+
+e:monetaryEvidenceAssessment a owl:ObjectProperty ;
+ rdfs:domain e:MonetaryArrangementSpecification ; rdfs:range e:EvidenceAssessment ;
+ rdfs:label "monetaryEvidenceAssessment"@en ; rdfs:comment "Independent evidence review; neither truth nor correct legal classification follows from this relation."@en .

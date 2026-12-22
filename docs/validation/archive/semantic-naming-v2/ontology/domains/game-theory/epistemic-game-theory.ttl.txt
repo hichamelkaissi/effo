@@ -1,0 +1,116 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/epistemic-game-theory> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/epistemic-game-theory/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/game-theory> ;
+ rdfs:label "EFFO Phase 3.8 epistemic game theory"@en ;
+ rdfs:comment "Finite model-relative epistemic operators, nested beliefs, common knowledge hypotheses and common prior claims; no automatic knowledge or veridicality."@en .
+
+e:EpistemicGameModel a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "EpistemicGameModel"@en ; rdfs:comment "A game with an explicit epistemic state space and specified agents, beliefs and interpretation."@en .
+
+e:EpistemicStateSpace a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicStateSpace"@en ; rdfs:comment "The model-defined possible worlds or states, not automatically empirical states of nature."@en .
+
+e:EpistemicEvent a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicEvent"@en ; rdfs:comment "An event represented within a model-defined state space."@en .
+
+e:EpistemicAccessibilityRelation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicAccessibilityRelation"@en ; rdfs:comment "A model-indexed accessibility relation; properties such as reflexivity are assumptions to register explicitly."@en .
+
+e:AgentKnowledgeAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AgentKnowledgeAttribution"@en ; rdfs:comment "An agent-specific model claim of knowledge; such attribution is not proof of the proposition."@en .
+
+e:AgentBeliefOperatorAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AgentBeliefOperatorAttribution"@en ; rdfs:comment "A model-scoped belief operator attributed to a participant, distinct from justified true belief."@en .
+
+e:NestedEpistemicAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "NestedEpistemicAttribution"@en ; rdfs:comment "An explicit higher-order belief or knowledge statement with finite nesting depth."@en .
+
+e:EveryoneKnowsAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EveryoneKnowsAttribution"@en ; rdfs:comment "One-level group knowledge claim; never sufficient alone for common knowledge."@en .
+
+e:CommonKnowledgeAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommonKnowledgeAttribution"@en ; rdfs:comment "A distinct common-knowledge hypothesis whose interpretation requires every finite level, or a verified fixed-point condition."@en .
+
+e:CommonBeliefAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommonBeliefAttribution"@en ; rdfs:comment "A common-belief hypothesis not inferred from individual belief attributions."@en .
+
+e:CommonPriorHypothesis a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommonPriorHypothesis"@en ; rdfs:comment "A shared-prior modelling assumption, not an inference from Bayesian rationality."@en .
+
+e:EpistemicVerificationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicVerificationAssessment"@en ; rdfs:comment "A qualified assessment of epistemic semantics in one model, separate from empirical support."@en .
+
+e:EpistemicConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicConditionalRule"@en ; rdfs:comment "A sourced conditional epistemic result with explicit premises and conclusion."@en .
+
+e:EpistemicConditionalApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EpistemicConditionalApplication"@en ; rdfs:comment "Assumption-specific applicability assessment of an epistemic rule in a model."@en .
+
+e:egtModel a owl:ObjectProperty ; rdfs:domain e:EpistemicGameModel ; rdfs:range e:ModelSpecification ; rdfs:label "egtModel"@en ; rdfs:comment "Model interpreting epistemic game."@en .
+
+e:egtStateSpaceModel a owl:ObjectProperty ; rdfs:domain e:EpistemicStateSpace ; rdfs:range e:ModelSpecification ; rdfs:label "egtStateSpaceModel"@en ; rdfs:comment "Model interpreting possible states."@en .
+
+e:egtEventSpace a owl:ObjectProperty ; rdfs:domain e:EpistemicEvent ; rdfs:range e:EpistemicStateSpace ; rdfs:label "egtEventSpace"@en ; rdfs:comment "State space of this event."@en .
+
+e:egtAccessibilityModel a owl:ObjectProperty ; rdfs:domain e:EpistemicAccessibilityRelation ; rdfs:range e:ModelSpecification ; rdfs:label "egtAccessibilityModel"@en ; rdfs:comment "Model defining accessibility."@en .
+
+e:egtAccessibilityHolder a owl:ObjectProperty ; rdfs:domain e:EpistemicAccessibilityRelation ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtAccessibilityHolder"@en ; rdfs:comment "Participant whose indistinguishability or belief accessibility is represented."@en .
+
+e:egtEpistemicModel a owl:ObjectProperty ; rdfs:domain e:AgentKnowledgeAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtEpistemicModel"@en ; rdfs:comment "Model of individual knowledge claim."@en .
+
+e:egtEpistemicHolder a owl:ObjectProperty ; rdfs:domain e:AgentKnowledgeAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtEpistemicHolder"@en ; rdfs:comment "Participant to whom knowledge is attributed."@en .
+
+e:egtEpistemicContent a owl:ObjectProperty ; rdfs:domain e:AgentKnowledgeAttribution ; rdfs:range e:Proposition ; rdfs:label "egtEpistemicContent"@en ; rdfs:comment "Explicit content of knowledge attribution."@en .
+
+e:egtEpistemicAccessibility a owl:ObjectProperty ; rdfs:domain e:AgentKnowledgeAttribution ; rdfs:range e:EpistemicAccessibilityRelation ; rdfs:label "egtEpistemicAccessibility"@en ; rdfs:comment "Accessibility interpretation employed for the knowledge operator."@en .
+
+e:egtBeliefModel a owl:ObjectProperty ; rdfs:domain e:AgentBeliefOperatorAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtBeliefModel"@en ; rdfs:comment "Model of belief operator attribution."@en .
+
+e:egtBeliefHolder a owl:ObjectProperty ; rdfs:domain e:AgentBeliefOperatorAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtBeliefHolder"@en ; rdfs:comment "Participant assigned a belief operator."@en .
+
+e:egtBeliefContent a owl:ObjectProperty ; rdfs:domain e:AgentBeliefOperatorAttribution ; rdfs:range e:Proposition ; rdfs:label "egtBeliefContent"@en ; rdfs:comment "Proposition assigned as believed, not thereby true."@en .
+
+e:egtNestedModel a owl:ObjectProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtNestedModel"@en ; rdfs:comment "Model defining nested attitude."@en .
+
+e:egtNestedHolder a owl:ObjectProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtNestedHolder"@en ; rdfs:comment "Outer-level belief or knowledge holder."@en .
+
+e:egtNestedAbout a owl:ObjectProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range e:AgentBeliefOperatorAttribution ; rdfs:label "egtNestedAbout"@en ; rdfs:comment "Inner attributed belief represented by this nesting."@en .
+
+e:egtGroupModel a owl:ObjectProperty ; rdfs:domain e:EveryoneKnowsAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtGroupModel"@en ; rdfs:comment "Model of one-level group knowledge."@en .
+
+e:egtGroupParticipant a owl:ObjectProperty ; rdfs:domain e:EveryoneKnowsAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtGroupParticipant"@en ; rdfs:comment "Member of group under a one-level knowledge claim."@en .
+
+e:egtGroupContent a owl:ObjectProperty ; rdfs:domain e:EveryoneKnowsAttribution ; rdfs:range e:Proposition ; rdfs:label "egtGroupContent"@en ; rdfs:comment "Proposition said to be known individually."@en .
+
+e:egtCommonModel a owl:ObjectProperty ; rdfs:domain e:CommonKnowledgeAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtCommonModel"@en ; rdfs:comment "Model scoping common-knowledge hypothesis."@en .
+
+e:egtCommonContent a owl:ObjectProperty ; rdfs:domain e:CommonKnowledgeAttribution ; rdfs:range e:Proposition ; rdfs:label "egtCommonContent"@en ; rdfs:comment "Proposition whose common knowledge is hypothesised."@en .
+
+e:egtCommonParticipant a owl:ObjectProperty ; rdfs:domain e:CommonKnowledgeAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtCommonParticipant"@en ; rdfs:comment "Participant involved in common-knowledge hypothesis."@en .
+
+e:egtCommonBeliefModel a owl:ObjectProperty ; rdfs:domain e:CommonBeliefAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "egtCommonBeliefModel"@en ; rdfs:comment "Model scoping common-belief hypothesis."@en .
+
+e:egtCommonBeliefContent a owl:ObjectProperty ; rdfs:domain e:CommonBeliefAttribution ; rdfs:range e:Proposition ; rdfs:label "egtCommonBeliefContent"@en ; rdfs:comment "Content of common-belief hypothesis."@en .
+
+e:egtPriorModel a owl:ObjectProperty ; rdfs:domain e:CommonPriorHypothesis ; rdfs:range e:ModelSpecification ; rdfs:label "egtPriorModel"@en ; rdfs:comment "Model under which common prior is stipulated."@en .
+
+e:egtPriorClaim a owl:ObjectProperty ; rdfs:domain e:CommonPriorHypothesis ; rdfs:range e:Proposition ; rdfs:label "egtPriorClaim"@en ; rdfs:comment "Explicit common-prior assumption."@en .
+
+e:egtPriorParticipant a owl:ObjectProperty ; rdfs:domain e:CommonPriorHypothesis ; rdfs:range e:GameParticipantAttribution ; rdfs:label "egtPriorParticipant"@en ; rdfs:comment "Participant assumed to share the prior."@en .
+
+e:egtVerificationModel a owl:ObjectProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "egtVerificationModel"@en ; rdfs:comment "Model in which claim is checked."@en .
+
+e:egtVerificationClaim a owl:ObjectProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range e:Proposition ; rdfs:label "egtVerificationClaim"@en ; rdfs:comment "Claim being verified or left unresolved."@en .
+
+e:egtVerificationContext a owl:ObjectProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "egtVerificationContext"@en ; rdfs:comment "Epistemic scope of verification."@en .
+
+e:egtRulePremise a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalRule ; rdfs:range e:Proposition ; rdfs:label "egtRulePremise"@en ; rdfs:comment "One explicitly registered premise."@en .
+
+e:egtRuleConclusion a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalRule ; rdfs:range e:Proposition ; rdfs:label "egtRuleConclusion"@en ; rdfs:comment "Conditional conclusion."@en .
+
+e:egtRuleSource a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "egtRuleSource"@en ; rdfs:comment "Versioned theoretical source."@en .
+
+e:egtApplicationModel a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "egtApplicationModel"@en ; rdfs:comment "Model for theorem applicability."@en .
+
+e:egtApplicationRule a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicConditionalRule ; rdfs:label "egtApplicationRule"@en ; rdfs:comment "Epistemic rule being assessed."@en .
+
+e:egtApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "egtApplicationAssessment"@en ; rdfs:comment "Explicit disposition of one registered premise."@en .
+
+e:egtApplicationContext a owl:ObjectProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "egtApplicationContext"@en ; rdfs:comment "Context of application."@en .
+
+e:egtNestingDepth a owl:DatatypeProperty ; rdfs:domain e:NestedEpistemicAttribution ; rdfs:range xsd:positiveInteger ; rdfs:label "egtNestingDepth"@en ; rdfs:comment "Finite operator nesting depth, not evidence of common knowledge."@en .
+
+e:egtVerificationStatus a owl:DatatypeProperty ; rdfs:domain e:EpistemicVerificationAssessment ; rdfs:range xsd:string ; rdfs:label "egtVerificationStatus"@en ; rdfs:comment "Status: verified-in-model, refuted-in-model or unresolved."@en .
+
+e:egtApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:EpistemicConditionalApplication ; rdfs:range xsd:string ; rdfs:label "egtApplicationStatus"@en ; rdfs:comment "Premise status, not proof: assumptions-satisfied, assumptions-violated or unresolved."@en .

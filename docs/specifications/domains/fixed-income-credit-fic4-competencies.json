@@ -1,0 +1,265 @@
+{
+  "stage": "FIC4",
+  "workstream": "fixed-income-credit",
+  "baseline_commit": "1767665543b1",
+  "name": "Credit exposure, default and recovery: open-world obligation-performance assessment",
+  "policy": "reference-led; reuse-first; cross-domain; source- and time-scoped; no automatic default, loss, recovery or legal discharge",
+  "phase_character": "one cross-domain assessment specialisation; six optional associations; no credit-event taxonomy or unconditional default inference",
+  "why_gap_exists": "EFFO represents obligations, contractual flows, actual payments, exposures and evidence assessments separately, but lacks an explicitly scoped way to assemble a specific obligation-performance review with its selected cash flow, independently identified actions, exposure, time, context and versioned source. General evidence and credit-risk concepts are reused; the bridge remains optional.",
+  "module": "ontology/domains/fixed-income-credit/obligation-performance-assessments.ttl",
+  "optional_review": "constraints/domains/fixed-income-credit/obligation-performance-review.ttl",
+  "fixtures": [
+    "tests/fixtures/domains/fixed-income-credit/fic4_credit_performance.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic4_unseen_performance.ttl"
+  ],
+  "reused_ontology": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/resources.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/value-money.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/measurement.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-payoffs.ttl",
+    "ontology/domains/fixed-income-credit/debt-cash-flow-obligations.ttl",
+    "ontology/domains/fixed-income-credit/interest-rate-term-structures.ttl"
+  ],
+  "reused_fixtures": [
+    "tests/fixtures/domains/fixed-income-credit/fic1_bond_credit_research.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic2_debt_cash_flow_obligations.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic3_term_structure_research.ttl"
+  ],
+  "new_vocabulary": {
+    "classes": [
+      "ObligationPerformanceAssessment"
+    ],
+    "properties": [
+      "performanceCashFlow",
+      "performanceActivity",
+      "performanceExposure",
+      "performanceContext",
+      "performanceTime",
+      "performanceSource"
+    ]
+  },
+  "reused_semantics": {
+    "assessment": [
+      "EvidenceAssessment",
+      "assessmentTarget",
+      "assessmentConclusion",
+      "assessmentMethod",
+      "hasEvidence"
+    ],
+    "obligation": [
+      "EconomicObligation",
+      "FinancialDebtObligation",
+      "obligor",
+      "obligationContext"
+    ],
+    "contract": [
+      "ContractualCashFlow",
+      "cashFlowObligation",
+      "cashFlowCondition"
+    ],
+    "performance": [
+      "EconomicActivity",
+      "PaymentActivity",
+      "paymentRelatedObligation"
+    ],
+    "credit": [
+      "FinancialExposureRecord",
+      "FinancialRiskEstimate",
+      "riskOutcome",
+      "riskProbability",
+      "FinancialLossEvent",
+      "RealisedLossRecord"
+    ],
+    "epistemology": [
+      "Proposition",
+      "AssertionRecord",
+      "hasProvenance",
+      "sourceVersion",
+      "SourceVersion"
+    ]
+  },
+  "references": [
+    {
+      "work": "Frank J. Fabozzi (ed.), The Handbook of Fixed Income Securities, ninth edition (2021)",
+      "location": "Chapter 10, pp. 239 and 258-259",
+      "use": "Income bond interest may be conditional and nonpayment need not constitute default; distinguish default frequency from default loss and recovery rates. Examples, not global legal rules."
+    },
+    {
+      "work": "Bruce Tuckman and Angel Serrat, Fixed Income Securities: Tools for Today's Markets, fourth edition (2022)",
+      "location": "Chapter 14, Corporate Debt and Credit Default Swaps, particularly section 14.4",
+      "use": "Credit spread includes risk premium beyond expected credit loss; modelled default risk and traded spread are not observed defaults."
+    },
+    {
+      "work": "Damiano Brigo and Fabio Mercurio, Interest Rate Models: Theory and Practice, second edition (2006)",
+      "location": "Part VII on credit derivatives and counterparty risk",
+      "use": "Model-specific default processes, credit pricing and calibration remain model- and assumption-dependent."
+    },
+    {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "location": "Foundational epistemological guidance",
+      "use": "A reported claim, source attribution or evidential assessment does not alone establish knowledge."
+    },
+    {
+      "work": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science",
+      "location": "Scientific-methodological guidance",
+      "use": "Formal derivations, hypotheses, models and real-world events remain conceptually distinct."
+    }
+  ],
+  "competency_questions": [
+    {
+      "id": "FIC4-CQ01",
+      "question": "Which separately identified obligations are associated with a financial instrument, contract or another agreement?"
+    },
+    {
+      "id": "FIC4-CQ02",
+      "question": "Which contractual cash flow explicitly concerns a particular obligation rather than another duty in the same agreement?"
+    },
+    {
+      "id": "FIC4-CQ03",
+      "question": "Which agent is identified as obligor, and under which source and context?"
+    },
+    {
+      "id": "FIC4-CQ04",
+      "question": "Which financial position and exposure record are relevant to a credit-performance assessment?"
+    },
+    {
+      "id": "FIC4-CQ05",
+      "question": "Which quantitative model predicts a possible default and with what probability and horizon?"
+    },
+    {
+      "id": "FIC4-CQ06",
+      "question": "Can a default-risk prediction be retrieved without classifying an actual default event?"
+    },
+    {
+      "id": "FIC4-CQ07",
+      "question": "Which reported unpaid coupon propositions have explicit source versions and provenance?"
+    },
+    {
+      "id": "FIC4-CQ08",
+      "question": "Which contractual terms and conditions matter when interpreting an alleged missed coupon?"
+    },
+    {
+      "id": "FIC4-CQ09",
+      "question": "Can a contingent-income bond coupon be absent without asserting a contractual default?"
+    },
+    {
+      "id": "FIC4-CQ10",
+      "question": "Which evidence-assessment records consider the performance of a selected obligation?"
+    },
+    {
+      "id": "FIC4-CQ11",
+      "question": "Which source, method, context and time qualify a selected performance assessment?"
+    },
+    {
+      "id": "FIC4-CQ12",
+      "question": "Can two competing performance assessments of the same obligation coexist?"
+    },
+    {
+      "id": "FIC4-CQ13",
+      "question": "Can the assessment of a coupon be distinguished from the assessment of a principal duty?"
+    },
+    {
+      "id": "FIC4-CQ14",
+      "question": "Can a late or partial payment be represented as an independent event without automatic discharge?"
+    },
+    {
+      "id": "FIC4-CQ15",
+      "question": "Can actual reported payments be distinguished from an obligation and scheduled flows?"
+    },
+    {
+      "id": "FIC4-CQ16",
+      "question": "Can a recovery payment concerning principal be retrieved without treating it as total recovery?"
+    },
+    {
+      "id": "FIC4-CQ17",
+      "question": "Can recovery and credit-risk estimates remain distinct from actual transfer and loss records?"
+    },
+    {
+      "id": "FIC4-CQ18",
+      "question": "Which independently identified economic activities were considered by a performance assessment?"
+    },
+    {
+      "id": "FIC4-CQ19",
+      "question": "Which financial exposure relates to an assessment without implying an observed loss?"
+    },
+    {
+      "id": "FIC4-CQ20",
+      "question": "Can default status remain a disputed or conditional proposition instead of an OWL default event?"
+    },
+    {
+      "id": "FIC4-CQ21",
+      "question": "Can provenance consistency be checked for a specifically selected assessment without enforcing closed-world completeness?"
+    },
+    {
+      "id": "FIC4-CQ22",
+      "question": "Can an optional review detect that a selected contractual cash flow concerns the wrong obligation?"
+    },
+    {
+      "id": "FIC4-CQ23",
+      "question": "Can an optional review detect a selected payment linked to a different obligation?"
+    },
+    {
+      "id": "FIC4-CQ24",
+      "question": "Does changing an assessed source or context invalidate an exact documentary join?"
+    },
+    {
+      "id": "FIC4-CQ25",
+      "question": "Can incomplete obligations and assessments be extended without altering EFFO classes?"
+    },
+    {
+      "id": "FIC4-CQ26",
+      "question": "Can the same ontology model an ecological restoration obligation with no financial instrument?"
+    },
+    {
+      "id": "FIC4-CQ27",
+      "question": "Can an unfamiliar algorithmic accountability obligation be represented without new classes?"
+    },
+    {
+      "id": "FIC4-CQ28",
+      "question": "Do normative duty assessments avoid inferring causation, payment, legal finality, truth, or default from association alone?"
+    },
+    {
+      "id": "FIC4-CQ29",
+      "question": "Can preceding FIC1-FIC3 source, timing, rate and instrument semantics coexist with FIC4 links?"
+    },
+    {
+      "id": "FIC4-CQ30",
+      "question": "Can explicitly flagged reviews run separately from canonical open-world OWL semantics?"
+    }
+  ],
+  "acceptance": {
+    "canonical_terms_added": "one EvidenceAssessment subclass and six optional object properties",
+    "requires_payment": false,
+    "requires_cash_flow": false,
+    "requires_financial_instrument": false,
+    "requires_assessment_source": false,
+    "automatic_default_inference": false,
+    "default_status_is_not_an_OWL_class_assertion": true,
+    "shacl_is_opt_in": true,
+    "semantic_entailment": "RDFS types from class and property signatures only; no default inference",
+    "cross_domain": "Non-financial restoration and algorithmic accountability obligations",
+    "no_implicit_truth": "All reports and model predictions are explicitly qualified; no source is an epistemic oracle."
+  },
+  "non_entailments": [
+    "missed_payment_entails_default",
+    "contractual_flow_entails_payment",
+    "credit_risk_probability_entails_realised_default",
+    "payment_entails_discharge",
+    "recovery_payment_entails_full_recovery",
+    "recovery_model_entails_realised_recovery",
+    "assessment_entails_legally_effective_status",
+    "reported_breach_entails_truth",
+    "ecological_duty_entails_financial_debt",
+    "unreported_event_entails_nonexistence",
+    "deferred_payment_entails_principal_default"
+  ]
+}

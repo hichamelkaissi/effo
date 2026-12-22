@@ -1,0 +1,99 @@
+# FIM6 synthetic integration fixture ONLY. No assertion about a real issuer,
+# bank, financial statement, market execution, clearing finality or price truth.
+# Local q: crosswalk links are dataset-specific and are NOT OWL equivalence rules.
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:fim1:finance:> .
+@prefix m: <urn:effo:fim2:finance:> .
+@prefix t: <urn:effo:fim3:finance:> .
+@prefix s: <urn:effo:fim4:finance:> .
+@prefix p: <urn:effo:fim5:finance:> .
+@prefix q: <urn:effo:fim6:finance:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The same instrument can be involved in TWO different market contexts.
+# An issuer disclosure is NOT automatically a dealer's market report.
+q:integratedCase a e:InformationContent ;
+    q:instrument f:bond ; q:issuer f:issuer ;
+    q:issuance m:issueBond ; q:trading t:secondaryBondTrading ;
+    q:pricing p:reportedTradingMechanism ;
+    q:clearing s:secondarySettlementSpecification ;
+    q:statement q:issuerStatement ; q:liquidity q:fundingScenario ;
+    q:allocation q:conditionalAllocation ; q:valuation q:issuerValuationScenario ;
+    q:network q:issuerLiabilityNetwork ;
+    q:primaryContext f:primaryContext ; q:secondaryContext f:secondaryContext ;
+    q:primarySource f:issuerReport ; q:secondarySource f:dealerReport .
+
+# Banking's B3 abstractions describe a funding-liquidity scenario, NOT a bank
+# classification, an actual liquidity shortage or an established stress event.
+q:fundingComposition a e:PositionCompositionSpecification ;
+    e:positionCompositionSubject f:issuer ;
+    e:positionCompositionPosition f:issuerBondLiability ;
+    e:positionCompositionMeasurement q:bondLiabilityMeasurement ;
+    e:positionCompositionContext f:primaryContext ;
+    e:positionCompositionSource f:issuerReport ;
+    e:positionCompositionModel m:bondStructuringModel .
+q:fundingScenario a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject f:issuer ;
+    e:liquidityScenarioComposition q:fundingComposition ;
+    e:liquidityScenarioCondition q:possibleRefinancingPressure ;
+    e:liquidityScenarioContext f:primaryContext ;
+    e:liquidityScenarioSource f:issuerReport ;
+    e:liquidityScenarioModel m:bondStructuringModel .
+q:possibleRefinancingPressure a e:Proposition ; e:hasApplicability f:publishedScope .
+
+# Accounting reporting is source/basis/time qualified, not the financial
+# position itself and not an independent certification of account accuracy.
+q:issuerStatement a e:AccountingFinancialStatement ;
+    e:accStatementFramework q:issuerAccountingFramework ;
+    e:accStatementPeriod f:primaryPeriod ;
+    e:accStatementSource f:issuerReport ;
+    e:accStatementLine q:bondLiabilityLine .
+q:issuerAccountingFramework a e:AccountingFramework .
+q:bondLiabilityLine a e:AccountingStatementLine ;
+    e:accLineMeasurement q:bondLiabilityMeasurement .
+q:bondLiabilityMeasurement a e:StockMeasurement ;
+    e:measurementSubject f:issuerBondLiability ;
+    e:measurementContext f:primaryContext ;
+    e:measurementTime f:primaryPeriod ;
+    e:measurementBasis q:issuerMeasurementBasis ;
+    e:measurementAmount q:issuerReportedQuantity .
+q:issuerMeasurementBasis a e:MeasurementBasis .
+q:issuerReportedQuantity a e:QuantityValue ; e:quantityNumber "100.00"^^xsd:decimal .
+
+# A candidate financing choice is neither proceeds received nor money invested.
+q:conditionalAllocation a e:ResourceAllocationSpecification ;
+    e:allocationSource f:issuerBondLiability ;
+    e:allocationUse q:proposedInvestment ;
+    e:allocationContext f:primaryContext ;
+    e:allocationCondition q:possibleRefinancingPressure .
+q:proposedInvestment a e:Entity .
+q:issuerValuationScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject f:issuer ;
+    e:scenarioContext f:primaryContext ;
+    e:scenarioCondition q:possibleRefinancingPressure ;
+    e:scenarioFinancing q:conditionalAllocation ;
+    e:scenarioSource f:issuerReport .
+
+# A model/source-specific directed liability view, NOT a verified network.
+q:issuerLiabilityNetwork a e:FinancialNetworkSnapshot ;
+    e:fnSnapshotMember f:issuer, f:subscriber ;
+    e:fnSnapshotEntry q:issuerDebtEntry ;
+    e:fnSnapshotSource f:issuerReport ;
+    e:fnSnapshotModel m:bondStructuringModel .
+q:issuerDebtEntry a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryDebtor f:issuer ; e:fnEntryCreditor f:subscriber ;
+    e:fnEntryObligation f:issuerDebt ; e:fnEntryClaim f:bondClaim ;
+    e:fnEntrySource f:issuerReport .
+
+# Domain/range classification probes with NO explicitly asserted rdf:type.
+q:inferredAccountingRecord e:accStatementSource f:issuerReport .
+q:inferredAllocation e:allocationContext f:primaryContext .
+q:inferredNetwork e:fnSnapshotEntry q:issuerDebtEntry .
+q:inferredLiquidity e:liquidityScenarioComposition q:fundingComposition .
+q:inferredPricing e:pricingSubject f:bond .
+
+# A competing explanation lacks an executed trade and must remain admissible.
+q:alternativeCase a e:InformationContent ;
+    q:instrument f:bond ; q:trading t:unmatchedOrder ;
+    q:pricing p:theoreticalModelMechanism ; q:clearing s:proposedClearing ;
+    q:secondaryContext f:secondaryContext ; q:secondarySource f:pricingStudy .

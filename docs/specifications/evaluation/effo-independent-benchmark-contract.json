@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "proposed-not-executed",
+  "ontology_kind": "OWL ontology, not populated application knowledge graph",
+  "selection_policy": {
+    "freeze_before_sampling": true,
+    "require_independent_problem_authorship": true,
+    "document_provenance_required": true,
+    "development_examples_excluded_from_holdout": true,
+    "scenarios_not_tailored_to_ontology_terms": true,
+    "allow_not_representable_outcome": true,
+    "record_new_vocabulary_and_manual_intervention": true,
+    "do_not_label_non_entailment_as_falsehood": true,
+    "compare_only_matching_tasks_and_mappings": true
+  },
+  "separate_evidence_types": [
+    "OWL2_DL_entailment_and_coherence",
+    "scoped_conditional_inference",
+    "SPARQL_retrieval",
+    "SHACL_graph_validation",
+    "external_numerical_or_causal_validation",
+    "expert_annotated_epistemic_assessment"
+  ],
+  "benchmark_families": [
+    {
+      "id": "BENCH-01",
+      "name": "unseen-paper-representation",
+      "purpose": "Independent, post-freeze paper, source versioned and expressed without pre-written domain-specific fixtures",
+      "required_checks": ["independent selection", "source and claim attribution", "no mistaken observational promotion", "record amendments to ontology", "semantic fidelity by expert"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-02",
+      "name": "new-logical-conclusion",
+      "purpose": "Infer a positive consequence not explicitly asserted, with separately verified logical derivation and forbidden entailments",
+      "required_checks": ["ground truth positive", "ground truth negative or not entailed", "premise and axiom trace", "scoped versus world-level distinction", "OWL and conditional-engine results reported separately"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-03",
+      "name": "conflicting-scientific-claims",
+      "purpose": "Represent conflicting model claims and evidence without forced equivalence, automatic adjudication or classical inconsistency",
+      "required_checks": ["two identifiable sources", "distinct attributed claims", "independent evidence provenance", "defeater and dependence checks", "explicit unresolved state permitted"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-04",
+      "name": "interdisciplinary-composition",
+      "purpose": "Combine three or more independently developed domains and one unfamiliar non-financial concept",
+      "required_checks": ["partial import selection", "multi-source context alignment", "non-trivial new inference", "no invented mandatory link", "count of required new ontology terms"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-05",
+      "name": "versioned-revision-and-retraction",
+      "purpose": "Recompute model-scoped support after an input, source, model or temporal context changes; never silently revise OWL monotonic truth",
+      "required_checks": ["time-stamped before and after", "input dependency trace", "lost and retained derived results", "historical result retained as historical", "independent review of justification"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-06",
+      "name": "fibo-xbrl-semantic-roundtrip",
+      "purpose": "Compare compatible financial concepts and digital reporting facts with independently reviewed external standards",
+      "required_checks": ["versioned external source", "reversible mapping where appropriate", "no accidental owl:sameAs", "preserved issuer, time and unit scope", "equivalent tasks under fair matched coverage"],
+      "result": "unassessed"
+    },
+    {
+      "id": "BENCH-07",
+      "name": "document-extraction-kg-safety",
+      "purpose": "Treat LLM extracted assertions as source-scoped candidates, keep provenance and uncertainty and never infer them as verified world facts",
+      "required_checks": ["candidate assertion isolation", "duplicate and conflict handling", "source locator", "update and withdrawal semantics", "expert measured precision and recall"],
+      "result": "unassessed"
+    }
+  ],
+  "reporting": {
+    "metrics": ["entailment_precision", "entailment_recall", "forbidden_entailment_rate", "ontology_extension_count", "source_provenance_fidelity", "context_collision_rate", "retraction_correctness", "runtime_and_memory", "external_mapping_fidelity"],
+    "no_precommitted_unsupported_scores": true,
+    "comparative_claims_require_predeclared_task_parity_and_uncertainty_intervals": true,
+    "result_classes": ["passed", "failed", "unsupported", "unassessed", "not_applicable"]
+  }
+}

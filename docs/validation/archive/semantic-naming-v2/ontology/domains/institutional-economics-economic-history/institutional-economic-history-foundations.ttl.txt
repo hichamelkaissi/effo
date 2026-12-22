@@ -1,0 +1,323 @@
+# EFFO XIII IEH1: Institutional Economics and Economic History foundations.
+# Open-world and theory-neutral: institutional accounts, historical records and causal
+# hypotheses must never be mistaken for established world-level facts.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-foundations> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-foundations/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/core/decisions>, <https://w3id.org/effo/ontology/core/agents> ;
+  rdfs:label "EFFO institutional economics and economic history foundations (IEH1)"@en ;
+  rdfs:comment "Open-world, cross-domain accounts of institutional configurations, practices, historical episodes, transitions, rival interpretations, evidence and mechanism comparisons. Institutional rules remain distinct from organisations and compliance; context- and source-qualified statements are not world-level events, efficient outcomes or legal facts. Neither sequence, association, analogy nor documentary attribution establishes causation. Unseen institutions and novel historical mechanisms can be represented without enumerating every institutional form."@en ;
+  rdfs:seeAlso <https://search.worldcat.org/isbn/9780521394161>,
+               <https://search.worldcat.org/isbn/9780521480444>,
+               <https://search.worldcat.org/isbn/9780521855266>,
+               <https://search.worldcat.org/isbn/9780198921851>,
+               <https://www.ica.org/standards/RiC/RiC-O_1-1.html>,
+               <https://unstats.un.org/fpos/>,
+               <https://www.worldbank.org/en/publication/worldwide-governance-indicators> .
+
+e:InstitutionalEconomicInquiry a owl:Class ;
+  rdfs:subClassOf e:ScientificInvestigation ;
+  rdfs:label "InstitutionalEconomicInquiry"@en ;
+  rdfs:comment "Evidence-aware investigation of institutions or economic history. The object of enquiry and rival explanatory approaches need not be fixed or previously known."@en .
+
+e:InstitutionalConfigurationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalConfigurationAccount"@en ;
+  rdfs:comment "Source- and context-qualified description of a potentially changing configuration of rules, actors, practices and other institutional elements, never the institution or its effectiveness itself."@en .
+
+e:InstitutionalPracticeAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalPracticeAccount"@en ;
+  rdfs:comment "Attributed account of a regularity, practice or belief-mediated pattern associated with an institutional setting; descriptions may be contested, incomplete or hypothetical."@en .
+
+e:HistoricalEconomicEpisodeAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "HistoricalEconomicEpisodeAccount"@en ;
+  rdfs:comment "Qualified reconstruction or report of an economic or institutional historical episode; it does not itself instantiate a world-level historical event or causal conclusion."@en .
+
+e:InstitutionalContinuityChangeAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalContinuityChangeAccount"@en ;
+  rdfs:comment "Proposed, observed-as-reported or hypothetical relationship between institutional configurations across contexts; does not entail persistence, succession or causation."@en .
+
+e:HistoricalInterpretationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "HistoricalInterpretationAccount"@en ;
+  rdfs:comment "Attributable interpretation of an episode, historical series or institutional explanation; other incompatible accounts can coexist without ontology-level contradiction."@en .
+
+e:InstitutionalEconomicMechanismComparison a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalEconomicMechanismComparison"@en ;
+  rdfs:comment "Evidence- and context-qualified comparison of candidate institutional or historical mechanisms, including unfamiliar or cross-domain mechanisms."@en .
+
+e:HistoricalEvidenceAppraisal a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalEvidenceAppraisal"@en ;
+  rdfs:comment "Contextual assessment of historical records, reconstructions, coverage, bias, source versions or limitations; assessment is not an endorsement of a historical claim."@en .
+
+e:ieh1InquirySubject a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicInquiry ;
+  rdfs:range e:Entity ;
+  rdfs:label "ieh1InquirySubject"@en ;
+  rdfs:comment "Object of an inquiry; may be institutional, economic, historical or otherwise."@en .
+
+e:ieh1InquiryQuestion a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicInquiry ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1InquiryQuestion"@en ;
+  rdfs:comment "Question or rival proposition investigated, without truth commitment."@en .
+
+e:ieh1InquiryContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicInquiry ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1InquiryContext"@en ;
+  rdfs:comment "Context of an institutional or historical investigation."@en .
+
+e:ieh1InquirySource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicInquiry ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh1InquirySource"@en ;
+  rdfs:comment "Identified versioned source informing the investigation."@en .
+
+e:ieh1ConfigurationSubject a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "ieh1ConfigurationSubject"@en ;
+  rdfs:comment "Subject about which a configuration is reported."@en .
+
+e:ieh1ConfigurationRule a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "ieh1ConfigurationRule"@en ;
+  rdfs:comment "Rule referenced by the account; citation does not imply force, applicability or compliance."@en .
+
+e:ieh1ConfigurationOrganisation a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:Organisation ;
+  rdfs:label "ieh1ConfigurationOrganisation"@en ;
+  rdfs:comment "Organisation referenced as a participating or affected actor, not equated with an institution."@en .
+
+e:ieh1ConfigurationPractice a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:InstitutionalPracticeAccount ;
+  rdfs:label "ieh1ConfigurationPractice"@en ;
+  rdfs:comment "Referenced practice account, without assuming it is universally followed."@en .
+
+e:ieh1ConfigurationClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1ConfigurationClaim"@en ;
+  rdfs:comment "Attributable claim about a configuration."@en .
+
+e:ieh1ConfigurationContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1ConfigurationContext"@en ;
+  rdfs:comment "Temporal, geographic or applicability context of a configuration description."@en .
+
+e:ieh1ConfigurationSource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh1ConfigurationSource"@en ;
+  rdfs:comment "Versioned source for the configuration account."@en .
+
+e:ieh1ConfigurationModel a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalConfigurationAccount ;
+  rdfs:range e:ModelSpecification ;
+  rdfs:label "ieh1ConfigurationModel"@en ;
+  rdfs:comment "Optional model in which the configuration is represented."@en .
+
+e:ieh1PracticeSubject a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalPracticeAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "ieh1PracticeSubject"@en ;
+  rdfs:comment "Subject of an alleged regularity or practice."@en .
+
+e:ieh1PracticeActor a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalPracticeAccount ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "ieh1PracticeActor"@en ;
+  rdfs:comment "Actor referenced by a practice account; does not entail their behaviour."@en .
+
+e:ieh1PracticeRule a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalPracticeAccount ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "ieh1PracticeRule"@en ;
+  rdfs:comment "Rule involved in a reported or hypothesised practice."@en .
+
+e:ieh1PracticeClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalPracticeAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1PracticeClaim"@en ;
+  rdfs:comment "Proposed description or explanation of a practice."@en .
+
+e:ieh1PracticeEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalPracticeAccount ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh1PracticeEvidence"@en ;
+  rdfs:comment "Evidence item relevant to a reported practice; absence does not refute the claim."@en .
+
+e:ieh1EpisodeSubject a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEconomicEpisodeAccount ;
+  rdfs:range e:Entity ;
+  rdfs:label "ieh1EpisodeSubject"@en ;
+  rdfs:comment "Referent of an episode reconstruction, not an assertion that an event occurred."@en .
+
+e:ieh1EpisodeTemporalContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEconomicEpisodeAccount ;
+  rdfs:range e:TemporalContext ;
+  rdfs:label "ieh1EpisodeTemporalContext"@en ;
+  rdfs:comment "Explicitly qualified temporal context, including imprecise or disputed dating."@en .
+
+e:ieh1EpisodeSource a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEconomicEpisodeAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh1EpisodeSource"@en ;
+  rdfs:comment "Versioned historical source or reconstruction."@en .
+
+e:ieh1EpisodeClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEconomicEpisodeAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1EpisodeClaim"@en ;
+  rdfs:comment "Attributed proposition about an alleged historical episode."@en .
+
+e:ieh1EpisodeEvidence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEconomicEpisodeAccount ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh1EpisodeEvidence"@en ;
+  rdfs:comment "Documentary, material, quantitative or other evidential item."@en .
+
+e:ieh1ChangeEarlierAccount a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:InstitutionalConfigurationAccount ;
+  rdfs:label "ieh1ChangeEarlierAccount"@en ;
+  rdfs:comment "Configuration described as earlier under a source-qualified interpretation, without asserting universal temporal order."@en .
+
+e:ieh1ChangeLaterAccount a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:InstitutionalConfigurationAccount ;
+  rdfs:label "ieh1ChangeLaterAccount"@en ;
+  rdfs:comment "Configuration described as later under a source-qualified interpretation."@en .
+
+e:ieh1ChangeEpisode a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:HistoricalEconomicEpisodeAccount ;
+  rdfs:label "ieh1ChangeEpisode"@en ;
+  rdfs:comment "Episode reconstruction referenced in a claimed transition."@en .
+
+e:ieh1ChangeMechanism a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "ieh1ChangeMechanism"@en ;
+  rdfs:comment "Candidate account of change, continuity or feedback; no causal entailment."@en .
+
+e:ieh1ChangeClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1ChangeClaim"@en ;
+  rdfs:comment "Proposition claiming a historical or institutional transition."@en .
+
+e:ieh1ChangeContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1ChangeContext"@en ;
+  rdfs:comment "Context of alleged continuity, break or transformation."@en .
+
+e:ieh1ChangeSource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalContinuityChangeAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh1ChangeSource"@en ;
+  rdfs:comment "Versioned source of the continuity or change account."@en .
+
+e:ieh1InterpretationEpisode a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalInterpretationAccount ;
+  rdfs:range e:HistoricalEconomicEpisodeAccount ;
+  rdfs:label "ieh1InterpretationEpisode"@en ;
+  rdfs:comment "Episode described by a historical interpretation."@en .
+
+e:ieh1InterpretationClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalInterpretationAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1InterpretationClaim"@en ;
+  rdfs:comment "Explicit claim under an interpretation, not a universal fact."@en .
+
+e:ieh1InterpretationEvidence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalInterpretationAccount ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh1InterpretationEvidence"@en ;
+  rdfs:comment "Potentially supporting or challenging evidence for an interpretation."@en .
+
+e:ieh1InterpretationModel a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalInterpretationAccount ;
+  rdfs:range e:ModelSpecification ;
+  rdfs:label "ieh1InterpretationModel"@en ;
+  rdfs:comment "Optional theoretical model used for a particular interpretation."@en .
+
+e:ieh1InterpretationContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalInterpretationAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1InterpretationContext"@en ;
+  rdfs:comment "Time, place, population, edition or other interpretative context."@en .
+
+e:ieh1ComparisonAccount a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicMechanismComparison ;
+  rdfs:range e:InstitutionalConfigurationAccount ;
+  rdfs:label "ieh1ComparisonAccount"@en ;
+  rdfs:comment "Account being compared; property is non-exclusive and supports multiple candidates."@en .
+
+e:ieh1ComparisonInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicMechanismComparison ;
+  rdfs:range e:HistoricalInterpretationAccount ;
+  rdfs:label "ieh1ComparisonInterpretation"@en ;
+  rdfs:comment "Interpretation being compared; may conflict with other interpretations."@en .
+
+e:ieh1ComparisonClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicMechanismComparison ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1ComparisonClaim"@en ;
+  rdfs:comment "Comparative hypothesis, rather than a verdict."@en .
+
+e:ieh1ComparisonEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicMechanismComparison ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh1ComparisonEvidence"@en ;
+  rdfs:comment "Evidence item relevant to institutional or historical comparison."@en .
+
+e:ieh1ComparisonContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEconomicMechanismComparison ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1ComparisonContext"@en ;
+  rdfs:comment "Scope and limits of an intertemporal or cross-domain comparison."@en .
+
+e:ieh1AppraisalEvidence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceAppraisal ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh1AppraisalEvidence"@en ;
+  rdfs:comment "Item whose evidential quality or interpretation is appraised."@en .
+
+e:ieh1AppraisalClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceAppraisal ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh1AppraisalClaim"@en ;
+  rdfs:comment "Claim to which an appraisal is relevant; may be supported or challenged."@en .
+
+e:ieh1AppraisalMethod a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceAppraisal ;
+  rdfs:range e:AssessmentMethod ;
+  rdfs:label "ieh1AppraisalMethod"@en ;
+  rdfs:comment "Method and assumptions relevant to an appraisal."@en .
+
+e:ieh1AppraisalSource a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceAppraisal ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh1AppraisalSource"@en ;
+  rdfs:comment "Versioned documentary or statistical source underlying the appraisal."@en .
+
+e:ieh1AppraisalContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceAppraisal ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh1AppraisalContext"@en ;
+  rdfs:comment "Scope of the appraisal, including historic comparability and missingness."@en .

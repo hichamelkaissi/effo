@@ -1,0 +1,293 @@
+{
+  "phase": "FIR3",
+  "title": "Contextual regulatory perimeter, activity coverage and permission assessments",
+  "version": "0.1.0-alpha.1",
+  "status": "locally-validated-pending-full-ci",
+  "counts": {
+    "new_classes": 1,
+    "new_object_properties": 7,
+    "new_datatype_properties": 0
+  },
+  "design_principles": [
+    "No populated knowledge graph in canonical ontology.",
+    "No globally applicable regulatory or licensing statements.",
+    "Claims of permission and non-permission remain propositions, not legal facts.",
+    "Separate contexts, authority-reported rules, source versions, and evidence assessments.",
+    "SHACL checks are optional evidence-quality warnings, not legal compliance decisions.",
+    "Cross-domain generality is verified with unfamiliar resource governance."
+  ],
+  "sources": {
+    "BIS_BCP_2024": {
+      "work": "Basel Committee, Core Principles for Effective Banking Supervision (25 April 2024)",
+      "location": "BCP40 Principles 1, 4 and 5; licensing authorities, permissible activities and licensing criteria",
+      "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/bcp/40/inforce/2024-04-25/published/2024-04-25",
+      "supports": "A supervisory standard is not itself proof of a jurisdictionally granted licence; licensing and permissible activities depend on authorities and domestic arrangements."
+    },
+    "FCA_COND_2026": {
+      "work": "FCA Handbook COND 1 (accessed December 2026)",
+      "location": "COND 1.1A and COND 1.2; FCA and PRA threshold conditions; Part 4A permission",
+      "url": "https://handbook.fca.org.uk/handbook/cond1",
+      "supports": "Regulatory categories and permissions depend on the permission, regulator and applicable conditions."
+    },
+    "BOE_PRA_POLICY": {
+      "work": "Bank of England, Prudential Regulation policy",
+      "location": "PRA Rulebook legal instruments and rulebook status",
+      "url": "https://www.bankofengland.co.uk/prudential-regulation/policy",
+      "supports": "Legal instruments have particular versions; the present consolidated rulebook is not an unqualified historical statement."
+    },
+    "MOLONEY2023": {
+      "work": "Niamh Moloney, EU Securities and Financial Markets Regulation (2023)",
+      "location": "Part I institutional setting and discussion of authorisation, supervision and market perimeter",
+      "supports": "EU institutional and regulatory context is not a universal financial ontology."
+    },
+    "ARMOUR2016": {
+      "work": "Armour et al., Principles of Financial Regulation (2016)",
+      "location": "Financial system functions; goals, strategies and limits of regulation",
+      "supports": "Regulatory design, institutional roles and economic conduct are analytically distinct."
+    },
+    "FREIXAS2023": {
+      "work": "Freixas and Rochet, Microeconomics of Banking (2023)",
+      "location": "Bank functions, intermediation and regulatory economics",
+      "supports": "Economic intermediation cannot alone determine a legal authorisation."
+    },
+    "MISHKIN2018": {
+      "work": "Frederic Mishkin, The Economics of Money, Banking and Financial Markets (12th edition)",
+      "location": "Chapters 2, 8, 10 and 11: intermediation, regulatory analysis and institutional diversity",
+      "supports": "Similar activities may arise across multiple institutional arrangements."
+    },
+    "SAUNDERS2020": {
+      "work": "Saunders, Cornett and Erhemjamts, Financial Institutions Management (2020)",
+      "location": "Institutional types and differing risk-management frameworks",
+      "supports": "Institutional economic functions and risks vary across structures."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "location": "Epistemic justification, testimony and contextualism",
+      "supports": "Source attribution and institutional assertion do not imply knowledge."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality, 2nd edition",
+      "location": "Models, evidence, theoretical disagreement and scientific explanation",
+      "supports": "Competing hypotheses must not be promoted to observational fact."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "FIR3-CQ-01",
+      "question": "Can the perimeter account ontology and version be identified?",
+      "test": "test_fir3_identity_and_version",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-02",
+      "question": "Does FIR3 reuse FIR1/FIR2 and existing oversight?",
+      "test": "test_fir3_imports_existing_models",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-03",
+      "question": "Does FIR3 define just one reusable assessment concept?",
+      "test": "test_fir3_exactly_one_new_class",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-04",
+      "question": "Does FIR3 limit new vocabulary to necessary relationships?",
+      "test": "test_fir3_exactly_seven_object_properties",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-05",
+      "question": "Can perimeter subjects be linked without declaring licensed firms?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "BIS_BCP_2024"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-06",
+      "question": "Can functions be inspected without concluding activities occurred?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "FREIXAS2023"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-07",
+      "question": "Can separate oversight accounts be considered?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "FCA_COND_2026"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-08",
+      "question": "Can assertions be expressed as propositions?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-09",
+      "question": "Are contextual conditions represented?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "FCA_COND_2026"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-10",
+      "question": "Can historical source versions remain separate?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "BOE_PRA_POLICY"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-11",
+      "question": "Can evidence assessments be associated independently?",
+      "test": "test_fir3_property_domains_ranges_labels",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-12",
+      "question": "Is the TBox free of fictional instances?",
+      "test": "test_fir3_no_embedded_kg_or_legal_status",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-13",
+      "question": "Are closed-world classification requirements avoided?",
+      "test": "test_fir3_no_closure_or_cardinality",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-14",
+      "question": "Does RDFS infer an assessment is information content?",
+      "test": "test_fir3_positive_description_inference",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-15",
+      "question": "Can regulatory analysis be queried in one jurisdiction/time context?",
+      "test": "test_fir3_context_scoped_oversight_join",
+      "sources": [
+        "FCA_COND_2026"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-16",
+      "question": "Can conflicting regulatory claims coexist?",
+      "test": "test_fir3_conflicting_claims_can_coexist",
+      "sources": [
+        "NAGEL",
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-17",
+      "question": "Are different regulatory source dates and scopes distinguishable?",
+      "test": "test_fir3_source_versions_and_context_not_conflated",
+      "sources": [
+        "BOE_PRA_POLICY"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-18",
+      "question": "Does an assessment avoid entailing authorisation, legal rule or compliance?",
+      "test": "test_fir3_perimeter_is_not_legal_authorisation",
+      "sources": [
+        "BIS_BCP_2024",
+        "FCA_COND_2026"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-19",
+      "question": "Does the same scheme handle unfamiliar non-financial governance?",
+      "test": "test_fir3_unseen_same_semantics",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-20",
+      "question": "Can novel competing scenarios be queried by context?",
+      "test": "test_fir3_unseen_scenario_selection",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-21",
+      "question": "Are source revisions preserved in a non-financial context?",
+      "test": "test_fir3_unseen_rival_sources",
+      "sources": [
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-22",
+      "question": "Are review checks warnings rather than legal verdicts?",
+      "test": "test_fir3_regulatory_review_is_advisory",
+      "sources": [
+        "MOLONEY2023"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-23",
+      "question": "Are tests and claims mapped to attributable sources?",
+      "test": "test_fir3_sources_and_competencies_are_traceable",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-24",
+      "question": "Can independent test knowledge graphs be serialised?",
+      "test": "test_fir3_fixtures_roundtrip",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-25",
+      "question": "Can optional SHACL advisory review be executed?",
+      "test": "test_fir3_optional_pyshacl_validation",
+      "sources": [
+        "ARMOUR2016"
+      ]
+    },
+    {
+      "id": "FIR3-CQ-26",
+      "question": "Does the full repository resolve the FIR3 import closure?",
+      "test": "test_fir3_optional_import_planner",
+      "sources": [
+        "GODFREYSMITH"
+      ]
+    }
+  ],
+  "files": {
+    "ontology": "ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment.ttl",
+    "review": "constraints/domains/financial-institutions-regulation/regulatory-perimeter-review.ttl",
+    "tests": "tests/domains/financial_institutions_regulation/test_financial_institutions_regulation_fir3.py",
+    "financial_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir3_financial.ttl",
+    "unseen_fixture": "tests/fixtures/domains/financial-institutions-regulation/fir3_unseen.ttl"
+  }
+}
