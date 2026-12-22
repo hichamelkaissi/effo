@@ -123,7 +123,8 @@ def check(root=ROOT):
 
     data = Graph()
     for phase in sorted(manifest['phases'], key=int):
-        data.parse(root / manifest['phases'][phase]['fixture'], format='turtle')
+        fixture = historical_asset_path(root, manifest['phases'][phase]['fixture'])
+        data.parse(fixture, format='turtle')
     require(not list(data.triples((None, OWL.sameAs, None))),
             'synthetic fixture incorrectly equates records with facts')
     require(not list(data.triples((None, URIRef('https://w3id.org/effo/causes'), None))),
