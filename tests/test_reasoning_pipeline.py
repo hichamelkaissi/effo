@@ -1,6 +1,8 @@
 import pytest
 from rdflib import Dataset, URIRef
 
+from scripts.check_financial_network_foundations_profile import check as check_network_profile
+from scripts.check_guardian_integration_phase10 import check as check_guardian_profile
 from scripts.g10_final_acceptance import engineering as evaluate_reasoning
 from scripts.rr5_kg_readiness import DEFAULT_CONTRACT, DEFAULT_DATA, audit_dataset
 from scripts.rr6_blind_stack import check_manifest
@@ -60,6 +62,14 @@ def test_readiness_preserves_the_external_evaluation_boundary(repository_root):
     assert not result["missing_required"] and not result["errors"], result
     assert not result["scientific_certification"]
     assert result["independent_paper_evaluation"] == "not_evaluated"
+
+
+def test_standalone_validators_still_verify_relocated_examples(repository_root):
+    network = check_network_profile(repository_root)
+    assert network["historical_phase9_preserved"] and not network["release_certified"]
+    guardian = check_guardian_profile(repository_root)
+    assert guardian["historical_guardian_preserved"] and not guardian["release_certified"]
+    assert not guardian["institutional_claims_accepted_as_true"]
 
 
 def test_blind_intake_binds_inputs_and_rejects_substitution(repository_root, tmp_path):
