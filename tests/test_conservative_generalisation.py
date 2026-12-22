@@ -10,6 +10,22 @@ from scripts.effo_migrate import (
 )
 
 BASE = "90a75453bac36271a2df6cde5af5dee53f17df1f"
+CROSS_DOMAIN_FAMILIES = {
+    EFFO.AlternativeExplanationAccount: (
+        EFFO.ActuarialAlternativeExplanationAccount,
+        EFFO.DevelopmentAlternativeExplanationAccount,
+    ),
+    EFFO.EvidenceSynthesisAssessment: (
+        EFFO.DigitalFinanceEvidenceSynthesis,
+        EFFO.HistoricalEvidenceSynthesis,
+    ),
+    EFFO.SensitivityAssessment: (
+        EFFO.SolowSensitivityAssessment,
+        EFFO.FinancialTimeValueSensitivityAssessment,
+        EFFO.FinancialRateRiskSensitivityAssessment,
+        EFFO.PensionStressAndSensitivityAssessment,
+    ),
+}
 EX = Namespace("urn:effo:test:transfer:")
 
 
@@ -32,11 +48,18 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
             old.add((EFFO.FinancialNetworkStressTransmissionHypothesis, RDFS.subClassOf, EFFO.RiskTransmissionSpecification))
             old.add((URIRef("urn:effo:general-consolidation:alignments/growth-and-network-models"), OWL.imports,
                      URIRef("urn:effo:general-consolidation:domains/banking-risk-transmission")))
+        for parent, specialists in CROSS_DOMAIN_FAMILIES.items():
+            if path == "ontology/foundations/epistemology.ttl":
+                assert (parent, RDF.type, OWL.Class) in current
+                current.remove((parent, None, None))
+            for specialist in specialists:
+                if (specialist, RDF.type, OWL.Class) in old:
+                    old.add((specialist, RDFS.subClassOf, parent))
         assert isomorphic(old, current), path
     assert seen == set(TRANSFER_TYPES) and len(seen) == 5
     schema = read_schema([catalog()["entry_points"]["lean"]], "lean")
     assert not any(seen.intersection(t) for t in schema)
-    for kind, expected in [(OWL.Class, 1902), (OWL.ObjectProperty, 493), (OWL.DatatypeProperty, 251)]:
+    for kind, expected in [(OWL.Class, 1905), (OWL.ObjectProperty, 493), (OWL.DatatypeProperty, 251)]:
         assert len({s for s in schema.subjects(RDF.type, kind)
                     if isinstance(s, URIRef) and str(s).startswith(str(EFFO))}) == expected
 
@@ -84,3 +107,25 @@ def test_previous_release_ledger_restores_specialist_type_before_selective_migra
     assert (EX.review, RDF.type, EFFO.SystemicRiskAssessment) in graph
     restore(data, authoring_only=True)
     assert set(graph) == set(original) | {(EX.other, RDF.type, EFFO.AssertionRecord)}
+
+
+def test_shared_role_queries_retrieve_specialists_without_implying_a_domain():
+    schema = read_schema([catalog()["entry_points"]["lean"]], "lean")
+    query = """SELECT DISTINCT ?item WHERE {
+        ?item a ?type . ?type rdfs:subClassOf* ?parent .
+    }"""
+    for parent, specialists in CROSS_DOMAIN_FAMILIES.items():
+        data = Graph()
+        for triple in schema.triples((None, RDFS.subClassOf, None)):
+            data.add(triple)
+        for specialist in specialists:
+            data.add((EX[str(specialist).split("/")[-1]], RDF.type, specialist))
+        data.add((EX.unseen, RDF.type, parent))
+        data.add((EX.genericEvidence, RDF.type, EFFO.EvidenceAssessment))
+        def matches(target):
+            return {row.item for row in data.query(query, initBindings={"parent": target},
+                                                    initNs={"rdfs": RDFS})}
+        assert matches(parent) == {EX.unseen} | {EX[str(term).split("/")[-1]] for term in specialists}
+        for specialist in specialists:
+            assert EX.unseen not in matches(specialist)
+    assert EFFO.EvidenceAssessment not in set(schema.transitive_objects(EFFO.SolowSensitivityAssessment, RDFS.subClassOf))

@@ -32,7 +32,7 @@ flowchart TB
 
 ## Active authoring ontology
 
-The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **1,902 classes, 493 object properties and 251 datatype properties**. The [shared authoring module](ontology/shared-authoring-predicates.ttl) declares the 19 new predicates. The [release registry](registry/general-consolidation/release.json) records the five merged proposals and the source of the migration rules.
+The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **1,905 classes, 493 object properties and 251 datatype properties**. The [shared authoring module](ontology/shared-authoring-predicates.ttl) declares the 19 new predicates. The [release registry](registry/general-consolidation/release.json) records the five merged proposals and the source of the migration rules.
 
 | For | Start with |
 | --- | --- |
