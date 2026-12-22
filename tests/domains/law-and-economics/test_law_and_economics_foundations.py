@@ -74,7 +74,10 @@ class LawAndEconomicsFoundationTests(unittest.TestCase):
         counts=Counter()
         for path,g in self.files.items():
             # The optional reference vocabulary was added after this inventory.
-            if path == ROOT / 'ontology/extensions/epistemology/shared-reference-properties.ttl':
+            if path in {
+                ROOT / 'ontology/extensions/epistemology/shared-reference-properties.ttl',
+                ROOT / 'ontology/extensions/epistemology/accounting-framework-query-mappings.ttl',
+            }:
                 continue
             if excluded.intersection(path.parts): continue
             for kind in KINDS:

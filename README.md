@@ -163,6 +163,8 @@ python -m scripts.inspect_ontology_modules --select https://w3id.org/effo/ontolo
 
 The [module inspector](scripts/inspect_ontology_modules.py) and [alpha-candidate packager](scripts/build_alpha_candidate.py) support explicit module selection and reproducible candidate assemblies. Packaging is not itself a release certificate.
 
+For cross-domain queries, opt into the [core scope and proposition mappings](ontology/extensions/epistemology/core-scope-proposition-mappings.ttl), [transfer-review scope mapping](ontology/extensions/epistemology/transfer-review-scope-mapping.ttl), or [accounting framework mappings](ontology/extensions/epistemology/accounting-framework-query-mappings.ttl). Their shared predicates support retrieval through subproperty entailment. Continue writing specialised predicates where a data contract requires them, such as the journal-entry framework path.
+
 ## Validation and developer workflows
 
 EFFO maintains several complementary validation boundaries: import closure and semantic integrity, RDF/SHACL instance constraints, independent OWL 2 DL reasoning, and positive and adversarial reasoning competencies.
