@@ -73,6 +73,9 @@ class LawAndEconomicsFoundationTests(unittest.TestCase):
         excluded={'energy-natural-resource-economics','real-estate-urban-economics','health-economics','household-finance','entrepreneurial-finance','political-economy','law-and-economics','information-economics-and-mechanism-design','economic-geography-and-spatial-economics','systemic-risk-and-financial-contagion'}
         counts=Counter()
         for path,g in self.files.items():
+            # The optional reference vocabulary was added after this inventory.
+            if path == ROOT / 'ontology/extensions/epistemology/shared-reference-properties.ttl':
+                continue
             if excluded.intersection(path.parts): continue
             for kind in KINDS:
                 counts[kind]+=sum(1 for t in g.subjects(RDF.type,kind) if isinstance(t,URIRef) and str(t).startswith(str(E)))

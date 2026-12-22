@@ -9,24 +9,24 @@ from scripts.inspect_ontology_modules import inventory, plan
 ROOT = Path(__file__).resolve().parents[1]
 E = Namespace("https://w3id.org/effo/")
 EX = Namespace("https://example.org/shared-property-queries/")
-PROFILE = str(E) + "ontology/profiles/effo-shared-property-queries"
+MAPPING_MODULE = str(E) + "ontology/extensions/epistemology/shared-property-query-mappings"
 FOUNDATION = str(E) + "ontology/extensions/epistemology/shared-reference-properties"
 FAMILIES = {E.hasScopeContext, E.hasDocumentarySource, E.referencesProposition, E.hasSubjectMatter}
 
 
 @lru_cache(maxsize=1)
-def profile_graphs():
+def mapping_graphs():
     modules = inventory(ROOT)
     imports = Graph()
-    for item in plan(modules, [PROFILE]):
-        if item["iri"] != PROFILE:
+    for item in plan(modules, [MAPPING_MODULE]):
+        if item["iri"] != MAPPING_MODULE:
             imports.parse(ROOT / item["path"], format="turtle")
-    mappings = Graph().parse(ROOT / modules[PROFILE]["path"], format="turtle")
+    mappings = Graph().parse(ROOT / modules[MAPPING_MODULE]["path"], format="turtle")
     return modules, imports, mappings
 
 
 def test_shared_reference_vocabulary_can_load_without_domain_modules():
-    modules, imports, _ = profile_graphs()
+    modules, imports, _ = mapping_graphs()
     paths = [item["path"] for item in plan(modules, modules[FOUNDATION]["imports"])]
     assert all(path.startswith("ontology/foundations/") for path in paths)
     for prop in FAMILIES:
@@ -35,7 +35,7 @@ def test_shared_reference_vocabulary_can_load_without_domain_modules():
 
 
 def test_mappings_do_not_narrow_declared_domains_or_ranges():
-    _, imports, mappings = profile_graphs()
+    _, imports, mappings = mapping_graphs()
     for child, parent in mappings.subject_objects(RDFS.subPropertyOf):
         for prop in (child, parent):
             assert (prop, RDF.type, OWL.ObjectProperty) in imports
@@ -49,7 +49,7 @@ def test_mappings_do_not_narrow_declared_domains_or_ranges():
 
 
 def test_shared_query_finds_legacy_and_canonical_assertions():
-    _, imports, mappings = profile_graphs()
+    _, imports, mappings = mapping_graphs()
     graph = imports + mappings
     records = (
         (EX.valuation, E.actuarialValuationResultAssessmentContext, EX.valuationDate, E.hasScopeContext),
@@ -86,7 +86,7 @@ def test_shared_query_finds_legacy_and_canonical_assertions():
 def test_inference_over_specialised_assertions_preserves_classifications():
     from owlrl import DeductiveClosure, RDFS_Semantics
 
-    _, imports, mappings = profile_graphs()
+    _, imports, mappings = mapping_graphs()
     legacy = Graph()
     individuals = set()
     for child in mappings.subjects(RDFS.subPropertyOf):

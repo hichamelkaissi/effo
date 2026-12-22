@@ -23,6 +23,7 @@ def test_round_two_declarations_and_reviewed_holds():
     assert len(decisions) == len(retired) == 62
     declarations = Counter()
     migration_baseline = Counter()
+    later_shared_vocabulary = ROOT / "ontology/extensions/epistemology/shared-reference-properties.ttl"
     for path in (ROOT / 'ontology').rglob('*.ttl'):
         graph = Graph().parse(path)
         assert all(retired.isdisjoint(triple) for triple in graph), path
@@ -30,7 +31,9 @@ def test_round_two_declarations_and_reviewed_holds():
             terms = [(kind, term) for term in graph.subjects(RDF.type, kind)
                      if isinstance(term, URIRef) and str(term).startswith(str(E))]
             declarations.update(terms)
-            # The reviewed migration inventory predates these later domains.
+            # The reviewed migration inventory predates this vocabulary and these domains.
+            if path == later_shared_vocabulary:
+                continue
             if not {'energy-natural-resource-economics', 'real-estate-urban-economics', 'health-economics', 'household-finance', 'entrepreneurial-finance', 'political-economy', 'law-and-economics', 'information-economics-and-mechanism-design', 'economic-geography-and-spatial-economics', 'systemic-risk-and-financial-contagion'}.intersection(path.parts):
                 migration_baseline.update(terms)
 
@@ -136,8 +139,3 @@ def test_shared_string_fields_preserve_model_and_temporal_reference_types():
     assert (CASE.interval, RDF.type, E.StatisticalReferencePeriod) in data
     assert (CASE.observation, RDF.type, E.StatisticalReferencePeriod) not in data
     assert (CASE.interval, RDF.type, E.StatisticalReferenceInstant) not in data
-
-
-
-
-
