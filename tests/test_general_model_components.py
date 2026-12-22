@@ -22,6 +22,8 @@ def test_model_component_generalisations_in_authoring_closure():
         (E.RamseyFeasibilityConstraint, E.ModelFeasibilityConstraint),
         (E.FinancialNetworkENModel, E.FinancialNetworkPaymentModel),
         (E.FinancialNetworkStrategicRepaymentModel, E.FinancialNetworkPaymentModel),
+        (E.FinancialNetworkStrategicBankParameters, E.ModelParameterSpecification),
+        (E.FinancialNetworkStressTransmissionHypothesis, E.RiskTransmissionSpecification),
     ]
     for child, parent in pairs:
         assert (parent, RDF.type, OWL.Class) in graph

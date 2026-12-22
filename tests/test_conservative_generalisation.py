@@ -27,6 +27,11 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
                 assert set(old.objects(wrapper, RDFS.subClassOf)) == {domain, EFFO.ContextTransferAssessment}
                 old.remove((wrapper, None, None))
                 seen.add(wrapper)
+        if path == "ontology/alignments/growth-and-network-models.ttl":
+            old.add((EFFO.FinancialNetworkStrategicBankParameters, RDFS.subClassOf, EFFO.ModelParameterSpecification))
+            old.add((EFFO.FinancialNetworkStressTransmissionHypothesis, RDFS.subClassOf, EFFO.RiskTransmissionSpecification))
+            old.add((URIRef("urn:effo:general-consolidation:alignments/growth-and-network-models"), OWL.imports,
+                     URIRef("urn:effo:general-consolidation:domains/banking-risk-transmission")))
         assert isomorphic(old, current), path
     assert seen == set(TRANSFER_TYPES) and len(seen) == 5
     schema = read_schema([catalog()["entry_points"]["lean"]], "lean")
