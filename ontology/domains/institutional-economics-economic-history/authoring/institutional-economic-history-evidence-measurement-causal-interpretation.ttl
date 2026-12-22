@@ -1,0 +1,331 @@
+# EFFO XIII IEH8: historical evidence, measurement, archival selection and causal interpretation.
+# Ontology of qualified accounts and assessments; not assertions of historical truth or legal applicability.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation-authoring> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation-authoring/1.0.0> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-long-run-structural-transformation-authoring>,
+              <https://w3id.org/effo/ontology/domains/statistical-data>,
+              <https://w3id.org/effo/ontology/domains/causal-identification>,
+              <https://w3id.org/effo/ontology/domains/statistical-evaluation>,
+              <https://w3id.org/effo/ontology/epistemic-evaluation> ;
+  rdfs:label "EFFO institutional economics and economic history: historical evidence, measurement and causal interpretation (IEH8)"@en ;
+  rdfs:comment "Provides source- and context-qualified accounts of archival material, missingness, changing statistical definitions, historical reconstructions, survivorship and selection, causal identification, counterfactuals and rival evidence syntheses. Open-world reasoning preserves the distinction between an archival record and the event it reports, between a reconstruction and its referent, and between a theory or causal argument and established knowledge. No automatic factual, legal, welfare, statistical-comparability or causal conclusions; novel and unseen historical source types or mechanisms remain representable."@en ;
+  rdfs:seeAlso <https://search.worldcat.org/isbn/9780521394161>,
+               <https://search.worldcat.org/isbn/9780521480444>,
+               <https://www.ica.org/standards/RiC/RiC-O_1-1.html>,
+               <https://www.unesco.org/en/legal-affairs/recommendation-concerning-preservation-and-access-documentary-heritage-including-digital-form>,
+               <https://unstats.un.org/fpos/>,
+               <https://unstats.un.org/unsd/econstats/national-accounts/sna2025> .
+
+e:HistoricalArchivalSourceAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "HistoricalArchivalSourceAccount"@en ;
+  rdfs:comment "Versioned account of archival records, their custodianship, creation, interpretation, transmission and provenance. The record may be damaged, disputed or unavailable; the description does not affirm the event it reports."@en .
+
+e:HistoricalRecordCoverageAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalRecordCoverageAssessment"@en ;
+  rdfs:comment "Assessment of which people, activities, places and periods are represented, omitted or uncertain in surviving records; absence of a record is not the absence of a historical event."@en .
+
+e:HistoricalMeasurementReconstructionAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "HistoricalMeasurementReconstructionAccount"@en ;
+  rdfs:comment "Source-qualified reconstruction of historical variables using explicit reference periods, classification choices, statistical methods and revisions; reconstructed values remain distinct from referent-level facts."@en .
+
+e:HistoricalComparabilityAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalComparabilityAssessment"@en ;
+  rdfs:comment "Evaluation of cross-period, cross-place, archival or statistical comparability; variable names, accounting conventions and units may change without implying equivalence."@en .
+
+e:HistoricalSelectionBiasAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalSelectionBiasAssessment"@en ;
+  rdfs:comment "Assessment of selection, censoring, survivorship, reporting, preservation, extraction or archival accessibility mechanisms; no universal direction or size of bias is presumed."@en .
+
+e:HistoricalCausalIdentificationAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalCausalIdentificationAssessment"@en ;
+  rdfs:comment "Critical appraisal of historical causal identification, assumptions, rival mechanisms and threats; chronological precedence, association or matching do not themselves establish causal effects."@en .
+
+e:HistoricalCounterfactualAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalCounterfactualAssessment"@en ;
+  rdfs:comment "Account of alternative historical outcomes under explicitly stated counterfactual conditions and models; a counterfactual is not an observed episode or actual intervention."@en .
+
+e:HistoricalEvidenceSynthesis a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "HistoricalEvidenceSynthesis"@en ;
+  rdfs:comment "Evidence- and source-qualified synthesis of multiple, dependent or conflicting historical accounts, causal hypotheses and statistical reconstructions, open to previously unseen evidence."@en .
+
+e:historicalArchivalSourceAccountArchiveRecord a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "historicalArchivalSourceAccountArchiveRecord"@en ;
+  rdfs:comment "Source version or record instantiation under examination; not a truth assertion."@en .
+
+e:historicalArchivalSourceAccountArchiveEpisode a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:HistoricalEconomicEpisodeAccount ;
+  rdfs:label "historicalArchivalSourceAccountArchiveEpisode"@en ;
+  rdfs:comment "Historical episode as reconstructed or described, distinct from a realised event."@en .
+
+e:historicalArchivalSourceAccountArchiveProvenance a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:ProvenanceRecord ;
+  rdfs:label "historicalArchivalSourceAccountArchiveProvenance"@en ;
+  rdfs:comment "Documentary attribution or provenance statement, with potentially incomplete chain of custody."@en .
+
+e:historicalArchivalSourceAccountArchiveContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "historicalArchivalSourceAccountArchiveContext"@en ;
+  rdfs:comment "Temporal, linguistic, jurisdictional or cultural interpretive context."@en .
+
+e:historicalArchivalSourceAccountArchiveClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalArchivalSourceAccountArchiveClaim"@en ;
+  rdfs:comment "Source-attributed claim, potentially disputed, hypothetical or contradicted."@en .
+
+e:historicalArchivalSourceAccountArchiveEvidence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalArchivalSourceAccount ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "historicalArchivalSourceAccountArchiveEvidence"@en ;
+  rdfs:comment "Archival evidence item; material artefact and asserted content are distinct."@en .
+
+e:historicalRecordCoverageAssessmentSource a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "historicalRecordCoverageAssessmentSource"@en ;
+  rdfs:comment "Relevant source or archive version for observed coverage."@en .
+
+e:historicalRecordCoverageAssessmentPopulation a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:StatisticalPopulation ;
+  rdfs:label "historicalRecordCoverageAssessmentPopulation"@en ;
+  rdfs:comment "Population as defined for coverage analysis, not assumed completely observed."@en .
+
+e:historicalRecordCoverageAssessmentSample a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:StatisticalSample ;
+  rdfs:label "historicalRecordCoverageAssessmentSample"@en ;
+  rdfs:comment "Observed or recovered sample that can differ from target population."@en .
+
+e:historicalRecordCoverageAssessmentDesign a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:SamplingDesign ;
+  rdfs:label "historicalRecordCoverageAssessmentDesign"@en ;
+  rdfs:comment "Sampling, survival or selection design where established or hypothesised."@en .
+
+e:historicalRecordCoverageAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalRecordCoverageAssessmentClaim"@en ;
+  rdfs:comment "Claim about record survival, representativeness, absence or missingness."@en .
+
+e:historicalRecordCoverageAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalRecordCoverageAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "historicalRecordCoverageAssessmentContext"@en ;
+  rdfs:comment "Coverage definitions and applicable historical period."@en .
+
+e:historicalMeasurementReconstructionAccountMeasure a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:StatisticalMeasure ;
+  rdfs:label "historicalMeasurementReconstructionAccountMeasure"@en ;
+  rdfs:comment "Reconstructed measure under specified methods and classifications."@en .
+
+e:historicalMeasurementReconstructionAccountMethod a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:StatisticalCompilationMethod ;
+  rdfs:label "historicalMeasurementReconstructionAccountMethod"@en ;
+  rdfs:comment "Historical reconstruction and statistical compilation method."@en .
+
+e:historicalMeasurementReconstructionAccountOriginal a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "historicalMeasurementReconstructionAccountOriginal"@en ;
+  rdfs:comment "Version of historical source used in the reconstruction."@en .
+
+e:historicalMeasurementReconstructionAccountRevision a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "historicalMeasurementReconstructionAccountRevision"@en ;
+  rdfs:comment "Revised source/edition retained separately from the original."@en .
+
+e:historicalMeasurementReconstructionAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "historicalMeasurementReconstructionAccountContext"@en ;
+  rdfs:comment "Time, population, territory, valuation and conceptual frame."@en .
+
+e:historicalMeasurementReconstructionAccountClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalMeasurementReconstructionAccountClaim"@en ;
+  rdfs:comment "Attributed claim about reconstructed measure; it is not a direct historical observation."@en .
+
+e:historicalComparabilityAssessmentEarlier a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalComparabilityAssessment ;
+  rdfs:range e:StatisticalMeasure ;
+  rdfs:label "historicalComparabilityAssessmentEarlier"@en ;
+  rdfs:comment "Earlier or differently defined historical measure."@en .
+
+e:historicalComparabilityAssessmentLater a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalComparabilityAssessment ;
+  rdfs:range e:StatisticalMeasure ;
+  rdfs:label "historicalComparabilityAssessmentLater"@en ;
+  rdfs:comment "Later or alternative measure, not automatically comparable."@en .
+
+e:historicalComparabilityAssessmentFramework a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalComparabilityAssessment ;
+  rdfs:range e:NationalAccountingFramework ;
+  rdfs:label "historicalComparabilityAssessmentFramework"@en ;
+  rdfs:comment "Relevant versioned national-accounting or statistical framework."@en .
+
+e:historicalComparabilityAssessmentMethod a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalComparabilityAssessment ;
+  rdfs:range e:AssessmentMethod ;
+  rdfs:label "historicalComparabilityAssessmentMethod"@en ;
+  rdfs:comment "Assessment method for definitions, boundaries, uncertainty or harmonisation."@en .
+
+e:historicalComparabilityAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalComparabilityAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalComparabilityAssessmentClaim"@en ;
+  rdfs:comment "Claim of comparability, incomparability or conditional comparability."@en .
+
+e:historicalSelectionBiasAssessmentSample a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalSelectionBiasAssessment ;
+  rdfs:range e:StatisticalSample ;
+  rdfs:label "historicalSelectionBiasAssessmentSample"@en ;
+  rdfs:comment "Included or surviving observations, potentially selected."@en .
+
+e:historicalSelectionBiasAssessmentPopulation a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalSelectionBiasAssessment ;
+  rdfs:range e:StatisticalPopulation ;
+  rdfs:label "historicalSelectionBiasAssessmentPopulation"@en ;
+  rdfs:comment "Intended reference population, which may remain poorly characterised."@en .
+
+e:historicalSelectionBiasAssessmentMechanism a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalSelectionBiasAssessment ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "historicalSelectionBiasAssessmentMechanism"@en ;
+  rdfs:comment "Candidate preservation, administrative, sampling or reporting selection process."@en .
+
+e:historicalSelectionBiasAssessmentDependence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalSelectionBiasAssessment ;
+  rdfs:range e:EvidenceDependenceRecord ;
+  rdfs:label "historicalSelectionBiasAssessmentDependence"@en ;
+  rdfs:comment "Evidence dependencies that affect apparent corroboration."@en .
+
+e:historicalSelectionBiasAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalSelectionBiasAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalSelectionBiasAssessmentClaim"@en ;
+  rdfs:comment "Potential selection-bias proposition; sign and magnitude remain unasserted."@en .
+
+e:historicalCausalIdentificationAssessmentArgument a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCausalIdentificationAssessment ;
+  rdfs:range e:CausalIdentificationArgument ;
+  rdfs:label "historicalCausalIdentificationAssessmentArgument"@en ;
+  rdfs:comment "Existing causal identification argument under examination, not evidence of a true effect."@en .
+
+e:historicalCausalIdentificationAssessmentMechanism a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCausalIdentificationAssessment ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "historicalCausalIdentificationAssessmentMechanism"@en ;
+  rdfs:comment "Potential causal or rival pathway in historical setting."@en .
+
+e:historicalCausalIdentificationAssessmentThreat a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCausalIdentificationAssessment ;
+  rdfs:range e:HistoricalSelectionBiasAssessment ;
+  rdfs:label "historicalCausalIdentificationAssessmentThreat"@en ;
+  rdfs:comment "Selection or missing-record threat relevant to identification."@en .
+
+e:historicalCausalIdentificationAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCausalIdentificationAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalCausalIdentificationAssessmentClaim"@en ;
+  rdfs:comment "Claim about a proposed cause, identification limits or alternative interpretation."@en .
+
+e:historicalCausalIdentificationAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCausalIdentificationAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "historicalCausalIdentificationAssessmentContext"@en ;
+  rdfs:comment "Scope and assumptions for the historical causal question."@en .
+
+e:historicalCounterfactualAssessmentEpisode a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:HistoricalEconomicEpisodeAccount ;
+  rdfs:label "historicalCounterfactualAssessmentEpisode"@en ;
+  rdfs:comment "Observed-as-described episode used as a reference, not the counterfactual itself."@en .
+
+e:historicalCounterfactualAssessmentModel a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:ModelSpecification ;
+  rdfs:label "historicalCounterfactualAssessmentModel"@en ;
+  rdfs:comment "Model specifying assumptions about an unobserved historical alternative."@en .
+
+e:historicalCounterfactualAssessmentMechanism a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "historicalCounterfactualAssessmentMechanism"@en ;
+  rdfs:comment "Hypothesised alternate historical mechanism."@en .
+
+e:historicalCounterfactualAssessmentClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalCounterfactualAssessmentClaim"@en ;
+  rdfs:comment "Unobserved counterfactual proposition with no automatic truth commitment."@en .
+
+e:historicalCounterfactualAssessmentEvidence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "historicalCounterfactualAssessmentEvidence"@en ;
+  rdfs:comment "Evidence constraining but not directly observing a counterfactual."@en .
+
+e:historicalCounterfactualAssessmentContext a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalCounterfactualAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "historicalCounterfactualAssessmentContext"@en ;
+  rdfs:comment "Explicit time, location and intervention assumptions."@en .
+
+e:historicalEvidenceSynthesisArchive a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:HistoricalArchivalSourceAccount ;
+  rdfs:label "historicalEvidenceSynthesisArchive"@en ;
+  rdfs:comment "Archive description included in a historical evidence synthesis."@en .
+
+e:historicalEvidenceSynthesisMeasure a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:HistoricalMeasurementReconstructionAccount ;
+  rdfs:label "historicalEvidenceSynthesisMeasure"@en ;
+  rdfs:comment "Alternative statistical reconstruction under review."@en .
+
+e:historicalEvidenceSynthesisCausal a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:HistoricalCausalIdentificationAssessment ;
+  rdfs:label "historicalEvidenceSynthesisCausal"@en ;
+  rdfs:comment "Potential causal assessment, not an automatic synthesis conclusion."@en .
+
+e:historicalEvidenceSynthesisDependence a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:EvidenceDependenceRecord ;
+  rdfs:label "historicalEvidenceSynthesisDependence"@en ;
+  rdfs:comment "Dependencies among sources and interpretations that may undermine independence."@en .
+
+e:historicalEvidenceSynthesisClaim a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:Proposition ;
+  rdfs:label "historicalEvidenceSynthesisClaim"@en ;
+  rdfs:comment "Supported, challenged or unresolved historical proposition."@en .
+
+e:historicalEvidenceSynthesisMethod a owl:ObjectProperty ;
+  rdfs:domain e:HistoricalEvidenceSynthesis ;
+  rdfs:range e:AssessmentMethod ;
+  rdfs:label "historicalEvidenceSynthesisMethod"@en ;
+  rdfs:comment "Method used to weigh or compare potentially conflicting evidence."@en .
