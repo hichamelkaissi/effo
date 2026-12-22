@@ -64,10 +64,17 @@ def read_data(path):
     if extension not in DATA_FORMATS:
         raise ValueError("Input must be Turtle (.ttl), TriG (.trig), N-Triples (.nt) or N-Quads (.nq)")
     dataset = Dataset()
-    if extension in {"ttl", "nt"}:
-        dataset.default_context.parse(path, format=DATA_FORMATS[extension])
-    else:
-        dataset.parse(path, format=DATA_FORMATS[extension])
+    # Other RDF libraries can change this process-wide setting after import.
+    # Preserve lexical forms even when the caller has enabled normalisation.
+    previous_normalization = rdflib.NORMALIZE_LITERALS
+    rdflib.NORMALIZE_LITERALS = False
+    try:
+        if extension in {"ttl", "nt"}:
+            dataset.default_context.parse(path, format=DATA_FORMATS[extension])
+        else:
+            dataset.parse(path, format=DATA_FORMATS[extension])
+    finally:
+        rdflib.NORMALIZE_LITERALS = previous_normalization
     return dataset
 
 

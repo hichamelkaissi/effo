@@ -203,3 +203,18 @@ def test_original_example_graphs_are_recoverable(repository_root):
         assert set(dataset.quads()) == before, path.relative_to(examples)
         count += 1
     assert count == 47
+
+
+def test_read_data_preserves_literal_lexical_form_when_normalisation_enabled(tmp_path, monkeypatch):
+    import rdflib
+
+    monkeypatch.setattr(rdflib, "NORMALIZE_LITERALS", True)
+    triple = '<urn:test:s> <urn:test:p> "0002"^^<http://www.w3.org/2001/XMLSchema#integer> .\n'
+    for extension, content in (("ttl", triple), ("nt", triple),
+                               ("trig", "{\n" + triple + "}\n"), ("nq", triple)):
+        path = tmp_path / ("input." + extension)
+        path.write_text(content, encoding="utf-8")
+        dataset = read_data(path)
+        values = [str(obj) for _, _, obj, _ in dataset.quads()]
+        assert values == ["0002"], extension
+        assert rdflib.NORMALIZE_LITERALS is True
