@@ -1,7 +1,8 @@
 from pathlib import Path
 
 import pytest
-from rdflib import Graph, OWL, RDF, URIRef
+from owlrl import DeductiveClosure, RDFS_Semantics
+from rdflib import Graph, OWL, RDF, RDFS, URIRef
 
 from scripts.inspect_ontology_modules import plan
 
@@ -50,3 +51,28 @@ def schema_for(ontology_modules):
         return output
 
     return load_schema
+
+
+@pytest.fixture(scope="session")
+def materialise_roles():
+    def infer(schema, assertions):
+        """Apply RDFS to the named property and type paths reachable from fresh records."""
+        facts = tuple(assertions)
+        selected = Graph()
+        classes = {obj for _, predicate, obj in facts if predicate == RDF.type}
+        for predicate in {predicate for _, predicate, _ in facts}:
+            for ancestor in schema.transitive_objects(predicate, RDFS.subPropertyOf):
+                selected += schema.triples((ancestor, RDFS.subPropertyOf, None))
+                for relation in (RDFS.domain, RDFS.range):
+                    for class_iri in schema.objects(ancestor, relation):
+                        selected.add((ancestor, relation, class_iri))
+                        classes.add(class_iri)
+        for class_iri in classes:
+            for ancestor in schema.transitive_objects(class_iri, RDFS.subClassOf):
+                selected += schema.triples((ancestor, RDFS.subClassOf, None))
+        for fact in facts:
+            selected.add(fact)
+        DeductiveClosure(RDFS_Semantics).expand(selected)
+        return selected
+
+    return infer
