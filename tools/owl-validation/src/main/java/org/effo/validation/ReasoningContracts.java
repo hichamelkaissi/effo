@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -170,6 +171,36 @@ public final class ReasoningContracts {
             });
     }
 
+    private void domainScope() throws Exception {
+        var scopeClasses = Map.of(
+            "healthEconomicAssessmentContext", "HealthEconomicAssessment",
+            "householdFinanceAccountContext", "HouseholdFinanceAccount",
+            "propertyValuationContext", "PropertyValuationAccount");
+        var generic = example("genericScopeRecord");
+        var genericScope = example("genericScope");
+        Set<OWLAxiom> assertions = new HashSet<>();
+        assertions.add(edge(generic, "hasScopeContext", genericScope));
+        scopeClasses.forEach((property, domain) ->
+            assertions.add(edge(example(domain + "Record"), property, example(domain + "Scope"))));
+
+        check("Optional scope queries across health, household finance and property valuation",
+            List.of("extensions/epistemology/domain-scope-query-mappings"), assertions, reasoner -> {
+                require(reasoner.isEntailed(membership(genericScope, "Context")), "Shared scope lost its range");
+                scopeClasses.forEach((property, domain) -> {
+                    var subject = example(domain + "Record");
+                    var context = example(domain + "Scope");
+                    require(reasoner.isEntailed(edge(subject, "hasScopeContext", context)),
+                        "Scope query missed " + property);
+                    require(reasoner.isEntailed(membership(subject, domain)),
+                        "Specialised typing changed for " + property);
+                    require(!reasoner.isEntailed(edge(generic, property, genericScope)),
+                        "Shared scope entailed the specialised property " + property);
+                    require(!reasoner.isEntailed(membership(generic, domain)),
+                        "Shared scope assigned the specialised type " + domain);
+                });
+            });
+    }
+
     private void financialNetworks() throws Exception {
         var record = example("networkLiabilityDescription");
         check("Financial network records stay separate from payment activity",
@@ -184,6 +215,7 @@ public final class ReasoningContracts {
         var suite = new ReasoningContracts(Path.of(args.length == 0 ? "." : args[0]).toAbsolutePath());
         suite.foundation();
         suite.accounting();
+        suite.domainScope();
         suite.systemicRisk();
         suite.financialNetworks();
     }

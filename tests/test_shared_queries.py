@@ -6,6 +6,12 @@ from rdflib import Graph, Namespace, OWL, RDF, RDFS, SH, URIRef
 EFFO = Namespace("https://w3id.org/effo/")
 RECORD = Namespace("urn:effo:multi-domain-query:")
 MAPPING_ROOT = "ontology/extensions/epistemology/"
+DOMAIN_SCOPE_MAPPING = "domain-scope-query-mappings.ttl"
+DOMAIN_SCOPE_ROLES = (
+    "healthEconomicAssessmentContext",
+    "householdFinanceAccountContext",
+    "propertyValuationContext",
+)
 NATIONAL_ACCOUNTS = "ontology/domains/macroeconomics/national-accounts-foundations.ttl"
 ROLE_RANGES = {
     "hasScopeContext": "Context",
@@ -17,8 +23,8 @@ ROLE_RANGES = {
 
 SHARED_ROLES = {
     "hasScopeContext": (
-        ("core-scope-proposition-mappings.ttl", "transfer-review-scope-mapping.ttl"),
-        ("regulatoryAssessmentContext", "resourceUseContext", "transferReviewContext"),
+        ("core-scope-proposition-mappings.ttl", "transfer-review-scope-mapping.ttl", DOMAIN_SCOPE_MAPPING),
+        ("regulatoryAssessmentContext", "resourceUseContext", "transferReviewContext", *DOMAIN_SCOPE_ROLES),
     ),
     "referencesProposition": (
         ("core-scope-proposition-mappings.ttl",),
@@ -137,6 +143,50 @@ def test_directional_transfer_roles_do_not_supply_review_scope(schema_for, mater
     data = materialise_roles(schema, assertions)
     assert set(data.objects(RECORD.transfer, EFFO.hasScopeContext)) == {RECORD.review}
     assert all(set(data.objects(RECORD.transfer, role)) == {place} for role, place in zip(roles, places, strict=True))
+
+
+def test_domain_scope_mappings_are_opt_in(ontology_modules, schema_for):
+    mapping = ontology_modules[MAPPING_ROOT + DOMAIN_SCOPE_MAPPING]
+    expected = {(EFFO[role], EFFO.hasScopeContext) for role in DOMAIN_SCOPE_ROLES}
+    assert set(mapping.subject_objects(RDFS.subPropertyOf)) == expected
+
+    core = schema_for("ontology/effo.ttl")
+    core_with_scope = schema_for(MAPPING_ROOT + "core-scope-proposition-mappings.ttl")
+    for legacy, shared in expected:
+        assert (legacy, RDFS.subPropertyOf, shared) not in core
+        assert (legacy, RDFS.subPropertyOf, shared) not in core_with_scope
+
+
+def test_shared_scope_does_not_replace_the_authored_resource_use_path(repository_root, schema_for, materialise_roles):
+    shapes = Graph().parse(repository_root / "constraints/core/resources.ttl", format="turtle")
+    record = Graph().parse(data="""
+        @prefix e: <https://w3id.org/effo/> .
+        @prefix ex: <urn:effo:multi-domain-query:> .
+        ex:resourceUse a e:ResourceUseRecord;
+            e:usedResource ex:resource;
+            e:resourceUseOccurrence ex:occurrence;
+            e:resourceUseContext ex:scope;
+            e:resourceUseKind e:IntermediateInputUse;
+            e:resourceUseValidity ex:period .
+        ex:resource a e:EconomicResource . ex:occurrence a e:Occurrence .
+        ex:scope a e:Context . ex:period a e:TemporalContext .
+        e:IntermediateInputUse a e:ResourceUseKind .
+    """, format="turtle")
+    schema = schema_for(MAPPING_ROOT + "core-scope-proposition-mappings.ttl", MAPPING_ROOT + DOMAIN_SCOPE_MAPPING)
+    legacy = (RECORD.resourceUse, EFFO.resourceUseContext, RECORD.scope)
+    shared = (RECORD.resourceUse, EFFO.hasScopeContext, RECORD.scope)
+    materialised = materialise_roles(schema, record)
+    assert legacy in materialised and shared in materialised
+    assert validate(materialised, shacl_graph=shapes, inference="none")[0]
+
+    record.remove(legacy)
+    record.add(shared)
+    generic_only = materialise_roles(schema, record)
+    conforms, report, description = validate(generic_only, shacl_graph=shapes, inference="none")
+    assert not conforms, description
+    assert set(report.objects(None, SH.focusNode)) == {RECORD.resourceUse}, description
+    assert set(report.objects(None, SH.resultPath)) == {EFFO.resourceUseContext}, description
+    assert set(report.objects(None, SH.sourceConstraintComponent)) == {SH.MinCountConstraintComponent}, description
 
 
 def test_rewriting_systemic_measurement_requires_preserving_the_specialist_type(ontology_graph, materialise_roles):

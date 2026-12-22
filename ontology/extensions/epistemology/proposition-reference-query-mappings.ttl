@@ -1,0 +1,616 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/extensions/epistemology/proposition-reference-query-mappings>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/extensions/epistemology/proposition-reference-query-mappings/1.0.0> ;
+    owl:imports <https://w3id.org/effo/ontology/core/agents>,
+        <https://w3id.org/effo/ontology/core/financial-instruments>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-claims-reserving>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-enterprise-risk-capital>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-epistemic-generalisation>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-life-contingencies>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-loss-models>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-nonlife-pricing>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-pensions-longevity>,
+        <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-reinsurance-risk-sharing>,
+        <https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity>,
+        <https://w3id.org/effo/ontology/domains/banking-institutional-oversight>,
+        <https://w3id.org/effo/ontology/domains/banking-intermediation>,
+        <https://w3id.org/effo/ontology/domains/banking-risk-response>,
+        <https://w3id.org/effo/ontology/domains/banking-risk-transmission>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-choice>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-cognition-beliefs>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-social-strategic>,
+        <https://w3id.org/effo/ontology/domains/behavioural-economics-time-learning>,
+        <https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation>,
+        <https://w3id.org/effo/ontology/domains/development-economics-finance-trade-technology-sustainability>,
+        <https://w3id.org/effo/ontology/domains/development-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/development-economics-human-capital-health-demography>,
+        <https://w3id.org/effo/ontology/domains/development-economics-institutions-history-geography>,
+        <https://w3id.org/effo/ontology/domains/development-economics-interventions-causal-evaluation>,
+        <https://w3id.org/effo/ontology/domains/development-economics-poverty-inequality>,
+        <https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration>,
+        <https://w3id.org/effo/ontology/domains/development-economics-theories-structural-change>,
+        <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-governance>,
+        <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-investment-appraisal>,
+        <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-foundations>,
+        <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-over-time>,
+        <https://w3id.org/effo/ontology/domains/environmental-climate-economics-climate-risk>,
+        <https://w3id.org/effo/ontology/domains/environmental-climate-economics-policy-market-mechanisms>,
+        <https://w3id.org/effo/ontology/domains/epistemic-game-theory>,
+        <https://w3id.org/effo/ontology/domains/equilibrium-refinements>,
+        <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions>,
+        <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-information-exchange>,
+        <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment>,
+        <https://w3id.org/effo/ontology/domains/financial-instruments-markets/clearing-settlement>,
+        <https://w3id.org/effo/ontology/domains/financial-instruments-markets/instrument-issuance>,
+        <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control>,
+        <https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-defi>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-digital-money>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-distributed-ledgers>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-epistemic-integration>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-financial-ai>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-open-banking>,
+        <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-regtech-resilience>,
+        <https://w3id.org/effo/ontology/domains/game-theory>,
+        <https://w3id.org/effo/ontology/domains/global-games-selection>,
+        <https://w3id.org/effo/ontology/domains/health-economics-economic-evaluation>,
+        <https://w3id.org/effo/ontology/domains/health-economics-financing-insurance>,
+        <https://w3id.org/effo/ontology/domains/health-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/health-economics-policy-systems>,
+        <https://w3id.org/effo/ontology/domains/health-economics-population-equity>,
+        <https://w3id.org/effo/ontology/domains/health-economics-technology-markets>,
+        <https://w3id.org/effo/ontology/domains/health-economics-workforce>,
+        <https://w3id.org/effo/ontology/domains/household-finance-foundations>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-foundations>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-market-structure>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand>,
+        <https://w3id.org/effo/ontology/domains/industrial-organisation-vertical-platforms>,
+        <https://w3id.org/effo/ontology/domains/information-economics-acquisition-and-disclosure>,
+        <https://w3id.org/effo/ontology/domains/information-economics-asymmetry-and-agency>,
+        <https://w3id.org/effo/ontology/domains/information-economics-auctions-and-matching>,
+        <https://w3id.org/effo/ontology/domains/information-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/information-economics-incentives-and-participation>,
+        <https://w3id.org/effo/ontology/domains/information-economics-mechanisms-and-allocation>,
+        <https://w3id.org/effo/ontology/domains/information-economics-signalling-and-screening>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-epistemic-generalisation>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evidence-measurement-causal-interpretation>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-evolution-path-dependence>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-foundations>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-long-run-structural-transformation>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-markets-firms-states-coordination>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-political-economy-power-collective-action>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-rights-enforcement>,
+        <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-transaction-costs-contracts-organisation>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-bargaining>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-contracts>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-demand>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-econometrics>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-epistemic-transfer>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-human-capital>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-institutions>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-macro>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-matching>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-mobility>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-policy-evaluation>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-search>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-structural-change>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-supply>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-technology>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-theories>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-unemployment>,
+        <https://w3id.org/effo/ontology/domains/labour-economics-wages>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-comparative-legal-change>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-contracts-and-exchange>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-enforcement-and-dispute-resolution>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-liability-and-harm>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-property-rights>,
+        <https://w3id.org/effo/ontology/domains/law-and-economics-regulation-and-institutional-design>,
+        <https://w3id.org/effo/ontology/domains/machine-learning-explanations>,
+        <https://w3id.org/effo/ontology/domains/machine-learning-tasks>,
+        <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution>,
+        <https://w3id.org/effo/ontology/domains/macroeconomic-models>,
+        <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-consumer>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-production>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-theory>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty>,
+        <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice>,
+        <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-arrangements>,
+        <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-creation-accounts>,
+        <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-policy-frameworks>,
+        <https://w3id.org/effo/ontology/domains/political-economy-collective-action-and-advocacy>,
+        <https://w3id.org/effo/ontology/domains/political-economy-foundations>,
+        <https://w3id.org/effo/ontology/domains/political-economy-policy-formation>,
+        <https://w3id.org/effo/ontology/domains/political-economy-power-and-distribution>,
+        <https://w3id.org/effo/ontology/domains/political-economy-regimes-and-institutional-change>,
+        <https://w3id.org/effo/ontology/domains/political-economy-representation-and-accountability>,
+        <https://w3id.org/effo/ontology/domains/public-economics/public-finance-arrangements>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-housing-development>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-planning-policy>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-spatial-structure>,
+        <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-valuation-investment>,
+        <https://w3id.org/effo/ontology/domains/signalling-screening>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-accessibility-and-connectivity>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-agglomeration-and-spillovers>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-foundations>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-infrastructure-environment-and-policy>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-location-decisions-and-mobility>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-markets-and-trade>,
+        <https://w3id.org/effo/ontology/domains/spatial-economics-settlements-and-regional-development>,
+        <https://w3id.org/effo/ontology/domains/systemic-liquidity-stress-and-financial-distress>,
+        <https://w3id.org/effo/ontology/domains/systemic-market-liquidity-and-asset-sale-feedback>,
+        <https://w3id.org/effo/ontology/domains/systemic-risk-and-financial-contagion-foundations>,
+        <https://w3id.org/effo/ontology/domains/systemic-risk-measurement-and-stress-analysis>,
+        <https://w3id.org/effo/ontology/domains/systemic-risk-responses-and-resilience>,
+        <https://w3id.org/effo/ontology/domains/systemic-risk-vulnerability-and-interdependence>,
+        <https://w3id.org/effo/ontology/domains/systemic-stress-transmission-and-amplification>,
+        <https://w3id.org/effo/ontology/epistemic-evaluation>,
+        <https://w3id.org/effo/ontology/epistemic-guardian>,
+        <https://w3id.org/effo/ontology/extensions/epistemology/shared-reference-properties> ;
+    rdfs:label "EFFO proposition reference query mappings"@en ;
+    rdfs:comment "Shared retrieval for propositions expressed, considered, challenged or evaluated in a domain account. Author stance, premise adoption and evidential support retain their specialist relations."@en .
+
+e:accessGeneralisationCondition rdfs:subPropertyOf e:referencesProposition .
+e:actuarialAlternativeExplanationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:actuarialAssumptionPortabilityAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:actuarialCandidateKGStatementProposition rdfs:subPropertyOf e:referencesProposition .
+e:actuarialClaimInterpretationAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:actuarialDefeaterReviewClaim rdfs:subPropertyOf e:referencesProposition .
+e:actuarialGeneralisationChallengeClaim rdfs:subPropertyOf e:referencesProposition .
+e:actuarialMechanismHypothesisAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:actuarialReasoningDossierCaseIndexedProposition rdfs:subPropertyOf e:referencesProposition .
+e:adaptationClaim rdfs:subPropertyOf e:referencesProposition .
+e:agglomerationAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:algorithmicDecisionClaim rdfs:subPropertyOf e:referencesProposition .
+e:allocationSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:assessedProposition rdfs:subPropertyOf e:referencesProposition .
+e:assetSaleAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:assetSalePriceFeedbackProposition rdfs:subPropertyOf e:referencesProposition .
+e:attentionClaim rdfs:subPropertyOf e:referencesProposition .
+e:auctionBidProposition rdfs:subPropertyOf e:referencesProposition .
+e:authenticationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:beliefConsistencyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:candidateDefeaterTargetProposition rdfs:subPropertyOf e:referencesProposition .
+e:capabilityClaim rdfs:subPropertyOf e:referencesProposition .
+e:capacityAdjustmentAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:cashFlowCondition rdfs:subPropertyOf e:referencesProposition .
+e:cbdcProposalPolicyClaim rdfs:subPropertyOf e:referencesProposition .
+e:choicePatternProposition rdfs:subPropertyOf e:referencesProposition .
+e:claimsDevelopmentPatternAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:claimsReserveAdequacyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:claimsReserveReconciliationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:claimsReserveRegulatoryInterpretationClaim rdfs:subPropertyOf e:referencesProposition .
+e:claimsReserveUncertaintyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:clearingProposition rdfs:subPropertyOf e:referencesProposition .
+e:climateVulnerabilityClaim rdfs:subPropertyOf e:referencesProposition .
+e:collectiveActionClaim rdfs:subPropertyOf e:referencesProposition .
+e:collectiveActionProposition rdfs:subPropertyOf e:referencesProposition .
+e:collectiveRepresentationClaim rdfs:subPropertyOf e:referencesProposition .
+e:commonKnowledgeConditionClaim rdfs:subPropertyOf e:referencesProposition .
+e:comparativeLegalEconomicAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:compensationClaim rdfs:subPropertyOf e:referencesProposition .
+e:competitionPolicyCounterfactualClaim rdfs:subPropertyOf e:referencesProposition .
+e:competitionRemedySpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:competitionScenarioComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:competitionTheoryOfHarmClaim rdfs:subPropertyOf e:referencesProposition .
+e:competitiveConstraintAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:completelyMixedPerturbationClaim rdfs:subPropertyOf e:referencesProposition .
+e:conditionalFactorDemandClaim rdfs:subPropertyOf e:referencesProposition .
+e:consumerOutcomeClaim rdfs:subPropertyOf e:referencesProposition .
+e:consumerSearchFrictionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:contractEconomicAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:contractTermsProposition rdfs:subPropertyOf e:referencesProposition .
+e:contractualArrangementProposition rdfs:subPropertyOf e:referencesProposition .
+e:costFunctionClaim rdfs:subPropertyOf e:referencesProposition .
+e:cryptoRepresentationClaim rdfs:subPropertyOf e:referencesProposition .
+e:cycleLabourClaim rdfs:subPropertyOf e:referencesProposition .
+e:defiRiskScenarioCondition rdfs:subPropertyOf e:referencesProposition .
+e:describesPresentationClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentAgriculturalTransitionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentAssignmentAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentAssistanceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentCapabilityOpportunityAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentCausalEffectAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentConstraintAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:developmentContextDifferenceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentCoordinationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentDiagnosticAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentDistributionComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentEnvironmentalConstraintAssessmentEnvironmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentEquilibriumAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentEvaluationThreatAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentExternalExchangeAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentExternalVulnerabilityAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentHealthBurdenAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentHumanMechanismComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentInequalityAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:developmentInstitutionalGeographicComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentKnowledgeGraphIntegrationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentLandAccessAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentLearningOutcomeAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentMechanismComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentMigrationPathwayAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentNovelClaimAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentOutcomeAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:developmentPolicyTransferAssessmentAssumption rdfs:subPropertyOf e:referencesProposition .
+e:developmentPovertyAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:developmentSpatialMechanismComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentSustainabilityTradeoffAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentTechnologyDiffusionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentTheoryAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:developmentUrbanisationAssessmentUrbanClaim rdfs:subPropertyOf e:referencesProposition .
+e:digitalClaimsAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:digitalEvidenceTarget rdfs:subPropertyOf e:referencesProposition .
+e:digitalGraphStatementClaim rdfs:subPropertyOf e:referencesProposition .
+e:digitalReportClaim rdfs:subPropertyOf e:referencesProposition .
+e:digitalResearchClaimProposition rdfs:subPropertyOf e:referencesProposition .
+e:disputeProposition rdfs:subPropertyOf e:referencesProposition .
+e:disputeResolutionAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:disputeResolutionProposition rdfs:subPropertyOf e:referencesProposition .
+e:distributiveJusticeAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:dynamicCompetitionScenarioClaim rdfs:subPropertyOf e:referencesProposition .
+e:economicAccessibilityProposition rdfs:subPropertyOf e:referencesProposition .
+e:economicModelChangeImpactClaim rdfs:subPropertyOf e:referencesProposition .
+e:employmentPolicyClaim rdfs:subPropertyOf e:referencesProposition .
+e:endowmentProfileSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:enforcementProposition rdfs:subPropertyOf e:referencesProposition .
+e:entrepreneurialFinanceProposition rdfs:subPropertyOf e:referencesProposition .
+e:entrepreneurialFinancingMilestoneProposition rdfs:subPropertyOf e:referencesProposition .
+e:entryBarrierAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:environmentalUnitBasisClaim rdfs:subPropertyOf e:referencesProposition .
+e:epistemicVerificationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:equilibriumExistenceProposition rdfs:subPropertyOf e:referencesProposition .
+e:evaluationClaim rdfs:subPropertyOf e:referencesProposition .
+e:exchangeEconomySpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:exchangeProposition rdfs:subPropertyOf e:referencesProposition .
+e:expenditureFunctionClaim rdfs:subPropertyOf e:referencesProposition .
+e:explanationClaim rdfs:subPropertyOf e:referencesProposition .
+e:feasibilityAssessmentSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:financeComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialContagionAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:financialDecisionClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialDependenceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialDistressAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:financialInterestRateContingencyAccountCondition rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalClaimAttributionClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalCompetingInterpretationAssessmentComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalDefeaterReviewTarget rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalKnowledgeGraphIndexProposition rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalKnowledgeQualificationReviewClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialMathematicalRegulatoryApplicabilityReviewProposition rdfs:subPropertyOf e:referencesProposition .
+e:financialMeasureInterpretationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialModelAssumptionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:financialNumericalErrorAssessmentCondition rdfs:subPropertyOf e:referencesProposition .
+e:financialPricingGeneralisationAssessmentChallenge rdfs:subPropertyOf e:referencesProposition .
+e:financialRateBenchmarkReviewCondition rdfs:subPropertyOf e:referencesProposition .
+e:financialRiskEvidenceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:firmSupplyClaim rdfs:subPropertyOf e:referencesProposition .
+e:functionProposition rdfs:subPropertyOf e:referencesProposition .
+e:fundingStressTransmissionProposition rdfs:subPropertyOf e:referencesProposition .
+e:gameBestResponseAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:gameDeviationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:gameFinancialCoordinationOutcomeClaim rdfs:subPropertyOf e:referencesProposition .
+e:gameParticipantAttributionClaim rdfs:subPropertyOf e:referencesProposition .
+e:gamePayoffSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:gameSignalSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:gameSourceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:guardianDispositionProposition rdfs:subPropertyOf e:referencesProposition .
+e:guardianReliedProposition rdfs:subPropertyOf e:referencesProposition .
+e:guardianScopeProposition rdfs:subPropertyOf e:referencesProposition .
+e:harmProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthComparisonProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthEconomicAlternativeProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthEconomicAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthFinancingAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthOutcomeAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthPolicyAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthServiceAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthSystemAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthTechnologyAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthTechnologyMarketProposition rdfs:subPropertyOf e:referencesProposition .
+e:healthWorkforceAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:higherOrderBeliefSpecificationBeliefClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalArchivalSourceAccountArchiveClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalCausalIdentificationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalComparabilityAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalCounterfactualAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalDistributionalChangeAssessmentDistributionClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalEconomicEpisodeAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalEconomicMeasurementComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalEvidenceAppraisalClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalEvidenceSynthesisClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalIndustrialisationAssessmentIndustryClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalInterpretationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalMeasurementReconstructionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalRecordCoverageAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalSelectionBiasAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalStructuralTransformationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalTechnologyTransitionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:historicalTradeIntegrationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:householdFinanceAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:householdLabourClaim rdfs:subPropertyOf e:referencesProposition .
+e:housingAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:humanCapitalReturnClaim rdfs:subPropertyOf e:referencesProposition .
+e:identityClaim rdfs:subPropertyOf e:referencesProposition .
+e:incentiveCompatibilityAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:indirectUtilityClaim rdfs:subPropertyOf e:referencesProposition .
+e:industrialDynamicsMechanismAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:industrialEvidenceDisagreementClaim rdfs:subPropertyOf e:referencesProposition .
+e:industrialHypothesisAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:industryEvolutionSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:informationAcquisitionProposition rdfs:subPropertyOf e:referencesProposition .
+e:informationAsymmetryAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:informationAsymmetryProposition rdfs:subPropertyOf e:referencesProposition .
+e:informationDisclosureProposition rdfs:subPropertyOf e:referencesProposition .
+e:informationEconomicsProposition rdfs:subPropertyOf e:referencesProposition .
+e:informationQualityAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:innovationCompetitionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalBargainingAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalCoalitionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalCollectiveActionAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalComplianceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalConfigurationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalContinuityChangeAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalContractGovernanceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalCoordinationComplementarityAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalCoordinationSubstitutionAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalDesignProposition rdfs:subPropertyOf e:referencesProposition .
+e:institutionalDistributionalConflictAssessmentDistributionClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalEconomicMechanismComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalEnforcementArrangementAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalEntitlementAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalEpistemicChallengeAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalFeedbackMechanismAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalFirmOrganisationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalHistoricalSequenceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalIncompleteAgreementAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalLegitimacyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalMarketCoordinationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalPersistenceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalPowerConfigurationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalPublicAuthorityAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalPublicPrivateArrangementAccountMixedClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalRelationalGovernanceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalRightsArrangementAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalRightsDisputeAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalRuleInterpretationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalTransactionAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalTransactionCostAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:institutionalTransitionAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:insuranceCapitalModelChallengeProposition rdfs:subPropertyOf e:referencesProposition .
+e:insuranceEnterpriseMitigationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:insuranceRiskDependenceAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:insuranceRiskToleranceSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:insuranceRiskTransferAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:interactionObservationClaim rdfs:subPropertyOf e:referencesProposition .
+e:interestGroupInterestProposition rdfs:subPropertyOf e:referencesProposition .
+e:intermediationProposition rdfs:subPropertyOf e:referencesProposition .
+e:interpersonalComparisonSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:interventionEvaluationClaim rdfs:subPropertyOf e:referencesProposition .
+e:issuanceProposition rdfs:subPropertyOf e:referencesProposition .
+e:labourAdjustmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourCandidateTarget rdfs:subPropertyOf e:referencesProposition .
+e:labourContractClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourCrossDomainSourceClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourCrossDomainTargetClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourDesignClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourExternalValidityClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourInequalityClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourInferenceApplicationTarget rdfs:subPropertyOf e:referencesProposition .
+e:labourInstitutionClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourMechanismClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourMigrationSelectionClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourModelClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourPayObservationClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourPowerClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourQuantityClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourStatusClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourTaskReallocationClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourTechnologyClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourTechnologyEffectClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourTransformationClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourTransitionCostClaim rdfs:subPropertyOf e:referencesProposition .
+e:labourUnseenClaimProposition rdfs:subPropertyOf e:referencesProposition .
+e:landUseAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:laplacianBeliefHeuristicClaim rdfs:subPropertyOf e:referencesProposition .
+e:lawAndEconomicsProposition rdfs:subPropertyOf e:referencesProposition .
+e:ledgerGovernanceCondition rdfs:subPropertyOf e:referencesProposition .
+e:ledgerValidationClaim rdfs:subPropertyOf e:referencesProposition .
+e:legalChangeProposition rdfs:subPropertyOf e:referencesProposition .
+e:legalSystemProposition rdfs:subPropertyOf e:referencesProposition .
+e:liabilityEconomicAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:liabilityProposition rdfs:subPropertyOf e:referencesProposition .
+e:lifeContingencyEvidenceGapAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:lifeModelValidationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:liquidityContributionClaim rdfs:subPropertyOf e:referencesProposition .
+e:liquidityScenarioCondition rdfs:subPropertyOf e:referencesProposition .
+e:longRunEconomicTrajectoryComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:lossModelAdequacyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:lossTailAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:macroEpistemicDecisionClaim rdfs:subPropertyOf e:referencesProposition .
+e:macroEvidenceChallengeClaim rdfs:subPropertyOf e:referencesProposition .
+e:macroModelDerivationAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketDesignAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:marketEntryExitAssessmentTransitionClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketParticipationRecordClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketPowerAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketScopeAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketStructureIndicatorClaim rdfs:subPropertyOf e:referencesProposition .
+e:marketStructureSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:mechanismDesignAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:mechanismDesignProposition rdfs:subPropertyOf e:referencesProposition .
+e:mechanismRule rdfs:subPropertyOf e:referencesProposition .
+e:mergerEffectsAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:mergerEfficiencyAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:mergerTransactionSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:monetaryProposition rdfs:subPropertyOf e:referencesProposition .
+e:moneyAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:mortalityImprovementModelAccountModelClaim rdfs:subPropertyOf e:referencesProposition .
+e:networkCompatibilityAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:nonWageRewardClaim rdfs:subPropertyOf e:referencesProposition .
+e:novelMappingClaim rdfs:subPropertyOf e:referencesProposition .
+e:opportunityProposition rdfs:subPropertyOf e:referencesProposition .
+e:oversightProposition rdfs:subPropertyOf e:referencesProposition .
+e:paretoEfficiencyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:participationConditionAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:participationConditionClaim rdfs:subPropertyOf e:referencesProposition .
+e:pensionParticipationAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:perimeterClaim rdfs:subPropertyOf e:referencesProposition .
+e:personalFinanceAutomationClaim rdfs:subPropertyOf e:referencesProposition .
+e:platformIntermediationSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:policyFormationAgendaProposition rdfs:subPropertyOf e:referencesProposition .
+e:policyFrameworkProposition rdfs:subPropertyOf e:referencesProposition .
+e:policySpilloverClaim rdfs:subPropertyOf e:referencesProposition .
+e:politicalAccountabilityAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalDistributionProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalEconomyProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalInfluenceProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalOversightProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalPowerProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalRegimeComparisonProposition rdfs:subPropertyOf e:referencesProposition .
+e:politicalRegimeProposition rdfs:subPropertyOf e:referencesProposition .
+e:poolingClassificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:populationHealthAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:priceTermsSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:pricingAdequacyAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:pricingFairnessAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:pricingModelChallengeAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:pricingScenarioComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:pricingStrategySpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:productDifferentiationSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:productOfferingSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:productionDualityClaim rdfs:subPropertyOf e:referencesProposition .
+e:productionFunctionClaim rdfs:subPropertyOf e:referencesProposition .
+e:productionTechnologyClaim rdfs:subPropertyOf e:referencesProposition .
+e:profitFunctionClaim rdfs:subPropertyOf e:referencesProposition .
+e:propertyDevelopmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:propertyOccupancyProposition rdfs:subPropertyOf e:referencesProposition .
+e:propertyRightsAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:propertyRightsProposition rdfs:subPropertyOf e:referencesProposition .
+e:propertyValuationProposition rdfs:subPropertyOf e:referencesProposition .
+e:publicFinanceProposition rdfs:subPropertyOf e:referencesProposition .
+e:realEstateMarketAnalysisProposition rdfs:subPropertyOf e:referencesProposition .
+e:receiverResponseRuleClaim rdfs:subPropertyOf e:referencesProposition .
+e:reciprocityClaim rdfs:subPropertyOf e:referencesProposition .
+e:refinementCandidateStrategyClaim rdfs:subPropertyOf e:referencesProposition .
+e:regionalDevelopmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:regionalDisparityProposition rdfs:subPropertyOf e:referencesProposition .
+e:regulatoryEconomicAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:regulatoryImplementationProposition rdfs:subPropertyOf e:referencesProposition .
+e:remedyEffectivenessAssessmentEvaluationClaim rdfs:subPropertyOf e:referencesProposition .
+e:remedyProposition rdfs:subPropertyOf e:referencesProposition .
+e:resourceConstraintClaim rdfs:subPropertyOf e:referencesProposition .
+e:resourceGovernanceClaim rdfs:subPropertyOf e:referencesProposition .
+e:resourceInvestmentAppraisalClaim rdfs:subPropertyOf e:referencesProposition .
+e:responseCondition rdfs:subPropertyOf e:referencesProposition .
+e:returnsToScaleClaim rdfs:subPropertyOf e:referencesProposition .
+e:revisionClaim rdfs:subPropertyOf e:referencesProposition .
+e:rightsConstraintSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:riskSharingStressScenarioProposition rdfs:subPropertyOf e:referencesProposition .
+e:riskSharingTriggerSpecificationCondition rdfs:subPropertyOf e:referencesProposition .
+e:riskTransmissionCondition rdfs:subPropertyOf e:referencesProposition .
+e:rivalryMechanismAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:screeningContractClaim rdfs:subPropertyOf e:referencesProposition .
+e:screeningProposition rdfs:subPropertyOf e:referencesProposition .
+e:searchFrictionClaim rdfs:subPropertyOf e:referencesProposition .
+e:searchOutcomeClaim rdfs:subPropertyOf e:referencesProposition .
+e:separationClassificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:sequentialRationalityAssessmentBestResponseClaim rdfs:subPropertyOf e:referencesProposition .
+e:settlementSystemProposition rdfs:subPropertyOf e:referencesProposition .
+e:sharedExposureProposition rdfs:subPropertyOf e:referencesProposition .
+e:signalCostSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:signallingProposition rdfs:subPropertyOf e:referencesProposition .
+e:signallingScreeningAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:slutskyClaim rdfs:subPropertyOf e:referencesProposition .
+e:smartExecutionClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialAggregationRuleSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialAlternativeSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialChoiceCorrespondenceSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialChoiceEvidenceAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialChoiceImpossibilityProposition rdfs:subPropertyOf e:referencesProposition .
+e:socialComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialEvaluationClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialNormClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialPreferenceClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialPreferenceProfileSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:socialWelfareOrderingSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:spatialCompetitionProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialConcentrationProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialConnectivityProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialEconomicsProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialEnvironmentalImpactProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialInfrastructureProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialInteractionProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialLocationDecisionProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialLocationProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialMarketIntegrationProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialMobilityAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialMobilityProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialPlanningProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialPolicyProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialSpilloverProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialTradeFlowProposition rdfs:subPropertyOf e:referencesProposition .
+e:spatialTravelCostProposition rdfs:subPropertyOf e:referencesProposition .
+e:stableValueClaim rdfs:subPropertyOf e:referencesProposition .
+e:strategicInvestmentSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:stressAmplificationAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:substitutionAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:successiveMarkupsAccountMarkupClaim rdfs:subPropertyOf e:referencesProposition .
+e:systemicInterdependenceProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicLiquidityStressAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicMarketLiquidityProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicPolicyEffectAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicResilienceAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicRiskAssessmentProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicRiskMeasurementCondition rdfs:subPropertyOf e:referencesProposition .
+e:systemicRiskProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicStressTransmissionProposition rdfs:subPropertyOf e:referencesProposition .
+e:systemicVulnerabilityProposition rdfs:subPropertyOf e:referencesProposition .
+e:taskAssumption rdfs:subPropertyOf e:referencesProposition .
+e:temporalComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:tightnessAssessmentClaim rdfs:subPropertyOf e:referencesProposition .
+e:timeAllocationClaim rdfs:subPropertyOf e:referencesProposition .
+e:tradingProposition rdfs:subPropertyOf e:referencesProposition .
+e:transferBridgePremise rdfs:subPropertyOf e:referencesProposition .
+e:transferEvaluationClaim rdfs:subPropertyOf e:referencesProposition .
+e:trustClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyBeliefClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyChanceClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyDecisionClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyExpectedUtilityClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyInformationClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyPreferenceClaim rdfs:subPropertyOf e:referencesProposition .
+e:uncertaintyRiskClaim rdfs:subPropertyOf e:referencesProposition .
+e:underwritingDecisionAccountProposition rdfs:subPropertyOf e:referencesProposition .
+e:updateClaim rdfs:subPropertyOf e:referencesProposition .
+e:utilityRepresentationClaim rdfs:subPropertyOf e:referencesProposition .
+e:verticalContractAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:verticalForeclosureAccountClaim rdfs:subPropertyOf e:referencesProposition .
+e:verticalPlatformScenarioComparisonClaim rdfs:subPropertyOf e:referencesProposition .
+e:verticalRelationshipSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:wageSettingClaim rdfs:subPropertyOf e:referencesProposition .
+e:wageSpecificationClaim rdfs:subPropertyOf e:referencesProposition .
+e:walrasianEquilibriumCandidateClaim rdfs:subPropertyOf e:referencesProposition .
+e:welfareEvaluationSpecificationClaim rdfs:subPropertyOf e:referencesProposition .

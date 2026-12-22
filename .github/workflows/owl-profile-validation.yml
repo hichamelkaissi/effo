@@ -48,11 +48,16 @@ jobs:
 
           modules = inventory(Path.cwd())
           plan(modules, modules)
-          dependencies = {iri for record in modules.values() for iri in record['imports']}
           advertised = {iri for iri, record in modules.items()
                         if record['path'].startswith('ontology/profiles/')
                         or record['path'] == 'ontology/effo.ttl'}
-          roots = sorted(advertised | (modules.keys() - dependencies))
+          query_profile = 'https://w3id.org/effo/ontology/profiles/effo-shared-knowledge-graph-queries'
+          query_layers = set(modules.get(query_profile, {}).get('imports', ()))
+          # Keep domain entry points independently testable after a query layer consumes them.
+          dependencies = {dependency for iri, record in modules.items()
+                          if iri not in query_layers and iri != query_profile
+                          for dependency in record['imports']}
+          roots = sorted(advertised | query_layers | (modules.keys() - dependencies))
           output = Path('validation-results')
           output.mkdir(exist_ok=True)
           with (output / 'owl-ontology-catalogue.tsv').open('w', encoding='utf-8') as catalogue:

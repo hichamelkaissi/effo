@@ -132,3 +132,28 @@ def test_asserted_transfer_checks_run_before_range_typing(
     DeductiveClosure(RDFS_Semantics).expand(materialised)
     assert (EX.edition, RDF.type, E.SourceVersion) in materialised
     assert validate_asserted(materialised, composed)[0]
+
+
+def test_query_rollup_leaves_the_asserted_evidence_path_in_force(
+    supported_transfer, transfer_profiles, schema_for, materialise_roles,
+):
+    _, composed = transfer_profiles
+    assert validate_asserted(supported_transfer, composed)[0]
+    asserted_link = (EX.review, E.hasEvidence, EX.item)
+    specialised_link = (EX.review, E.financialClaimTransferAssessmentEvidence, EX.item)
+    supported_transfer.remove(asserted_link)
+    supported_transfer.add(specialised_link)
+    conforms, report, detail = validate_asserted(supported_transfer, composed)
+    assert not conforms, detail
+    results = set(report.subjects(RDF.type, SH.ValidationResult))
+    assert {report.value(node, SH.focusNode) for node in results} == {EX.review}, detail
+    assert {report.value(node, SH.sourceShape) for node in results} == {
+        E.EmpiricalTransferAdoptionShape,
+        SUPPORT.SupportedAdoptionTypedWitnessShape,
+    }, detail
+
+    schema = schema_for("ontology/profiles/effo-shared-knowledge-graph-queries.ttl")
+    query_view = materialise_roles(schema, supported_transfer)
+    assert asserted_link not in supported_transfer
+    assert asserted_link in query_view
+    assert specialised_link in query_view
