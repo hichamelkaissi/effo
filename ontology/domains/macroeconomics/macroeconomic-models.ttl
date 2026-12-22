@@ -3,184 +3,211 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/macroeconomic-models> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/macroeconomic-models/0.1.0-alpha.4> ;
- owl:imports <https://w3id.org/effo/ontology/domains/macroeconomics-national-accounts> ;
- rdfs:label "EFFO Phase 4.2 macroeconomic models and evidence-aware model assessment"@en ;
- rdfs:comment "Classifies formal macroeconomic models and evaluates conditional claims with explicit evidence, provenance, alternatives and defeaters; does not automatically infer truth from citation counts, journal publication or a model family."@en .
-
-
-e:MacroeconomicModelFamily a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroeconomicModelFamily"@en ; rdfs:comment "A family label used to classify models; never substitutes for a particular fully specified economic model."@en .
-
-e:MacroeconomicModelCase a owl:Class ; rdfs:subClassOf e:ModelSpecification ; rdfs:label "MacroeconomicModelCase"@en ; rdfs:comment "A particular versioned formal macroeconomic specification that explicitly identifies a family, assumptions, and modelling scope."@en .
-
-e:MacroModelledParticipant a owl:Class ; rdfs:subClassOf e:ModelAgentRepresentation ; rdfs:label "MacroModelledParticipant"@en ; rdfs:comment "A household, firm, bank, government or policymaker represented within an identified macroeconomic model, not an actual statistical unit."@en .
-
-e:RepresentativeAgentAssumption a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RepresentativeAgentAssumption"@en ; rdfs:comment "An explicit simplifying representation of one or more agents; not the assertion that actual agents are identical."@en .
-
-e:MacroStructuralAssumption a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroStructuralAssumption"@en ; rdfs:comment "An assumption about technology, adjustment, preferences, information or institutions in one particular model."@en .
-
-e:MacroShockSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroShockSpecification"@en ; rdfs:comment "Exogenous or endogenous disturbance in a named macroeconomic model, with declared interpretation."@en .
-
-e:MacroExpectationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroExpectationSpecification"@en ; rdfs:comment "Model-specific expectation formation assumption; rational, adaptive or heterogeneous expectations are alternatives."@en .
-
-e:MacroPriceAdjustmentSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroPriceAdjustmentSpecification"@en ; rdfs:comment "Model-specific description of nominal price and wage adjustment, including flexible, fixed, staggered and state-dependent arrangements."@en .
-
-e:MacroMarketStructureSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroMarketStructureSpecification"@en ; rdfs:comment "An explicit market-structure convention such as perfect or imperfect competition, not a factual classification of an economy."@en .
-
-e:MacroMonetaryTransmissionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroMonetaryTransmissionSpecification"@en ; rdfs:comment "Proposed transmission mechanism with its monetary and institutional premises, not proof of causal effect."@en .
-
-e:MacroAccountingBridge a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroAccountingBridge"@en ; rdfs:comment "An explicit mapping from a model variable to a specified national-accounts aggregate, distinct from numerical equality."@en .
-
-e:MacroEquilibriumCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroEquilibriumCandidate"@en ; rdfs:comment "Proposed equilibrium object whose existence, optimality, determinacy and empirical relevance require separate assessment."@en .
-
-e:MacroTheoreticalClaim a owl:Class ; rdfs:subClassOf e:Proposition ; rdfs:label "MacroTheoreticalClaim"@en ; rdfs:comment "A conditional model-indexed theoretical proposition, distinct from statistical identities, evidence reports and policy evaluations."@en .
-
-e:MacroModelDerivationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroModelDerivationAssessment"@en ; rdfs:comment "An explicitly recorded mathematical or computational derivation check; a record does not prove calculation was independently executed."@en .
-
-e:MacroEvidenceChallenge a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroEvidenceChallenge"@en ; rdfs:comment "A record of evidence that supports, contests or fails to resolve a specific model claim in a particular context."@en .
-
-e:MacroSourceAppraisal a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroSourceAppraisal"@en ; rdfs:comment "A source-specific appraisal of method, independence, coverage, relevance and limitations; citations and publication do not establish truth."@en .
-
-e:MacroClaimSynthesis a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroClaimSynthesis"@en ; rdfs:comment "An evidence-aware synthesis of competing claims with explicit conflict handling and an admissible uncertainty status."@en .
-
-e:MacroEpistemicDecision a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MacroEpistemicDecision"@en ; rdfs:comment "A reviewable decision about support of one model claim in one context, not an autonomous determination of objective truth."@en .
-
-e:MacroPolicyImplication a owl:Class ; rdfs:subClassOf e:Proposition ; rdfs:label "MacroPolicyImplication"@en ; rdfs:comment "A normative or counterfactual policy proposition that must not be conflated with a model prediction or an empirical observation."@en .
-
-e:MacroEmpiricalHypothesis a owl:Class ; rdfs:subClassOf e:Proposition ; rdfs:label "MacroEmpiricalHypothesis"@en ; rdfs:comment "A proposition about an economy that is empirically testable rather than implied directly by a mathematical model."@en .
-
-e:macroeconomicModelCaseFamily a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroeconomicModelFamily ; rdfs:label "macroeconomicModelCaseFamily"@en ; rdfs:comment "Classification of a particular model in a broader, non-exclusive family."@en .
-
-e:macroeconomicModelCaseSource a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:SourceVersion ; rdfs:label "macroeconomicModelCaseSource"@en ; rdfs:comment "Versioned source defining the particular model."@en .
-
-e:macroeconomicModelCaseAssumption a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroStructuralAssumption ; rdfs:label "macroeconomicModelCaseAssumption"@en ; rdfs:comment "Explicitly documented model-specific assumption."@en .
-
-e:macroeconomicModelCaseAgent a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroModelledParticipant ; rdfs:label "macroeconomicModelCaseAgent"@en ; rdfs:comment "Participant representation in the particular model."@en .
-
-e:macroeconomicModelCaseShock a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroShockSpecification ; rdfs:label "macroeconomicModelCaseShock"@en ; rdfs:comment "Model shock and its stated interpretation."@en .
-
-e:macroeconomicModelCaseExpectations a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroExpectationSpecification ; rdfs:label "macroeconomicModelCaseExpectations"@en ; rdfs:comment "Model-specific expectation formation."@en .
-
-e:macroeconomicModelCasePriceAdjustment a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroPriceAdjustmentSpecification ; rdfs:label "macroeconomicModelCasePriceAdjustment"@en ; rdfs:comment "Model-specific price adjustment structure."@en .
-
-e:macroeconomicModelCaseMarketStructure a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroMarketStructureSpecification ; rdfs:label "macroeconomicModelCaseMarketStructure"@en ; rdfs:comment "Specified market environment."@en .
-
-e:macroeconomicModelCaseTransmission a owl:ObjectProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range e:MacroMonetaryTransmissionSpecification ; rdfs:label "macroeconomicModelCaseTransmission"@en ; rdfs:comment "Explicit model monetary transmission specification."@en .
-
-e:macroModelledParticipantModelForParticipant a owl:ObjectProperty ; rdfs:domain e:MacroModelledParticipant ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroModelledParticipantModelForParticipant"@en ; rdfs:comment "Model to which an agent representation belongs."@en .
-
-e:macroStructuralAssumptionModel a owl:ObjectProperty ; rdfs:domain e:MacroStructuralAssumption ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroStructuralAssumptionModel"@en ; rdfs:comment "Model in which an assumption is adopted."@en .
-
-e:macroExpectationSpecificationModel a owl:ObjectProperty ; rdfs:domain e:MacroExpectationSpecification ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroExpectationSpecificationModel"@en ; rdfs:comment "Model in which the expectation mechanism is stipulated."@en .
-
-e:macroShockSpecificationModel a owl:ObjectProperty ; rdfs:domain e:MacroShockSpecification ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroShockSpecificationModel"@en ; rdfs:comment "Model containing the shock."@en .
-
-e:macroEquilibriumCandidateModel a owl:ObjectProperty ; rdfs:domain e:MacroEquilibriumCandidate ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroEquilibriumCandidateModel"@en ; rdfs:comment "Model in which a candidate equilibrium is proposed."@en .
-
-e:macroTheoreticalClaimModel a owl:ObjectProperty ; rdfs:domain e:MacroTheoreticalClaim ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroTheoreticalClaimModel"@en ; rdfs:comment "Specific model whose premises condition this proposition."@en .
-
-e:macroTheoreticalClaimSource a owl:ObjectProperty ; rdfs:domain e:MacroTheoreticalClaim ; rdfs:range e:SourceVersion ; rdfs:label "macroTheoreticalClaimSource"@en ; rdfs:comment "Versioned source of the model-level proposition."@en .
-
-e:macroTheoreticalClaimPremise a owl:ObjectProperty ; rdfs:domain e:MacroTheoreticalClaim ; rdfs:range e:MacroStructuralAssumption ; rdfs:label "macroTheoreticalClaimPremise"@en ; rdfs:comment "One of the required model premises for the claim."@en .
-
-e:macroTheoreticalClaimCandidate a owl:ObjectProperty ; rdfs:domain e:MacroTheoreticalClaim ; rdfs:range e:MacroEquilibriumCandidate ; rdfs:label "macroTheoreticalClaimCandidate"@en ; rdfs:comment "Optional equilibrium candidate addressed by a model claim."@en .
-
-e:macroModelDerivationAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:MacroModelDerivationAssessment ; rdfs:range e:MacroTheoreticalClaim ; rdfs:label "macroModelDerivationAssessmentClaim"@en ; rdfs:comment "Claim whose derivation has been examined."@en .
-
-e:macroModelDerivationAssessmentMethod a owl:ObjectProperty ; rdfs:domain e:MacroModelDerivationAssessment ; rdfs:range e:AssessmentMethod ; rdfs:label "macroModelDerivationAssessmentMethod"@en ; rdfs:comment "Identified method or proof-checking protocol."@en .
-
-e:macroModelDerivationAssessmentContext a owl:ObjectProperty ; rdfs:domain e:MacroModelDerivationAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "macroModelDerivationAssessmentContext"@en ; rdfs:comment "Context separating logical derivation from observational evidence."@en .
-
-e:macroEvidenceChallengeClaim a owl:ObjectProperty ; rdfs:domain e:MacroEvidenceChallenge ; rdfs:range e:MacroTheoreticalClaim ; rdfs:label "macroEvidenceChallengeClaim"@en ; rdfs:comment "Exact conditional claim evaluated by the evidence."@en .
-
-e:macroEvidenceChallengeEvidence a owl:ObjectProperty ; rdfs:domain e:MacroEvidenceChallenge ; rdfs:range e:EvidenceItem ; rdfs:label "macroEvidenceChallengeEvidence"@en ; rdfs:comment "Evidence item used in support or challenge."@en .
-
-e:macroEvidenceChallengeContext a owl:ObjectProperty ; rdfs:domain e:MacroEvidenceChallenge ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "macroEvidenceChallengeContext"@en ; rdfs:comment "Context of an empirical appraisal."@en .
-
-e:macroSourceAppraisalSource a owl:ObjectProperty ; rdfs:domain e:MacroSourceAppraisal ; rdfs:range e:SourceVersion ; rdfs:label "macroSourceAppraisalSource"@en ; rdfs:comment "A source whose method and provenance are being appraised."@en .
-
-e:macroSourceAppraisalMethod a owl:ObjectProperty ; rdfs:domain e:MacroSourceAppraisal ; rdfs:range e:AssessmentMethod ; rdfs:label "macroSourceAppraisalMethod"@en ; rdfs:comment "Method for appraising provenance, relevance and reliability."@en .
-
-e:macroSourceAppraisalDependence a owl:ObjectProperty ; rdfs:domain e:MacroSourceAppraisal ; rdfs:range e:EvidenceDependenceRecord ; rdfs:label "macroSourceAppraisalDependence"@en ; rdfs:comment "Shared-source or dependent-evidence record: copies and citation chains are not independent confirmations."@en .
-
-e:macroClaimSynthesisClaim a owl:ObjectProperty ; rdfs:domain e:MacroClaimSynthesis ; rdfs:range e:MacroTheoreticalClaim ; rdfs:label "macroClaimSynthesisClaim"@en ; rdfs:comment "Claims assembled, including incompatible claims in different model or empirical contexts."@en .
-
-e:macroClaimSynthesisEvidence a owl:ObjectProperty ; rdfs:domain e:MacroClaimSynthesis ; rdfs:range e:MacroEvidenceChallenge ; rdfs:label "macroClaimSynthesisEvidence"@en ; rdfs:comment "Evidence assessments considered in the synthesis."@en .
-
-e:macroClaimSynthesisContext a owl:ObjectProperty ; rdfs:domain e:MacroClaimSynthesis ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "macroClaimSynthesisContext"@en ; rdfs:comment "Epistemic question for this synthesis."@en .
-
-e:macroEpistemicDecisionClaim a owl:ObjectProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range e:MacroTheoreticalClaim ; rdfs:label "macroEpistemicDecisionClaim"@en ; rdfs:comment "Exact target claim of the epistemic decision."@en .
-
-e:macroEpistemicDecisionSynthesis a owl:ObjectProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range e:MacroClaimSynthesis ; rdfs:label "macroEpistemicDecisionSynthesis"@en ; rdfs:comment "Documented synthesis on which decision is based."@en .
-
-e:macroEpistemicDecisionContext a owl:ObjectProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "macroEpistemicDecisionContext"@en ; rdfs:comment "Context of the epistemic decision."@en .
-
-e:macroAccountingBridgeModel a owl:ObjectProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroAccountingBridgeModel"@en ; rdfs:comment "Model containing the mapped theoretical variable."@en .
-
-e:macroAccountingBridgeAggregate a owl:ObjectProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range e:MacroeconomicAggregate ; rdfs:label "macroAccountingBridgeAggregate"@en ; rdfs:comment "Source-scoped national-accounting target, not a universal variable synonym."@en .
-
-e:macroAccountingBridgeFramework a owl:ObjectProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range e:NationalAccountingFramework ; rdfs:label "macroAccountingBridgeFramework"@en ; rdfs:comment "Statistical edition relevant to the mapping."@en .
-
-e:macroPolicyImplicationModel a owl:ObjectProperty ; rdfs:domain e:MacroPolicyImplication ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroPolicyImplicationModel"@en ; rdfs:comment "Model within which the policy conclusion was derived."@en .
-
-e:macroPolicyImplicationSource a owl:ObjectProperty ; rdfs:domain e:MacroPolicyImplication ; rdfs:range e:SourceVersion ; rdfs:label "macroPolicyImplicationSource"@en ; rdfs:comment "Source of the policy proposition."@en .
-
-e:macroEmpiricalHypothesisModel a owl:ObjectProperty ; rdfs:domain e:MacroEmpiricalHypothesis ; rdfs:range e:MacroeconomicModelCase ; rdfs:label "macroEmpiricalHypothesisModel"@en ; rdfs:comment "Model motivating the empirical proposition."@en .
-
-e:macroEmpiricalHypothesisSource a owl:ObjectProperty ; rdfs:domain e:MacroEmpiricalHypothesis ; rdfs:range e:SourceVersion ; rdfs:label "macroEmpiricalHypothesisSource"@en ; rdfs:comment "Source proposing the empirically assessable hypothesis."@en .
-
-e:macroeconomicModelCaseIdentifier a owl:DatatypeProperty ; rdfs:domain e:MacroeconomicModelCase ; rdfs:range xsd:string ; rdfs:label "macroeconomicModelCaseIdentifier"@en ; rdfs:comment "Version-specific identifier for a model case."@en .
-
-e:macroTheoreticalClaimKind a owl:DatatypeProperty ; rdfs:domain e:MacroTheoreticalClaim ; rdfs:range xsd:string ; rdfs:label "macroTheoreticalClaimKind"@en ; rdfs:comment "model-theorem, comparative-static, model-prediction or interpretation; not an empirical fact by default."@en .
-
-e:macroModelDerivationAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:MacroModelDerivationAssessment ; rdfs:range xsd:string ; rdfs:label "macroModelDerivationAssessmentStatus"@en ; rdfs:comment "not-checked, checked-with-method, failed-check or unresolved; a status record is not an executed proof."@en .
-
-e:macroEvidenceChallengeStance a owl:DatatypeProperty ; rdfs:domain e:MacroEvidenceChallenge ; rdfs:range xsd:string ; rdfs:label "macroEvidenceChallengeStance"@en ; rdfs:comment "supporting, challenging, inconclusive or context-mismatch; not a truth value."@en .
-
-e:macroSourceAppraisalNotes a owl:DatatypeProperty ; rdfs:domain e:MacroSourceAppraisal ; rdfs:range xsd:string ; rdfs:label "macroSourceAppraisalNotes"@en ; rdfs:comment "Method, data, coverage, conflict of interest and provenance limitations; numerical citation counts do not establish truth."@en .
-
-e:macroClaimSynthesisStatus a owl:DatatypeProperty ; rdfs:domain e:MacroClaimSynthesis ; rdfs:range xsd:string ; rdfs:label "macroClaimSynthesisStatus"@en ; rdfs:comment "supported-with-caveats, contested, insufficient-evidence or unresolved."@en .
-
-e:macroClaimSynthesisLimitations a owl:DatatypeProperty ; rdfs:domain e:MacroClaimSynthesis ; rdfs:range xsd:string ; rdfs:label "macroClaimSynthesisLimitations"@en ; rdfs:comment "Explicit limitations and missing or competing evidence, always required."@en .
-
-e:macroEpistemicDecisionStatus a owl:DatatypeProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range xsd:string ; rdfs:label "macroEpistemicDecisionStatus"@en ; rdfs:comment "supported-with-caveats, contested, insufficient-evidence or unresolved; never asserted as absolute truth."@en .
-
-e:macroEpistemicDecisionRationale a owl:DatatypeProperty ; rdfs:domain e:MacroEpistemicDecision ; rdfs:range xsd:string ; rdfs:label "macroEpistemicDecisionRationale"@en ; rdfs:comment "Reasoning and qualifiers justifying the recorded epistemic status."@en .
-
-e:macroAccountingBridgeQualification a owl:DatatypeProperty ; rdfs:domain e:MacroAccountingBridge ; rdfs:range xsd:string ; rdfs:label "macroAccountingBridgeQualification"@en ; rdfs:comment "Measurement boundary, unit, calibration, transformation and edition differences."@en .
+e:ClassicalMacroeconomicModelFamily a owl:NamedIndividual,
+        e:MacroeconomicModelFamily ;
+    rdfs:label "classical macroeconomic models"@en ;
+    rdfs:comment "Family of classical macroeconomic representations, whose implications depend on specified competition, price and monetary assumptions."@en .
+
+e:DSGEMacroeconomicModelFamily a owl:NamedIndividual,
+        e:MacroeconomicModelFamily ;
+    rdfs:label "dynamic stochastic general equilibrium models"@en ;
+    rdfs:comment "Family of dynamic stochastic general equilibrium models, not synonymous with New Keynesian or RBC models."@en .
+
+e:KeynesianMacroeconomicModelFamily a owl:NamedIndividual,
+        e:MacroeconomicModelFamily ;
+    rdfs:label "Keynesian macroeconomic models"@en ;
+    rdfs:comment "Family of Keynesian macroeconomic representations; demand effects and adjustment are conditional, not universal."@en .
+
+e:MacroEmpiricalHypothesis a owl:Class ;
+    rdfs:label "MacroEmpiricalHypothesis"@en ;
+    rdfs:comment "A proposition about an economy that is empirically testable rather than implied directly by a mathematical model."@en ;
+    rdfs:subClassOf e:Proposition .
+
+e:MacroExpectationSpecification a owl:Class ;
+    rdfs:label "MacroExpectationSpecification"@en ;
+    rdfs:comment "Model-specific expectation formation assumption; rational, adaptive or heterogeneous expectations are alternatives."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroMarketStructureSpecification a owl:Class ;
+    rdfs:label "MacroMarketStructureSpecification"@en ;
+    rdfs:comment "An explicit market-structure convention such as perfect or imperfect competition, not a factual classification of an economy."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroModelledParticipant a owl:Class ;
+    rdfs:label "MacroModelledParticipant"@en ;
+    rdfs:comment "A household, firm, bank, government or policymaker represented within an identified macroeconomic model, not an actual statistical unit."@en ;
+    rdfs:subClassOf e:ModelAgentRepresentation .
+
+e:MacroMonetaryTransmissionSpecification a owl:Class ;
+    rdfs:label "MacroMonetaryTransmissionSpecification"@en ;
+    rdfs:comment "Proposed transmission mechanism with its monetary and institutional premises, not proof of causal effect."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroPolicyImplication a owl:Class ;
+    rdfs:label "MacroPolicyImplication"@en ;
+    rdfs:comment "A normative or counterfactual policy proposition that must not be conflated with a model prediction or an empirical observation."@en ;
+    rdfs:subClassOf e:Proposition .
+
+e:MacroPriceAdjustmentSpecification a owl:Class ;
+    rdfs:label "MacroPriceAdjustmentSpecification"@en ;
+    rdfs:comment "Model-specific description of nominal price and wage adjustment, including flexible, fixed, staggered and state-dependent arrangements."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroShockSpecification a owl:Class ;
+    rdfs:label "MacroShockSpecification"@en ;
+    rdfs:comment "Exogenous or endogenous disturbance in a named macroeconomic model, with declared interpretation."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroStructuralAssumption a owl:Class ;
+    rdfs:label "MacroStructuralAssumption"@en ;
+    rdfs:comment "An assumption about technology, adjustment, preferences, information or institutions in one particular model."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:NewKeynesianMacroeconomicModelFamily a owl:NamedIndividual,
+        e:MacroeconomicModelFamily ;
+    rdfs:label "New Keynesian macroeconomic models"@en ;
+    rdfs:comment "Family of dynamic models with explicitly stated New Keynesian assumptions such as monopolistic competition and nominal rigidities."@en .
+
+e:RealBusinessCycleModelFamily a owl:NamedIndividual,
+        e:MacroeconomicModelFamily ;
+    rdfs:label "real business cycle models"@en ;
+    rdfs:comment "Family of intertemporal real business cycle models whose shocks, technologies and market structures must be specified."@en .
+
+e:RepresentativeAgentAssumption a owl:Class ;
+    rdfs:label "RepresentativeAgentAssumption"@en ;
+    rdfs:comment "An explicit simplifying representation of one or more agents; not the assertion that actual agents are identical."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:macroAccountingBridgeQualification a owl:DatatypeProperty ;
+    rdfs:label "macroAccountingBridgeQualification"@en ;
+    rdfs:comment "Measurement boundary, unit, calibration, transformation and edition differences."@en ;
+    rdfs:domain e:MacroAccountingBridge ;
+    rdfs:range xsd:string .
+
+e:macroClaimSynthesisLimitations a owl:DatatypeProperty ;
+    rdfs:label "macroClaimSynthesisLimitations"@en ;
+    rdfs:comment "Explicit limitations and missing or competing evidence, always required."@en ;
+    rdfs:domain e:MacroClaimSynthesis ;
+    rdfs:range xsd:string .
+
+e:macroClaimSynthesisStatus a owl:DatatypeProperty ;
+    rdfs:label "macroClaimSynthesisStatus"@en ;
+    rdfs:comment "supported-with-caveats, contested, insufficient-evidence or unresolved."@en ;
+    rdfs:domain e:MacroClaimSynthesis ;
+    rdfs:range xsd:string .
+
+e:macroEpistemicDecisionRationale a owl:DatatypeProperty ;
+    rdfs:label "macroEpistemicDecisionRationale"@en ;
+    rdfs:comment "Reasoning and qualifiers justifying the recorded epistemic status."@en ;
+    rdfs:domain e:MacroEpistemicDecision ;
+    rdfs:range xsd:string .
+
+e:macroEpistemicDecisionStatus a owl:DatatypeProperty ;
+    rdfs:label "macroEpistemicDecisionStatus"@en ;
+    rdfs:comment "supported-with-caveats, contested, insufficient-evidence or unresolved; never asserted as absolute truth."@en ;
+    rdfs:domain e:MacroEpistemicDecision ;
+    rdfs:range xsd:string .
 
 e:macroEquilibriumCandidateStatus a owl:DatatypeProperty ;
-  rdfs:domain e:MacroEquilibriumCandidate ; rdfs:range xsd:string ;
-  rdfs:label "macro equilibrium candidate status"@en ;
-  rdfs:comment "Model-local candidate status as proposed, derived or unresolved. This field does not certify existence, uniqueness or empirical support."@en .
+    rdfs:label "macro equilibrium candidate status"@en ;
+    rdfs:comment "Model-local candidate status as proposed, derived or unresolved. This field does not certify existence, uniqueness or empirical support."@en ;
+    rdfs:domain e:MacroEquilibriumCandidate ;
+    rdfs:range xsd:string .
+
+e:macroEvidenceChallengeStance a owl:DatatypeProperty ;
+    rdfs:label "macroEvidenceChallengeStance"@en ;
+    rdfs:comment "supporting, challenging, inconclusive or context-mismatch; not a truth value."@en ;
+    rdfs:domain e:MacroEvidenceChallenge ;
+    rdfs:range xsd:string .
+
+e:macroModelDerivationAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "macroModelDerivationAssessmentStatus"@en ;
+    rdfs:comment "not-checked, checked-with-method, failed-check or unresolved; a status record is not an executed proof."@en ;
+    rdfs:domain e:MacroModelDerivationAssessment ;
+    rdfs:range xsd:string .
+
+e:macroSourceAppraisalNotes a owl:DatatypeProperty ;
+    rdfs:label "macroSourceAppraisalNotes"@en ;
+    rdfs:comment "Method, data, coverage, conflict of interest and provenance limitations; numerical citation counts do not establish truth."@en ;
+    rdfs:domain e:MacroSourceAppraisal ;
+    rdfs:range xsd:string .
+
+e:macroTheoreticalClaimKind a owl:DatatypeProperty ;
+    rdfs:label "macroTheoreticalClaimKind"@en ;
+    rdfs:comment "model-theorem, comparative-static, model-prediction or interpretation; not an empirical fact by default."@en ;
+    rdfs:domain e:MacroTheoreticalClaim ;
+    rdfs:range xsd:string .
 
 e:macroTheoreticalClaimScope a owl:DatatypeProperty ;
-  rdfs:domain e:MacroTheoreticalClaim ; rdfs:range xsd:string ;
-  rdfs:label "scope of the macroeconomic claim"@en ;
-  rdfs:comment "Text describing the model conditions under which the theoretical claim is considered. Premise adoption and transfer require separate records."@en .
+    rdfs:label "scope of the macroeconomic claim"@en ;
+    rdfs:comment "Text describing the model conditions under which the theoretical claim is considered. Premise adoption and transfer require separate records."@en ;
+    rdfs:domain e:MacroTheoreticalClaim ;
+    rdfs:range xsd:string .
 
-e:ClassicalMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
-  rdfs:label "classical macroeconomic models"@en ;
-  rdfs:comment "Family of classical macroeconomic representations, whose implications depend on specified competition, price and monetary assumptions."@en .
-
-e:KeynesianMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
-  rdfs:label "Keynesian macroeconomic models"@en ;
-  rdfs:comment "Family of Keynesian macroeconomic representations; demand effects and adjustment are conditional, not universal."@en .
-
-e:NewKeynesianMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
-  rdfs:label "New Keynesian macroeconomic models"@en ;
-  rdfs:comment "Family of dynamic models with explicitly stated New Keynesian assumptions such as monopolistic competition and nominal rigidities."@en .
-
-e:RealBusinessCycleModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
-  rdfs:label "real business cycle models"@en ;
-  rdfs:comment "Family of intertemporal real business cycle models whose shocks, technologies and market structures must be specified."@en .
-
-e:DSGEMacroeconomicModelFamily a owl:NamedIndividual, e:MacroeconomicModelFamily ;
-  rdfs:label "dynamic stochastic general equilibrium models"@en ;
-  rdfs:comment "Family of dynamic stochastic general equilibrium models, not synonymous with New Keynesian or RBC models."@en .
+e:macroeconomicModelCaseIdentifier a owl:DatatypeProperty ;
+    rdfs:label "macroeconomicModelCaseIdentifier"@en ;
+    rdfs:comment "Version-specific identifier for a model case."@en ;
+    rdfs:domain e:MacroeconomicModelCase ;
+    rdfs:range xsd:string .
 
 e:modelParameterName a owl:DatatypeProperty ;
-  rdfs:domain e:InformationContent ; rdfs:range xsd:string ;
-  rdfs:label "model parameter name"@en ;
-  rdfs:comment "Lexical name of a parameter within its identified model. The model and parameter specification establish the scope of the name."@en .
+    rdfs:label "model parameter name"@en ;
+    rdfs:comment "Lexical name of a parameter within its identified model. The model and parameter specification establish the scope of the name."@en ;
+    rdfs:domain e:InformationContent ;
+    rdfs:range xsd:string .
+
+<urn:effo:general-consolidation:domains/macroeconomic-models> a owl:Ontology ;
+    rdfs:label "EFFO Phase 4.2 macroeconomic models and evidence-aware model assessment"@en ;
+    rdfs:comment "Classifies formal macroeconomic models and evaluates conditional claims with explicit evidence, provenance, alternatives and defeaters; does not automatically infer truth from citation counts, journal publication or a model family."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/macroeconomics-national-accounts> .
+
+e:MacroAccountingBridge a owl:Class ;
+    rdfs:label "MacroAccountingBridge"@en ;
+    rdfs:comment "An explicit mapping from a model variable to a specified national-accounts aggregate, distinct from numerical equality."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroEquilibriumCandidate a owl:Class ;
+    rdfs:label "MacroEquilibriumCandidate"@en ;
+    rdfs:comment "Proposed equilibrium object whose existence, optimality, determinacy and empirical relevance require separate assessment."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroEvidenceChallenge a owl:Class ;
+    rdfs:label "MacroEvidenceChallenge"@en ;
+    rdfs:comment "A record of evidence that supports, contests or fails to resolve a specific model claim in a particular context."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroModelDerivationAssessment a owl:Class ;
+    rdfs:label "MacroModelDerivationAssessment"@en ;
+    rdfs:comment "An explicitly recorded mathematical or computational derivation check; a record does not prove calculation was independently executed."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroSourceAppraisal a owl:Class ;
+    rdfs:label "MacroSourceAppraisal"@en ;
+    rdfs:comment "A source-specific appraisal of method, independence, coverage, relevance and limitations; citations and publication do not establish truth."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroeconomicModelCase a owl:Class ;
+    rdfs:label "MacroeconomicModelCase"@en ;
+    rdfs:comment "A particular versioned formal macroeconomic specification that explicitly identifies a family, assumptions, and modelling scope."@en ;
+    rdfs:subClassOf e:ModelSpecification .
+
+e:MacroClaimSynthesis a owl:Class ;
+    rdfs:label "MacroClaimSynthesis"@en ;
+    rdfs:comment "An evidence-aware synthesis of competing claims with explicit conflict handling and an admissible uncertainty status."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroEpistemicDecision a owl:Class ;
+    rdfs:label "MacroEpistemicDecision"@en ;
+    rdfs:comment "A reviewable decision about support of one model claim in one context, not an autonomous determination of objective truth."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MacroTheoreticalClaim a owl:Class ;
+    rdfs:label "MacroTheoreticalClaim"@en ;
+    rdfs:comment "A conditional model-indexed theoretical proposition, distinct from statistical identities, evidence reports and policy evaluations."@en ;
+    rdfs:subClassOf e:Proposition .
+
+e:MacroeconomicModelFamily a owl:Class ;
+    rdfs:label "MacroeconomicModelFamily"@en ;
+    rdfs:comment "A family label used to classify models; never substitutes for a particular fully specified economic model."@en ;
+    rdfs:subClassOf e:InformationContent .
+

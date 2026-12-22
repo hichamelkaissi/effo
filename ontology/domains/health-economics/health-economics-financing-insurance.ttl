@@ -2,41 +2,29 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/health-economics-financing-insurance> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/health-economics-financing-insurance/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/health-economics-economic-evaluation>,
-             <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-foundations>,
-             <https://w3id.org/effo/ontology/domains/public-economics/public-finance-arrangements> ;
- rdfs:label "Health financing and insurance"@en ;
- rdfs:comment "Optional contextual descriptions connecting health financing, insurance, public finance, coverage and financial protection. Descriptions do not establish coverage, entitlement, legal status, payment, service receipt or a welfare conclusion."@en ;
- rdfs:seeAlso <https://www.who.int/activities/pooling>, <https://www.legislation.gov.uk/uksi/2001/544/contents>, <https://handbook.fca.org.uk/handbook/icobs2/icobs2s5>, <https://search.worldcat.org/title/health-economics/oclc/795175510> .
+e:HealthCoverageAssessment a owl:Class ;
+    rdfs:label "Health coverage assessment"@en ;
+    rdfs:comment "Contextual assessment of reported, proposed, modelled or hypothetical coverage of populations, services or costs. It is not itself a contractual coverage specification, a legal entitlement, service access, care received or evidence of adequate protection."@en ;
+    rdfs:subClassOf e:HealthFinancingAccount .
 
-e:HealthFinancingAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health financing account"@en ; rdfs:comment "A contextual description of reported, planned, modelled or hypothetical raising, pooling, allocation or payment of resources for health or care. Public, private, community, mixed and unfamiliar arrangements are possible; no actual financing, payment or insurance contract is implied."@en .
-e:HealthCoverageAssessment a owl:Class ; rdfs:subClassOf e:HealthFinancingAccount ;
- rdfs:label "Health coverage assessment"@en ; rdfs:comment "Contextual assessment of reported, proposed, modelled or hypothetical coverage of populations, services or costs. It is not itself a contractual coverage specification, a legal entitlement, service access, care received or evidence of adequate protection."@en .
-e:HealthFinancialProtectionAssessment a owl:Class ; rdfs:subClassOf e:HealthFinancingAccount ;
- rdfs:label "Health financial protection assessment"@en ; rdfs:comment "Contextual assessment of possible, reported or modelled financial exposure, protection or hardship associated with health and care. It does not establish actual expenditure, protection, poverty, legal liability or a universal criterion."@en .
+e:HealthFinancialProtectionAssessment a owl:Class ;
+    rdfs:label "Health financial protection assessment"@en ;
+    rdfs:comment "Contextual assessment of possible, reported or modelled financial exposure, protection or hardship associated with health and care. It does not establish actual expenditure, protection, poverty, legal liability or a universal criterion."@en ;
+    rdfs:subClassOf e:HealthFinancingAccount .
 
-e:healthFinancingAccountSubject a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:Entity ;
- rdfs:label "has health financing account subject"@en ; rdfs:comment "Population, service, arrangement, organisation or other subject considered, without establishing actual participation or entitlement."@en .
-e:healthFinancingAccountContext a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:Context ;
- rdfs:label "has health financing account context"@en ; rdfs:comment "Temporal, geographic, institutional, perspective or model scope of the financing account."@en .
-e:healthFinancingAccountProposition a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:Proposition ;
- rdfs:label "has health financing account proposition"@en ; rdfs:comment "Claim or assumption considered in the account, not an assertion that it is true or legally applicable."@en .
-e:healthFinancingAccountSource a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has health financing account source"@en ; rdfs:comment "Versioned source associated with the account; this does not attribute every claim or prove its truth."@en .
-e:healthFinancingInsuranceArrangement a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:InsuranceArrangementAccount ;
- rdfs:label "considers health insurance arrangement account"@en ; rdfs:comment "Insurance or analogous risk-sharing description considered for the financing account, not an issued policy, actual contract or guarantee of coverage."@en .
-e:healthFinancingInsuranceCoverage a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:InsuranceCoverageSpecification ;
- rdfs:label "considers health insurance coverage specification"@en ; rdfs:comment "Coverage specification considered in the financing account; neither eligibility, legal enforceability, claim approval nor receipt of care follows."@en .
-e:healthFinancingPublicArrangement a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:PublicFinanceArrangementSpecification ;
- rdfs:label "considers health public finance arrangement"@en ; rdfs:comment "Public or collective financing description considered by the account, without assuming actual public spending or tax incidence."@en .
-e:healthFinancingServiceAccount a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:HealthServiceAccount ;
- rdfs:label "considers financed health service account"@en ; rdfs:comment "Health-service description considered in the financing account, not proof of provision, access, payment or effectiveness."@en .
-e:healthFinancingCostAccount a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:HealthCostAccount ;
- rdfs:label "considers health financing cost account"@en ; rdfs:comment "A cost description considered in the account; the link does not assert payment, a particular payer or financial hardship."@en .
-e:healthFinancingCoverageAssessment a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:HealthCoverageAssessment ;
- rdfs:label "considers health coverage assessment"@en ; rdfs:comment "A separate contextual coverage assessment, which may be uncertain, incomplete or contested."@en .
-e:healthFinancingEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:HealthFinancingAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has health financing evidence assessment"@en ; rdfs:comment "Separate assessment of supporting or challenging evidence; its existence does not establish support, completeness or causation."@en .
+<urn:effo:general-consolidation:domains/health-economics-financing-insurance> a owl:Ontology ;
+    rdfs:label "Health financing and insurance"@en ;
+    rdfs:comment "Optional contextual descriptions connecting health financing, insurance, public finance, coverage and financial protection. Descriptions do not establish coverage, entitlement, legal status, payment, service receipt or a welfare conclusion."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/icobs2/icobs2s5>,
+        <https://search.worldcat.org/title/health-economics/oclc/795175510>,
+        <https://www.legislation.gov.uk/uksi/2001/544/contents>,
+        <https://www.who.int/activities/pooling> ;
+    owl:imports <urn:effo:general-consolidation:domains/actuarial-finance-insurance-foundations>,
+        <urn:effo:general-consolidation:domains/health-economics-economic-evaluation>,
+        <urn:effo:general-consolidation:domains/public-economics/public-finance-arrangements> .
+
+e:HealthFinancingAccount a owl:Class ;
+    rdfs:label "Health financing account"@en ;
+    rdfs:comment "A contextual description of reported, planned, modelled or hypothetical raising, pooling, allocation or payment of resources for health or care. Public, private, community, mixed and unfamiliar arrangements are possible; no actual financing, payment or insurance contract is implied."@en ;
+    rdfs:subClassOf e:InformationContent .
+

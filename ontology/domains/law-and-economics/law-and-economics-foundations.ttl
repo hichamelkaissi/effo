@@ -2,37 +2,26 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/law-and-economics-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/rights-obligations>, <https://w3id.org/effo/ontology/core/decisions> ;
- rdfs:label "Law and economics foundations"@en ;
- rdfs:comment "Contextual descriptions and assessments of legal and non-legal institutions, rules, conduct and economic consequences; propositions and descriptions do not establish legal effect or empirical causation."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2015/15/contents>, <https://www.legislation.gov.uk/ukpga/1998/42/section/3> .
+e:LawAndEconomicsAssessment a owl:Class ;
+    rdfs:label "Law and economics assessment"@en ;
+    rdfs:comment "A contextual assessment of legal or informal arrangements and their possible economic, social or behavioural implications; it does not establish a legal outcome, empirical effect or normative conclusion."@en ;
+    rdfs:subClassOf e:LawAndEconomicsAccount .
 
-e:LawAndEconomicsAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Law and economics account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical legal or informal arrangements, behaviour or economic consequences. It is not itself a legal rule, an entitlement, a legal decision or an observed effect."@en .
-e:LegalArrangementAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
- rdfs:label "Legal arrangement account"@en ; rdfs:comment "A contextual description of reported, proposed, contested, modelled or hypothetical legal arrangements, interpretations or legal institutions; it does not establish validity, legal applicability or enforcement."@en .
-e:LawAndEconomicsAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount ;
- rdfs:label "Law and economics assessment"@en ; rdfs:comment "A contextual assessment of legal or informal arrangements and their possible economic, social or behavioural implications; it does not establish a legal outcome, empirical effect or normative conclusion."@en .
+e:LegalArrangementAccount a owl:Class ;
+    rdfs:label "Legal arrangement account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, contested, modelled or hypothetical legal arrangements, interpretations or legal institutions; it does not establish validity, legal applicability or enforcement."@en ;
+    rdfs:subClassOf e:LawAndEconomicsAccount .
 
-e:lawAndEconomicsSubject a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:Entity ;
- rdfs:label "has law and economics subject"@en ; rdfs:comment "A subject considered by an account, such as a person, organisation, resource, institutional arrangement or model case; no legal role, participation or liability follows."@en .
-e:lawAndEconomicsContext a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:Context ;
- rdfs:label "has law and economics context"@en ; rdfs:comment "A jurisdictional, temporal, institutional, analytical or other context of the account; association alone does not establish jurisdiction or legal applicability."@en .
-e:lawAndEconomicsProposition a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in law and economics"@en ; rdfs:comment "A claim, interpretation or assumption considered in the account; the claim is not thereby asserted as true or legally operative."@en .
-e:lawAndEconomicsSource a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has law and economics source"@en ; rdfs:comment "A source version associated with the account; its accuracy, authority and applicability require separate assessment."@en .
-e:lawAndEconomicsEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has law and economics evidence assessment"@en ; rdfs:comment "An evidence assessment considered in an account; association does not establish evidential support or truth."@en .
-e:lawAndEconomicsArrangementAccount a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAccount ; rdfs:range e:LegalArrangementAccount ;
- rdfs:label "considers legal arrangement account"@en ; rdfs:comment "A legal arrangement description considered in an account, without establishing its existence, validity or enforcement."@en .
-e:legalArrangementRule a owl:ObjectProperty ; rdfs:domain e:LegalArrangementAccount ; rdfs:range e:LegalRule ;
- rdfs:label "considers identified legal rule in legal arrangement"@en ; rdfs:comment "An identified legal rule considered in a legal arrangement account. This link types the target as a LegalRule; it does not establish applicability or enforcement. For a disputed or hypothetical rule use an account or proposition instead."@en .
-e:legalArrangementRuleText a owl:ObjectProperty ; rdfs:domain e:LegalArrangementAccount ; rdfs:range e:LegalRuleText ;
- rdfs:label "considers legal rule text in legal arrangement"@en ; rdfs:comment "Recorded text expressing a legal rule, distinct from the rule itself; no interpretation, current validity or application follows."@en .
-e:lawAndEconomicsMechanismRecord a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAssessment ; rdfs:range e:EconomicMechanismRecord ;
- rdfs:label "considers mechanism record in law and economics assessment"@en ; rdfs:comment "An attributed or model-relative economic mechanism considered in an assessment; association does not establish a causal effect or assume a universal behavioural model."@en .
-e:lawAndEconomicsIncentiveDescription a owl:ObjectProperty ; rdfs:domain e:LawAndEconomicsAssessment ; rdfs:range e:IncentiveDescription ;
- rdfs:label "considers incentive description in law and economics assessment"@en ; rdfs:comment "A contextual incentive description considered in an assessment, without establishing an actual response or effective incentive."@en .
+<urn:effo:general-consolidation:domains/law-and-economics-foundations> a owl:Ontology ;
+    rdfs:label "Law and economics foundations"@en ;
+    rdfs:comment "Contextual descriptions and assessments of legal and non-legal institutions, rules, conduct and economic consequences; propositions and descriptions do not establish legal effect or empirical causation."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1998/42/section/3>,
+        <https://www.legislation.gov.uk/ukpga/2015/15/contents> ;
+    owl:imports <urn:effo:general-consolidation:core/decisions>,
+        <urn:effo:general-consolidation:core/rights-obligations> .
+
+e:LawAndEconomicsAccount a owl:Class ;
+    rdfs:label "Law and economics account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical legal or informal arrangements, behaviour or economic consequences. It is not itself a legal rule, an entitlement, a legal decision or an observed effect."@en ;
+    rdfs:subClassOf e:InformationContent .
+

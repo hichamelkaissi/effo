@@ -1,39 +1,37 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/information-economics-mechanisms-and-allocation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-mechanisms-and-allocation/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/information-economics-incentives-and-participation>, <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> ;
- rdfs:label "Mechanisms and allocation"@en ;
- rdfs:comment "Contextual specifications of mechanisms, messages and allocation rules and assessments of their possible outcomes; descriptions do not establish actual implementation or allocation."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2023/54/section/19>, <https://www.legislation.gov.uk/ukpga/2023/54/section/12> .
-e:MechanismDesignSpecification a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
- rdfs:label "Mechanism design specification"@en ; rdfs:comment "A contextual description of a proposed, reported, modelled or hypothetical arrangement relating participants, information, actions and outcomes; it does not establish implementation, feasibility, incentive compatibility or efficiency."@en .
-e:MechanismMessageSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Mechanism message specification"@en ; rdfs:comment "A description of possible messages, reports, signals or actions considered in a mechanism; it is not an actual communication or a truthful report."@en .
-e:AllocationRuleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Allocation rule specification"@en ; rdfs:comment "A description of a proposed, reported or modelled rule relating inputs, information or choices to allocations or outcomes. It need not be deterministic, complete or feasible and is not an actual allocation."@en .
-e:MechanismOutcomeAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ;
- rdfs:label "Mechanism outcome account"@en ; rdfs:comment "A contextual description of a proposed, predicted, reported or hypothetical outcome or allocation associated with a mechanism; no implementation, equilibrium, feasibility or welfare result follows."@en .
-e:MechanismDesignAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAssessment ;
- rdfs:label "Mechanism design assessment"@en ; rdfs:comment "A contextual assessment of possible properties, assumptions or consequences of a mechanism or allocation; it does not establish feasibility, incentive compatibility, participation, causation or optimality."@en .
-e:mechanismDesignMessageSpecification a owl:ObjectProperty ; rdfs:domain e:MechanismDesignSpecification ; rdfs:range e:MechanismMessageSpecification ;
- rdfs:label "considers message specification in mechanism design"@en ; rdfs:comment "A description of possible messages or actions; no actual report or action follows."@en .
-e:mechanismDesignAllocationRule a owl:ObjectProperty ; rdfs:domain e:MechanismDesignSpecification ; rdfs:range e:AllocationRuleSpecification ;
- rdfs:label "considers allocation rule in mechanism design"@en ; rdfs:comment "A rule description considered in a design; no actual assignment, implementation or legal applicability follows."@en .
-e:mechanismDesignParticipantSubject a owl:ObjectProperty ; rdfs:domain e:MechanismDesignSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:informationEconomicsSubject ;
- rdfs:label "considers participant subject in mechanism design"@en ; rdfs:comment "A person, group, model participant or other subject considered in a design, without establishing actual participation or agency."@en .
-e:mechanismDesignProposition a owl:ObjectProperty ; rdfs:domain e:MechanismDesignSpecification ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
- rdfs:label "considers proposition in mechanism design"@en ; rdfs:comment "An attributed, model-relative or hypothetical proposition concerning a design; it is not asserted as true or implemented."@en .
-e:mechanismDesignOutcomeAccount a owl:ObjectProperty ; rdfs:domain e:MechanismDesignSpecification ; rdfs:range e:MechanismOutcomeAccount ;
- rdfs:label "considers outcome account in mechanism design"@en ; rdfs:comment "An outcome description associated with a design, without asserting that the outcome occurred or is achievable."@en .
-e:mechanismOutcomeEconomicAllocation a owl:ObjectProperty ; rdfs:domain e:MechanismOutcomeAccount ; rdfs:range e:AllocationSpecification ;
- rdfs:label "considers economic allocation in mechanism outcome account"@en ; rdfs:comment "An existing candidate commodity or plan allocation specification; no actual assignment, feasibility or efficiency follows. Broader non-economic outcomes need not use this relation."@en .
-e:mechanismDesignAssessmentSpecification a owl:ObjectProperty ; rdfs:domain e:MechanismDesignAssessment ; rdfs:range e:MechanismDesignSpecification ;
- rdfs:label "considers specification in mechanism design assessment"@en ; rdfs:comment "A mechanism description considered by an assessment, without certifying any property or outcome."@en .
-e:mechanismDesignAssessmentIncentiveAssessment a owl:ObjectProperty ; rdfs:domain e:MechanismDesignAssessment ; rdfs:range e:IncentiveCompatibilityAssessment ;
- rdfs:label "considers incentive assessment in mechanism design assessment"@en ; rdfs:comment "A related incentive assessment; no satisfaction of incentive conditions follows."@en .
-e:mechanismDesignAssessmentParticipationAssessment a owl:ObjectProperty ; rdfs:domain e:MechanismDesignAssessment ; rdfs:range e:ParticipationConditionAssessment ;
- rdfs:label "considers participation assessment in mechanism design assessment"@en ; rdfs:comment "A related participation assessment, without establishing participation or satisfaction of any condition."@en .
-e:mechanismDesignAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:MechanismDesignAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:informationEconomicsProposition ;
- rdfs:label "considers proposition in mechanism design assessment"@en ; rdfs:comment "An attributed or hypothetical proposition about mechanism properties, outcomes or assumptions; association does not establish truth or proof."@en .
+
+e:AllocationRuleSpecification a owl:Class ;
+    rdfs:label "Allocation rule specification"@en ;
+    rdfs:comment "A description of a proposed, reported or modelled rule relating inputs, information or choices to allocations or outcomes. It need not be deterministic, complete or feasible and is not an actual allocation."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MechanismDesignAssessment a owl:Class ;
+    rdfs:label "Mechanism design assessment"@en ;
+    rdfs:comment "A contextual assessment of possible properties, assumptions or consequences of a mechanism or allocation; it does not establish feasibility, incentive compatibility, participation, causation or optimality."@en ;
+    rdfs:subClassOf e:InformationEconomicsAssessment .
+
+e:MechanismDesignSpecification a owl:Class ;
+    rdfs:label "Mechanism design specification"@en ;
+    rdfs:comment "A contextual description of a proposed, reported, modelled or hypothetical arrangement relating participants, information, actions and outcomes; it does not establish implementation, feasibility, incentive compatibility or efficiency."@en ;
+    rdfs:subClassOf e:InformationEconomicsAccount .
+
+e:MechanismMessageSpecification a owl:Class ;
+    rdfs:label "Mechanism message specification"@en ;
+    rdfs:comment "A description of possible messages, reports, signals or actions considered in a mechanism; it is not an actual communication or a truthful report."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MechanismOutcomeAccount a owl:Class ;
+    rdfs:label "Mechanism outcome account"@en ;
+    rdfs:comment "A contextual description of a proposed, predicted, reported or hypothetical outcome or allocation associated with a mechanism; no implementation, equilibrium, feasibility or welfare result follows."@en ;
+    rdfs:subClassOf e:InformationEconomicsAccount .
+
+<urn:effo:general-consolidation:domains/information-economics-mechanisms-and-allocation> a owl:Ontology ;
+    rdfs:label "Mechanisms and allocation"@en ;
+    rdfs:comment "Contextual specifications of mechanisms, messages and allocation rules and assessments of their possible outcomes; descriptions do not establish actual implementation or allocation."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2023/54/section/12>,
+        <https://www.legislation.gov.uk/ukpga/2023/54/section/19> ;
+    owl:imports <urn:effo:general-consolidation:domains/information-economics-incentives-and-participation>,
+        <urn:effo:general-consolidation:domains/microeconomics-general-equilibrium> .
+

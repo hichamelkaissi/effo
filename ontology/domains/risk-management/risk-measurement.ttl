@@ -2,74 +2,13 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/risk-management/risk-measurement> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/risk-management/risk-measurement/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/risk-management/risk-situations> ;
-  rdfs:label "EFFO R2 contextual risk measurement"@en ;
-  rdfs:comment "Optional open-world, domain-neutral semantics for proposed and reported risk measurement. Distinguishes risk situations, measure specifications, model or data assumptions, estimates, evidence and outcomes. No numeric, stochastic, VaR/ES, coherence, regulatory, independence, or empirical-certainty requirement is built in."@en .
-
 e:RiskMeasurementSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Risk measurement specification"@en ;
-  rdfs:comment "Attributed and potentially incomplete description of how a possible risk is measured, compared or assessed under a local criterion, model and context. It is not a realised loss, a calculation event, an estimate itself, a regulatory capital requirement or evidence of predictive validity. Quantitative, qualitative, robust, dynamic and unfamiliar methods are all permitted."@en .
+    rdfs:label "Risk measurement specification"@en ;
+    rdfs:comment "Attributed and potentially incomplete description of how a possible risk is measured, compared or assessed under a local criterion, model and context. It is not a realised loss, a calculation event, an estimate itself, a regulatory capital requirement or evidence of predictive validity. Quantitative, qualitative, robust, dynamic and unfamiliar methods are all permitted."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:riskMeasurementSituation a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:RiskSituationSpecification ;
-  rdfs:label "Risk situation under assessment"@en ;
-  rdfs:comment "Identified R1 risk situation to which this specification applies; no measurement or outcome follows by association."@en .
-
-e:riskMeasurementTarget a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:Entity ;
-  rdfs:label "Measurement target"@en ;
-  rdfs:comment "Identified position, activity, environment, portfolio or other subject whose risk is considered. May differ from the R1 situation subject."@en .
-
-e:riskMeasurementCriterion a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:InformationContent ;
-  rdfs:label "Risk measure or criterion"@en ;
-  rdfs:comment "Locally specified risk measure, risk functional, ordering, scenario criterion or qualitative assessment criterion. VaR, ES and robust or novel measures are examples, not required subclasses or calibrated probabilities."@en .
-
-e:riskMeasurementMethod a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:InformationContent ;
-  rdfs:label "Risk estimation or assessment method"@en ;
-  rdfs:comment "Methodological description used or proposed in measuring risk, including model-free, empirical, statistical and other approaches; not automatically an executed calculation."@en .
-
-e:riskMeasurementModel a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "Measurement model specification"@en ;
-  rdfs:comment "Identified model or assumptions governing the interpretation of this measurement; alternative models and model-free descriptions remain possible."@en .
-
-e:riskMeasurementHorizon a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:TemporalContext ;
-  rdfs:label "Measurement horizon"@en ;
-  rdfs:comment "Horizon relevant to interpreting the result, distinct from training-data dates, observation times and availability dates."@en .
-
-e:riskMeasurementCondition a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "Measurement condition"@en ;
-  rdfs:comment "Assumption, applicability premise or interpretive qualification; the link does not warrant the premise."@en .
-
-e:riskMeasurementInput a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:Entity ;
-  rdfs:label "Measurement input"@en ;
-  rdfs:comment "Any observations, loss data, scenario, simulation or other input considered; a proposed input is not proof that data were consumed or available."@en .
-
-e:riskMeasurementEstimate a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:InformationContent ;
-  rdfs:label "Reported estimate or result"@en ;
-  rdfs:comment "A separately represented estimate, report or result for the measure; no adequacy, accuracy, calibration, realised loss, capital requirement or probability assertion is entailed."@en .
-
-e:riskMeasurementEvaluation a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:EvidenceAssessment ;
-  rdfs:label "Evidence-qualified evaluation"@en ;
-  rdfs:comment "Associated assessment concerning methods, estimates or their interpretation. The assessment may be positive, contested, negative or incomplete."@en .
-
-e:riskMeasurementUncertainty a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:UncertaintyDescription ;
-  rdfs:label "Risk measurement uncertainty"@en ;
-  rdfs:comment "Method-qualified description of uncertainty, including uncertainty not reducible to a single probabilistic parameter."@en .
-
-e:riskMeasurementSource a owl:ObjectProperty ;
-  rdfs:domain e:RiskMeasurementSpecification ; rdfs:range e:SourceVersion ;
-  rdfs:label "Measurement source version"@en ;
-  rdfs:comment "Source version for the measurement description; source attribution is not independent verification."@en .
+<urn:effo:general-consolidation:domains/risk-management/risk-measurement> a owl:Ontology ;
+    rdfs:label "EFFO R2 contextual risk measurement"@en ;
+    rdfs:comment "Optional open-world, domain-neutral semantics for proposed and reported risk measurement. Distinguishes risk situations, measure specifications, model or data assumptions, estimates, evidence and outcomes. No numeric, stochastic, VaR/ES, coherence, regulatory, independence, or empirical-certainty requirement is built in."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/risk-management/risk-situations> .
 

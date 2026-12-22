@@ -1,61 +1,15 @@
-# FIR4: contextual supervisory review; not a supervisory act or regulatory compliance certificate.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/supervisory-review> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/supervisory-review/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/regulatory-perimeter-assessment>,
-             <https://w3id.org/effo/ontology/domains/banking-institutional-oversight> ;
- rdfs:label "EFFO contextual supervisory review"@en ;
- rdfs:comment "Describes attributed supervisory reviews, risk judgements and contemplated interventions without treating reports as events, recommendations as executed measures, claims as truth, or Basel principles as universally binding domestic law. Avoids bank-only and jurisdiction-specific closed taxonomies; applicable to novel financial and non-financial institutions. Sources inform the modelling but remain distinct from legal enactments."@en .
-
 e:SupervisoryReviewSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Supervisory review specification"@en ;
- rdfs:comment "A context-, source- and potentially model-qualified account of supervisory examination, risk appraisal, intended monitoring or proposed intervention. This informational object is not itself a legally empowered supervisor, examination event, enforcement action, verified non-compliance or actual effect."@en .
+    rdfs:label "Supervisory review specification"@en ;
+    rdfs:comment "A context-, source- and potentially model-qualified account of supervisory examination, risk appraisal, intended monitoring or proposed intervention. This informational object is not itself a legally empowered supervisor, examination event, enforcement action, verified non-compliance or actual effect."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:supervisionSubject a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:Entity ;
- rdfs:label "Supervision Subject"@en ;
- rdfs:comment "Actor, system or arrangement being reviewed; not necessarily a legally regulated institution."@en .
+<urn:effo:general-consolidation:domains/financial-institutions-regulation/supervisory-review> a owl:Ontology ;
+    rdfs:label "EFFO contextual supervisory review"@en ;
+    rdfs:comment "Describes attributed supervisory reviews, risk judgements and contemplated interventions without treating reports as events, recommendations as executed measures, claims as truth, or Basel principles as universally binding domestic law. Avoids bank-only and jurisdiction-specific closed taxonomies; applicable to novel financial and non-financial institutions. Sources inform the modelling but remain distinct from legal enactments."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/banking-institutional-oversight>,
+        <urn:effo:general-consolidation:domains/financial-institutions-regulation/regulatory-perimeter-assessment> .
 
-e:supervisionOversightAccount a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:InstitutionalOversightSpecification ;
- rdfs:label "Supervision OversightAccount"@en ;
- rdfs:comment "Existing attributed oversight account; this link does not verify supervisory power."@en .
-
-e:supervisionPerimeterAccount a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:RegulatoryPerimeterAssessment ;
- rdfs:label "Supervision PerimeterAccount"@en ;
- rdfs:comment "Existing regulatory perimeter account; no applicability or licence determination follows."@en .
-
-e:supervisionRiskAccount a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "Supervision RiskAccount"@en ;
- rdfs:comment "Attributed account of risks, resilience, controls, conduct or possible harm; no measured risk follows."@en .
-
-e:supervisionProposition a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:Proposition ;
- rdfs:label "Supervision Proposition"@en ;
- rdfs:comment "A potentially competing supervisory conclusion, prediction or concern; not established truth."@en .
-
-e:supervisionDecisionSituation a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:DecisionSituation ;
- rdfs:label "Supervision DecisionSituation"@en ;
- rdfs:comment "Possible decision alternatives such as further inquiry or proposed intervention; no decision is executed."@en .
-
-e:supervisionContext a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:Context ;
- rdfs:label "Supervision Context"@en ;
- rdfs:comment "Time, jurisdiction, model and risk horizon of the review, without universalising any rule."@en .
-
-e:supervisionSource a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "Supervision Source"@en ;
- rdfs:comment "Versioned documentary basis of the account; citation is not automatic validation."@en .
-
-e:supervisionEvidenceAssessment a owl:ObjectProperty ;
- rdfs:domain e:SupervisoryReviewSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "Supervision EvidenceAssessment"@en ;
- rdfs:comment "Separate appraisal of supporting, challenging or indeterminate evidence; not certification of an outcome."@en .

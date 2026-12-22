@@ -1,54 +1,65 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-technology> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-technology/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-le2> ;
-  rdfs:label "EFFO LE4 technology tasks and labour"@en ;
-  rdfs:comment "Represents tasks, capabilities, exposure, complementarity, displacement and adoption without asserting that technology necessarily replaces labour."@en .
+e:LabourTaskReallocationAssessment a owl:Class ;
+    rdfs:label "Labour Task Reallocation Assessment"@en ;
+    rdfs:comment "Assessment of observed or hypothetical redistribution of tasks between people, organisations and systems."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourTaskDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Task Description"@en ; rdfs:comment "Description of a work task independently of its performer, technology or classification code."@en .
-e:LabourTechnologyDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Technology Description"@en ; rdfs:comment "Description of a technique, tool, automation or AI capability in a defined context; not an actual deployment."@en .
-e:LabourTechnologyAdoptionEpisode a owl:Class ; rdfs:subClassOf e:EconomicActivity ;
-  rdfs:label "Labour Technology Adoption Episode"@en ; rdfs:comment "Actual deployment or integration of a technology into a work or production setting."@en .
-e:LabourTaskTechnologyRelation a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Task Technology Relation"@en ; rdfs:comment "Qualified description of possible or observed task-level automation, augmentation or complementarity."@en .
-e:LabourTechnologyExposureAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Technology Exposure Assessment"@en ; rdfs:comment "Model- or evidence-qualified extent to which tasks or engagements might be affected by a technology."@en .
-e:LabourTaskReallocationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Task Reallocation Assessment"@en ; rdfs:comment "Assessment of observed or hypothetical redistribution of tasks between people, organisations and systems."@en .
-e:LabourTechnologyEffectHypothesis a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Technology Effect Hypothesis"@en ; rdfs:comment "Hypothesis concerning technology, productivity, employment, wages or job quality; not an inevitable consequence."@en .
+e:LabourTaskTechnologyRelation a owl:Class ;
+    rdfs:label "Labour Task Technology Relation"@en ;
+    rdfs:comment "Qualified description of possible or observed task-level automation, augmentation or complementarity."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:labourTaskClaim a owl:ObjectProperty ; rdfs:domain e:LabourTaskDescription ; rdfs:range e:Proposition ;
-  rdfs:label "labourTaskClaim"@en ; rdfs:comment "Scoped description of task requirements, conditions or classification."@en .
-e:labourTechnologyClaim a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyDescription ; rdfs:range e:Proposition ;
-  rdfs:label "labourTechnologyClaim"@en ; rdfs:comment "Claim describing technology capabilities and limitations."@en .
-e:labourAdoptedTechnology a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyAdoptionEpisode ; rdfs:range e:LabourTechnologyDescription ;
-  rdfs:label "labourAdoptedTechnology"@en ; rdfs:comment "Technology description associated with an actual adoption episode."@en .
-e:labourTechnologyAffectedTask a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyExposureAssessment ; rdfs:range e:LabourTaskDescription ;
-  rdfs:label "labourTechnologyAffectedTask"@en ; rdfs:comment "Task considered in a scoped technology-exposure assessment."@en .
-e:labourTaskAssociatedEngagement a owl:ObjectProperty ; rdfs:domain e:LabourTaskDescription ; rdfs:range e:LabourEngagement ;
-  rdfs:label "labourTaskAssociatedEngagement"@en ; rdfs:comment "Engagement involving the task, when explicitly documented."@en .
-e:labourExposureEngagement a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyExposureAssessment ; rdfs:range e:LabourEngagement ;
-  rdfs:label "labourExposureEngagement"@en ; rdfs:comment "Derived or explicitly asserted structural connection to an engagement; not proof of displacement."@en .
-e:labourExposureTechnology a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyExposureAssessment ; rdfs:range e:LabourTechnologyDescription ;
-  rdfs:label "labourExposureTechnology"@en ; rdfs:comment "Technology associated with the scoped exposure assessment."@en .
-e:labourExposureClaim a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyExposureAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourExposureClaim"@en ; rdfs:comment "Evidence-qualified exposure finding, never automatically a job loss."@en .
-e:labourTaskTechnologyClaim a owl:ObjectProperty ; rdfs:domain e:LabourTaskTechnologyRelation ; rdfs:range e:Proposition ;
-  rdfs:label "labourTaskTechnologyClaim"@en ; rdfs:comment "Conditional task-technology relationship; absence does not entail impossibility."@en .
-e:labourTaskReallocationClaim a owl:ObjectProperty ; rdfs:domain e:LabourTaskReallocationAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourTaskReallocationClaim"@en ; rdfs:comment "Claim of actual or possible reallocation, distinct from observed job loss."@en .
-e:labourTechnologyEffectModel a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyEffectHypothesis ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourTechnologyEffectModel"@en ; rdfs:comment "Model specifying assumptions under which a technology effect may obtain."@en .
-e:labourTechnologyEffectClaim a owl:ObjectProperty ; rdfs:domain e:LabourTechnologyEffectHypothesis ; rdfs:range e:Proposition ;
-  rdfs:label "labourTechnologyEffectClaim"@en ; rdfs:comment "Conditional technology-effect hypothesis rather than a universally true causal statement."@en .
+e:LabourTechnologyDescription a owl:Class ;
+    rdfs:label "Labour Technology Description"@en ;
+    rdfs:comment "Description of a technique, tool, automation or AI capability in a defined context; not an actual deployment."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourTechnologyAdoptionEpisode .
 
-# Structural navigation across a documented task association. Exposure never entails job destruction.
-e:labourExposureEngagement owl:propertyChainAxiom ( e:labourTechnologyAffectedTask e:labourTaskAssociatedEngagement ) .
-e:LabourTechnologyDescription owl:disjointWith e:LabourTechnologyAdoptionEpisode .
+e:LabourTechnologyEffectHypothesis a owl:Class ;
+    rdfs:label "Labour Technology Effect Hypothesis"@en ;
+    rdfs:comment "Hypothesis concerning technology, productivity, employment, wages or job quality; not an inevitable consequence."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:labourExposureEngagement a owl:ObjectProperty ;
+    rdfs:label "labourExposureEngagement"@en ;
+    rdfs:comment "Derived or explicitly asserted structural connection to an engagement; not proof of displacement."@en ;
+    rdfs:domain e:LabourTechnologyExposureAssessment ;
+    rdfs:range e:LabourEngagement ;
+    owl:propertyChainAxiom ( e:labourTechnologyAffectedTask e:labourTaskAssociatedEngagement ) .
+
+<urn:effo:general-consolidation:domains/labour-economics-technology> a owl:Ontology ;
+    rdfs:label "EFFO LE4 technology tasks and labour"@en ;
+    rdfs:comment "Represents tasks, capabilities, exposure, complementarity, displacement and adoption without asserting that technology necessarily replaces labour."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-le2> .
+
+e:LabourTechnologyAdoptionEpisode a owl:Class ;
+    rdfs:label "Labour Technology Adoption Episode"@en ;
+    rdfs:comment "Actual deployment or integration of a technology into a work or production setting."@en ;
+    rdfs:subClassOf e:EconomicActivity .
+
+e:labourTaskAssociatedEngagement a owl:ObjectProperty ;
+    rdfs:label "labourTaskAssociatedEngagement"@en ;
+    rdfs:comment "Engagement involving the task, when explicitly documented."@en ;
+    rdfs:domain e:LabourTaskDescription ;
+    rdfs:range e:LabourEngagement .
+
+e:labourTechnologyAffectedTask a owl:ObjectProperty ;
+    rdfs:label "labourTechnologyAffectedTask"@en ;
+    rdfs:comment "Task considered in a scoped technology-exposure assessment."@en ;
+    rdfs:domain e:LabourTechnologyExposureAssessment ;
+    rdfs:range e:LabourTaskDescription .
+
+e:LabourTaskDescription a owl:Class ;
+    rdfs:label "Labour Task Description"@en ;
+    rdfs:comment "Description of a work task independently of its performer, technology or classification code."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourTechnologyExposureAssessment a owl:Class ;
+    rdfs:label "Labour Technology Exposure Assessment"@en ;
+    rdfs:comment "Model- or evidence-qualified extent to which tasks or engagements might be affected by a technology."@en ;
+    rdfs:subClassOf e:InformationContent .
 

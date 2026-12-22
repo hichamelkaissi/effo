@@ -1,294 +1,110 @@
-# FM10: epistemic generalisation and guarded Financial Mathematics knowledge-graph indexing.
-# Importing or describing a rule, source, mathematical theorem, price, scenario or model
-# does not assert validity, compliance, observed event, knowledge or source endorsement.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-epistemic-generalisation/0.1.0-alpha.6> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-numerical-calibration-simulation>,
-             <https://w3id.org/effo/ontology/epistemic-evaluation>,
-             <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
-             <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference> ;
- rdfs:label "EFFO FM10: epistemic generalisation and knowledge-graph reasoning"@en ;
- rdfs:comment "Opt-in epistemic synthesis of FM1-FM9 with canonical EFFO evaluation, guarded analogy and scoped-inference modules. Statements are source attributed, premise dependent and revisable. Three navigation-only property chains index reported claims, versioned sources and possible defeaters. Neither an OWL import nor a model-level conditional derivation establishes truth, economic reality, causation, regulatory applicability or model correctness."@en ;
- rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm>,
-              <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
-              <https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss>,
-              <https://www.w3.org/TR/owl2-syntax/>,
-              <https://www.w3.org/TR/prov-o/>,
-              <https://doi.org/10.1007/978-3-319-25589-7> .
-
-e:FinancialMathematicalKnowledgeGraphIndex a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "FinancialMathematicalKnowledgeGraphIndex"@en ;
- rdfs:comment "Research-oriented index connecting attributed claims, models, assessments, evidence and possible defeaters; an index does not certify truth."@en .
-
-e:FinancialMathematicalClaimAttribution a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "FinancialMathematicalClaimAttribution"@en ;
- rdfs:comment "Source- and context-qualified record of a financial-mathematical proposition. It records who reports a claim, not what is established."@en .
-
-e:FinancialMathematicalIntegratedEvidenceAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMathematicalIntegratedEvidenceAssessment"@en ;
- rdfs:comment "Assessment reconciling multiple candidate sources, proofs, observations, simulations and limitations against a stated question."@en .
+e:FinancialMathematicalCompetingInterpretationAssessment a owl:Class ;
+    rdfs:label "FinancialMathematicalCompetingInterpretationAssessment"@en ;
+    rdfs:comment "Scoped comparison of incompatible or competing interpretations, models and mechanisms; disagreement does not imply inconsistency of OWL facts."@en ;
+    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
 
 e:FinancialMathematicalEvidenceDependenceAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMathematicalEvidenceDependenceAssessment"@en ;
- rdfs:comment "Evaluation of possible shared sources, assumptions or computational pipelines; multiple reports need not be independent evidence."@en .
-
-e:FinancialMathematicalCompetingInterpretationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
- rdfs:label "FinancialMathematicalCompetingInterpretationAssessment"@en ;
- rdfs:comment "Scoped comparison of incompatible or competing interpretations, models and mechanisms; disagreement does not imply inconsistency of OWL facts."@en .
+    rdfs:label "FinancialMathematicalEvidenceDependenceAssessment"@en ;
+    rdfs:comment "Evaluation of possible shared sources, assumptions or computational pipelines; multiple reports need not be independent evidence."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:FinancialMathematicalInferenceWarrantReview a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMathematicalInferenceWarrantReview"@en ;
- rdfs:comment "Review of the premises, scope and warrant for a particular model-local inference. No rule application follows from this record alone."@en .
+    rdfs:label "FinancialMathematicalInferenceWarrantReview"@en ;
+    rdfs:comment "Review of the premises, scope and warrant for a particular model-local inference. No rule application follows from this record alone."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
-e:FinancialMathematicalKnowledgeQualificationReview a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMathematicalKnowledgeQualificationReview"@en ;
- rdfs:comment "Contextual appraisal of epistemic status, epistemic limits and rival reasons for a claim; a knowledge label is not inferred."@en .
+e:FinancialMathematicalIntegratedEvidenceAssessment a owl:Class ;
+    rdfs:label "FinancialMathematicalIntegratedEvidenceAssessment"@en ;
+    rdfs:comment "Assessment reconciling multiple candidate sources, proofs, observations, simulations and limitations against a stated question."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:FinancialMathematicalIntegratedInquiryRecord a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "FinancialMathematicalIntegratedInquiryRecord"@en ;
- rdfs:comment "Cross-module question record integrating hypotheses and mathematical mechanisms, without declaring an actual experiment, trade or payment."@en .
+    rdfs:label "FinancialMathematicalIntegratedInquiryRecord"@en ;
+    rdfs:comment "Cross-module question record integrating hypotheses and mathematical mechanisms, without declaring an actual experiment, trade or payment."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalKnowledgeGraphIndexAttribution a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:FinancialMathematicalClaimAttribution ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexAttribution"@en ;
- rdfs:comment "Indexed claim attribution, without adopting its stance."@en .
-
-e:financialMathematicalKnowledgeGraphIndexAssessment a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:FinancialMathematicalValidationAssessment ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexAssessment"@en ;
- rdfs:comment "Indexed review, including possible defeaters and conflicting conclusions."@en .
-
-e:financialMathematicalKnowledgeGraphIndexModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexModel"@en ;
- rdfs:comment "Model covered by this research index, not an endorsed mathematical theory."@en .
-
-e:financialMathematicalKnowledgeGraphIndexContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexContext"@en ;
- rdfs:comment "Scope and question for this research index."@en .
-
-e:financialMathematicalKnowledgeGraphIndexSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexSource"@en ;
- rdfs:comment "Navigation to a versioned source through an attribution; not an endorsement of the source."@en .
-
-e:financialMathematicalKnowledgeGraphIndexProposition a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexProposition"@en ;
- rdfs:comment "Navigation to reported proposition through an attribution; not a truth assertion."@en .
+e:FinancialMathematicalKnowledgeQualificationReview a owl:Class ;
+    rdfs:label "FinancialMathematicalKnowledgeQualificationReview"@en ;
+    rdfs:comment "Contextual appraisal of epistemic status, epistemic limits and rival reasons for a claim; a knowledge label is not inferred."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:financialMathematicalKnowledgeGraphIndexDefeater a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ; rdfs:range e:Entity ;
- rdfs:label "financialMathematicalKnowledgeGraphIndexDefeater"@en ;
- rdfs:comment "Navigation to a possible defeater recorded in a review; not proof that the claim is defeated."@en .
+    rdfs:label "financialMathematicalKnowledgeGraphIndexDefeater"@en ;
+    rdfs:comment "Navigation to a possible defeater recorded in a review; not proof that the claim is defeated."@en ;
+    rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ;
+    rdfs:range e:Entity ;
+    owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAssessment e:financialMathematicalValidationAssessmentDefeater ) .
+
+e:financialMathematicalKnowledgeGraphIndexProposition a owl:ObjectProperty ;
+    rdfs:label "financialMathematicalKnowledgeGraphIndexProposition"@en ;
+    rdfs:comment "Navigation to reported proposition through an attribution; not a truth assertion."@en ;
+    rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ;
+    rdfs:range e:Proposition ;
+    owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAttribution e:financialMathematicalClaimAttributionClaim ) .
+
+e:financialMathematicalKnowledgeGraphIndexSource a owl:ObjectProperty ;
+    rdfs:label "financialMathematicalKnowledgeGraphIndexSource"@en ;
+    rdfs:comment "Navigation to a versioned source through an attribution; not an endorsement of the source."@en ;
+    rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ;
+    rdfs:range e:SourceVersion ;
+    owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAttribution e:financialMathematicalClaimAttributionSource ) .
+
+<urn:effo:general-consolidation:domains/financial-mathematics-epistemic-generalisation> a owl:Ontology ;
+    rdfs:label "EFFO FM10: epistemic generalisation and knowledge-graph reasoning"@en ;
+    rdfs:comment "Opt-in epistemic synthesis of FM1-FM9 with canonical EFFO evaluation, guarded analogy and scoped-inference modules. Statements are source attributed, premise dependent and revisable. Three navigation-only property chains index reported claims, versioned sources and possible defeaters. Neither an OWL import nor a model-level conditional derivation establishes truth, economic reality, causation, regulatory applicability or model correctness."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/978-3-319-25589-7>,
+        <https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss>,
+        <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
+        <https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm>,
+        <https://www.w3.org/TR/owl2-syntax/>,
+        <https://www.w3.org/TR/prov-o/> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-numerical-calibration-simulation>,
+        <urn:effo:general-consolidation:epistemic-evaluation>,
+        <urn:effo:general-consolidation:extensions/epistemology/guarded-cross-domain-generalisation>,
+        <urn:effo:general-consolidation:extensions/scoped-conditional-inference> .
 
 e:financialMathematicalClaimAttributionClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalClaimAttribution ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalClaimAttributionClaim"@en ;
- rdfs:comment "Precisely identified claim as reported by a source; it is not asserted as true."@en .
+    rdfs:label "financialMathematicalClaimAttributionClaim"@en ;
+    rdfs:comment "Precisely identified claim as reported by a source; it is not asserted as true."@en ;
+    rdfs:domain e:FinancialMathematicalClaimAttribution ;
+    rdfs:range e:Proposition .
 
 e:financialMathematicalClaimAttributionSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalClaimAttribution ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMathematicalClaimAttributionSource"@en ;
- rdfs:comment "Versioned work reporting or discussing the claim, not necessarily endorsing it."@en .
+    rdfs:label "financialMathematicalClaimAttributionSource"@en ;
+    rdfs:comment "Versioned work reporting or discussing the claim, not necessarily endorsing it."@en ;
+    rdfs:domain e:FinancialMathematicalClaimAttribution ;
+    rdfs:range e:SourceVersion .
 
-e:financialMathematicalClaimAttributionContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalClaimAttribution ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalClaimAttributionContext"@en ;
- rdfs:comment "Context of the attribution, distinct from the model assumptions."@en .
-
-e:financialMathematicalClaimAttributionModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalClaimAttribution ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialMathematicalClaimAttributionModel"@en ;
- rdfs:comment "Model in which the attributed proposition is interpreted."@en .
-
-e:financialMathematicalClaimAttributionEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalClaimAttribution ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMathematicalClaimAttributionEvidence"@en ;
- rdfs:comment "Evidence cited in the source, which may be insufficient or contested."@en .
-
-e:financialMathematicalIntegratedEvidenceAssessmentQuestion a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedEvidenceAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalIntegratedEvidenceAssessmentQuestion"@en ;
- rdfs:comment "Specific inquiry being assessed without an assumed answer."@en .
-
-e:financialMathematicalIntegratedEvidenceAssessmentItem a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedEvidenceAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMathematicalIntegratedEvidenceAssessmentItem"@en ;
- rdfs:comment "One item of mathematical, computational, observational or testimonial evidence."@en .
-
-e:financialMathematicalIntegratedEvidenceAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedEvidenceAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalIntegratedEvidenceAssessmentContext"@en ;
- rdfs:comment "Scientific or regulatory scope under review."@en .
-
-e:financialMathematicalIntegratedEvidenceAssessmentLimitation a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedEvidenceAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialMathematicalIntegratedEvidenceAssessmentLimitation"@en ;
- rdfs:comment "Qualification or unresolved vulnerability of the evidence base."@en .
+e:financialMathematicalKnowledgeGraphIndexAssessment a owl:ObjectProperty ;
+    rdfs:label "financialMathematicalKnowledgeGraphIndexAssessment"@en ;
+    rdfs:comment "Indexed review, including possible defeaters and conflicting conclusions."@en ;
+    rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ;
+    rdfs:range e:FinancialMathematicalValidationAssessment .
 
 e:financialMathematicalValidationAssessmentDefeater a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalValidationAssessment ; rdfs:range e:Entity ;
- rdfs:label "financialMathematicalValidationAssessmentDefeater"@en ;
- rdfs:comment "Candidate rebuttal, counterexample or undercutting evidence recorded for review."@en .
+    rdfs:label "financialMathematicalValidationAssessmentDefeater"@en ;
+    rdfs:comment "Candidate rebuttal, counterexample or undercutting evidence recorded for review."@en ;
+    rdfs:domain e:FinancialMathematicalValidationAssessment ;
+    rdfs:range e:Entity .
 
-e:financialMathematicalDefeaterReviewTarget a owl:ObjectProperty ;
- rdfs:domain e:DefeaterAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalDefeaterReviewTarget"@en ;
- rdfs:comment "Proposition challenged by a possible defeater, not a definitive refutation."@en .
+e:financialMathematicalKnowledgeGraphIndexAttribution a owl:ObjectProperty ;
+    rdfs:label "financialMathematicalKnowledgeGraphIndexAttribution"@en ;
+    rdfs:comment "Indexed claim attribution, without adopting its stance."@en ;
+    rdfs:domain e:FinancialMathematicalKnowledgeGraphIndex ;
+    rdfs:range e:FinancialMathematicalClaimAttribution .
 
-e:financialMathematicalDefeaterReviewEvidence a owl:ObjectProperty ;
- rdfs:domain e:DefeaterAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMathematicalDefeaterReviewEvidence"@en ;
- rdfs:comment "Cited evidence about the proposed defeater."@en .
+e:FinancialMathematicalClaimAttribution a owl:Class ;
+    rdfs:label "FinancialMathematicalClaimAttribution"@en ;
+    rdfs:comment "Source- and context-qualified record of a financial-mathematical proposition. It records who reports a claim, not what is established."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalDefeaterReviewContext a owl:ObjectProperty ;
- rdfs:domain e:DefeaterAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalDefeaterReviewContext"@en ;
- rdfs:comment "Conditions under which the challenge is relevant."@en .
+e:FinancialMathematicalKnowledgeGraphIndex a owl:Class ;
+    rdfs:label "FinancialMathematicalKnowledgeGraphIndex"@en ;
+    rdfs:comment "Research-oriented index connecting attributed claims, models, assessments, evidence and possible defeaters; an index does not certify truth."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalEvidenceDependenceAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalEvidenceDependenceAssessment ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMathematicalEvidenceDependenceAssessmentSource"@en ;
- rdfs:comment "Versioned source potentially sharing another source, dataset or method."@en .
-
-e:financialMathematicalEvidenceDependenceAssessmentBasis a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalEvidenceDependenceAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialMathematicalEvidenceDependenceAssessmentBasis"@en ;
- rdfs:comment "Specified common origin, dataset, model assumption or computational method."@en .
-
-e:financialMathematicalEvidenceDependenceAssessmentScope a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalEvidenceDependenceAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalEvidenceDependenceAssessmentScope"@en ;
- rdfs:comment "Context in which source dependence is investigated."@en .
-
-e:financialMathematicalCompetingInterpretationAssessmentComparisonCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalCompetingInterpretationAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialMathematicalCompetingInterpretationAssessmentComparisonCandidate"@en ;
- rdfs:comment "A rival or alternative model being compared."@en .
-
-e:financialMathematicalCompetingInterpretationAssessmentComparisonClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalCompetingInterpretationAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalCompetingInterpretationAssessmentComparisonClaim"@en ;
- rdfs:comment "Proposition on which interpretations may differ."@en .
-
-e:financialMathematicalCompetingInterpretationAssessmentComparisonCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalCompetingInterpretationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialMathematicalCompetingInterpretationAssessmentComparisonCriterion"@en ;
- rdfs:comment "Criteria for a comparison, without imposing a universal model ranking."@en .
-
-e:financialMathematicalTransferReviewBridge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalTransferReviewBridge"@en ;
- rdfs:comment "Explicit conditional analogy or transfer hypothesis requiring scrutiny."@en .
-
-e:financialMathematicalTransferReviewCounterexample a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Entity ;
- rdfs:label "financialMathematicalTransferReviewCounterexample"@en ;
- rdfs:comment "Potential disanalogy or counterexample for the proposed transfer."@en .
-
-
-e:financialMathematicalAssumptionPortabilityReviewAssumption a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialMathematicalAssumptionPortabilityReviewAssumption"@en ;
- rdfs:comment "Named assumption being tested for a new situation."@en .
-
-e:financialMathematicalInferenceWarrantReviewRule a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalInferenceWarrantReview ; rdfs:range e:ScopedInferenceRule ;
- rdfs:label "financialMathematicalInferenceWarrantReviewRule"@en ;
- rdfs:comment "Identified optional inference rule and its explicitly adopted premises."@en .
-
-e:financialMathematicalInferenceWarrantReviewApplication a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalInferenceWarrantReview ; rdfs:range e:ModelApplication ;
- rdfs:label "financialMathematicalInferenceWarrantReviewApplication"@en ;
- rdfs:comment "Scoped model application subject to examination."@en .
-
-e:financialMathematicalInferenceWarrantReviewPremise a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalInferenceWarrantReview ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalInferenceWarrantReviewPremise"@en ;
- rdfs:comment "Premise proposed for the rule; it is not automatically adopted or true."@en .
-
-e:financialMathematicalInferenceWarrantReviewConclusion a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalInferenceWarrantReview ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalInferenceWarrantReviewConclusion"@en ;
- rdfs:comment "Possible inference result within a model, not a world-level finding."@en .
-
-e:financialMathematicalInferenceWarrantReviewLimitation a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalInferenceWarrantReview ; rdfs:range e:InformationContent ;
- rdfs:label "financialMathematicalInferenceWarrantReviewLimitation"@en ;
- rdfs:comment "Unmet precondition, disputed warrant or other inference limitation."@en .
-
-
-e:financialMathematicalRegulatoryApplicabilityReviewJurisdiction a owl:ObjectProperty ;
- rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalRegulatoryApplicabilityReviewJurisdiction"@en ;
- rdfs:comment "Context describing the supervisory perimeter of this interpretation. Use regulatoryRuleApplicabilityAssessmentJurisdiction to identify a legal jurisdiction assessed for the rule."@en ;
- rdfs:seeAlso e:regulatoryRuleApplicabilityAssessmentJurisdiction .
-
-e:financialMathematicalRegulatoryApplicabilityReviewInstitution a owl:ObjectProperty ;
- rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Entity ;
- rdfs:label "financialMathematicalRegulatoryApplicabilityReviewInstitution"@en ;
- rdfs:comment "Institution, type of undertaking or activity whose coverage is under review."@en .
-
-e:financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod a owl:ObjectProperty ;
- rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMathematicalRegulatoryApplicabilityReviewEffectivePeriod"@en ;
- rdfs:comment "Context describing the effective period of the source version. Use regulatoryRuleApplicabilityAssessmentValidity for a temporal interval assessed for the rule itself."@en ;
- rdfs:seeAlso e:regulatoryRuleApplicabilityAssessmentValidity .
-
-e:financialMathematicalRegulatoryApplicabilityReviewProposition a owl:ObjectProperty ;
- rdfs:domain e:RegulatoryApplicabilityAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalRegulatoryApplicabilityReviewProposition"@en ;
- rdfs:comment "Candidate interpretation of the cited regulatory material. Record a qualified proposition about the applicability of the rule using regulatoryAssessmentClaim."@en ;
- rdfs:seeAlso e:regulatoryAssessmentClaim .
-
-e:financialMathematicalKnowledgeQualificationReviewClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalKnowledgeQualificationReviewClaim"@en ;
- rdfs:comment "Claim whose justification and epistemic standing are assessed."@en .
-
-
-e:financialMathematicalKnowledgeQualificationReviewCounterassessment a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "financialMathematicalKnowledgeQualificationReviewCounterassessment"@en ;
- rdfs:comment "Potentially conflicting appraisal that should not be silently dismissed."@en .
-
-e:financialMathematicalKnowledgeQualificationReviewSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalKnowledgeQualificationReview ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMathematicalKnowledgeQualificationReviewSource"@en ;
- rdfs:comment "Versioned source reporting the claim or evaluation."@en .
-
-e:financialMathematicalIntegratedInquiryRecordQuestion a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedInquiryRecord ; rdfs:range e:Proposition ;
- rdfs:label "financialMathematicalIntegratedInquiryRecordQuestion"@en ;
- rdfs:comment "New or established research question, without pre-assuming an answer."@en .
-
-e:financialMathematicalIntegratedInquiryRecordMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedInquiryRecord ; rdfs:range e:InformationContent ;
- rdfs:label "financialMathematicalIntegratedInquiryRecordMethod"@en ;
- rdfs:comment "Method, model or conceptual approach considered in the inquiry."@en .
-
-e:financialMathematicalIntegratedInquiryRecordReview a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalIntegratedInquiryRecord ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "financialMathematicalIntegratedInquiryRecordReview"@en ;
- rdfs:comment "Scoped examination of evidence, theory or interpretation."@en .
-
-# These property chains ONLY navigate explicitly attributed information.
-# They do not materialise an empirical fact, assert the indexed claim,
-# or promote a candidate defeater to a proof of falsity.
-e:financialMathematicalKnowledgeGraphIndexSource owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAttribution e:financialMathematicalClaimAttributionSource ) .
-e:financialMathematicalKnowledgeGraphIndexProposition owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAttribution e:financialMathematicalClaimAttributionClaim ) .
-e:financialMathematicalKnowledgeGraphIndexDefeater owl:propertyChainAxiom ( e:financialMathematicalKnowledgeGraphIndexAssessment e:financialMathematicalValidationAssessmentDefeater ) .

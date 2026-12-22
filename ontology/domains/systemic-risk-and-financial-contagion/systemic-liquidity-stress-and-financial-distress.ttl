@@ -2,45 +2,27 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/systemic-liquidity-stress-and-financial-distress> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-liquidity-stress-and-financial-distress/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/systemic-stress-transmission-and-amplification>, <https://w3id.org/effo/ontology/domains/financial-network-topology> ;
- rdfs:label "Systemic liquidity stress and financial distress"@en ;
- rdfs:comment "Contextual assessments of financial distress and system-wide liquidity stress, and hypotheses about funding-related transmission. A description does not establish a shortfall, insolvency, default, contagion, payment or regulatory breach."@en ;
- rdfs:seeAlso <https://www.bis.org/committees/bcbs/basel-framework/standard/lcr>, <https://www.fsb.org/2024/12/liquidity-preparedness-for-margin-and-collateral-calls-final-report/>, <https://doi.org/10.1007/978-3-319-33930-6> .
+e:FinancialDistressAssessment a owl:Class ;
+    rdfs:label "Financial distress assessment"@en ;
+    rdfs:comment "A contextual evaluation of possible, modelled, reported or observed financial difficulty affecting a subject. It does not itself establish illiquidity, insolvency, legal default, loss or contagion; those issues may be assessed independently."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:FinancialDistressAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Financial distress assessment"@en ; rdfs:comment "A contextual evaluation of possible, modelled, reported or observed financial difficulty affecting a subject. It does not itself establish illiquidity, insolvency, legal default, loss or contagion; those issues may be assessed independently."@en .
-e:SystemicLiquidityStressAssessment a owl:Class ; rdfs:subClassOf e:SystemicRiskAssessment ;
- rdfs:label "Systemic liquidity stress assessment"@en ; rdfs:comment "An evaluation of potential, modelled, reported or observed liquidity pressures relevant to a system or significant part of it, including funding or market liquidity. It neither establishes a shortfall nor assumes systemic impairment, insolvency or a regulatory breach."@en .
-e:FundingStressTransmissionHypothesis a owl:Class ; rdfs:subClassOf e:SystemicStressTransmissionHypothesis ;
- rdfs:label "Funding stress transmission hypothesis"@en ; rdfs:comment "A contextual hypothesis concerning a possible propagation of stress through funding conditions, commitments, liquidity responses or related dependencies. It does not establish a withdrawal, payment failure, realised stress transmission or default."@en .
+e:FundingStressTransmissionHypothesis a owl:Class ;
+    rdfs:label "Funding stress transmission hypothesis"@en ;
+    rdfs:comment "A contextual hypothesis concerning a possible propagation of stress through funding conditions, commitments, liquidity responses or related dependencies. It does not establish a withdrawal, payment failure, realised stress transmission or default."@en ;
+    rdfs:subClassOf e:SystemicStressTransmissionHypothesis .
 
-e:financialDistressAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:Entity ;
- rdfs:label "considers subject in financial distress assessment"@en ; rdfs:comment "A person, institution, market, activity or other subject considered in the assessment; no distress or institutional status is inferred."@en .
-e:financialDistressAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in financial distress assessment"@en ; rdfs:comment "An attributed, disputed or hypothetical proposition about financial difficulty or its consequences; the link does not assert the proposition."@en .
-e:financialDistressAssessmentLiquidityScenario a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:FundingLiquidityScenarioSpecification ;
- rdfs:label "considers funding and liquidity scenario in financial distress assessment"@en ; rdfs:comment "A funding or liquidity scenario considered with the assessment; no liquidity shortfall or insolvency follows."@en .
-e:financialDistressAssessmentContext a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:Context ;
- rdfs:label "has financial distress assessment context"@en ; rdfs:comment "A temporal, institutional, jurisdictional, model or other context qualifying the assessment; no legal applicability is inferred."@en .
-e:financialDistressAssessmentEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "considers evidence assessment in financial distress assessment"@en ; rdfs:comment "A related evaluation of evidence; no conclusion or evidential support follows solely from the association."@en .
-e:financialDistressAssessmentSource a owl:ObjectProperty ; rdfs:domain e:FinancialDistressAssessment ; rdfs:range e:SourceVersion ;
- rdfs:label "has financial distress assessment source"@en ; rdfs:comment "A source version associated with the assessment, without establishing its accuracy or reliability."@en .
-e:systemicLiquidityStressAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:Entity ;
- rdfs:label "considers subject in systemic liquidity stress assessment"@en ; rdfs:comment "A system, institution, market, service or other subject considered; no liquidity pressure or systemic importance is inferred."@en .
-e:systemicLiquidityStressAssessmentLiquidityScenario a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:FundingLiquidityScenarioSpecification ;
- rdfs:label "considers funding and liquidity scenario in systemic liquidity stress assessment"@en ; rdfs:comment "An optional scenario considered in the assessment, without asserting its conditions or any realised stress."@en .
-e:systemicLiquidityStressAssessmentDistressAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:FinancialDistressAssessment ;
- rdfs:label "considers financial distress assessment in systemic liquidity stress assessment"@en ; rdfs:comment "A related distress assessment; liquidity pressure, insolvency and distress remain distinct and none is asserted by the link."@en .
-e:systemicLiquidityStressAssessmentNetworkLiquidityState a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:FinancialNetworkLiquidityState ;
- rdfs:label "considers network liquidity state in systemic liquidity stress assessment"@en ; rdfs:comment "An optional attributed or model-local network liquidity description, not evidence of observed cash or a realised shortfall."@en .
-e:systemicLiquidityStressAssessmentTransmissionHypothesis a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:FundingStressTransmissionHypothesis ;
- rdfs:label "considers funding stress transmission hypothesis in systemic liquidity stress assessment"@en ; rdfs:comment "A possible funding-related transmission pathway, without establishing that the pathway or its effects occurred."@en .
-e:systemicLiquidityStressAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SystemicLiquidityStressAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicRiskAssessmentProposition ;
- rdfs:label "considers proposition in systemic liquidity stress assessment"@en ; rdfs:comment "An attributed, disputed or hypothetical proposition about liquidity stress or consequences, not asserted as true by association."@en .
-e:fundingStressTransmissionLiquidityScenario a owl:ObjectProperty ; rdfs:domain e:FundingStressTransmissionHypothesis ; rdfs:range e:FundingLiquidityScenarioSpecification ;
- rdfs:label "considers funding and liquidity scenario in funding stress transmission hypothesis"@en ; rdfs:comment "A scenario considered by a funding stress transmission hypothesis; the association does not prove that either the scenario or transmission occurred."@en .
-e:fundingStressTransmissionProposition a owl:ObjectProperty ; rdfs:domain e:FundingStressTransmissionHypothesis ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicStressTransmissionProposition ;
- rdfs:label "considers proposition in funding stress transmission hypothesis"@en ; rdfs:comment "A claim about possible funding pressure, response or transmission, which is not asserted by the link."@en .
+e:SystemicLiquidityStressAssessment a owl:Class ;
+    rdfs:label "Systemic liquidity stress assessment"@en ;
+    rdfs:comment "An evaluation of potential, modelled, reported or observed liquidity pressures relevant to a system or significant part of it, including funding or market liquidity. It neither establishes a shortfall nor assumes systemic impairment, insolvency or a regulatory breach."@en ;
+    rdfs:subClassOf e:SystemicRiskAssessment .
+
+<urn:effo:general-consolidation:domains/systemic-liquidity-stress-and-financial-distress> a owl:Ontology ;
+    rdfs:label "Systemic liquidity stress and financial distress"@en ;
+    rdfs:comment "Contextual assessments of financial distress and system-wide liquidity stress, and hypotheses about funding-related transmission. A description does not establish a shortfall, insolvency, default, contagion, payment or regulatory breach."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/978-3-319-33930-6>,
+        <https://www.bis.org/committees/bcbs/basel-framework/standard/lcr>,
+        <https://www.fsb.org/2024/12/liquidity-preparedness-for-margin-and-collateral-calls-final-report/> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-network-topology>,
+        <urn:effo:general-consolidation:domains/systemic-stress-transmission-and-amplification> .
+

@@ -3,114 +3,91 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/global-games-selection> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/global-games-selection/0.1.0-alpha.5> ;
- owl:imports <https://w3id.org/effo/ontology/domains/equilibrium-refinements> ;
- rdfs:label "EFFO Phase 3.8e global games and equilibrium selection"@en ;
- rdfs:comment "Conditional global-game and information-based equilibrium-selection representations. No universal uniqueness or actual-belief assertions."@en .
+e:FundamentalStateSpecification a owl:Class ;
+    rdfs:label "FundamentalStateSpecification"@en ;
+    rdfs:comment "A source- and model-scoped specification of a latent economic fundamental."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:GlobalGameSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GlobalGameSpecification"@en ; rdfs:comment "A model-indexed game with uncertain fundamentals and information-dependent strategic choices; not all such games have unique equilibria."@en .
+e:GlobalGameConditionalRule a owl:Class ;
+    rdfs:label "GlobalGameConditionalRule"@en ;
+    rdfs:comment "A versioned source-grounded conditional proposition about global games, explicitly listing every premise."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:FundamentalStateSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FundamentalStateSpecification"@en ; rdfs:comment "A source- and model-scoped specification of a latent economic fundamental."@en .
+e:GlobalGameEquilibriumCandidate a owl:Class ;
+    rdfs:label "GlobalGameEquilibriumCandidate"@en ;
+    rdfs:comment "A candidate equilibrium of a specified global game, not a certified solution."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:PrivateSignalProcess a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PrivateSignalProcess"@en ; rdfs:comment "An information process giving particular model participants private observations of a fundamental."@en .
+e:GlobalGameSpecification a owl:Class ;
+    rdfs:label "GlobalGameSpecification"@en ;
+    rdfs:comment "A model-indexed game with uncertain fundamentals and information-dependent strategic choices; not all such games have unique equilibria."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:PublicSignalProcess a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PublicSignalProcess"@en ; rdfs:comment "A public information process under a specified information structure; public availability is not proof of common knowledge."@en .
+e:HigherOrderBeliefMechanism a owl:Class ;
+    rdfs:label "HigherOrderBeliefMechanism"@en ;
+    rdfs:comment "A model-specific description of how observations generate beliefs about other participants beliefs."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:SignalNoiseSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignalNoiseSpecification"@en ; rdfs:comment "A model-specific specification of noise law, independence, scale, support or correlations; may be degenerate or nonstandard."@en .
+e:PayoffDifferenceSpecification a owl:Class ;
+    rdfs:label "PayoffDifferenceSpecification"@en ;
+    rdfs:comment "A model-indexed claim specifying the payoff difference between two actions for given information and opponents actions."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:StrategicComplementarityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "StrategicComplementarityAssessment"@en ; rdfs:comment "An assessment of monotonic incentives with other agents actions in a particular game, not a universal assumption."@en .
+e:PrivateSignalProcess a owl:Class ;
+    rdfs:label "PrivateSignalProcess"@en ;
+    rdfs:comment "An information process giving particular model participants private observations of a fundamental."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:ThresholdStrategyCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ThresholdStrategyCandidate"@en ; rdfs:comment "A proposed signal-contingent switching strategy for an attributed model participant."@en .
+e:PublicSignalProcess a owl:Class ;
+    rdfs:label "PublicSignalProcess"@en ;
+    rdfs:comment "A public information process under a specified information structure; public availability is not proof of common knowledge."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:PayoffDifferenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PayoffDifferenceSpecification"@en ; rdfs:comment "A model-indexed claim specifying the payoff difference between two actions for given information and opponents actions."@en .
+e:SignalNoiseSpecification a owl:Class ;
+    rdfs:label "SignalNoiseSpecification"@en ;
+    rdfs:comment "A model-specific specification of noise law, independence, scale, support or correlations; may be degenerate or nonstandard."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:HigherOrderBeliefMechanism a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "HigherOrderBeliefMechanism"@en ; rdfs:comment "A model-specific description of how observations generate beliefs about other participants beliefs."@en .
+e:ThresholdStrategyCandidate a owl:Class ;
+    rdfs:label "ThresholdStrategyCandidate"@en ;
+    rdfs:comment "A proposed signal-contingent switching strategy for an attributed model participant."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LaplacianBeliefHeuristic a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "LaplacianBeliefHeuristic"@en ; rdfs:comment "A model-level uniform-belief heuristic, neither necessarily an actual agent belief nor automatically equal to its Bayesian posterior."@en .
+e:globalGameSelectionAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "globalGameSelectionAssessmentStatus"@en ;
+    rdfs:comment "Status of the model-specific equilibrium selection claim."@en ;
+    rdfs:domain e:GlobalGameSelectionAssessment ;
+    rdfs:range xsd:string .
 
-e:GlobalGameEquilibriumCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GlobalGameEquilibriumCandidate"@en ; rdfs:comment "A candidate equilibrium of a specified global game, not a certified solution."@en .
+e:laplacianBeliefHeuristicStatus a owl:DatatypeProperty ;
+    rdfs:label "laplacianBeliefHeuristicStatus"@en ;
+    rdfs:comment "Whether heuristic equivalence is proposed, checked or unresolved."@en ;
+    rdfs:domain e:LaplacianBeliefHeuristic ;
+    rdfs:range xsd:string .
 
-e:GlobalGameSelectionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GlobalGameSelectionAssessment"@en ; rdfs:comment "A model-indexed assessment of existence, multiplicity, selection, uniqueness or robustness under an explicitly specified criterion."@en .
+e:strategicComplementarityAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "strategicComplementarityAssessmentStatus"@en ;
+    rdfs:comment "Whether complementarity has been checked, rejected or unresolved in the model."@en ;
+    rdfs:domain e:StrategicComplementarityAssessment ;
+    rdfs:range xsd:string .
 
-e:GlobalGameConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GlobalGameConditionalRule"@en ; rdfs:comment "A versioned source-grounded conditional proposition about global games, explicitly listing every premise."@en .
+<urn:effo:general-consolidation:domains/global-games-selection> a owl:Ontology ;
+    rdfs:label "EFFO Phase 3.8e global games and equilibrium selection"@en ;
+    rdfs:comment "Conditional global-game and information-based equilibrium-selection representations. No universal uniqueness or actual-belief assertions."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/equilibrium-refinements> .
 
-e:fundamentalStateSpecificationModel a owl:ObjectProperty ; rdfs:domain e:FundamentalStateSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "fundamentalStateSpecificationModel"@en ; rdfs:comment "Model in which latent fundamentals are defined."@en .
+e:GlobalGameSelectionAssessment a owl:Class ;
+    rdfs:label "GlobalGameSelectionAssessment"@en ;
+    rdfs:comment "A model-indexed assessment of existence, multiplicity, selection, uniqueness or robustness under an explicitly specified criterion."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:fundamentalStateSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:FundamentalStateSpecification ; rdfs:range e:Proposition ; rdfs:label "fundamentalStateSpecificationClaim"@en ; rdfs:comment "Formal state domain and substantive interpretation."@en .
+e:LaplacianBeliefHeuristic a owl:Class ;
+    rdfs:label "LaplacianBeliefHeuristic"@en ;
+    rdfs:comment "A model-level uniform-belief heuristic, neither necessarily an actual agent belief nor automatically equal to its Bayesian posterior."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:privateSignalProcessModel a owl:ObjectProperty ; rdfs:domain e:PrivateSignalProcess ; rdfs:range e:ModelSpecification ; rdfs:label "privateSignalProcessModel"@en ; rdfs:comment "Model containing the private signal process."@en .
+e:StrategicComplementarityAssessment a owl:Class ;
+    rdfs:label "StrategicComplementarityAssessment"@en ;
+    rdfs:comment "An assessment of monotonic incentives with other agents actions in a particular game, not a universal assumption."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:privateSignalProcessParticipant a owl:ObjectProperty ; rdfs:domain e:PrivateSignalProcess ; rdfs:range e:GameParticipantAttribution ; rdfs:label "privateSignalProcessParticipant"@en ; rdfs:comment "Specific model participant observing the private signal."@en .
-
-e:privateSignalProcessFundamental a owl:ObjectProperty ; rdfs:domain e:PrivateSignalProcess ; rdfs:range e:FundamentalStateSpecification ; rdfs:label "privateSignalProcessFundamental"@en ; rdfs:comment "Latent state about which information is conveyed."@en .
-
-e:privateSignalProcessNoise a owl:ObjectProperty ; rdfs:domain e:PrivateSignalProcess ; rdfs:range e:SignalNoiseSpecification ; rdfs:label "privateSignalProcessNoise"@en ; rdfs:comment "Explicit observation-noise specification."@en .
-
-e:privateSignalProcessClaim a owl:ObjectProperty ; rdfs:domain e:PrivateSignalProcess ; rdfs:range e:Proposition ; rdfs:label "privateSignalProcessClaim"@en ; rdfs:comment "Mathematical description of private signal generation."@en .
-
-e:publicSignalProcessModel a owl:ObjectProperty ; rdfs:domain e:PublicSignalProcess ; rdfs:range e:ModelSpecification ; rdfs:label "publicSignalProcessModel"@en ; rdfs:comment "Model containing the public signal."@en .
-
-e:publicSignalProcessFundamental a owl:ObjectProperty ; rdfs:domain e:PublicSignalProcess ; rdfs:range e:FundamentalStateSpecification ; rdfs:label "publicSignalProcessFundamental"@en ; rdfs:comment "Fundamental related to the public signal."@en .
-
-e:publicSignalProcessClaim a owl:ObjectProperty ; rdfs:domain e:PublicSignalProcess ; rdfs:range e:Proposition ; rdfs:label "publicSignalProcessClaim"@en ; rdfs:comment "Scope and observability conditions for the public announcement."@en .
-
-e:signalNoiseSpecificationModel a owl:ObjectProperty ; rdfs:domain e:SignalNoiseSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "signalNoiseSpecificationModel"@en ; rdfs:comment "Model scoping signal noise and dependence."@en .
-
-e:signalNoiseSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:SignalNoiseSpecification ; rdfs:range e:Proposition ; rdfs:label "signalNoiseSpecificationClaim"@en ; rdfs:comment "Noise distribution, independence, scale and other conditions."@en .
-
-e:strategicComplementarityAssessmentModel a owl:ObjectProperty ; rdfs:domain e:StrategicComplementarityAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "strategicComplementarityAssessmentModel"@en ; rdfs:comment "Model under which complementarity is evaluated."@en .
-
-e:strategicComplementarityAssessmentGame a owl:ObjectProperty ; rdfs:domain e:StrategicComplementarityAssessment ; rdfs:range e:GlobalGameSpecification ; rdfs:label "strategicComplementarityAssessmentGame"@en ; rdfs:comment "Global game for this incentive assessment."@en .
-
-e:strategicComplementarityAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:StrategicComplementarityAssessment ; rdfs:range e:Proposition ; rdfs:label "strategicComplementarityAssessmentClaim"@en ; rdfs:comment "Precisely formulated monotonicity assessment."@en .
-
-e:strategicComplementarityAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:StrategicComplementarityAssessment ; rdfs:range xsd:string ; rdfs:label "strategicComplementarityAssessmentStatus"@en ; rdfs:comment "Whether complementarity has been checked, rejected or unresolved in the model."@en .
-
-e:thresholdStrategyCandidateSignal a owl:ObjectProperty ; rdfs:domain e:ThresholdStrategyCandidate ; rdfs:range e:PrivateSignalProcess ; rdfs:label "thresholdStrategyCandidateSignal"@en ; rdfs:comment "Signal on which this threshold strategy conditions."@en .
-
-e:thresholdStrategyCandidateClaim a owl:ObjectProperty ; rdfs:domain e:ThresholdStrategyCandidate ; rdfs:range e:Proposition ; rdfs:label "thresholdStrategyCandidateClaim"@en ; rdfs:comment "Switching criterion, cutoff and treatment of tie signals."@en .
-
-e:payoffDifferenceSpecificationModel a owl:ObjectProperty ; rdfs:domain e:PayoffDifferenceSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "payoffDifferenceSpecificationModel"@en ; rdfs:comment "Model defining payoff differences."@en .
-
-e:payoffDifferenceSpecificationGame a owl:ObjectProperty ; rdfs:domain e:PayoffDifferenceSpecification ; rdfs:range e:GlobalGameSpecification ; rdfs:label "payoffDifferenceSpecificationGame"@en ; rdfs:comment "Game in which the payoff comparison is defined."@en .
-
-e:payoffDifferenceSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:PayoffDifferenceSpecification ; rdfs:range e:Proposition ; rdfs:label "payoffDifferenceSpecificationClaim"@en ; rdfs:comment "Payoff comparison including opponent behaviour and fundamentals."@en .
-
-e:higherOrderBeliefMechanismModel a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefMechanism ; rdfs:range e:ModelSpecification ; rdfs:label "higherOrderBeliefMechanismModel"@en ; rdfs:comment "Model in which belief hierarchy is posited."@en .
-
-e:higherOrderBeliefMechanismHolder a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefMechanism ; rdfs:range e:GameParticipantAttribution ; rdfs:label "higherOrderBeliefMechanismHolder"@en ; rdfs:comment "Participant attributed a higher-order belief mechanism."@en .
-
-e:higherOrderBeliefMechanismContent a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefMechanism ; rdfs:range e:Proposition ; rdfs:label "higherOrderBeliefMechanismContent"@en ; rdfs:comment "Content of attributed nested-belief assertion, not evidence of actual mental states."@en .
-
-e:higherOrderBeliefMechanismSignal a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefMechanism ; rdfs:range e:PrivateSignalProcess ; rdfs:label "higherOrderBeliefMechanismSignal"@en ; rdfs:comment "Observation underlying the attributed belief hierarchy."@en .
-
-e:laplacianBeliefHeuristicModel a owl:ObjectProperty ; rdfs:domain e:LaplacianBeliefHeuristic ; rdfs:range e:ModelSpecification ; rdfs:label "laplacianBeliefHeuristicModel"@en ; rdfs:comment "Model specifying the Laplacian decision heuristic."@en .
-
-e:laplacianBeliefHeuristicClaim a owl:ObjectProperty ; rdfs:domain e:LaplacianBeliefHeuristic ; rdfs:range e:Proposition ; rdfs:label "laplacianBeliefHeuristicClaim"@en ; rdfs:comment "Proposition specifying the heuristic and its scope."@en .
-
-e:laplacianBeliefHeuristicStatus a owl:DatatypeProperty ; rdfs:domain e:LaplacianBeliefHeuristic ; rdfs:range xsd:string ; rdfs:label "laplacianBeliefHeuristicStatus"@en ; rdfs:comment "Whether heuristic equivalence is proposed, checked or unresolved."@en .
-
-e:globalGameEquilibriumCandidateGame a owl:ObjectProperty ; rdfs:domain e:GlobalGameEquilibriumCandidate ; rdfs:range e:GlobalGameSpecification ; rdfs:label "globalGameEquilibriumCandidateGame"@en ; rdfs:comment "Game whose equilibrium is proposed."@en .
-
-e:globalGameEquilibriumCandidateStrategy a owl:ObjectProperty ; rdfs:domain e:GlobalGameEquilibriumCandidate ; rdfs:range e:ThresholdStrategyCandidate ; rdfs:label "globalGameEquilibriumCandidateStrategy"@en ; rdfs:comment "Attributed candidate strategy component."@en .
-
-e:globalGameEquilibriumCandidateClaim a owl:ObjectProperty ; rdfs:domain e:GlobalGameEquilibriumCandidate ; rdfs:range e:Proposition ; rdfs:label "globalGameEquilibriumCandidateClaim"@en ; rdfs:comment "Equilibrium candidate statement, not a mathematical certificate."@en .
-
-e:globalGameSelectionAssessmentModel a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "globalGameSelectionAssessmentModel"@en ; rdfs:comment "Model in which a selection conclusion is assessed."@en .
-
-e:globalGameSelectionAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:GlobalGameEquilibriumCandidate ; rdfs:label "globalGameSelectionAssessmentCandidate"@en ; rdfs:comment "Candidate being evaluated for selection."@en .
-
-e:globalGameSelectionAssessmentCriterion a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:Proposition ; rdfs:label "globalGameSelectionAssessmentCriterion"@en ; rdfs:comment "Definition of equilibrium selection, uniqueness or robustness used."@en .
-
-e:globalGameSelectionAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:Proposition ; rdfs:label "globalGameSelectionAssessmentClaim"@en ; rdfs:comment "Result being assessed, not necessarily established."@en .
-
-e:globalGameSelectionAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range xsd:string ; rdfs:label "globalGameSelectionAssessmentStatus"@en ; rdfs:comment "Status of the model-specific equilibrium selection claim."@en .
-
-e:globalGameConditionalRulePremise a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalRule ; rdfs:range e:Proposition ; rdfs:label "globalGameConditionalRulePremise"@en ; rdfs:comment "One registered premise from a source-grounded conditional result."@en .
-
-e:globalGameConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalRule ; rdfs:range e:Proposition ; rdfs:label "globalGameConditionalRuleConclusion"@en ; rdfs:comment "Conclusion claimed conditionally upon registered premises."@en .
-
-e:globalGameConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:GlobalGameConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "globalGameConditionalRuleSource"@en ; rdfs:comment "Versioned source of the mathematical result."@en .
-
-e:globalGameSelectionAssessmentApplication a owl:ObjectProperty ; rdfs:domain e:GlobalGameSelectionAssessment ; rdfs:range e:ConditionalRuleApplicationAssessment ; rdfs:label "globalGameSelectionAssessmentApplication"@en ; rdfs:comment "Conditional application with explicitly registered premises and the exact conclusion being assessed for selection."@en .

@@ -2,30 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/health-economics-workforce> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/health-economics-workforce/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/health-economics-financing-insurance> ;
- rdfs:label "Health and care workforce economics"@en ;
- rdfs:comment "Contextual descriptions of health and care workforce supply, demand and related assessments."@en ;
- rdfs:seeAlso <https://www.who.int/publications/i/item/9789240035546>, <https://www.legislation.gov.uk/uksi/2002/253/article/9> .
+e:HealthWorkforceDemandAssessment a owl:Class ;
+    rdfs:label "Health workforce demand assessment"@en ;
+    rdfs:comment "A contextual assessment of demand for health or care labour. Demand, population need and actual employment need not coincide."@en ;
+    rdfs:subClassOf e:HealthWorkforceAccount .
 
-e:HealthWorkforceAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health workforce account"@en ; rdfs:comment "A contextual description of actual, reported, proposed or hypothetical health or care workforce characteristics, activities or economic relationships. It does not assert employment or professional registration."@en .
-e:HealthWorkforceSupplyAssessment a owl:Class ; rdfs:subClassOf e:HealthWorkforceAccount ;
- rdfs:label "Health workforce supply assessment"@en ; rdfs:comment "A contextual assessment of available or potential health or care labour, including its skills or distribution; assumptions and scope may vary."@en .
-e:HealthWorkforceDemandAssessment a owl:Class ; rdfs:subClassOf e:HealthWorkforceAccount ;
- rdfs:label "Health workforce demand assessment"@en ; rdfs:comment "A contextual assessment of demand for health or care labour. Demand, population need and actual employment need not coincide."@en .
-e:healthWorkforceAccountSubject a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:Entity ;
- rdfs:label "has health workforce account subject"@en ; rdfs:comment "A population, organisation, occupation, workforce or other subject under consideration."@en .
-e:healthWorkforceAccountContext a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:Context ;
- rdfs:label "has health workforce account context"@en ; rdfs:comment "The time, place, institutional setting, model or other scope of the description."@en .
-e:healthWorkforceAccountProposition a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:Proposition ;
- rdfs:label "has health workforce account proposition"@en ; rdfs:comment "A claim or assumption considered by the account; its truth is not asserted."@en .
-e:healthWorkforceAccountSource a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has health workforce account source"@en ; rdfs:comment "A versioned source associated with the account, without asserting its correctness."@en .
-e:healthWorkforceServiceAccount a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:HealthServiceAccount ;
- rdfs:label "considers health workforce service account"@en ; rdfs:comment "A related service description, not proof that care was provided."@en .
-e:healthWorkforceFinancingAccount a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:HealthFinancingAccount ;
- rdfs:label "considers health workforce financing account"@en ; rdfs:comment "A related description of financing, not proof of payment or a causal effect."@en .
-e:healthWorkforceEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:HealthWorkforceAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has health workforce evidence assessment"@en ; rdfs:comment "An assessment of relevant evidence; neither support nor certainty follows from the link."@en .
+e:HealthWorkforceSupplyAssessment a owl:Class ;
+    rdfs:label "Health workforce supply assessment"@en ;
+    rdfs:comment "A contextual assessment of available or potential health or care labour, including its skills or distribution; assumptions and scope may vary."@en ;
+    rdfs:subClassOf e:HealthWorkforceAccount .
+
+<urn:effo:general-consolidation:domains/health-economics-workforce> a owl:Ontology ;
+    rdfs:label "Health and care workforce economics"@en ;
+    rdfs:comment "Contextual descriptions of health and care workforce supply, demand and related assessments."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/uksi/2002/253/article/9>,
+        <https://www.who.int/publications/i/item/9789240035546> ;
+    owl:imports <urn:effo:general-consolidation:domains/health-economics-financing-insurance> .
+
+e:HealthWorkforceAccount a owl:Class ;
+    rdfs:label "Health workforce account"@en ;
+    rdfs:comment "A contextual description of actual, reported, proposed or hypothetical health or care workforce characteristics, activities or economic relationships. It does not assert employment or professional registration."@en ;
+    rdfs:subClassOf e:InformationContent .
+

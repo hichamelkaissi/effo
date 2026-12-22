@@ -5,9 +5,10 @@ on:
       - '.github/workflows/owl-profile-validation.yml'
       - 'tools/owl-validation/**'
       - 'scripts/inspect_ontology_modules.py'
-      - 'ontology/compatibility/**'
-      - 'ontology/domains/actuarial-finance-insurance/**'
-      - 'ontology/profiles/effo-actuarial-finance-and-insurance-authoring.ttl'
+      - 'scripts/prepare_owl_sweep.py'
+      - 'scripts/general_consolidation_source.py'
+      - 'registry/general-consolidation/**'
+      - 'ontology/**'
   schedule:
     - cron: '43 3 * * 1'
   workflow_dispatch:
@@ -18,8 +19,14 @@ jobs:
   isolated-owl-profiles:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        vocabulary: [active, legacy]
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -45,45 +52,25 @@ jobs:
       - name: Plan standalone ontology import closures
         run: |
           python -m pip install -r requirements-dev.txt
-          python - <<'PY'
-          from pathlib import Path
-          from scripts.inspect_ontology_modules import inventory, plan
-
-          modules = inventory(Path.cwd())
-          plan(modules, modules)
-          advertised = {iri for iri, record in modules.items()
-                        if record['path'].startswith('ontology/profiles/')
-                        or record['path'] == 'ontology/effo.ttl'}
-          query_profile = 'https://w3id.org/effo/ontology/profiles/effo-shared-knowledge-graph-queries'
-          query_layers = set(modules.get(query_profile, {}).get('imports', ()))
-          # Keep domain entry points independently testable after a query layer consumes them.
-          dependencies = {dependency for iri, record in modules.items()
-                          if iri not in query_layers and iri != query_profile
-                          for dependency in record['imports']}
-          roots = sorted(advertised | query_layers | (modules.keys() - dependencies))
-          output = Path('validation-results')
-          output.mkdir(exist_ok=True)
-          with (output / 'owl-ontology-catalogue.tsv').open('w', encoding='utf-8') as catalogue:
-              for iri, record in sorted(modules.items()):
-                  catalogue.write(f"{iri}\t{record['path']}\n")
-          with (output / 'owl-profile-plan.tsv').open('w', encoding='utf-8') as manifest:
-              for root in roots:
-                  members = [record['iri'] for record in plan(modules, [root])]
-                  manifest.write('\t'.join([root, *members]) + '\n')
-          print(f'Planned {len(roots)} isolated entry points across {len(modules)} ontology modules.')
-          PY
+          ontology_root="$GITHUB_WORKSPACE"
+          if [[ "${{ matrix.vocabulary }}" == legacy ]]; then
+            ontology_root="$RUNNER_TEMP/effo-legacy"
+            python -m scripts.general_consolidation_source "$ontology_root"
+          fi
+          python -m scripts.prepare_owl_sweep --repo "$ontology_root" --output validation-results
+          printf 'EFFO_OWL_ROOT=%s\n' "$ontology_root" >> "$GITHUB_ENV"
       - name: Validate OWL 2 DL and run HermiT for every planned entry point
         shell: bash
         run: |
           set -o pipefail
           mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
             compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec -Dexec.executable=java \
-            "-Dexec.args=-classpath %classpath org.effo.validation.OwlProfileSweep $GITHUB_WORKSPACE $GITHUB_WORKSPACE/validation-results/owl-ontology-catalogue.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-plan.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-results.tsv" \
+            "-Dexec.args=-classpath %classpath org.effo.validation.OwlProfileSweep $EFFO_OWL_ROOT $GITHUB_WORKSPACE/validation-results/owl-ontology-catalogue.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-plan.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-results.tsv" \
             2>&1 | tee validation-results/owl-profile-sweep.log
       - name: Upload isolated profile results
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: owl-profile-results
+          name: owl-profile-results-${{ matrix.vocabulary }}
           path: validation-results/
           if-no-files-found: error

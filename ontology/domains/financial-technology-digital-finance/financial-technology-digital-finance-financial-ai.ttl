@@ -1,82 +1,123 @@
-# EFFO FT8: open-world WealthTech, InsurTech, financial AI and automated decision descriptions.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-financial-ai> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-financial-ai/0.1.0-alpha.4> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-defi>, <https://w3id.org/effo/ontology/domains/machine-learning-explanations> ;
- rdfs:label "EFFO FT8: WealthTech, InsurTech, financial AI and automated decision-making"@en ;
- rdfs:comment "Optional source-qualified semantics linking digital finance to statistical models, insurance and wealth-management functions. No model output entails a financial decision, trade, contract, policy, payment, suitable recommendation, validated explanation or good consumer outcome. Inference and empirical warrant remain distinct."@en ;
- rdfs:seeAlso <https://www.fca.org.uk/firms/innovation/ai-approach>, <https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services>, <https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en> .
+e:AlgorithmicDecisionAccount a owl:Class ;
+    rdfs:label "AlgorithmicDecisionAccount"@en ;
+    rdfs:comment "Record asserting or specifying an algorithm-mediated choice, distinct from an actual decision occurrence and its economic consequences."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:FinancialAIArrangementAccount a owl:Class ; rdfs:subClassOf e:DigitalFinancialArrangementAccount ; rdfs:label "FinancialAIArrangementAccount"@en ; rdfs:comment "Source-qualified arrangement involving automated inference, prediction, advice or decision support in financial services; no model validity, deployment or regulatory authorisation follows."@en .
-e:AutomatedFinancialDecisionWorkflowAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AutomatedFinancialDecisionWorkflowAccount"@en ; rdfs:comment "Description of a workflow connecting inputs, models, proposed acts, human oversight and escalation, without implying execution or correct decisions."@en .
-e:FinancialPredictionAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialPredictionAccount"@en ; rdfs:comment "Attributed prediction, probability, ranking or forecast about a financial subject; no empirical validity, calibration or future occurrence is entailed."@en .
-e:FinancialRecommendationAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialRecommendationAccount"@en ; rdfs:comment "Context-qualified proposed financial action or advice, distinct from its acceptance, suitability or execution."@en .
-e:AlgorithmicDecisionAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AlgorithmicDecisionAccount"@en ; rdfs:comment "Record asserting or specifying an algorithm-mediated choice, distinct from an actual decision occurrence and its economic consequences."@en .
-e:AutomatedFinancialDecisionOccurrence a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "AutomatedFinancialDecisionOccurrence"@en ; rdfs:comment "Independently established occurrence of a financial decision mediated by a system, distinct from its description and any financial transaction."@en .
-e:FinancialAIDeploymentAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialAIDeploymentAccount"@en ; rdfs:comment "Source-attributed account of intended or reported AI deployment, without proving actual operation or approval."@en .
-e:WealthTechnologyArrangementAccount a owl:Class ; rdfs:subClassOf e:FinancialAIArrangementAccount ; rdfs:label "WealthTechnologyArrangementAccount"@en ; rdfs:comment "Account of digitally mediated saving, investment support or portfolio services, with no guaranteed advice quality or market returns."@en .
-e:AlgorithmicPortfolioProposalAccount a owl:Class ; rdfs:subClassOf e:FinancialRecommendationAccount ; rdfs:label "AlgorithmicPortfolioProposalAccount"@en ; rdfs:comment "Proposed portfolio composition or rebalancing, neither an actual holding nor an executed trade."@en .
-e:DigitalInvestorProfileAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalInvestorProfileAccount"@en ; rdfs:comment "Attributed account of client objectives, constraints, tolerance or preferences, with unknowns and disagreements permitted."@en .
-e:PersonalFinanceAutomationAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PersonalFinanceAutomationAccount"@en ; rdfs:comment "Description of automated saving, budgeting or financial planning, not proof that funds moved or welfare improved."@en .
-e:InsuranceTechnologyArrangementAccount a owl:Class ; rdfs:subClassOf e:FinancialAIArrangementAccount ; rdfs:label "InsuranceTechnologyArrangementAccount"@en ; rdfs:comment "Source-qualified digital insurance arrangement; no issued policy, recognised coverage or claim payment follows."@en .
-e:AlgorithmicUnderwritingAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "AlgorithmicUnderwritingAssessment"@en ; rdfs:comment "Context-dependent appraisal of coverage or underwriting inputs and risks, not a binding acceptance or denial of cover."@en .
-e:DigitalClaimsAssessmentAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalClaimsAssessmentAccount"@en ; rdfs:comment "Account of automated claim handling or triage, distinct from a claim event, legal liability or payment."@en .
-e:AlternativeFinancialDataAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AlternativeFinancialDataAccount"@en ; rdfs:comment "Source-qualified representation of non-traditional data used in finance, with provenance, sampling and interpretation left explicit."@en .
-e:FinancialModelMonitoringAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialModelMonitoringAccount"@en ; rdfs:comment "Record of model monitoring, drift signals, incidents or performance assessment, not proof of robustness or safety."@en .
-e:FinancialAIFairnessAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "FinancialAIFairnessAssessment"@en ; rdfs:comment "Method- and population-qualified evaluation of distributions of outcomes or harms, not universal fairness certification."@en .
-e:FinancialAIExplanationAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "FinancialAIExplanationAssessment"@en ; rdfs:comment "Evaluation of relevance, faithfulness or limits of an explanation for a financial model output, not causal proof."@en .
-e:FinancialAIHumanOversightAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialAIHumanOversightAccount"@en ; rdfs:comment "Description of review, delegation, override or escalation channels, not evidence that a human intervened."@en .
-e:FinancialAIContestabilityAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "FinancialAIContestabilityAccount"@en ; rdfs:comment "Description of recourse, complaints or challenge opportunities, not proof of effective remediation."@en .
-e:FinancialAIRegulatoryAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "FinancialAIRegulatoryAssessment"@en ; rdfs:comment "Time-, jurisdiction- and activity-qualified assessment of duties or authorisations, without establishing compliance."@en .
+e:AlgorithmicPortfolioProposalAccount a owl:Class ;
+    rdfs:label "AlgorithmicPortfolioProposalAccount"@en ;
+    rdfs:comment "Proposed portfolio composition or rebalancing, neither an actual holding nor an executed trade."@en ;
+    rdfs:subClassOf e:FinancialRecommendationAccount .
 
-e:FinancialAIOutcomeAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "FinancialAIOutcomeAssessment"@en ; rdfs:comment "Evaluation of observed or reported downstream financial effects; a predicted or recommended action alone implies none."@en .
-e:financialAIArrangementSubject a owl:ObjectProperty ; rdfs:domain e:FinancialAIArrangementAccount ; rdfs:range e:Entity ; rdfs:label "financialAIArrangementSubject"@en ; rdfs:comment "Subject of the reported financial AI arrangement, without asserting it operates."@en .
-e:financialAIArrangementModel a owl:ObjectProperty ; rdfs:domain e:FinancialAIArrangementAccount ; rdfs:range e:InformationContent ; rdfs:label "financialAIArrangementModel"@en ; rdfs:comment "Model or method specification used or proposed; reuse independent ML vocabulary for training and validation."@en .
-e:financialAIArrangementContext a owl:ObjectProperty ; rdfs:domain e:FinancialAIArrangementAccount ; rdfs:range e:Context ; rdfs:label "financialAIArrangementContext"@en ; rdfs:comment "Economic, technological, legal or hypothetical scope of an arrangement."@en .
-e:financialAIArrangementSource a owl:ObjectProperty ; rdfs:domain e:FinancialAIArrangementAccount ; rdfs:range e:SourceVersion ; rdfs:label "financialAIArrangementSource"@en ; rdfs:comment "Versioned evidential attribution, not proof."@en .
-e:financialAIWorkflowStep a owl:ObjectProperty ; rdfs:domain e:AutomatedFinancialDecisionWorkflowAccount ; rdfs:range e:InformationContent ; rdfs:label "financialAIWorkflowStep"@en ; rdfs:comment "Planned or reported step, not its execution."@en .
-e:financialAIWorkflowCondition a owl:ObjectProperty ; rdfs:domain e:AutomatedFinancialDecisionWorkflowAccount ; rdfs:range e:Proposition ; rdfs:label "financialAIWorkflowCondition"@en ; rdfs:comment "Decision rule or condition, not automatically satisfied."@en .
-e:financialAIWorkflowOversight a owl:ObjectProperty ; rdfs:domain e:AutomatedFinancialDecisionWorkflowAccount ; rdfs:range e:FinancialAIHumanOversightAccount ; rdfs:label "financialAIWorkflowOversight"@en ; rdfs:comment "Proposed oversight or escalation arrangement, not a witnessed review."@en .
-e:financialPredictionSubject a owl:ObjectProperty ; rdfs:domain e:FinancialPredictionAccount ; rdfs:range e:Entity ; rdfs:label "financialPredictionSubject"@en ; rdfs:comment "Subject of forecast without asserting the forecast event."@en .
-e:financialPredictionModel a owl:ObjectProperty ; rdfs:domain e:FinancialPredictionAccount ; rdfs:range e:InformationContent ; rdfs:label "financialPredictionModel"@en ; rdfs:comment "Method or model used in the prediction account."@en .
-e:financialPredictionCondition a owl:ObjectProperty ; rdfs:domain e:FinancialPredictionAccount ; rdfs:range e:Proposition ; rdfs:label "financialPredictionCondition"@en ; rdfs:comment "Assumption or condition under which prediction is made."@en .
-e:financialRecommendationSubject a owl:ObjectProperty ; rdfs:domain e:FinancialRecommendationAccount ; rdfs:range e:Entity ; rdfs:label "financialRecommendationSubject"@en ; rdfs:comment "Agent, position or other intended subject of a proposed action."@en .
-e:financialRecommendationCondition a owl:ObjectProperty ; rdfs:domain e:FinancialRecommendationAccount ; rdfs:range e:Proposition ; rdfs:label "financialRecommendationCondition"@en ; rdfs:comment "Suitability assumption, preference or risk constraint, not a verified fact."@en .
-e:financialRecommendationSource a owl:ObjectProperty ; rdfs:domain e:FinancialRecommendationAccount ; rdfs:range e:SourceVersion ; rdfs:label "financialRecommendationSource"@en ; rdfs:comment "Attributed provenance of the recommendation."@en .
-e:algorithmicDecisionClaim a owl:ObjectProperty ; rdfs:domain e:AlgorithmicDecisionAccount ; rdfs:range e:Proposition ; rdfs:label "algorithmicDecisionClaim"@en ; rdfs:comment "Claim about an algorithmic choice, not an actual choice."@en .
-e:algorithmicDecisionPrediction a owl:ObjectProperty ; rdfs:domain e:AlgorithmicDecisionAccount ; rdfs:range e:FinancialPredictionAccount ; rdfs:label "algorithmicDecisionPrediction"@en ; rdfs:comment "Reported model output associated with choice, without inferring decision correctness."@en .
-e:algorithmicDecisionWitness a owl:ObjectProperty ; rdfs:domain e:AlgorithmicDecisionAccount ; rdfs:range e:AutomatedFinancialDecisionOccurrence ; rdfs:label "algorithmicDecisionWitness"@en ; rdfs:comment "Links a decision account to an independently warranted occurrence."@en .
-e:financialAIDeploymentSystem a owl:ObjectProperty ; rdfs:domain e:FinancialAIDeploymentAccount ; rdfs:range e:Entity ; rdfs:label "financialAIDeploymentSystem"@en ; rdfs:comment "System alleged to be deployed, without establishing actual use."@en .
+e:AlgorithmicUnderwritingAssessment a owl:Class ;
+    rdfs:label "AlgorithmicUnderwritingAssessment"@en ;
+    rdfs:comment "Context-dependent appraisal of coverage or underwriting inputs and risks, not a binding acceptance or denial of cover."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:wealthArrangementPortfolio a owl:ObjectProperty ; rdfs:domain e:WealthTechnologyArrangementAccount ; rdfs:range e:AlgorithmicPortfolioProposalAccount ; rdfs:label "wealthArrangementPortfolio"@en ; rdfs:comment "Optional portfolio proposal, not an executed allocation."@en .
-e:portfolioProposalProfile a owl:ObjectProperty ; rdfs:domain e:AlgorithmicPortfolioProposalAccount ; rdfs:range e:DigitalInvestorProfileAccount ; rdfs:label "portfolioProposalProfile"@en ; rdfs:comment "Investor-profile account considered in proposal, not proof of suitability."@en .
-e:portfolioProposalConstraint a owl:ObjectProperty ; rdfs:domain e:AlgorithmicPortfolioProposalAccount ; rdfs:range e:Proposition ; rdfs:label "portfolioProposalConstraint"@en ; rdfs:comment "Constraint or condition supporting proposal, not presumed fulfilled."@en .
-e:investorProfileSource a owl:ObjectProperty ; rdfs:domain e:DigitalInvestorProfileAccount ; rdfs:range e:SourceVersion ; rdfs:label "investorProfileSource"@en ; rdfs:comment "Source of stated objectives and characteristics, which may be incomplete."@en .
-e:personalFinanceAutomationRule a owl:ObjectProperty ; rdfs:domain e:PersonalFinanceAutomationAccount ; rdfs:range e:InformationContent ; rdfs:label "personalFinanceAutomationRule"@en ; rdfs:comment "Rule or preference for automated personal-finance activity."@en .
-e:personalFinanceAutomationClaim a owl:ObjectProperty ; rdfs:domain e:PersonalFinanceAutomationAccount ; rdfs:range e:Proposition ; rdfs:label "personalFinanceAutomationClaim"@en ; rdfs:comment "Claim about a savings, budgeting or welfare outcome, not its occurrence."@en .
-e:insuranceTechnologyUnderwriting a owl:ObjectProperty ; rdfs:domain e:InsuranceTechnologyArrangementAccount ; rdfs:range e:AlgorithmicUnderwritingAssessment ; rdfs:label "insuranceTechnologyUnderwriting"@en ; rdfs:comment "Related underwriting assessment without issuing an insurance policy."@en .
-e:insuranceTechnologyClaim a owl:ObjectProperty ; rdfs:domain e:InsuranceTechnologyArrangementAccount ; rdfs:range e:DigitalClaimsAssessmentAccount ; rdfs:label "insuranceTechnologyClaim"@en ; rdfs:comment "Related reported claims process, not a claim payment."@en .
-e:underwritingAssessmentInput a owl:ObjectProperty ; rdfs:domain e:AlgorithmicUnderwritingAssessment ; rdfs:range e:AlternativeFinancialDataAccount ; rdfs:label "underwritingAssessmentInput"@en ; rdfs:comment "Alternative data considered for underwriting, not proof of relevance or fairness."@en .
-e:digitalClaimsAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:DigitalClaimsAssessmentAccount ; rdfs:range e:Proposition ; rdfs:label "digitalClaimsAssessmentClaim"@en ; rdfs:comment "Claim about a reported loss, eligibility or process outcome, not fact."@en .
-e:alternativeFinancialDataSource a owl:ObjectProperty ; rdfs:domain e:AlternativeFinancialDataAccount ; rdfs:range e:SourceVersion ; rdfs:label "alternativeFinancialDataSource"@en ; rdfs:comment "Attributed origin of data; may contain error or bias."@en .
-e:alternativeFinancialDataScope a owl:ObjectProperty ; rdfs:domain e:AlternativeFinancialDataAccount ; rdfs:range e:Context ; rdfs:label "alternativeFinancialDataScope"@en ; rdfs:comment "Population, period and setting of interpreted data."@en .
-e:financialModelMonitoringTarget a owl:ObjectProperty ; rdfs:domain e:FinancialModelMonitoringAccount ; rdfs:range e:Entity ; rdfs:label "financialModelMonitoringTarget"@en ; rdfs:comment "Model, process or output monitored."@en .
-e:financialModelMonitoringEvidence a owl:ObjectProperty ; rdfs:domain e:FinancialModelMonitoringAccount ; rdfs:range e:InformationContent ; rdfs:label "financialModelMonitoringEvidence"@en ; rdfs:comment "Measurement or reported finding, not certification."@en .
-e:financialAIFairnessTarget a owl:ObjectProperty ; rdfs:domain e:FinancialAIFairnessAssessment ; rdfs:range e:Entity ; rdfs:label "financialAIFairnessTarget"@en ; rdfs:comment "Decision system, model, population or process evaluated."@en .
-e:financialAIFairnessEvidence a owl:ObjectProperty ; rdfs:domain e:FinancialAIFairnessAssessment ; rdfs:range e:InformationContent ; rdfs:label "financialAIFairnessEvidence"@en ; rdfs:comment "Evidence for fairness assessment with methodological limits."@en .
-e:financialAIExplanationTarget a owl:ObjectProperty ; rdfs:domain e:FinancialAIExplanationAssessment ; rdfs:range e:Entity ; rdfs:label "financialAIExplanationTarget"@en ; rdfs:comment "Explanation or model output whose adequacy is assessed."@en .
-e:financialAIExplanationEvidence a owl:ObjectProperty ; rdfs:domain e:FinancialAIExplanationAssessment ; rdfs:range e:InformationContent ; rdfs:label "financialAIExplanationEvidence"@en ; rdfs:comment "Explanation evaluation evidence, not causal identification."@en .
-e:financialAIOversightAuthority a owl:ObjectProperty ; rdfs:domain e:FinancialAIHumanOversightAccount ; rdfs:range e:Entity ; rdfs:label "financialAIOversightAuthority"@en ; rdfs:comment "Actor or institution designated for review, not necessarily acting."@en .
-e:financialAIOversightCondition a owl:ObjectProperty ; rdfs:domain e:FinancialAIHumanOversightAccount ; rdfs:range e:Proposition ; rdfs:label "financialAIOversightCondition"@en ; rdfs:comment "Threshold, escalation rule or proposed safeguard."@en .
-e:financialAIContestabilitySubject a owl:ObjectProperty ; rdfs:domain e:FinancialAIContestabilityAccount ; rdfs:range e:Entity ; rdfs:label "financialAIContestabilitySubject"@en ; rdfs:comment "Decision or service to which recourse may apply."@en .
-e:financialAIContestabilityProcedure a owl:ObjectProperty ; rdfs:domain e:FinancialAIContestabilityAccount ; rdfs:range e:InformationContent ; rdfs:label "financialAIContestabilityProcedure"@en ; rdfs:comment "Complaint or remediation procedure, not proof of its effectiveness."@en .
-e:financialAIRegulatorySubject a owl:ObjectProperty ; rdfs:domain e:FinancialAIRegulatoryAssessment ; rdfs:range e:Entity ; rdfs:label "financialAIRegulatorySubject"@en ; rdfs:comment "Technology, service, conduct or actor being assessed."@en .
-e:financialAIRegulatoryJurisdiction a owl:ObjectProperty ; rdfs:domain e:FinancialAIRegulatoryAssessment ; rdfs:range e:Jurisdiction ; rdfs:label "financialAIRegulatoryJurisdiction"@en ; rdfs:comment "Jurisdiction considered; does not prove a specific rule applies."@en .
-e:financialAIRegulatoryContext a owl:ObjectProperty ; rdfs:domain e:FinancialAIRegulatoryAssessment ; rdfs:range e:Context ; rdfs:label "financialAIRegulatoryContext"@en ; rdfs:comment "Temporal or other context for legal interpretation."@en .
-e:financialAITransferCondition a owl:ObjectProperty ; rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ; rdfs:label "financialAITransferCondition"@en ; rdfs:comment "Assumption or bridge condition for generalisation."@en .
-e:financialAITransferEvidence a owl:ObjectProperty ; rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ; rdfs:label "financialAITransferEvidence"@en ; rdfs:comment "Attributed evidence or counterevidence regarding transfer."@en .
-e:financialAIOutcomeSubject a owl:ObjectProperty ; rdfs:domain e:FinancialAIOutcomeAssessment ; rdfs:range e:Entity ; rdfs:label "financialAIOutcomeSubject"@en ; rdfs:comment "Financial or non-financial outcome under evaluation."@en .
-e:financialAIOutcomeEvidence a owl:ObjectProperty ; rdfs:domain e:FinancialAIOutcomeAssessment ; rdfs:range e:InformationContent ; rdfs:label "financialAIOutcomeEvidence"@en ; rdfs:comment "Evidence supporting a qualified outcome judgement."@en .
+e:AlternativeFinancialDataAccount a owl:Class ;
+    rdfs:label "AlternativeFinancialDataAccount"@en ;
+    rdfs:comment "Source-qualified representation of non-traditional data used in finance, with provenance, sampling and interpretation left explicit."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:AutomatedFinancialDecisionOccurrence a owl:Class ;
+    rdfs:label "AutomatedFinancialDecisionOccurrence"@en ;
+    rdfs:comment "Independently established occurrence of a financial decision mediated by a system, distinct from its description and any financial transaction."@en ;
+    rdfs:subClassOf e:Occurrence .
+
+e:AutomatedFinancialDecisionWorkflowAccount a owl:Class ;
+    rdfs:label "AutomatedFinancialDecisionWorkflowAccount"@en ;
+    rdfs:comment "Description of a workflow connecting inputs, models, proposed acts, human oversight and escalation, without implying execution or correct decisions."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalClaimsAssessmentAccount a owl:Class ;
+    rdfs:label "DigitalClaimsAssessmentAccount"@en ;
+    rdfs:comment "Account of automated claim handling or triage, distinct from a claim event, legal liability or payment."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalInvestorProfileAccount a owl:Class ;
+    rdfs:label "DigitalInvestorProfileAccount"@en ;
+    rdfs:comment "Attributed account of client objectives, constraints, tolerance or preferences, with unknowns and disagreements permitted."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialAIContestabilityAccount a owl:Class ;
+    rdfs:label "FinancialAIContestabilityAccount"@en ;
+    rdfs:comment "Description of recourse, complaints or challenge opportunities, not proof of effective remediation."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialAIDeploymentAccount a owl:Class ;
+    rdfs:label "FinancialAIDeploymentAccount"@en ;
+    rdfs:comment "Source-attributed account of intended or reported AI deployment, without proving actual operation or approval."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialAIExplanationAssessment a owl:Class ;
+    rdfs:label "FinancialAIExplanationAssessment"@en ;
+    rdfs:comment "Evaluation of relevance, faithfulness or limits of an explanation for a financial model output, not causal proof."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialAIFairnessAssessment a owl:Class ;
+    rdfs:label "FinancialAIFairnessAssessment"@en ;
+    rdfs:comment "Method- and population-qualified evaluation of distributions of outcomes or harms, not universal fairness certification."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialAIHumanOversightAccount a owl:Class ;
+    rdfs:label "FinancialAIHumanOversightAccount"@en ;
+    rdfs:comment "Description of review, delegation, override or escalation channels, not evidence that a human intervened."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialAIOutcomeAssessment a owl:Class ;
+    rdfs:label "FinancialAIOutcomeAssessment"@en ;
+    rdfs:comment "Evaluation of observed or reported downstream financial effects; a predicted or recommended action alone implies none."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialAIRegulatoryAssessment a owl:Class ;
+    rdfs:label "FinancialAIRegulatoryAssessment"@en ;
+    rdfs:comment "Time-, jurisdiction- and activity-qualified assessment of duties or authorisations, without establishing compliance."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialModelMonitoringAccount a owl:Class ;
+    rdfs:label "FinancialModelMonitoringAccount"@en ;
+    rdfs:comment "Record of model monitoring, drift signals, incidents or performance assessment, not proof of robustness or safety."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialPredictionAccount a owl:Class ;
+    rdfs:label "FinancialPredictionAccount"@en ;
+    rdfs:comment "Attributed prediction, probability, ranking or forecast about a financial subject; no empirical validity, calibration or future occurrence is entailed."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:InsuranceTechnologyArrangementAccount a owl:Class ;
+    rdfs:label "InsuranceTechnologyArrangementAccount"@en ;
+    rdfs:comment "Source-qualified digital insurance arrangement; no issued policy, recognised coverage or claim payment follows."@en ;
+    rdfs:subClassOf e:FinancialAIArrangementAccount .
+
+e:PersonalFinanceAutomationAccount a owl:Class ;
+    rdfs:label "PersonalFinanceAutomationAccount"@en ;
+    rdfs:comment "Description of automated saving, budgeting or financial planning, not proof that funds moved or welfare improved."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:WealthTechnologyArrangementAccount a owl:Class ;
+    rdfs:label "WealthTechnologyArrangementAccount"@en ;
+    rdfs:comment "Account of digitally mediated saving, investment support or portfolio services, with no guaranteed advice quality or market returns."@en ;
+    rdfs:subClassOf e:FinancialAIArrangementAccount .
+
+<urn:effo:general-consolidation:domains/financial-technology-digital-finance-financial-ai> a owl:Ontology ;
+    rdfs:label "EFFO FT8: WealthTech, InsurTech, financial AI and automated decision-making"@en ;
+    rdfs:comment "Optional source-qualified semantics linking digital finance to statistical models, insurance and wealth-management functions. No model output entails a financial decision, trade, contract, policy, payment, suitable recommendation, validated explanation or good consumer outcome. Inference and empirical warrant remain distinct."@en ;
+    rdfs:seeAlso <https://www.eiopa.europa.eu/publications/opinion-artificial-intelligence-governance-and-risk-management_en>,
+        <https://www.fca.org.uk/firms/innovation/ai-approach>,
+        <https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-technology-digital-finance-defi>,
+        <urn:effo:general-consolidation:domains/machine-learning-explanations> .
+
+e:FinancialRecommendationAccount a owl:Class ;
+    rdfs:label "FinancialRecommendationAccount"@en ;
+    rdfs:comment "Context-qualified proposed financial action or advice, distinct from its acceptance, suitability or execution."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialAIArrangementAccount a owl:Class ;
+    rdfs:label "FinancialAIArrangementAccount"@en ;
+    rdfs:comment "Source-qualified arrangement involving automated inference, prediction, advice or decision support in financial services; no model validity, deployment or regulatory authorisation follows."@en ;
+    rdfs:subClassOf e:DigitalFinancialArrangementAccount .
+

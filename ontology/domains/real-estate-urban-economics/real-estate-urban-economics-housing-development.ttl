@@ -2,45 +2,41 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-housing-development> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-housing-development/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-spatial-structure> ;
- rdfs:label "Housing and property development"@en ;
- rdfs:comment "Opt-in housing, construction and development descriptions. Assessments and plans do not establish needs, actual construction, legal permissions, affordability or welfare outcomes."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1990/8/section/55>, <https://www.gov.uk/guidance/national-planning-policy-framework-chapter-6-delivering-a-sufficient-supply-of-homes-ho1-13>, <https://search.worldcat.org/title/urban-economics/oclc/697665898> .
+e:BuildingConstruction a owl:Class ;
+    rdfs:label "Building construction"@en ;
+    rdfs:comment "An actual process of constructing or physically modifying built structures. It is distinct from a development proposal, land-use change, construction plan or claim about construction, and does not establish legal authorisation."@en ;
+    rdfs:subClassOf e:Process .
 
-e:DwellingUnit a owl:Class ; rdfs:subClassOf e:PersistentEntity ;
- rdfs:label "Dwelling unit"@en ; rdfs:comment "An identifiable physical unit used or intended for habitation, without assuming occupancy, permanence, ownership, affordability or a particular jurisdiction's statutory definition."@en .
-e:BuildingConstruction a owl:Class ; rdfs:subClassOf e:Process ;
- rdfs:label "Building construction"@en ; rdfs:comment "An actual process of constructing or physically modifying built structures. It is distinct from a development proposal, land-use change, construction plan or claim about construction, and does not establish legal authorisation."@en .
-e:PropertyDevelopmentAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Property development account"@en ; rdfs:comment "Context-qualified description of proposed, reported, hypothetical or completed-as-reported development of land or built space. The account is not an actual project, activity, permission or universally applicable legal definition."@en .
-e:HousingAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Housing assessment"@en ; rdfs:comment "Contextual assessment of housing needs, availability, access, affordability or other housing conditions. Different criteria and populations may lead to rival or incomplete assessments; no factual or welfare conclusion follows."@en .
-e:HousingNeedAssessment a owl:Class ; rdfs:subClassOf e:HousingAssessment ;
- rdfs:label "Housing need assessment"@en ; rdfs:comment "Assessment of housing requirements or needs for a stated population, place, period or criterion; not proof that a specific need exists or that a particular supply is sufficient."@en .
-e:HousingAffordabilityAssessment a owl:Class ; rdfs:subClassOf e:HousingAssessment ;
- rdfs:label "Housing affordability assessment"@en ; rdfs:comment "Assessment of housing costs, resources and access under a stated perspective or criterion; no universal threshold, capacity to pay or policy outcome is assumed."@en .
+e:DwellingUnit a owl:Class ;
+    rdfs:label "Dwelling unit"@en ;
+    rdfs:comment "An identifiable physical unit used or intended for habitation, without assuming occupancy, permanence, ownership, affordability or a particular jurisdiction's statutory definition."@en ;
+    rdfs:subClassOf e:PersistentEntity .
 
-e:constructionWorkSubject a owl:ObjectProperty ; rdfs:domain e:BuildingConstruction ; rdfs:range e:Entity ;
- rdfs:label "has construction work subject"@en ; rdfs:comment "Site, structure or other entity explicitly associated with actual construction work; no completion, ownership or permission follows."@en .
-e:propertyDevelopmentSubject a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:Entity ;
- rdfs:label "has property development subject"@en ; rdfs:comment "Land, structure, project or other subject considered in a development account; no actual development is inferred."@en .
-e:propertyDevelopmentContext a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:Context ;
- rdfs:label "has property development context"@en ; rdfs:comment "Temporal, spatial, institutional or model scope of the development description."@en .
-e:propertyDevelopmentProposition a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:Proposition ;
- rdfs:label "has property development proposition"@en ; rdfs:comment "Proposition considered about a development, not an assertion that it is true or authorised."@en .
-e:propertyDevelopmentPlan a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:ActivityPlan ;
- rdfs:label "considers property development plan"@en ; rdfs:comment "A plan considered in the development account; linking it does not imply implementation or permission."@en .
-e:propertyDevelopmentLandUseAccount a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:LandUseAccount ;
- rdfs:label "considers development land use account"@en ; rdfs:comment "A land-use account considered in the development description, not evidence of actual land-use change."@en .
-e:propertyDevelopmentRuleInterpretation a owl:ObjectProperty ; rdfs:domain e:PropertyDevelopmentAccount ; rdfs:range e:InstitutionalRuleInterpretationAccount ;
- rdfs:label "considers development rule interpretation"@en ; rdfs:comment "A separate interpretation of a rule, whose applicability, validity and enforcement require independent assessment."@en .
-e:housingAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:HousingAssessment ; rdfs:range e:Entity ;
- rdfs:label "has housing assessment subject"@en ; rdfs:comment "Population, area, dwelling or other subject considered, not automatically an occupant, household or legal beneficiary."@en .
-e:housingAssessmentContext a owl:ObjectProperty ; rdfs:domain e:HousingAssessment ; rdfs:range e:Context ;
- rdfs:label "has housing assessment context"@en ; rdfs:comment "Scope qualifying the assessment, including time, geography, model, population or institutional setting."@en .
-e:housingAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:HousingAssessment ; rdfs:range e:Proposition ;
- rdfs:label "has housing assessment proposition"@en ; rdfs:comment "A proposition concerning housing considered in the assessment; no truth, conclusion or satisfied criterion follows."@en .
-e:housingAssessmentEvidence a owl:ObjectProperty ; rdfs:domain e:HousingAssessment ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has housing evidence assessment"@en ; rdfs:comment "A separately identified evidence assessment, which may be supportive, contested or unresolved."@en .
+e:HousingAffordabilityAssessment a owl:Class ;
+    rdfs:label "Housing affordability assessment"@en ;
+    rdfs:comment "Assessment of housing costs, resources and access under a stated perspective or criterion; no universal threshold, capacity to pay or policy outcome is assumed."@en ;
+    rdfs:subClassOf e:HousingAssessment .
+
+e:HousingNeedAssessment a owl:Class ;
+    rdfs:label "Housing need assessment"@en ;
+    rdfs:comment "Assessment of housing requirements or needs for a stated population, place, period or criterion; not proof that a specific need exists or that a particular supply is sufficient."@en ;
+    rdfs:subClassOf e:HousingAssessment .
+
+e:PropertyDevelopmentAccount a owl:Class ;
+    rdfs:label "Property development account"@en ;
+    rdfs:comment "Context-qualified description of proposed, reported, hypothetical or completed-as-reported development of land or built space. The account is not an actual project, activity, permission or universally applicable legal definition."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/real-estate-urban-economics-housing-development> a owl:Ontology ;
+    rdfs:label "Housing and property development"@en ;
+    rdfs:comment "Opt-in housing, construction and development descriptions. Assessments and plans do not establish needs, actual construction, legal permissions, affordability or welfare outcomes."@en ;
+    rdfs:seeAlso <https://search.worldcat.org/title/urban-economics/oclc/697665898>,
+        <https://www.gov.uk/guidance/national-planning-policy-framework-chapter-6-delivering-a-sufficient-supply-of-homes-ho1-13>,
+        <https://www.legislation.gov.uk/ukpga/1990/8/section/55> ;
+    owl:imports <urn:effo:general-consolidation:domains/real-estate-urban-economics-spatial-structure> .
+
+e:HousingAssessment a owl:Class ;
+    rdfs:label "Housing assessment"@en ;
+    rdfs:comment "Contextual assessment of housing needs, availability, access, affordability or other housing conditions. Different criteria and populations may lead to rival or incomplete assessments; no factual or welfare conclusion follows."@en ;
+    rdfs:subClassOf e:InformationContent .
+

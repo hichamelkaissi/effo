@@ -1,141 +1,54 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-
-<https://w3id.org/effo/ontology/domains/behavioural-economics-choice> a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-choice/0.1.0-alpha.1> ;
-    owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-foundations> ;
-    rdfs:label "EFFO behavioural economics: preferences and choice (BE2)"@en ;
-    rdfs:comment "Opt-in theory-neutral representations for decision theories, reference-dependent evaluations, probability transformations, frames, predictions and competing models. Descriptive or hypothetical accounts never become truths, diagnoses, welfare verdicts or legal compliance findings by ontology entailment."@en ;
-    rdfs:seeAlso <https://doi.org/10.2307/1914185>, <https://doi.org/10.1007/BF00122574>, <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>, <https://doi.org/10.1787/9ea76a8f-en> .
-
-# None of the following is asserted as a universal feature of economic agents.
-# A model may combine any subset of these representations, or none of them.
-# Reference points need not be numeric, fixed, unique, or externally imposed.
 
 e:BehaviouralChoiceTheorySpecification a owl:Class ;
-    rdfs:subClassOf e:ModelSpecification ;
     rdfs:label "Behavioural choice theory specification"@en ;
-    rdfs:comment "A model specification proposing how choice is evaluated or predicted; no empirical adequacy, uniquely correct theory or decision-maker rationality is inferred."@en .
-
-e:ChoiceEvaluationSpecification a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
-    rdfs:label "Choice evaluation specification"@en ;
-    rdfs:comment "Model-relative account of how one or more alternatives are evaluated; not a measured preference or an actual decision."@en .
-
-e:ReferencePointSpecification a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
-    rdfs:label "Reference point specification"@en ;
-    rdfs:comment "Contextual referent used to compare outcomes; may be realised, expected, targeted, socially determined or purely hypothetical, and may vary by time or state."@en .
-
-e:ReferenceDependentEvaluation a owl:Class ;
-    rdfs:subClassOf e:ChoiceEvaluationSpecification ;
-    rdfs:label "Reference dependent evaluation"@en ;
-    rdfs:comment "Model-relative evaluation of an outcome relative to one or more specified referents; neither loss aversion nor any utility curvature follows without an explicit separately assessed model claim."@en .
-
-e:ProbabilityTransformationSpecification a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
-    rdfs:label "Probability transformation specification"@en ;
-    rdfs:comment "Proposed mapping used in evaluating uncertain prospects, including but not restricted to probability weighting; not identical to objective probability, belief, decision weight, or empirical frequency."@en .
+    rdfs:comment "A model specification proposing how choice is evaluated or predicted; no empirical adequacy, uniquely correct theory or decision-maker rationality is inferred."@en ;
+    rdfs:subClassOf e:ModelSpecification .
 
 e:ChoiceFrameSpecification a owl:Class ;
-    rdfs:subClassOf e:ChoiceEnvironmentSpecification ;
     rdfs:label "Choice frame specification"@en ;
-    rdfs:comment "Description of how alternatives and consequences are construed or communicated, without implying that any frame changed behaviour."@en .
+    rdfs:comment "Description of how alternatives and consequences are construed or communicated, without implying that any frame changed behaviour."@en ;
+    rdfs:subClassOf e:ChoiceEnvironmentSpecification .
 
 e:ChoicePredictionRecord a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
     rdfs:label "Choice prediction record"@en ;
-    rdfs:comment "Attributed, model-indexed prediction of a choice under specified premises; distinct from an observed choice, scientific proof or verified forecast."@en .
+    rdfs:comment "Attributed, model-indexed prediction of a choice under specified premises; distinct from an observed choice, scientific proof or verified forecast."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:ObservedChoiceRecord .
 
 e:ChoiceTheoryComparison a owl:Class ;
-    rdfs:subClassOf e:BehaviouralModelComparison ;
     rdfs:label "Choice theory comparison"@en ;
-    rdfs:comment "Comparison of distinct decision-theory predictions or explanations against evidence, which remains open to competing interpretations."@en .
+    rdfs:comment "Comparison of distinct decision-theory predictions or explanations against evidence, which remains open to competing interpretations."@en ;
+    rdfs:subClassOf e:BehaviouralModelComparison .
 
-# Scoped links deliberately avoid sweeping domain/range axioms on generic EFFO properties.
-e:evaluationTheory a owl:ObjectProperty ;
-    rdfs:domain e:ChoiceEvaluationSpecification ; rdfs:range e:ModelSpecification ;
-    rdfs:label "evaluation theory"@en ;
-    rdfs:comment "Model whose premises determine the interpretation of this evaluation; an arbitrary new model may be used."@en .
-e:evaluationSituation a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for evaluationSituation; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoiceEvaluationSpecification ; rdfs:range e:DecisionSituation ;
-    rdfs:label "evaluation situation"@en .
-e:evaluatedAlternative a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for evaluatedAlternative; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoiceEvaluationSpecification ; rdfs:range e:DecisionAlternative ;
-    rdfs:label "evaluated alternative"@en .
-e:evaluationClaim a owl:ObjectProperty ;
-    rdfs:domain e:ChoiceEvaluationSpecification ; rdfs:range e:Proposition ;
-    rdfs:label "evaluation claim"@en ;
-    rdfs:comment "Claim about evaluation under a theory, not a true statement about the agent."@en .
-e:evaluationReferencePoint a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for evaluationReferencePoint; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ReferenceDependentEvaluation ; rdfs:range e:ReferencePointSpecification ;
-    rdfs:label "evaluation reference point"@en .
-e:referencePointContext a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for referencePointContext; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ReferencePointSpecification ; rdfs:range e:Context ;
-    rdfs:label "reference point context"@en .
-e:referencePointClaim a owl:ObjectProperty ;
-    rdfs:domain e:ReferencePointSpecification ; rdfs:range e:Proposition ;
-    rdfs:label "reference point claim"@en ;
-    rdfs:comment "Attributed proposed reference level or mechanism of reference formation; not automatically established."@en .
-e:theoryProbabilityTransformation a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for theoryProbabilityTransformation; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:BehaviouralChoiceTheorySpecification ; rdfs:range e:ProbabilityTransformationSpecification ;
-    rdfs:label "theory probability transformation"@en .
-e:probabilityTransformationFunction a owl:ObjectProperty ;
-    rdfs:domain e:ProbabilityTransformationSpecification ; rdfs:range e:MathematicalFunction ;
-    rdfs:label "probability transformation function"@en ;
-    rdfs:comment "Formal mathematical mapping; its axioms and calibration require separate assessment."@en .
-e:probabilityTransformationClaim a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for probabilityTransformationClaim; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ProbabilityTransformationSpecification ; rdfs:range e:Proposition ;
-    rdfs:label "probability transformation claim"@en .
-e:frameAlternative a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for frameAlternative; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoiceFrameSpecification ; rdfs:range e:DecisionAlternative ;
-    rdfs:label "frame alternative"@en .
-e:frameDescription a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for frameDescription; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoiceFrameSpecification ; rdfs:range e:Proposition ;
-    rdfs:label "frame description"@en .
-e:predictionTheory a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for predictionTheory; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:ModelSpecification ;
-    rdfs:label "prediction theory"@en .
-e:predictionSituation a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for predictionSituation; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:DecisionSituation ;
-    rdfs:label "prediction situation"@en .
-e:predictionAlternative a owl:ObjectProperty ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:DecisionAlternative ;
-    rdfs:label "predicted alternative"@en ;
-    rdfs:comment "Model-conditional candidate selection; not an actual observed selection."@en .
-e:predictionPremise a owl:ObjectProperty ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:Proposition ;
-    rdfs:label "prediction premise"@en ;
-    rdfs:comment "Premise of a predicted outcome, potentially incomplete, disputed or counterfactual."@en .
-e:predictionClaim a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for predictionClaim; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:Proposition ;
-    rdfs:label "prediction claim"@en .
-e:predictionFrame a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for predictionFrame; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoicePredictionRecord ; rdfs:range e:ChoiceFrameSpecification ;
-    rdfs:label "prediction frame"@en .
-e:comparedPrediction a owl:ObjectProperty ;
- rdfs:comment "Model-scoped relation for comparedPrediction; asserts an association within a representation, not truth, causal efficacy or empirical validity."@en ;
-    rdfs:domain e:ChoiceTheoryComparison ; rdfs:range e:ChoicePredictionRecord ;
-    rdfs:label "compared prediction"@en .
+e:ProbabilityTransformationSpecification a owl:Class ;
+    rdfs:label "Probability transformation specification"@en ;
+    rdfs:comment "Proposed mapping used in evaluating uncertain prospects, including but not restricted to probability weighting; not identical to objective probability, belief, decision weight, or empirical frequency."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-# The only deliberate disjointness: the two kinds of *record* are conceptually
-# different; theoretical predictions must not be silently promoted to observations.
-e:ChoicePredictionRecord owl:disjointWith e:ObservedChoiceRecord .
+e:ReferenceDependentEvaluation a owl:Class ;
+    rdfs:label "Reference dependent evaluation"@en ;
+    rdfs:comment "Model-relative evaluation of an outcome relative to one or more specified referents; neither loss aversion nor any utility curvature follows without an explicit separately assessed model claim."@en ;
+    rdfs:subClassOf e:ChoiceEvaluationSpecification .
 
-# No assertion that choice reveals a unique preference, that probabilities sum
-# to one, that reference-dependent agents are irrational, or that framing causes
-# a decision. Neither prospect theory nor expected utility is hard-coded as true.
+e:ReferencePointSpecification a owl:Class ;
+    rdfs:label "Reference point specification"@en ;
+    rdfs:comment "Contextual referent used to compare outcomes; may be realised, expected, targeted, socially determined or purely hypothetical, and may vary by time or state."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/behavioural-economics-choice> a owl:Ontology ;
+    rdfs:label "EFFO behavioural economics: preferences and choice (BE2)"@en ;
+    rdfs:comment "Opt-in theory-neutral representations for decision theories, reference-dependent evaluations, probability transformations, frames, predictions and competing models. Descriptive or hypothetical accounts never become truths, diagnoses, welfare verdicts or legal compliance findings by ontology entailment."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/BF00122574>,
+        <https://doi.org/10.1787/9ea76a8f-en>,
+        <https://doi.org/10.2307/1914185>,
+        <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf> ;
+    owl:imports <urn:effo:general-consolidation:domains/behavioural-economics-foundations> .
+
+e:ChoiceEvaluationSpecification a owl:Class ;
+    rdfs:label "Choice evaluation specification"@en ;
+    rdfs:comment "Model-relative account of how one or more alternatives are evaluated; not a measured preference or an actual decision."@en ;
+    rdfs:subClassOf e:InformationContent .
+

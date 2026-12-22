@@ -1,33 +1,27 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-policy-evidence> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-policy-evidence/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-ecosystems-access>, <https://w3id.org/effo/ontology/domains/public-economics/public-finance-arrangements> ;
- rdfs:label "Entrepreneurial finance policy and evidence"@en ;
- rdfs:comment "Contextual descriptions of policies, assessments and research concerning entrepreneurial finance; no legal applicability, implementation or causal impact is inferred."@en ;
- rdfs:seeAlso <https://www.gov.uk/guidance/venture-capital-schemes-raise-money-by-offering-tax-reliefs-to-investors>, <https://www.legislation.gov.uk/uksi/2001/544> .
-e:EntrepreneurialFinancePolicyAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial finance policy account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical policy, programme or regulatory arrangement relating to entrepreneurial finance. It does not establish adoption, legal applicability, implementation or effectiveness."@en .
-e:EntrepreneurialFinancePolicyAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial finance policy assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical entrepreneurial finance policy, its implementation or potential effects. No actual outcome, legal eligibility, compliance, causality or welfare conclusion follows."@en .
-e:EntrepreneurialFinanceResearchAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial finance research account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical inquiry about entrepreneurial finance, which may compare claims, mechanisms or evidence. It does not establish truth, scientific acceptance or causation."@en .
-e:entrepreneurialPolicyAssessmentPolicyAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAssessment ; rdfs:range e:EntrepreneurialFinancePolicyAccount ;
- rdfs:label "considers policy account in entrepreneurial finance policy assessment"@en ; rdfs:comment "A policy description considered in an assessment, without implying enactment, legal applicability or effect."@en .
-e:entrepreneurialPolicyInstitutionalRule a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAccount ; rdfs:range e:InstitutionalRule ;
- rdfs:label "considers institutional rule in entrepreneurial finance policy"@en ; rdfs:comment "An identified rule considered in a policy account; no applicability, enforcement or compliance follows."@en .
-e:entrepreneurialPolicyPublicFinanceArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAccount ; rdfs:range e:PublicFinanceArrangementSpecification ;
- rdfs:label "considers public finance arrangement in entrepreneurial finance policy"@en ; rdfs:comment "A public-finance arrangement description considered in the policy account; it does not establish expenditure, eligibility, tax relief or incidence."@en .
-e:entrepreneurialPolicyAssessmentAccessAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAssessment ; rdfs:range e:EntrepreneurialFinanceAccessAssessment ;
- rdfs:label "considers access assessment in entrepreneurial finance policy assessment"@en ; rdfs:comment "An access assessment considered by a policy assessment, without establishing access, exclusion, discrimination or a causal policy effect."@en .
-e:entrepreneurialPolicyAssessmentEcosystemAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAssessment ; rdfs:range e:EntrepreneurialFinanceEcosystemAccount ;
- rdfs:label "considers ecosystem in entrepreneurial finance policy assessment"@en ; rdfs:comment "An ecosystem description considered in a policy assessment, without establishing connections or a policy outcome."@en .
-e:entrepreneurialPolicyAssessmentOutcomeAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAssessment ; rdfs:range e:EntrepreneurialOutcomeAccount ;
- rdfs:label "considers outcome in entrepreneurial finance policy assessment"@en ; rdfs:comment "An outcome description considered in a policy assessment; the link does not establish that the outcome occurred or was caused by the policy."@en .
-e:entrepreneurialResearchPolicyAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceResearchAccount ; rdfs:range e:EntrepreneurialFinancePolicyAssessment ;
- rdfs:label "considers policy assessment in entrepreneurial finance research"@en ; rdfs:comment "A policy assessment considered in an inquiry, without asserting its conclusions or endorsing its methods."@en .
-e:entrepreneurialResearchMechanismRecord a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceResearchAccount ; rdfs:range e:EconomicMechanismRecord ;
- rdfs:label "considers mechanism record in entrepreneurial finance research"@en ; rdfs:comment "A model-local or attributed mechanism record considered in research, not an established causal effect."@en .
-e:entrepreneurialPolicyAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancePolicyAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
- rdfs:label "has entrepreneurial finance policy assessment subject"@en ; rdfs:comment "A policy, programme, venture, population or other subject considered in an assessment, without asserting legal applicability or an effect."@en .
+
+e:EntrepreneurialFinancePolicyAccount a owl:Class ;
+    rdfs:label "Entrepreneurial finance policy account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical policy, programme or regulatory arrangement relating to entrepreneurial finance. It does not establish adoption, legal applicability, implementation or effectiveness."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialFinancePolicyAssessment a owl:Class ;
+    rdfs:label "Entrepreneurial finance policy assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical entrepreneurial finance policy, its implementation or potential effects. No actual outcome, legal eligibility, compliance, causality or welfare conclusion follows."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialFinanceResearchAccount a owl:Class ;
+    rdfs:label "Entrepreneurial finance research account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical inquiry about entrepreneurial finance, which may compare claims, mechanisms or evidence. It does not establish truth, scientific acceptance or causation."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+<urn:effo:general-consolidation:domains/entrepreneurial-finance-policy-evidence> a owl:Ontology ;
+    rdfs:label "Entrepreneurial finance policy and evidence"@en ;
+    rdfs:comment "Contextual descriptions of policies, assessments and research concerning entrepreneurial finance; no legal applicability, implementation or causal impact is inferred."@en ;
+    rdfs:seeAlso <https://www.gov.uk/guidance/venture-capital-schemes-raise-money-by-offering-tax-reliefs-to-investors>,
+        <https://www.legislation.gov.uk/uksi/2001/544> ;
+    owl:imports <urn:effo:general-consolidation:domains/entrepreneurial-finance-ecosystems-access>,
+        <urn:effo:general-consolidation:domains/public-economics/public-finance-arrangements> .
+

@@ -1,92 +1,16 @@
-# EFFO MEC4: policy transmission is model-dependent and source-scoped; no policy outcomes asserted.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/monetary-economics/monetary-transmission-assessments> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-transmission-assessments/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/monetary-economics/central-bank-operations>,
-             <https://w3id.org/effo/ontology/domains/macroeconomic-models>,
-             <https://w3id.org/effo/ontology/domains/fixed-income-credit/interest-rate-term-structures> ;
- rdfs:label "EFFO monetary transmission and expectations assessments"@en ;
- rdfs:comment "A deliberately general, non-canonical account of monetary policy transmission, rates, expectations, financial channels and outcomes. BoE, Federal Reserve and Basel examples provide context-specific evidence only. Existing macroeconomic model descriptions are reused; nominal/real rates, anticipation, observed responses, causal hypotheses, forecasts, and welfare judgements remain distinct. No universal Taylor rule, interest-rate sign, rate elasticity, causal effect, legislation or populated knowledge graph is asserted."@en .
-
 e:MonetaryTransmissionAssessmentSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Monetary transmission assessment specification"@en ;
- rdfs:comment "Incomplete, comparative, hypothetical or competing account linking a monetary intervention or model to rates, expectations, credit conditions and possible outcomes. A description is neither a policy action, observed event, validated causal effect, normative optimality, true proposition nor regulation. The representation is reusable beyond economic institutions."@en .
+    rdfs:label "Monetary transmission assessment specification"@en ;
+    rdfs:comment "Incomplete, comparative, hypothetical or competing account linking a monetary intervention or model to rates, expectations, credit conditions and possible outcomes. A description is neither a policy action, observed event, validated causal effect, normative optimality, true proposition nor regulation. The representation is reusable beyond economic institutions."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:transmissionOperation a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:CentralBankOperationAssessmentSpecification ;
- rdfs:label "transmissionOperation"@en ;
- rdfs:comment "Related MEC3 policy-operation account; no intervention is thereby executed."@en .
+<urn:effo:general-consolidation:domains/monetary-economics/monetary-transmission-assessments> a owl:Ontology ;
+    rdfs:label "EFFO monetary transmission and expectations assessments"@en ;
+    rdfs:comment "A deliberately general, non-canonical account of monetary policy transmission, rates, expectations, financial channels and outcomes. BoE, Federal Reserve and Basel examples provide context-specific evidence only. Existing macroeconomic model descriptions are reused; nominal/real rates, anticipation, observed responses, causal hypotheses, forecasts, and welfare judgements remain distinct. No universal Taylor rule, interest-rate sign, rate elasticity, causal effect, legislation or populated knowledge graph is asserted."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/fixed-income-credit/interest-rate-term-structures>,
+        <urn:effo:general-consolidation:domains/macroeconomic-models>,
+        <urn:effo:general-consolidation:domains/monetary-economics/central-bank-operations> .
 
-e:transmissionMechanism a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:MacroMonetaryTransmissionSpecification ;
- rdfs:label "transmissionMechanism"@en ;
- rdfs:comment "Explicit model-local transmission channel, not an established causal mechanism."@en .
-
-e:transmissionRateAccount a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "transmissionRateAccount"@en ;
- rdfs:comment "A rate, spread, yield-curve or interest-rate-measure description with stated conventions."@en .
-
-e:transmissionExpectation a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:EconomicExpectationRecord ;
- rdfs:label "transmissionExpectation"@en ;
- rdfs:comment "An attributed dated expectation, not a realised forecast or necessarily rational belief."@en .
-
-e:transmissionCreditAccount a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "transmissionCreditAccount"@en ;
- rdfs:comment "Attributed bank lending, balance-sheet or financial-friction account."@en .
-
-e:transmissionBehaviourAccount a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "transmissionBehaviourAccount"@en ;
- rdfs:comment "Description of saving, spending, borrowing, investment or other behavioural responses."@en .
-
-e:transmissionOutcomeAccount a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "transmissionOutcomeAccount"@en ;
- rdfs:comment "Forecast, scenario, statistical measurement or separately recorded realised outcome; no causal effect inferred."@en .
-
-e:transmissionPolicyDecision a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:DecisionSituation ;
- rdfs:label "transmissionPolicyDecision"@en ;
- rdfs:comment "Policy decision situation, not an actual policy action."@en .
-
-e:transmissionComparisonAccount a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "transmissionComparisonAccount"@en ;
- rdfs:comment "Baseline, counterfactual or competing mechanism specification."@en .
-
-e:transmissionContext a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:Context ;
- rdfs:label "transmissionContext"@en ;
- rdfs:comment "Jurisdiction, regime, counterfactual, model and empirical scope of this assessment."@en .
-
-e:transmissionHorizon a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:TemporalContext ;
- rdfs:label "transmissionHorizon"@en ;
- rdfs:comment "Time period or horizon over which an expectation or effect is proposed."@en .
-
-e:transmissionSource a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "transmissionSource"@en ;
- rdfs:comment "Edition-bound literature, rule or institutional account, not evidence of truth."@en .
-
-e:transmissionModel a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:ModelSpecification ;
- rdfs:label "transmissionModel"@en ;
- rdfs:comment "A model providing conditional transmission predictions, not empirical verification."@en .
-
-e:transmissionProposition a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:Proposition ;
- rdfs:label "transmissionProposition"@en ;
- rdfs:comment "Attributed theoretical, empirical, or normative assertion that may conflict with other claims."@en .
-
-e:transmissionEvidenceAssessment a owl:ObjectProperty ;
- rdfs:domain e:MonetaryTransmissionAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "transmissionEvidenceAssessment"@en ;
- rdfs:comment "Evidence assessment with independently evaluated limitations; does not guarantee causality."@en .

@@ -1,35 +1,28 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/spatial-economics-location-decisions-and-mobility> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-location-decisions-and-mobility/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-markets-and-trade>, <https://w3id.org/effo/ontology/domains/labour-economics-mobility> ;
- rdfs:label "Spatial economics location decisions and mobility"@en ;
- rdfs:comment "Contextual descriptions of location decisions and mobility and assessments of their economic implications; no actual decision, migration or effect follows."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1971/77/section/3>, <https://www.gov.uk/government/publications/tag-unit-a4-3-place-based-analysis> .
-e:SpatialLocationDecisionAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount ;
- rdfs:label "Spatial location decision account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical decisions or alternatives concerning location by people, firms, groups or other subjects; no actual choice, location or motive follows."@en .
-e:SpatialMobilityAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:SpatialMovementAccount ;
- rdfs:label "Spatial mobility account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical movement, immobility, relocation or migration within or across areas; it is not an actual journey, migration episode or legal status."@en .
-e:SpatialMobilityAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
- rdfs:label "Spatial mobility assessment"@en ; rdfs:comment "A contextual assessment of possible determinants, barriers, selection or implications of mobility or location decisions; no actual movement, causality, employment or welfare conclusion follows."@en .
-e:spatialLocationDecisionSubject a owl:ObjectProperty ; rdfs:domain e:SpatialLocationDecisionAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
- rdfs:label "considers subject in spatial location decision"@en ; rdfs:comment "A firm, person, group, place or model representation considered in a location description; no actual decision, location or agency follows."@en .
-e:spatialLocationDecisionProposition a owl:ObjectProperty ; rdfs:domain e:SpatialLocationDecisionAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
- rdfs:label "considers proposition in spatial location decision"@en ; rdfs:comment "An attributed or hypothetical claim about location, alternatives or motives; the claim is not asserted."@en .
-e:spatialLocationDecisionLabourSpecification a owl:ObjectProperty ; rdfs:domain e:SpatialLocationDecisionAccount ; rdfs:range e:LabourMobilityDecisionSpecification ;
- rdfs:label "considers labour mobility decision specification"@en ; rdfs:comment "An existing labour mobility decision specification considered in an account; no actual decision or move follows."@en .
-e:spatialMobilityOriginSubject a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
- rdfs:label "considers origin subject in spatial mobility"@en ; rdfs:comment "A subject described in an origin role, without establishing location, movement or a border crossing."@en .
-e:spatialMobilityDestinationSubject a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject, e:spatialInteractionReferent ;
- rdfs:label "considers destination subject in spatial mobility"@en ; rdfs:comment "A subject described in a destination role, without establishing actual movement or a destination reached."@en .
-e:spatialMobilityProposition a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition, e:spatialInteractionProposition ;
- rdfs:label "considers proposition in spatial mobility"@en ; rdfs:comment "An attributed, disputed or hypothetical claim about movement or immobility; association does not establish its truth."@en .
-e:spatialMobilityDevelopmentPathway a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAccount ; rdfs:range e:DevelopmentMigrationPathwayAccount ;
- rdfs:label "considers development migration pathway account"@en ; rdfs:comment "A related existing conditional development migration pathway description, without establishing that a person moved or obtained employment."@en .
-e:spatialMobilityAssessmentAccount a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAssessment ; rdfs:range e:SpatialMobilityAccount ;
- rdfs:label "considers mobility account in spatial mobility assessment"@en ; rdfs:comment "A mobility description considered in an assessment, without establishing actual mobility or its effects."@en .
-e:spatialMobilityAssessmentLocationDecision a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAssessment ; rdfs:range e:SpatialLocationDecisionAccount ;
- rdfs:label "considers location decision in spatial mobility assessment"@en ; rdfs:comment "A location-decision description considered in an assessment, without asserting a choice, move or causal connection."@en .
-e:spatialMobilityAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SpatialMobilityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
- rdfs:label "considers proposition in spatial mobility assessment"@en ; rdfs:comment "A model-relative or attributed claim about mobility, constraints or outcomes; no truth or causation follows."@en .
+
+e:SpatialLocationDecisionAccount a owl:Class ;
+    rdfs:label "Spatial location decision account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical decisions or alternatives concerning location by people, firms, groups or other subjects; no actual choice, location or motive follows."@en ;
+    rdfs:subClassOf e:SpatialEconomicsAccount .
+
+e:SpatialMobilityAccount a owl:Class ;
+    rdfs:label "Spatial mobility account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical movement, immobility, relocation or migration within or across areas; it is not an actual journey, migration episode or legal status."@en ;
+    rdfs:subClassOf e:SpatialEconomicsAccount,
+        e:SpatialMovementAccount .
+
+e:SpatialMobilityAssessment a owl:Class ;
+    rdfs:label "Spatial mobility assessment"@en ;
+    rdfs:comment "A contextual assessment of possible determinants, barriers, selection or implications of mobility or location decisions; no actual movement, causality, employment or welfare conclusion follows."@en ;
+    rdfs:subClassOf e:SpatialEconomicsAssessment .
+
+<urn:effo:general-consolidation:domains/spatial-economics-location-decisions-and-mobility> a owl:Ontology ;
+    rdfs:label "Spatial economics location decisions and mobility"@en ;
+    rdfs:comment "Contextual descriptions of location decisions and mobility and assessments of their economic implications; no actual decision, migration or effect follows."@en ;
+    rdfs:seeAlso <https://www.gov.uk/government/publications/tag-unit-a4-3-place-based-analysis>,
+        <https://www.legislation.gov.uk/ukpga/1971/77/section/3> ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-mobility>,
+        <urn:effo:general-consolidation:domains/spatial-economics-markets-and-trade> .
+

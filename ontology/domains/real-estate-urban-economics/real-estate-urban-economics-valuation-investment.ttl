@@ -2,47 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-valuation-investment> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-valuation-investment/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-housing-development>,
-             <https://w3id.org/effo/ontology/domains/corporate-finance-valuation-scenarios>,
-             <https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows>,
-             <https://w3id.org/effo/ontology/domains/risk-management/risk-situations>,
-             <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation> ;
- rdfs:label "Real estate valuation and investment"@en ;
- rdfs:comment "Optional property-valuation and investment-appraisal accounts reusing EFFO valuations, prospective cash flows, risk and scoped generalisation. A description does not establish a price, transaction, return, future payment or regulatory conclusion."@en ;
- rdfs:seeAlso <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/>, <https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/valuation-standards/red-book/red-book-global>, <https://search.worldcat.org/title/commercial-real-estate-analysis-and-investments/oclc/903049244> .
+e:PropertyValuationAccount a owl:Class ;
+    rdfs:label "Property valuation account"@en ;
+    rdfs:comment "A contextual description of a proposed, reported, modelled or disputed valuation of land, space, structures or interests. It is not itself a valuation result, observed market price, transaction or endorsement of a valuation basis."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:PropertyValuationAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Property valuation account"@en ; rdfs:comment "A contextual description of a proposed, reported, modelled or disputed valuation of land, space, structures or interests. It is not itself a valuation result, observed market price, transaction or endorsement of a valuation basis."@en .
-e:RealEstateInvestmentAppraisal a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Real estate investment appraisal"@en ; rdfs:comment "A contextual appraisal of actual-as-reported, prospective, hypothetical or alternative investments involving real estate. The appraisal is not an investment activity, completed purchase, guaranteed return or verified welfare outcome."@en .
+e:RealEstateInvestmentAppraisal a owl:Class ;
+    rdfs:label "Real estate investment appraisal"@en ;
+    rdfs:comment "A contextual appraisal of actual-as-reported, prospective, hypothetical or alternative investments involving real estate. The appraisal is not an investment activity, completed purchase, guaranteed return or verified welfare outcome."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:propertyValuationSubject a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:Entity ;
- rdfs:label "has property valuation subject"@en ; rdfs:comment "Land, structure, interest, portfolio or other subject under appraisal, without establishing ownership or its legal classification."@en .
-e:propertyValuationContext a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:Context ;
- rdfs:label "has property valuation context"@en ; rdfs:comment "Time, place, purpose, institutional setting or other scope of the valuation description."@en .
-e:propertyValuationProposition a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:Proposition ;
- rdfs:label "has property valuation proposition"@en ; rdfs:comment "Claim or assumption considered in the valuation account, not an assertion of its truth."@en .
-e:propertyValuationResult a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:ValuationRecord ;
- rdfs:label "has property valuation result"@en ; rdfs:comment "An attributed monetary valuation record considered by the account, not necessarily a transaction price, realised proceeds or correct estimate."@en .
-e:propertyValuationMethod a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:AssessmentMethod ;
- rdfs:label "has property valuation method"@en ; rdfs:comment "A method used, proposed or reported in the account; the link does not establish proper execution, suitability or legal compliance."@en .
-e:propertyValuationEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:PropertyValuationAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has property valuation evidence assessment"@en ; rdfs:comment "A separately identified assessment of evidence or reliability, which may be supportive, contested or unresolved."@en .
-e:propertyInvestmentSubject a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:Entity ;
- rdfs:label "has real estate investment subject"@en ; rdfs:comment "Asset, project, interest, portfolio or other subject considered, without asserting its ownership, purchase or legal status."@en .
-e:propertyInvestmentContext a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:Context ;
- rdfs:label "has real estate investment context"@en ; rdfs:comment "Scope of the appraisal, including temporal, geographical, institutional or model context."@en .
-e:propertyInvestmentValuation a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:PropertyValuationAccount ;
- rdfs:label "considers property valuation account"@en ; rdfs:comment "Property valuation account considered in the appraisal, without implying an accurate valuation or realised transaction."@en .
-e:propertyInvestmentScenario a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:ValuationScenarioSpecification ;
- rdfs:label "considers real estate valuation scenario"@en ; rdfs:comment "Optional modelled valuation scenario, not a guarantee of realised outcomes, a unique value or a market-clearing price."@en .
-e:propertyInvestmentCashFlowSchedule a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:FinancialCashFlowScheduleAccount ;
- rdfs:label "considers real estate cash flow schedule"@en ; rdfs:comment "Prospective, contingent or modelled financial flow description; no actual payment, contract enforceability or complete schedule is implied."@en .
-e:propertyInvestmentRiskSituation a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:RiskSituationSpecification ;
- rdfs:label "considers real estate risk situation"@en ; rdfs:comment "Risk description considered in the appraisal, without implying a realised loss or a fixed probability distribution."@en .
-e:propertyInvestmentUncertainty a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:UncertaintyDescription ;
- rdfs:label "considers real estate valuation uncertainty"@en ; rdfs:comment "Description of uncertainty, which can be qualitative or non-probabilistic and need not correspond to a particular professional disclosure status."@en .
-e:propertyInvestmentGeneralisationAssessment a owl:ObjectProperty ; rdfs:domain e:RealEstateInvestmentAppraisal ; rdfs:range e:ScopedGeneralisationAssessment ;
- rdfs:label "considers real estate generalisation assessment"@en ; rdfs:comment "Optional review of a proposed transfer between contexts; no transfer premise, warrant, empirical validity or conclusion follows from the link."@en .
+<urn:effo:general-consolidation:domains/real-estate-urban-economics-valuation-investment> a owl:Ontology ;
+    rdfs:label "Real estate valuation and investment"@en ;
+    rdfs:comment "Optional property-valuation and investment-appraisal accounts reusing EFFO valuations, prospective cash flows, risk and scoped generalisation. A description does not establish a price, transaction, return, future payment or regulatory conclusion."@en ;
+    rdfs:seeAlso <https://search.worldcat.org/title/commercial-real-estate-analysis-and-investments/oclc/903049244>,
+        <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/>,
+        <https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/valuation-standards/red-book/red-book-global> ;
+    owl:imports <urn:effo:general-consolidation:domains/corporate-finance-valuation-scenarios>,
+        <urn:effo:general-consolidation:domains/financial-mathematics-interest-cash-flows>,
+        <urn:effo:general-consolidation:domains/real-estate-urban-economics-housing-development>,
+        <urn:effo:general-consolidation:domains/risk-management/risk-situations>,
+        <urn:effo:general-consolidation:extensions/epistemology/guarded-cross-domain-generalisation> .
+

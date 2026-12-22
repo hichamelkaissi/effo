@@ -2,255 +2,56 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics/0.1.0-alpha.3> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand> ;
-  rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
-    <https://competition-policy.ec.europa.eu/mergers/new-merger-guidelines_en>,
-    <https://www.justice.gov/atr/2023-merger-guidelines> ;
-  rdfs:label "EFFO X: industrial organisation entry, exit, investment and industrial dynamics"@en ;
-  rdfs:comment "Opt-in, defeasible modelling of transitions and structural change. Observations, strategies, hypotheses, evidence, counterfactuals and legal evaluations remain separate. No default profit maximisation, entry barrier, foreclosure, innovation effect or equilibrium theorem is asserted."@en .
-
-# Deliberately no closed classifications of industry trajectories, strategic motives,
-# innovation technologies, or regulatory thresholds: novel cases reuse these relations.
-
-e:IndustryEvolutionSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "industry evolution specification"@en ;
-  rdfs:comment "Model-scoped account of how an industry composition, capabilities or competitive environment may change over time; no transition or convergence is guaranteed."@en .
-
-e:MarketEntryExitAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "market entry exit assessment"@en ;
-  rdfs:comment "Evidence-qualified assessment of a proposed, anticipated or observed entry, expansion, contraction or exit, including the relevant counterfactual; classification does not establish that the transition occurred."@en .
-
-e:EntryBarrierAccount a owl:Class ;
-  rdfs:subClassOf e:IndustrialConductAccount ;
-  rdfs:label "entry barrier account"@en ;
-  rdfs:comment "Candidate explanation of constraints on entry, expansion or competitive challenge, including endogenous or strategic barriers. Existence, effectiveness and lawfulness require independent assessment."@en .
-
-e:StrategicInvestmentSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "strategic investment specification"@en ;
-  rdfs:comment "Model-relative account of investment or capacity commitments and incentives, not an observed expenditure or proof of entry deterrence."@en .
-
-e:InnovationCompetitionAccount a owl:Class ;
-  rdfs:subClassOf e:IndustrialConductAccount ;
-  rdfs:label "innovation competition account"@en ;
-  rdfs:comment "Attributed account linking innovation incentives, rivalry and prospective market changes, without presuming innovation is beneficial, harmful or realised."@en .
-
-e:TechnologyAdoptionAccount a owl:Class ;
-  rdfs:subClassOf e:IndustrialConductAccount ;
-  rdfs:label "technology adoption account"@en ;
-  rdfs:comment "Candidate account of technological adoption, compatibility or substitution in competition, distinct from evidence that adoption occurred."@en .
-
 e:CapacityAdjustmentAccount a owl:Class ;
-  rdfs:subClassOf e:IndustrialConductAccount ;
-  rdfs:label "capacity adjustment account"@en ;
-  rdfs:comment "Candidate explanation of an increase, decrease or reallocation of productive capacity; no pricing or entry effect follows without assumptions and evidence."@en .
+    rdfs:label "capacity adjustment account"@en ;
+    rdfs:comment "Candidate explanation of an increase, decrease or reallocation of productive capacity; no pricing or entry effect follows without assumptions and evidence."@en ;
+    rdfs:subClassOf e:IndustrialConductAccount .
 
 e:DynamicCompetitionScenario a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "dynamic competition scenario"@en ;
-  rdfs:comment "Model- and time-qualified comparison of alternative future market pathways and counterfactuals; candidate outcomes are not forecasts certified as accurate."@en .
+    rdfs:label "dynamic competition scenario"@en ;
+    rdfs:comment "Model- and time-qualified comparison of alternative future market pathways and counterfactuals; candidate outcomes are not forecasts certified as accurate."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:EntryBarrierAccount a owl:Class ;
+    rdfs:label "entry barrier account"@en ;
+    rdfs:comment "Candidate explanation of constraints on entry, expansion or competitive challenge, including endogenous or strategic barriers. Existence, effectiveness and lawfulness require independent assessment."@en ;
+    rdfs:subClassOf e:IndustrialConductAccount .
 
 e:IndustrialDynamicsMechanismAccount a owl:Class ;
-  rdfs:subClassOf e:IndustrialConductAccount ;
-  rdfs:label "industrial dynamics mechanism account"@en ;
-  rdfs:comment "Open-ended, evidence-qualified mechanism account for industrial evolution including presently unknown mechanisms, with explicit context and rivals."@en .
+    rdfs:label "industrial dynamics mechanism account"@en ;
+    rdfs:comment "Open-ended, evidence-qualified mechanism account for industrial evolution including presently unknown mechanisms, with explicit context and rivals."@en ;
+    rdfs:subClassOf e:IndustrialConductAccount .
 
-e:industryEvolutionSpecificationModel a owl:ObjectProperty ;
-  rdfs:domain e:IndustryEvolutionSpecification ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "industryEvolutionSpecificationModel"@en ;
-  rdfs:comment "Model framing a candidate industry evolution."@en .
+e:IndustryEvolutionSpecification a owl:Class ;
+    rdfs:label "industry evolution specification"@en ;
+    rdfs:comment "Model-scoped account of how an industry composition, capabilities or competitive environment may change over time; no transition or convergence is guaranteed."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:industryEvolutionSpecificationScope a owl:ObjectProperty ;
-  rdfs:domain e:IndustryEvolutionSpecification ;
-  rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "industryEvolutionSpecificationScope"@en ;
-  rdfs:comment "Candidate market boundaries for the evolving industry."@en .
+e:InnovationCompetitionAccount a owl:Class ;
+    rdfs:label "innovation competition account"@en ;
+    rdfs:comment "Attributed account linking innovation incentives, rivalry and prospective market changes, without presuming innovation is beneficial, harmful or realised."@en ;
+    rdfs:subClassOf e:IndustrialConductAccount .
 
-e:industryEvolutionSpecificationTime a owl:ObjectProperty ;
-  rdfs:domain e:IndustryEvolutionSpecification ;
-  rdfs:range e:TemporalContext ;
-  rdfs:label "industryEvolutionSpecificationTime"@en ;
-  rdfs:comment "Time context for the proposed evolution."@en .
+e:MarketEntryExitAssessment a owl:Class ;
+    rdfs:label "market entry exit assessment"@en ;
+    rdfs:comment "Evidence-qualified assessment of a proposed, anticipated or observed entry, expansion, contraction or exit, including the relevant counterfactual; classification does not establish that the transition occurred."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:industryEvolutionSpecificationClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustryEvolutionSpecification ;
-  rdfs:range e:Proposition ;
-  rdfs:label "industryEvolutionSpecificationClaim"@en ;
-  rdfs:comment "Attributed proposition about an industrial transition."@en .
+e:StrategicInvestmentSpecification a owl:Class ;
+    rdfs:label "strategic investment specification"@en ;
+    rdfs:comment "Model-relative account of investment or capacity commitments and incentives, not an observed expenditure or proof of entry deterrence."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:industryEvolutionSpecificationMechanism a owl:ObjectProperty ;
-  rdfs:domain e:IndustryEvolutionSpecification ;
-  rdfs:range e:IndustrialDynamicsMechanismAccount ;
-  rdfs:label "industryEvolutionSpecificationMechanism"@en ;
-  rdfs:comment "Candidate mechanism offered to explain the evolution."@en .
+e:TechnologyAdoptionAccount a owl:Class ;
+    rdfs:label "technology adoption account"@en ;
+    rdfs:comment "Candidate account of technological adoption, compatibility or substitution in competition, distinct from evidence that adoption occurred."@en ;
+    rdfs:subClassOf e:IndustrialConductAccount .
 
-e:marketEntryExitAssessmentTransitionScope a owl:ObjectProperty ;
-  rdfs:domain e:MarketEntryExitAssessment ;
-  rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "marketEntryExitAssessmentTransitionScope"@en ;
-  rdfs:comment "Scope of proposed or assessed entry, expansion, contraction or exit."@en .
+<urn:effo:general-consolidation:domains/industrial-organisation-dynamics> a owl:Ontology ;
+    rdfs:label "EFFO X: industrial organisation entry, exit, investment and industrial dynamics"@en ;
+    rdfs:comment "Opt-in, defeasible modelling of transitions and structural change. Observations, strategies, hypotheses, evidence, counterfactuals and legal evaluations remain separate. No default profit maximisation, entry barrier, foreclosure, innovation effect or equilibrium theorem is asserted."@en ;
+    rdfs:seeAlso <https://competition-policy.ec.europa.eu/mergers/new-merger-guidelines_en>,
+        <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
+        <https://www.justice.gov/atr/2023-merger-guidelines> ;
+    owl:imports <urn:effo:general-consolidation:domains/industrial-organisation-pricing-demand> .
 
-e:marketEntryExitAssessmentTransitionActor a owl:ObjectProperty ;
-  rdfs:domain e:MarketEntryExitAssessment ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "marketEntryExitAssessmentTransitionActor"@en ;
-  rdfs:comment "Participant described in the transition assessment; not proof of actual participation."@en .
-
-e:marketEntryExitAssessmentTransitionTime a owl:ObjectProperty ;
-  rdfs:domain e:MarketEntryExitAssessment ;
-  rdfs:range e:TemporalContext ;
-  rdfs:label "marketEntryExitAssessmentTransitionTime"@en ;
-  rdfs:comment "Time qualification of the proposed transition."@en .
-
-e:marketEntryExitAssessmentTransitionClaim a owl:ObjectProperty ;
-  rdfs:domain e:MarketEntryExitAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "marketEntryExitAssessmentTransitionClaim"@en ;
-  rdfs:comment "Evidence-qualified transition claim, not its assertion as a real-world fact."@en .
-
-e:marketEntryExitAssessmentTransitionEvidence a owl:ObjectProperty ;
-  rdfs:domain e:MarketEntryExitAssessment ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "marketEntryExitAssessmentTransitionEvidence"@en ;
-  rdfs:comment "Potential supporting or opposing evidence for the transition claim."@en .
-
-e:entryBarrierAccountScope a owl:ObjectProperty ;
-  rdfs:domain e:EntryBarrierAccount ;
-  rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "entryBarrierAccountScope"@en ;
-  rdfs:comment "Candidate market scope where an entry barrier might operate."@en .
-
-e:entryBarrierAccountConstraint a owl:ObjectProperty ;
-  rdfs:domain e:EntryBarrierAccount ;
-  rdfs:range e:CompetitiveConstraintAssessment ;
-  rdfs:label "entryBarrierAccountConstraint"@en ;
-  rdfs:comment "Assessed competitive constraint relevant to the barrier account."@en .
-
-e:entryBarrierAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:EntryBarrierAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "entryBarrierAccountClaim"@en ;
-  rdfs:comment "Claim as to the source or effectiveness of the candidate barrier."@en .
-
-e:strategicInvestmentSpecificationAgent a owl:ObjectProperty ;
-  rdfs:domain e:StrategicInvestmentSpecification ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "strategicInvestmentSpecificationAgent"@en ;
-  rdfs:comment "Economic agent to which an investment description is attributed."@en .
-
-e:strategicInvestmentSpecificationModel a owl:ObjectProperty ;
-  rdfs:domain e:StrategicInvestmentSpecification ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "strategicInvestmentSpecificationModel"@en ;
-  rdfs:comment "Model-relative strategic investment, not a documented realised investment."@en .
-
-e:strategicInvestmentSpecificationClaim a owl:ObjectProperty ;
-  rdfs:domain e:StrategicInvestmentSpecification ;
-  rdfs:range e:Proposition ;
-  rdfs:label "strategicInvestmentSpecificationClaim"@en ;
-  rdfs:comment "Attributed strategic investment proposition."@en .
-
-e:strategicInvestmentSpecificationGame a owl:ObjectProperty ;
-  rdfs:domain e:StrategicInvestmentSpecification ;
-  rdfs:range e:GameSpecification ;
-  rdfs:label "strategicInvestmentSpecificationGame"@en ;
-  rdfs:comment "Optional strategic interaction specification."@en .
-
-e:innovationCompetitionAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:InnovationCompetitionAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "innovationCompetitionAccountModel"@en ;
-  rdfs:comment "Model employed in an innovation rivalry account."@en .
-
-e:innovationCompetitionAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:InnovationCompetitionAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "innovationCompetitionAccountClaim"@en ;
-  rdfs:comment "Attributed innovation competition claim."@en .
-
-e:innovationCompetitionAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:InnovationCompetitionAccount ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "innovationCompetitionAccountEvidence"@en ;
-  rdfs:comment "Evidence offered for or against an innovation account."@en .
-
-e:technologyAdoptionAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:TechnologyAdoptionAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "technologyAdoptionAccountClaim"@en ;
-  rdfs:comment "Model-relative account of technology adoption or compatibility."@en .
-
-e:technologyAdoptionAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:TechnologyAdoptionAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "technologyAdoptionAccountModel"@en ;
-  rdfs:comment "Theoretical model for a technology adoption account."@en .
-
-e:capacityAdjustmentAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:CapacityAdjustmentAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "capacityAdjustmentAccountClaim"@en ;
-  rdfs:comment "Candidate capacity adjustment claim."@en .
-
-e:capacityAdjustmentAccountAgent a owl:ObjectProperty ;
-  rdfs:domain e:CapacityAdjustmentAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "capacityAdjustmentAccountAgent"@en ;
-  rdfs:comment "Agent of a candidate capacity adjustment, not necessarily its actual operator."@en .
-
-e:dynamicCompetitionScenarioModel a owl:ObjectProperty ;
-  rdfs:domain e:DynamicCompetitionScenario ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "dynamicCompetitionScenarioModel"@en ;
-  rdfs:comment "Model used to describe a possible future market path."@en .
-
-e:dynamicCompetitionScenarioEvolution a owl:ObjectProperty ;
-  rdfs:domain e:DynamicCompetitionScenario ;
-  rdfs:range e:IndustryEvolutionSpecification ;
-  rdfs:label "dynamicCompetitionScenarioEvolution"@en ;
-  rdfs:comment "Evolution specification evaluated in a scenario."@en .
-
-e:dynamicCompetitionScenarioTransition a owl:ObjectProperty ;
-  rdfs:domain e:DynamicCompetitionScenario ;
-  rdfs:range e:MarketEntryExitAssessment ;
-  rdfs:label "dynamicCompetitionScenarioTransition"@en ;
-  rdfs:comment "Candidate transition considered in a scenario."@en .
-
-e:dynamicCompetitionScenarioClaim a owl:ObjectProperty ;
-  rdfs:domain e:DynamicCompetitionScenario ;
-  rdfs:range e:Proposition ;
-  rdfs:label "dynamicCompetitionScenarioClaim"@en ;
-  rdfs:comment "Conditional scenario outcome or counterfactual claim."@en .
-
-e:industrialDynamicsMechanismAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDynamicsMechanismAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "industrialDynamicsMechanismAccountClaim"@en ;
-  rdfs:comment "Candidate mechanism proposition, not its truth."@en .
-
-e:industrialDynamicsMechanismAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDynamicsMechanismAccount ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "industrialDynamicsMechanismAccountEvidence"@en ;
-  rdfs:comment "Evidence cited for or against the candidate dynamics mechanism."@en .
-
-e:industrialDynamicsMechanismAccountRival a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDynamicsMechanismAccount ;
-  rdfs:range e:IndustrialConductAccount ;
-  rdfs:label "industrialDynamicsMechanismAccountRival"@en ;
-  rdfs:comment "Alternative explanatory account considered for the same dynamics without an exclusivity claim."@en .
-
-e:industrialDynamicsMechanismAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialDynamicsMechanismAccount ;
-  rdfs:range e:Context ;
-  rdfs:label "industrialDynamicsMechanismAccountContext"@en ;
-  rdfs:comment "Context in which the proposed industrial dynamics mechanism is interpreted."@en .
-
-# An entry-barrier account is a candidate industrial conduct account, not a
-# legal or welfare judgement. The class hierarchy permits reuse by other domains.
-# Explicit rdfs:seeAlso links are bibliographic pointers, not juridical axioms.

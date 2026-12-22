@@ -2,56 +2,44 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-demand> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-demand/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-theories> ;
-  rdfs:label "EFFO LE2 labour demand and production"@en ;
-  rdfs:comment "Model-relative factor demand, production tasks, workforce adjustment and substitution without global profit-maximisation or marginal-product wage identities."@en .
+e:FactorSubstitutionSpecification a owl:Class ;
+    rdfs:label "Factor substitution specification"@en ;
+    rdfs:comment "Conditional relationship among labour, capital, automation or other inputs; complementarity and substitution are both possible."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
 
-e:LabourInputSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour input specification"@en ; rdfs:comment "Model description of labour input or tasks, distinct from people or completed production."@en .
-e:LabourDemandDecision a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour demand decision"@en ; rdfs:comment "Description of planned hiring, hours, services or task demand; not a realised engagement."@en .
-e:LabourProductionRelationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour production relation specification"@en ; rdfs:comment "Conditional relationship between labour inputs and output within an identified technology or production model."@en .
-e:FactorSubstitutionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Factor substitution specification"@en ; rdfs:comment "Conditional relationship among labour, capital, automation or other inputs; complementarity and substitution are both possible."@en .
-e:LabourAdjustmentCostSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour adjustment cost specification"@en ; rdfs:comment "Describes costs and frictions associated with hiring, training, changing hours or separation."@en .
-e:LabourDemandResponseAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour demand response assessment"@en ; rdfs:comment "Model- or evidence-relative labour demand response to wages, policy, technology or shocks."@en .
+e:LabourAdjustmentCostSpecification a owl:Class ;
+    rdfs:label "Labour adjustment cost specification"@en ;
+    rdfs:comment "Describes costs and frictions associated with hiring, training, changing hours or separation."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
 
-e:labourInputModel a owl:ObjectProperty ; rdfs:domain e:LabourInputSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourInputModel"@en ; rdfs:comment "Model of labour input."@en .
-e:labourInputClaim a owl:ObjectProperty ; rdfs:domain e:LabourInputSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "labourInputClaim"@en ; rdfs:comment "Conditional description of an input or task."@en .
-e:labourDemandDecisionAgent a owl:ObjectProperty ; rdfs:domain e:LabourDemandDecision ; rdfs:range e:EconomicAgent ;
-  rdfs:label "labourDemandDecisionAgent"@en ; rdfs:comment "Agent to which a demand decision is attributed."@en .
-e:labourDemandDecisionModel a owl:ObjectProperty ; rdfs:domain e:LabourDemandDecision ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourDemandDecisionModel"@en ; rdfs:comment "Optional model supporting decision description."@en .
-e:labourDemandDecisionClaim a owl:ObjectProperty ; rdfs:domain e:LabourDemandDecision ; rdfs:range e:Proposition ;
-  rdfs:label "labourDemandDecisionClaim"@en ; rdfs:comment "Planned or conditional hiring assertion."@en .
-e:labourProductionModel a owl:ObjectProperty ; rdfs:domain e:LabourProductionRelationSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourProductionModel"@en ; rdfs:comment "Production model in which labour appears."@en .
-e:labourProductionClaim a owl:ObjectProperty ; rdfs:domain e:LabourProductionRelationSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "labourProductionClaim"@en ; rdfs:comment "Hypothesised relationship between inputs and production."@en .
-e:factorSubstitutionModel a owl:ObjectProperty ; rdfs:domain e:FactorSubstitutionSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "factorSubstitutionModel"@en ; rdfs:comment "Model of substitution or complementarity."@en .
-e:factorSubstitutionClaim a owl:ObjectProperty ; rdfs:domain e:FactorSubstitutionSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "factorSubstitutionClaim"@en ; rdfs:comment "Conditional factor relationship; no predetermined sign."@en .
-e:labourAdjustmentModel a owl:ObjectProperty ; rdfs:domain e:LabourAdjustmentCostSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourAdjustmentModel"@en ; rdfs:comment "Model of hiring and separation adjustment."@en .
-e:labourAdjustmentClaim a owl:ObjectProperty ; rdfs:domain e:LabourAdjustmentCostSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "labourAdjustmentClaim"@en ; rdfs:comment "Claim about adjustment costs or friction."@en .
-e:demandResponseClaim a owl:ObjectProperty ; rdfs:domain e:LabourDemandResponseAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "demandResponseClaim"@en ; rdfs:comment "Evidence-relative or model-relative demand response."@en .
-e:demandResponseContext a owl:ObjectProperty ; rdfs:domain e:LabourDemandResponseAssessment ; rdfs:range e:Context ;
-  rdfs:label "demandResponseContext"@en ; rdfs:comment "Interpretive scope for demand response."@en .
+e:LabourDemandDecision a owl:Class ;
+    rdfs:label "Labour demand decision"@en ;
+    rdfs:comment "Description of planned hiring, hours, services or task demand; not a realised engagement."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
 
-# Representation and model specification must not be equated with an observed work activity.
-e:LabourInputSpecification owl:disjointWith e:LabourWorkActivity .
-e:LabourDemandDecision owl:disjointWith e:LabourWorkActivity .
-e:LabourProductionRelationSpecification owl:disjointWith e:LabourWorkActivity .
-e:FactorSubstitutionSpecification owl:disjointWith e:LabourWorkActivity .
-e:LabourAdjustmentCostSpecification owl:disjointWith e:LabourWorkActivity .
-e:LabourDemandResponseAssessment owl:disjointWith e:LabourWorkActivity .
+e:LabourDemandResponseAssessment a owl:Class ;
+    rdfs:label "Labour demand response assessment"@en ;
+    rdfs:comment "Model- or evidence-relative labour demand response to wages, policy, technology or shocks."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourInputSpecification a owl:Class ;
+    rdfs:label "Labour input specification"@en ;
+    rdfs:comment "Model description of labour input or tasks, distinct from people or completed production."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourProductionRelationSpecification a owl:Class ;
+    rdfs:label "Labour production relation specification"@en ;
+    rdfs:comment "Conditional relationship between labour inputs and output within an identified technology or production model."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+<urn:effo:general-consolidation:domains/labour-economics-demand> a owl:Ontology ;
+    rdfs:label "EFFO LE2 labour demand and production"@en ;
+    rdfs:comment "Model-relative factor demand, production tasks, workforce adjustment and substitution without global profit-maximisation or marginal-product wage identities."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-theories> .
+

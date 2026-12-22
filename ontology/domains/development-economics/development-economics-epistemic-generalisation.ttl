@@ -1,247 +1,49 @@
-# EFFO XII DE9: open-world epistemic generalisation and knowledge-graph integration.
-# Canonical terminology only: no instance-level empirical claims, classifications of persons,
-# prescriptive regulatory provisions or universal evidence-to-truth inference rules.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-epistemic-generalisation/0.1.0-alpha.5> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/development-economics-interventions-causal-evaluation>,
-    <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation>,
-    <https://w3id.org/effo/ontology/epistemic-guardian>,
-    <https://w3id.org/effo/ontology/extensions/scoped-conditional-inference> ;
-  rdfs:label "EFFO DE9 epistemic generalisation and reasoning over unfamiliar development claims"@en ;
-  rdfs:comment "DE9 composes DE1-DE8 with the existing RR3 generalisation review, Epistemic Guardian and scoped conditional reasoning vocabulary. Analogy, explanatory rivalry, context differences, inferential warrants, challenges, revision and knowledge-graph integration are inspectable information records, not evidence of real-world causation, model truth, legal authority, universally transferable effects or logical equivalence. No closed inventory of development theories, populations, outcomes or inference methods. RDFS domain/range entail only conceptual typing. No automated promotion of conjectures to knowledge, no transitive propagation of causal claims."@en ;
-  rdfs:seeAlso <https://www.worldbank.org/en/publication/wdr2024>, <https://hdr.undp.org/content/human-development-report-2025> .
-
-e:DevelopmentNovelClaimAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentNovelClaimAssessment"@en ;
-  rdfs:comment "Source-attributed review of a previously unseen, historical, proposed, conflicting or incompletely specified development-related claim; neither novelty nor publication makes the claim true."@en .
-
-e:DevelopmentStructuralAnalogyAssessment a owl:Class ;
-  rdfs:subClassOf e:ScopedGeneralisationAssessment ;
-  rdfs:label "DevelopmentStructuralAnalogyAssessment"@en ;
-  rdfs:comment "Development-focused review of a candidate structural correspondence between independently described source and target situations; likeness does not entail identity, causal transport, equivalence or universal applicability."@en .
-
-e:DevelopmentTransferWarrantAssessment a owl:Class ;
-  rdfs:subClassOf e:ContextTransferAssessment ;
-  rdfs:label "DevelopmentTransferWarrantAssessment"@en ;
-  rdfs:comment "Reviewable account of premises, bridge conditions and an inferential warrant proposed to transfer a mechanism or result between contexts; not a certified warrant or endorsement."@en .
-
-e:DevelopmentContextDifferenceAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentContextDifferenceAssessment"@en ;
-  rdfs:comment "Attributed examination of potentially consequential differences, unknowns and effect modifiers across contexts; difference does not automatically prohibit generalisation."@en .
-
 e:DevelopmentAlternativeExplanationAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentAlternativeExplanationAccount"@en ;
-  rdfs:comment "Explicit alternative or counter-explanation of a development observation or proposed mechanism; coexisting rivals are not an OWL contradiction."@en .
+    rdfs:label "DevelopmentAlternativeExplanationAccount"@en ;
+    rdfs:comment "Explicit alternative or counter-explanation of a development observation or proposed mechanism; coexisting rivals are not an OWL contradiction."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:DevelopmentConditionalReasoningAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentConditionalReasoningAccount"@en ;
-  rdfs:comment "Reviewable account of applying a scoped model or inference rule to stated candidate premises; conclusion is not a real-world fact merely because an inference is described."@en .
+    rdfs:label "DevelopmentConditionalReasoningAccount"@en ;
+    rdfs:comment "Reviewable account of applying a scoped model or inference rule to stated candidate premises; conclusion is not a real-world fact merely because an inference is described."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DevelopmentContextDifferenceAssessment a owl:Class ;
+    rdfs:label "DevelopmentContextDifferenceAssessment"@en ;
+    rdfs:comment "Attributed examination of potentially consequential differences, unknowns and effect modifiers across contexts; difference does not automatically prohibit generalisation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:DevelopmentKnowledgeGraphIntegrationAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentKnowledgeGraphIntegrationAccount"@en ;
-  rdfs:comment "Provenance- and context-qualified integration account linking unfamiliar concepts, claims and interpretations to a knowledge graph without creating identity, universal correspondence or truth by default."@en .
+    rdfs:label "DevelopmentKnowledgeGraphIntegrationAccount"@en ;
+    rdfs:comment "Provenance- and context-qualified integration account linking unfamiliar concepts, claims and interpretations to a knowledge graph without creating identity, universal correspondence or truth by default."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentNovelClaimAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentNovelClaimAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentNovelClaimAssessmentClaim"@en ;
-  rdfs:comment "Proposition under review, which may be false, contested, incomplete or proposed."@en .
+e:DevelopmentNovelClaimAssessment a owl:Class ;
+    rdfs:label "DevelopmentNovelClaimAssessment"@en ;
+    rdfs:comment "Source-attributed review of a previously unseen, historical, proposed, conflicting or incompletely specified development-related claim; neither novelty nor publication makes the claim true."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentNovelClaimAssessmentSource a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentNovelClaimAssessment ; rdfs:range e:SourceVersion ;
-  rdfs:label "developmentNovelClaimAssessmentSource"@en ;
-  rdfs:comment "Versioned source of the unfamiliar claim, not independent confirmation."@en .
+e:DevelopmentStructuralAnalogyAssessment a owl:Class ;
+    rdfs:label "DevelopmentStructuralAnalogyAssessment"@en ;
+    rdfs:comment "Development-focused review of a candidate structural correspondence between independently described source and target situations; likeness does not entail identity, causal transport, equivalence or universal applicability."@en ;
+    rdfs:subClassOf e:ScopedGeneralisationAssessment .
 
-e:developmentNovelClaimAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentNovelClaimAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentNovelClaimAssessmentContext"@en ;
-  rdfs:comment "Qualified temporal, geographic, scientific or institutional setting."@en .
+e:DevelopmentTransferWarrantAssessment a owl:Class ;
+    rdfs:label "DevelopmentTransferWarrantAssessment"@en ;
+    rdfs:comment "Reviewable account of premises, bridge conditions and an inferential warrant proposed to transfer a mechanism or result between contexts; not a certified warrant or endorsement."@en ;
+    rdfs:subClassOf e:ContextTransferAssessment .
 
-e:developmentNovelClaimAssessmentTheory a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentNovelClaimAssessment ; rdfs:range e:DevelopmentTheoryAccount ;
-  rdfs:label "developmentNovelClaimAssessmentTheory"@en ;
-  rdfs:comment "Candidate development theory or mechanism family, not prior acceptance."@en .
+<urn:effo:general-consolidation:domains/development-economics-epistemic-generalisation> a owl:Ontology ;
+    rdfs:label "EFFO DE9 epistemic generalisation and reasoning over unfamiliar development claims"@en ;
+    rdfs:comment "DE9 composes DE1-DE8 with the existing RR3 generalisation review, Epistemic Guardian and scoped conditional reasoning vocabulary. Analogy, explanatory rivalry, context differences, inferential warrants, challenges, revision and knowledge-graph integration are inspectable information records, not evidence of real-world causation, model truth, legal authority, universally transferable effects or logical equivalence. No closed inventory of development theories, populations, outcomes or inference methods. RDFS domain/range entail only conceptual typing. No automated promotion of conjectures to knowledge, no transitive propagation of causal claims."@en ;
+    rdfs:seeAlso <https://hdr.undp.org/content/human-development-report-2025>,
+        <https://www.worldbank.org/en/publication/wdr2024> ;
+    owl:imports <urn:effo:general-consolidation:domains/development-economics-interventions-causal-evaluation>,
+        <urn:effo:general-consolidation:epistemic-guardian>,
+        <urn:effo:general-consolidation:extensions/epistemology/guarded-cross-domain-generalisation>,
+        <urn:effo:general-consolidation:extensions/scoped-conditional-inference> .
 
-e:developmentNovelClaimAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentNovelClaimAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentNovelClaimAssessmentEvidence"@en ;
-  rdfs:comment "Evidence considered for or against an unfamiliar claim, including dependent sources."@en .
-
-e:developmentStructuralAnalogyAssessmentSourceSituation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:DevelopmentSituationAccount ;
-  rdfs:label "developmentStructuralAnalogyAssessmentSourceSituation"@en ;
-  rdfs:comment "Source situation described by the proposed analogy, not asserted identical to its target."@en .
-
-e:developmentStructuralAnalogyAssessmentTargetSituation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:DevelopmentSituationAccount ;
-  rdfs:label "developmentStructuralAnalogyAssessmentTargetSituation"@en ;
-  rdfs:comment "Target or hypothetical setting where a mechanism might be informative."@en .
-
-e:developmentStructuralAnalogyAssessmentProposition a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentStructuralAnalogyAssessmentProposition"@en ;
-  rdfs:comment "Potential common structure, not automatically established."@en .
-
-e:developmentStructuralAnalogyAssessmentModel a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:ModelSpecification ;
-  rdfs:label "developmentStructuralAnalogyAssessmentModel"@en ;
-  rdfs:comment "Scope-specific model used to formulate the analogy."@en .
-
-e:developmentStructuralAnalogyAssessmentDifference a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:DevelopmentContextDifferenceAssessment ;
-  rdfs:label "developmentStructuralAnalogyAssessmentDifference"@en ;
-  rdfs:comment "Contextual differences relevant to whether an analogy can be used."@en .
-
-e:developmentStructuralAnalogyAssessmentScopedGeneralisation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentStructuralAnalogyAssessment ; rdfs:range e:ScopedGeneralisationAssessment ;
-  rdfs:label "developmentStructuralAnalogyAssessmentScopedGeneralisation"@en ;
-  rdfs:comment "Explicit connection to the cross-domain RR3 review, without asserted identity or outcome."@en .
-
-e:developmentTransferWarrantAssessmentSourceClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentTransferWarrantAssessmentSourceClaim"@en ;
-  rdfs:comment "Source-context premise proposed for transfer."@en .
-
-e:developmentTransferWarrantAssessmentTargetClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentTransferWarrantAssessmentTargetClaim"@en ;
-  rdfs:comment "Candidate target-context consequence, not adopted as a fact."@en .
-
-e:developmentTransferWarrantAssessmentGuardian a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:GuardianInferenceWarrant ;
-  rdfs:label "developmentTransferWarrantAssessmentGuardian"@en ;
-  rdfs:comment "Existing Guardian warrant under review; link does not validate the warrant."@en .
-
-e:developmentTransferWarrantAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentTransferWarrantAssessmentContext"@en ;
-  rdfs:comment "Model, population and temporal scope of the warrant."@en .
-
-e:developmentTransferWarrantAssessmentDifference a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentTransferWarrantAssessment ; rdfs:range e:DevelopmentContextDifferenceAssessment ;
-  rdfs:label "developmentTransferWarrantAssessmentDifference"@en ;
-  rdfs:comment "Possible source-target mismatch to be assessed."@en .
-
-e:developmentContextDifferenceAssessmentSourceContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentContextDifferenceAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentContextDifferenceAssessmentSourceContext"@en ;
-  rdfs:comment "Origin context whose features or absences are under investigation."@en .
-
-e:developmentContextDifferenceAssessmentTargetContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentContextDifferenceAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentContextDifferenceAssessmentTargetContext"@en ;
-  rdfs:comment "New or hypothetical target context."@en .
-
-e:developmentContextDifferenceAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentContextDifferenceAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentContextDifferenceAssessmentClaim"@en ;
-  rdfs:comment "Potential difference, non-equivalence or uncertainty claim, not an established barrier."@en .
-
-e:developmentContextDifferenceAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentContextDifferenceAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentContextDifferenceAssessmentEvidence"@en ;
-  rdfs:comment "Evidence relevant to differences or effect modifiers."@en .
-
-e:developmentAlternativeExplanationAccountTarget a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAlternativeExplanationAccount ; rdfs:range e:Proposition ;
-  rdfs:label "developmentAlternativeExplanationAccountTarget"@en ;
-  rdfs:comment "Observed-as-reported or hypothetical finding requiring explanation."@en .
-
-e:developmentAlternativeExplanationAccountTheory a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAlternativeExplanationAccount ; rdfs:range e:DevelopmentTheoryAccount ;
-  rdfs:label "developmentAlternativeExplanationAccountTheory"@en ;
-  rdfs:comment "Competing development theory used for interpretation."@en .
-
-e:developmentAlternativeExplanationAccountMechanism a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAlternativeExplanationAccount ; rdfs:range e:DevelopmentMechanismComparison ;
-  rdfs:label "developmentAlternativeExplanationAccountMechanism"@en ;
-  rdfs:comment "Comparative mechanism account for competing explanations."@en .
-
-e:developmentAlternativeExplanationAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAlternativeExplanationAccount ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentAlternativeExplanationAccountEvidence"@en ;
-  rdfs:comment "Evidence bearing on a rival explanation, not necessarily independent."@en .
-
-e:developmentAlternativeExplanationAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAlternativeExplanationAccount ; rdfs:range e:Context ;
-  rdfs:label "developmentAlternativeExplanationAccountContext"@en ;
-  rdfs:comment "Context in which the rival explanation may apply."@en .
-
-e:developmentEpistemicRevisionAccountEarlier a owl:ObjectProperty ;
-  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:DevelopmentNovelClaimAssessment ;
-  rdfs:label "developmentEpistemicRevisionAccountEarlier"@en ;
-  rdfs:comment "Earlier assessment, not necessarily erroneous or superseded."@en .
-
-e:developmentEpistemicRevisionAccountLater a owl:ObjectProperty ;
-  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:DevelopmentNovelClaimAssessment ;
-  rdfs:label "developmentEpistemicRevisionAccountLater"@en ;
-  rdfs:comment "Later assessment, not automatically superior or true."@en .
-
-
-e:developmentEpistemicRevisionAccountChallenge a owl:ObjectProperty ;
-  rdfs:domain e:EpistemicRevisionRecord ; rdfs:range e:GuardianInferenceChallenge ;
-  rdfs:label "developmentEpistemicRevisionAccountChallenge"@en ;
-  rdfs:comment "Existing Guardian challenge prompting re-examination."@en .
-
-e:developmentConditionalReasoningAccountRule a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:ScopedInferenceRule ;
-  rdfs:label "developmentConditionalReasoningAccountRule"@en ;
-  rdfs:comment "Reusable scoped conditional rule under discussion, without automatic application."@en .
-
-e:developmentConditionalReasoningAccountPremise a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:Proposition ;
-  rdfs:label "developmentConditionalReasoningAccountPremise"@en ;
-  rdfs:comment "Premise considered or explicitly adopted under a scoped model."@en .
-
-e:developmentConditionalReasoningAccountConclusion a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:Proposition ;
-  rdfs:label "developmentConditionalReasoningAccountConclusion"@en ;
-  rdfs:comment "Candidate consequence of the nominated rule, not an unqualified fact."@en .
-
-e:developmentConditionalReasoningAccountWarrant a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:GuardianInferenceWarrant ;
-  rdfs:label "developmentConditionalReasoningAccountWarrant"@en ;
-  rdfs:comment "Warrant or assessment of the reasoning step, not certification."@en .
-
-e:developmentConditionalReasoningAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:ModelSpecification ;
-  rdfs:label "developmentConditionalReasoningAccountModel"@en ;
-  rdfs:comment "Model in which the inference is posed."@en .
-
-e:developmentConditionalReasoningAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConditionalReasoningAccount ; rdfs:range e:Context ;
-  rdfs:label "developmentConditionalReasoningAccountContext"@en ;
-  rdfs:comment "Applicability context for this candidate inference."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:Proposition ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountClaim"@en ;
-  rdfs:comment "Claim being introduced into or reconciled within a knowledge graph, without asserted truth."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountInterpretation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:ScopedReferentInterpretationRecord ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountInterpretation"@en ;
-  rdfs:comment "Existing scope-bound referent interpretation; not owl:sameAs."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountAssessment a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:DevelopmentNovelClaimAssessment ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountAssessment"@en ;
-  rdfs:comment "Epistemic assessment accompanying a graph addition."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountConflict a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:DevelopmentAlternativeExplanationAccount ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountConflict"@en ;
-  rdfs:comment "Rival account or unresolved conflict retained for review."@en .
-
-e:developmentKnowledgeGraphIntegrationAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentKnowledgeGraphIntegrationAccount ; rdfs:range e:Context ;
-  rdfs:label "developmentKnowledgeGraphIntegrationAccountContext"@en ;
-  rdfs:comment "Target graph, curation or scientific interpretation context."@en .

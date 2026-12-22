@@ -3,221 +3,170 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/game-theory> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/game-theory/0.1.0-alpha.6> ;
- owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> ;
- rdfs:label "EFFO Phase 3.7 game theory and strategic interaction"@en ;
- rdfs:comment "Model-dependent game forms, beliefs, equilibrium candidates, conditional solutions and financial applications; formal representation does not entail empirical truth or mathematical verification."@en .
-
-e:GameSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameSpecification"@en ; rdfs:comment "A formal model of strategic interaction rather than a claim about observed behaviour."@en .
-
-e:GameParticipantAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameParticipantAttribution"@en ; rdfs:comment "Identifies an actual economic agent or a representation within the stated model; an agent attribution is not evidence of actual beliefs."@en .
-
-e:StrategicFormGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "StrategicFormGame"@en ; rdfs:comment "A game whose primitives specify players, feasible strategies, payoffs or preferences and information assumptions."@en .
-
-e:ExtensiveFormGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "ExtensiveFormGame"@en ; rdfs:comment "A game with an explicit history or decision-node structure, orders of moves and information partitions."@en .
-
-e:GeneralisedNashGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "GeneralisedNashGame"@en ; rdfs:comment "A game in which a participant’s feasible strategy set may depend on the strategies of other participants."@en .
-
-e:BayesianGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "BayesianGame"@en ; rdfs:comment "An incomplete-information game with model-relative types and beliefs."@en .
-
-e:RepeatedGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "RepeatedGame"@en ; rdfs:comment "A game formed from a temporal sequence of stage interactions and a specified monitoring and payoff criterion."@en .
-
-e:CoalitionalGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "CoalitionalGame"@en ; rdfs:comment "A game model defined through feasible coalitions and their attainable payoffs or alternatives."@en .
-
-e:GlobalGame a owl:Class ; rdfs:subClassOf e:GameSpecification ; rdfs:label "GlobalGame"@en ; rdfs:comment "A game with incomplete information concerning fundamentals and an explicit private/public signal structure."@en .
-
-e:GameStrategySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameStrategySpecification"@en ; rdfs:comment "A pure, mixed, behavioural, type-contingent or history-contingent plan within a specified game."@en .
-
-e:GameStrategyProfile a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameStrategyProfile"@en ; rdfs:comment "A profile of attributed strategies, not automatically an equilibrium."@en .
-
-e:GamePayoffSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GamePayoffSpecification"@en ; rdfs:comment "A model-level payoff or preference representation for a participant."@en .
-
-e:GameFeasibleCorrespondence a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameFeasibleCorrespondence"@en ; rdfs:comment "An explicitly indexed feasible-action correspondence, possibly dependent on opponents’ actions."@en .
-
-e:GameInformationStructure a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameInformationStructure"@en ; rdfs:comment "A game-specific information partition, signal environment or observation model."@en .
-
-e:GameBeliefAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameBeliefAttribution"@en ; rdfs:comment "A belief assigned to a model participant; does not imply true or epistemically justified belief in an actual agent."@en .
-
-e:HigherOrderBeliefSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "HigherOrderBeliefSpecification"@en ; rdfs:comment "A specified belief about another attributed belief, with its nesting and epistemic interpretation explicit."@en .
-
-e:CommonKnowledgeCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CommonKnowledgeCondition"@en ; rdfs:comment "A model-relative common-knowledge claim whose truth requires explicit semantic verification, not just universal adoption."@en .
-
-e:GameTypeSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameTypeSpecification"@en ; rdfs:comment "A player type in a Bayesian game; type labels and priors are modelling constructs."@en .
-
-e:GameSignalSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameSignalSpecification"@en ; rdfs:comment "An information signal with an explicit observation and conditional distribution model."@en .
-
-e:GameEquilibriumCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameEquilibriumCandidate"@en ; rdfs:comment "An explicitly model-indexed candidate profile and solution concept; its registration does not establish equilibrium."@en .
-
-e:GameSolutionConcept a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameSolutionConcept"@en ; rdfs:comment "A formal selection or stability criterion with registered domain and assumptions."@en .
-
-e:GameBestResponseAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameBestResponseAssessment"@en ; rdfs:comment "A model-level assessment of best response under feasible deviations and other players’ specified strategies."@en .
-
-e:GameDeviationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameDeviationAssessment"@en ; rdfs:comment "A model-level comparison of an admissible deviation with a candidate action."@en .
-
-e:GameEquilibriumAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameEquilibriumAssessment"@en ; rdfs:comment "A qualified record of verification or non-verification of a candidate relative to a solution concept."@en .
-
-e:GameConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameConditionalRule"@en ; rdfs:comment "A sourced mathematical result with registered premises and conclusion; no automatic theorem proof."@en .
-
-e:GameStrategicComplementaritySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameStrategicComplementaritySpecification"@en ; rdfs:comment "A model-scoped increasing-differences or monotonicity condition, never presumed across games."@en .
-
-e:GameFinancialInteractionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameFinancialInteractionSpecification"@en ; rdfs:comment "An application of a game model to financial participants and obligations, not a universal model of banks."@en .
-
-e:GameClearingBenchmark a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameClearingBenchmark"@en ; rdfs:comment "A model-specific nonstrategic or mechanical payments benchmark contrasted with strategic choice."@en .
-
-e:GameFinancialCoordinationOutcome a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameFinancialCoordinationOutcome"@en ; rdfs:comment "A model-specific outcome such as full settlement, a partial freeze or a delayed-payment equilibrium."@en .
-
-e:GameSourceAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GameSourceAssessment"@en ; rdfs:comment "A sourced assessment of mathematical or empirical support for an equilibrium claim, distinct from applicability."@en .
-
-e:gameSpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameSpecificationModel"@en ; rdfs:comment "Formal model indexing this game."@en .
-
-e:gameSpecificationParticipant a owl:ObjectProperty ; rdfs:domain e:GameSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameSpecificationParticipant"@en ; rdfs:comment "Participant attribution of this game."@en .
-
-e:gameSpecificationInformation a owl:ObjectProperty ; rdfs:domain e:GameSpecification ; rdfs:range e:GameInformationStructure ; rdfs:label "gameSpecificationInformation"@en ; rdfs:comment "Information environment assumed by the game."@en .
-
-e:gameSpecificationPayoff a owl:ObjectProperty ; rdfs:domain e:GameSpecification ; rdfs:range e:GamePayoffSpecification ; rdfs:label "gameSpecificationPayoff"@en ; rdfs:comment "Payoff or preference specification in this game."@en .
-
-e:gameSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GameSpecification ; rdfs:range e:Proposition ; rdfs:label "gameSpecificationClaim"@en ; rdfs:comment "Statement of game primitives."@en .
-
-e:gameParticipantAttributionModel a owl:ObjectProperty ; rdfs:domain e:GameParticipantAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "gameParticipantAttributionModel"@en ; rdfs:comment "Model in which participant is attributed."@en .
-
-e:gameParticipantAttributionActualAgent a owl:ObjectProperty ; rdfs:domain e:GameParticipantAttribution ; rdfs:range e:EconomicAgent ; rdfs:label "gameParticipantAttributionActualAgent"@en ; rdfs:comment "Actual economic agent, not a model agent."@en .
-
-e:gameParticipantAttributionModelAgent a owl:ObjectProperty ; rdfs:domain e:GameParticipantAttribution ; rdfs:range e:ModelAgentRepresentation ; rdfs:label "gameParticipantAttributionModelAgent"@en ; rdfs:comment "Theoretical model agent."@en .
-
-e:gameParticipantAttributionClaim a owl:ObjectProperty ; rdfs:domain e:GameParticipantAttribution ; rdfs:range e:Proposition ; rdfs:label "gameParticipantAttributionClaim"@en ; rdfs:comment "Claim about modelled strategies or attributed behaviour."@en .
-
-e:gameStrategySpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameStrategySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameStrategySpecificationModel"@en ; rdfs:comment "Model defining a strategy."@en .
-
-e:gameStrategySpecificationAgent a owl:ObjectProperty ; rdfs:domain e:GameStrategySpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameStrategySpecificationAgent"@en ; rdfs:comment "Participant to whom a strategy is assigned."@en .
-
-e:gameStrategySpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GameStrategySpecification ; rdfs:range e:Proposition ; rdfs:label "gameStrategySpecificationClaim"@en ; rdfs:comment "Formal strategy description."@en .
-
-e:gameStrategyProfileModel a owl:ObjectProperty ; rdfs:domain e:GameStrategyProfile ; rdfs:range e:ModelSpecification ; rdfs:label "gameStrategyProfileModel"@en ; rdfs:comment "Model of a strategy profile."@en .
-
-e:gameStrategyProfileStrategy a owl:ObjectProperty ; rdfs:domain e:GameStrategyProfile ; rdfs:range e:GameStrategySpecification ; rdfs:label "gameStrategyProfileStrategy"@en ; rdfs:comment "Member strategy of a profile."@en .
-
-e:gamePayoffSpecificationModel a owl:ObjectProperty ; rdfs:domain e:GamePayoffSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gamePayoffSpecificationModel"@en ; rdfs:comment "Model of an attributed payoff."@en .
-
-e:gamePayoffSpecificationAgent a owl:ObjectProperty ; rdfs:domain e:GamePayoffSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gamePayoffSpecificationAgent"@en ; rdfs:comment "Player receiving a payoff."@en .
-
-e:gamePayoffSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GamePayoffSpecification ; rdfs:range e:Proposition ; rdfs:label "gamePayoffSpecificationClaim"@en ; rdfs:comment "Payoff mapping or preference claim."@en .
-
-e:gameFeasibleCorrespondenceModel a owl:ObjectProperty ; rdfs:domain e:GameFeasibleCorrespondence ; rdfs:range e:ModelSpecification ; rdfs:label "gameFeasibleCorrespondenceModel"@en ; rdfs:comment "Model of the feasible-action correspondence."@en .
-
-e:gameFeasibleCorrespondenceAgent a owl:ObjectProperty ; rdfs:domain e:GameFeasibleCorrespondence ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameFeasibleCorrespondenceAgent"@en ; rdfs:comment "Participant to whom the feasible choices apply."@en .
-
-e:gameFeasibleCorrespondenceClaim a owl:ObjectProperty ; rdfs:domain e:GameFeasibleCorrespondence ; rdfs:range e:Proposition ; rdfs:label "gameFeasibleCorrespondenceClaim"@en ; rdfs:comment "Feasible-choice relation, potentially depending on others."@en .
-
-e:gameInformationStructureModel a owl:ObjectProperty ; rdfs:domain e:GameInformationStructure ; rdfs:range e:ModelSpecification ; rdfs:label "gameInformationStructureModel"@en ; rdfs:comment "Model in which information is interpreted."@en .
-
-e:gameInformationStructureClaim a owl:ObjectProperty ; rdfs:domain e:GameInformationStructure ; rdfs:range e:Proposition ; rdfs:label "gameInformationStructureClaim"@en ; rdfs:comment "Information partitions, observability or common prior assumptions."@en .
-
-e:gameBeliefAttributionModel a owl:ObjectProperty ; rdfs:domain e:GameBeliefAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "gameBeliefAttributionModel"@en ; rdfs:comment "Model containing a belief attribution."@en .
-
-e:gameBeliefAttributionAgent a owl:ObjectProperty ; rdfs:domain e:GameBeliefAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameBeliefAttributionAgent"@en ; rdfs:comment "Participant to whom the belief is attributed."@en .
-
-e:gameBeliefAttributionClaim a owl:ObjectProperty ; rdfs:domain e:GameBeliefAttribution ; rdfs:range e:Proposition ; rdfs:label "gameBeliefAttributionClaim"@en ; rdfs:comment "Content of an attributed belief, not verified knowledge."@en .
-
-e:gameBeliefAttributionSource a owl:ObjectProperty ; rdfs:domain e:GameBeliefAttribution ; rdfs:range e:SourceVersion ; rdfs:label "gameBeliefAttributionSource"@en ; rdfs:comment "Source or provenance of a belief attribution."@en .
-
-e:higherOrderBeliefSpecificationBeliefModel a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "higherOrderBeliefSpecificationBeliefModel"@en ; rdfs:comment "Model interpreting the higher-order belief."@en .
-
-e:higherOrderBeliefSpecificationBeliefAbout a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range e:GameBeliefAttribution ; rdfs:label "higherOrderBeliefSpecificationBeliefAbout"@en ; rdfs:comment "Belief whose content is considered by another agent."@en .
-
-e:higherOrderBeliefSpecificationBeliefHolder a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "higherOrderBeliefSpecificationBeliefHolder"@en ; rdfs:comment "Holder of the higher-order belief."@en .
-
-e:higherOrderBeliefSpecificationBeliefClaim a owl:ObjectProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range e:Proposition ; rdfs:label "higherOrderBeliefSpecificationBeliefClaim"@en ; rdfs:comment "Explicit higher-order belief proposition."@en .
-
-e:commonKnowledgeConditionModel a owl:ObjectProperty ; rdfs:domain e:CommonKnowledgeCondition ; rdfs:range e:ModelSpecification ; rdfs:label "commonKnowledgeConditionModel"@en ; rdfs:comment "Model relative to which common knowledge is evaluated."@en .
-
-e:commonKnowledgeConditionClaim a owl:ObjectProperty ; rdfs:domain e:CommonKnowledgeCondition ; rdfs:range e:Proposition ; rdfs:label "commonKnowledgeConditionClaim"@en ; rdfs:comment "Proposition subject to common-knowledge condition."@en .
-
-e:gameTypeSpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameTypeSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameTypeSpecificationModel"@en ; rdfs:comment "Model of a Bayesian type."@en .
-
-e:gameTypeSpecificationAgent a owl:ObjectProperty ; rdfs:domain e:GameTypeSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameTypeSpecificationAgent"@en ; rdfs:comment "Agent with this modelled type."@en .
-
-e:gameTypeSpecificationBelief a owl:ObjectProperty ; rdfs:domain e:GameTypeSpecification ; rdfs:range e:GameBeliefAttribution ; rdfs:label "gameTypeSpecificationBelief"@en ; rdfs:comment "Belief associated with a type."@en .
-
-e:gameSignalSpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameSignalSpecificationModel"@en ; rdfs:comment "Model specification of the described signal or signal process; the link is not evidence of actual observation."@en .
-
-e:gameSignalSpecificationInformation a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:GameInformationStructure ; rdfs:label "gameSignalSpecificationInformation"@en ; rdfs:comment "Information structure generating or contextualising a signal."@en .
-
-e:gameSignalSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GameSignalSpecification ; rdfs:range e:Proposition ; rdfs:label "gameSignalSpecificationClaim"@en ; rdfs:comment "Proposition describing or specifying the signal process, including precision and private or public observation assumptions; no truth or adoption is implied."@en .
-
-e:gameEquilibriumCandidateModel a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumCandidate ; rdfs:range e:ModelSpecification ; rdfs:label "gameEquilibriumCandidateModel"@en ; rdfs:comment "Model in which candidate is proposed."@en .
-
-e:gameEquilibriumCandidateProfile a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumCandidate ; rdfs:range e:GameStrategyProfile ; rdfs:label "gameEquilibriumCandidateProfile"@en ; rdfs:comment "Candidate strategy profile."@en .
-
-e:gameEquilibriumCandidateConcept a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumCandidate ; rdfs:range e:GameSolutionConcept ; rdfs:label "gameEquilibriumCandidateConcept"@en ; rdfs:comment "Proposed solution concept."@en .
-
-e:gameSolutionConceptModel a owl:ObjectProperty ; rdfs:domain e:GameSolutionConcept ; rdfs:range e:ModelSpecification ; rdfs:label "gameSolutionConceptModel"@en ; rdfs:comment "Model defining scope of solution concept."@en .
-
-e:gameSolutionConceptClaim a owl:ObjectProperty ; rdfs:domain e:GameSolutionConcept ; rdfs:range e:Proposition ; rdfs:label "gameSolutionConceptClaim"@en ; rdfs:comment "Mathematical solution criterion."@en .
-
-e:gameBestResponseAssessmentModel a owl:ObjectProperty ; rdfs:domain e:GameBestResponseAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "gameBestResponseAssessmentModel"@en ; rdfs:comment "Model of the best-response problem."@en .
-
-e:gameBestResponseAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:GameBestResponseAssessment ; rdfs:range e:GameEquilibriumCandidate ; rdfs:label "gameBestResponseAssessmentCandidate"@en ; rdfs:comment "Candidate being assessed."@en .
-
-e:gameBestResponseAssessmentAgent a owl:ObjectProperty ; rdfs:domain e:GameBestResponseAssessment ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameBestResponseAssessmentAgent"@en ; rdfs:comment "Player whose best-response condition is assessed."@en .
-
-e:gameBestResponseAssessmentFeasible a owl:ObjectProperty ; rdfs:domain e:GameBestResponseAssessment ; rdfs:range e:GameFeasibleCorrespondence ; rdfs:label "gameBestResponseAssessmentFeasible"@en ; rdfs:comment "Feasible deviations relevant to the assessment."@en .
-
-e:gameBestResponseAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:GameBestResponseAssessment ; rdfs:range e:Proposition ; rdfs:label "gameBestResponseAssessmentClaim"@en ; rdfs:comment "Claim describing best response relative to the candidate."@en .
-
-e:gameDeviationAssessmentModel a owl:ObjectProperty ; rdfs:domain e:GameDeviationAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "gameDeviationAssessmentModel"@en ; rdfs:comment "Model of deviation comparison."@en .
-
-e:gameDeviationAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:GameDeviationAssessment ; rdfs:range e:GameEquilibriumCandidate ; rdfs:label "gameDeviationAssessmentCandidate"@en ; rdfs:comment "Candidate with respect to which deviation is considered."@en .
-
-e:gameDeviationAssessmentAgent a owl:ObjectProperty ; rdfs:domain e:GameDeviationAssessment ; rdfs:range e:GameParticipantAttribution ; rdfs:label "gameDeviationAssessmentAgent"@en ; rdfs:comment "Participant deviating."@en .
-
-e:gameDeviationAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:GameDeviationAssessment ; rdfs:range e:Proposition ; rdfs:label "gameDeviationAssessmentClaim"@en ; rdfs:comment "Improving deviation claim or no-improvement claim."@en .
-
-e:gameEquilibriumAssessmentModel a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "gameEquilibriumAssessmentModel"@en ; rdfs:comment "Model indexing equilibrium assessment."@en .
-
-e:gameEquilibriumAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumAssessment ; rdfs:range e:GameEquilibriumCandidate ; rdfs:label "gameEquilibriumAssessmentCandidate"@en ; rdfs:comment "Candidate under assessment."@en .
-
-e:gameEquilibriumAssessmentBestResponse a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumAssessment ; rdfs:range e:GameBestResponseAssessment ; rdfs:label "gameEquilibriumAssessmentBestResponse"@en ; rdfs:comment "Player best-response assessment used as support."@en .
-
-e:gameEquilibriumAssessmentContext a owl:ObjectProperty ; rdfs:domain e:GameEquilibriumAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "gameEquilibriumAssessmentContext"@en ; rdfs:comment "Context distinguishing verification, belief and empirical support."@en .
-
-e:gameConditionalRulePremise a owl:ObjectProperty ; rdfs:domain e:GameConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gameConditionalRulePremise"@en ; rdfs:comment "Explicit formal premise of conditional game-theoretic result."@en .
-
-e:gameConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:GameConditionalRule ; rdfs:range e:Proposition ; rdfs:label "gameConditionalRuleConclusion"@en ; rdfs:comment "Formal consequence conditional on registered premises."@en .
-
-e:gameConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:GameConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "gameConditionalRuleSource"@en ; rdfs:comment "Scholarly or formal source for result."@en .
-
-e:gameStrategicComplementaritySpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameStrategicComplementaritySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameStrategicComplementaritySpecificationModel"@en ; rdfs:comment "Model in which strategic complementarity is stipulated."@en .
-
-e:gameStrategicComplementaritySpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GameStrategicComplementaritySpecification ; rdfs:range e:Proposition ; rdfs:label "gameStrategicComplementaritySpecificationClaim"@en ; rdfs:comment "Condition for increasing differences or order-preserving responses."@en .
-
-e:gameFinancialInteractionSpecificationModel a owl:ObjectProperty ; rdfs:domain e:GameFinancialInteractionSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "gameFinancialInteractionSpecificationModel"@en ; rdfs:comment "Financial game model, not necessarily an observation."@en .
-
-e:gameFinancialInteractionSpecificationGame a owl:ObjectProperty ; rdfs:domain e:GameFinancialInteractionSpecification ; rdfs:range e:GameSpecification ; rdfs:label "gameFinancialInteractionSpecificationGame"@en ; rdfs:comment "Underlying strategic game."@en .
-
-e:gameFinancialInteractionSpecificationClaim a owl:ObjectProperty ; rdfs:domain e:GameFinancialInteractionSpecification ; rdfs:range e:Proposition ; rdfs:label "gameFinancialInteractionSpecificationClaim"@en ; rdfs:comment "Financial mechanism modelled in the game."@en .
-
-e:gameClearingBenchmarkModel a owl:ObjectProperty ; rdfs:domain e:GameClearingBenchmark ; rdfs:range e:ModelSpecification ; rdfs:label "gameClearingBenchmarkModel"@en ; rdfs:comment "Model defining nonstrategic payment benchmark."@en .
-
-e:gameClearingBenchmarkClaim a owl:ObjectProperty ; rdfs:domain e:GameClearingBenchmark ; rdfs:range e:Proposition ; rdfs:label "gameClearingBenchmarkClaim"@en ; rdfs:comment "Mechanical or proportional-clearing benchmark statement."@en .
-
-e:gameFinancialCoordinationOutcomeModel a owl:ObjectProperty ; rdfs:domain e:GameFinancialCoordinationOutcome ; rdfs:range e:ModelSpecification ; rdfs:label "gameFinancialCoordinationOutcomeModel"@en ; rdfs:comment "Model interpreting financial coordination outcome."@en .
-
-e:gameFinancialCoordinationOutcomeGame a owl:ObjectProperty ; rdfs:domain e:GameFinancialCoordinationOutcome ; rdfs:range e:GameFinancialInteractionSpecification ; rdfs:label "gameFinancialCoordinationOutcomeGame"@en ; rdfs:comment "Financial game supporting the outcome."@en .
-
-e:gameFinancialCoordinationOutcomeCandidate a owl:ObjectProperty ; rdfs:domain e:GameFinancialCoordinationOutcome ; rdfs:range e:GameEquilibriumCandidate ; rdfs:label "gameFinancialCoordinationOutcomeCandidate"@en ; rdfs:comment "Candidate associated with financial outcome."@en .
-
-e:gameFinancialCoordinationOutcomeClaim a owl:ObjectProperty ; rdfs:domain e:GameFinancialCoordinationOutcome ; rdfs:range e:Proposition ; rdfs:label "gameFinancialCoordinationOutcomeClaim"@en ; rdfs:comment "Conditional financial coordination or delay claim."@en .
-
-e:gameSourceAssessmentModel a owl:ObjectProperty ; rdfs:domain e:GameSourceAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "gameSourceAssessmentModel"@en ; rdfs:comment "Model under which source is interpreted."@en .
-
-e:gameSourceAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:GameSourceAssessment ; rdfs:range e:Proposition ; rdfs:label "gameSourceAssessmentClaim"@en ; rdfs:comment "Claim whose justification is being assessed."@en .
-
-e:gameSourceAssessmentReference a owl:ObjectProperty ; rdfs:domain e:GameSourceAssessment ; rdfs:range e:SourceVersion ; rdfs:label "gameSourceAssessmentReference"@en ; rdfs:comment "Supporting versioned source."@en .
+e:BayesianGame a owl:Class ;
+    rdfs:label "BayesianGame"@en ;
+    rdfs:comment "An incomplete-information game with model-relative types and beliefs."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:CoalitionalGame a owl:Class ;
+    rdfs:label "CoalitionalGame"@en ;
+    rdfs:comment "A game model defined through feasible coalitions and their attainable payoffs or alternatives."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:CommonKnowledgeCondition a owl:Class ;
+    rdfs:label "CommonKnowledgeCondition"@en ;
+    rdfs:comment "A model-relative common-knowledge claim whose truth requires explicit semantic verification, not just universal adoption."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ExtensiveFormGame a owl:Class ;
+    rdfs:label "ExtensiveFormGame"@en ;
+    rdfs:comment "A game with an explicit history or decision-node structure, orders of moves and information partitions."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:GameBeliefAttribution a owl:Class ;
+    rdfs:label "GameBeliefAttribution"@en ;
+    rdfs:comment "A belief assigned to a model participant; does not imply true or epistemically justified belief in an actual agent."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameBestResponseAssessment a owl:Class ;
+    rdfs:label "GameBestResponseAssessment"@en ;
+    rdfs:comment "A model-level assessment of best response under feasible deviations and other players’ specified strategies."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameClearingBenchmark a owl:Class ;
+    rdfs:label "GameClearingBenchmark"@en ;
+    rdfs:comment "A model-specific nonstrategic or mechanical payments benchmark contrasted with strategic choice."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameConditionalRule a owl:Class ;
+    rdfs:label "GameConditionalRule"@en ;
+    rdfs:comment "A sourced mathematical result with registered premises and conclusion; no automatic theorem proof."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameDeviationAssessment a owl:Class ;
+    rdfs:label "GameDeviationAssessment"@en ;
+    rdfs:comment "A model-level comparison of an admissible deviation with a candidate action."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameEquilibriumAssessment a owl:Class ;
+    rdfs:label "GameEquilibriumAssessment"@en ;
+    rdfs:comment "A qualified record of verification or non-verification of a candidate relative to a solution concept."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameEquilibriumCandidate a owl:Class ;
+    rdfs:label "GameEquilibriumCandidate"@en ;
+    rdfs:comment "An explicitly model-indexed candidate profile and solution concept; its registration does not establish equilibrium."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameFeasibleCorrespondence a owl:Class ;
+    rdfs:label "GameFeasibleCorrespondence"@en ;
+    rdfs:comment "An explicitly indexed feasible-action correspondence, possibly dependent on opponents’ actions."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameFinancialCoordinationOutcome a owl:Class ;
+    rdfs:label "GameFinancialCoordinationOutcome"@en ;
+    rdfs:comment "A model-specific outcome such as full settlement, a partial freeze or a delayed-payment equilibrium."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameFinancialInteractionSpecification a owl:Class ;
+    rdfs:label "GameFinancialInteractionSpecification"@en ;
+    rdfs:comment "An application of a game model to financial participants and obligations, not a universal model of banks."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameInformationStructure a owl:Class ;
+    rdfs:label "GameInformationStructure"@en ;
+    rdfs:comment "A game-specific information partition, signal environment or observation model."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameParticipantAttribution a owl:Class ;
+    rdfs:label "GameParticipantAttribution"@en ;
+    rdfs:comment "Identifies an actual economic agent or a representation within the stated model; an agent attribution is not evidence of actual beliefs."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GamePayoffSpecification a owl:Class ;
+    rdfs:label "GamePayoffSpecification"@en ;
+    rdfs:comment "A model-level payoff or preference representation for a participant."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameSignalSpecification a owl:Class ;
+    rdfs:label "GameSignalSpecification"@en ;
+    rdfs:comment "An information signal with an explicit observation and conditional distribution model."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameSolutionConcept a owl:Class ;
+    rdfs:label "GameSolutionConcept"@en ;
+    rdfs:comment "A formal selection or stability criterion with registered domain and assumptions."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameSourceAssessment a owl:Class ;
+    rdfs:label "GameSourceAssessment"@en ;
+    rdfs:comment "A sourced assessment of mathematical or empirical support for an equilibrium claim, distinct from applicability."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameStrategicComplementaritySpecification a owl:Class ;
+    rdfs:label "GameStrategicComplementaritySpecification"@en ;
+    rdfs:comment "A model-scoped increasing-differences or monotonicity condition, never presumed across games."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameStrategyProfile a owl:Class ;
+    rdfs:label "GameStrategyProfile"@en ;
+    rdfs:comment "A profile of attributed strategies, not automatically an equilibrium."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameStrategySpecification a owl:Class ;
+    rdfs:label "GameStrategySpecification"@en ;
+    rdfs:comment "A pure, mixed, behavioural, type-contingent or history-contingent plan within a specified game."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameTypeSpecification a owl:Class ;
+    rdfs:label "GameTypeSpecification"@en ;
+    rdfs:comment "A player type in a Bayesian game; type labels and priors are modelling constructs."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GeneralisedNashGame a owl:Class ;
+    rdfs:label "GeneralisedNashGame"@en ;
+    rdfs:comment "A game in which a participant’s feasible strategy set may depend on the strategies of other participants."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:GlobalGame a owl:Class ;
+    rdfs:label "GlobalGame"@en ;
+    rdfs:comment "A game with incomplete information concerning fundamentals and an explicit private/public signal structure."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:RepeatedGame a owl:Class ;
+    rdfs:label "RepeatedGame"@en ;
+    rdfs:comment "A game formed from a temporal sequence of stage interactions and a specified monitoring and payoff criterion."@en ;
+    rdfs:subClassOf e:GameSpecification .
+
+e:StrategicFormGame a owl:Class ;
+    rdfs:label "StrategicFormGame"@en ;
+    rdfs:comment "A game whose primitives specify players, feasible strategies, payoffs or preferences and information assumptions."@en ;
+    rdfs:subClassOf e:GameSpecification .
 
 e:gameEquilibriumAssessmentStatus a owl:DatatypeProperty ;
-  rdfs:domain e:InformationContent ; rdfs:range xsd:string ;
-  rdfs:label "model verification status"@en ;
-  rdfs:comment "Recorded verification, refutation or unresolved status within the specified model. The actual subject of review remains on the assessment."@en .
+    rdfs:label "model verification status"@en ;
+    rdfs:comment "Recorded verification, refutation or unresolved status within the specified model. The actual subject of review remains on the assessment."@en ;
+    rdfs:domain e:InformationContent ;
+    rdfs:range xsd:string .
 
-e:higherOrderBeliefSpecificationOrder a owl:DatatypeProperty ; rdfs:domain e:HigherOrderBeliefSpecification ; rdfs:range xsd:positiveInteger ; rdfs:label "higherOrderBeliefSpecificationOrder"@en ; rdfs:comment "Finite described order of an attributed belief hierarchy, not an assumption of infinite common knowledge."@en .
+e:higherOrderBeliefSpecificationOrder a owl:DatatypeProperty ;
+    rdfs:label "higherOrderBeliefSpecificationOrder"@en ;
+    rdfs:comment "Finite described order of an attributed belief hierarchy, not an assumption of infinite common knowledge."@en ;
+    rdfs:domain e:HigherOrderBeliefSpecification ;
+    rdfs:range xsd:positiveInteger .
+
+<urn:effo:general-consolidation:domains/game-theory> a owl:Ontology ;
+    rdfs:label "EFFO Phase 3.7 game theory and strategic interaction"@en ;
+    rdfs:comment "Model-dependent game forms, beliefs, equilibrium candidates, conditional solutions and financial applications; formal representation does not entail empirical truth or mathematical verification."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/microeconomics-welfare-social-choice> .
+
+e:HigherOrderBeliefSpecification a owl:Class ;
+    rdfs:label "HigherOrderBeliefSpecification"@en ;
+    rdfs:comment "A specified belief about another attributed belief, with its nesting and epistemic interpretation explicit."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GameSpecification a owl:Class ;
+    rdfs:label "GameSpecification"@en ;
+    rdfs:comment "A formal model of strategic interaction rather than a claim about observed behaviour."@en ;
+    rdfs:subClassOf e:InformationContent .
+

@@ -1,37 +1,32 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/political-economy-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/decisions> ;
- rdfs:label "Political economy foundations"@en ;
- rdfs:comment "Contextual descriptions of political economy, institutions, policies and assessments without assuming particular motives, political systems, facts or causal effects."@en ;
- rdfs:seeAlso <https://www.parliament.uk/about/how/laws/>, <https://www.legislation.gov.uk/ukpga/2000/41/contents> .
-e:PoliticalEconomyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Political economy account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical political and economic actors, institutions, processes, policies or interactions. It does not establish actual participation, causality or a universal theory of behaviour."@en .
-e:PoliticalInstitutionAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political institution account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical political institutions, rules or arrangements, formal or informal. It is not itself an organisation or proof that a rule applies or is enforced."@en .
-e:PublicPolicyAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Public policy account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical public policy, including a proposal, adopted measure or implementation claim. The description alone does not establish adoption, legal force, implementation or effect."@en .
-e:PoliticalEconomyAssessment a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political economy assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical political and economic processes or outcomes, which may reflect competing theories, assumptions and evidence. It does not establish truth, motives, causation or normative validity."@en .
-e:politicalEconomySubject a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:Entity ;
- rdfs:label "has political economy subject"@en ; rdfs:comment "A person, organisation, population, model representation, institution, policy or other subject considered in an account, without establishing participation or an actual actor."@en .
-e:politicalEconomyContext a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:Context ;
- rdfs:label "has political economy context"@en ; rdfs:comment "The temporal, geographic, institutional, model or other scope of a political economy account; applicability is not assumed."@en .
-e:politicalEconomyProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:Proposition ;
- rdfs:label "has political economy proposition"@en ; rdfs:comment "A claim or assumption considered in the account, without asserting its truth or causal status."@en .
-e:politicalEconomySource a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has political economy source"@en ; rdfs:comment "A versioned source associated with the account, without establishing the accuracy of its contents."@en .
-e:politicalEconomyEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has political economy evidence assessment"@en ; rdfs:comment "An assessment of evidence considered by the account; the association does not establish support or correctness."@en .
-e:politicalEconomyInstitutionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:PoliticalInstitutionAccount ;
- rdfs:label "considers institution account in political economy"@en ; rdfs:comment "An institution description considered in an account, without asserting its existence or effects."@en .
-e:politicalInstitutionRule a owl:ObjectProperty ; rdfs:domain e:PoliticalInstitutionAccount ; rdfs:range e:InstitutionalRule ;
- rdfs:label "considers institutional rule in political institution account"@en ; rdfs:comment "An identified rule considered in an institutional description, without establishing its applicability or enforcement."@en .
-e:politicalEconomyPolicyAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAccount ; rdfs:range e:PublicPolicyAccount ;
- rdfs:label "considers public policy account in political economy"@en ; rdfs:comment "A policy description considered in an account, without asserting enactment or implementation."@en .
-e:politicalEconomyAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "has political economy assessment subject"@en ; rdfs:comment "A subject considered in an assessment, also a subject of the broader account; no underlying claim is asserted."@en .
-e:politicalEconomyMechanismRecord a owl:ObjectProperty ; rdfs:domain e:PoliticalEconomyAssessment ; rdfs:range e:EconomicMechanismRecord ;
- rdfs:label "considers mechanism record in political economy assessment"@en ; rdfs:comment "An attributed or model-local mechanism record considered in an assessment; association, hypothesis and established causal effect remain distinct."@en .
+
+e:PoliticalEconomyAssessment a owl:Class ;
+    rdfs:label "Political economy assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical political and economic processes or outcomes, which may reflect competing theories, assumptions and evidence. It does not establish truth, motives, causation or normative validity."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PoliticalInstitutionAccount a owl:Class ;
+    rdfs:label "Political institution account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical political institutions, rules or arrangements, formal or informal. It is not itself an organisation or proof that a rule applies or is enforced."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PublicPolicyAccount a owl:Class ;
+    rdfs:label "Public policy account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical public policy, including a proposal, adopted measure or implementation claim. The description alone does not establish adoption, legal force, implementation or effect."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+<urn:effo:general-consolidation:domains/political-economy-foundations> a owl:Ontology ;
+    rdfs:label "Political economy foundations"@en ;
+    rdfs:comment "Contextual descriptions of political economy, institutions, policies and assessments without assuming particular motives, political systems, facts or causal effects."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/41/contents>,
+        <https://www.parliament.uk/about/how/laws/> ;
+    owl:imports <urn:effo:general-consolidation:core/agents>,
+        <urn:effo:general-consolidation:core/decisions> .
+
+e:PoliticalEconomyAccount a owl:Class ;
+    rdfs:label "Political economy account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical political and economic actors, institutions, processes, policies or interactions. It does not establish actual participation, causality or a universal theory of behaviour."@en ;
+    rdfs:subClassOf e:InformationContent .
+

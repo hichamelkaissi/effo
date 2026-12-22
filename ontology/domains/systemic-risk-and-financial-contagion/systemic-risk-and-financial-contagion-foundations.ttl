@@ -2,46 +2,28 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/systemic-risk-and-financial-contagion-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-risk-and-financial-contagion-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/risk-management/risk-situations>, <https://w3id.org/effo/ontology/domains/banking-risk-transmission>, <https://w3id.org/effo/ontology/domains/financial-network-foundations> ;
- rdfs:label "Systemic risk and financial contagion foundations"@en ;
- rdfs:comment "Optional contextual descriptions of systemic risk, assessments and proposed financial contagion, connecting existing risk situations, transmission specifications and network records. These descriptions do not themselves establish a shock, contagion, causal mechanism, crisis or regulatory finding."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1998/11/section/9C>, <https://www.fsb.org/uploads/r_091107c.pdf>, <https://doi.org/10.1007/978-3-319-33930-6> .
+e:FinancialContagionAssessment a owl:Class ;
+    rdfs:label "Financial contagion assessment"@en ;
+    rdfs:comment "A contextual evaluation of possible, modelled, reported or observed propagation of financial stress across subjects, markets or systems. Considering a pathway does not itself establish propagation or causation, and a common exposure need not entail contagion."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:SystemicRiskSituationSpecification a owl:Class ; rdfs:subClassOf e:RiskSituationSpecification ;
- rdfs:label "Systemic risk situation specification"@en ;
- rdfs:comment "An attributed, modelled or hypothetical description of risk concerning a system or a significant part of it, including possible impairment of functions or widespread consequences. Scope, significance and applicable definitions depend on context; neither an actual disruption nor a particular mechanism is implied."@en .
-e:SystemicRiskAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Systemic risk assessment"@en ;
- rdfs:comment "A contextual evaluation of a described systemic risk, its potential drivers, consequences, evidence or uncertainty. It may be qualitative or quantitative, partial or disputed, and does not establish risk magnitude, causation or crisis."@en .
-e:FinancialContagionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Financial contagion assessment"@en ;
- rdfs:comment "A contextual evaluation of possible, modelled, reported or observed propagation of financial stress across subjects, markets or systems. Considering a pathway does not itself establish propagation or causation, and a common exposure need not entail contagion."@en .
+e:SystemicRiskAssessment a owl:Class ;
+    rdfs:label "Systemic risk assessment"@en ;
+    rdfs:comment "A contextual evaluation of a described systemic risk, its potential drivers, consequences, evidence or uncertainty. It may be qualitative or quantitative, partial or disputed, and does not establish risk magnitude, causation or crisis."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:systemicRiskSubject a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:riskSubject ;
- rdfs:label "considers subject in systemic risk situation"@en ; rdfs:comment "A system, market, population, function or other subject under consideration; the link does not establish its boundary or its systemic importance."@en .
-e:systemicRiskDriver a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:riskDriver ;
- rdfs:label "considers driver in systemic risk situation"@en ; rdfs:comment "A considered exposure, interdependence, common factor, vulnerability or other possible driver; no causal contribution or contagion is inferred."@en .
-e:systemicRiskContext a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:Context ;
- rdfs:label "has systemic risk situation context"@en ; rdfs:comment "A temporal, institutional, geographic, model or other context qualifying a description; no scope or regulatory applicability is presumed."@en .
-e:systemicRiskProposition a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in systemic risk situation"@en ; rdfs:comment "A modelled, attributed or hypothetical proposition concerning the risk situation; association does not assert its truth."@en .
-e:systemicRiskEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:EvidenceAssessment ; rdfs:subPropertyOf e:riskAssessment ;
- rdfs:label "considers evidence assessment in systemic risk situation"@en ; rdfs:comment "An associated assessment of evidence; no evidential support or conclusion follows from the link alone."@en .
-e:systemicRiskSource a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:SourceVersion ; rdfs:subPropertyOf e:riskSource ;
- rdfs:label "has systemic risk situation source"@en ; rdfs:comment "A versioned source associated with the risk description, not an assertion that the source is correct."@en .
-e:systemicRiskNetworkSnapshot a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:FinancialNetworkSnapshot ;
- rdfs:label "considers network snapshot in systemic risk situation"@en ; rdfs:comment "An optional recorded or modelled financial network view considered in the risk description; no completeness, propagation or causality follows."@en .
-e:systemicRiskTransmissionSpecification a owl:ObjectProperty ; rdfs:domain e:SystemicRiskSituationSpecification ; rdfs:range e:RiskTransmissionSpecification ;
- rdfs:label "considers transmission specification in systemic risk situation"@en ; rdfs:comment "An optional description of a possible transmission pathway; no actual transmission follows and systemic risk need not require a network pathway."@en .
-e:systemicRiskAssessmentSituation a owl:ObjectProperty ; rdfs:domain e:SystemicRiskAssessment ; rdfs:range e:SystemicRiskSituationSpecification ;
- rdfs:label "assesses systemic risk situation"@en ; rdfs:comment "A risk situation considered by an assessment; the assessment need not endorse its description."@en .
-e:systemicRiskAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SystemicRiskAssessment ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in systemic risk assessment"@en ; rdfs:comment "A proposition considered in an assessment, without asserting it or any finding of systemic significance."@en .
-e:financialContagionAssessmentTransmissionSpecification a owl:ObjectProperty ; rdfs:domain e:FinancialContagionAssessment ; rdfs:range e:RiskTransmissionSpecification ;
- rdfs:label "considers transmission specification in financial contagion assessment"@en ; rdfs:comment "A proposed or reported pathway considered in a contagion assessment; the pathway and its causal validity are not thereby established."@en .
-e:financialContagionAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:FinancialContagionAssessment ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in financial contagion assessment"@en ; rdfs:comment "A claim about possible or reported contagion, including an alternative explanation; the claim is not thereby asserted."@en .
-e:systemicRiskAssessmentContagionAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicRiskAssessment ; rdfs:range e:FinancialContagionAssessment ;
- rdfs:label "considers financial contagion assessment in systemic risk assessment"@en ; rdfs:comment "A potentially relevant contagion assessment; association does not establish that contagion occurred or is required for systemic risk."@en .
+e:SystemicRiskSituationSpecification a owl:Class ;
+    rdfs:label "Systemic risk situation specification"@en ;
+    rdfs:comment "An attributed, modelled or hypothetical description of risk concerning a system or a significant part of it, including possible impairment of functions or widespread consequences. Scope, significance and applicable definitions depend on context; neither an actual disruption nor a particular mechanism is implied."@en ;
+    rdfs:subClassOf e:RiskSituationSpecification .
+
+<urn:effo:general-consolidation:domains/systemic-risk-and-financial-contagion-foundations> a owl:Ontology ;
+    rdfs:label "Systemic risk and financial contagion foundations"@en ;
+    rdfs:comment "Optional contextual descriptions of systemic risk, assessments and proposed financial contagion, connecting existing risk situations, transmission specifications and network records. These descriptions do not themselves establish a shock, contagion, causal mechanism, crisis or regulatory finding."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/978-3-319-33930-6>,
+        <https://www.fsb.org/uploads/r_091107c.pdf>,
+        <https://www.legislation.gov.uk/ukpga/1998/11/section/9C> ;
+    owl:imports <urn:effo:general-consolidation:domains/banking-risk-transmission>,
+        <urn:effo:general-consolidation:domains/financial-network-foundations>,
+        <urn:effo:general-consolidation:domains/risk-management/risk-situations> .
+

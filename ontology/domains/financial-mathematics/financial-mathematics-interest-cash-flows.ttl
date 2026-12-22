@@ -1,364 +1,88 @@
-# EFFO FM2: open-world interest, discounting and prospective cash-flow semantics.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows/0.1.0-alpha.4> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations> ;
-  rdfs:label "EFFO Financial Mathematics FM2: interest, discounting and financial cash flows"@en ;
-  rdfs:comment "Optional model-neutral accounts of accrual, discounting, reference rates, time structures, prospective cash flows, conditional valuations, possible yield solutions and sensitivity. No positive rate, deterministic curve, no-arbitrage, exact discount identity, cash-flow execution, price or regulatory compliance is assumed. Statements are attributed to models and contexts."@en ;
-  rdfs:seeAlso <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/>,
-               <https://www.bankofengland.co.uk/markets/sonia%20benchmark/sonia%20key%20features%20and%20policies>,
-               <https://www.fca.org.uk/markets/benchmarks>,
-               <https://www.w3.org/TR/owl2-syntax/> .
-
 e:FinancialAccrualConventionAccount a owl:Class ;
-  rdfs:subClassOf e:FinancialTimeValueConvention ;
-  rdfs:label "FinancialAccrualConventionAccount"@en ;
-  rdfs:comment "Specified rule or interpretation for time-indexed accumulation of a quantity. It may be state-dependent, discontinuous, negative, non-multiplicative or not numerically specified; no realised increase is asserted."@en .
-
-e:FinancialDiscountConventionAccount a owl:Class ;
-  rdfs:subClassOf e:FinancialTimeValueConvention ;
-  rdfs:label "FinancialDiscountConventionAccount"@en ;
-  rdfs:comment "Specified time-value mapping from a candidate future quantity to a reference basis, not necessarily an inverse accumulation function or a risk-free price."@en .
-
-e:FinancialRateQuotationAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialRateQuotationAccount"@en ;
-  rdfs:comment "Source-attributed rate quotation and its conventions, observation context and interpretation. Distinct from a universally available borrowing or lending rate."@en .
-
-e:FinancialRateConversionAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "FinancialRateConversionAssessment"@en ;
-  rdfs:comment "Contextual appraisal of proposed equivalence among alternative rate quotations or compounding conventions; it need not establish equivalence."@en .
-
-e:FinancialTermStructureAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialTermStructureAccount"@en ;
-  rdfs:comment "Candidate schedule or functional relationship across maturities or other horizons; neither a smooth curve nor a complete, arbitrage-free market is required."@en .
-
-e:FinancialReferenceRateAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialReferenceRateAccount"@en ;
-  rdfs:comment "Versioned specification or observation account of a published or proposed benchmark rate, including its fixing and calculation convention when supplied; not a regulation or automatically a tradable rate."@en .
-
-e:FinancialCashFlowScheduleAccount a owl:Class ;
-  rdfs:subClassOf e:FinancialFlowPatternSpecification ;
-  rdfs:label "FinancialCashFlowScheduleAccount"@en ;
-  rdfs:comment "Information-level representation of one or more possible dated, contingent or uncertain financial flows. Not evidence of their occurrence or contractual enforceability."@en .
-
-e:FinancialCashFlowComponentAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialCashFlowComponentAccount"@en ;
-  rdfs:comment "Identified element of a proposed cash-flow schedule, allowing unknown dates, signs, units, contingent timing and nonuniform frequencies."@en .
-
-e:FinancialPaymentTimingConvention a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialPaymentTimingConvention"@en ;
-  rdfs:comment "A specified calendaring, observation, day-count or payment-timing convention; does not entail any payment occurred."@en .
-
-e:FinancialTimeValueTransformationAccount a owl:Class ;
-  rdfs:subClassOf e:FinancialModelApplicationAccount ;
-  rdfs:label "FinancialTimeValueTransformationAccount"@en ;
-  rdfs:comment "Model-conditional application of a time-value convention to a specified quantity or cash-flow schedule; does not generate a market price."@en .
-
-e:FinancialPresentValueAssessment a owl:Class ;
-  rdfs:subClassOf e:FinancialMathematicalResultAccount ;
-  rdfs:label "FinancialPresentValueAssessment"@en ;
-  rdfs:comment "Source-attributed model-conditional present value or reference-date valuation, without a universal discount formula, positive rate or unique result."@en .
+    rdfs:label "FinancialAccrualConventionAccount"@en ;
+    rdfs:comment "Specified rule or interpretation for time-indexed accumulation of a quantity. It may be state-dependent, discontinuous, negative, non-multiplicative or not numerically specified; no realised increase is asserted."@en ;
+    rdfs:subClassOf e:FinancialTimeValueConvention .
 
 e:FinancialAccumulatedValueAssessment a owl:Class ;
-  rdfs:subClassOf e:FinancialMathematicalResultAccount ;
-  rdfs:label "FinancialAccumulatedValueAssessment"@en ;
-  rdfs:comment "Reported conditional future or accumulated value under a specified convention; not a realised balance."@en .
+    rdfs:label "FinancialAccumulatedValueAssessment"@en ;
+    rdfs:comment "Reported conditional future or accumulated value under a specified convention; not a realised balance."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+e:FinancialCashFlowComponentAccount a owl:Class ;
+    rdfs:label "FinancialCashFlowComponentAccount"@en ;
+    rdfs:comment "Identified element of a proposed cash-flow schedule, allowing unknown dates, signs, units, contingent timing and nonuniform frequencies."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:FinancialCashFlowEquivalenceAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "FinancialCashFlowEquivalenceAssessment"@en ;
-  rdfs:comment "Qualified comparison of two cash-flow representations under nominated criteria, dates, conventions and assumptions; no universal exchangeability or legal netting follows."@en .
+    rdfs:label "FinancialCashFlowEquivalenceAssessment"@en ;
+    rdfs:comment "Qualified comparison of two cash-flow representations under nominated criteria, dates, conventions and assumptions; no universal exchangeability or legal netting follows."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:FinancialYieldSolutionAssessment a owl:Class ;
-  rdfs:subClassOf e:FinancialMathematicalResultAccount ;
-  rdfs:label "FinancialYieldSolutionAssessment"@en ;
-  rdfs:comment "Model-conditional solution or set of possible solutions to a rate or yield question; existence, uniqueness and positive sign are not presumed."@en .
+e:FinancialCashFlowScheduleAccount a owl:Class ;
+    rdfs:label "FinancialCashFlowScheduleAccount"@en ;
+    rdfs:comment "Information-level representation of one or more possible dated, contingent or uncertain financial flows. Not evidence of their occurrence or contractual enforceability."@en ;
+    rdfs:subClassOf e:FinancialFlowPatternSpecification .
+
+e:FinancialDiscountConventionAccount a owl:Class ;
+    rdfs:label "FinancialDiscountConventionAccount"@en ;
+    rdfs:comment "Specified time-value mapping from a candidate future quantity to a reference basis, not necessarily an inverse accumulation function or a risk-free price."@en ;
+    rdfs:subClassOf e:FinancialTimeValueConvention .
+
+e:FinancialPaymentTimingConvention a owl:Class ;
+    rdfs:label "FinancialPaymentTimingConvention"@en ;
+    rdfs:comment "A specified calendaring, observation, day-count or payment-timing convention; does not entail any payment occurred."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialPresentValueAssessment a owl:Class ;
+    rdfs:label "FinancialPresentValueAssessment"@en ;
+    rdfs:comment "Source-attributed model-conditional present value or reference-date valuation, without a universal discount formula, positive rate or unique result."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+e:FinancialRateConversionAssessment a owl:Class ;
+    rdfs:label "FinancialRateConversionAssessment"@en ;
+    rdfs:comment "Contextual appraisal of proposed equivalence among alternative rate quotations or compounding conventions; it need not establish equivalence."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialRateQuotationAccount a owl:Class ;
+    rdfs:label "FinancialRateQuotationAccount"@en ;
+    rdfs:comment "Source-attributed rate quotation and its conventions, observation context and interpretation. Distinct from a universally available borrowing or lending rate."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialReferenceRateAccount a owl:Class ;
+    rdfs:label "FinancialReferenceRateAccount"@en ;
+    rdfs:comment "Versioned specification or observation account of a published or proposed benchmark rate, including its fixing and calculation convention when supplied; not a regulation or automatically a tradable rate."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:FinancialTermStructureAccount a owl:Class ;
+    rdfs:label "FinancialTermStructureAccount"@en ;
+    rdfs:comment "Candidate schedule or functional relationship across maturities or other horizons; neither a smooth curve nor a complete, arbitrage-free market is required."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:FinancialTimeValueSensitivityAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "FinancialTimeValueSensitivityAssessment"@en ;
-  rdfs:comment "Appraisal of exposure of a candidate result to timing, rates, model specification, funding conditions, cash-flow uncertainty or alternative assumptions."@en .
+    rdfs:label "FinancialTimeValueSensitivityAssessment"@en ;
+    rdfs:comment "Appraisal of exposure of a candidate result to timing, rates, model specification, funding conditions, cash-flow uncertainty or alternative assumptions."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:financialAccrualConventionAccountBasis a owl:ObjectProperty ;
-  rdfs:domain e:FinancialAccrualConventionAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialAccrualConventionAccountBasis"@en ;
-  rdfs:comment "Basis or model representation of accumulation; need not be exponential or linear."@en .
+e:FinancialTimeValueTransformationAccount a owl:Class ;
+    rdfs:label "FinancialTimeValueTransformationAccount"@en ;
+    rdfs:comment "Model-conditional application of a time-value convention to a specified quantity or cash-flow schedule; does not generate a market price."@en ;
+    rdfs:subClassOf e:FinancialModelApplicationAccount .
 
-e:financialAccrualConventionAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialAccrualConventionAccount ; rdfs:range e:Context ;
-  rdfs:label "financialAccrualConventionAccountContext"@en ;
-  rdfs:comment "Scope in which the accumulation convention is proposed."@en .
+e:FinancialYieldSolutionAssessment a owl:Class ;
+    rdfs:label "FinancialYieldSolutionAssessment"@en ;
+    rdfs:comment "Model-conditional solution or set of possible solutions to a rate or yield question; existence, uniqueness and positive sign are not presumed."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
 
-e:financialAccrualConventionAccountAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialAccrualConventionAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialAccrualConventionAccountAssumption"@en ;
-  rdfs:comment "Assumption required for a proposed accumulation relationship; not an empirical truth."@en .
+<urn:effo:general-consolidation:domains/financial-mathematics-interest-cash-flows> a owl:Ontology ;
+    rdfs:label "EFFO Financial Mathematics FM2: interest, discounting and financial cash flows"@en ;
+    rdfs:comment "Optional model-neutral accounts of accrual, discounting, reference rates, time structures, prospective cash flows, conditional valuations, possible yield solutions and sensitivity. No positive rate, deterministic curve, no-arbitrage, exact discount identity, cash-flow execution, price or regulatory compliance is assumed. Statements are attributed to models and contexts."@en ;
+    rdfs:seeAlso <https://www.bankofengland.co.uk/markets/sonia%20benchmark/sonia%20key%20features%20and%20policies>,
+        <https://www.fca.org.uk/markets/benchmarks>,
+        <https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/>,
+        <https://www.w3.org/TR/owl2-syntax/> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-foundations> .
 
-e:financialDiscountConventionAccountBasis a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDiscountConventionAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialDiscountConventionAccountBasis"@en ;
-  rdfs:comment "Model-defined discounting mapping, schedule or other convention."@en .
-
-e:financialDiscountConventionAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDiscountConventionAccount ; rdfs:range e:Context ;
-  rdfs:label "financialDiscountConventionAccountContext"@en ;
-  rdfs:comment "Scope of a proposed discounting convention."@en .
-
-e:financialDiscountConventionAccountAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDiscountConventionAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialDiscountConventionAccountAssumption"@en ;
-  rdfs:comment "Assumption invoked by the discounting convention."@en .
-
-e:financialRateQuotationAccountQuoteSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateQuotationAccount ; rdfs:range e:Entity ;
-  rdfs:label "financialRateQuotationAccountQuoteSubject"@en ;
-  rdfs:comment "Subject of an attributed interest or return quotation."@en .
-
-e:financialRateQuotationAccountQuoteConvention a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateQuotationAccount ; rdfs:range e:FinancialTimeValueConvention ;
-  rdfs:label "financialRateQuotationAccountQuoteConvention"@en ;
-  rdfs:comment "Interpretive compounding, tenor or rate convention."@en .
-
-e:financialRateQuotationAccountQuoteSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateQuotationAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialRateQuotationAccountQuoteSource"@en ;
-  rdfs:comment "Versioned source of the reported quotation."@en .
-
-e:financialRateQuotationAccountQuoteContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateQuotationAccount ; rdfs:range e:Context ;
-  rdfs:label "financialRateQuotationAccountQuoteContext"@en ;
-  rdfs:comment "Currency, market, jurisdiction and other quotation conditions."@en .
-
-e:financialRateQuotationAccountQuoteHorizon a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateQuotationAccount ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialRateQuotationAccountQuoteHorizon"@en ;
-  rdfs:comment "Reference horizon or accrual interval."@en .
-
-e:financialRateConversionAssessmentInput a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateConversionAssessment ; rdfs:range e:FinancialRateQuotationAccount ;
-  rdfs:label "financialRateConversionAssessmentInput"@en ;
-  rdfs:comment "Input quotation to an assessed conversion."@en .
-
-e:financialRateConversionAssessmentCandidate a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateConversionAssessment ; rdfs:range e:FinancialRateQuotationAccount ;
-  rdfs:label "financialRateConversionAssessmentCandidate"@en ;
-  rdfs:comment "Proposed converted quotation, not automatically equivalent."@en .
-
-e:financialRateConversionAssessmentConvention a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateConversionAssessment ; rdfs:range e:FinancialTimeValueConvention ;
-  rdfs:label "financialRateConversionAssessmentConvention"@en ;
-  rdfs:comment "Rate transformation convention under examination."@en .
-
-e:financialRateConversionAssessmentAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialRateConversionAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialRateConversionAssessmentAssumption"@en ;
-  rdfs:comment "Assumption governing any proposed rate equivalence."@en .
-
-e:financialTermStructureAccountHorizon a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTermStructureAccount ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialTermStructureAccountHorizon"@en ;
-  rdfs:comment "Time horizon or tenor represented in the term structure."@en .
-
-e:financialTermStructureAccountQuote a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTermStructureAccount ; rdfs:range e:FinancialRateQuotationAccount ;
-  rdfs:label "financialTermStructureAccountQuote"@en ;
-  rdfs:comment "Quoted rate considered by a term-structure account."@en .
-
-e:financialTermStructureAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTermStructureAccount ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialTermStructureAccountModel"@en ;
-  rdfs:comment "Model constructing or interpreting the term structure."@en .
-
-e:financialTermStructureAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTermStructureAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialTermStructureAccountSource"@en ;
-  rdfs:comment "Attribution for proposed term-structure observations or construction."@en .
-
-e:financialTermStructureAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTermStructureAccount ; rdfs:range e:Context ;
-  rdfs:label "financialTermStructureAccountContext"@en ;
-  rdfs:comment "Market, time and instrument context of a term-structure interpretation."@en .
-
-e:financialReferenceRateAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialReferenceRateAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialReferenceRateAccountSource"@en ;
-  rdfs:comment "Versioned publication or methodology source for the reference rate."@en .
-
-e:financialReferenceRateAccountConvention a owl:ObjectProperty ;
-  rdfs:domain e:FinancialReferenceRateAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialReferenceRateAccountConvention"@en ;
-  rdfs:comment "Benchmark methodology, compounding or fixing specification."@en .
-
-e:financialReferenceRateAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialReferenceRateAccount ; rdfs:range e:Context ;
-  rdfs:label "financialReferenceRateAccountContext"@en ;
-  rdfs:comment "Applicable fixing period, market and institutional context."@en .
-
-e:financialReferenceRateAccountQuotation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialReferenceRateAccount ; rdfs:range e:FinancialRateQuotationAccount ;
-  rdfs:label "financialReferenceRateAccountQuotation"@en ;
-  rdfs:comment "One attributed quotation associated with the reference-rate account."@en .
-
-e:financialCashFlowScheduleAccountSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowScheduleAccount ; rdfs:range e:Entity ;
-  rdfs:label "financialCashFlowScheduleAccountSubject"@en ;
-  rdfs:comment "Financial arrangement, position or other entity described by a schedule."@en .
-
-e:financialCashFlowScheduleAccountComponent a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowScheduleAccount ; rdfs:range e:FinancialCashFlowComponentAccount ;
-  rdfs:label "financialCashFlowScheduleAccountComponent"@en ;
-  rdfs:comment "Constituent potential flow; does not entail payment or execution."@en .
-
-e:financialCashFlowScheduleAccountTiming a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowScheduleAccount ; rdfs:range e:FinancialPaymentTimingConvention ;
-  rdfs:label "financialCashFlowScheduleAccountTiming"@en ;
-  rdfs:comment "Timing convention relevant to a specified schedule."@en .
-
-e:financialCashFlowScheduleAccountCondition a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowScheduleAccount ; rdfs:range e:Proposition ;
-  rdfs:label "financialCashFlowScheduleAccountCondition"@en ;
-  rdfs:comment "Condition under which a candidate flow may arise, not assumed to hold."@en .
-
-e:financialCashFlowScheduleAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowScheduleAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialCashFlowScheduleAccountSource"@en ;
-  rdfs:comment "Source of a proposed or recorded schedule."@en .
-
-e:financialCashFlowComponentAccountMagnitude a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowComponentAccount ; rdfs:range e:FinancialQuantitySpecification ;
-  rdfs:label "financialCashFlowComponentAccountMagnitude"@en ;
-  rdfs:comment "Specified signed magnitude, potentially unknown or estimated."@en .
-
-e:financialCashFlowComponentAccountTiming a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowComponentAccount ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialCashFlowComponentAccountTiming"@en ;
-  rdfs:comment "Scheduled or contingent timing of a component."@en .
-
-e:financialCashFlowComponentAccountCondition a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowComponentAccount ; rdfs:range e:Proposition ;
-  rdfs:label "financialCashFlowComponentAccountCondition"@en ;
-  rdfs:comment "Condition affecting whether the prospective flow would occur."@en .
-
-e:financialCashFlowComponentAccountDescription a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowComponentAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialCashFlowComponentAccountDescription"@en ;
-  rdfs:comment "Optional payment or non-payment representation, distinct from realised activity."@en .
-
-e:financialPaymentTimingConventionCalendar a owl:ObjectProperty ;
-  rdfs:domain e:FinancialPaymentTimingConvention ; rdfs:range e:InformationContent ;
-  rdfs:label "financialPaymentTimingConventionCalendar"@en ;
-  rdfs:comment "Business-day or other calendar account, including unusual or proposed calendars."@en .
-
-e:financialPaymentTimingConventionDayCount a owl:ObjectProperty ;
-  rdfs:domain e:FinancialPaymentTimingConvention ; rdfs:range e:InformationContent ;
-  rdfs:label "financialPaymentTimingConventionDayCount"@en ;
-  rdfs:comment "Proposed counting rule, not necessarily ACT/365 or ACT/360."@en .
-
-e:financialPaymentTimingConventionContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialPaymentTimingConvention ; rdfs:range e:Context ;
-  rdfs:label "financialPaymentTimingConventionContext"@en ;
-  rdfs:comment "Scope within which the convention has meaning."@en .
-
-e:financialTimeValueTransformationAccountSchedule a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueTransformationAccount ; rdfs:range e:FinancialCashFlowScheduleAccount ;
-  rdfs:label "financialTimeValueTransformationAccountSchedule"@en ;
-  rdfs:comment "Schedule considered by a time-value transformation."@en .
-
-e:financialTimeValueTransformationAccountConvention a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueTransformationAccount ; rdfs:range e:FinancialTimeValueConvention ;
-  rdfs:label "financialTimeValueTransformationAccountConvention"@en ;
-  rdfs:comment "Nominated time-value convention; no unique convention is assumed."@en .
-
-e:financialTimeValueTransformationAccountReferenceTime a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueTransformationAccount ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialTimeValueTransformationAccountReferenceTime"@en ;
-  rdfs:comment "Reference time for comparison or evaluation."@en .
-
-e:financialTimeValueTransformationAccountAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueTransformationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialTimeValueTransformationAccountAssumption"@en ;
-  rdfs:comment "Assumption of the transformation."@en .
-
-e:financialTimeValueTransformationAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueTransformationAccount ; rdfs:range e:Context ;
-  rdfs:label "financialTimeValueTransformationAccountContext"@en ;
-  rdfs:comment "Scope of an applied time-value interpretation."@en .
-
-e:financialPresentValueAssessmentTransformation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialPresentValueAssessment ; rdfs:range e:FinancialTimeValueTransformationAccount ;
-  rdfs:label "financialPresentValueAssessmentTransformation"@en ;
-  rdfs:comment "Applied transformation yielding a proposed present-value result."@en .
-
-e:financialPresentValueAssessmentQuantity a owl:ObjectProperty ;
-  rdfs:domain e:FinancialPresentValueAssessment ; rdfs:range e:FinancialQuantitySpecification ;
-  rdfs:label "financialPresentValueAssessmentQuantity"@en ;
-  rdfs:comment "Estimated amount or symbolic result, not a market-accepted price."@en .
-
-e:financialAccumulatedValueAssessmentTransformation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialAccumulatedValueAssessment ; rdfs:range e:FinancialTimeValueTransformationAccount ;
-  rdfs:label "financialAccumulatedValueAssessmentTransformation"@en ;
-  rdfs:comment "Transformation yielding a proposed accumulated value."@en .
-
-e:financialAccumulatedValueAssessmentQuantity a owl:ObjectProperty ;
-  rdfs:domain e:FinancialAccumulatedValueAssessment ; rdfs:range e:FinancialQuantitySpecification ;
-  rdfs:label "financialAccumulatedValueAssessmentQuantity"@en ;
-  rdfs:comment "Quantity expressed as a candidate accumulated value."@en .
-
-e:financialCashFlowEquivalenceAssessmentCandidate a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowEquivalenceAssessment ; rdfs:range e:FinancialCashFlowScheduleAccount ;
-  rdfs:label "financialCashFlowEquivalenceAssessmentCandidate"@en ;
-  rdfs:comment "One of potentially multiple candidate schedules under comparison."@en .
-
-e:financialCashFlowEquivalenceAssessmentBasis a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowEquivalenceAssessment ; rdfs:range e:FinancialTimeValueConvention ;
-  rdfs:label "financialCashFlowEquivalenceAssessmentBasis"@en ;
-  rdfs:comment "Time-value convention assumed in the comparison."@en .
-
-e:financialCashFlowEquivalenceAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialCashFlowEquivalenceAssessment ; rdfs:range e:Context ;
-  rdfs:label "financialCashFlowEquivalenceAssessmentContext"@en ;
-  rdfs:comment "Comparison context, which may restrict or invalidate a proposed equivalence."@en .
-
-e:financialYieldSolutionAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:FinancialYieldSolutionAssessment ; rdfs:range e:FinancialCashFlowScheduleAccount ;
-  rdfs:label "financialYieldSolutionAssessmentTarget"@en ;
-  rdfs:comment "Cash-flow structure for a candidate yield solution."@en .
-
-e:financialYieldSolutionAssessmentAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialYieldSolutionAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialYieldSolutionAssessmentAssumption"@en ;
-  rdfs:comment "Rate-solution assumptions such as horizons and sign, without imposing uniqueness."@en .
-
-e:financialYieldSolutionAssessmentRepresentation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialYieldSolutionAssessment ; rdfs:range e:InformationContent ;
-  rdfs:label "financialYieldSolutionAssessmentRepresentation"@en ;
-  rdfs:comment "Candidate solution set, implicit equation or numerical approximation."@en .
-
-e:financialTimeValueSensitivityAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueSensitivityAssessment ; rdfs:range e:FinancialMathematicalResultAccount ;
-  rdfs:label "financialTimeValueSensitivityAssessmentTarget"@en ;
-  rdfs:comment "Conditional valuation or model result being assessed."@en .
-
-e:financialTimeValueSensitivityAssessmentPerturbation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueSensitivityAssessment ; rdfs:range e:InformationContent ;
-  rdfs:label "financialTimeValueSensitivityAssessmentPerturbation"@en ;
-  rdfs:comment "Perturbation of curve, rate, dates or model; hypothetical, not realised."@en .
-
-e:financialTimeValueSensitivityAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueSensitivityAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "financialTimeValueSensitivityAssessmentEvidence"@en ;
-  rdfs:comment "Evidence concerning the sensitivity conclusion."@en .
-
-e:financialTimeValueSensitivityAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueSensitivityAssessment ; rdfs:range e:Context ;
-  rdfs:label "financialTimeValueSensitivityAssessmentContext"@en ;
-  rdfs:comment "Applicability and purpose of the sensitivity assessment."@en .

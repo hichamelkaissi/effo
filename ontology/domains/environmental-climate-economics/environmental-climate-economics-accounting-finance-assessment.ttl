@@ -2,53 +2,35 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/environmental-climate-economics-accounting-finance-assessment> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-accounting-finance-assessment/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-resource-dynamics>, <https://w3id.org/effo/ontology/domains/environmental-climate-economics-valuation-welfare>, <https://w3id.org/effo/ontology/domains/environmental-climate-economics-transition>, <https://w3id.org/effo/ontology/domains/corporate-finance-allocation>, <https://w3id.org/effo/ontology/domains/risk-management/stress-analysis> ;
- rdfs:label "EFFO environmental accounting, climate finance and integrated assessment (EC8)"@en ;
- rdfs:comment "Optional bridge for accounting boundaries, qualified resource allocation and coupled assessment. Physical and monetary magnitudes, accounting recognition, welfare, funding and conditional model outputs remain distinct. No prescribed accounting, finance or climate model, certification, legal applicability or observed outcome."@en ;
- rdfs:seeAlso <https://seea.un.org/en/Introduction-to-Ecosystem-Accounting>, <http://data.europa.eu/eli/reg/2024/3024/oj>, <https://unfccc.int/sites/default/files/resource/parisagreement_publication.pdf>, <https://search.worldcat.org/isbn/9780300189773> .
-
 e:EnvironmentalAccountingAccount a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- rdfs:label "Environmental accounting account"@en ;
- rdfs:comment "Scoped compilation or proposed compilation of environmental stocks, flows, conditions, services or related economic quantities under an identified or incomplete accounting boundary. Not an asset, valuation, transaction or certification of completeness. Physical and monetary entries need not coexist."@en .
+    rdfs:label "Environmental accounting account"@en ;
+    rdfs:comment "Scoped compilation or proposed compilation of environmental stocks, flows, conditions, services or related economic quantities under an identified or incomplete accounting boundary. Not an asset, valuation, transaction or certification of completeness. Physical and monetary entries need not coexist."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
 
 e:EnvironmentalFinanceAllocationAccount a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount, e:ResourceAllocationSpecification ;
- rdfs:label "Environmental finance allocation account"@en ;
- rdfs:comment "Reported or contemplated allocation of finance in an environmental context, including mitigation, adaptation or other purposes. Reuses allocation sources, uses, conditions and decisions. Does not establish transfer, eligibility, additionality, environmental benefit or compliance."@en .
+    rdfs:label "Environmental finance allocation account"@en ;
+    rdfs:comment "Reported or contemplated allocation of finance in an environmental context, including mitigation, adaptation or other purposes. Reuses allocation sources, uses, conditions and decisions. Does not establish transfer, eligibility, additionality, environmental benefit or compliance."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount,
+        e:ResourceAllocationSpecification ;
+    owl:disjointWith e:Occurrence .
 
 e:IntegratedEnvironmentEconomyAssessment a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- rdfs:label "Integrated environment-economy assessment"@en ;
- rdfs:comment "Scoped assessment bringing environmental and economic representations together, possibly with multiple competing models, pathways or evidence sources. No particular mathematical structure, optimal policy, forecast accuracy or causal validity follows."@en .
+    rdfs:label "Integrated environment-economy assessment"@en ;
+    rdfs:comment "Scoped assessment bringing environmental and economic representations together, possibly with multiple competing models, pathways or evidence sources. No particular mathematical structure, optimal policy, forecast accuracy or causal validity follows."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
 
-e:environmentalAccountingFramework a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalAccountingAccount ; rdfs:range e:AccountingFramework ;
- rdfs:label "has environmental accounting framework"@en ;
- rdfs:comment "Referenced recognition or compilation convention; not a finding of conformity or applicability."@en .
+<urn:effo:general-consolidation:domains/environmental-climate-economics-accounting-finance-assessment> a owl:Ontology ;
+    rdfs:label "EFFO environmental accounting, climate finance and integrated assessment (EC8)"@en ;
+    rdfs:comment "Optional bridge for accounting boundaries, qualified resource allocation and coupled assessment. Physical and monetary magnitudes, accounting recognition, welfare, funding and conditional model outputs remain distinct. No prescribed accounting, finance or climate model, certification, legal applicability or observed outcome."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2024/3024/oj>,
+        <https://search.worldcat.org/isbn/9780300189773>,
+        <https://seea.un.org/en/Introduction-to-Ecosystem-Accounting>,
+        <https://unfccc.int/sites/default/files/resource/parisagreement_publication.pdf> ;
+    owl:imports <urn:effo:general-consolidation:domains/corporate-finance-allocation>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-resource-dynamics>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-transition>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-valuation-welfare>,
+        <urn:effo:general-consolidation:domains/risk-management/stress-analysis> .
 
-e:environmentalAccountingEntry a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalAccountingAccount ; rdfs:range e:InformationContent ;
- rdfs:label "has environmental accounting entry"@en ;
- rdfs:comment "Separately represented physical, monetary or qualitative entry; no automatic monetary classification, additivity or observed measurement."@en .
-
-e:environmentalFinanceResponse a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalFinanceAllocationAccount ; rdfs:range e:EnvironmentalResponseAccount ;
- rdfs:label "considers financing environmental response"@en ;
- rdfs:comment "Response considered for financing, not evidence of funding or implementation."@en .
-
-e:integratedEnvironmentEconomyModel a owl:ObjectProperty ;
- rdfs:domain e:IntegratedEnvironmentEconomyAssessment ; rdfs:range e:ModelSpecification ;
- rdfs:label "has integrated environmental assessment model"@en ;
- rdfs:comment "Model considered in an assessment; neither exclusive nor necessarily validated."@en .
-
-e:integratedEnvironmentEconomyComponent a owl:ObjectProperty ;
- rdfs:domain e:IntegratedEnvironmentEconomyAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "has integrated environmental assessment component"@en ;
- rdfs:comment "Separately represented scenario, accounting account, welfare appraisal, risk specification, pathway or other informational component; association does not certify compatible scope or establish causation."@en .
-
-e:EnvironmentalAccountingAccount owl:disjointWith e:Occurrence .
-e:EnvironmentalFinanceAllocationAccount owl:disjointWith e:Occurrence .
-e:IntegratedEnvironmentEconomyAssessment owl:disjointWith e:Occurrence .

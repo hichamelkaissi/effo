@@ -1,73 +1,49 @@
-# IEF6 optional semantic integration. No real-world instances, deterministic crisis laws or unconditional causal chains.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/international-economics-finance/international-crises-integration> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/international-economics-finance/international-crises-integration/0.1.0-alpha.3> ;
- owl:imports <https://w3id.org/effo/ontology/domains/international-economics-finance/international-financial-markets-exposures> ;
- rdfs:label "EFFO IEF6 - conditional crises, intervention and interdisciplinary integration"@en ;
- rdfs:comment "Contextual descriptions and conditional hypotheses only. No existential crisis assumptions, model-independent cause, automatic contagion, policy effectiveness, legal rule, completed transaction or verified scientific truth. Applications remain distinct knowledge graphs; no universal identification of analogous domains."@en .
+e:AdjustmentDescription a owl:Class ;
+    rdfs:label "adjustment description"@en ;
+    rdfs:comment "An attributed or hypothetical response of a system to changing conditions, not an empirically verified adjustment or welfare effect."@en ;
+    rdfs:subClassOf e:InformationContent .
 
+e:ContagionTransmissionHypothesis a owl:Class ;
+    rdfs:label "contagion transmission hypothesis"@en ;
+    rdfs:comment "Proposed multi-entity transmission under explicitly identified directional mechanisms; a graph path alone does not prove contagion or causation."@en ;
+    rdfs:subClassOf e:ScopedMechanismHypothesis .
 
-e:DisturbanceDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "disturbance description"@en ; rdfs:comment "A source- or model-qualified disturbance affecting a represented system, not proof that any crisis or event occurred."@en .
+e:DisturbanceDescription a owl:Class ;
+    rdfs:label "disturbance description"@en ;
+    rdfs:comment "A source- or model-qualified disturbance affecting a represented system, not proof that any crisis or event occurred."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:AdjustmentDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "adjustment description"@en ; rdfs:comment "An attributed or hypothetical response of a system to changing conditions, not an empirically verified adjustment or welfare effect."@en .
+e:InterdisciplinaryScenarioDescription a owl:Class ;
+    rdfs:label "interdisciplinary scenario description"@en ;
+    rdfs:comment "Incomplete, time- and model-qualified scenario assembling disturbances, dependencies and responses in any discipline, including unrelated domains."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:ScopedMechanismHypothesis a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "scoped mechanism hypothesis"@en ; rdfs:comment "Proposed conditional explanatory or transmission mechanism, including non-financial domains, requiring separately established premises and evidence."@en .
+e:InternationalCrisisAssessment a owl:Class ;
+    rdfs:label "international crisis assessment"@en ;
+    rdfs:comment "International crisis interpretation under a specified model and context; not an observed crisis or necessary crisis taxonomy."@en ;
+    rdfs:subClassOf e:InternationalMechanismDescription .
 
-e:InternationalCrisisAssessment a owl:Class ; rdfs:subClassOf e:InternationalMechanismDescription ; rdfs:label "international crisis assessment"@en ; rdfs:comment "International crisis interpretation under a specified model and context; not an observed crisis or necessary crisis taxonomy."@en .
+e:PolicyEffectAssessment a owl:Class ;
+    rdfs:label "policy effect assessment"@en ;
+    rdfs:comment "Model- or evidence-qualified assessment of a possible intervention effect; it may be disputed or counterfactual, not a guarantee of success."@en ;
+    rdfs:subClassOf e:ScopedMechanismHypothesis .
 
-e:ContagionTransmissionHypothesis a owl:Class ; rdfs:subClassOf e:ScopedMechanismHypothesis ; rdfs:label "contagion transmission hypothesis"@en ; rdfs:comment "Proposed multi-entity transmission under explicitly identified directional mechanisms; a graph path alone does not prove contagion or causation."@en .
+e:PolicyInterventionDescription a owl:Class ;
+    rdfs:label "policy intervention description"@en ;
+    rdfs:comment "Described or proposed institutional or policy action; not evidence of enactment, execution or effectiveness."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:PolicyInterventionDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "policy intervention description"@en ; rdfs:comment "Described or proposed institutional or policy action; not evidence of enactment, execution or effectiveness."@en .
+<urn:effo:general-consolidation:domains/international-economics-finance/international-crises-integration> a owl:Ontology ;
+    rdfs:label "EFFO IEF6 - conditional crises, intervention and interdisciplinary integration"@en ;
+    rdfs:comment "Contextual descriptions and conditional hypotheses only. No existential crisis assumptions, model-independent cause, automatic contagion, policy effectiveness, legal rule, completed transaction or verified scientific truth. Applications remain distinct knowledge graphs; no universal identification of analogous domains."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/international-economics-finance/international-financial-markets-exposures> .
 
-e:PolicyEffectAssessment a owl:Class ; rdfs:subClassOf e:ScopedMechanismHypothesis ; rdfs:label "policy effect assessment"@en ; rdfs:comment "Model- or evidence-qualified assessment of a possible intervention effect; it may be disputed or counterfactual, not a guarantee of success."@en .
+e:ScopedMechanismHypothesis a owl:Class ;
+    rdfs:label "scoped mechanism hypothesis"@en ;
+    rdfs:comment "Proposed conditional explanatory or transmission mechanism, including non-financial domains, requiring separately established premises and evidence."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:InterdisciplinaryScenarioDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "interdisciplinary scenario description"@en ; rdfs:comment "Incomplete, time- and model-qualified scenario assembling disturbances, dependencies and responses in any discipline, including unrelated domains."@en .
-
-e:interdisciplinaryScenarioDescriptionContext a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:Context ; rdfs:label "interdisciplinaryScenarioDescriptionContext"@en ; rdfs:comment "Context restricting scenario interpretation and path search."@en .
-
-e:interdisciplinaryScenarioDescriptionModel a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:ModelSpecification ; rdfs:label "interdisciplinaryScenarioDescriptionModel"@en ; rdfs:comment "Scientific model used in the scenario; no claim of adequate empirical fit."@en .
-
-e:interdisciplinaryScenarioDescriptionView a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:ScopedNetworkViewDescription ; rdfs:label "interdisciplinaryScenarioDescriptionView"@en ; rdfs:comment "Named partial network view from IEF5; not a complete representation of real links."@en .
-
-e:interdisciplinaryScenarioDescriptionDisturbance a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:DisturbanceDescription ; rdfs:label "interdisciplinaryScenarioDescriptionDisturbance"@en ; rdfs:comment "Possible or attributed disturbance considered; no inference of occurrence."@en .
-
-e:interdisciplinaryScenarioDescriptionAdjustment a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:AdjustmentDescription ; rdfs:label "interdisciplinaryScenarioDescriptionAdjustment"@en ; rdfs:comment "Candidate adjustment considered under the scenario."@en .
-
-e:interdisciplinaryScenarioDescriptionIntervention a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:PolicyInterventionDescription ; rdfs:label "interdisciplinaryScenarioDescriptionIntervention"@en ; rdfs:comment "Policy or institutional response under consideration, not an implemented policy."@en .
-
-e:interdisciplinaryScenarioDescriptionMechanism a owl:ObjectProperty ; rdfs:domain e:InterdisciplinaryScenarioDescription ; rdfs:range e:ScopedMechanismHypothesis ; rdfs:label "interdisciplinaryScenarioDescriptionMechanism"@en ; rdfs:comment "Proposed explanation scoped to the scenario, not adopted as truth."@en .
-
-e:contagionTransmissionHypothesisOrigin a owl:ObjectProperty ; rdfs:domain e:ContagionTransmissionHypothesis ; rdfs:range e:Entity ; rdfs:label "contagionTransmissionHypothesisOrigin"@en ; rdfs:comment "Possible starting bearer of a hypothetical transmission channel."@en .
-
-e:contagionTransmissionHypothesisDestination a owl:ObjectProperty ; rdfs:domain e:ContagionTransmissionHypothesis ; rdfs:range e:Entity ; rdfs:label "contagionTransmissionHypothesisDestination"@en ; rdfs:comment "Possible endpoint of a hypothetical channel, not its actual victim."@en .
-
-e:contagionTransmissionHypothesisView a owl:ObjectProperty ; rdfs:domain e:ContagionTransmissionHypothesis ; rdfs:range e:ScopedNetworkViewDescription ; rdfs:label "contagionTransmissionHypothesisView"@en ; rdfs:comment "View to which a transmission interpretation relates."@en .
-
-e:scopedMechanismHypothesisContext a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismHypothesis ; rdfs:range e:Context ; rdfs:label "scopedMechanismHypothesisContext"@en ; rdfs:comment "Applicability context for a hypothesis."@en .
-
-e:scopedMechanismHypothesisModel a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismHypothesis ; rdfs:range e:ModelSpecification ; rdfs:label "scopedMechanismHypothesisModel"@en ; rdfs:comment "Model used to evaluate the hypothesis."@en .
-
-e:scopedMechanismHypothesisPremise a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismHypothesis ; rdfs:range e:Proposition ; rdfs:label "scopedMechanismHypothesisPremise"@en ; rdfs:comment "Condition proposed or adopted elsewhere, not here asserted true."@en .
-
-e:scopedMechanismHypothesisConclusion a owl:ObjectProperty ; rdfs:domain e:ScopedMechanismHypothesis ; rdfs:range e:Proposition ; rdfs:label "scopedMechanismHypothesisConclusion"@en ; rdfs:comment "Possible conditional conclusion, not an observed outcome."@en .
-
-e:policyInterventionDescriptionTarget a owl:ObjectProperty ; rdfs:domain e:PolicyInterventionDescription ; rdfs:range e:Entity ; rdfs:label "policyInterventionDescriptionTarget"@en ; rdfs:comment "Target of a proposed intervention; not evidence of implementation."@en .
-
-e:policyInterventionDescriptionContext a owl:ObjectProperty ; rdfs:domain e:PolicyInterventionDescription ; rdfs:range e:Context ; rdfs:label "policyInterventionDescriptionContext"@en ; rdfs:comment "Time, institutional and jurisdictional context of the proposed response."@en .
-
-e:policyInterventionDescriptionSource a owl:ObjectProperty ; rdfs:domain e:PolicyInterventionDescription ; rdfs:range e:SourceVersion ; rdfs:label "policyInterventionDescriptionSource"@en ; rdfs:comment "Attributed source of the proposed response."@en .
-
-e:policyEffectAssessmentIntervention a owl:ObjectProperty ; rdfs:domain e:PolicyEffectAssessment ; rdfs:range e:PolicyInterventionDescription ; rdfs:label "policyEffectAssessmentIntervention"@en ; rdfs:comment "Intervention under evaluation, not proof of effectiveness."@en .
-
-e:policyEffectAssessmentAlternative a owl:ObjectProperty ; rdfs:domain e:PolicyEffectAssessment ; rdfs:range e:InformationContent ; rdfs:label "policyEffectAssessmentAlternative"@en ; rdfs:comment "Counterfactual or alternative scenario, not an observed comparator."@en .
-
-e:disturbanceDescriptionSubject a owl:ObjectProperty ; rdfs:domain e:DisturbanceDescription ; rdfs:range e:Entity ; rdfs:label "disturbanceDescriptionSubject"@en ; rdfs:comment "Bearer or referent of a disturbance description, not necessarily a financial institution."@en .
-
-e:adjustmentDescriptionSubject a owl:ObjectProperty ; rdfs:domain e:AdjustmentDescription ; rdfs:range e:Entity ; rdfs:label "adjustmentDescriptionSubject"@en ; rdfs:comment "Bearer or referent of a proposed adjustment, with no inferred realisation."@en .
-
-e:internationalCrisisAssessmentRisk a owl:ObjectProperty ; rdfs:domain e:InternationalCrisisAssessment ; rdfs:range e:InformationContent ; rdfs:label "internationalCrisisAssessmentRisk"@en ; rdfs:comment "Optional alignment with an existing risk specification, with no causal or outcome assertion."@en .
-
-e:internationalCrisisAssessmentExposure a owl:ObjectProperty ; rdfs:domain e:InternationalCrisisAssessment ; rdfs:range e:InternationalExposureDescription ; rdfs:label "internationalCrisisAssessmentExposure"@en ; rdfs:comment "Optional link to existing IEF5 exposure; not automatic loss or mismatch."@en .

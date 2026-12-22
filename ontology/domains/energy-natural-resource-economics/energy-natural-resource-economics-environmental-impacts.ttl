@@ -2,41 +2,29 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-environmental-impacts> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-environmental-impacts/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-energy-systems>,
-             <https://w3id.org/effo/ontology/domains/environmental-climate-economics-externalities-collective-action>,
-             <https://w3id.org/effo/ontology/domains/environmental-climate-economics-valuation-welfare>,
-             <https://w3id.org/effo/ontology/domains/environmental-climate-economics-climate-risk> ;
- rdfs:label "Environmental impacts and resource interactions"@en ;
- rdfs:comment "Optional cross-domain bridge for actual environmental releases and scoped accounts of impacts and exposure. No damage, causation, externality, valuation or regulatory conclusion follows merely from the representation."@en ;
- rdfs:seeAlso <https://doi.org/10.4324/9781003213734>, <https://www.legislation.gov.uk/ukpga/2021/30/section/1>, <https://www.legislation.gov.uk/uksi/2016/1154/regulation/2> .
+e:EnvironmentalExposureAccount a owl:Class ;
+    rdfs:label "Environmental exposure account"@en ;
+    rdfs:comment "An account considering potential, modelled, reported or observed contact between a referent and an environmental condition, agent or change in a stated context; exposure, effect and attribution remain distinct."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount .
 
-e:EnvironmentalRelease a owl:Class ; rdfs:subClassOf e:Process ;
- rdfs:label "Environmental release"@en ;
- rdfs:comment "An actual release of a substance, material or energy into an environmental medium, distinct from a report, measurement, permitted limit or forecast. Does not imply pollution, harmfulness, illegality, a source or an effect."@en .
-e:EnvironmentalImpactAccount a owl:Class ; rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- rdfs:label "Environmental impact account"@en ;
- rdfs:comment "A scoped account of a potential, modelled, reported or observed consequence concerning an environmental or human referent; the consequence may be beneficial, adverse, mixed or unresolved. The account does not establish occurrence, causation or valuation."@en .
-e:EnvironmentalExposureAccount a owl:Class ; rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- rdfs:label "Environmental exposure account"@en ;
- rdfs:comment "An account considering potential, modelled, reported or observed contact between a referent and an environmental condition, agent or change in a stated context; exposure, effect and attribution remain distinct."@en .
+e:EnvironmentalImpactAccount a owl:Class ;
+    rdfs:label "Environmental impact account"@en ;
+    rdfs:comment "A scoped account of a potential, modelled, reported or observed consequence concerning an environmental or human referent; the consequence may be beneficial, adverse, mixed or unresolved. The account does not establish occurrence, causation or valuation."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount .
 
-e:environmentalReleaseMedium a owl:ObjectProperty ; rdfs:domain e:EnvironmentalRelease ; rdfs:range e:Entity ;
- rdfs:label "has environmental release medium"@en ;
- rdfs:comment "The environmental medium or receiving entity explicitly identified for an actual release; no effect or legal status is inferred."@en .
-e:environmentalImpactPressureAccount a owl:ObjectProperty ; rdfs:domain e:EnvironmentalImpactAccount ; rdfs:range e:EnvironmentalPressureAccount ;
- rdfs:label "considers environmental pressure account"@en ;
- rdfs:comment "A pressure account considered in an impact account; the link is not a causal finding or proof that an impact occurred."@en .
-e:environmentalImpactExposureAccount a owl:ObjectProperty ; rdfs:domain e:EnvironmentalImpactAccount ; rdfs:range e:EnvironmentalExposureAccount ;
- rdfs:label "considers environmental exposure account"@en ;
- rdfs:comment "An exposure account considered in the impact account, without establishing exposure, damage or causal relevance."@en .
-e:environmentalImpactObservation a owl:ObjectProperty ; rdfs:domain e:EnvironmentalImpactAccount ; rdfs:range e:PhysicalQuantityObservation ;
- rdfs:label "has environmental impact physical observation"@en ;
- rdfs:comment "A physical quantity observation considered in the impact account. The relation does not establish reliability, comparability, causation or whether the quantity is an impact."@en .
-e:environmentalImpactExternalityAccount a owl:ObjectProperty ; rdfs:domain e:EnvironmentalImpactAccount ; rdfs:range e:EnvironmentalExternalityAccount ;
- rdfs:label "considers environmental externality account"@en ;
- rdfs:comment "An externality account considered alongside an impact account, not a finding that the impact is external, unpriced or harmful."@en .
-e:environmentalImpactValuationAccount a owl:ObjectProperty ; rdfs:domain e:EnvironmentalImpactAccount ; rdfs:range e:EnvironmentalValuationAccount ;
- rdfs:label "considers environmental valuation account"@en ;
- rdfs:comment "A separate valuation account considered alongside an impact account, with no implication that a monetary value or valid welfare conclusion exists."@en .
+e:EnvironmentalRelease a owl:Class ;
+    rdfs:label "Environmental release"@en ;
+    rdfs:comment "An actual release of a substance, material or energy into an environmental medium, distinct from a report, measurement, permitted limit or forecast. Does not imply pollution, harmfulness, illegality, a source or an effect."@en ;
+    rdfs:subClassOf e:Process .
+
+<urn:effo:general-consolidation:domains/energy-natural-resource-economics-environmental-impacts> a owl:Ontology ;
+    rdfs:label "Environmental impacts and resource interactions"@en ;
+    rdfs:comment "Optional cross-domain bridge for actual environmental releases and scoped accounts of impacts and exposure. No damage, causation, externality, valuation or regulatory conclusion follows merely from the representation."@en ;
+    rdfs:seeAlso <https://doi.org/10.4324/9781003213734>,
+        <https://www.legislation.gov.uk/ukpga/2021/30/section/1>,
+        <https://www.legislation.gov.uk/uksi/2016/1154/regulation/2> ;
+    owl:imports <urn:effo:general-consolidation:domains/energy-natural-resource-economics-energy-systems>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-climate-risk>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-externalities-collective-action>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-valuation-welfare> .
+

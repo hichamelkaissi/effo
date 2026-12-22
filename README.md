@@ -30,20 +30,27 @@ flowchart TB
     G --> Q["OWL reasoning, SHACL and queries"]
 ```
 
-## Choose what to load
+## Active authoring ontology
+
+The [consolidated EFFO entry point](ontology/effo-general-consolidation.ttl) loads **493 object properties**. The [shared authoring module](ontology/shared-authoring-predicates.ttl) declares the 19 new predicates. The [release registry](registry/general-consolidation/release.json) records the five merged proposals and the source of the migration rules.
 
 | For | Start with |
 | --- | --- |
-| Shared foundations | [EFFO entry point](ontology/effo.ttl) and [economic and financial core](ontology/core/economic-financial-core.ttl) |
-| A specialist vocabulary | [Domain modules](ontology/domains/) for economic theory, banking, accounting, markets, networks, risk, regulation and more |
-| New evidence records | [Combined evidence authoring profile](ontology/profiles/effo-evidence-authoring.ttl) |
-| Evidence, assumptions and transfer | [Integrated epistemic profile](ontology/profiles/effo-integrated-epistemic.ttl) |
-| Cross-domain queries | [Shared knowledge-graph query profile](ontology/profiles/effo-shared-knowledge-graph-queries.ttl) |
-| Instance data validation | [SHACL shapes and review profiles](constraints/) |
+| All authoring modules | [Consolidated EFFO ontology](ontology/effo-general-consolidation.ttl) |
+| A specialist vocabulary | [Domain modules](ontology/domains/) |
+| Qualified relation records | [Authoring SHACL shapes](constraints/general-consolidation/qualified-relations.ttl) |
+| Pre-consolidation graphs | [Original ontology and validation contracts](https://github.com/hichamelkaissi/effo/tree/110ea9ee9dc358f4f16d9a161ce4d3112885b522) |
 
-The shared query profile groups reviewed roles for scope, propositions, documentary sources, subject matter, evidence, model specifications and assessment methods. For new records, use a shared predicate where it fits and assert the required domain types explicitly. Use the specialised path wherever its shape requires it. Validate asserted data before materialising shared query links.
+Generate a single import-free Turtle file or migrate and restore graph data from a full clone:
 
-For new evidence records, use `hasEvidence` with the assessment type, evidence type and standard assessment fields. The combined profile loads the [actuarial](ontology/profiles/effo-actuarial-finance-and-insurance-authoring.ttl) and [institutional economics and economic history](ontology/profiles/effo-institutional-economics-and-economic-history-authoring.ttl) authoring profiles. Existing OWL imports and the shared query profile support the original predicates. The [property retirement registry](registry/governance/property-retirements.json) gives the exact types and compatibility paths.
+```bash
+python -m scripts.effo_migrate schema effo-493.ttl
+python -m scripts.effo_migrate scopes
+python -m scripts.effo_migrate migrate original.ttl authoring.trig --scope LEGACY_ONTOLOGY_IRI
+python -m scripts.effo_migrate restore authoring.trig restored.ttl
+```
+
+The migration applies declared general relations where the selected historical import scope licenses them. Proposed relations can be enabled individually with `--accept-proposed`. The migrator checks the subject and value types and keeps exact roles in qualified records when a direct projection would lose them. Keep the migration metadata graph to restore the original triples.
 
 ## Run the checks
 
@@ -55,10 +62,8 @@ python -m scripts.inspect_ontology_modules
 python -m pytest tests -q --strict-config --strict-markers -o xfail_strict=true
 ```
 
-CI uses Python 3.12. [Foundation validation](.github/workflows/validation.yml) runs import, entailment and SHACL contracts, including cases that check what the ontology must leave undecided. [OWL profile validation](.github/workflows/owl-profile-validation.yml) uses OWL API and HermiT to check OWL 2 DL conformance, consistency and named-class satisfiability across isolated import closures.
+CI uses Python 3.12. Foundation validation exercises the active migrations and SHACL shapes and runs the original competency suite on the pinned compatibility release. The OWL profile workflow checks OWL 2 DL conformance, consistency and named-class satisfiability across both vocabularies.
 
-- **Reuse.** [Examples](validation/examples/), [alignments](mappings/) and [machine-readable registries](registry/).
-- **Package.** [Module inspector](scripts/inspect_ontology_modules.py) and [alpha candidate packager](scripts/build_alpha_candidate.py).
-- **Migrate.** [Legacy Turtle migration](scripts/ontology_consolidation_v1.py) and its [mapping registry](registry/governance/ontology-consolidation-v1.json).
+Use `python -m scripts.check_ontology_coherence --check --json` to inspect the active object property count and duplicate declarations.
 
 EFFO is in active alpha development and is released under the [MIT licence](LICENSE).

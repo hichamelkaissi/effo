@@ -1,452 +1,91 @@
-# FM4: optional stochastic calculus and dynamics; all mathematical results remain scoped and defeasible.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics/0.1.0-alpha.5> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information> ;
- rdfs:label "EFFO FM4 stochastic calculus and mathematical dynamics"@en ;
- rdfs:comment "Optional mathematically scoped dynamic models, candidate integration conventions, differential equations, jumps, solution concepts, approximations and epistemic evaluations. No default diffusion, Brownian motion, semimartingale, risk-neutral measure, existence theorem, market validity or realised process is implied."@en ;
- rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>, <https://www.bis.org/bcbs/publ/d239.htm> .
-
-e:FinancialDynamicModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalModelAccount ;
- rdfs:label "FinancialDynamicModelAccount"@en ;
- rdfs:comment "An attributed model of change across time or another index, including deterministic, stochastic, discontinuous or unfamiliar forms. No universal equation or continuous-time interpretation is implied."@en .
-
-e:FinancialDynamicEquationSpecification a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialDynamicEquationSpecification"@en ;
- rdfs:comment "Model-local equation, relation, inclusion, operator or evolution law for candidate dynamics. It need not be a classical SDE or admit a unique solution."@en .
-
-e:FinancialStochasticIntegralSpecification a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialStochasticIntegralSpecification"@en ;
- rdfs:comment "Proposed stochastic integral or integration construction, with its integrator and admissibility hypotheses explicitly scoped; no Ito, Stratonovich, rough-path or semimartingale convention is default."@en .
+e:FinancialCalculusInterpretationAccount a owl:Class ;
+    rdfs:label "FinancialCalculusInterpretationAccount"@en ;
+    rdfs:comment "Definition of integration or differential calculus conventions, including unfamiliar interpretations and conditions. Not a claim that different conventions are equivalent."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
 
 e:FinancialDifferentialOperatorAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialDifferentialOperatorAccount"@en ;
- rdfs:comment "Specification of a differential, nonlocal, generator, fractional or other candidate mathematical operator; existence and applicability require independent justification."@en .
-
-e:FinancialEvolutionConditionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialModelAssumptionAccount ;
- rdfs:label "FinancialEvolutionConditionAccount"@en ;
- rdfs:comment "Initial, boundary, terminal, regularity, integrability or other condition nominated for a particular dynamic problem, not an observed initial state or true proposition."@en .
-
-e:FinancialDynamicSolutionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialDynamicSolutionAccount"@en ;
- rdfs:comment "Proposed exact, weak, strong, approximate, set-valued or distributional solution to a model-local dynamic problem; existence, uniqueness and correctness are not implied."@en .
-
-e:FinancialSolutionConceptAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialSolutionConceptAccount"@en ;
- rdfs:comment "Definition of solution interpretation such as weak, strong, mild, viscosity, pathwise or another mathematical notion; alternative interpretations may coexist."@en .
-
-e:FinancialCalculusInterpretationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialCalculusInterpretationAccount"@en ;
- rdfs:comment "Definition of integration or differential calculus conventions, including unfamiliar interpretations and conditions. Not a claim that different conventions are equivalent."@en .
-
-e:FinancialDynamicTransformationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialModelApplicationAccount ;
- rdfs:label "FinancialDynamicTransformationAccount"@en ;
- rdfs:comment "Candidate change-of-variables, formula, theorem application or mapping between dynamic representations, with assumptions explicit. No equivalence or validity is entailed."@en .
-
-e:FinancialJumpMechanismAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialJumpMechanismAccount"@en ;
- rdfs:comment "Optional description of discontinuous evolution, event-driven changes, jumps, impulses or novel irregular updates; no Poisson law or finite activity is required."@en .
-
-e:FinancialPathRegularityAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialPathRegularityAssessment"@en ;
- rdfs:comment "Evaluation of path regularity, adaptedness, variation, semimartingale status or other mathematical conditions, qualified to a process and evidence."@en .
+    rdfs:label "FinancialDifferentialOperatorAccount"@en ;
+    rdfs:comment "Specification of a differential, nonlocal, generator, fractional or other candidate mathematical operator; existence and applicability require independent justification."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
 
 e:FinancialDynamicApproximationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialModelApplicationAccount ;
- rdfs:label "FinancialDynamicApproximationAccount"@en ;
- rdfs:comment "Description of numerical or analytical approximation to a dynamic model, including discretisation, truncation, rough-path lift or an unfamiliar algorithm; not exact or convergent by default."@en .
+    rdfs:label "FinancialDynamicApproximationAccount"@en ;
+    rdfs:comment "Description of numerical or analytical approximation to a dynamic model, including discretisation, truncation, rough-path lift or an unfamiliar algorithm; not exact or convergent by default."@en ;
+    rdfs:subClassOf e:FinancialModelApplicationAccount .
 
 e:FinancialDynamicConvergenceAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialDynamicConvergenceAssessment"@en ;
- rdfs:comment "Evidence-qualified evaluation of convergence, approximation bias, stability or error, with mathematical mode and scope explicit."@en .
-
-e:FinancialDynamicSensitivityAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialDynamicSensitivityAccount"@en ;
- rdfs:comment "Conditional sensitivity, derivative, perturbation response or stability result for dynamic models; does not imply a realised hedge or market response."@en .
-
-e:FinancialDynamicMechanismComparison a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
- rdfs:label "FinancialDynamicMechanismComparison"@en ;
- rdfs:comment "Comparison of alternative mathematical dynamics, integration conventions, assumptions or solutions, including unfamiliar approaches and negative findings."@en .
+    rdfs:label "FinancialDynamicConvergenceAssessment"@en ;
+    rdfs:comment "Evidence-qualified evaluation of convergence, approximation bias, stability or error, with mathematical mode and scope explicit."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:FinancialDynamicEmpiricalAssessment a owl:Class ;
- rdfs:subClassOf e:EvidenceAssessment ;
- rdfs:label "FinancialDynamicEmpiricalAssessment"@en ;
- rdfs:comment "Assessment of fit or explanatory value of a dynamic model against data or observations, including counterexamples and defeaters; theory alone does not establish empirical truth."@en .
+    rdfs:label "FinancialDynamicEmpiricalAssessment"@en ;
+    rdfs:comment "Assessment of fit or explanatory value of a dynamic model against data or observations, including counterexamples and defeaters; theory alone does not establish empirical truth."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:FinancialDynamicEquationSpecification a owl:Class ;
+    rdfs:label "FinancialDynamicEquationSpecification"@en ;
+    rdfs:comment "Model-local equation, relation, inclusion, operator or evolution law for candidate dynamics. It need not be a classical SDE or admit a unique solution."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialDynamicMechanismComparison a owl:Class ;
+    rdfs:label "FinancialDynamicMechanismComparison"@en ;
+    rdfs:comment "Comparison of alternative mathematical dynamics, integration conventions, assumptions or solutions, including unfamiliar approaches and negative findings."@en ;
+    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
+
+e:FinancialDynamicModelAccount a owl:Class ;
+    rdfs:label "FinancialDynamicModelAccount"@en ;
+    rdfs:comment "An attributed model of change across time or another index, including deterministic, stochastic, discontinuous or unfamiliar forms. No universal equation or continuous-time interpretation is implied."@en ;
+    rdfs:subClassOf e:FinancialMathematicalModelAccount .
+
+e:FinancialDynamicSensitivityAccount a owl:Class ;
+    rdfs:label "FinancialDynamicSensitivityAccount"@en ;
+    rdfs:comment "Conditional sensitivity, derivative, perturbation response or stability result for dynamic models; does not imply a realised hedge or market response."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+e:FinancialDynamicSolutionAccount a owl:Class ;
+    rdfs:label "FinancialDynamicSolutionAccount"@en ;
+    rdfs:comment "Proposed exact, weak, strong, approximate, set-valued or distributional solution to a model-local dynamic problem; existence, uniqueness and correctness are not implied."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+e:FinancialDynamicTransformationAccount a owl:Class ;
+    rdfs:label "FinancialDynamicTransformationAccount"@en ;
+    rdfs:comment "Candidate change-of-variables, formula, theorem application or mapping between dynamic representations, with assumptions explicit. No equivalence or validity is entailed."@en ;
+    rdfs:subClassOf e:FinancialModelApplicationAccount .
+
+e:FinancialEvolutionConditionAccount a owl:Class ;
+    rdfs:label "FinancialEvolutionConditionAccount"@en ;
+    rdfs:comment "Initial, boundary, terminal, regularity, integrability or other condition nominated for a particular dynamic problem, not an observed initial state or true proposition."@en ;
+    rdfs:subClassOf e:FinancialModelAssumptionAccount .
+
+e:FinancialJumpMechanismAccount a owl:Class ;
+    rdfs:label "FinancialJumpMechanismAccount"@en ;
+    rdfs:comment "Optional description of discontinuous evolution, event-driven changes, jumps, impulses or novel irregular updates; no Poisson law or finite activity is required."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialPathRegularityAssessment a owl:Class ;
+    rdfs:label "FinancialPathRegularityAssessment"@en ;
+    rdfs:comment "Evaluation of path regularity, adaptedness, variation, semimartingale status or other mathematical conditions, qualified to a process and evidence."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialSolutionConceptAccount a owl:Class ;
+    rdfs:label "FinancialSolutionConceptAccount"@en ;
+    rdfs:comment "Definition of solution interpretation such as weak, strong, mild, viscosity, pathwise or another mathematical notion; alternative interpretations may coexist."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialStochasticIntegralSpecification a owl:Class ;
+    rdfs:label "FinancialStochasticIntegralSpecification"@en ;
+    rdfs:comment "Proposed stochastic integral or integration construction, with its integrator and admissibility hypotheses explicitly scoped; no Ito, Stratonovich, rough-path or semimartingale convention is default."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+<urn:effo:general-consolidation:domains/financial-mathematics-stochastic-calculus-dynamics> a owl:Ontology ;
+    rdfs:label "EFFO FM4 stochastic calculus and mathematical dynamics"@en ;
+    rdfs:comment "Optional mathematically scoped dynamic models, candidate integration conventions, differential equations, jumps, solution concepts, approximations and epistemic evaluations. No default diffusion, Brownian motion, semimartingale, risk-neutral measure, existence theorem, market validity or realised process is implied."@en ;
+    rdfs:seeAlso <https://www.bis.org/bcbs/publ/d239.htm>,
+        <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-probability-processes-information> .
 
-e:financialDynamicModelAccountSubject a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:Entity ;
- rdfs:label "financialDynamicModelAccountSubject"@en ;
- rdfs:comment "Thing or phenomenon whose change is modelled, not its observed dynamics."@en .
-
-e:financialDynamicModelAccountEquation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
- rdfs:label "financialDynamicModelAccountEquation"@en ;
- rdfs:comment "Candidate equation or evolution law."@en .
-
-e:financialDynamicModelAccountProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialDynamicModelAccountProcess"@en ;
- rdfs:comment "Modelled stochastic process, not a realised trajectory."@en .
-
-e:financialDynamicModelAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicModelAccountAssumption"@en ;
- rdfs:comment "Explicit hypothesis, possibly inapplicable."@en .
-
-e:financialDynamicModelAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:Context ;
- rdfs:label "financialDynamicModelAccountContext"@en ;
- rdfs:comment "Setting in which the model is interpreted."@en .
-
-e:financialDynamicModelAccountResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:FinancialDynamicSolutionAccount ;
- rdfs:label "financialDynamicModelAccountResult"@en ;
- rdfs:comment "Proposed solution under the model."@en .
-
-e:financialDynamicModelAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicModelAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicModelAccountEvidence"@en ;
- rdfs:comment "Evidence relevant to model applicability."@en .
-
-e:financialDynamicEquationSpecificationOperator a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:FinancialDifferentialOperatorAccount ;
- rdfs:label "financialDynamicEquationSpecificationOperator"@en ;
- rdfs:comment "Operator or evolution map in the specification."@en .
-
-e:financialDynamicEquationSpecificationDriver a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialDynamicEquationSpecificationDriver"@en ;
- rdfs:comment "Candidate driver process, when applicable."@en .
-
-e:financialDynamicEquationSpecificationIntegral a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:FinancialStochasticIntegralSpecification ;
- rdfs:label "financialDynamicEquationSpecificationIntegral"@en ;
- rdfs:comment "Optional integral form of equation."@en .
-
-e:financialDynamicEquationSpecificationCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:FinancialEvolutionConditionAccount ;
- rdfs:label "financialDynamicEquationSpecificationCondition"@en ;
- rdfs:comment "Nominated initial or other condition."@en .
-
-e:financialDynamicEquationSpecificationInterpretation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:FinancialSolutionConceptAccount ;
- rdfs:label "financialDynamicEquationSpecificationInterpretation"@en ;
- rdfs:comment "Solution notion for the equation."@en .
-
-e:financialDynamicEquationSpecificationExpression a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicEquationSpecificationExpression"@en ;
- rdfs:comment "Mathematical expression without asserted validity."@en .
-
-e:financialDynamicEquationSpecificationContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEquationSpecification ; rdfs:range e:Context ;
- rdfs:label "financialDynamicEquationSpecificationContext"@en ;
- rdfs:comment "Scope of equation specification."@en .
-
-e:financialStochasticIntegralSpecificationIntegrator a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialStochasticIntegralSpecificationIntegrator"@en ;
- rdfs:comment "Candidate driver for the integral."@en .
-
-e:financialStochasticIntegralSpecificationIntegrand a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "financialStochasticIntegralSpecificationIntegrand"@en ;
- rdfs:comment "Candidate integrand or operator representation."@en .
-
-e:financialStochasticIntegralSpecificationConvention a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:FinancialCalculusInterpretationAccount ;
- rdfs:label "financialStochasticIntegralSpecificationConvention"@en ;
- rdfs:comment "Integration interpretation, not universally chosen."@en .
-
-e:financialStochasticIntegralSpecificationCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialStochasticIntegralSpecificationCondition"@en ;
- rdfs:comment "Integrability or adaptedness condition under consideration."@en .
-
-e:financialStochasticIntegralSpecificationResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:FinancialMathematicalResultAccount ;
- rdfs:label "financialStochasticIntegralSpecificationResult"@en ;
- rdfs:comment "Candidate result, not an observed quantity."@en .
-
-e:financialStochasticIntegralSpecificationSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticIntegralSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "financialStochasticIntegralSpecificationSource"@en ;
- rdfs:comment "Source of the integration claim."@en .
-
-e:financialDifferentialOperatorAccountExpression a owl:ObjectProperty ;
- rdfs:domain e:FinancialDifferentialOperatorAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDifferentialOperatorAccountExpression"@en ;
- rdfs:comment "Symbolic or computational operator representation."@en .
-
-e:financialDifferentialOperatorAccountDomain a owl:ObjectProperty ;
- rdfs:domain e:FinancialDifferentialOperatorAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDifferentialOperatorAccountDomain"@en ;
- rdfs:comment "Mathematical operator domain, not a universal class."@en .
-
-e:financialDifferentialOperatorAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialDifferentialOperatorAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDifferentialOperatorAccountCondition"@en ;
- rdfs:comment "Assumed regularity or other operator precondition."@en .
-
-e:financialEvolutionConditionAccountClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialEvolutionConditionAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialEvolutionConditionAccountClaim"@en ;
- rdfs:comment "Mathematical condition, not an established observation."@en .
-
-e:financialEvolutionConditionAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialEvolutionConditionAccount ; rdfs:range e:Context ;
- rdfs:label "financialEvolutionConditionAccountContext"@en ;
- rdfs:comment "Applicability of a condition."@en .
-
-e:financialEvolutionConditionAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialEvolutionConditionAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialEvolutionConditionAccountSource"@en ;
- rdfs:comment "Origin of condition."@en .
-
-e:financialDynamicSolutionAccountEquation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
- rdfs:label "financialDynamicSolutionAccountEquation"@en ;
- rdfs:comment "Problem solved or claimed solved."@en .
-
-e:financialDynamicSolutionAccountConcept a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:FinancialSolutionConceptAccount ;
- rdfs:label "financialDynamicSolutionAccountConcept"@en ;
- rdfs:comment "Notion in which solution is interpreted."@en .
-
-e:financialDynamicSolutionAccountRepresentation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicSolutionAccountRepresentation"@en ;
- rdfs:comment "Symbolic, functional, set-valued or computational solution representation."@en .
-
-e:financialDynamicSolutionAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicSolutionAccountCondition"@en ;
- rdfs:comment "Conditions attached to proposed solution."@en .
-
-e:financialDynamicSolutionAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicSolutionAccountEvidence"@en ;
- rdfs:comment "Proof, computation or evidence for the proposed result."@en .
-
-e:financialDynamicSolutionAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSolutionAccount ; rdfs:range e:Context ;
- rdfs:label "financialDynamicSolutionAccountContext"@en ;
- rdfs:comment "Context of asserted result."@en .
-
-e:financialCalculusInterpretationAccountRule a owl:ObjectProperty ;
- rdfs:domain e:FinancialCalculusInterpretationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialCalculusInterpretationAccountRule"@en ;
- rdfs:comment "Integration or calculus rule adopted."@en .
-
-e:financialCalculusInterpretationAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialCalculusInterpretationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialCalculusInterpretationAccountAssumption"@en ;
- rdfs:comment "Applicability conditions."@en .
-
-e:financialDynamicTransformationAccountTransformSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:FinancialMathematicalStructureAccount ;
- rdfs:label "financialDynamicTransformationAccountTransformSource"@en ;
- rdfs:comment "Input mathematical structure under a proposed transformation."@en .
-
-e:financialDynamicTransformationAccountTransformTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:FinancialMathematicalStructureAccount ;
- rdfs:label "financialDynamicTransformationAccountTransformTarget"@en ;
- rdfs:comment "Candidate output structure; no automatic identity."@en .
-
-e:financialDynamicTransformationAccountTransformRule a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicTransformationAccountTransformRule"@en ;
- rdfs:comment "Formula or mapping under evaluation."@en .
-
-e:financialDynamicTransformationAccountTransformAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicTransformationAccountTransformAssumption"@en ;
- rdfs:comment "Conditions for validity, such as regularity."@en .
-
-e:financialDynamicTransformationAccountTransformEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicTransformationAccountTransformEvidence"@en ;
- rdfs:comment "Proof or validation evidence."@en .
-
-e:financialDynamicTransformationAccountTransformContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicTransformationAccount ; rdfs:range e:Context ;
- rdfs:label "financialDynamicTransformationAccountTransformContext"@en ;
- rdfs:comment "Scope of the transformation."@en .
-
-e:financialJumpMechanismAccountProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialJumpMechanismAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialJumpMechanismAccountProcess"@en ;
- rdfs:comment "Process with a proposed discontinuity mechanism."@en .
-
-e:financialJumpMechanismAccountDriver a owl:ObjectProperty ;
- rdfs:domain e:FinancialJumpMechanismAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialJumpMechanismAccountDriver"@en ;
- rdfs:comment "Candidate jump driver or event representation."@en .
-
-e:financialJumpMechanismAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialJumpMechanismAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialJumpMechanismAccountCondition"@en ;
- rdfs:comment "Jump model assumption."@en .
-
-e:financialJumpMechanismAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialJumpMechanismAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialJumpMechanismAccountSource"@en ;
- rdfs:comment "Source of the jump mechanism."@en .
-
-e:financialPathRegularityAssessmentProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialPathRegularityAssessment ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialPathRegularityAssessmentProcess"@en ;
- rdfs:comment "Process whose regularity is examined."@en .
-
-e:financialPathRegularityAssessmentClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialPathRegularityAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialPathRegularityAssessmentClaim"@en ;
- rdfs:comment "Regularity claim requiring conditions."@en .
-
-e:financialPathRegularityAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialPathRegularityAssessment ; rdfs:range e:Context ;
- rdfs:label "financialPathRegularityAssessmentContext"@en ;
- rdfs:comment "Scope of regularity assessment."@en .
-
-e:financialDynamicApproximationAccountTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicApproximationAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
- rdfs:label "financialDynamicApproximationAccountTarget"@en ;
- rdfs:comment "Equation or target dynamics."@en .
-
-e:financialDynamicApproximationAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicApproximationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicApproximationAccountMethod"@en ;
- rdfs:comment "Numerical, discretisation or analytical approach."@en .
-
-e:financialDynamicApproximationAccountResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicApproximationAccount ; rdfs:range e:FinancialMathematicalResultAccount ;
- rdfs:label "financialDynamicApproximationAccountResult"@en ;
- rdfs:comment "Approximation output, not necessarily exact."@en .
-
-e:financialDynamicApproximationAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicApproximationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicApproximationAccountAssumption"@en ;
- rdfs:comment "Conditions used in approximation."@en .
-
-e:financialDynamicApproximationAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicApproximationAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicApproximationAccountEvidence"@en ;
- rdfs:comment "Evidence concerning algorithm properties."@en .
-
-e:financialDynamicConvergenceAssessmentApproximation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:FinancialDynamicApproximationAccount ;
- rdfs:label "financialDynamicConvergenceAssessmentApproximation"@en ;
- rdfs:comment "Approximation evaluated."@en .
-
-e:financialDynamicConvergenceAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicConvergenceAssessmentCriterion"@en ;
- rdfs:comment "Definition of error or convergence mode."@en .
-
-e:financialDynamicConvergenceAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicConvergenceAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialDynamicConvergenceAssessmentChallenge"@en ;
- rdfs:comment "Potential violation, bias or numerical instability."@en .
-
-e:financialDynamicSensitivityAccountModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSensitivityAccount ; rdfs:range e:FinancialDynamicModelAccount ;
- rdfs:label "financialDynamicSensitivityAccountModel"@en ;
- rdfs:comment "Target of model-local sensitivity."@en .
-
-e:financialDynamicSensitivityAccountPerturbation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSensitivityAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicSensitivityAccountPerturbation"@en ;
- rdfs:comment "Input changed in sensitivity analysis."@en .
-
-e:financialDynamicSensitivityAccountRepresentation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSensitivityAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicSensitivityAccountRepresentation"@en ;
- rdfs:comment "Sensitivity expression or result."@en .
-
-e:financialDynamicSensitivityAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicSensitivityAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicSensitivityAccountAssumption"@en ;
- rdfs:comment "Sensitivity assumptions."@en .
-
-e:financialDynamicMechanismComparisonCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicMechanismComparison ; rdfs:range e:FinancialDynamicModelAccount ;
- rdfs:label "financialDynamicMechanismComparisonCandidate"@en ;
- rdfs:comment "Competing established or unfamiliar model."@en .
-
-e:financialDynamicMechanismComparisonCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicMechanismComparison ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicMechanismComparisonCriterion"@en ;
- rdfs:comment "Model comparison standard."@en .
-
-e:financialDynamicMechanismComparisonEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicMechanismComparison ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicMechanismComparisonEvidence"@en ;
- rdfs:comment "Evidence used to evaluate alternatives."@en .
-
-e:financialDynamicMechanismComparisonContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicMechanismComparison ; rdfs:range e:Context ;
- rdfs:label "financialDynamicMechanismComparisonContext"@en ;
- rdfs:comment "Setting of comparison."@en .
-
-e:financialDynamicEmpiricalAssessmentModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
- rdfs:label "financialDynamicEmpiricalAssessmentModel"@en ;
- rdfs:comment "Model evaluated against evidence."@en .
-
-e:financialDynamicEmpiricalAssessmentObservation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:FinancialPathObservationAccount ;
- rdfs:label "financialDynamicEmpiricalAssessmentObservation"@en ;
- rdfs:comment "Reported or reconstructed observed trajectory."@en .
-
-e:financialDynamicEmpiricalAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialDynamicEmpiricalAssessmentChallenge"@en ;
- rdfs:comment "Candidate defeater or limitation."@en .
-
-e:financialDynamicEmpiricalAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicEmpiricalAssessment ; rdfs:range e:Context ;
- rdfs:label "financialDynamicEmpiricalAssessmentContext"@en ;
- rdfs:comment "Empirical comparison context."@en .
-
-
-e:financialDynamicGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
- rdfs:label "financialDynamicGeneralisationAssessmentSource"@en ;
- rdfs:comment "Original mathematical dynamic account."@en .
-
-e:financialDynamicGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialDynamicModelAccount ;
- rdfs:label "financialDynamicGeneralisationAssessmentTarget"@en ;
- rdfs:comment "New domain or proposed application."@en .
-
-e:financialDynamicGeneralisationAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDynamicGeneralisationAssessmentCondition"@en ;
- rdfs:comment "Transfer and bridge assumptions."@en .
-
-e:financialDynamicGeneralisationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDynamicGeneralisationAssessmentEvidence"@en ;
- rdfs:comment "Evidence of possible portability."@en .
-
-e:financialDynamicGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialDynamicGeneralisationAssessmentChallenge"@en ;
- rdfs:comment "Counterexample or limiting condition."@en .

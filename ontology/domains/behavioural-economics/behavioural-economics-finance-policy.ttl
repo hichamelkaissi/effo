@@ -2,312 +2,72 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy/0.1.0-alpha.2> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-social-strategic>,
-              <https://w3id.org/effo/ontology/domains/asset-pricing-payoffs>,
-              <https://w3id.org/effo/ontology/domains/corporate-finance-allocation>,
-              <https://w3id.org/effo/ontology/domains/banking-intermediation>,
-              <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-functions> ;
-  rdfs:label "EFFO behavioural economics: finance, institutions and policy (BE6)"@en ;
-  rdfs:comment "Opt-in accounts, decision contexts, interventions and evidence-qualified assessments spanning financial choices, markets, institutions and public policy. Does not entail errors, market inefficiency, motives, intervention effects, welfare improvements, or legal violations."@en ;
-  rdfs:seeAlso <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>,
-               <https://www.fca.org.uk/publication/occasional-papers/occasional-paper-1.pdf>,
-               <https://www.oecd.org/en/publications/good-practice-principles-for-ethical-behavioural-science-in-public-policy_e19a9be9-en.html> .
-
-# Design references: Dhami (2016); Bernheim, DellaVigna and Laibson (2018),
-# Handbook of Behavioral Economics 1; Shleifer (2000); Thaler (2005),
-# Advances in Behavioral Finance II; Camerer, Loewenstein and Rabin (2003).
-# Philosophy: Nagel, Knowledge; Godfrey-Smith, Theory and Reality.
-# Regulatory sources inform *representations of policies and evaluations*, never
-# unconditional OWL compliance or welfare conclusions.
-
-e:BehaviouralFinancialDecisionAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "BehaviouralFinancialDecisionAccount"@en ;
-  rdfs:comment "Attributed model-local account of an agent or institution financial decision; neither error nor actual motive is entailed."@en .
-
 e:BehaviouralMarketMechanismAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "BehaviouralMarketMechanismAccount"@en ;
-  rdfs:comment "Candidate account of behavioural processes and market outcomes, not an established causal mechanism or a proof of inefficiency."@en .
-
-e:InvestorBehaviourAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralFinancialDecisionAccount ;
-  rdfs:label "InvestorBehaviourAccount"@en ;
-  rdfs:comment "Model-specific account of investment, portfolio or trading decisions; no universal investor bias is asserted."@en .
-
-e:HouseholdFinancialDecisionAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralFinancialDecisionAccount ;
-  rdfs:label "HouseholdFinancialDecisionAccount"@en ;
-  rdfs:comment "Contextual account of a household financial decision without presuming diminished capacity or poor welfare."@en .
-
-e:OrganisationalDecisionAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralFinancialDecisionAccount ;
-  rdfs:label "OrganisationalDecisionAccount"@en ;
-  rdfs:comment "Attribution of organisational financial decision mechanisms without treating a collective as a psychologically identical individual."@en .
-
-e:FinancialDecisionEnvironment a owl:Class ;
-  rdfs:subClassOf e:ChoiceEnvironmentSpecification ;
-  rdfs:label "FinancialDecisionEnvironment"@en ;
-  rdfs:comment "Representation of features of a financial decision setting, including information presentation and choice architecture."@en .
-
-e:InstitutionalBehaviourAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "InstitutionalBehaviourAccount"@en ;
-  rdfs:comment "Context-qualified account of an institutional practice or response without presuming its normative or legal status."@en .
-
-e:BehaviouralInterventionSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "BehaviouralInterventionSpecification"@en ;
-  rdfs:comment "Design description of a proposed or enacted intervention; does not imply implementation, efficacy or ethical acceptability."@en .
-
-e:InterventionEvaluationRecord a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "InterventionEvaluationRecord"@en ;
-  rdfs:comment "Attributed evaluation of intervention outcomes using declared assumptions, evidence and comparator; no causal success or welfare improvement follows."@en .
+    rdfs:label "BehaviouralMarketMechanismAccount"@en ;
+    rdfs:comment "Candidate account of behavioural processes and market outcomes, not an established causal mechanism or a proof of inefficiency."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
 e:ConsumerOutcomeAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "ConsumerOutcomeAssessment"@en ;
-  rdfs:comment "Explicitly scoped assessment of customer outcomes against declared objectives or standards; not a compliance determination."@en .
+    rdfs:label "ConsumerOutcomeAssessment"@en ;
+    rdfs:comment "Explicitly scoped assessment of customer outcomes against declared objectives or standards; not a compliance determination."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:FinancialBehaviourModelComparison a owl:Class ;
-  rdfs:subClassOf e:BehaviouralModelComparison ;
-  rdfs:label "FinancialBehaviourModelComparison"@en ;
-  rdfs:comment "Comparison of competing behavioural and non-behavioural explanations of a financial observation without declaring a winner."@en .
+    rdfs:label "FinancialBehaviourModelComparison"@en ;
+    rdfs:comment "Comparison of competing behavioural and non-behavioural explanations of a financial observation without declaring a winner."@en ;
+    rdfs:subClassOf e:BehaviouralModelComparison .
 
-e:financialDecisionSituation a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralFinancialDecisionAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "financialDecisionSituation"@en ;
-  rdfs:comment "Identified decision situation described by an account."@en .
+e:FinancialDecisionEnvironment a owl:Class ;
+    rdfs:label "FinancialDecisionEnvironment"@en ;
+    rdfs:comment "Representation of features of a financial decision setting, including information presentation and choice architecture."@en ;
+    rdfs:subClassOf e:ChoiceEnvironmentSpecification .
 
-e:financialDecisionModel a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralFinancialDecisionAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "financialDecisionModel"@en ;
-  rdfs:comment "Model in which a financial decision is explained."@en .
+e:HouseholdFinancialDecisionAccount a owl:Class ;
+    rdfs:label "HouseholdFinancialDecisionAccount"@en ;
+    rdfs:comment "Contextual account of a household financial decision without presuming diminished capacity or poor welfare."@en ;
+    rdfs:subClassOf e:BehaviouralFinancialDecisionAccount .
 
-e:financialDecisionClaim a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralFinancialDecisionAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "financialDecisionClaim"@en ;
-  rdfs:comment "Theoretical proposition of the account, not an observed fact."@en .
+e:InstitutionalBehaviourAccount a owl:Class ;
+    rdfs:label "InstitutionalBehaviourAccount"@en ;
+    rdfs:comment "Context-qualified account of an institutional practice or response without presuming its normative or legal status."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
-e:financialDecisionObservation a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralFinancialDecisionAccount ;
-  rdfs:range e:ObservedChoiceRecord ;
-  rdfs:label "financialDecisionObservation"@en ;
-  rdfs:comment "Reported decision record to which an explanation relates; explanatory adequacy remains open."@en .
+e:InterventionEvaluationRecord a owl:Class ;
+    rdfs:label "InterventionEvaluationRecord"@en ;
+    rdfs:comment "Attributed evaluation of intervention outcomes using declared assumptions, evidence and comparator; no causal success or welfare improvement follows."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:BehaviouralInterventionSpecification .
 
-e:financialDecisionSource a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralFinancialDecisionAccount ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "financialDecisionSource"@en ;
-  rdfs:comment "Versioned source for a financial decision explanation."@en .
+e:InvestorBehaviourAccount a owl:Class ;
+    rdfs:label "InvestorBehaviourAccount"@en ;
+    rdfs:comment "Model-specific account of investment, portfolio or trading decisions; no universal investor bias is asserted."@en ;
+    rdfs:subClassOf e:BehaviouralFinancialDecisionAccount .
 
-e:marketAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralMarketMechanismAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "marketAccountModel"@en ;
-  rdfs:comment "Model hosting the candidate market mechanism."@en .
+e:OrganisationalDecisionAccount a owl:Class ;
+    rdfs:label "OrganisationalDecisionAccount"@en ;
+    rdfs:comment "Attribution of organisational financial decision mechanisms without treating a collective as a psychologically identical individual."@en ;
+    rdfs:subClassOf e:BehaviouralFinancialDecisionAccount .
 
-e:marketAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralMarketMechanismAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "marketAccountClaim"@en ;
-  rdfs:comment "Candidate market mechanism proposition, not verified causation."@en .
+<urn:effo:general-consolidation:domains/behavioural-economics-finance-policy> a owl:Ontology ;
+    rdfs:label "EFFO behavioural economics: finance, institutions and policy (BE6)"@en ;
+    rdfs:comment "Opt-in accounts, decision contexts, interventions and evidence-qualified assessments spanning financial choices, markets, institutions and public policy. Does not entail errors, market inefficiency, motives, intervention effects, welfare improvements, or legal violations."@en ;
+    rdfs:seeAlso <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>,
+        <https://www.fca.org.uk/publication/occasional-papers/occasional-paper-1.pdf>,
+        <https://www.oecd.org/en/publications/good-practice-principles-for-ethical-behavioural-science-in-public-policy_e19a9be9-en.html> ;
+    owl:imports <urn:effo:general-consolidation:domains/asset-pricing-payoffs>,
+        <urn:effo:general-consolidation:domains/banking-intermediation>,
+        <urn:effo:general-consolidation:domains/behavioural-economics-social-strategic>,
+        <urn:effo:general-consolidation:domains/corporate-finance-allocation>,
+        <urn:effo:general-consolidation:domains/financial-institutions-regulation/institutional-functions> .
 
-e:marketAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralMarketMechanismAccount ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "marketAccountEvidence"@en ;
-  rdfs:comment "Evidence item associated with the candidate mechanism; evidential weight remains assessment-dependent."@en .
+e:BehaviouralInterventionSpecification a owl:Class ;
+    rdfs:label "BehaviouralInterventionSpecification"@en ;
+    rdfs:comment "Design description of a proposed or enacted intervention; does not imply implementation, efficacy or ethical acceptability."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:ObservedChoiceRecord .
 
-e:marketAccountAlternative a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralMarketMechanismAccount ;
-  rdfs:range e:EconomicMechanismRecord ;
-  rdfs:label "marketAccountAlternative"@en ;
-  rdfs:comment "Alternative model-local market mechanism account, including non-behavioural mechanisms."@en .
+e:BehaviouralFinancialDecisionAccount a owl:Class ;
+    rdfs:label "BehaviouralFinancialDecisionAccount"@en ;
+    rdfs:comment "Attributed model-local account of an agent or institution financial decision; neither error nor actual motive is entailed."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
-e:investorAccountAgent a owl:ObjectProperty ;
-  rdfs:domain e:InvestorBehaviourAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "investorAccountAgent"@en ;
-  rdfs:comment "Investor under discussion; no psychological diagnosis."@en .
-
-e:investorAccountDecision a owl:ObjectProperty ;
-  rdfs:domain e:InvestorBehaviourAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "investorAccountDecision"@en ;
-  rdfs:comment "Financial investment choice context."@en .
-
-e:householdAccountAgent a owl:ObjectProperty ;
-  rdfs:domain e:HouseholdFinancialDecisionAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "householdAccountAgent"@en ;
-  rdfs:comment "Agent represented in a household decision account."@en .
-
-e:householdAccountChoice a owl:ObjectProperty ;
-  rdfs:domain e:HouseholdFinancialDecisionAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "householdAccountChoice"@en ;
-  rdfs:comment "Household financial choice setting."@en .
-
-e:organisationalAccountAgent a owl:ObjectProperty ;
-  rdfs:domain e:OrganisationalDecisionAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "organisationalAccountAgent"@en ;
-  rdfs:comment "Organisation or decision-making agent in the attributed account."@en .
-
-e:organisationalAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:OrganisationalDecisionAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "organisationalAccountModel"@en ;
-  rdfs:comment "Organisational decision model, not a universal corporate objective."@en .
-
-e:financialEnvironmentChoice a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDecisionEnvironment ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "financialEnvironmentChoice"@en ;
-  rdfs:comment "Decision problem contextualised by the financial environment."@en .
-
-e:financialEnvironmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDecisionEnvironment ;
-  rdfs:range e:Context ;
-  rdfs:label "financialEnvironmentContext"@en ;
-  rdfs:comment "Contextual limits of the described financial choice setting."@en .
-
-e:financialEnvironmentPresentation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialDecisionEnvironment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "financialEnvironmentPresentation"@en ;
-  rdfs:comment "Attributable claim about disclosures, defaults, salience or interface features."@en .
-
-e:institutionalBehaviourContext a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalBehaviourAccount ;
-  rdfs:range e:Context ;
-  rdfs:label "institutionalBehaviourContext"@en ;
-  rdfs:comment "Context of attributed institutional behaviour."@en .
-
-e:institutionalBehaviourRule a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalBehaviourAccount ;
-  rdfs:range e:InstitutionalRule ;
-  rdfs:label "institutionalBehaviourRule"@en ;
-  rdfs:comment "Institutional rule relevant to the explanation; does not assert compliance."@en .
-
-e:institutionalBehaviourClaim a owl:ObjectProperty ;
-  rdfs:domain e:InstitutionalBehaviourAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "institutionalBehaviourClaim"@en ;
-  rdfs:comment "Model-relative explanation of institutional behaviour."@en .
-
-e:interventionTargetSituation a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralInterventionSpecification ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "interventionTargetSituation"@en ;
-  rdfs:comment "Situation intended to be affected by an intervention."@en .
-
-e:interventionEnvironment a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralInterventionSpecification ;
-  rdfs:range e:ChoiceEnvironmentSpecification ;
-  rdfs:label "interventionEnvironment"@en ;
-  rdfs:comment "Choice environment the intervention proposes to modify."@en .
-
-e:interventionModel a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralInterventionSpecification ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "interventionModel"@en ;
-  rdfs:comment "Model motivating the proposed intervention."@en .
-
-e:interventionObjective a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralInterventionSpecification ;
-  rdfs:range e:Proposition ;
-  rdfs:label "interventionObjective"@en ;
-  rdfs:comment "Declared intended objective, not a realised result."@en .
-
-e:interventionSource a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralInterventionSpecification ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "interventionSource"@en ;
-  rdfs:comment "Source version describing the intervention."@en .
-
-e:evaluationIntervention a owl:ObjectProperty ;
-  rdfs:domain e:InterventionEvaluationRecord ;
-  rdfs:range e:BehaviouralInterventionSpecification ;
-  rdfs:label "evaluationIntervention"@en ;
-  rdfs:comment "Evaluated intervention; no efficacy entailed."@en .
-
-e:evaluationEvidence a owl:ObjectProperty ;
-  rdfs:domain e:InterventionEvaluationRecord ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "evaluationEvidence"@en ;
-  rdfs:comment "Recorded empirical evidence; validity remains contextual."@en .
-
-e:evaluationComparator a owl:ObjectProperty ;
-  rdfs:domain e:InterventionEvaluationRecord ;
-  rdfs:range e:Proposition ;
-  rdfs:label "evaluationComparator"@en ;
-  rdfs:comment "Explicit comparator or counterfactual assumption expressed as a proposition."@en .
-
-e:interventionEvaluationClaim a owl:ObjectProperty ;
-  rdfs:domain e:InterventionEvaluationRecord ;
-  rdfs:range e:Proposition ;
-  rdfs:label "interventionEvaluationClaim"@en ;
-  rdfs:comment "Evaluative conclusion retained as a claim."@en .
-
-e:evaluationContext a owl:ObjectProperty ;
-  rdfs:domain e:InterventionEvaluationRecord ;
-  rdfs:range e:Context ;
-  rdfs:label "evaluationContext"@en ;
-  rdfs:comment "Population, design, time or setting qualification."@en .
-
-e:consumerOutcomeContext a owl:ObjectProperty ;
-  rdfs:domain e:ConsumerOutcomeAssessment ;
-  rdfs:range e:Context ;
-  rdfs:label "consumerOutcomeContext"@en ;
-  rdfs:comment "Context of a reported consumer outcome."@en .
-
-e:consumerOutcomeClaim a owl:ObjectProperty ;
-  rdfs:domain e:ConsumerOutcomeAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "consumerOutcomeClaim"@en ;
-  rdfs:comment "Reported or evaluated consumer outcome proposition."@en .
-
-e:consumerOutcomeStandard a owl:ObjectProperty ;
-  rdfs:domain e:ConsumerOutcomeAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "consumerOutcomeStandard"@en ;
-  rdfs:comment "Declared normative assessment standard, not a legal finding."@en .
-
-e:consumerOutcomeEvidence a owl:ObjectProperty ;
-  rdfs:domain e:ConsumerOutcomeAssessment ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "consumerOutcomeEvidence"@en ;
-  rdfs:comment "Evidence associated with an outcome assessment."@en .
-
-e:financeComparisonAccount a owl:ObjectProperty ;
-  rdfs:domain e:FinancialBehaviourModelComparison ;
-  rdfs:range e:BehaviouralExplanationRecord ;
-  rdfs:label "financeComparisonAccount"@en ;
-  rdfs:comment "Candidate explanation included in model comparison."@en .
-
-e:financeComparisonObservation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialBehaviourModelComparison ;
-  rdfs:range e:ObservedChoiceRecord ;
-  rdfs:label "financeComparisonObservation"@en ;
-  rdfs:comment "Choice record relevant to comparative explanation."@en .
-
-e:financeComparisonClaim a owl:ObjectProperty ;
-  rdfs:domain e:FinancialBehaviourModelComparison ;
-  rdfs:range e:Proposition ;
-  rdfs:label "financeComparisonClaim"@en ;
-  rdfs:comment "Qualified comparative claim, not a logically certified preference for one theory."@en .
-
-# Categorical safeguard: a proposed intervention and an observed choice are
-# not the same kind of thing. Neither is an evaluation itself the intervention.
-e:BehaviouralInterventionSpecification owl:disjointWith e:ObservedChoiceRecord .
-e:InterventionEvaluationRecord owl:disjointWith e:BehaviouralInterventionSpecification .
-# No property chains or rules convert evidence or assessed context into a
-# confirmed cause, an endorsed claim, market inefficiency or legal non-compliance.

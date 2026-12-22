@@ -36,31 +36,15 @@ jobs:
               raise SystemExit(f'No complete run: {len(cases)} cases, incomplete={incomplete}')
           print(f'{len(cases)} cases executed successfully')
           PY
-      - name: Verify historical architecture locks
-        run: python -m scripts.check_architecture_baseline --check --json > validation-results/architecture.json
-      - name: Check vocabulary and import coherence
-        run: python -m scripts.check_ontology_coherence --check --json > validation-results/ontology-coherence.json
-      - name: Verify retirement compatibility and package authoring profiles
-        if: github.event_name == 'pull_request'
-        env:
-          EFFO_RETIREMENT_BASE: ${{ github.event.pull_request.base.sha }}
+      - name: Verify historical architecture locks on the compatibility release
         run: |
-          if git diff --quiet "$EFFO_RETIREMENT_BASE" HEAD -- registry/governance/property-retirements.json ontology/compatibility/; then
-            exit 0
-          fi
-          python -m scripts.check_retirement_compatibility --baseline "$EFFO_RETIREMENT_BASE" \
-            > validation-results/property-retirements.json
-          mkdir -p authoring-distribution
-          python -m scripts.build_alpha_candidate \
-            --select https://w3id.org/effo/ontology/profiles/effo-evidence-authoring \
-            --output authoring-distribution/effo-evidence-authoring.zip
-      - name: Upload the consolidated authoring bundle
-        if: success() && hashFiles('authoring-distribution/effo-evidence-authoring.zip') != ''
-        uses: actions/upload-artifact@v6
-        with:
-          name: effo-evidence-authoring
-          path: authoring-distribution/effo-evidence-authoring.zip
-          if-no-files-found: error
+          python -m scripts.general_consolidation_source "$RUNNER_TEMP/effo-legacy"
+          (
+            cd "$RUNNER_TEMP/effo-legacy"
+            python -m scripts.check_architecture_baseline --check --json
+          ) > validation-results/architecture.json
+      - name: Verify the active vocabulary and import coherence
+        run: python -m scripts.check_ontology_coherence --check --json > validation-results/ontology-coherence.json
       - name: Upload Python and SHACL evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -74,6 +58,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - id: effo_java
         uses: actions/setup-java@v6
         with:
@@ -91,13 +77,14 @@ jobs:
           key: ${{ steps.effo_java.outputs['cache-primary-key'] }}
           restore-keys: |
             setup-java-Linux-x64-maven-
-      - name: Check OWL 2 DL profiles and independent HermiT entailments
+      - name: Check historical OWL 2 DL and independent HermiT competency entailments
         shell: bash
         run: |
           mkdir -p validation-results
+          python -m scripts.general_consolidation_source "$RUNNER_TEMP/effo-legacy"
           set -o pipefail
           mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
-            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.args="$GITHUB_WORKSPACE" \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.args="$RUNNER_TEMP/effo-legacy" \
             2>&1 | tee validation-results/owl.txt
       - name: Upload independent OWL evidence
         if: always()

@@ -2,37 +2,26 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/law-and-economics-comparative-legal-change> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/law-and-economics-comparative-legal-change/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/law-and-economics-regulation-and-institutional-design> ;
- rdfs:label "Law and economics comparative legal change"@en ;
- rdfs:comment "Contextual accounts of legal systems and assessments of legal change and comparison across jurisdictions, times and cases, without imposing a universal legal trajectory."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1978/30/section/4>, <https://www.legislation.gov.uk/eur/2008/593/article/3> .
+e:ComparativeLegalEconomicAssessment a owl:Class ;
+    rdfs:label "Comparative legal economic assessment"@en ;
+    rdfs:comment "A contextual assessment comparing legal or institutional descriptions across cases, jurisdictions, periods, scenarios or disciplines; it does not establish comparability, equivalence, ranking, applicability or causal effects."@en ;
+    rdfs:subClassOf e:LawAndEconomicsAssessment .
 
-e:LegalSystemAccount a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAccount, e:InstitutionalConfigurationAccount ;
- rdfs:label "Legal system account"@en ; rdfs:comment "A contextual description of a reported, proposed, disputed, modelled or hypothetical configuration of legal institutions, rules or practices. It is not itself a jurisdiction, applicable legal system, enacted rule or proof of enforcement."@en .
-e:LegalInstitutionalChangeAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
- rdfs:label "Legal institutional change assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, disputed, modelled or hypothetical legal institutional change or continuity. It does not establish that a change occurred, that a rule applies, its cause or desirability."@en .
-e:ComparativeLegalEconomicAssessment a owl:Class ; rdfs:subClassOf e:LawAndEconomicsAssessment ;
- rdfs:label "Comparative legal economic assessment"@en ; rdfs:comment "A contextual assessment comparing legal or institutional descriptions across cases, jurisdictions, periods, scenarios or disciplines; it does not establish comparability, equivalence, ranking, applicability or causal effects."@en .
+e:LegalInstitutionalChangeAssessment a owl:Class ;
+    rdfs:label "Legal institutional change assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, disputed, modelled or hypothetical legal institutional change or continuity. It does not establish that a change occurred, that a rule applies, its cause or desirability."@en ;
+    rdfs:subClassOf e:LawAndEconomicsAssessment .
 
-e:legalSystemProposition a owl:ObjectProperty ; rdfs:domain e:LegalSystemAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition, e:institutionalConfigurationAccountClaim ;
- rdfs:label "considers proposition in legal system account"@en ; rdfs:comment "An attributed, disputed, proposed or hypothetical proposition about a legal system or practice; association does not establish its truth, legal status or applicability."@en .
-e:legalSystemIdentifiedJurisdiction a owl:ObjectProperty ; rdfs:domain e:LegalSystemAccount ; rdfs:range e:Jurisdiction ;
- rdfs:label "considers identified jurisdiction in legal system account"@en ; rdfs:comment "An identified jurisdiction considered in a legal system description. This link types its target as a Jurisdiction, but does not establish applicable law, territorial authority or legal effect."@en .
-e:legalSystemArrangementAccount a owl:ObjectProperty ; rdfs:domain e:LegalSystemAccount ; rdfs:range e:LegalArrangementAccount ; rdfs:subPropertyOf e:lawAndEconomicsArrangementAccount ;
- rdfs:label "considers legal arrangement in legal system account"@en ; rdfs:comment "A legal arrangement description considered in a system account, without establishing its legal validity or practical operation."@en .
-e:legalChangeEarlierArrangementAccount a owl:ObjectProperty ; rdfs:domain e:LegalInstitutionalChangeAssessment ; rdfs:range e:LegalArrangementAccount ; rdfs:subPropertyOf e:lawAndEconomicsArrangementAccount ;
- rdfs:label "considers earlier legal arrangement in legal change assessment"@en ; rdfs:comment "An arrangement description in an earlier role within the stated comparison; no date, actual change or legal status is established."@en .
-e:legalChangeLaterArrangementAccount a owl:ObjectProperty ; rdfs:domain e:LegalInstitutionalChangeAssessment ; rdfs:range e:LegalArrangementAccount ; rdfs:subPropertyOf e:lawAndEconomicsArrangementAccount ;
- rdfs:label "considers later legal arrangement in legal change assessment"@en ; rdfs:comment "An arrangement description in a later role within the stated comparison; it may describe continuity, a forecast or a hypothetical scenario."@en .
-e:legalChangeProposition a owl:ObjectProperty ; rdfs:domain e:LegalInstitutionalChangeAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
- rdfs:label "considers proposition in legal change assessment"@en ; rdfs:comment "An attributed or hypothetical claim concerning legal change, continuity, timing or consequences; no claim is established by association."@en .
-e:comparativeLegalEconomicAssessmentSystemAccount a owl:ObjectProperty ; rdfs:domain e:ComparativeLegalEconomicAssessment ; rdfs:range e:LegalSystemAccount ;
- rdfs:label "considers legal system in comparative legal economic assessment"@en ; rdfs:comment "A legal system description considered as a case or scenario in a comparison, without establishing distinctness, equivalence or a ranking."@en .
-e:comparativeLegalEconomicAssessmentArrangementAccount a owl:ObjectProperty ; rdfs:domain e:ComparativeLegalEconomicAssessment ; rdfs:range e:LegalArrangementAccount ; rdfs:subPropertyOf e:lawAndEconomicsArrangementAccount ;
- rdfs:label "considers legal arrangement in comparative legal economic assessment"@en ; rdfs:comment "A legal arrangement description considered in a comparison; no rule's applicability, equivalence or effect follows."@en .
-e:comparativeLegalEconomicAssessmentDesignAccount a owl:ObjectProperty ; rdfs:domain e:ComparativeLegalEconomicAssessment ; rdfs:range e:InstitutionalDesignAccount ;
- rdfs:label "considers institutional design in comparative legal economic assessment"@en ; rdfs:comment "An institutional design description considered in a comparison, without establishing adoption or causal effectiveness."@en .
-e:comparativeLegalEconomicAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:ComparativeLegalEconomicAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:lawAndEconomicsProposition ;
- rdfs:label "considers proposition in comparative legal economic assessment"@en ; rdfs:comment "A criterion, claim, hypothesis or counterfactual considered in a comparison; its truth or normative validity is not established."@en .
+e:LegalSystemAccount a owl:Class ;
+    rdfs:label "Legal system account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, disputed, modelled or hypothetical configuration of legal institutions, rules or practices. It is not itself a jurisdiction, applicable legal system, enacted rule or proof of enforcement."@en ;
+    rdfs:subClassOf e:InstitutionalConfigurationAccount,
+        e:LawAndEconomicsAccount .
+
+<urn:effo:general-consolidation:domains/law-and-economics-comparative-legal-change> a owl:Ontology ;
+    rdfs:label "Law and economics comparative legal change"@en ;
+    rdfs:comment "Contextual accounts of legal systems and assessments of legal change and comparison across jurisdictions, times and cases, without imposing a universal legal trajectory."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/eur/2008/593/article/3>,
+        <https://www.legislation.gov.uk/ukpga/1978/30/section/4> ;
+    owl:imports <urn:effo:general-consolidation:domains/law-and-economics-regulation-and-institutional-design> .
+

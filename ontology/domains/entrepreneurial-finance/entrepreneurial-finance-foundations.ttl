@@ -2,34 +2,27 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/financial-instruments>, <https://w3id.org/effo/ontology/core/decisions> ;
- rdfs:label "Entrepreneurial finance foundations"@en ;
- rdfs:comment "Contextual accounts of entrepreneurial activity, financing and financing needs, distinct from actual organisations, agreements, funding and outcomes."@en ;
- rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/finance/what-is-equity-finance>, <https://handbook.fca.org.uk/handbook/cobs4> .
+e:EntrepreneurialFinancingNeedAssessment a owl:Class ;
+    rdfs:label "Entrepreneurial financing need assessment"@en ;
+    rdfs:comment "A contextual assessment of potential, reported, modelled or hypothetical financing needs, constraints or alternatives for entrepreneurial activity. It need not establish an objective shortfall, funding availability or a particular financing decision."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
 
-e:EntrepreneurialVentureAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Entrepreneurial venture account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical entrepreneurial activity, project or venture. It need not describe an incorporated firm, a technology business, rapid growth or an existing organisation."@en .
-e:EntrepreneurialFinanceAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Entrepreneurial finance account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financing, resources or financial decisions relating to entrepreneurial activity. It does not itself establish an investment, funding transaction, contract or financial outcome."@en .
-e:EntrepreneurialFinancingNeedAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial financing need assessment"@en ; rdfs:comment "A contextual assessment of potential, reported, modelled or hypothetical financing needs, constraints or alternatives for entrepreneurial activity. It need not establish an objective shortfall, funding availability or a particular financing decision."@en .
-e:entrepreneurialFinanceSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:Entity ;
- rdfs:label "has entrepreneurial finance subject"@en ; rdfs:comment "An individual, venture, firm, project, population or other subject considered in an entrepreneurial finance account, without establishing participation or an actual organisation."@en .
-e:entrepreneurialFinanceContext a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:Context ;
- rdfs:label "has entrepreneurial finance context"@en ; rdfs:comment "The temporal, geographic, institutional, model or other scope of the account."@en .
-e:entrepreneurialFinanceProposition a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:Proposition ;
- rdfs:label "has entrepreneurial finance proposition"@en ; rdfs:comment "A claim or assumption considered by the account, not an assertion of its truth, causation or legal applicability."@en .
-e:entrepreneurialFinanceSource a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has entrepreneurial finance source"@en ; rdfs:comment "A versioned source associated with an account, without establishing truth or endorsement of every claim."@en .
-e:entrepreneurialFinanceEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has entrepreneurial finance evidence assessment"@en ; rdfs:comment "An assessment of evidence considered by the account; no particular support, reliability or causal conclusion follows."@en .
-e:entrepreneurialFinanceVentureAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:EntrepreneurialVentureAccount ;
- rdfs:label "considers venture account in entrepreneurial finance"@en ; rdfs:comment "An entrepreneurial venture description considered in a finance account; no funding, incorporation or business outcome is implied."@en .
-e:entrepreneurialFinancingNeedSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingNeedAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
- rdfs:label "has entrepreneurial financing need subject"@en ; rdfs:comment "A subject considered in a financing need assessment; this also identifies a subject of the broader finance account without implying need or funding."@en .
-e:entrepreneurialFinanceDecisionSituation a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:DecisionSituation ;
- rdfs:label "considers decision situation in entrepreneurial finance"@en ; rdfs:comment "A decision situation description considered by the account, not proof of an actual choice, transaction or optimality."@en .
-e:entrepreneurialFinanceFinancialPosition a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinanceAccount ; rdfs:range e:FinancialPosition ;
- rdfs:label "considers financial position in entrepreneurial finance"@en ; rdfs:comment "An identified financial position considered by the account, without determining its bearer or attributing it to the venture."@en .
+e:EntrepreneurialVentureAccount a owl:Class ;
+    rdfs:label "Entrepreneurial venture account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical entrepreneurial activity, project or venture. It need not describe an incorporated firm, a technology business, rapid growth or an existing organisation."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/entrepreneurial-finance-foundations> a owl:Ontology ;
+    rdfs:label "Entrepreneurial finance foundations"@en ;
+    rdfs:comment "Contextual accounts of entrepreneurial activity, financing and financing needs, distinct from actual organisations, agreements, funding and outcomes."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/cobs4>,
+        <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/finance/what-is-equity-finance> ;
+    owl:imports <urn:effo:general-consolidation:core/agents>,
+        <urn:effo:general-consolidation:core/decisions>,
+        <urn:effo:general-consolidation:core/financial-instruments> .
+
+e:EntrepreneurialFinanceAccount a owl:Class ;
+    rdfs:label "Entrepreneurial finance account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financing, resources or financial decisions relating to entrepreneurial activity. It does not itself establish an investment, funding transaction, contract or financial outcome."@en ;
+    rdfs:subClassOf e:InformationContent .
+

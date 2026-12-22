@@ -2,39 +2,24 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-governance> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-governance/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-environmental-impacts>,
-             <https://w3id.org/effo/ontology/domains/environmental-climate-economics-policy-market-mechanisms>,
-             <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms> ;
- rdfs:label "Resource governance and environmental limits"@en ;
- rdfs:comment "Optional cross-domain accounts connecting resource governance, limits, market mechanisms, policy instruments and rights. No legal applicability, compliance, causation, ownership, implementation or effectiveness follows from describing an arrangement."@en ;
- rdfs:seeAlso <https://doi.org/10.4324/9781003213734>, <https://www.legislation.gov.uk/ukpga/2008/27/section/4>, <https://www.legislation.gov.uk/uksi/2020/1265/article/16>, <https://www.legislation.gov.uk/ukpga/2020/22/section/1> .
+e:EnvironmentalLimitAccount a owl:Class ;
+    rdfs:label "Environmental limit account"@en ;
+    rdfs:comment "Contextual description of a proposed, adopted, reported or hypothetical quantitative limit, target or budget concerning environmental pressure, use or condition. It is not itself an issued allowance, observed physical quantity, rule, obligation or finding that a limit applies or has been met."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:ResourceGovernanceAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Resource governance account"@en ; rdfs:comment "Contextual account of proposed, historical, reported, contested or hypothetical arrangements for access to, use of, allocation of or authority over a resource or related environmental interaction. May describe public, private, community or mixed governance; it does not imply an actual institution, ownership, legality or effectiveness."@en .
-e:EnvironmentalLimitAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Environmental limit account"@en ; rdfs:comment "Contextual description of a proposed, adopted, reported or hypothetical quantitative limit, target or budget concerning environmental pressure, use or condition. It is not itself an issued allowance, observed physical quantity, rule, obligation or finding that a limit applies or has been met."@en .
+e:ResourceGovernanceAccount a owl:Class ;
+    rdfs:label "Resource governance account"@en ;
+    rdfs:comment "Contextual account of proposed, historical, reported, contested or hypothetical arrangements for access to, use of, allocation of or authority over a resource or related environmental interaction. May describe public, private, community or mixed governance; it does not imply an actual institution, ownership, legality or effectiveness."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:resourceGovernanceSubject a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:Entity ;
- rdfs:label "has resource governance subject"@en ; rdfs:comment "Resource, system, activity, institution or other subject considered in the account; does not assert ownership or actual control."@en .
-e:resourceGovernanceContext a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:Context ;
- rdfs:label "has resource governance context"@en ; rdfs:comment "Qualifying setting, including jurisdiction, community, scenario, spatial or temporal scope; no universal applicability follows."@en .
-e:resourceGovernanceClaim a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:Proposition ;
- rdfs:label "has resource governance claim"@en ; rdfs:comment "A claim considered in the account, including rival or contested interpretations; not a statement that the claim is true."@en .
-e:resourceGovernanceSource a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has resource governance source"@en ; rdfs:comment "Versioned source of an account; its inclusion does not establish authenticity, applicability or evidential sufficiency."@en .
-e:resourceGovernanceRightsAccount a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:InstitutionalRightsArrangementAccount ;
- rdfs:label "considers resource rights arrangement"@en ; rdfs:comment "Related account of access, rights or obligations; no right, title, holder or enforceability is established by this link."@en .
-e:resourceGovernancePolicyAccount a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:EnvironmentalPolicyInstrumentAccount ;
- rdfs:label "considers environmental policy instrument"@en ; rdfs:comment "Policy-instrument account considered by the governance account; no adoption, effectiveness or legal applicability is inferred."@en .
-e:resourceGovernanceMarketMechanism a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:MarketMechanismSpecification ;
- rdfs:label "considers resource market mechanism"@en ; rdfs:comment "Market mechanism description considered by the governance account; no actual trade, price or market clearing follows."@en .
-e:resourceGovernanceLimitAccount a owl:ObjectProperty ; rdfs:domain e:ResourceGovernanceAccount ; rdfs:range e:EnvironmentalLimitAccount ;
- rdfs:label "considers environmental limit account"@en ; rdfs:comment "A proposed, reported or hypothetical limit considered within an arrangement, not proof of adoption or compliance."@en .
-e:environmentalLimitQuantity a owl:ObjectProperty ; rdfs:domain e:EnvironmentalLimitAccount ; rdfs:range e:QuantityValue ;
- rdfs:label "has environmental limit quantity"@en ; rdfs:comment "Quantity specified in the limit description, with unit represented through the existing quantity vocabulary when known. The quantity is not an observed emission or issued allowance."@en .
-e:environmentalLimitContext a owl:ObjectProperty ; rdfs:domain e:EnvironmentalLimitAccount ; rdfs:range e:Context ;
- rdfs:label "has environmental limit context"@en ; rdfs:comment "Scope of the limit description, including jurisdiction, scenario, geographical boundary or period when known. No applicability is established."@en .
-e:environmentalLimitRuleInterpretation a owl:ObjectProperty ; rdfs:domain e:EnvironmentalLimitAccount ; rdfs:range e:InstitutionalRuleInterpretationAccount ;
- rdfs:label "has environmental limit rule interpretation"@en ; rdfs:comment "Related source-qualified interpretation of a rule; does not establish that the rule is applicable, enforced, valid or satisfied."@en .
+<urn:effo:general-consolidation:domains/energy-natural-resource-economics-governance> a owl:Ontology ;
+    rdfs:label "Resource governance and environmental limits"@en ;
+    rdfs:comment "Optional cross-domain accounts connecting resource governance, limits, market mechanisms, policy instruments and rights. No legal applicability, compliance, causation, ownership, implementation or effectiveness follows from describing an arrangement."@en ;
+    rdfs:seeAlso <https://doi.org/10.4324/9781003213734>,
+        <https://www.legislation.gov.uk/ukpga/2008/27/section/4>,
+        <https://www.legislation.gov.uk/ukpga/2020/22/section/1>,
+        <https://www.legislation.gov.uk/uksi/2020/1265/article/16> ;
+    owl:imports <urn:effo:general-consolidation:domains/energy-natural-resource-economics-environmental-impacts>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-policy-market-mechanisms>,
+        <urn:effo:general-consolidation:domains/market-microstructure/market-mechanisms> .
+

@@ -3,139 +3,103 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/equilibrium-refinements> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/equilibrium-refinements/0.1.0-alpha.7> ;
- owl:imports <https://w3id.org/effo/ontology/domains/signalling-screening> ;
- rdfs:label "EFFO Phase 3.8d equilibrium refinements"@en ;
- rdfs:comment "Model-specific sequential rationality, belief consistency and equilibrium refinement assessments. No result is universally imposed."@en .
+e:BayesianOnPathAssessment a owl:Class ;
+    rdfs:label "BayesianOnPathAssessment"@en ;
+    rdfs:comment "An assessment that specified on-path conditional beliefs follow the stipulated Bayesian rule."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:CompletelyMixedPerturbation a owl:Class ;
+    rdfs:label "CompletelyMixedPerturbation"@en ;
+    rdfs:comment "A fully mixed strategy perturbation used in an explicitly specified limiting-consistency argument."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:OffPathInformationAssessment a owl:Class ;
+    rdfs:label "OffPathInformationAssessment"@en ;
+    rdfs:comment "A record of belief and sequential-rationality assessment at an information set not reached by the candidate path."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:PerfectBayesianAssessment a owl:Class ;
+    rdfs:label "PerfectBayesianAssessment"@en ;
+    rdfs:comment "An assessment under a stated perfect Bayesian equilibrium definition (which can vary across sources)."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ProperEquilibriumAssessment a owl:Class ;
+    rdfs:label "ProperEquilibriumAssessment"@en ;
+    rdfs:comment "An assessment of proper equilibrium under a specified relative-probability perturbation rule."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:RefinementConditionalRule a owl:Class ;
+    rdfs:label "RefinementConditionalRule"@en ;
+    rdfs:comment "A sourced conditional statement about refinement criteria, applicability, or existence, not an unconditional mathematical truth."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SubgamePerfectionAssessment a owl:Class ;
+    rdfs:label "SubgamePerfectionAssessment"@en ;
+    rdfs:comment "An assessment of the Nash equilibrium condition on a specified proper subgame."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:TremblingHandPerfectionAssessment a owl:Class ;
+    rdfs:label "TremblingHandPerfectionAssessment"@en ;
+    rdfs:comment "An assessment of perfect equilibrium using a specified perturbation and limiting-best-response criterion."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:beliefConsistencyAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "beliefConsistencyAssessmentStatus"@en ;
+    rdfs:comment "Status of a model-specific consistency verification."@en ;
+    rdfs:domain e:BeliefConsistencyAssessment ;
+    rdfs:range xsd:string .
+
+e:informationSetAssessmentReachability a owl:DatatypeProperty ;
+    rdfs:label "informationSetAssessmentReachability"@en ;
+    rdfs:comment "Whether the information set is reached, off-path or not determined under the candidate."@en ;
+    rdfs:domain e:InformationSetAssessment ;
+    rdfs:range xsd:string .
+
+e:refinementCandidateStatus a owl:DatatypeProperty ;
+    rdfs:label "refinementCandidateStatus"@en ;
+    rdfs:comment "Editorial verification status, not a mathematical proof."@en ;
+    rdfs:domain e:RefinementCandidate ;
+    rdfs:range xsd:string .
+
+e:sequentialEquilibriumAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "sequentialEquilibriumAssessmentStatus"@en ;
+    rdfs:comment "Assessment status; a checked status is not an automatic mathematical proof."@en ;
+    rdfs:domain e:SequentialEquilibriumAssessment ;
+    rdfs:range xsd:string .
+
+e:sequentialRationalityAssessmentStatus a owl:DatatypeProperty ;
+    rdfs:label "sequentialRationalityAssessmentStatus"@en ;
+    rdfs:comment "Status of the local best-response assessment, not a computation."@en ;
+    rdfs:domain e:SequentialRationalityAssessment ;
+    rdfs:range xsd:string .
+
+<urn:effo:general-consolidation:domains/equilibrium-refinements> a owl:Ontology ;
+    rdfs:label "EFFO Phase 3.8d equilibrium refinements"@en ;
+    rdfs:comment "Model-specific sequential rationality, belief consistency and equilibrium refinement assessments. No result is universally imposed."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/signalling-screening> .
+
+e:BeliefConsistencyAssessment a owl:Class ;
+    rdfs:label "BeliefConsistencyAssessment"@en ;
+    rdfs:comment "An assessment of compatibility between beliefs, the strategy profile and a specified consistency criterion."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:InformationSetAssessment a owl:Class ;
+    rdfs:label "InformationSetAssessment"@en ;
+    rdfs:comment "An attributed information set together with its reachability classification under an explicit candidate strategy."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:RefinementCandidate a owl:Class ;
+    rdfs:label "RefinementCandidate"@en ;
+    rdfs:comment "An assessment candidate pairing a strategy profile, conditional beliefs and a specified game; not an established equilibrium."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SequentialEquilibriumAssessment a owl:Class ;
+    rdfs:label "SequentialEquilibriumAssessment"@en ;
+    rdfs:comment "An assessment of sequential rationality and consistency of an assessment under the model-specific sequential-equilibrium definition."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SequentialRationalityAssessment a owl:Class ;
+    rdfs:label "SequentialRationalityAssessment"@en ;
+    rdfs:comment "A model-indexed evaluation of optimality at a specified information set, including information sets reached off the candidate path."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-
-e:RefinementCandidate a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RefinementCandidate"@en ; rdfs:comment "An assessment candidate pairing a strategy profile, conditional beliefs and a specified game; not an established equilibrium."@en .
-
-e:SequentialRationalityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SequentialRationalityAssessment"@en ; rdfs:comment "A model-indexed evaluation of optimality at a specified information set, including information sets reached off the candidate path."@en .
-
-e:InformationSetAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "InformationSetAssessment"@en ; rdfs:comment "An attributed information set together with its reachability classification under an explicit candidate strategy."@en .
-
-e:BeliefConsistencyAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "BeliefConsistencyAssessment"@en ; rdfs:comment "An assessment of compatibility between beliefs, the strategy profile and a specified consistency criterion."@en .
-
-e:CompletelyMixedPerturbation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CompletelyMixedPerturbation"@en ; rdfs:comment "A fully mixed strategy perturbation used in an explicitly specified limiting-consistency argument."@en .
-
-e:BayesianOnPathAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "BayesianOnPathAssessment"@en ; rdfs:comment "An assessment that specified on-path conditional beliefs follow the stipulated Bayesian rule."@en .
-
-e:SubgamePerfectionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SubgamePerfectionAssessment"@en ; rdfs:comment "An assessment of the Nash equilibrium condition on a specified proper subgame."@en .
-
-e:PerfectBayesianAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PerfectBayesianAssessment"@en ; rdfs:comment "An assessment under a stated perfect Bayesian equilibrium definition (which can vary across sources)."@en .
-
-e:SequentialEquilibriumAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SequentialEquilibriumAssessment"@en ; rdfs:comment "An assessment of sequential rationality and consistency of an assessment under the model-specific sequential-equilibrium definition."@en .
-
-e:TremblingHandPerfectionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "TremblingHandPerfectionAssessment"@en ; rdfs:comment "An assessment of perfect equilibrium using a specified perturbation and limiting-best-response criterion."@en .
-
-e:ProperEquilibriumAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ProperEquilibriumAssessment"@en ; rdfs:comment "An assessment of proper equilibrium under a specified relative-probability perturbation rule."@en .
-
-e:RefinementConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RefinementConditionalRule"@en ; rdfs:comment "A sourced conditional statement about refinement criteria, applicability, or existence, not an unconditional mathematical truth."@en .
-
-e:OffPathInformationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "OffPathInformationAssessment"@en ; rdfs:comment "A record of belief and sequential-rationality assessment at an information set not reached by the candidate path."@en .
-
-e:refinementCandidateModel a owl:ObjectProperty ; rdfs:domain e:RefinementCandidate ; rdfs:range e:ModelSpecification ; rdfs:label "refinementCandidateModel"@en ; rdfs:comment "The model in which this candidate is defined."@en .
-
-e:refinementCandidateGame a owl:ObjectProperty ; rdfs:domain e:RefinementCandidate ; rdfs:range e:SignallingCandidateOutcome ; rdfs:label "refinementCandidateGame"@en ; rdfs:comment "The game specification to which this candidate refers."@en .
-
-e:refinementCandidateStrategyClaim a owl:ObjectProperty ; rdfs:domain e:RefinementCandidate ; rdfs:range e:Proposition ; rdfs:label "refinementCandidateStrategyClaim"@en ; rdfs:comment "Explicit claim specifying the complete candidate strategy profile."@en .
-
-e:refinementCandidateBelief a owl:ObjectProperty ; rdfs:domain e:RefinementCandidate ; rdfs:range e:GamePosteriorBelief ; rdfs:label "refinementCandidateBelief"@en ; rdfs:comment "An attributed candidate belief; this link by itself establishes neither correctness nor knowledge."@en .
-
-e:refinementCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:RefinementCandidate ; rdfs:range xsd:string ; rdfs:label "refinementCandidateStatus"@en ; rdfs:comment "Editorial verification status, not a mathematical proof."@en .
-
-e:informationSetAssessmentModel a owl:ObjectProperty ; rdfs:domain e:InformationSetAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "informationSetAssessmentModel"@en ; rdfs:comment "Model indexing the information set."@en .
-
-e:informationSetAssessmentParticipant a owl:ObjectProperty ; rdfs:domain e:InformationSetAssessment ; rdfs:range e:GameParticipantAttribution ; rdfs:label "informationSetAssessmentParticipant"@en ; rdfs:comment "Participant for whom the information set is defined."@en .
-
-e:informationSetAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:InformationSetAssessment ; rdfs:range e:Proposition ; rdfs:label "informationSetAssessmentClaim"@en ; rdfs:comment "Statement specifying the information set or its histories."@en .
-
-e:informationSetAssessmentReachability a owl:DatatypeProperty ; rdfs:domain e:InformationSetAssessment ; rdfs:range xsd:string ; rdfs:label "informationSetAssessmentReachability"@en ; rdfs:comment "Whether the information set is reached, off-path or not determined under the candidate."@en .
-
-e:sequentialRationalityAssessmentModel a owl:ObjectProperty ; rdfs:domain e:SequentialRationalityAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "sequentialRationalityAssessmentModel"@en ; rdfs:comment "Model indexing the sequential rationality assessment."@en .
-
-e:sequentialRationalityAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:SequentialRationalityAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "sequentialRationalityAssessmentCandidate"@en ; rdfs:comment "Candidate being evaluated for sequential rationality."@en .
-
-e:sequentialRationalityAssessmentInformation a owl:ObjectProperty ; rdfs:domain e:SequentialRationalityAssessment ; rdfs:range e:InformationSetAssessment ; rdfs:label "sequentialRationalityAssessmentInformation"@en ; rdfs:comment "Information set where optimality is assessed."@en .
-
-e:sequentialRationalityAssessmentBestResponseClaim a owl:ObjectProperty ; rdfs:domain e:SequentialRationalityAssessment ; rdfs:range e:Proposition ; rdfs:label "sequentialRationalityAssessmentBestResponseClaim"@en ; rdfs:comment "Explicit conditional best-response claim at this information set."@en .
-
-e:sequentialRationalityAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:SequentialRationalityAssessment ; rdfs:range xsd:string ; rdfs:label "sequentialRationalityAssessmentStatus"@en ; rdfs:comment "Status of the local best-response assessment, not a computation."@en .
-
-e:beliefConsistencyAssessmentModel a owl:ObjectProperty ; rdfs:domain e:BeliefConsistencyAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "beliefConsistencyAssessmentModel"@en ; rdfs:comment "Model indexing belief consistency."@en .
-
-e:beliefConsistencyAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:BeliefConsistencyAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "beliefConsistencyAssessmentCandidate"@en ; rdfs:comment "Candidate to which consistency test refers."@en .
-
-e:beliefConsistencyAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:BeliefConsistencyAssessment ; rdfs:range e:Proposition ; rdfs:label "beliefConsistencyAssessmentClaim"@en ; rdfs:comment "Criterion and resulting claim for consistency of the assessment."@en .
-
-e:beliefConsistencyAssessmentPerturbation a owl:ObjectProperty ; rdfs:domain e:BeliefConsistencyAssessment ; rdfs:range e:CompletelyMixedPerturbation ; rdfs:label "beliefConsistencyAssessmentPerturbation"@en ; rdfs:comment "A perturbation supporting the stated limiting-consistency claim."@en .
-
-e:beliefConsistencyAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:BeliefConsistencyAssessment ; rdfs:range xsd:string ; rdfs:label "beliefConsistencyAssessmentStatus"@en ; rdfs:comment "Status of a model-specific consistency verification."@en .
-
-e:completelyMixedPerturbationModel a owl:ObjectProperty ; rdfs:domain e:CompletelyMixedPerturbation ; rdfs:range e:ModelSpecification ; rdfs:label "completelyMixedPerturbationModel"@en ; rdfs:comment "Model under which a completely mixed perturbation is specified."@en .
-
-e:completelyMixedPerturbationClaim a owl:ObjectProperty ; rdfs:domain e:CompletelyMixedPerturbation ; rdfs:range e:Proposition ; rdfs:label "completelyMixedPerturbationClaim"@en ; rdfs:comment "Claim describing positivity, convergence and compatibility of the perturbation sequence."@en .
-
-e:bayesianOnPathAssessmentModel a owl:ObjectProperty ; rdfs:domain e:BayesianOnPathAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "bayesianOnPathAssessmentModel"@en ; rdfs:comment "Model indexing conditional Bayesian assessment."@en .
-
-e:bayesianOnPathAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:BayesianOnPathAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "bayesianOnPathAssessmentCandidate"@en ; rdfs:comment "Candidate whose on-path beliefs are assessed."@en .
-
-e:bayesianOnPathAssessmentInformation a owl:ObjectProperty ; rdfs:domain e:BayesianOnPathAssessment ; rdfs:range e:InformationSetAssessment ; rdfs:label "bayesianOnPathAssessmentInformation"@en ; rdfs:comment "Reached information set where Bayes rule is evaluated."@en .
-
-e:bayesianOnPathAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:BayesianOnPathAssessment ; rdfs:range e:Proposition ; rdfs:label "bayesianOnPathAssessmentClaim"@en ; rdfs:comment "Explicit Bayesian updating assessment for a positive-probability information set."@en .
-
-e:subgamePerfectionAssessmentModel a owl:ObjectProperty ; rdfs:domain e:SubgamePerfectionAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "subgamePerfectionAssessmentModel"@en ; rdfs:comment "Model indexing the proper subgame."@en .
-
-e:subgamePerfectionAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:SubgamePerfectionAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "subgamePerfectionAssessmentCandidate"@en ; rdfs:comment "Candidate to be tested on the proper subgame."@en .
-
-e:subgamePerfectionAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:SubgamePerfectionAssessment ; rdfs:range e:Proposition ; rdfs:label "subgamePerfectionAssessmentClaim"@en ; rdfs:comment "Nash condition for the specified proper subgame."@en .
-
-e:perfectBayesianAssessmentPBEModel a owl:ObjectProperty ; rdfs:domain e:PerfectBayesianAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "perfectBayesianAssessmentPBEModel"@en ; rdfs:comment "Model specifying a particular perfect Bayesian equilibrium definition."@en .
-
-e:perfectBayesianAssessmentPBECandidate a owl:ObjectProperty ; rdfs:domain e:PerfectBayesianAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "perfectBayesianAssessmentPBECandidate"@en ; rdfs:comment "Assessment candidate for perfect Bayesian equilibrium."@en .
-
-e:perfectBayesianAssessmentPBEDefinition a owl:ObjectProperty ; rdfs:domain e:PerfectBayesianAssessment ; rdfs:range e:Proposition ; rdfs:label "perfectBayesianAssessmentPBEDefinition"@en ; rdfs:comment "Explicit PBE criterion to avoid silently choosing among non-equivalent definitions."@en .
-
-e:perfectBayesianAssessmentPBESequential a owl:ObjectProperty ; rdfs:domain e:PerfectBayesianAssessment ; rdfs:range e:SequentialRationalityAssessment ; rdfs:label "perfectBayesianAssessmentPBESequential"@en ; rdfs:comment "Sequential rationality assessment required by the stated definition."@en .
-
-e:perfectBayesianAssessmentPBEOnPath a owl:ObjectProperty ; rdfs:domain e:PerfectBayesianAssessment ; rdfs:range e:BayesianOnPathAssessment ; rdfs:label "perfectBayesianAssessmentPBEOnPath"@en ; rdfs:comment "Bayes-on-path condition required by the stated definition."@en .
-
-e:sequentialEquilibriumAssessmentSEModel a owl:ObjectProperty ; rdfs:domain e:SequentialEquilibriumAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "sequentialEquilibriumAssessmentSEModel"@en ; rdfs:comment "Model indexing sequential equilibrium assessment."@en .
-
-e:sequentialEquilibriumAssessmentSECandidate a owl:ObjectProperty ; rdfs:domain e:SequentialEquilibriumAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "sequentialEquilibriumAssessmentSECandidate"@en ; rdfs:comment "Candidate under assessment for sequential equilibrium."@en .
-
-e:sequentialEquilibriumAssessmentSESequential a owl:ObjectProperty ; rdfs:domain e:SequentialEquilibriumAssessment ; rdfs:range e:SequentialRationalityAssessment ; rdfs:label "sequentialEquilibriumAssessmentSESequential"@en ; rdfs:comment "An information-set-specific sequential rationality assessment."@en .
-
-e:sequentialEquilibriumAssessmentSEConsistency a owl:ObjectProperty ; rdfs:domain e:SequentialEquilibriumAssessment ; rdfs:range e:BeliefConsistencyAssessment ; rdfs:label "sequentialEquilibriumAssessmentSEConsistency"@en ; rdfs:comment "Consistency assessment tied to the same candidate and model."@en .
-
-e:sequentialEquilibriumAssessmentStatus a owl:DatatypeProperty ; rdfs:domain e:SequentialEquilibriumAssessment ; rdfs:range xsd:string ; rdfs:label "sequentialEquilibriumAssessmentStatus"@en ; rdfs:comment "Assessment status; a checked status is not an automatic mathematical proof."@en .
-
-e:tremblingHandPerfectionAssessmentTHModel a owl:ObjectProperty ; rdfs:domain e:TremblingHandPerfectionAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "tremblingHandPerfectionAssessmentTHModel"@en ; rdfs:comment "Model for a trembling-hand perfection criterion."@en .
-
-e:tremblingHandPerfectionAssessmentTHCandidate a owl:ObjectProperty ; rdfs:domain e:TremblingHandPerfectionAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "tremblingHandPerfectionAssessmentTHCandidate"@en ; rdfs:comment "Candidate under trembling-hand assessment."@en .
-
-e:tremblingHandPerfectionAssessmentTHPerturbation a owl:ObjectProperty ; rdfs:domain e:TremblingHandPerfectionAssessment ; rdfs:range e:CompletelyMixedPerturbation ; rdfs:label "tremblingHandPerfectionAssessmentTHPerturbation"@en ; rdfs:comment "Fully mixed perturbations required for the stated criterion."@en .
-
-e:tremblingHandPerfectionAssessmentTHClaim a owl:ObjectProperty ; rdfs:domain e:TremblingHandPerfectionAssessment ; rdfs:range e:Proposition ; rdfs:label "tremblingHandPerfectionAssessmentTHClaim"@en ; rdfs:comment "Stated limit and best-response conditions."@en .
-
-e:properEquilibriumAssessmentModel a owl:ObjectProperty ; rdfs:domain e:ProperEquilibriumAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "properEquilibriumAssessmentModel"@en ; rdfs:comment "Model for proper-equilibrium assessment."@en .
-
-e:properEquilibriumAssessmentCandidate a owl:ObjectProperty ; rdfs:domain e:ProperEquilibriumAssessment ; rdfs:range e:RefinementCandidate ; rdfs:label "properEquilibriumAssessmentCandidate"@en ; rdfs:comment "Candidate under proper-equilibrium assessment."@en .
-
-e:properEquilibriumAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:ProperEquilibriumAssessment ; rdfs:range e:Proposition ; rdfs:label "properEquilibriumAssessmentClaim"@en ; rdfs:comment "Relative tremble order criterion within the selected definition."@en .
-
-e:offPathInformationAssessmentModel a owl:ObjectProperty ; rdfs:domain e:OffPathInformationAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "offPathInformationAssessmentModel"@en ; rdfs:comment "Model of off-path assessment."@en .
-
-e:offPathInformationAssessmentInformation a owl:ObjectProperty ; rdfs:domain e:OffPathInformationAssessment ; rdfs:range e:InformationSetAssessment ; rdfs:label "offPathInformationAssessmentInformation"@en ; rdfs:comment "An information set classified as off-path."@en .
-
-e:offPathInformationAssessmentBelief a owl:ObjectProperty ; rdfs:domain e:OffPathInformationAssessment ; rdfs:range e:GamePosteriorBelief ; rdfs:label "offPathInformationAssessmentBelief"@en ; rdfs:comment "Belief assigned at that off-path information set."@en .
-
-e:offPathInformationAssessmentRationality a owl:ObjectProperty ; rdfs:domain e:OffPathInformationAssessment ; rdfs:range e:SequentialRationalityAssessment ; rdfs:label "offPathInformationAssessmentRationality"@en ; rdfs:comment "Sequential rationality check at the off-path information set."@en .
-
-e:refinementConditionalRulePremise a owl:ObjectProperty ; rdfs:domain e:RefinementConditionalRule ; rdfs:range e:Proposition ; rdfs:label "refinementConditionalRulePremise"@en ; rdfs:comment "A registered premise of a sourced conditional result."@en .
-
-e:refinementConditionalRuleConclusion a owl:ObjectProperty ; rdfs:domain e:RefinementConditionalRule ; rdfs:range e:Proposition ; rdfs:label "refinementConditionalRuleConclusion"@en ; rdfs:comment "Conclusion of a conditional result."@en .
-
-e:refinementConditionalRuleSource a owl:ObjectProperty ; rdfs:domain e:RefinementConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "refinementConditionalRuleSource"@en ; rdfs:comment "Versioned source backing the recorded result."@en .

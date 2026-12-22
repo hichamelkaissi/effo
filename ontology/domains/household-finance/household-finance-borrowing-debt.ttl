@@ -1,37 +1,36 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/household-finance-borrowing-debt> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/household-finance-borrowing-debt/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/household-finance-saving-investment> ;
- rdfs:label "Household borrowing, debt and repayment"@en ;
- rdfs:comment "Contextual descriptions of household borrowing, debt, repayment and assessments, separate from actual obligations, payment events and legal determinations."@en ;
- rdfs:seeAlso <https://handbook.fca.org.uk/handbook/conc5/conc5s6>, <https://handbook.fca.org.uk/handbook/mcob13> .
-e:HouseholdBorrowingAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
- rdfs:label "Household borrowing account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical household borrowing or access to credit. It does not establish a loan, obligation, eligibility or receipt of funds."@en .
-e:HouseholdDebtAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinancialPositionAccount ;
- rdfs:label "Household debt account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical household debt or liabilities. It is not itself a financial liability position, an obligation or proof that a household owes a debt."@en .
-e:HouseholdRepaymentAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
- rdfs:label "Household repayment account"@en ; rdfs:comment "A contextual description of reported, planned, contractual-as-described, modelled or hypothetical repayment. It is not itself an actual payment, discharge, default or legal decision."@en .
-e:HouseholdCreditAffordabilityAssessment a owl:Class ; rdfs:subClassOf e:HouseholdFinancialAssessment ;
- rdfs:label "Household credit affordability assessment"@en ; rdfs:comment "A contextual assessment of capacity or potential difficulty in meeting credit commitments, according to a specified or implicit method and perspective; it does not establish approval, legal compliance, solvency or future repayment."@en .
-e:HouseholdArrearsAssessment a owl:Class ; rdfs:subClassOf e:HouseholdFinancialAssessment ;
- rdfs:label "Household arrears assessment"@en ; rdfs:comment "A contextual assessment of reported, modelled or hypothetical overdue commitments or payment shortfalls. It does not establish an actual missed payment, default, legal breach or financial distress."@en .
-e:householdBorrowingDebtAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdBorrowingAccount ; rdfs:range e:HouseholdDebtAccount ; rdfs:subPropertyOf e:householdFinancePositionAccount ;
- rdfs:label "considers debt account in household borrowing"@en ; rdfs:comment "A debt description considered in a borrowing account; it does not imply an actual debt or borrowing."@en .
-e:householdBorrowingDebtInstrument a owl:ObjectProperty ; rdfs:domain e:HouseholdBorrowingAccount ; rdfs:range e:DebtInstrument ;
- rdfs:label "considers debt instrument in household borrowing"@en ; rdfs:comment "An identified debt instrument considered in a borrowing account; the link does not establish a household's participation or a binding agreement."@en .
-e:householdDebtFinancialLiabilityPosition a owl:ObjectProperty ; rdfs:domain e:HouseholdDebtAccount ; rdfs:range e:FinancialLiabilityPosition ; rdfs:subPropertyOf e:householdFinanceRelatedFinancialPosition ;
- rdfs:label "considers financial liability position in household debt account"@en ; rdfs:comment "An identified financial liability position considered in a debt description; the link does not establish its bearer, household responsibility or current enforceability."@en .
-e:householdDebtObligation a owl:ObjectProperty ; rdfs:domain e:HouseholdDebtAccount ; rdfs:range e:EconomicObligation ;
- rdfs:label "considers obligation in household debt account"@en ; rdfs:comment "An identified obligation considered in a debt account, without identifying its obligor or determining whether it remains enforceable."@en .
-e:householdDebtRepaymentAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdDebtAccount ; rdfs:range e:HouseholdRepaymentAccount ;
- rdfs:label "considers repayment in household debt account"@en ; rdfs:comment "A repayment description considered with a debt account, not proof that a payment was made or an obligation discharged."@en .
-e:householdCreditAffordabilityBudget a owl:ObjectProperty ; rdfs:domain e:HouseholdCreditAffordabilityAssessment ; rdfs:range e:HouseholdBudgetAccount ;
- rdfs:label "considers budget in household credit affordability assessment"@en ; rdfs:comment "A budget description considered by the affordability assessment; it need not be complete, accurate or decisive."@en .
-e:householdCreditAffordabilityDebtAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdCreditAffordabilityAssessment ; rdfs:range e:HouseholdDebtAccount ;
- rdfs:label "considers debt in household credit affordability assessment"@en ; rdfs:comment "A debt description considered in an affordability assessment, without establishing a debt or a conclusion about affordability."@en .
-e:householdArrearsRepaymentAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdArrearsAssessment ; rdfs:range e:HouseholdRepaymentAccount ;
- rdfs:label "considers repayment in household arrears assessment"@en ; rdfs:comment "A repayment description considered by an arrears assessment, without establishing a shortfall or missed payment."@en .
-e:householdRepaymentContractualCashFlow a owl:ObjectProperty ; rdfs:domain e:HouseholdRepaymentAccount ; rdfs:range e:ContractualCashFlow ;
- rdfs:label "considers contractual cash flow in household repayment account"@en ; rdfs:comment "A contractual cash flow description considered in the account, without establishing an executed payment, its applicability or its legal effect."@en .
+
+e:HouseholdArrearsAssessment a owl:Class ;
+    rdfs:label "Household arrears assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, modelled or hypothetical overdue commitments or payment shortfalls. It does not establish an actual missed payment, default, legal breach or financial distress."@en ;
+    rdfs:subClassOf e:HouseholdFinancialAssessment .
+
+e:HouseholdBorrowingAccount a owl:Class ;
+    rdfs:label "Household borrowing account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical household borrowing or access to credit. It does not establish a loan, obligation, eligibility or receipt of funds."@en ;
+    rdfs:subClassOf e:HouseholdFinanceAccount .
+
+e:HouseholdCreditAffordabilityAssessment a owl:Class ;
+    rdfs:label "Household credit affordability assessment"@en ;
+    rdfs:comment "A contextual assessment of capacity or potential difficulty in meeting credit commitments, according to a specified or implicit method and perspective; it does not establish approval, legal compliance, solvency or future repayment."@en ;
+    rdfs:subClassOf e:HouseholdFinancialAssessment .
+
+e:HouseholdDebtAccount a owl:Class ;
+    rdfs:label "Household debt account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical household debt or liabilities. It is not itself a financial liability position, an obligation or proof that a household owes a debt."@en ;
+    rdfs:subClassOf e:HouseholdFinancialPositionAccount .
+
+e:HouseholdRepaymentAccount a owl:Class ;
+    rdfs:label "Household repayment account"@en ;
+    rdfs:comment "A contextual description of reported, planned, contractual-as-described, modelled or hypothetical repayment. It is not itself an actual payment, discharge, default or legal decision."@en ;
+    rdfs:subClassOf e:HouseholdFinanceAccount .
+
+<urn:effo:general-consolidation:domains/household-finance-borrowing-debt> a owl:Ontology ;
+    rdfs:label "Household borrowing, debt and repayment"@en ;
+    rdfs:comment "Contextual descriptions of household borrowing, debt, repayment and assessments, separate from actual obligations, payment events and legal determinations."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/conc5/conc5s6>,
+        <https://handbook.fca.org.uk/handbook/mcob13> ;
+    owl:imports <urn:effo:general-consolidation:domains/household-finance-saving-investment> .
+

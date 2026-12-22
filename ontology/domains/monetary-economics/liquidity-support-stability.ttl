@@ -1,100 +1,19 @@
-# MEC6: liquidity support, stability and monetary-fiscal interactions; source-qualified information, not canonical facts.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/monetary-economics/liquidity-support-stability> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/monetary-economics/liquidity-support-stability/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/monetary-economics/monetary-policy-frameworks>,
-             <https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity>,
-             <https://w3id.org/effo/ontology/domains/banking-risk-response>,
-             <https://w3id.org/effo/ontology/domains/financial-network-foundations>,
-             <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment>,
-             <https://w3id.org/effo/ontology/domains/public-economics/fiscal-positions-and-scenarios> ;
- rdfs:label "EFFO liquidity support and financial-stability assessments"@en ;
- rdfs:comment "MEC6 composes central-bank operations, banking liquidity, financial networks, prudential regulation and fiscal financing. It represents descriptions of ordinary and exceptional assistance, eligibility, contingent facilities, crisis risks, competing theories and source-qualified claims, including non-financial resource-sharing arrangements. A facility, a modelled intervention, an observed loan, a solvency assessment, a regulatory classification and a fiscal guarantee are not interchangeable. No universal lender-of-last-resort rule, collateral eligibility, borrowing right, support success or populated knowledge graph is asserted."@en .
-
 e:LiquiditySupportStabilityAssessmentSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Liquidity support and stability assessment specification"@en ;
- rdfs:comment "An incomplete, proposed, reported, contested or hypothetical description of liquidity support, crisis response, institutional interdependence or monetary-fiscal exposure; an information object, not a loan transaction, cash flow, bank, central-bank policy decision, legal permission, proved contagion or welfare result."@en .
+    rdfs:label "Liquidity support and stability assessment specification"@en ;
+    rdfs:comment "An incomplete, proposed, reported, contested or hypothetical description of liquidity support, crisis response, institutional interdependence or monetary-fiscal exposure; an information object, not a loan transaction, cash flow, bank, central-bank policy decision, legal permission, proved contagion or welfare result."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:liquiditySupportOperation a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:CentralBankOperationAssessmentSpecification ;
- rdfs:label "liquiditySupportOperation"@en ;
- rdfs:comment "MEC3 description of an operation; not evidence of an actual drawdown."@en .
+<urn:effo:general-consolidation:domains/monetary-economics/liquidity-support-stability> a owl:Ontology ;
+    rdfs:label "EFFO liquidity support and financial-stability assessments"@en ;
+    rdfs:comment "MEC6 composes central-bank operations, banking liquidity, financial networks, prudential regulation and fiscal financing. It represents descriptions of ordinary and exceptional assistance, eligibility, contingent facilities, crisis risks, competing theories and source-qualified claims, including non-financial resource-sharing arrangements. A facility, a modelled intervention, an observed loan, a solvency assessment, a regulatory classification and a fiscal guarantee are not interchangeable. No universal lender-of-last-resort rule, collateral eligibility, borrowing right, support success or populated knowledge graph is asserted."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/banking-balance-sheet-liquidity>,
+        <urn:effo:general-consolidation:domains/banking-risk-response>,
+        <urn:effo:general-consolidation:domains/financial-institutions-regulation/prudential-assessment>,
+        <urn:effo:general-consolidation:domains/financial-network-foundations>,
+        <urn:effo:general-consolidation:domains/monetary-economics/monetary-policy-frameworks>,
+        <urn:effo:general-consolidation:domains/public-economics/fiscal-positions-and-scenarios> .
 
-e:liquiditySupportFramework a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:MonetaryPolicyFrameworkAssessmentSpecification ;
- rdfs:label "liquiditySupportFramework"@en ;
- rdfs:comment "MEC5 account of the policy framework; neither a legal authority nor an optimal policy."@en .
-
-e:liquiditySupportFacilityAccount a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "liquiditySupportFacilityAccount"@en ;
- rdfs:comment "Description of facility terms or access; no facility eligibility or granted credit is inferred."@en .
-
-e:liquiditySupportFundingScenario a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:FundingLiquidityScenarioSpecification ;
- rdfs:label "liquiditySupportFundingScenario"@en ;
- rdfs:comment "Banking liquidity scenario, not an observed liquidity shortfall or insolvency."@en .
-
-e:liquiditySupportRiskResponse a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:RiskResponseSpecification ;
- rdfs:label "liquiditySupportRiskResponse"@en ;
- rdfs:comment "Related modelled risk response, not an implemented rescue."@en .
-
-e:liquiditySupportCollateralAccount a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "liquiditySupportCollateralAccount"@en ;
- rdfs:comment "Contextual collateral and haircut assessment, never automatic eligibility or Basel HQLA."@en .
-
-e:liquiditySupportNetworkAccount a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:FinancialNetworkSnapshot ;
- rdfs:label "liquiditySupportNetworkAccount"@en ;
- rdfs:comment "Attributed financial network snapshot, not complete or verified contagion."@en .
-
-e:liquiditySupportPrudentialAccount a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:PrudentialAssessmentSpecification ;
- rdfs:label "liquiditySupportPrudentialAccount"@en ;
- rdfs:comment "Prudential assessment from a specified supervisory context; not monetary-policy authority."@en .
-
-e:liquiditySupportFiscalPosition a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:FiscalPositionAssessmentSpecification ;
- rdfs:label "liquiditySupportFiscalPosition"@en ;
- rdfs:comment "Related PET fiscal financing or risk account; not a treasury guarantee or fiscal transfer."@en .
-
-e:liquiditySupportFinancialPosition a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:FinancialPosition ;
- rdfs:label "liquiditySupportFinancialPosition"@en ;
- rdfs:comment "Related financial position; this link asserts no new lending or cash movement."@en .
-
-e:liquiditySupportAuthorityAccount a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "liquiditySupportAuthorityAccount"@en ;
- rdfs:comment "Mandate, legal applicability or governance description requiring separate assessment."@en .
-
-e:liquiditySupportContext a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:Context ;
- rdfs:label "liquiditySupportContext"@en ;
- rdfs:comment "Jurisdiction, time, eligible counterparties and hypothetical or observed scenario."@en .
-
-e:liquiditySupportSource a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "liquiditySupportSource"@en ;
- rdfs:comment "Versioned source whose publication does not prove its claims."@en .
-
-e:liquiditySupportModel a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:ModelSpecification ;
- rdfs:label "liquiditySupportModel"@en ;
- rdfs:comment "Formal scenario or model, whose premises and validity remain assessable."@en .
-
-e:liquiditySupportProposition a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:Proposition ;
- rdfs:label "liquiditySupportProposition"@en ;
- rdfs:comment "Competing claims about liquidity support, solvency, stability, costs or moral hazard."@en .
-
-e:liquiditySupportEvidenceAssessment a owl:ObjectProperty ;
- rdfs:domain e:LiquiditySupportStabilityAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "liquiditySupportEvidenceAssessment"@en ;
- rdfs:comment "Independent evaluation of evidence, not automatic truth or compliance."@en .

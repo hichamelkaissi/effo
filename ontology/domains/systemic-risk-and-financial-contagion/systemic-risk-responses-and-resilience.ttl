@@ -2,49 +2,33 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/systemic-risk-responses-and-resilience> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-risk-responses-and-resilience/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/systemic-risk-measurement-and-stress-analysis>, <https://w3id.org/effo/ontology/domains/banking-risk-response> ;
- rdfs:label "Systemic risk responses and resilience"@en ;
- rdfs:comment "Contextual descriptions of systemic risk responses, policy interventions, their possible effects and system resilience. No response execution, legal authority, effectiveness, risk reduction or actual resilience follows from a description."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1998/11/section/9C>, <https://www.fsb.org/2024/04/key-attributes-of-effective-resolution-regimes-for-financial-institutions-revised-version-2024/> .
+e:SystemicPolicyEffectAssessment a owl:Class ;
+    rdfs:label "Systemic policy effect assessment"@en ;
+    rdfs:comment "A context- and evidence-qualified assessment or hypothesis about possible systemic consequences of a policy intervention, including benefits, costs and unintended effects. Association does not establish the intervention, its causation or its effectiveness."@en ;
+    rdfs:subClassOf e:PolicyEffectAssessment,
+        e:SystemicRiskAssessment .
 
-e:SystemicRiskResponseSpecification a owl:Class ; rdfs:subClassOf e:RiskResponseSpecification ;
- rdfs:label "Systemic risk response specification"@en ; rdfs:comment "A contextual description of a possible, proposed, reported or contested response to system-wide risk or disruption, including public, private or collective responses. It does not establish a decision, implementation, effectiveness, legal duty or risk reduction."@en .
-e:SystemicPolicyInterventionDescription a owl:Class ; rdfs:subClassOf e:SystemicRiskResponseSpecification, e:PolicyInterventionDescription ;
- rdfs:label "Systemic policy intervention description"@en ; rdfs:comment "A contextual description of a possible, proposed or reported policy intervention considered in relation to system-wide risk or disruption. It does not establish adoption, legal authority, implementation, effectiveness or institutional mandate."@en .
-e:SystemicResilienceAssessment a owl:Class ; rdfs:subClassOf e:SystemicRiskAssessment ;
- rdfs:label "Systemic resilience assessment"@en ; rdfs:comment "A contextual assessment of a system's potential or observed capacity to withstand, adapt to or recover from disturbances. An assessment does not establish that resilience exists, has improved or is measurable by any universal criterion."@en .
-e:SystemicPolicyEffectAssessment a owl:Class ; rdfs:subClassOf e:SystemicRiskAssessment, e:PolicyEffectAssessment ;
- rdfs:label "Systemic policy effect assessment"@en ; rdfs:comment "A context- and evidence-qualified assessment or hypothesis about possible systemic consequences of a policy intervention, including benefits, costs and unintended effects. Association does not establish the intervention, its causation or its effectiveness."@en .
+e:SystemicPolicyInterventionDescription a owl:Class ;
+    rdfs:label "Systemic policy intervention description"@en ;
+    rdfs:comment "A contextual description of a possible, proposed or reported policy intervention considered in relation to system-wide risk or disruption. It does not establish adoption, legal authority, implementation, effectiveness or institutional mandate."@en ;
+    rdfs:subClassOf e:PolicyInterventionDescription,
+        e:SystemicRiskResponseSpecification .
 
-e:systemicRiskResponseSubject a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:Entity ; rdfs:subPropertyOf e:responseSubject ;
- rdfs:label "considers subject in systemic risk response"@en ; rdfs:comment "A system, institution, population, market or other subject considered by the response, without asserting who decided or acted."@en .
-e:systemicRiskResponseRiskSituation a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:SystemicRiskSituationSpecification ; rdfs:subPropertyOf e:responseTrigger ;
- rdfs:label "considers systemic risk situation in systemic risk response"@en ; rdfs:comment "A risk description considered by the response, without establishing the risk or a causal trigger."@en .
-e:systemicRiskResponseStressAnalysis a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:SystemicStressAnalysisSpecification ; rdfs:subPropertyOf e:responseTrigger ;
- rdfs:label "considers systemic stress analysis in systemic risk response"@en ; rdfs:comment "An analysis considered in a response; neither its execution nor its scenario outcomes are established."@en .
-e:systemicRiskResponseExpectedEffect a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:responseExpectedEffect ;
- rdfs:label "considers expected effect in systemic risk response"@en ; rdfs:comment "An attributed proposition about a possible intended or unintended consequence, without asserting it occurred or that the response was effective."@en .
-e:systemicRiskResponseCondition a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:responseCondition ;
- rdfs:label "considers condition in systemic risk response"@en ; rdfs:comment "A proposed condition or assumption relevant to a response; the condition is not established."@en .
-e:systemicRiskResponseContext a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:Context ; rdfs:subPropertyOf e:responseContext ;
- rdfs:label "has systemic risk response context"@en ; rdfs:comment "A temporal, institutional, jurisdictional, model or other context qualifying a response; no applicability is inferred."@en .
-e:systemicRiskResponseSource a owl:ObjectProperty ; rdfs:domain e:SystemicRiskResponseSpecification ; rdfs:range e:SourceVersion ; rdfs:subPropertyOf e:responseSource ;
- rdfs:label "has systemic risk response source"@en ; rdfs:comment "A source version associated with a response description, without implying accuracy or truth."@en .
-e:systemicResilienceAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:SystemicResilienceAssessment ; rdfs:range e:Entity ;
- rdfs:label "considers subject in systemic resilience assessment"@en ; rdfs:comment "A system, service, population or other subject considered; no resilience or actual disruption follows."@en .
-e:systemicResilienceAssessmentStressAnalysis a owl:ObjectProperty ; rdfs:domain e:SystemicResilienceAssessment ; rdfs:range e:SystemicStressAnalysisSpecification ;
- rdfs:label "considers systemic stress analysis in systemic resilience assessment"@en ; rdfs:comment "An optional stress analysis considered by the assessment; the analysis does not demonstrate resilience or realised outcomes."@en .
-e:systemicResilienceAssessmentResponse a owl:ObjectProperty ; rdfs:domain e:SystemicResilienceAssessment ; rdfs:range e:SystemicRiskResponseSpecification ;
- rdfs:label "considers response in systemic resilience assessment"@en ; rdfs:comment "A response description considered by the assessment, without asserting implementation, capacity or effectiveness."@en .
-e:systemicResilienceAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SystemicResilienceAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicRiskAssessmentProposition ;
- rdfs:label "considers proposition in systemic resilience assessment"@en ; rdfs:comment "An attributed, modelled or disputed claim about resilience, its conditions or limitations; it is not asserted by the link."@en .
-e:systemicResilienceAssessmentEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SystemicResilienceAssessment ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "considers evidence assessment in systemic resilience assessment"@en ; rdfs:comment "A related appraisal of evidence, which need not support the assessment or demonstrate actual resilience."@en .
-e:systemicPolicyEffectAssessmentIntervention a owl:ObjectProperty ; rdfs:domain e:SystemicPolicyEffectAssessment ; rdfs:range e:PolicyInterventionDescription ; rdfs:subPropertyOf e:policyEffectAssessmentIntervention ;
- rdfs:label "considers intervention in systemic policy effect assessment"@en ; rdfs:comment "A policy intervention description considered in an assessment, without establishing enactment, implementation or causation."@en .
-e:systemicPolicyEffectAssessmentAlternative a owl:ObjectProperty ; rdfs:domain e:SystemicPolicyEffectAssessment ; rdfs:range e:InformationContent ; rdfs:subPropertyOf e:policyEffectAssessmentAlternative ;
- rdfs:label "considers alternative in systemic policy effect assessment"@en ; rdfs:comment "A counterfactual, alternative policy or scenario description, not an established comparison or realised outcome."@en .
-e:systemicPolicyEffectAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:SystemicPolicyEffectAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicRiskAssessmentProposition ;
- rdfs:label "considers proposition in systemic policy effect assessment"@en ; rdfs:comment "A claim about possible policy effects, distribution or uncertainty; the association does not assert the claim."@en .
+e:SystemicResilienceAssessment a owl:Class ;
+    rdfs:label "Systemic resilience assessment"@en ;
+    rdfs:comment "A contextual assessment of a system's potential or observed capacity to withstand, adapt to or recover from disturbances. An assessment does not establish that resilience exists, has improved or is measurable by any universal criterion."@en ;
+    rdfs:subClassOf e:SystemicRiskAssessment .
+
+<urn:effo:general-consolidation:domains/systemic-risk-responses-and-resilience> a owl:Ontology ;
+    rdfs:label "Systemic risk responses and resilience"@en ;
+    rdfs:comment "Contextual descriptions of systemic risk responses, policy interventions, their possible effects and system resilience. No response execution, legal authority, effectiveness, risk reduction or actual resilience follows from a description."@en ;
+    rdfs:seeAlso <https://www.fsb.org/2024/04/key-attributes-of-effective-resolution-regimes-for-financial-institutions-revised-version-2024/>,
+        <https://www.legislation.gov.uk/ukpga/1998/11/section/9C> ;
+    owl:imports <urn:effo:general-consolidation:domains/banking-risk-response>,
+        <urn:effo:general-consolidation:domains/systemic-risk-measurement-and-stress-analysis> .
+
+e:SystemicRiskResponseSpecification a owl:Class ;
+    rdfs:label "Systemic risk response specification"@en ;
+    rdfs:comment "A contextual description of a possible, proposed, reported or contested response to system-wide risk or disruption, including public, private or collective responses. It does not establish a decision, implementation, effectiveness, legal duty or risk reduction."@en ;
+    rdfs:subClassOf e:RiskResponseSpecification .
+
