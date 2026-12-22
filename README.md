@@ -43,7 +43,7 @@ flowchart TB
 
 The shared query profile groups reviewed roles for scope, propositions, documentary sources, subject matter, evidence, model specifications and assessment methods. For new records, use a shared predicate where it fits and assert the required domain types explicitly. Use the specialised path wherever its shape requires it. Validate asserted data before materialising shared query links.
 
-For new actuarial evidence records, use `hasEvidence`, assert the specialised assessment type and supply the standard assessment fields. Existing graphs can keep using the [published actuarial entry point](ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance.ttl) and the shared query profile with their original predicates.
+For new actuarial evidence records, use `hasEvidence`, assert the specialised assessment type and supply the standard assessment fields. Existing graphs can keep using the [published actuarial entry point](ontology/domains/actuarial-finance-insurance/actuarial-finance-insurance.ttl) and the shared query profile with their original predicates. The [property retirement registry](registry/governance/property-retirements.json) records the replacement predicates, required types and compatibility paths.
 
 ## Run the checks
 
