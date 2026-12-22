@@ -2,40 +2,24 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/environmental-climate-economics-climate-risk> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-climate-risk/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-foundations>, <https://w3id.org/effo/ontology/domains/risk-management/risk-measurement> ;
- rdfs:label "EFFO climate economy interactions and risks (EC5)"@en ;
- rdfs:comment "Open-world accounts of climate-related hazards, exposure, susceptibility and candidate impact channels. Physical and transition drivers may overlap, and novel drivers remain admissible. No realised loss, causal validity, probability, systemic materiality or regulatory applicability is inferred."@en ;
- rdfs:seeAlso <https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/60>, <https://www.ipcc.ch/report/ar6/syr/>, <https://search.worldcat.org/isbn/9780300189773> .
+e:ClimateImpactAccount a owl:Class ;
+    rdfs:label "Climate impact account"@en ;
+    rdfs:comment "Attributed description of a potential, modelled or reported consequence associated with climate or climate responses; may be beneficial, adverse or unresolved."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount .
 
 e:ClimateRiskSituationSpecification a owl:Class ;
- rdfs:subClassOf e:RiskSituationSpecification, e:EnvironmentEconomyInteractionAccount ;
- owl:disjointWith e:Occurrence ;
- rdfs:label "Climate risk situation specification"@en ;
- rdfs:comment "Scoped description of possible consequences associated with climate conditions, changes or responses, including indirect and systemic consequences. Not an observed loss or causal finding."@en .
+    rdfs:label "Climate risk situation specification"@en ;
+    rdfs:comment "Scoped description of possible consequences associated with climate conditions, changes or responses, including indirect and systemic consequences. Not an observed loss or causal finding."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount,
+        e:RiskSituationSpecification ;
+    owl:disjointWith e:Occurrence .
 
-e:ClimateImpactAccount a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- rdfs:label "Climate impact account"@en ;
- rdfs:comment "Attributed description of a potential, modelled or reported consequence associated with climate or climate responses; may be beneficial, adverse or unresolved."@en .
+<urn:effo:general-consolidation:domains/environmental-climate-economics-climate-risk> a owl:Ontology ;
+    rdfs:label "EFFO climate economy interactions and risks (EC5)"@en ;
+    rdfs:comment "Open-world accounts of climate-related hazards, exposure, susceptibility and candidate impact channels. Physical and transition drivers may overlap, and novel drivers remain admissible. No realised loss, causal validity, probability, systemic materiality or regulatory applicability is inferred."@en ;
+    rdfs:seeAlso <https://search.worldcat.org/isbn/9780300189773>,
+        <https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/rma/60>,
+        <https://www.ipcc.ch/report/ar6/syr/> ;
+    owl:imports <urn:effo:general-consolidation:domains/environmental-climate-economics-foundations>,
+        <urn:effo:general-consolidation:domains/risk-management/risk-measurement> .
 
-e:climateExposureReferent a owl:ObjectProperty ;
- rdfs:domain e:ClimateRiskSituationSpecification ; rdfs:range e:Entity ;
- rdfs:label "has considered climate exposure referent"@en ;
- rdfs:comment "Entity considered in an exposure relationship, including indirect exposures; does not establish actual exposure, vulnerability or ownership."@en .
-
-e:climateVulnerabilityClaim a owl:ObjectProperty ;
- rdfs:domain e:ClimateRiskSituationSpecification ; rdfs:range e:Proposition ;
- rdfs:label "has climate vulnerability claim"@en ;
- rdfs:comment "Proposition about susceptibility, coping capacity or other vulnerability conditions; no endorsement or damage inference."@en .
-
-e:climateRiskImpactAccount a owl:ObjectProperty ;
- rdfs:domain e:ClimateRiskSituationSpecification ; rdfs:range e:ClimateImpactAccount ;
- rdfs:label "has considered climate impact account"@en ;
- rdfs:comment "Potential or reported impact considered in the risk situation; not a realised consequence."@en .
-
-e:climateTransmissionMechanism a owl:ObjectProperty ;
- rdfs:domain e:ClimateRiskSituationSpecification ; rdfs:range e:EconomicMechanismRecord ;
- rdfs:label "has candidate climate risk transmission mechanism"@en ;
- rdfs:comment "Attributed candidate direct or indirect transmission mechanism, including feedback and network propagation; does not assert causal validity or actual contagion."@en .

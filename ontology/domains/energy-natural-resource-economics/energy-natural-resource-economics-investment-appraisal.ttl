@@ -2,40 +2,21 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-investment-appraisal> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-investment-appraisal/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-governance>,
-             <https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows>,
-             <https://w3id.org/effo/ontology/domains/corporate-finance-valuation-scenarios>,
-             <https://w3id.org/effo/ontology/domains/microeconomics-uncertainty>,
-             <https://w3id.org/effo/ontology/extensions/epistemology/guarded-cross-domain-generalisation> ;
- rdfs:label "Resource investment and valuation appraisal"@en ;
- rdfs:comment "Optional bridge for contextual investment, environmental valuation, time conventions, uncertainty and cross-context review. No formula, probability, realised investment, market price, welfare conclusion or transfer warrant is inferred."@en ;
- rdfs:seeAlso <https://doi.org/10.4324/9781003213734>, <https://doi.org/10.1007/978-3-662-53022-1>, <https://www.gov.uk/government/publications/the-green-book--2>, <https://www.legislation.gov.uk/ukpga/2008/27/section/10> .
+e:ResourceInvestmentAppraisal a owl:Class ;
+    rdfs:label "Resource investment appraisal"@en ;
+    rdfs:comment "Contextual account examining proposed, historical, competing or hypothetical investment alternatives, their resource or environmental implications, or both. Financial and non-financial considerations may coexist; the appraisal is not itself a decision, investment activity, valuation result or proof of social benefit."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:ResourceInvestmentAppraisal a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Resource investment appraisal"@en ;
- rdfs:comment "Contextual account examining proposed, historical, competing or hypothetical investment alternatives, their resource or environmental implications, or both. Financial and non-financial considerations may coexist; the appraisal is not itself a decision, investment activity, valuation result or proof of social benefit."@en .
+<urn:effo:general-consolidation:domains/energy-natural-resource-economics-investment-appraisal> a owl:Ontology ;
+    rdfs:label "Resource investment and valuation appraisal"@en ;
+    rdfs:comment "Optional bridge for contextual investment, environmental valuation, time conventions, uncertainty and cross-context review. No formula, probability, realised investment, market price, welfare conclusion or transfer warrant is inferred."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/978-3-662-53022-1>,
+        <https://doi.org/10.4324/9781003213734>,
+        <https://www.gov.uk/government/publications/the-green-book--2>,
+        <https://www.legislation.gov.uk/ukpga/2008/27/section/10> ;
+    owl:imports <urn:effo:general-consolidation:domains/corporate-finance-valuation-scenarios>,
+        <urn:effo:general-consolidation:domains/energy-natural-resource-economics-governance>,
+        <urn:effo:general-consolidation:domains/financial-mathematics-interest-cash-flows>,
+        <urn:effo:general-consolidation:domains/microeconomics-uncertainty>,
+        <urn:effo:general-consolidation:extensions/epistemology/guarded-cross-domain-generalisation> .
 
-e:resourceInvestmentAppraisalSubject a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:Entity ;
- rdfs:label "has resource investment appraisal subject"@en ; rdfs:comment "Project, resource, energy system, organisation or other subject considered; neither ownership nor an actual investment is implied."@en .
-e:resourceInvestmentAppraisalContext a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:Context ;
- rdfs:label "has resource investment appraisal context"@en ; rdfs:comment "Scope qualifying the appraisal, including time, place, perspective, institutional setting or scenario."@en .
-e:resourceInvestmentAppraisalClaim a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:Proposition ;
- rdfs:label "has resource investment appraisal claim"@en ; rdfs:comment "A modelled, reported, rival or hypothetical proposition considered by the appraisal; no truth or realisation is inferred."@en .
-e:resourceInvestmentAppraisalSource a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:SourceVersion ;
- rdfs:label "has resource investment appraisal source"@en ; rdfs:comment "Versioned source contributing to the appraisal, not independent confirmation of its claims or methods."@en .
-e:resourceInvestmentAppraisalEnvironmentalValuation a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:EnvironmentalValuationAccount ;
- rdfs:label "investment appraisal considers environmental valuation account"@en ; rdfs:comment "Environmental appraisal considered alongside an investment appraisal, potentially physical, qualitative or monetary; no valuation correctness or commensurability follows."@en .
-e:resourceInvestmentAppraisalFinancialScenario a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:ValuationScenarioSpecification ;
- rdfs:label "considers financial valuation scenario"@en ; rdfs:comment "Optional existing valuation scenario considered in the appraisal; neither a realised payoff nor a unique market price is implied."@en .
-e:resourceInvestmentAppraisalTimeConvention a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:FinancialTimeValueConvention ;
- rdfs:label "considers time value convention"@en ; rdfs:comment "An optional time-value convention considered for a suitable quantity or valuation; it does not impose a particular rate, mathematical form or normative basis."@en .
-e:resourceInvestmentAppraisalRiskSpecification a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:RiskMeasurementSpecification ;
- rdfs:label "considers risk measurement specification"@en ; rdfs:comment "An optional risk measurement description considered in the appraisal; no calibrated probability, accuracy or realised loss follows."@en .
-e:resourceInvestmentAppraisalUncertainty a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:UncertaintyDescription ;
- rdfs:label "considers uncertainty description"@en ; rdfs:comment "A description of uncertainty, potentially qualitative, incomplete or non-probabilistic; no particular uncertainty measure is required."@en .
-e:resourceInvestmentAppraisalDecisionProblem a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:UncertaintyDecisionProblemSpecification ;
- rdfs:label "considers decision problem under uncertainty"@en ; rdfs:comment "Optional model-specific uncertain decision problem; feasibility, optimality and probability assignments are not established."@en .
-e:resourceInvestmentAppraisalGeneralisationAssessment a owl:ObjectProperty ; rdfs:domain e:ResourceInvestmentAppraisal ; rdfs:range e:ScopedGeneralisationAssessment ;
- rdfs:label "considers scoped generalisation assessment"@en ; rdfs:comment "An optional review of transfer across interpretations or contexts; neither an accepted warrant nor a valid transferred conclusion follows from the link."@en .

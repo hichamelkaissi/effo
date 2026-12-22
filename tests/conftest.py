@@ -4,12 +4,14 @@ import pytest
 from owlrl import DeductiveClosure, RDFS_Semantics
 from rdflib import Graph, OWL, RDF, RDFS, URIRef
 
+from scripts.general_consolidation_source import materialise
 from scripts.inspect_ontology_modules import plan
 
 
 @pytest.fixture(scope="session")
-def repository_root():
-    return Path(__file__).resolve().parents[1]
+def repository_root(tmp_path_factory):
+    """Original ontology and contracts for unchanged compatibility tests."""
+    return materialise(tmp_path_factory.mktemp("effo-legacy"))
 
 
 @pytest.fixture(scope="session")

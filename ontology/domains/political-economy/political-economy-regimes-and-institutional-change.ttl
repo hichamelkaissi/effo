@@ -2,35 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/political-economy-regimes-and-institutional-change> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-regimes-and-institutional-change/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/political-economy-power-and-distribution> ;
- rdfs:label "Political economy regimes and institutional change"@en ;
- rdfs:comment "Contextual descriptions and assessments of political regimes, their comparison and potential institutional transitions, without imposing a regime taxonomy or universal trajectory."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2022/37/introduction>, <https://2covenants.ohchr.org/About-ICCPR.html> .
+e:PoliticalRegimeAccount a owl:Class ;
+    rdfs:label "Political regime account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical configuration of institutions and practices for political authority or collective governance; no regime classification, legal status or actual practice is established."@en ;
+    rdfs:subClassOf e:PoliticalInstitutionAccount .
 
-e:PoliticalRegimeAccount a owl:Class ; rdfs:subClassOf e:PoliticalInstitutionAccount ;
- rdfs:label "Political regime account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical configuration of institutions and practices for political authority or collective governance; no regime classification, legal status or actual practice is established."@en .
-e:PoliticalRegimeTransitionAssessment a owl:Class ; rdfs:subClassOf e:InstitutionalChangeAssessment ;
- rdfs:label "Political regime transition assessment"@en ; rdfs:comment "A contextual assessment of a reported, proposed, modelled or hypothetical transition, continuity or potential change in a political regime. It does not establish that change occurred, its direction, cause or desirability."@en .
-e:PoliticalRegimeComparisonAssessment a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAssessment ;
- rdfs:label "Political regime comparison assessment"@en ; rdfs:comment "A contextual assessment comparing reported, proposed, modelled or hypothetical regime descriptions across cases, scenarios, dimensions or times; it does not establish their accuracy, distinctness, ranking or comparability."@en .
+e:PoliticalRegimeComparisonAssessment a owl:Class ;
+    rdfs:label "Political regime comparison assessment"@en ;
+    rdfs:comment "A contextual assessment comparing reported, proposed, modelled or hypothetical regime descriptions across cases, scenarios, dimensions or times; it does not establish their accuracy, distinctness, ranking or comparability."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAssessment .
 
-e:politicalRegimeInstitutionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeAccount ; rdfs:range e:PoliticalInstitutionAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
- rdfs:label "considers institution in political regime account"@en ; rdfs:comment "An institutional description considered within a regime account; no actual authority, applicable rule or enforcement is established."@en .
-e:politicalRegimePowerAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeAccount ; rdfs:range e:PoliticalPowerAccount ;
- rdfs:label "considers power in political regime account"@en ; rdfs:comment "A political power description considered with a regime, without asserting that power exists or that the regime caused it."@en .
-e:politicalRegimeRepresentationAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeAccount ; rdfs:range e:PoliticalRepresentationAccount ;
- rdfs:label "considers representation in political regime account"@en ; rdfs:comment "A representation description considered with a regime, without establishing an election, mandate or participation."@en .
-e:politicalRegimeProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in political regime account"@en ; rdfs:comment "A source-attributed or model-relative claim about an institutional arrangement, formal rule, observed practice or regime classification; the link does not assert the claim."@en .
-e:politicalRegimeTransitionEarlierRegimeAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeTransitionAssessment ; rdfs:range e:PoliticalRegimeAccount ; rdfs:subPropertyOf e:institutionalChangeEarlierInstitutionAccount ;
- rdfs:label "considers earlier regime in political regime transition assessment"@en ; rdfs:comment "A regime description playing the earlier role in the comparison; neither an observed time nor an actual change follows."@en .
-e:politicalRegimeTransitionLaterRegimeAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeTransitionAssessment ; rdfs:range e:PoliticalRegimeAccount ; rdfs:subPropertyOf e:institutionalChangeLaterInstitutionAccount ;
- rdfs:label "considers later regime in political regime transition assessment"@en ; rdfs:comment "A regime description playing the later role in the comparison; it may describe continuity, a forecast or a hypothetical alternative."@en .
-e:politicalRegimeTransitionPowerAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeTransitionAssessment ; rdfs:range e:PoliticalPowerAccount ;
- rdfs:label "considers power in political regime transition assessment"@en ; rdfs:comment "A power description considered in a transition assessment without asserting it caused, resulted from or accompanied any actual transition."@en .
-e:politicalRegimeComparisonRegimeAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeComparisonAssessment ; rdfs:range e:PoliticalRegimeAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
- rdfs:label "considers regime in political regime comparison"@en ; rdfs:comment "A regime description considered as a case or scenario in a comparison, without establishing distinctness or a ranking."@en .
-e:politicalRegimeComparisonProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalRegimeComparisonAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in political regime comparison"@en ; rdfs:comment "A comparative claim, classification, criterion or assumption considered in an assessment, without asserting its truth, applicability or normative validity."@en .
+e:PoliticalRegimeTransitionAssessment a owl:Class ;
+    rdfs:label "Political regime transition assessment"@en ;
+    rdfs:comment "A contextual assessment of a reported, proposed, modelled or hypothetical transition, continuity or potential change in a political regime. It does not establish that change occurred, its direction, cause or desirability."@en ;
+    rdfs:subClassOf e:InstitutionalChangeAssessment .
+
+<urn:effo:general-consolidation:domains/political-economy-regimes-and-institutional-change> a owl:Ontology ;
+    rdfs:label "Political economy regimes and institutional change"@en ;
+    rdfs:comment "Contextual descriptions and assessments of political regimes, their comparison and potential institutional transitions, without imposing a regime taxonomy or universal trajectory."@en ;
+    rdfs:seeAlso <https://2covenants.ohchr.org/About-ICCPR.html>,
+        <https://www.legislation.gov.uk/ukpga/2022/37/introduction> ;
+    owl:imports <urn:effo:general-consolidation:domains/political-economy-power-and-distribution> .
+

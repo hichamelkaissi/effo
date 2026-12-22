@@ -1,35 +1,31 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-contracts-governance> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-contracts-governance/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-investment-valuation> ;
- rdfs:label "Entrepreneurial finance contracts and governance"@en ;
- rdfs:comment "Contextual descriptions of entrepreneurial financing terms, rights, governance and relationships; legal or economic effects are not inferred."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2006/46/part/17>, <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/what-is-a-term-sheet> .
-e:EntrepreneurialFinancingTermsAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial financing terms account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financing terms relevant to entrepreneurial activity. It may describe financial, governance or other provisions and does not establish an agreement, enforceability or performance."@en .
-e:EntrepreneurialGovernanceAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial governance account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical decision, control, oversight or governance arrangements relevant to entrepreneurial activity. It does not establish appointment, control, a legal right or effective oversight."@en .
-e:EntrepreneurialFinancingRelationshipAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial financing relationship account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical relationship among participants in entrepreneurial finance, without assuming a contract, common objective, conflict or particular outcome."@en .
-e:EntrepreneurialFinancingTermsAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial financing terms assessment"@en ; rdfs:comment "A contextual assessment of proposed, reported, modelled or hypothetical financing terms and their possible interpretations or consequences; it does not determine enforceability, suitability or causal effects."@en .
-e:entrepreneurialTermsAssessmentTermsAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAssessment ; rdfs:range e:EntrepreneurialFinancingTermsAccount ;
- rdfs:label "considers financing terms in entrepreneurial terms assessment"@en ; rdfs:comment "A terms description considered in an assessment, without implying agreement or legal force."@en .
-e:entrepreneurialTermsFundingArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAccount ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
- rdfs:label "considers funding arrangement in entrepreneurial financing terms"@en ; rdfs:comment "A related funding arrangement description; the link does not establish execution or a binding agreement."@en .
-e:entrepreneurialTermsInstrumentTerms a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAccount ; rdfs:range e:InstrumentTerms ;
- rdfs:label "considers instrument terms in entrepreneurial financing terms"@en ; rdfs:comment "An existing financial instrument terms description considered in the account, without asserting applicability, agreement or performance."@en .
-e:entrepreneurialTermsAgreement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAccount ; rdfs:range e:EconomicAgreement ;
- rdfs:label "considers agreement in entrepreneurial financing terms"@en ; rdfs:comment "An identified agreement considered in a terms account; the link does not determine its parties, scope, validity or enforceability."@en .
-e:entrepreneurialGovernanceInstitutionalRule a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialGovernanceAccount ; rdfs:range e:InstitutionalRule ;
- rdfs:label "considers institutional rule in entrepreneurial governance"@en ; rdfs:comment "An identified rule considered in the governance account, without implying its applicability, enforcement or compliance."@en .
-e:entrepreneurialGovernanceRight a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialGovernanceAccount ; rdfs:range e:EconomicRight ;
- rdfs:label "considers economic right in entrepreneurial governance"@en ; rdfs:comment "An identified economic right considered in a governance account; no holder, scope or enforceability follows from this link."@en .
-e:entrepreneurialTermsObligation a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAccount ; rdfs:range e:EconomicObligation ;
- rdfs:label "considers obligation in entrepreneurial financing terms"@en ; rdfs:comment "An identified obligation considered in a terms account; no obligor, applicability, performance or enforceability is inferred."@en .
-e:entrepreneurialRelationshipParticipant a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingRelationshipAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
- rdfs:label "has entrepreneurial financing relationship participant"@en ; rdfs:comment "A person, organisation, model representation or other entity considered in the relationship description, without establishing actual contractual participation or agency."@en .
-e:entrepreneurialTermsAssessmentGovernanceAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialFinancingTermsAssessment ; rdfs:range e:EntrepreneurialGovernanceAccount ;
- rdfs:label "considers governance in entrepreneurial terms assessment"@en ; rdfs:comment "A governance description considered in an assessment, without assuming a specific right, decision or consequence."@en .
+
+e:EntrepreneurialFinancingRelationshipAccount a owl:Class ;
+    rdfs:label "Entrepreneurial financing relationship account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical relationship among participants in entrepreneurial finance, without assuming a contract, common objective, conflict or particular outcome."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialFinancingTermsAccount a owl:Class ;
+    rdfs:label "Entrepreneurial financing terms account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financing terms relevant to entrepreneurial activity. It may describe financial, governance or other provisions and does not establish an agreement, enforceability or performance."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialFinancingTermsAssessment a owl:Class ;
+    rdfs:label "Entrepreneurial financing terms assessment"@en ;
+    rdfs:comment "A contextual assessment of proposed, reported, modelled or hypothetical financing terms and their possible interpretations or consequences; it does not determine enforceability, suitability or causal effects."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialGovernanceAccount a owl:Class ;
+    rdfs:label "Entrepreneurial governance account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical decision, control, oversight or governance arrangements relevant to entrepreneurial activity. It does not establish appointment, control, a legal right or effective oversight."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+<urn:effo:general-consolidation:domains/entrepreneurial-finance-contracts-governance> a owl:Ontology ;
+    rdfs:label "Entrepreneurial finance contracts and governance"@en ;
+    rdfs:comment "Contextual descriptions of entrepreneurial financing terms, rights, governance and relationships; legal or economic effects are not inferred."@en ;
+    rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/what-is-a-term-sheet>,
+        <https://www.legislation.gov.uk/ukpga/2006/46/part/17> ;
+    owl:imports <urn:effo:general-consolidation:domains/entrepreneurial-finance-investment-valuation> .
+

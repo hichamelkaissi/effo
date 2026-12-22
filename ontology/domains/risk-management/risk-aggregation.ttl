@@ -2,38 +2,13 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/risk-management/risk-aggregation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/risk-management/risk-aggregation/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/risk-management/risk-measurement> ;
- rdfs:label "EFFO R3 contextual risk dependence and aggregation"@en ;
- rdfs:comment "Domain-neutral attributed specifications for jointly considering risk descriptions, dependence assumptions, tail scenarios, methods and evidence. Aggregation is not automatically addition, independence, correlation, causation, loss, an observed event, regulatory capital or a validated probabilistic estimate. Partial and competing accounts remain possible."@en .
-
 e:RiskAggregationSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Contextual risk aggregation specification"@en ;
- rdfs:comment "Information-level proposal or report about jointly interpreting multiple or partially observed risk concerns, including dependence, stress and extreme-outcome possibilities. Neither a probability law nor any particular copula, tail measure or additive aggregator is mandatory. The specification is not the event or loss described."@en .
+    rdfs:label "Contextual risk aggregation specification"@en ;
+    rdfs:comment "Information-level proposal or report about jointly interpreting multiple or partially observed risk concerns, including dependence, stress and extreme-outcome possibilities. Neither a probability law nor any particular copula, tail measure or additive aggregator is mandatory. The specification is not the event or loss described."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:riskAggregationSubject a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:Entity ;
- rdfs:label "Aggregation subject"@en ; rdfs:comment "Portfolio, system, ecosystem, institution, experiment or other focus; not necessarily the component-risk subject."@en .
-e:riskAggregationComponent a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:RiskSituationSpecification ;
- rdfs:label "Considered component risk"@en ; rdfs:comment "One of any number of risk situations jointly considered. Being linked does not entail independence, additivity or an observed joint loss."@en .
-e:riskAggregationDependence a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "Considered dependence description"@en ; rdfs:comment "Attributed dependence structure, hypothesis, observed relation, copula, correlation, tail-coincidence account or unknown future representation; it does not establish causal dependence or the correctness of any model."@en .
-e:riskAggregationScenario a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "Considered joint or extreme scenario"@en ; rdfs:comment "A joint stress, extreme, counterfactual or other scenario, which need not be probable, realised or exhaustive."@en .
-e:riskAggregationMethod a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "Aggregation method or criterion"@en ; rdfs:comment "Possible statistical, scenario, qualitative, worst-case, robust, actuarial or novel aggregation approach; no universal aggregator or axioms are assumed."@en .
-e:riskAggregationModel a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:ModelSpecification ;
- rdfs:label "Aggregation model"@en ; rdfs:comment "Model specifying how component information and dependence are interpreted; alternate and incompatible models can coexist as records."@en .
-e:riskAggregationHorizon a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:TemporalContext ;
- rdfs:label "Aggregation horizon"@en ; rdfs:comment "Declared time horizon, not an inferred event time, publication date or observation time."@en .
-e:riskAggregationCondition a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:Proposition ;
- rdfs:label "Aggregation condition"@en ; rdfs:comment "Model premise, applicability qualification or assumption, not an established truth."@en .
-e:riskAggregationResult a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "Reported aggregate or tail assessment"@en ; rdfs:comment "Associated estimated aggregate-risk result, tail assessment or other report, not a realised loss, verified extreme event or automatic capital charge."@en .
-e:riskAggregationEvaluation a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "Evidence evaluation"@en ; rdfs:comment "Support, criticism or incomplete appraisal of the aggregation, not an endorsement or an entailed probability."@en .
-e:riskAggregationUncertainty a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:UncertaintyDescription ;
- rdfs:label "Uncertainty description"@en ; rdfs:comment "Incomplete dependence knowledge, model uncertainty or uncertainty not reducible to a scalar probability."@en .
-e:riskAggregationSource a owl:ObjectProperty ; rdfs:domain e:RiskAggregationSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "Aggregation source version"@en ; rdfs:comment "Source attribution for the specification, without automatic independent confirmation or truth."@en .
+<urn:effo:general-consolidation:domains/risk-management/risk-aggregation> a owl:Ontology ;
+    rdfs:label "EFFO R3 contextual risk dependence and aggregation"@en ;
+    rdfs:comment "Domain-neutral attributed specifications for jointly considering risk descriptions, dependence assumptions, tail scenarios, methods and evidence. Aggregation is not automatically addition, independence, correlation, causation, loss, an observed event, regulatory capital or a validated probabilistic estimate. Partial and competing accounts remain possible."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/risk-management/risk-measurement> .
+

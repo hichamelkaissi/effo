@@ -3,84 +3,217 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/epistemic-guardian> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/epistemic-guardian/0.1.0-alpha.3> ;
-  owl:imports <https://w3id.org/effo/ontology/profiles/effo-full-specialised-reasoning> ;
-  rdfs:label "EFFO Epistemic Guardian: scoped authority, inferential warrant and economic reliance"@en ;
-  rdfs:comment "Versioned epistemic and economic-reliance vocabulary. It records assessments and obligations of explanation, not truth, trustworthiness scores or automatic factual acceptance."@en .
-
-e:GuardianAuthorityScope a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianAuthorityScope"@en ; rdfs:comment "Record of a source's claim-specific jurisdiction, competence or evidential scope. A source being authoritative about an act does not establish its subsequent consequences."@en .
-
-e:GuardianRecordAuthentication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianRecordAuthentication"@en ; rdfs:comment "Reviewable authentication assessment for an attributed assertion; verified means the provenance check succeeded, not that the asserted proposition is true."@en .
-
-e:GuardianInferenceWarrant a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianInferenceWarrant"@en ; rdfs:comment "Explicit inferential step from identified premises and evidence to one proposition in one epistemic context, with revisable disposition."@en .
-
-e:GuardianRelianceRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianRelianceRecord"@en ; rdfs:comment "An attributed economic agent's reliance upon a particular proposition or assertion during a specified decision, without claiming that the proposition is true."@en .
-
-e:GuardianBeliefRevision a owl:Class ; rdfs:subClassOf e:EpistemicRevisionRecord ; rdfs:label "GuardianBeliefRevision"@en ; rdfs:comment "Recorded revision of one context-dependent epistemic disposition, prompted by identifiable new evidence or a defeater; does not assert objective truth change."@en .
-
-e:GuardianEpistemicDisposition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianEpistemicDisposition"@en ; rdfs:comment "A reviewable, time-indexed and context-specific position about evidential support; not the truth value of its proposition."@en .
-
-e:GuardianInferenceChallenge a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "GuardianInferenceChallenge"@en ; rdfs:comment "An identified challenge or defeater directed at one inferential warrant, using a recorded evidence item or defeater assessment."@en .
-
-e:guardianScopeSource a owl:ObjectProperty ; rdfs:domain e:GuardianAuthorityScope ; rdfs:range e:SourceVersion ; rdfs:label "guardianScopeSource"@en ; rdfs:comment "Source version whose claims are considered within the stated scope."@en .
-
-e:guardianScopeProposition a owl:ObjectProperty ; rdfs:domain e:GuardianAuthorityScope ; rdfs:range e:Proposition ; rdfs:label "guardianScopeProposition"@en ; rdfs:comment "Precisely what proposition the scope can authenticate or document, not every inference drawn from it."@en .
-
-e:guardianScopeDescription a owl:DatatypeProperty ; rdfs:domain e:GuardianAuthorityScope ; rdfs:range xsd:string ; rdfs:label "guardianScopeDescription"@en ; rdfs:comment "Human-readable scope limitation, including the records or decisions a source is in a position to establish."@en .
-
-e:guardianAuthAssertion a owl:ObjectProperty ; rdfs:domain e:GuardianRecordAuthentication ; rdfs:range e:AssertionRecord ; rdfs:label "guardianAuthAssertion"@en ; rdfs:comment "Identified assertion record undergoing authentication, not its truth."@en .
-
-e:guardianAuthSource a owl:ObjectProperty ; rdfs:domain e:GuardianRecordAuthentication ; rdfs:range e:SourceVersion ; rdfs:label "guardianAuthSource"@en ; rdfs:comment "Versioned source used in the record authentication review."@en .
-
-e:guardianAuthScope a owl:ObjectProperty ; rdfs:domain e:GuardianRecordAuthentication ; rdfs:range e:GuardianAuthorityScope ; rdfs:label "guardianAuthScope"@en ; rdfs:comment "Claim-specific scope applicable to the record authentication."@en .
-
-e:guardianAuthMethod a owl:ObjectProperty ; rdfs:domain e:GuardianRecordAuthentication ; rdfs:range e:AssessmentMethod ; rdfs:label "guardianAuthMethod"@en ; rdfs:comment "Identified authentication procedure; the ontology does not execute the procedure."@en .
-
-e:guardianAuthStatus a owl:DatatypeProperty ; rdfs:domain e:GuardianRecordAuthentication ; rdfs:range xsd:string ; rdfs:label "guardianAuthStatus"@en ; rdfs:comment "Authentication review outcome: verified, contested or unverified; never a truth classification."@en .
-
-e:guardianWarrantConclusion a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range e:Proposition ; rdfs:label "guardianWarrantConclusion"@en ; rdfs:comment "Precise conclusion of the step, which does not follow merely because a record is authentic."@en .
-
-e:guardianWarrantPremise a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range e:Proposition ; rdfs:label "guardianWarrantPremise"@en ; rdfs:comment "Explicit premise asserted or assumed in the step; nonempty warranted conclusions require premises."@en .
-
-e:guardianWarrantEvidence a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range e:EvidenceItem ; rdfs:label "guardianWarrantEvidence"@en ; rdfs:comment "Supporting or relevant evidence item, whose independence and methods remain separately assessable."@en .
-
-e:guardianWarrantContext a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "guardianWarrantContext"@en ; rdfs:comment "Epistemic question and context under which this inference is evaluated."@en .
-
-e:guardianWarrantDisposition a owl:DatatypeProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range xsd:string ; rdfs:label "guardianWarrantDisposition"@en ; rdfs:comment "Record status: supported, challenged, unresolved or withdrawn; not an automatic truth verdict."@en .
-
-e:guardianWarrantLimitation a owl:DatatypeProperty ; rdfs:domain e:GuardianInferenceWarrant ; rdfs:range xsd:string ; rdfs:label "guardianWarrantLimitation"@en ; rdfs:comment "Explicit scope, method or assumption limitations of the inference."@en .
-
-e:guardianChallengeWarrant a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceChallenge ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "guardianChallengeWarrant"@en ; rdfs:comment "Exact inference whose justification is being challenged."@en .
-
-e:guardianChallengeEvidence a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceChallenge ; rdfs:range e:EvidenceItem ; rdfs:label "guardianChallengeEvidence"@en ; rdfs:comment "Evidence offered to challenge one inferential step."@en .
-
-e:guardianChallengeDefeater a owl:ObjectProperty ; rdfs:domain e:GuardianInferenceChallenge ; rdfs:range e:DefeaterAssessment ; rdfs:label "guardianChallengeDefeater"@en ; rdfs:comment "Existing epistemic defeater assessment reused by the guardian."@en .
-
-e:guardianReliantAgent a owl:ObjectProperty ; rdfs:domain e:GuardianRelianceRecord ; rdfs:range e:EconomicAgent ; rdfs:label "guardianReliantAgent"@en ; rdfs:comment "Actual economic agent whose reliance is described, not a representative model agent."@en .
-
-e:guardianReliedProposition a owl:ObjectProperty ; rdfs:domain e:GuardianRelianceRecord ; rdfs:range e:Proposition ; rdfs:label "guardianReliedProposition"@en ; rdfs:comment "Precise proposition the agent considered in acting."@en .
-
-e:guardianReliedAssertion a owl:ObjectProperty ; rdfs:domain e:GuardianRelianceRecord ; rdfs:range e:AssertionRecord ; rdfs:label "guardianReliedAssertion"@en ; rdfs:comment "Optional particular published or recorded assertion that influenced the decision."@en .
-
-e:guardianRelianceDescription a owl:DatatypeProperty ; rdfs:domain e:GuardianRelianceRecord ; rdfs:range xsd:string ; rdfs:label "guardianRelianceDescription"@en ; rdfs:comment "Specified decision, exposure or action associated with reliance; no causal effect is automatically inferred."@en .
-
-e:guardianDispositionProposition a owl:ObjectProperty ; rdfs:domain e:GuardianEpistemicDisposition ; rdfs:range e:Proposition ; rdfs:label "guardianDispositionProposition"@en ; rdfs:comment "Particular proposition under assessment."@en .
-
-e:guardianDispositionContext a owl:ObjectProperty ; rdfs:domain e:GuardianEpistemicDisposition ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "guardianDispositionContext"@en ; rdfs:comment "Context and evaluation question governing a disposition."@en .
-
-e:guardianDispositionStatus a owl:DatatypeProperty ; rdfs:domain e:GuardianEpistemicDisposition ; rdfs:range xsd:string ; rdfs:label "guardianDispositionStatus"@en ; rdfs:comment "Current assessment: supported, challenged, unresolved or withdrawn, not objective truth."@en .
-
-e:guardianDispositionWarrant a owl:ObjectProperty ; rdfs:domain e:GuardianEpistemicDisposition ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "guardianDispositionWarrant"@en ; rdfs:comment "Specific inferential warrant used in this disposition when available."@en .
-
-e:guardianRevisionEarlier a owl:ObjectProperty ; rdfs:domain e:GuardianBeliefRevision ; rdfs:range e:GuardianEpistemicDisposition ; rdfs:label "guardianRevisionEarlier"@en ; rdfs:comment "Earlier historical disposition retained after reconsideration."@en .
-
-e:guardianRevisionLater a owl:ObjectProperty ; rdfs:domain e:GuardianBeliefRevision ; rdfs:range e:GuardianEpistemicDisposition ; rdfs:label "guardianRevisionLater"@en ; rdfs:comment "New disposition recorded following review."@en .
-
-
-e:guardianRevisionExplanation a owl:DatatypeProperty ; rdfs:domain e:GuardianBeliefRevision ; rdfs:range xsd:string ; rdfs:label "guardianRevisionExplanation"@en ; rdfs:comment "Why the disposition was reconsidered; does not rewrite or erase prior evidence."@en .
-
 e:empiricalTransferWarrant a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:GuardianInferenceWarrant ;
-  rdfs:label "empirical transfer warrant"@en ;
-  rdfs:comment "Recorded warrant for applying a model proposition in an empirical setting, subject to its evidence, premises and evaluation context."@en .
+    rdfs:label "empirical transfer warrant"@en ;
+    rdfs:comment "Recorded warrant for applying a model proposition in an empirical setting, subject to its evidence, premises and evaluation context."@en ;
+    rdfs:domain e:ContextTransferAssessment ;
+    rdfs:range e:GuardianInferenceWarrant .
+
+e:guardianAuthAssertion a owl:ObjectProperty ;
+    rdfs:label "guardianAuthAssertion"@en ;
+    rdfs:comment "Identified assertion record undergoing authentication, not its truth."@en ;
+    rdfs:domain e:GuardianRecordAuthentication ;
+    rdfs:range e:AssertionRecord .
+
+e:guardianAuthMethod a owl:ObjectProperty ;
+    rdfs:label "guardianAuthMethod"@en ;
+    rdfs:comment "Identified authentication procedure; the ontology does not execute the procedure."@en ;
+    rdfs:domain e:GuardianRecordAuthentication ;
+    rdfs:range e:AssessmentMethod .
+
+e:guardianAuthScope a owl:ObjectProperty ;
+    rdfs:label "guardianAuthScope"@en ;
+    rdfs:comment "Claim-specific scope applicable to the record authentication."@en ;
+    rdfs:domain e:GuardianRecordAuthentication ;
+    rdfs:range e:GuardianAuthorityScope .
+
+e:guardianAuthSource a owl:ObjectProperty ;
+    rdfs:label "guardianAuthSource"@en ;
+    rdfs:comment "Versioned source used in the record authentication review."@en ;
+    rdfs:domain e:GuardianRecordAuthentication ;
+    rdfs:range e:SourceVersion .
+
+e:guardianAuthStatus a owl:DatatypeProperty ;
+    rdfs:label "guardianAuthStatus"@en ;
+    rdfs:comment "Authentication review outcome: verified, contested or unverified; never a truth classification."@en ;
+    rdfs:domain e:GuardianRecordAuthentication ;
+    rdfs:range xsd:string .
+
+e:guardianChallengeDefeater a owl:ObjectProperty ;
+    rdfs:label "guardianChallengeDefeater"@en ;
+    rdfs:comment "Existing epistemic defeater assessment reused by the guardian."@en ;
+    rdfs:domain e:GuardianInferenceChallenge ;
+    rdfs:range e:DefeaterAssessment .
+
+e:guardianChallengeEvidence a owl:ObjectProperty ;
+    rdfs:label "guardianChallengeEvidence"@en ;
+    rdfs:comment "Evidence offered to challenge one inferential step."@en ;
+    rdfs:domain e:GuardianInferenceChallenge ;
+    rdfs:range e:EvidenceItem .
+
+e:guardianChallengeWarrant a owl:ObjectProperty ;
+    rdfs:label "guardianChallengeWarrant"@en ;
+    rdfs:comment "Exact inference whose justification is being challenged."@en ;
+    rdfs:domain e:GuardianInferenceChallenge ;
+    rdfs:range e:GuardianInferenceWarrant .
+
+e:guardianDispositionContext a owl:ObjectProperty ;
+    rdfs:label "guardianDispositionContext"@en ;
+    rdfs:comment "Context and evaluation question governing a disposition."@en ;
+    rdfs:domain e:GuardianEpistemicDisposition ;
+    rdfs:range e:EpistemicEvaluationContext .
+
+e:guardianDispositionProposition a owl:ObjectProperty ;
+    rdfs:label "guardianDispositionProposition"@en ;
+    rdfs:comment "Particular proposition under assessment."@en ;
+    rdfs:domain e:GuardianEpistemicDisposition ;
+    rdfs:range e:Proposition .
+
+e:guardianDispositionStatus a owl:DatatypeProperty ;
+    rdfs:label "guardianDispositionStatus"@en ;
+    rdfs:comment "Current assessment: supported, challenged, unresolved or withdrawn, not objective truth."@en ;
+    rdfs:domain e:GuardianEpistemicDisposition ;
+    rdfs:range xsd:string .
+
+e:guardianDispositionWarrant a owl:ObjectProperty ;
+    rdfs:label "guardianDispositionWarrant"@en ;
+    rdfs:comment "Specific inferential warrant used in this disposition when available."@en ;
+    rdfs:domain e:GuardianEpistemicDisposition ;
+    rdfs:range e:GuardianInferenceWarrant .
+
+e:guardianRelianceDescription a owl:DatatypeProperty ;
+    rdfs:label "guardianRelianceDescription"@en ;
+    rdfs:comment "Specified decision, exposure or action associated with reliance; no causal effect is automatically inferred."@en ;
+    rdfs:domain e:GuardianRelianceRecord ;
+    rdfs:range xsd:string .
+
+e:guardianReliantAgent a owl:ObjectProperty ;
+    rdfs:label "guardianReliantAgent"@en ;
+    rdfs:comment "Actual economic agent whose reliance is described, not a representative model agent."@en ;
+    rdfs:domain e:GuardianRelianceRecord ;
+    rdfs:range e:EconomicAgent .
+
+e:guardianReliedAssertion a owl:ObjectProperty ;
+    rdfs:label "guardianReliedAssertion"@en ;
+    rdfs:comment "Optional particular published or recorded assertion that influenced the decision."@en ;
+    rdfs:domain e:GuardianRelianceRecord ;
+    rdfs:range e:AssertionRecord .
+
+e:guardianReliedProposition a owl:ObjectProperty ;
+    rdfs:label "guardianReliedProposition"@en ;
+    rdfs:comment "Precise proposition the agent considered in acting."@en ;
+    rdfs:domain e:GuardianRelianceRecord ;
+    rdfs:range e:Proposition .
+
+e:guardianRevisionEarlier a owl:ObjectProperty ;
+    rdfs:label "guardianRevisionEarlier"@en ;
+    rdfs:comment "Earlier historical disposition retained after reconsideration."@en ;
+    rdfs:domain e:GuardianBeliefRevision ;
+    rdfs:range e:GuardianEpistemicDisposition .
+
+e:guardianRevisionExplanation a owl:DatatypeProperty ;
+    rdfs:label "guardianRevisionExplanation"@en ;
+    rdfs:comment "Why the disposition was reconsidered; does not rewrite or erase prior evidence."@en ;
+    rdfs:domain e:GuardianBeliefRevision ;
+    rdfs:range xsd:string .
+
+e:guardianRevisionLater a owl:ObjectProperty ;
+    rdfs:label "guardianRevisionLater"@en ;
+    rdfs:comment "New disposition recorded following review."@en ;
+    rdfs:domain e:GuardianBeliefRevision ;
+    rdfs:range e:GuardianEpistemicDisposition .
+
+e:guardianScopeDescription a owl:DatatypeProperty ;
+    rdfs:label "guardianScopeDescription"@en ;
+    rdfs:comment "Human-readable scope limitation, including the records or decisions a source is in a position to establish."@en ;
+    rdfs:domain e:GuardianAuthorityScope ;
+    rdfs:range xsd:string .
+
+e:guardianScopeProposition a owl:ObjectProperty ;
+    rdfs:label "guardianScopeProposition"@en ;
+    rdfs:comment "Precisely what proposition the scope can authenticate or document, not every inference drawn from it."@en ;
+    rdfs:domain e:GuardianAuthorityScope ;
+    rdfs:range e:Proposition .
+
+e:guardianScopeSource a owl:ObjectProperty ;
+    rdfs:label "guardianScopeSource"@en ;
+    rdfs:comment "Source version whose claims are considered within the stated scope."@en ;
+    rdfs:domain e:GuardianAuthorityScope ;
+    rdfs:range e:SourceVersion .
+
+e:guardianWarrantConclusion a owl:ObjectProperty ;
+    rdfs:label "guardianWarrantConclusion"@en ;
+    rdfs:comment "Precise conclusion of the step, which does not follow merely because a record is authentic."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range e:Proposition .
+
+e:guardianWarrantContext a owl:ObjectProperty ;
+    rdfs:label "guardianWarrantContext"@en ;
+    rdfs:comment "Epistemic question and context under which this inference is evaluated."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range e:EpistemicEvaluationContext .
+
+e:guardianWarrantDisposition a owl:DatatypeProperty ;
+    rdfs:label "guardianWarrantDisposition"@en ;
+    rdfs:comment "Record status: supported, challenged, unresolved or withdrawn; not an automatic truth verdict."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range xsd:string .
+
+e:guardianWarrantEvidence a owl:ObjectProperty ;
+    rdfs:label "guardianWarrantEvidence"@en ;
+    rdfs:comment "Supporting or relevant evidence item, whose independence and methods remain separately assessable."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range e:EvidenceItem .
+
+e:guardianWarrantLimitation a owl:DatatypeProperty ;
+    rdfs:label "guardianWarrantLimitation"@en ;
+    rdfs:comment "Explicit scope, method or assumption limitations of the inference."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range xsd:string .
+
+e:guardianWarrantPremise a owl:ObjectProperty ;
+    rdfs:label "guardianWarrantPremise"@en ;
+    rdfs:comment "Explicit premise asserted or assumed in the step; nonempty warranted conclusions require premises."@en ;
+    rdfs:domain e:GuardianInferenceWarrant ;
+    rdfs:range e:Proposition .
+
+<urn:effo:general-consolidation:epistemic-guardian> a owl:Ontology ;
+    rdfs:label "EFFO Epistemic Guardian: scoped authority, inferential warrant and economic reliance"@en ;
+    rdfs:comment "Versioned epistemic and economic-reliance vocabulary. It records assessments and obligations of explanation, not truth, trustworthiness scores or automatic factual acceptance."@en ;
+    owl:imports <urn:effo:general-consolidation:profiles/effo-full-specialised-reasoning> .
+
+e:GuardianBeliefRevision a owl:Class ;
+    rdfs:label "GuardianBeliefRevision"@en ;
+    rdfs:comment "Recorded revision of one context-dependent epistemic disposition, prompted by identifiable new evidence or a defeater; does not assert objective truth change."@en ;
+    rdfs:subClassOf e:EpistemicRevisionRecord .
+
+e:GuardianInferenceChallenge a owl:Class ;
+    rdfs:label "GuardianInferenceChallenge"@en ;
+    rdfs:comment "An identified challenge or defeater directed at one inferential warrant, using a recorded evidence item or defeater assessment."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GuardianAuthorityScope a owl:Class ;
+    rdfs:label "GuardianAuthorityScope"@en ;
+    rdfs:comment "Record of a source's claim-specific jurisdiction, competence or evidential scope. A source being authoritative about an act does not establish its subsequent consequences."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GuardianRelianceRecord a owl:Class ;
+    rdfs:label "GuardianRelianceRecord"@en ;
+    rdfs:comment "An attributed economic agent's reliance upon a particular proposition or assertion during a specified decision, without claiming that the proposition is true."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GuardianRecordAuthentication a owl:Class ;
+    rdfs:label "GuardianRecordAuthentication"@en ;
+    rdfs:comment "Reviewable authentication assessment for an attributed assertion; verified means the provenance check succeeded, not that the asserted proposition is true."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GuardianEpistemicDisposition a owl:Class ;
+    rdfs:label "GuardianEpistemicDisposition"@en ;
+    rdfs:comment "A reviewable, time-indexed and context-specific position about evidential support; not the truth value of its proposition."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:GuardianInferenceWarrant a owl:Class ;
+    rdfs:label "GuardianInferenceWarrant"@en ;
+    rdfs:comment "Explicit inferential step from identified premises and evidence to one proposition in one epistemic context, with revisable disposition."@en ;
+    rdfs:subClassOf e:InformationContent .
+

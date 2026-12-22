@@ -1,33 +1,37 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/political-economy-collective-decisions> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-collective-decisions/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/political-economy-foundations>, <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> ;
- rdfs:label "Political economy collective decisions"@en ;
- rdfs:comment "Contextual descriptions of collective decisions, voting, bargaining, coalitions and delegation, distinct from actual actions and outcomes."@en ;
- rdfs:seeAlso <https://www.parliament.uk/about/how/business/divisions/>, <https://www.legislation.gov.uk/ukpga/1983/2/contents> .
-e:CollectiveDecisionAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Collective decision account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical collective decision process or outcome. It is not itself a decision, vote, enacted policy or proof of consensus."@en .
-e:PoliticalVotingAccount a owl:Class ; rdfs:subClassOf e:CollectiveDecisionAccount ;
- rdfs:label "Political voting account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical voting in a political or collective setting, without assuming an actual vote, majority rule, eligibility or result."@en .
-e:PoliticalBargainingAccount a owl:Class ; rdfs:subClassOf e:CollectiveDecisionAccount ;
- rdfs:label "Political bargaining account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical bargaining over collective matters; no agreement, strategy, preference or successful negotiation follows."@en .
-e:PoliticalCoalitionAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political coalition account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical coalition or coordinated grouping; it does not establish actual membership, collective agency or common preferences."@en .
-e:PoliticalDelegationAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political delegation account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical delegation or representation in collective decision-making; it does not establish authority, consent, representation or an agency relationship."@en .
-e:collectiveDecisionParticipant a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "has collective decision participant subject"@en ; rdfs:comment "A person, group, model representation or other subject considered as a participant, without establishing actual participation, eligibility or agency."@en .
-e:collectiveDecisionSocialChoiceProblem a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:SocialChoiceProblemSpecification ;
- rdfs:label "considers social choice problem in collective decision"@en ; rdfs:comment "A model-relative social-choice problem considered by the account; it does not assert that the model accurately represents a real decision."@en .
-e:collectiveDecisionAggregationRule a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:SocialAggregationRuleSpecification ;
- rdfs:label "considers aggregation rule in collective decision"@en ; rdfs:comment "An aggregation-rule description considered in the account, without assuming that it was used or is legally applicable."@en .
-e:collectiveDecisionInstitution a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:PoliticalInstitutionAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
- rdfs:label "considers institution in collective decision"@en ; rdfs:comment "A related institution description, without establishing that its rules governed an actual process."@en .
-e:collectiveDecisionCoalition a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:PoliticalCoalitionAccount ;
- rdfs:label "considers coalition in collective decision"@en ; rdfs:comment "A coalition description considered in an account, not evidence of actual membership, voting or coordination."@en .
-e:collectiveDecisionDelegation a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:PoliticalDelegationAccount ;
- rdfs:label "considers delegation in collective decision"@en ; rdfs:comment "A delegation description considered in an account, without implying actual authority or a legal mandate."@en .
-e:collectiveDecisionPolicy a owl:ObjectProperty ; rdfs:domain e:CollectiveDecisionAccount ; rdfs:range e:PublicPolicyAccount ; rdfs:subPropertyOf e:politicalEconomyPolicyAccount ;
- rdfs:label "considers public policy in collective decision"@en ; rdfs:comment "A public policy description considered in an account; no adoption, implementation or effect follows."@en .
+
+e:PoliticalBargainingAccount a owl:Class ;
+    rdfs:label "Political bargaining account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical bargaining over collective matters; no agreement, strategy, preference or successful negotiation follows."@en ;
+    rdfs:subClassOf e:CollectiveDecisionAccount .
+
+e:PoliticalCoalitionAccount a owl:Class ;
+    rdfs:label "Political coalition account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical coalition or coordinated grouping; it does not establish actual membership, collective agency or common preferences."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PoliticalDelegationAccount a owl:Class ;
+    rdfs:label "Political delegation account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical delegation or representation in collective decision-making; it does not establish authority, consent, representation or an agency relationship."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PoliticalVotingAccount a owl:Class ;
+    rdfs:label "Political voting account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical voting in a political or collective setting, without assuming an actual vote, majority rule, eligibility or result."@en ;
+    rdfs:subClassOf e:CollectiveDecisionAccount .
+
+<urn:effo:general-consolidation:domains/political-economy-collective-decisions> a owl:Ontology ;
+    rdfs:label "Political economy collective decisions"@en ;
+    rdfs:comment "Contextual descriptions of collective decisions, voting, bargaining, coalitions and delegation, distinct from actual actions and outcomes."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1983/2/contents>,
+        <https://www.parliament.uk/about/how/business/divisions/> ;
+    owl:imports <urn:effo:general-consolidation:domains/microeconomics-welfare-social-choice>,
+        <urn:effo:general-consolidation:domains/political-economy-foundations> .
+
+e:CollectiveDecisionAccount a owl:Class ;
+    rdfs:label "Collective decision account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical collective decision process or outcome. It is not itself a decision, vote, enacted policy or proof of consensus."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+

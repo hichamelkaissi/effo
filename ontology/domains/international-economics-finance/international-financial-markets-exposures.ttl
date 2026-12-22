@@ -1,44 +1,49 @@
-# EFFO IEF5 -- descriptions only; no empirical propositions are universalised.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/international-economics-finance/international-financial-markets-exposures>
- a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/international-economics-finance/international-financial-markets-exposures/0.1.0-alpha.5> ;
- owl:imports <https://w3id.org/effo/ontology/domains/international-economics-finance/exchange-rates-parity-arbitrage> ;
- rdfs:label "EFFO IEF5: international finance, networks and exposures"@en ;
- rdfs:comment "Optional descriptive ontology for external funding, market participation, cross-area financing, position exposures and potential network connections. OWL entailments do not attest transactions, actual risk, causation, legal enforceability, capital mobility, currency mismatch, realised losses or contagion. Financial-network and risk modules can be composed independently without mandatory imports."@en .
+e:CapitalMobilityAssessmentDescription a owl:Class ;
+    rdfs:label "Capital mobility assessment description"@en ;
+    rdfs:comment "Model- or data-qualified assessment of restrictions, accessibility and integration, not an inference of free capital mobility from interest-rate parity or international flows alone."@en ;
+    rdfs:subClassOf e:InternationalMechanismDescription .
 
-e:InternationalFundingArrangementDescription a owl:Class ; rdfs:subClassOf e:InternationalEconomicRelationDescription ; rdfs:label "International funding arrangement description"@en ; rdfs:comment "Source- or model-qualified arrangement describing provision or access to funding involving identified economic scopes. May be proposed, observed-as-reported or contested; not a loan execution or enforceable obligation."@en .
-e:InternationalCapitalMovementDescription a owl:Class ; rdfs:subClassOf e:InternationalFinancialFlowDescription ; rdfs:label "International capital movement description"@en ; rdfs:comment "Description of a financing or financial investment movement and its stated direction under a boundary convention, not an automatically completed transaction or change in national net wealth."@en .
-e:InternationalFinancialMarketParticipationDescription a owl:Class ; rdfs:subClassOf e:InternationalEconomicRelationDescription ; rdfs:label "International financial market participation description"@en ; rdfs:comment "Reported or modelled relationship of an entity to a market, intermediary or access regime; not evidence of an executed trade, legal permission or frictionless market integration."@en .
-e:InternationalExposureDescription a owl:Class ; rdfs:subClassOf e:ExternalPositionDescription ; rdfs:label "International exposure description"@en ; rdfs:comment "Description of contingent or existing cross-area exposure by source, valuation basis and horizon; not a measured risk, certain loss or currency mismatch without further evidence."@en .
-e:CurrencyMismatchAssessmentDescription a owl:Class ; rdfs:subClassOf e:InternationalMechanismDescription ; rdfs:label "Currency mismatch assessment description"@en ; rdfs:comment "A proposition- and model-qualified comparison of currency-sensitive assets, liabilities, costs and revenues; no adverse effect or mismatch is entailed from different currencies alone."@en .
-e:ScopedNetworkLinkDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Scoped network link description"@en ; rdfs:comment "Generic directed relational record for any financial or non-financial application; not an actual transfer, obligation, transmission event or transitive causal edge."@en .
+e:CurrencyMismatchAssessmentDescription a owl:Class ;
+    rdfs:label "Currency mismatch assessment description"@en ;
+    rdfs:comment "A proposition- and model-qualified comparison of currency-sensitive assets, liabilities, costs and revenues; no adverse effect or mismatch is entailed from different currencies alone."@en ;
+    rdfs:subClassOf e:InternationalMechanismDescription .
 
-e:ScopedNetworkViewDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Scoped network view description"@en ; rdfs:comment "General, potentially incomplete source- or model-qualified network representation, applicable outside economics and finance."@en .
+e:InternationalCapitalMovementDescription a owl:Class ;
+    rdfs:label "International capital movement description"@en ;
+    rdfs:comment "Description of a financing or financial investment movement and its stated direction under a boundary convention, not an automatically completed transaction or change in national net wealth."@en ;
+    rdfs:subClassOf e:InternationalFinancialFlowDescription .
 
-e:CapitalMobilityAssessmentDescription a owl:Class ; rdfs:subClassOf e:InternationalMechanismDescription ; rdfs:label "Capital mobility assessment description"@en ; rdfs:comment "Model- or data-qualified assessment of restrictions, accessibility and integration, not an inference of free capital mobility from interest-rate parity or international flows alone."@en .
+e:InternationalExposureDescription a owl:Class ;
+    rdfs:label "International exposure description"@en ;
+    rdfs:comment "Description of contingent or existing cross-area exposure by source, valuation basis and horizon; not a measured risk, certain loss or currency mismatch without further evidence."@en ;
+    rdfs:subClassOf e:ExternalPositionDescription .
 
-e:internationalFundingArrangementDescriptionProvider a owl:ObjectProperty ; rdfs:domain e:InternationalFundingArrangementDescription ; rdfs:range e:Entity ; rdfs:label "described funding provider"@en ; rdfs:comment "Attributed potential or reported provider, not proven lender."@en .
-e:internationalFundingArrangementDescriptionRecipient a owl:ObjectProperty ; rdfs:domain e:InternationalFundingArrangementDescription ; rdfs:range e:Entity ; rdfs:label "described funding recipient"@en ; rdfs:comment "Attributed recipient, not proof of loan receipt."@en .
-e:internationalFundingArrangementDescriptionInstrument a owl:ObjectProperty ; rdfs:domain e:InternationalFundingArrangementDescription ; rdfs:range e:Entity ; rdfs:label "relevant funding instrument"@en ; rdfs:comment "Identified instrument or claim, not an issuance event."@en .
-e:internationalFundingArrangementDescriptionFlow a owl:ObjectProperty ; rdfs:domain e:InternationalFundingArrangementDescription ; rdfs:range e:InternationalFinancialFlowDescription ; rdfs:label "related funding flow description"@en ; rdfs:comment "Link to described flow, not evidence of cash settlement."@en .
-e:internationalFinancialMarketParticipationDescriptionParticipant a owl:ObjectProperty ; rdfs:domain e:InternationalFinancialMarketParticipationDescription ; rdfs:range e:Entity ; rdfs:label "described market participant"@en ; rdfs:comment "Entity whose participation is described; not proof of trading or permission."@en .
-e:internationalFinancialMarketParticipationDescriptionMarket a owl:ObjectProperty ; rdfs:domain e:InternationalFinancialMarketParticipationDescription ; rdfs:range e:Entity ; rdfs:label "referenced market"@en ; rdfs:comment "Venue or market system in the account, without presuming organisation or legal status."@en .
-e:internationalFinancialMarketParticipationDescriptionCondition a owl:ObjectProperty ; rdfs:domain e:InternationalFinancialMarketParticipationDescription ; rdfs:range e:InformationContent ; rdfs:label "participation condition"@en ; rdfs:comment "Relevant legal, institutional, technical or modelled conditions; no assumption of absence of barriers."@en .
-e:internationalExposureDescriptionBearer a owl:ObjectProperty ; rdfs:domain e:InternationalExposureDescription ; rdfs:range e:Entity ; rdfs:label "exposure bearer"@en ; rdfs:comment "Entity to whom exposure is attributed; not proof of risk magnitude."@en .
-e:internationalExposureDescriptionCounterparty a owl:ObjectProperty ; rdfs:domain e:InternationalExposureDescription ; rdfs:range e:Entity ; rdfs:label "exposure counterparty"@en ; rdfs:comment "Reported counterparty or risk referent, not an obligation by itself."@en .
-e:internationalExposureDescriptionBasis a owl:ObjectProperty ; rdfs:domain e:InternationalExposureDescription ; rdfs:range e:InformationContent ; rdfs:label "exposure basis"@en ; rdfs:comment "Valuation method, convention or other underlying measurement basis."@en .
-e:internationalExposureDescriptionHorizon a owl:ObjectProperty ; rdfs:domain e:InternationalExposureDescription ; rdfs:range e:TemporalContext ; rdfs:label "exposure horizon"@en ; rdfs:comment "Temporal scope of exposure assessment, not realisation time."@en .
-e:internationalMechanismDescriptionAssessmentExposure a owl:ObjectProperty ; rdfs:domain e:InternationalMechanismDescription ; rdfs:range e:InternationalExposureDescription ; rdfs:label "assessment of exposure"@en ; rdfs:comment "References an exposure in a mechanism hypothesis, not causal proof."@en .
-e:scopedNetworkViewDescriptionLink a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkViewDescription ; rdfs:range e:ScopedNetworkLinkDescription ; rdfs:label "link in network view"@en ; rdfs:comment "A described edge selected for this snapshot, not a universal link."@en .
-e:scopedNetworkLinkDescriptionFrom a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkLinkDescription ; rdfs:range e:Entity ; rdfs:label "link origin"@en ; rdfs:comment "Direction for the represented relationship; not necessarily direction of financial contagion."@en .
-e:scopedNetworkLinkDescriptionTo a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkLinkDescription ; rdfs:range e:Entity ; rdfs:label "link destination"@en ; rdfs:comment "Direction for the represented relationship, not necessarily debtor or creditor."@en .
-e:scopedNetworkLinkDescriptionExposure a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkLinkDescription ; rdfs:range e:InternationalExposureDescription ; rdfs:label "link-associated exposure"@en ; rdfs:comment "Optional attributed exposure; no amount or loss inferred."@en .
-e:scopedNetworkLinkDescriptionContext a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkLinkDescription ; rdfs:range e:Context ; rdfs:label "link context"@en ; rdfs:comment "Scope restricting semantic interpretation of the link."@en .
-e:scopedNetworkViewDescriptionContext a owl:ObjectProperty ; rdfs:domain e:ScopedNetworkViewDescription ; rdfs:range e:Context ; rdfs:label "network view context"@en ; rdfs:comment "Time, data, scenario and methodological scope for view."@en .
+e:InternationalFinancialMarketParticipationDescription a owl:Class ;
+    rdfs:label "International financial market participation description"@en ;
+    rdfs:comment "Reported or modelled relationship of an entity to a market, intermediary or access regime; not evidence of an executed trade, legal permission or frictionless market integration."@en ;
+    rdfs:subClassOf e:InternationalEconomicRelationDescription .
 
+e:InternationalFundingArrangementDescription a owl:Class ;
+    rdfs:label "International funding arrangement description"@en ;
+    rdfs:comment "Source- or model-qualified arrangement describing provision or access to funding involving identified economic scopes. May be proposed, observed-as-reported or contested; not a loan execution or enforceable obligation."@en ;
+    rdfs:subClassOf e:InternationalEconomicRelationDescription .
 
-e:internationalFundingArrangementDescriptionSource a owl:ObjectProperty ; rdfs:domain e:InternationalFundingArrangementDescription ; rdfs:range e:SourceVersion ; rdfs:label "funding source"@en ; rdfs:comment "Provenance of funding description."@en .
+e:ScopedNetworkLinkDescription a owl:Class ;
+    rdfs:label "Scoped network link description"@en ;
+    rdfs:comment "Generic directed relational record for any financial or non-financial application; not an actual transfer, obligation, transmission event or transitive causal edge."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ScopedNetworkViewDescription a owl:Class ;
+    rdfs:label "Scoped network view description"@en ;
+    rdfs:comment "General, potentially incomplete source- or model-qualified network representation, applicable outside economics and finance."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/international-economics-finance/international-financial-markets-exposures> a owl:Ontology ;
+    rdfs:label "EFFO IEF5: international finance, networks and exposures"@en ;
+    rdfs:comment "Optional descriptive ontology for external funding, market participation, cross-area financing, position exposures and potential network connections. OWL entailments do not attest transactions, actual risk, causation, legal enforceability, capital mobility, currency mismatch, realised losses or contagion. Financial-network and risk modules can be composed independently without mandatory imports."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/international-economics-finance/exchange-rates-parity-arbitrage> .
+

@@ -1,33 +1,27 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/spatial-economics-settlements-and-regional-development> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/spatial-economics-settlements-and-regional-development/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/spatial-economics-location-decisions-and-mobility> ;
- rdfs:label "Spatial economics settlements and regional development"@en ;
- rdfs:comment "Contextual descriptions of settlement systems and assessments of regional development and disparities, without imposing a universal development path."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2023/55/section/1>, <https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026> .
-e:SettlementSystemAccount a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAccount, e:DevelopmentSettlementSystemAccount ;
- rdfs:label "Settlement system account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical settlement patterns and relations, including rural and urban settings; no actual settlement boundary, growth or welfare effect follows."@en .
-e:RegionalDevelopmentAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
- rdfs:label "Regional development assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical regional economic, social or environmental development or change; it does not establish growth, progress, causation or welfare improvement."@en .
-e:RegionalDisparityAssessment a owl:Class ; rdfs:subClassOf e:SpatialEconomicsAssessment ;
- rdfs:label "Regional disparity assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical differences across places or groups; it does not establish an actual disparity, common metric, cause or normative judgement."@en .
-e:settlementSystemSubject a owl:ObjectProperty ; rdfs:domain e:SettlementSystemAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
- rdfs:label "considers subject in settlement system account"@en ; rdfs:comment "A place, community, network or model representation considered in an account; no actual classification, location or boundary follows."@en .
-e:settlementSystemProposition a owl:ObjectProperty ; rdfs:domain e:SettlementSystemAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
- rdfs:label "considers proposition in settlement system account"@en ; rdfs:comment "An attributed or hypothetical claim about settlement patterns or relationships; the link does not assert the claim."@en .
-e:regionalDevelopmentSettlementAccount a owl:ObjectProperty ; rdfs:domain e:RegionalDevelopmentAssessment ; rdfs:range e:SettlementSystemAccount ;
- rdfs:label "considers settlement system in regional development assessment"@en ; rdfs:comment "A settlement description considered by an assessment, without establishing change, urbanisation or its effects."@en .
-e:regionalDevelopmentUrbanisationAssessment a owl:ObjectProperty ; rdfs:domain e:RegionalDevelopmentAssessment ; rdfs:range e:DevelopmentUrbanisationAssessment ;
- rdfs:label "considers urbanisation assessment in regional development"@en ; rdfs:comment "An existing urbanisation assessment considered in a regional assessment; no actual urbanisation, progress or causal effect follows."@en .
-e:regionalDevelopmentSubject a owl:ObjectProperty ; rdfs:domain e:RegionalDevelopmentAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
- rdfs:label "considers subject in regional development assessment"@en ; rdfs:comment "A place, population, institution or model representation considered in an assessment, without establishing a boundary or outcome."@en .
-e:regionalDevelopmentProposition a owl:ObjectProperty ; rdfs:domain e:RegionalDevelopmentAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
- rdfs:label "considers proposition in regional development assessment"@en ; rdfs:comment "An attributed or hypothetical claim about regional change or outcomes; the claim is not established by association."@en .
-e:regionalDisparitySubject a owl:ObjectProperty ; rdfs:domain e:RegionalDisparityAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:spatialEconomicsSubject ;
- rdfs:label "considers subject in regional disparity assessment"@en ; rdfs:comment "A place, group or model representation considered in a comparison; no actual disparity or distinctness from another subject follows."@en .
-e:regionalDisparityProposition a owl:ObjectProperty ; rdfs:domain e:RegionalDisparityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:spatialEconomicsProposition ;
- rdfs:label "considers proposition in regional disparity assessment"@en ; rdfs:comment "An attributed or hypothetical claim or comparison criterion concerning differences; no truth, cause or normative conclusion follows."@en .
-e:regionalDevelopmentDisparityAssessment a owl:ObjectProperty ; rdfs:domain e:RegionalDevelopmentAssessment ; rdfs:range e:RegionalDisparityAssessment ;
- rdfs:label "considers disparity assessment in regional development"@en ; rdfs:comment "A related disparity assessment; no actual disparity, development outcome or causal relationship follows."@en .
+
+e:RegionalDevelopmentAssessment a owl:Class ;
+    rdfs:label "Regional development assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical regional economic, social or environmental development or change; it does not establish growth, progress, causation or welfare improvement."@en ;
+    rdfs:subClassOf e:SpatialEconomicsAssessment .
+
+e:RegionalDisparityAssessment a owl:Class ;
+    rdfs:label "Regional disparity assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical differences across places or groups; it does not establish an actual disparity, common metric, cause or normative judgement."@en ;
+    rdfs:subClassOf e:SpatialEconomicsAssessment .
+
+e:SettlementSystemAccount a owl:Class ;
+    rdfs:label "Settlement system account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical settlement patterns and relations, including rural and urban settings; no actual settlement boundary, growth or welfare effect follows."@en ;
+    rdfs:subClassOf e:DevelopmentSettlementSystemAccount,
+        e:SpatialEconomicsAccount .
+
+<urn:effo:general-consolidation:domains/spatial-economics-settlements-and-regional-development> a owl:Ontology ;
+    rdfs:label "Spatial economics settlements and regional development"@en ;
+    rdfs:comment "Contextual descriptions of settlement systems and assessments of regional development and disparities, without imposing a universal development path."@en ;
+    rdfs:seeAlso <https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026>,
+        <https://www.legislation.gov.uk/ukpga/2023/55/section/1> ;
+    owl:imports <urn:effo:general-consolidation:domains/spatial-economics-location-decisions-and-mobility> .
+

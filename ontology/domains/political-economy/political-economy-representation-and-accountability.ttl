@@ -2,43 +2,30 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/political-economy-representation-and-accountability> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-representation-and-accountability/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/political-economy-collective-action-and-advocacy> ;
- rdfs:label "Political economy representation and accountability"@en ;
- rdfs:comment "Accounts and assessments of political representation, oversight and accountability, without assuming that the described arrangements, duties or actions exist."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/36/section/1>, <https://www.parliament.uk/about/how/role/scrutiny/commons-checking-work-of-government/> .
+e:PoliticalAccountabilityAccount a owl:Class ;
+    rdfs:label "Political accountability account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical answerability, review or consequences in collective affairs; it does not establish an actual obligation, breach, process or sanction."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
 
-e:PoliticalRepresentationAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political representation account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical representation in collective affairs. It does not establish a mandate, consent, accurate representation, election or actual agency."@en .
-e:PoliticalAccountabilityAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political accountability account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical answerability, review or consequences in collective affairs; it does not establish an actual obligation, breach, process or sanction."@en .
-e:PoliticalOversightAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political oversight account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical scrutiny, monitoring or review in collective affairs, without establishing authority, a completed review or corrective action."@en .
-e:PoliticalAccountabilityAssessment a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAssessment ;
- rdfs:label "Political accountability assessment"@en ; rdfs:comment "A contextual assessment of claims, evidence, effectiveness, limitations or competing explanations concerning political accountability or oversight; it does not establish compliance, responsibility, a causal effect or a normative conclusion."@en .
+e:PoliticalAccountabilityAssessment a owl:Class ;
+    rdfs:label "Political accountability assessment"@en ;
+    rdfs:comment "A contextual assessment of claims, evidence, effectiveness, limitations or competing explanations concerning political accountability or oversight; it does not establish compliance, responsibility, a causal effect or a normative conclusion."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAssessment .
 
-e:politicalRepresentationRepresentativeSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalRepresentationAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers representative subject in political representation"@en ; rdfs:comment "A subject described as a representative or potential representative in the account; does not establish authority, actual representation or consent."@en .
-e:politicalRepresentationRepresentedSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalRepresentationAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers represented subject in political representation"@en ; rdfs:comment "A subject described as represented or potentially represented; no actual representation or shared preference follows."@en .
-e:politicalRepresentationDelegationAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRepresentationAccount ; rdfs:range e:PoliticalDelegationAccount ;
- rdfs:label "considers delegation in political representation"@en ; rdfs:comment "A related delegation description, without implying a legal mandate, consent or actual delegation."@en .
-e:politicalRepresentationDecisionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalRepresentationAccount ; rdfs:range e:CollectiveDecisionAccount ;
- rdfs:label "considers collective decision in political representation"@en ; rdfs:comment "A related decision description without asserting participation, influence or a decision outcome."@en .
-e:politicalAccountabilityAccountableSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalAccountabilityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers accountable subject in political accountability"@en ; rdfs:comment "A subject described as actually or potentially answerable in an account; the link does not establish a duty, liability, breach or wrongdoing."@en .
-e:politicalAccountabilityForumSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalAccountabilityAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers accountability forum subject"@en ; rdfs:comment "A person, body, audience or other subject described as a forum to which an account concerns possible answerability; no authority, entitlement or review is established."@en .
-e:politicalAccountabilityOversightAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalAccountabilityAccount ; rdfs:range e:PoliticalOversightAccount ;
- rdfs:label "considers oversight in political accountability"@en ; rdfs:comment "A related oversight description; neither scrutiny nor its effectiveness follows."@en .
-e:politicalOversightInstitutionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalOversightAccount ; rdfs:range e:PoliticalInstitutionAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
- rdfs:label "considers institution in political oversight"@en ; rdfs:comment "An institution description considered in an oversight account, without asserting jurisdiction, authority or oversight activity."@en .
-e:politicalOversightPolicyAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalOversightAccount ; rdfs:range e:PublicPolicyAccount ; rdfs:subPropertyOf e:politicalEconomyPolicyAccount ;
- rdfs:label "considers policy in political oversight"@en ; rdfs:comment "A policy description considered in an oversight account, without establishing actual scrutiny, implementation or impact."@en .
-e:politicalOversightProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalOversightAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in political oversight"@en ; rdfs:comment "A claim, question or assumption concerning scrutiny or disclosure; the association does not establish its truth or legal applicability."@en .
-e:politicalAccountabilityAssessmentAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalAccountabilityAssessment ; rdfs:range e:PoliticalAccountabilityAccount ;
- rdfs:label "considers accountability account in political accountability assessment"@en ; rdfs:comment "An accountability description considered in an assessment, without asserting that the described arrangements or events occurred."@en .
-e:politicalAccountabilityAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalAccountabilityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in political accountability assessment"@en ; rdfs:comment "A claim or assumption considered in an assessment of accountability or oversight; the claim is not thereby endorsed."@en .
+e:PoliticalOversightAccount a owl:Class ;
+    rdfs:label "Political oversight account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical scrutiny, monitoring or review in collective affairs, without establishing authority, a completed review or corrective action."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PoliticalRepresentationAccount a owl:Class ;
+    rdfs:label "Political representation account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical representation in collective affairs. It does not establish a mandate, consent, accurate representation, election or actual agency."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+<urn:effo:general-consolidation:domains/political-economy-representation-and-accountability> a owl:Ontology ;
+    rdfs:label "Political economy representation and accountability"@en ;
+    rdfs:comment "Accounts and assessments of political representation, oversight and accountability, without assuming that the described arrangements, duties or actions exist."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/36/section/1>,
+        <https://www.parliament.uk/about/how/role/scrutiny/commons-checking-work-of-government/> ;
+    owl:imports <urn:effo:general-consolidation:domains/political-economy-collective-action-and-advocacy> .
+

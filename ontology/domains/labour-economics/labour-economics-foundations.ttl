@@ -1,71 +1,113 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/economic-financial-core> ;
- rdfs:label "EFFO labour economics foundations (LE1)"@en ;
- rdfs:comment "Reusable labour participation, work, role, relation, market and descriptive categories. Distinguishes actual work, records, statistical classification, and theory; no global market or behavioural assumptions."@en .
+e:EmploymentEngagement a owl:Class ;
+    rdfs:label "Employment Engagement"@en ;
+    rdfs:comment "An engagement identified as employment in its governing context; not by itself an ILO statistical classification."@en ;
+    rdfs:subClassOf e:LabourEngagement .
 
-e:LabourWorkActivity a owl:Class ; rdfs:subClassOf e:EconomicActivity ; rdfs:label "Labour Work Activity"@en ; rdfs:comment "Actual productive work, potentially paid or unpaid, formal or informal; not identical to statistical employment."@en .
+e:LabourCompensationArrangement a owl:Class ;
+    rdfs:label "Labour Compensation Arrangement"@en ;
+    rdfs:comment "Description of a remuneration arrangement, including non-wage and non-monetary forms; distinct from actual payment."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourProvisionActivity a owl:Class ; rdfs:subClassOf e:LabourWorkActivity ; rdfs:label "Labour Provision Activity"@en ; rdfs:comment "Actual provision of labour or services in an identified context, without presuming an employment contract."@en .
+e:LabourIntermediaryRole a owl:NamedIndividual,
+        e:EconomicRoleType,
+        e:RoleType ;
+    rdfs:label "Labour intermediary role"@en ;
+    rdfs:comment "Facilitation of search, placement or engagement, not necessarily an employer."@en .
 
-e:OwnUseWorkActivity a owl:Class ; rdfs:subClassOf e:LabourWorkActivity ; rdfs:label "Own Use Work Activity"@en ; rdfs:comment "Productive work intended for own or household use; a form of work distinct from paid employment statistics."@en .
+e:LabourMarketMechanismDescription a owl:Class ;
+    rdfs:label "Labour Market Mechanism Description"@en ;
+    rdfs:comment "Description of a proposed mechanism, which may be supported, contested, or model-relative."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:VolunteerWorkActivity a owl:Class ; rdfs:subClassOf e:LabourWorkActivity ; rdfs:label "Volunteer Work Activity"@en ; rdfs:comment "Work voluntarily undertaken without pay; conditions and classification depend on context."@en .
+e:LabourMarketTransition a owl:Class ;
+    rdfs:label "Labour Market Transition"@en ;
+    rdfs:comment "A contextual change between labour-market conditions or assignments, not necessarily a causal claim."@en ;
+    rdfs:subClassOf e:RelationOccurrence .
 
-e:UnpaidTraineeWorkActivity a owl:Class ; rdfs:subClassOf e:LabourWorkActivity ; rdfs:label "Unpaid Trainee Work Activity"@en ; rdfs:comment "Work for training or experience without pay, subject to applicable definitions."@en .
+e:LabourProviderRole a owl:NamedIndividual,
+        e:EconomicRoleType,
+        e:RoleType ;
+    rdfs:label "Labour provider role"@en ;
+    rdfs:comment "Provision of work or labour in an engagement; may be unpaid or self-directed."@en .
 
-e:LabourEngagement a owl:Class ; rdfs:subClassOf e:RelationOccurrence ; rdfs:label "Labour Engagement"@en ; rdfs:comment "Contextual relation between participants and work; may describe employment, self-employment, contracting, or other arrangements."@en .
+e:LabourProvisionActivity a owl:Class ;
+    rdfs:label "Labour Provision Activity"@en ;
+    rdfs:comment "Actual provision of labour or services in an identified context, without presuming an employment contract."@en ;
+    rdfs:subClassOf e:LabourWorkActivity .
 
-e:EmploymentEngagement a owl:Class ; rdfs:subClassOf e:LabourEngagement ; rdfs:label "Employment Engagement"@en ; rdfs:comment "An engagement identified as employment in its governing context; not by itself an ILO statistical classification."@en .
+e:LabourQuantityObservation a owl:Class ;
+    rdfs:label "Labour Quantity Observation"@en ;
+    rdfs:comment "Measured amount or duration of work, labour supply, availability or labour demand under a declared metric."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:SelfEmploymentEngagement a owl:Class ; rdfs:subClassOf e:LabourEngagement ; rdfs:label "Self Employment Engagement"@en ; rdfs:comment "Arrangement under which a participant conducts work on their own account or enterprise, as contextually specified."@en .
+e:LabourRecipientRole a owl:NamedIndividual,
+        e:EconomicRoleType,
+        e:RoleType ;
+    rdfs:label "Labour recipient role"@en ;
+    rdfs:comment "Receipt or organisation of provided work in a defined engagement; not always an employer."@en .
 
-e:LabourOpportunity a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Opportunity"@en ; rdfs:comment "Description of a possible work or engagement opportunity, not a realised hire."@en .
+e:LabourStatusClassification a owl:Class ;
+    rdfs:label "Labour Status Classification"@en ;
+    rdfs:comment "Definition or classification scheme for labour force status; no single scheme is universal."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourMarketSetting a owl:Class ; rdfs:subClassOf e:Market ; rdfs:label "Labour Market Setting"@en ; rdfs:comment "Economic setting for labour-related interactions; need not be competitive, equilibrated or geographically bounded."@en .
+e:LabourStatusObservation a owl:Class ;
+    rdfs:label "Labour Status Observation"@en ;
+    rdfs:comment "Observed or recorded assessment of a person’s labour-market status under a specified statistical framework, period and population scope."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourStatusObservation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Status Observation"@en ; rdfs:comment "Observed or recorded assessment of a person’s labour-market status under a specified statistical framework, period and population scope."@en .
+e:OwnUseWorkActivity a owl:Class ;
+    rdfs:label "Own Use Work Activity"@en ;
+    rdfs:comment "Productive work intended for own or household use; a form of work distinct from paid employment statistics."@en ;
+    rdfs:subClassOf e:LabourWorkActivity .
 
-e:LabourStatusClassification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Status Classification"@en ; rdfs:comment "Definition or classification scheme for labour force status; no single scheme is universal."@en .
+e:SelfEmploymentEngagement a owl:Class ;
+    rdfs:label "Self Employment Engagement"@en ;
+    rdfs:comment "Arrangement under which a participant conducts work on their own account or enterprise, as contextually specified."@en ;
+    rdfs:subClassOf e:LabourEngagement .
 
-e:LabourQuantityObservation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Quantity Observation"@en ; rdfs:comment "Measured amount or duration of work, labour supply, availability or labour demand under a declared metric."@en .
+e:UnpaidTraineeWorkActivity a owl:Class ;
+    rdfs:label "Unpaid Trainee Work Activity"@en ;
+    rdfs:comment "Work for training or experience without pay, subject to applicable definitions."@en ;
+    rdfs:subClassOf e:LabourWorkActivity .
 
-e:LabourCompensationArrangement a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Compensation Arrangement"@en ; rdfs:comment "Description of a remuneration arrangement, including non-wage and non-monetary forms; distinct from actual payment."@en .
+e:VolunteerWorkActivity a owl:Class ;
+    rdfs:label "Volunteer Work Activity"@en ;
+    rdfs:comment "Work voluntarily undertaken without pay; conditions and classification depend on context."@en ;
+    rdfs:subClassOf e:LabourWorkActivity .
 
-e:LabourMarketMechanismDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Market Mechanism Description"@en ; rdfs:comment "Description of a proposed mechanism, which may be supported, contested, or model-relative."@en .
+e:opportunityMarket a owl:ObjectProperty ;
+    rdfs:label "opportunityMarket"@en ;
+    rdfs:comment "Market setting to which a prospective work opportunity pertains."@en ;
+    rdfs:domain e:LabourOpportunity ;
+    rdfs:range e:LabourMarketSetting .
 
-e:LabourMarketTransition a owl:Class ; rdfs:subClassOf e:RelationOccurrence ; rdfs:label "Labour Market Transition"@en ; rdfs:comment "A contextual change between labour-market conditions or assignments, not necessarily a causal claim."@en .
+<urn:effo:general-consolidation:domains/labour-economics-foundations> a owl:Ontology ;
+    rdfs:label "EFFO labour economics foundations (LE1)"@en ;
+    rdfs:comment "Reusable labour participation, work, role, relation, market and descriptive categories. Distinguishes actual work, records, statistical classification, and theory; no global market or behavioural assumptions."@en ;
+    owl:imports <urn:effo:general-consolidation:core/economic-financial-core> .
 
-e:labourActivityParticipant a owl:ObjectProperty ; rdfs:domain e:LabourWorkActivity ; rdfs:range e:EconomicAgent ; rdfs:label "labourActivityParticipant"@en ; rdfs:comment "Participant in realised work, not necessarily an employee."@en .
-e:engagementParticipant a owl:ObjectProperty ; rdfs:domain e:LabourEngagement ; rdfs:range e:EconomicAgent ; rdfs:label "engagementParticipant"@en ; rdfs:comment "Participant in a labour-related engagement; no exclusive worker/employer dichotomy."@en .
-e:engagementActivity a owl:ObjectProperty ; rdfs:domain e:LabourEngagement ; rdfs:range e:LabourWorkActivity ; rdfs:label "engagementActivity"@en ; rdfs:comment "Work connected to the engagement, where actual work has occurred."@en .
-e:engagementContext a owl:ObjectProperty ; rdfs:domain e:LabourEngagement ; rdfs:range e:Context ; rdfs:label "engagementContext"@en ; rdfs:comment "Context governing interpretation of the labour engagement."@en .
-e:engagementTime a owl:ObjectProperty ; rdfs:domain e:LabourEngagement ; rdfs:range e:TemporalContext ; rdfs:label "engagementTime"@en ; rdfs:comment "Time or period for the engagement."@en .
-e:opportunityMarket a owl:ObjectProperty ; rdfs:domain e:LabourOpportunity ; rdfs:range e:LabourMarketSetting ; rdfs:label "opportunityMarket"@en ; rdfs:comment "Market setting to which a prospective work opportunity pertains."@en .
-e:opportunityProposition a owl:ObjectProperty ; rdfs:domain e:LabourOpportunity ; rdfs:range e:Proposition ; rdfs:label "opportunityProposition"@en ; rdfs:comment "Proposition describing the opportunity, not evidence of a hire."@en .
-e:labourMarketContext a owl:ObjectProperty ; rdfs:domain e:LabourMarketSetting ; rdfs:range e:Context ; rdfs:label "labourMarketContext"@en ; rdfs:comment "Context defining market scope, institutional conditions or time."@en .
-e:labourStatusSubject a owl:ObjectProperty ; rdfs:domain e:LabourStatusObservation ; rdfs:range e:Person ; rdfs:label "labourStatusSubject"@en ; rdfs:comment "Person whose statistical or administrative status is assessed."@en .
-e:labourStatusScheme a owl:ObjectProperty ; rdfs:domain e:LabourStatusObservation ; rdfs:range e:LabourStatusClassification ; rdfs:label "labourStatusScheme"@en ; rdfs:comment "Scheme applied in classification."@en .
-e:labourStatusContext a owl:ObjectProperty ; rdfs:domain e:LabourStatusObservation ; rdfs:range e:Context ; rdfs:label "labourStatusContext"@en ; rdfs:comment "Scope of the observation, including jurisdiction, reference period, or survey population."@en .
-e:labourStatusClaim a owl:ObjectProperty ; rdfs:domain e:LabourStatusObservation ; rdfs:range e:Proposition ; rdfs:label "labourStatusClaim"@en ; rdfs:comment "Proposition recording status according to a specific definition; not automatically objectively true."@en .
-e:labourQuantityClaim a owl:ObjectProperty ; rdfs:domain e:LabourQuantityObservation ; rdfs:range e:Proposition ; rdfs:label "labourQuantityClaim"@en ; rdfs:comment "Measured or estimated quantity expressed as a proposition; needs unit and method context."@en .
-e:compensationEngagement a owl:ObjectProperty ; rdfs:domain e:LabourCompensationArrangement ; rdfs:range e:LabourEngagement ; rdfs:label "compensationEngagement"@en ; rdfs:comment "Engagement whose compensation is specified, without assuming actual payment."@en .
-e:compensationClaim a owl:ObjectProperty ; rdfs:domain e:LabourCompensationArrangement ; rdfs:range e:Proposition ; rdfs:label "compensationClaim"@en ; rdfs:comment "Specified wages or other remuneration as a conditional or contractual claim."@en .
-e:labourTransitionFrom a owl:ObjectProperty ; rdfs:domain e:LabourMarketTransition ; rdfs:range e:LabourStatusObservation ; rdfs:label "labourTransitionFrom"@en ; rdfs:comment "Recorded origin status; status definitions should be comparable before quantitative analysis."@en .
-e:labourTransitionTo a owl:ObjectProperty ; rdfs:domain e:LabourMarketTransition ; rdfs:range e:LabourStatusObservation ; rdfs:label "labourTransitionTo"@en ; rdfs:comment "Recorded destination status."@en .
-e:labourMechanismClaim a owl:ObjectProperty ; rdfs:domain e:LabourMarketMechanismDescription ; rdfs:range e:Proposition ; rdfs:label "labourMechanismClaim"@en ; rdfs:comment "Mechanism proposition rather than an established causal finding."@en .
+e:LabourMarketSetting a owl:Class ;
+    rdfs:label "Labour Market Setting"@en ;
+    rdfs:comment "Economic setting for labour-related interactions; need not be competitive, equilibrated or geographically bounded."@en ;
+    rdfs:subClassOf e:Market .
 
-# Reuse the existing role-assignment pattern; these are *role types*, not subclasses of persons.
-e:LabourProviderRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ;
- rdfs:label "Labour provider role"@en ; rdfs:comment "Provision of work or labour in an engagement; may be unpaid or self-directed."@en .
-e:LabourRecipientRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ;
- rdfs:label "Labour recipient role"@en ; rdfs:comment "Receipt or organisation of provided work in a defined engagement; not always an employer."@en .
-e:LabourIntermediaryRole a owl:NamedIndividual, e:EconomicRoleType, e:RoleType ;
- rdfs:label "Labour intermediary role"@en ; rdfs:comment "Facilitation of search, placement or engagement, not necessarily an employer."@en .
-# Deliberately absent: exhaustive disjoint statuses; universal hiring, pay, rationality,
-# equilibrium, binary worker-employer relation, functional agent/role properties.
+e:LabourOpportunity a owl:Class ;
+    rdfs:label "Labour Opportunity"@en ;
+    rdfs:comment "Description of a possible work or engagement opportunity, not a realised hire."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourEngagement a owl:Class ;
+    rdfs:label "Labour Engagement"@en ;
+    rdfs:comment "Contextual relation between participants and work; may describe employment, self-employment, contracting, or other arrangements."@en ;
+    rdfs:subClassOf e:RelationOccurrence .
+
+e:LabourWorkActivity a owl:Class ;
+    rdfs:label "Labour Work Activity"@en ;
+    rdfs:comment "Actual productive work, potentially paid or unpaid, formal or informal; not identical to statistical employment."@en ;
+    rdfs:subClassOf e:EconomicActivity .
+

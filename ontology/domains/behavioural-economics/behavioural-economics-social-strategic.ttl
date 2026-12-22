@@ -2,264 +2,62 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/behavioural-economics-social-strategic> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-social-strategic/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-time-learning>, <https://w3id.org/effo/ontology/domains/game-theory> ;
-  rdfs:label "EFFO behavioural economics: social preferences and strategic behaviour (BE5)"@en ;
-  rdfs:comment "Opt-in extension for social preference, reciprocity, norm, trust, identity and strategic interaction accounts. Accounts and observations remain epistemically distinct. The module neither certifies motives, moral norms, model adequacy, equilibrium nor legal compliance."@en ;
-  rdfs:seeAlso <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>, <https://www.oecd.org/en/publications/good-practice-principles-for-ethical-behavioural-science-in-public-policy_e19a9be9-en.html> .
-
-# Sources: Dhami (2016), Parts 2 and 4; Camerer (Behavioral Game Theory);
-# Camerer, Loewenstein and Rabin (Advances in Behavioral Economics);
-# Cartwright (Behavioral Economics); Nagel and Godfrey-Smith epistemic cautions.
-# These are model-local *accounts*: a reported social behaviour is never a
-# logical certificate of fairness, trust, altruism, motivation or equilibrium.
-
-e:SocialPreferenceAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "SocialPreferenceAccount"@en ;
-  rdfs:comment "Model-relative account of preferences involving other agents, distributions, intentions, relationships or norms; no altruism or fairness conclusion follows."@en .
-
-e:SocialEvaluationSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "SocialEvaluationSpecification"@en ;
-  rdfs:comment "Specified evaluation of an outcome, distribution, intention or interaction in a declared social setting; does not establish objective welfare or morality."@en .
-
-e:SocialNormAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "SocialNormAccount"@en ;
-  rdfs:comment "Attributed descriptive or prescriptive norm in an identified social context; not a globally applicable obligation or a claim that the norm is endorsed."@en .
-
-e:ReciprocityAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "ReciprocityAccount"@en ;
-  rdfs:comment "Candidate account of conditional responses to attributed prior actions or intentions; no automatic reward, punishment or causal explanation."@en .
-
-e:TrustInteractionAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "TrustInteractionAccount"@en ;
-  rdfs:comment "Candidate account of vulnerability, expectations and reliance within an interaction; trust is not established merely from an observed transfer."@en .
-
-e:SocialIdentityAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "SocialIdentityAccount"@en ;
-  rdfs:comment "Context-specific account of identification, membership or perceived group categories; no immutable trait, stereotype or motivational inference."@en .
+e:BehaviouralStrategicAccount a owl:Class ;
+    rdfs:label "BehaviouralStrategicAccount"@en ;
+    rdfs:comment "Model-local account of strategic choice under potentially heterogeneous beliefs, norms and reasoning; equilibrium is not entailed."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
 e:CollectiveActionAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "CollectiveActionAccount"@en ;
-  rdfs:comment "Proposed explanation of coordinated or uncoordinated contributions to joint outcomes; neither cooperation nor free-riding is presumed."@en .
+    rdfs:label "CollectiveActionAccount"@en ;
+    rdfs:comment "Proposed explanation of coordinated or uncoordinated contributions to joint outcomes; neither cooperation nor free-riding is presumed."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
-e:BehaviouralStrategicAccount a owl:Class ;
-  rdfs:subClassOf e:BehaviouralExplanationRecord ;
-  rdfs:label "BehaviouralStrategicAccount"@en ;
-  rdfs:comment "Model-local account of strategic choice under potentially heterogeneous beliefs, norms and reasoning; equilibrium is not entailed."@en .
+e:ReciprocityAccount a owl:Class ;
+    rdfs:label "ReciprocityAccount"@en ;
+    rdfs:comment "Candidate account of conditional responses to attributed prior actions or intentions; no automatic reward, punishment or causal explanation."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
+
+e:SocialEvaluationSpecification a owl:Class ;
+    rdfs:label "SocialEvaluationSpecification"@en ;
+    rdfs:comment "Specified evaluation of an outcome, distribution, intention or interaction in a declared social setting; does not establish objective welfare or morality."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SocialIdentityAccount a owl:Class ;
+    rdfs:label "SocialIdentityAccount"@en ;
+    rdfs:comment "Context-specific account of identification, membership or perceived group categories; no immutable trait, stereotype or motivational inference."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:SocialInteractionObservation a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "SocialInteractionObservation"@en ;
-  rdfs:comment "Attributed record of an observed or reported interaction, distinct from underlying actions, normative classifications and inferred motives."@en .
+    rdfs:label "SocialInteractionObservation"@en ;
+    rdfs:comment "Attributed record of an observed or reported interaction, distinct from underlying actions, normative classifications and inferred motives."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:BehaviouralExplanationRecord .
 
 e:SocialModelComparison a owl:Class ;
-  rdfs:subClassOf e:BehaviouralModelComparison ;
-  rdfs:label "SocialModelComparison"@en ;
-  rdfs:comment "Explicit comparison of rival social or strategic explanations and their evidential support; disagreement does not establish a preferred theory."@en .
+    rdfs:label "SocialModelComparison"@en ;
+    rdfs:comment "Explicit comparison of rival social or strategic explanations and their evidential support; disagreement does not establish a preferred theory."@en ;
+    rdfs:subClassOf e:BehaviouralModelComparison .
 
-e:socialPreferenceModel a owl:ObjectProperty ;
-  rdfs:domain e:SocialPreferenceAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "socialPreferenceModel"@en ;
-  rdfs:comment "Model in which a social preference is formulated."@en .
+e:SocialNormAccount a owl:Class ;
+    rdfs:label "SocialNormAccount"@en ;
+    rdfs:comment "Attributed descriptive or prescriptive norm in an identified social context; not a globally applicable obligation or a claim that the norm is endorsed."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:socialPreferenceAgent a owl:ObjectProperty ;
-  rdfs:domain e:SocialPreferenceAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "socialPreferenceAgent"@en ;
-  rdfs:comment "Agent to whom a social preference account is attributed; not proof of actual motivation."@en .
+e:SocialPreferenceAccount a owl:Class ;
+    rdfs:label "SocialPreferenceAccount"@en ;
+    rdfs:comment "Model-relative account of preferences involving other agents, distributions, intentions, relationships or norms; no altruism or fairness conclusion follows."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:socialPreferenceClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialPreferenceAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "socialPreferenceClaim"@en ;
-  rdfs:comment "Model-dependent proposition about a social preference."@en .
+e:TrustInteractionAccount a owl:Class ;
+    rdfs:label "TrustInteractionAccount"@en ;
+    rdfs:comment "Candidate account of vulnerability, expectations and reliance within an interaction; trust is not established merely from an observed transfer."@en ;
+    rdfs:subClassOf e:BehaviouralExplanationRecord .
 
-e:socialPreferenceEvaluation a owl:ObjectProperty ;
-  rdfs:domain e:SocialPreferenceAccount ;
-  rdfs:range e:SocialEvaluationSpecification ;
-  rdfs:label "socialPreferenceEvaluation"@en ;
-  rdfs:comment "Social valuation specification employed by the account."@en .
+<urn:effo:general-consolidation:domains/behavioural-economics-social-strategic> a owl:Ontology ;
+    rdfs:label "EFFO behavioural economics: social preferences and strategic behaviour (BE5)"@en ;
+    rdfs:comment "Opt-in extension for social preference, reciprocity, norm, trust, identity and strategic interaction accounts. Accounts and observations remain epistemically distinct. The module neither certifies motives, moral norms, model adequacy, equilibrium nor legal compliance."@en ;
+    rdfs:seeAlso <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>,
+        <https://www.oecd.org/en/publications/good-practice-principles-for-ethical-behavioural-science-in-public-policy_e19a9be9-en.html> ;
+    owl:imports <urn:effo:general-consolidation:domains/behavioural-economics-time-learning>,
+        <urn:effo:general-consolidation:domains/game-theory> .
 
-e:socialEvaluationSituation a owl:ObjectProperty ;
-  rdfs:domain e:SocialEvaluationSpecification ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "socialEvaluationSituation"@en ;
-  rdfs:comment "Decision setting to which the social evaluation is scoped."@en .
-
-e:socialEvaluationClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialEvaluationSpecification ;
-  rdfs:range e:Proposition ;
-  rdfs:label "socialEvaluationClaim"@en ;
-  rdfs:comment "Evaluative claim, not an automatically accepted welfare judgment."@en .
-
-e:socialEvaluationContext a owl:ObjectProperty ;
-  rdfs:domain e:SocialEvaluationSpecification ;
-  rdfs:range e:Context ;
-  rdfs:label "socialEvaluationContext"@en ;
-  rdfs:comment "Context of a social evaluation."@en .
-
-e:socialNormContext a owl:ObjectProperty ;
-  rdfs:domain e:SocialNormAccount ;
-  rdfs:range e:Context ;
-  rdfs:label "socialNormContext"@en ;
-  rdfs:comment "Context where a norm is reported or proposed."@en .
-
-e:socialNormClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialNormAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "socialNormClaim"@en ;
-  rdfs:comment "Attributed descriptive or prescriptive claim about a social norm."@en .
-
-e:socialNormSource a owl:ObjectProperty ;
-  rdfs:domain e:SocialNormAccount ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "socialNormSource"@en ;
-  rdfs:comment "Source version reporting or proposing a norm."@en .
-
-e:reciprocitySituation a owl:ObjectProperty ;
-  rdfs:domain e:ReciprocityAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "reciprocitySituation"@en ;
-  rdfs:comment "Decision situation considered by a reciprocity explanation."@en .
-
-e:reciprocityClaim a owl:ObjectProperty ;
-  rdfs:domain e:ReciprocityAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "reciprocityClaim"@en ;
-  rdfs:comment "Proposition proposed by a reciprocity explanation."@en .
-
-e:reciprocityNorm a owl:ObjectProperty ;
-  rdfs:domain e:ReciprocityAccount ;
-  rdfs:range e:SocialNormAccount ;
-  rdfs:label "reciprocityNorm"@en ;
-  rdfs:comment "Optional norm representation invoked by a reciprocity account."@en .
-
-e:trustSituation a owl:ObjectProperty ;
-  rdfs:domain e:TrustInteractionAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "trustSituation"@en ;
-  rdfs:comment "Decision setting used in a trust interpretation."@en .
-
-e:trustBelief a owl:ObjectProperty ;
-  rdfs:domain e:TrustInteractionAccount ;
-  rdfs:range e:BeliefRecord ;
-  rdfs:label "trustBelief"@en ;
-  rdfs:comment "Belief attributed in the trust account; does not mean belief is true."@en .
-
-e:trustClaim a owl:ObjectProperty ;
-  rdfs:domain e:TrustInteractionAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "trustClaim"@en ;
-  rdfs:comment "Claim advanced by a trust interpretation."@en .
-
-e:identityContext a owl:ObjectProperty ;
-  rdfs:domain e:SocialIdentityAccount ;
-  rdfs:range e:Context ;
-  rdfs:label "identityContext"@en ;
-  rdfs:comment "Scope of an identity attribution."@en .
-
-e:identityClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialIdentityAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "identityClaim"@en ;
-  rdfs:comment "Attributed identity-related proposition rather than a fixed trait."@en .
-
-e:identityAgent a owl:ObjectProperty ;
-  rdfs:domain e:SocialIdentityAccount ;
-  rdfs:range e:EconomicAgent ;
-  rdfs:label "identityAgent"@en ;
-  rdfs:comment "Agent concerned by the attributed identity account."@en .
-
-e:collectiveActionSituation a owl:ObjectProperty ;
-  rdfs:domain e:CollectiveActionAccount ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "collectiveActionSituation"@en ;
-  rdfs:comment "Decision setting of a collective action account."@en .
-
-e:collectiveActionClaim a owl:ObjectProperty ;
-  rdfs:domain e:CollectiveActionAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "collectiveActionClaim"@en ;
-  rdfs:comment "Claim describing a proposed collective action explanation."@en .
-
-e:collectiveActionNorm a owl:ObjectProperty ;
-  rdfs:domain e:CollectiveActionAccount ;
-  rdfs:range e:SocialNormAccount ;
-  rdfs:label "collectiveActionNorm"@en ;
-  rdfs:comment "Optional norm adopted in this collective action account."@en .
-
-e:strategicAccountGame a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralStrategicAccount ;
-  rdfs:range e:GameSpecification ;
-  rdfs:label "strategicAccountGame"@en ;
-  rdfs:comment "Existing EFFO game specification to which the behavioural account applies."@en .
-
-e:strategicAccountBelief a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralStrategicAccount ;
-  rdfs:range e:GameBeliefAttribution ;
-  rdfs:label "strategicAccountBelief"@en ;
-  rdfs:comment "Game-theoretic belief attribution used in the account."@en .
-
-e:strategicAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralStrategicAccount ;
-  rdfs:range e:Proposition ;
-  rdfs:label "strategicAccountClaim"@en ;
-  rdfs:comment "Model-qualified explanation of strategic behaviour."@en .
-
-e:strategicAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:BehaviouralStrategicAccount ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "strategicAccountModel"@en ;
-  rdfs:comment "Model of an attributed strategic explanation."@en .
-
-e:interactionObservationSituation a owl:ObjectProperty ;
-  rdfs:domain e:SocialInteractionObservation ;
-  rdfs:range e:DecisionSituation ;
-  rdfs:label "interactionObservationSituation"@en ;
-  rdfs:comment "Decision situation associated with an interaction record."@en .
-
-e:interactionObservationClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialInteractionObservation ;
-  rdfs:range e:Proposition ;
-  rdfs:label "interactionObservationClaim"@en ;
-  rdfs:comment "Reported observation proposition; does not automatically endorse it."@en .
-
-e:interactionObservationSource a owl:ObjectProperty ;
-  rdfs:domain e:SocialInteractionObservation ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "interactionObservationSource"@en ;
-  rdfs:comment "Source of the observed or reported social interaction."@en .
-
-e:socialComparisonAccount a owl:ObjectProperty ;
-  rdfs:domain e:SocialModelComparison ;
-  rdfs:range e:BehaviouralExplanationRecord ;
-  rdfs:label "socialComparisonAccount"@en ;
-  rdfs:comment "Candidate behavioural explanation considered in a comparison."@en .
-
-e:socialComparisonObservation a owl:ObjectProperty ;
-  rdfs:domain e:SocialModelComparison ;
-  rdfs:range e:SocialInteractionObservation ;
-  rdfs:label "socialComparisonObservation"@en ;
-  rdfs:comment "Interaction record used as evidence or target of comparison."@en .
-
-e:socialComparisonClaim a owl:ObjectProperty ;
-  rdfs:domain e:SocialModelComparison ;
-  rdfs:range e:Proposition ;
-  rdfs:label "socialComparisonClaim"@en ;
-  rdfs:comment "Comparative conclusion represented as a proposition, not accepted as true."@en .
-
-# Narrow, justified inheritance: all social comparison accounts remain model
-# comparison records; all strategic accounts remain candidate explanations.
-# Observation records are categorically distinct from accounts of explanations.
-e:SocialInteractionObservation owl:disjointWith e:BehaviouralExplanationRecord .
-# No OWL property chain maps "reported cooperation" to a psychological cause,
-# observed trust to altruism, a norm to law, or a comparison to truth.

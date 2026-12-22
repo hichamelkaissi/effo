@@ -1,41 +1,21 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/health-economics-policy-systems> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/health-economics-policy-systems/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/health-economics-population-equity> ;
- rdfs:label "Health policy and system economics"@en ;
- rdfs:comment "Contextual descriptions of health policy and system assessments linked to health, financing, workforce, technology, equity and evidence accounts."@en ;
- rdfs:seeAlso <https://eurohealthobservatory.who.int/publications/item/health-system-performance-assessment-a-framework-for-policy-analysis>, <https://www.legislation.gov.uk/ukpga/2022/31/section/25> .
-e:HealthPolicyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health policy account"@en ; rdfs:comment "A contextual description of an actual-as-reported, proposed, modelled or hypothetical policy relating to health or care. The account does not establish adoption, implementation, legal force or effectiveness."@en .
-e:HealthSystemAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health system assessment"@en ; rdfs:comment "A contextual assessment of reported, modelled, proposed or hypothetical characteristics, performance or outcomes of a health or care system; the assessment is not the system or proof of its performance."@en .
-e:healthPolicyAccountSubject a owl:ObjectProperty ; rdfs:domain e:HealthPolicyAccount ; rdfs:range e:Entity ;
- rdfs:label "has health policy account subject"@en ; rdfs:comment "A policy, programme, population or other entity considered in a description, without implying legal or operational status."@en .
-e:healthPolicyAccountContext a owl:ObjectProperty ; rdfs:domain e:HealthPolicyAccount ; rdfs:range e:Context ;
- rdfs:label "has health policy account context"@en ; rdfs:comment "The jurisdiction, period, population, institutional setting, model or other scope of the policy description."@en .
-e:healthPolicyAccountProposition a owl:ObjectProperty ; rdfs:domain e:HealthPolicyAccount ; rdfs:range e:Proposition ;
- rdfs:label "has health policy account proposition"@en ; rdfs:comment "A claim or assumption considered by the policy account, not an assertion that it is true or legally applicable."@en .
-e:healthPolicyAccountSource a owl:ObjectProperty ; rdfs:domain e:HealthPolicyAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has health policy account source"@en ; rdfs:comment "A versioned source associated with a policy account, without implying correctness or legal force."@en .
-e:healthSystemAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:Entity ;
- rdfs:label "has health system assessment subject"@en ; rdfs:comment "A system, organisation, population, setting or other subject considered in the assessment."@en .
-e:healthSystemAssessmentContext a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:Context ;
- rdfs:label "has health system assessment context"@en ; rdfs:comment "A temporal, geographic, institutional, model or other scope of the system assessment."@en .
-e:healthSystemAssessmentProposition a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:Proposition ;
- rdfs:label "has health system assessment proposition"@en ; rdfs:comment "A claim or assumption considered by the assessment, without establishing its truth or causation."@en .
-e:healthSystemPolicyAccount a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:HealthPolicyAccount ;
- rdfs:label "considers health policy account in system assessment"@en ; rdfs:comment "A policy description considered in a system assessment, without asserting implementation or impact."@en .
-e:healthSystemFinancingAccount a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:HealthFinancingAccount ;
- rdfs:label "considers financing in health system assessment"@en ; rdfs:comment "A related health financing description; it does not imply actual spending."@en .
-e:healthSystemWorkforceAccount a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:HealthWorkforceAccount ;
- rdfs:label "considers workforce in health system assessment"@en ; rdfs:comment "A related health and care workforce description; it does not imply employment, registration or service provision."@en .
-e:healthSystemTechnologyAccount a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:HealthTechnologyAccount ;
- rdfs:label "considers technology in health system assessment"@en ; rdfs:comment "A related technology description, without implying authorisation, adoption or effect."@en .
-e:healthSystemPopulationAssessment a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:PopulationHealthAssessment ;
- rdfs:label "considers population health in system assessment"@en ; rdfs:comment "A related population health assessment, which may include distribution or equity without presuming any conclusion."@en .
-e:healthSystemEconomicAssessment a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:HealthEconomicAssessment ;
- rdfs:label "considers economics in health system assessment"@en ; rdfs:comment "A related health economic assessment; the link does not endorse its assumptions, methods or findings."@en .
-e:healthSystemEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:HealthSystemAssessment ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has health system evidence assessment"@en ; rdfs:comment "An assessment of evidence considered by a health system assessment, without implying support or causality."@en .
+
+e:HealthPolicyAccount a owl:Class ;
+    rdfs:label "Health policy account"@en ;
+    rdfs:comment "A contextual description of an actual-as-reported, proposed, modelled or hypothetical policy relating to health or care. The account does not establish adoption, implementation, legal force or effectiveness."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:HealthSystemAssessment a owl:Class ;
+    rdfs:label "Health system assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, modelled, proposed or hypothetical characteristics, performance or outcomes of a health or care system; the assessment is not the system or proof of its performance."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/health-economics-policy-systems> a owl:Ontology ;
+    rdfs:label "Health policy and system economics"@en ;
+    rdfs:comment "Contextual descriptions of health policy and system assessments linked to health, financing, workforce, technology, equity and evidence accounts."@en ;
+    rdfs:seeAlso <https://eurohealthobservatory.who.int/publications/item/health-system-performance-assessment-a-framework-for-policy-analysis>,
+        <https://www.legislation.gov.uk/ukpga/2022/31/section/25> ;
+    owl:imports <urn:effo:general-consolidation:domains/health-economics-population-equity> .
+

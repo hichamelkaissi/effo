@@ -1,557 +1,92 @@
-# FM5: model-local arbitrage, martingale and valuation concepts; no empirical market truth is inferred.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-arbitrage-martingales-pricing/0.1.0-alpha.7> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-stochastic-calculus-dynamics> ;
- rdfs:label "EFFO FM5 arbitrage, martingales and pricing theory"@en ;
- rdfs:comment "Optional interpretation of pricing theorems and models, candidate arbitrage conditions, strategies, numeraires, martingale measures, incompleteness, valuation bounds and cross-domain transfer. Conditional mathematical results never establish executable arbitrage, real-world prices, actual transactions or universally applicable market assumptions."@en ;
- rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>, <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm> .
-
-e:FinancialPricingFrameworkAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalModelAccount ;
- rdfs:label "FinancialPricingFrameworkAccount"@en ;
- rdfs:comment "Source-attributed valuation or pricing framework, including arbitrage-based, preference-based, equilibrium, robust, incomplete-market or unfamiliar approaches; no uniquely valid price is implied."@en .
-
-e:FinancialTradingEnvironmentSpecification a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialTradingEnvironmentSpecification"@en ;
- rdfs:comment "Model-local trading environment describing eligible instruments, trading opportunities, costs, liquidity or other restrictions. Does not assert actual market access."@en .
-
 e:FinancialAdmissibleStrategyAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialAdmissibleStrategyAccount"@en ;
- rdfs:comment "Candidate trading strategy with explicitly scoped admissibility; self-financing, boundedness or executable trading are not default assumptions."@en .
+    rdfs:label "FinancialAdmissibleStrategyAccount"@en ;
+    rdfs:comment "Candidate trading strategy with explicitly scoped admissibility; self-financing, boundedness or executable trading are not default assumptions."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
 
 e:FinancialArbitrageAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialArbitrageAssessment"@en ;
- rdfs:comment "Conditional evaluation of whether a specified strategy satisfies an identified arbitrage notion in a model and trading context; no realised or executable profit follows."@en .
-
-e:FinancialNoArbitrageConditionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialModelAssumptionAccount ;
- rdfs:label "FinancialNoArbitrageConditionAccount"@en ;
- rdfs:comment "Candidate no-arbitrage or weaker market condition with specified definitions and prerequisites; not an empirically established market property."@en .
-
-e:FinancialMartingaleMeasureAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialMartingaleMeasureAccount"@en ;
- rdfs:comment "Specification of a candidate probability measure under which a selected discounted or numeraire-denominated process has an identified martingale property; not necessarily unique or empirical."@en .
-
-e:FinancialNumeraireSpecification a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialNumeraireSpecification"@en ;
- rdfs:comment "Proposed valuation numeraire or benchmark process, with assumptions about its interpretation and admissibility; not necessarily risk-free or positive."@en .
-
-e:FinancialMeasureChangeAccount a owl:Class ;
- rdfs:subClassOf e:FinancialModelApplicationAccount ;
- rdfs:label "FinancialMeasureChangeAccount"@en ;
- rdfs:comment "Candidate transition between measure specifications, with equivalence, absolute-continuity, density or other conditions made explicit and not presumed."@en .
-
-e:FinancialMartingalePropertyAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMartingalePropertyAssessment"@en ;
- rdfs:comment "Evaluation of local martingale, true martingale, supermartingale or other selected conditional properties under a model, measure and information structure."@en .
+    rdfs:label "FinancialArbitrageAssessment"@en ;
+    rdfs:comment "Conditional evaluation of whether a specified strategy satisfies an identified arbitrage notion in a model and trading context; no realised or executable profit follows."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:FinancialMarketCompletenessAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialMarketCompletenessAssessment"@en ;
- rdfs:comment "Conditional assessment of which contingent claims may be replicated, spanned or hedged in a nominated model; no universal completeness or uniqueness."@en .
+    rdfs:label "FinancialMarketCompletenessAssessment"@en ;
+    rdfs:comment "Conditional assessment of which contingent claims may be replicated, spanned or hedged in a nominated model; no universal completeness or uniqueness."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
-e:FinancialReplicationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment, e:PayoffReplicationAssessment ;
- rdfs:label "FinancialReplicationAssessment"@en ;
- rdfs:comment "Evidence-qualified comparison of a candidate strategy payoff with a specified target under a model; equality, execution and successful hedge are not automatic."@en .
+e:FinancialMartingaleMeasureAccount a owl:Class ;
+    rdfs:label "FinancialMartingaleMeasureAccount"@en ;
+    rdfs:comment "Specification of a candidate probability measure under which a selected discounted or numeraire-denominated process has an identified martingale property; not necessarily unique or empirical."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
 
-e:FinancialPricingBoundsAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialPricingBoundsAccount"@en ;
- rdfs:comment "Candidate upper, lower or set-valued price restrictions with assumptions, claim class and market scope explicit; not a quoted or realised market price."@en .
+e:FinancialMartingalePropertyAssessment a owl:Class ;
+    rdfs:label "FinancialMartingalePropertyAssessment"@en ;
+    rdfs:comment "Evaluation of local martingale, true martingale, supermartingale or other selected conditional properties under a model, measure and information structure."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialMeasureChangeAccount a owl:Class ;
+    rdfs:label "FinancialMeasureChangeAccount"@en ;
+    rdfs:comment "Candidate transition between measure specifications, with equivalence, absolute-continuity, density or other conditions made explicit and not presumed."@en ;
+    rdfs:subClassOf e:FinancialModelApplicationAccount .
 
 e:FinancialModelImpliedValueAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialModelImpliedValueAccount"@en ;
- rdfs:comment "A conditional value or valuation set produced by a specified pricing framework, without asserting market price, fair value or actual transaction."@en .
+    rdfs:label "FinancialModelImpliedValueAccount"@en ;
+    rdfs:comment "A conditional value or valuation set produced by a specified pricing framework, without asserting market price, fair value or actual transaction."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
 
-e:FinancialPricingTheoremApplication a owl:Class ;
- rdfs:subClassOf e:FinancialModelApplicationAccount ;
- rdfs:label "FinancialPricingTheoremApplication"@en ;
- rdfs:comment "Recorded candidate application of a pricing or representation theorem, retaining prerequisites and possible failure of application; not an unconditional theorem guarantee."@en .
+e:FinancialNoArbitrageConditionAccount a owl:Class ;
+    rdfs:label "FinancialNoArbitrageConditionAccount"@en ;
+    rdfs:comment "Candidate no-arbitrage or weaker market condition with specified definitions and prerequisites; not an empirically established market property."@en ;
+    rdfs:subClassOf e:FinancialModelAssumptionAccount .
+
+e:FinancialNumeraireSpecification a owl:Class ;
+    rdfs:label "FinancialNumeraireSpecification"@en ;
+    rdfs:comment "Proposed valuation numeraire or benchmark process, with assumptions about its interpretation and admissibility; not necessarily risk-free or positive."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialPricingBoundsAccount a owl:Class ;
+    rdfs:label "FinancialPricingBoundsAccount"@en ;
+    rdfs:comment "Candidate upper, lower or set-valued price restrictions with assumptions, claim class and market scope explicit; not a quoted or realised market price."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
 
 e:FinancialPricingDiscrepancyAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialPricingDiscrepancyAssessment"@en ;
- rdfs:comment "Review of differences between model-implied values, observed quotations or alternative valuations; difference does not entail exploitable arbitrage."@en .
+    rdfs:label "FinancialPricingDiscrepancyAssessment"@en ;
+    rdfs:comment "Review of differences between model-implied values, observed quotations or alternative valuations; difference does not entail exploitable arbitrage."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialPricingFrameworkAccount a owl:Class ;
+    rdfs:label "FinancialPricingFrameworkAccount"@en ;
+    rdfs:comment "Source-attributed valuation or pricing framework, including arbitrage-based, preference-based, equilibrium, robust, incomplete-market or unfamiliar approaches; no uniquely valid price is implied."@en ;
+    rdfs:subClassOf e:FinancialMathematicalModelAccount .
 
 e:FinancialPricingMechanismComparison a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
- rdfs:label "FinancialPricingMechanismComparison"@en ;
- rdfs:comment "Comparison of competing pricing mechanisms with explicit evaluation criteria, sources, and defeaters; transferable to previously unseen models."@en .
+    rdfs:label "FinancialPricingMechanismComparison"@en ;
+    rdfs:comment "Comparison of competing pricing mechanisms with explicit evaluation criteria, sources, and defeaters; transferable to previously unseen models."@en ;
+    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
+
+e:FinancialPricingTheoremApplication a owl:Class ;
+    rdfs:label "FinancialPricingTheoremApplication"@en ;
+    rdfs:comment "Recorded candidate application of a pricing or representation theorem, retaining prerequisites and possible failure of application; not an unconditional theorem guarantee."@en ;
+    rdfs:subClassOf e:FinancialModelApplicationAccount .
+
+e:FinancialReplicationAssessment a owl:Class ;
+    rdfs:label "FinancialReplicationAssessment"@en ;
+    rdfs:comment "Evidence-qualified comparison of a candidate strategy payoff with a specified target under a model; equality, execution and successful hedge are not automatic."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment,
+        e:PayoffReplicationAssessment .
+
+e:FinancialTradingEnvironmentSpecification a owl:Class ;
+    rdfs:label "FinancialTradingEnvironmentSpecification"@en ;
+    rdfs:comment "Model-local trading environment describing eligible instruments, trading opportunities, costs, liquidity or other restrictions. Does not assert actual market access."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+<urn:effo:general-consolidation:domains/financial-mathematics-arbitrage-martingales-pricing> a owl:Ontology ;
+    rdfs:label "EFFO FM5 arbitrage, martingales and pricing theory"@en ;
+    rdfs:comment "Optional interpretation of pricing theorems and models, candidate arbitrage conditions, strategies, numeraires, martingale measures, incompleteness, valuation bounds and cross-domain transfer. Conditional mathematical results never establish executable arbitrage, real-world prices, actual transactions or universally applicable market assumptions."@en ;
+    rdfs:seeAlso <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
+        <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-stochastic-calculus-dynamics> .
 
-e:financialPricingFrameworkAccountSubject a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:Entity ;
- rdfs:label "financialPricingFrameworkAccountSubject"@en ;
- rdfs:comment "Target of pricing, which may be an instrument, claim, liability or unfamiliar economic object."@en .
-
-e:financialPricingFrameworkAccountModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialPricingFrameworkAccountModel"@en ;
- rdfs:comment "Mathematical model assumed or evaluated."@en .
-
-e:financialPricingFrameworkAccountEnvironment a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:FinancialTradingEnvironmentSpecification ;
- rdfs:label "financialPricingFrameworkAccountEnvironment"@en ;
- rdfs:comment "Relevant trading setup."@en .
-
-e:financialPricingFrameworkAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialPricingFrameworkAccountAssumption"@en ;
- rdfs:comment "Explicit modelling assumption."@en .
-
-e:financialPricingFrameworkAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingFrameworkAccountMethod"@en ;
- rdfs:comment "Pricing methodology, formula or conceptual rule."@en .
-
-e:financialPricingFrameworkAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialPricingFrameworkAccountSource"@en ;
- rdfs:comment "Attributed source version."@en .
-
-e:financialPricingFrameworkAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:Context ;
- rdfs:label "financialPricingFrameworkAccountContext"@en ;
- rdfs:comment "Local setting of valuation."@en .
-
-e:financialPricingFrameworkAccountValue a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingFrameworkAccount ; rdfs:range e:FinancialModelImpliedValueAccount ;
- rdfs:label "financialPricingFrameworkAccountValue"@en ;
- rdfs:comment "Model-conditional valuation, not an observed trade."@en .
-
-e:financialTradingEnvironmentSpecificationAsset a owl:ObjectProperty ;
- rdfs:domain e:FinancialTradingEnvironmentSpecification ; rdfs:range e:FinancialInstrument ;
- rdfs:label "financialTradingEnvironmentSpecificationAsset"@en ;
- rdfs:comment "Optional tradeable instrument in a specified environment; no real-world market access implied."@en .
-
-e:financialTradingEnvironmentSpecificationConstraint a owl:ObjectProperty ;
- rdfs:domain e:FinancialTradingEnvironmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "financialTradingEnvironmentSpecificationConstraint"@en ;
- rdfs:comment "Trading, funding, short-sale, transaction-cost or other model restriction."@en .
-
-e:financialTradingEnvironmentSpecificationInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialTradingEnvironmentSpecification ; rdfs:range e:FinancialInformationStructureAccount ;
- rdfs:label "financialTradingEnvironmentSpecificationInformation"@en ;
- rdfs:comment "Information available to the mathematical trading agent, not omniscience."@en .
-
-e:financialTradingEnvironmentSpecificationContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialTradingEnvironmentSpecification ; rdfs:range e:Context ;
- rdfs:label "financialTradingEnvironmentSpecificationContext"@en ;
- rdfs:comment "Trading horizon and institutional scope."@en .
-
-e:financialTradingEnvironmentSpecificationSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialTradingEnvironmentSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "financialTradingEnvironmentSpecificationSource"@en ;
- rdfs:comment "Source of environmental assumptions."@en .
-
-e:financialAdmissibleStrategyAccountEnvironment a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:FinancialTradingEnvironmentSpecification ;
- rdfs:label "financialAdmissibleStrategyAccountEnvironment"@en ;
- rdfs:comment "Environment in which strategy admissibility is assessed."@en .
-
-e:financialAdmissibleStrategyAccountPosition a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialAdmissibleStrategyAccountPosition"@en ;
- rdfs:comment "Strategy holdings or holdings rule without execution."@en .
-
-e:financialAdmissibleStrategyAccountCashFlow a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialAdmissibleStrategyAccountCashFlow"@en ;
- rdfs:comment "Candidate strategy cash-flow specification."@en .
-
-e:financialAdmissibleStrategyAccountAdmissibility a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialAdmissibleStrategyAccountAdmissibility"@en ;
- rdfs:comment "Explicit admissibility condition."@en .
-
-e:financialAdmissibleStrategyAccountTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:Entity ;
- rdfs:label "financialAdmissibleStrategyAccountTarget"@en ;
- rdfs:comment "Proposed hedged or priced subject."@en .
-
-e:financialAdmissibleStrategyAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialAdmissibleStrategyAccount ; rdfs:range e:Context ;
- rdfs:label "financialAdmissibleStrategyAccountContext"@en ;
- rdfs:comment "Model-local strategy setting."@en .
-
-e:financialArbitrageAssessmentStrategy a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:FinancialAdmissibleStrategyAccount ;
- rdfs:label "financialArbitrageAssessmentStrategy"@en ;
- rdfs:comment "Candidate trading strategy being assessed."@en .
-
-e:financialArbitrageAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:FinancialNoArbitrageConditionAccount ;
- rdfs:label "financialArbitrageAssessmentCriterion"@en ;
- rdfs:comment "Definition or condition selected for assessment."@en .
-
-e:financialArbitrageAssessmentEnvironment a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:FinancialTradingEnvironmentSpecification ;
- rdfs:label "financialArbitrageAssessmentEnvironment"@en ;
- rdfs:comment "Market constraints and feasibility conditions."@en .
-
-e:financialArbitrageAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialArbitrageAssessmentEvidence"@en ;
- rdfs:comment "Mathematical demonstration or practical evidence; may be critical."@en .
-
-e:financialArbitrageAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialArbitrageAssessmentChallenge"@en ;
- rdfs:comment "Defeater, counterexample or missing assumption."@en .
-
-e:financialArbitrageAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialArbitrageAssessment ; rdfs:range e:Context ;
- rdfs:label "financialArbitrageAssessmentContext"@en ;
- rdfs:comment "Scope qualifying the financial arbitrage assessment."@en .
-
-e:financialNoArbitrageConditionAccountClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialNoArbitrageConditionAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialNoArbitrageConditionAccountClaim"@en ;
- rdfs:comment "Proposed no-arbitrage condition, not an unconditional fact."@en .
-
-e:financialNoArbitrageConditionAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialNoArbitrageConditionAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialNoArbitrageConditionAccountAssumption"@en ;
- rdfs:comment "Hypotheses for the chosen no-arbitrage notion."@en .
-
-e:financialNoArbitrageConditionAccountModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialNoArbitrageConditionAccount ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialNoArbitrageConditionAccountModel"@en ;
- rdfs:comment "Model where condition is formulated."@en .
-
-e:financialNoArbitrageConditionAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialNoArbitrageConditionAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialNoArbitrageConditionAccountSource"@en ;
- rdfs:comment "Source of condition."@en .
-
-e:financialMartingaleMeasureAccountSpace a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialMartingaleMeasureAccountSpace"@en ;
- rdfs:comment "Optional mathematical probability space or measure space."@en .
-
-e:financialMartingaleMeasureAccountProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialMartingaleMeasureAccountProcess"@en ;
- rdfs:comment "Process whose model property is considered."@en .
-
-e:financialMartingaleMeasureAccountNumeraire a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:FinancialNumeraireSpecification ;
- rdfs:label "financialMartingaleMeasureAccountNumeraire"@en ;
- rdfs:comment "Nominated benchmark for a discounted process."@en .
-
-e:financialMartingaleMeasureAccountInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:FinancialInformationStructureAccount ;
- rdfs:label "financialMartingaleMeasureAccountInformation"@en ;
- rdfs:comment "Information structure under which martingale property is evaluated."@en .
-
-e:financialMartingaleMeasureAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialMartingaleMeasureAccountAssumption"@en ;
- rdfs:comment "Conditions of measure specification."@en .
-
-e:financialMartingaleMeasureAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingaleMeasureAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialMartingaleMeasureAccountSource"@en ;
- rdfs:comment "Mathematical source and interpretation."@en .
-
-e:financialNumeraireSpecificationProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialNumeraireSpecification ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialNumeraireSpecificationProcess"@en ;
- rdfs:comment "Benchmark process, not assumed positive or tradeable."@en .
-
-e:financialNumeraireSpecificationCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialNumeraireSpecification ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialNumeraireSpecificationCondition"@en ;
- rdfs:comment "Assumed benchmark properties."@en .
-
-e:financialNumeraireSpecificationContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialNumeraireSpecification ; rdfs:range e:Context ;
- rdfs:label "financialNumeraireSpecificationContext"@en ;
- rdfs:comment "Scope of numeraire choice."@en .
-
-e:financialMeasureChangeAccountFrom a owl:ObjectProperty ;
- rdfs:domain e:FinancialMeasureChangeAccount ; rdfs:range e:FinancialMartingaleMeasureAccount ;
- rdfs:label "financialMeasureChangeAccountFrom"@en ;
- rdfs:comment "Starting measure specification."@en .
-
-e:financialMeasureChangeAccountTo a owl:ObjectProperty ;
- rdfs:domain e:FinancialMeasureChangeAccount ; rdfs:range e:FinancialMartingaleMeasureAccount ;
- rdfs:label "financialMeasureChangeAccountTo"@en ;
- rdfs:comment "Candidate transformed measure specification."@en .
-
-e:financialMeasureChangeAccountRule a owl:ObjectProperty ;
- rdfs:domain e:FinancialMeasureChangeAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialMeasureChangeAccountRule"@en ;
- rdfs:comment "Change-of-measure construction or density."@en .
-
-e:financialMeasureChangeAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialMeasureChangeAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialMeasureChangeAccountCondition"@en ;
- rdfs:comment "Absolute-continuity or other prerequisites."@en .
-
-e:financialMeasureChangeAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialMeasureChangeAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMeasureChangeAccountEvidence"@en ;
- rdfs:comment "Proof or challenge to measure transformation."@en .
-
-e:financialMartingalePropertyAssessmentProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialMartingalePropertyAssessmentProcess"@en ;
- rdfs:comment "Candidate process under examination."@en .
-
-e:financialMartingalePropertyAssessmentMeasure a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:FinancialMartingaleMeasureAccount ;
- rdfs:label "financialMartingalePropertyAssessmentMeasure"@en ;
- rdfs:comment "Measure under which property is evaluated."@en .
-
-e:financialMartingalePropertyAssessmentInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:FinancialInformationStructureAccount ;
- rdfs:label "financialMartingalePropertyAssessmentInformation"@en ;
- rdfs:comment "Filtration or relevant information structure."@en .
-
-e:financialMartingalePropertyAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialMartingalePropertyAssessmentCriterion"@en ;
- rdfs:comment "Mathematical property under review."@en .
-
-e:financialMartingalePropertyAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMartingalePropertyAssessmentEvidence"@en ;
- rdfs:comment "Proof, counterexample or validation evidence."@en .
-
-e:financialMartingalePropertyAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialMartingalePropertyAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialMartingalePropertyAssessmentChallenge"@en ;
- rdfs:comment "Potential strict-local-martingale or other exception."@en .
-
-e:financialMarketCompletenessAssessmentEnvironment a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:FinancialTradingEnvironmentSpecification ;
- rdfs:label "financialMarketCompletenessAssessmentEnvironment"@en ;
- rdfs:comment "Market model whose spanning properties are analysed."@en .
-
-e:financialMarketCompletenessAssessmentClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialMarketCompletenessAssessmentClaim"@en ;
- rdfs:comment "Class of contingent claims considered."@en .
-
-e:financialMarketCompletenessAssessmentStrategy a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:FinancialAdmissibleStrategyAccount ;
- rdfs:label "financialMarketCompletenessAssessmentStrategy"@en ;
- rdfs:comment "Candidate replicating or hedging strategy."@en .
-
-e:financialMarketCompletenessAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialMarketCompletenessAssessmentCondition"@en ;
- rdfs:comment "Market and strategy hypotheses."@en .
-
-e:financialMarketCompletenessAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialMarketCompletenessAssessmentEvidence"@en ;
- rdfs:comment "Mathematical evidence, including failure to span."@en .
-
-e:financialMarketCompletenessAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMarketCompletenessAssessment ; rdfs:range e:Context ;
- rdfs:label "financialMarketCompletenessAssessmentContext"@en ;
- rdfs:comment "Completeness assessment scope."@en .
-
-e:financialReplicationAssessmentClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialReplicationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialReplicationAssessmentClaim"@en ;
- rdfs:comment "Claim or payoff description targeted for replication."@en .
-
-e:financialReplicationAssessmentStrategy a owl:ObjectProperty ;
- rdfs:domain e:FinancialReplicationAssessment ; rdfs:range e:FinancialAdmissibleStrategyAccount ;
- rdfs:label "financialReplicationAssessmentStrategy"@en ;
- rdfs:comment "Candidate replication strategy."@en .
-
-e:financialReplicationAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialReplicationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialReplicationAssessmentCriterion"@en ;
- rdfs:comment "Equality, superhedging or approximation condition."@en .
-
-e:financialReplicationAssessmentAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialReplicationAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialReplicationAssessmentAssumption"@en ;
- rdfs:comment "Scope of replication hypothesis."@en .
-
-e:financialReplicationAssessmentResidual a owl:ObjectProperty ;
- rdfs:domain e:FinancialReplicationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialReplicationAssessmentResidual"@en ;
- rdfs:comment "Unhedged risk or discrepancy, if any."@en .
-
-e:financialPricingBoundsAccountClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingBoundsAccountClaim"@en ;
- rdfs:comment "Claim class to which bounds refer."@en .
-
-e:financialPricingBoundsAccountFramework a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:FinancialPricingFrameworkAccount ;
- rdfs:label "financialPricingBoundsAccountFramework"@en ;
- rdfs:comment "Price bound derivation framework."@en .
-
-e:financialPricingBoundsAccountLower a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingBoundsAccountLower"@en ;
- rdfs:comment "Representation of a conditional lower bound."@en .
-
-e:financialPricingBoundsAccountUpper a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingBoundsAccountUpper"@en ;
- rdfs:comment "Representation of a conditional upper bound."@en .
-
-e:financialPricingBoundsAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialPricingBoundsAccountAssumption"@en ;
- rdfs:comment "Bound prerequisites."@en .
-
-e:financialPricingBoundsAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingBoundsAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPricingBoundsAccountEvidence"@en ;
- rdfs:comment "Reasoning or evidence for bounds."@en .
-
-e:financialModelImpliedValueAccountClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialModelImpliedValueAccountClaim"@en ;
- rdfs:comment "Payoff or contract representation being valued."@en .
-
-e:financialModelImpliedValueAccountFramework a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:FinancialPricingFrameworkAccount ;
- rdfs:label "financialModelImpliedValueAccountFramework"@en ;
- rdfs:comment "Model producing the value."@en .
-
-e:financialModelImpliedValueAccountRepresentation a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialModelImpliedValueAccountRepresentation"@en ;
- rdfs:comment "Numeric, symbolic or set-valued model output."@en .
-
-e:financialModelImpliedValueAccountMeasure a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:FinancialMartingaleMeasureAccount ;
- rdfs:label "financialModelImpliedValueAccountMeasure"@en ;
- rdfs:comment "Candidate pricing measure where relevant, not mandatory."@en .
-
-e:financialModelImpliedValueAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialModelImpliedValueAccountAssumption"@en ;
- rdfs:comment "Model-conditional assumptions."@en .
-
-e:financialModelImpliedValueAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialModelImpliedValueAccount ; rdfs:range e:Context ;
- rdfs:label "financialModelImpliedValueAccountContext"@en ;
- rdfs:comment "Valuation date, purpose and model scope."@en .
-
-e:financialPricingTheoremApplicationStatement a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:Proposition ;
- rdfs:label "financialPricingTheoremApplicationStatement"@en ;
- rdfs:comment "Claimed theorem or representation result."@en .
-
-e:financialPricingTheoremApplicationModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialPricingTheoremApplicationModel"@en ;
- rdfs:comment "Model to which theorem is conditionally applied."@en .
-
-e:financialPricingTheoremApplicationPremise a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialPricingTheoremApplicationPremise"@en ;
- rdfs:comment "Prerequisite to the application."@en .
-
-e:financialPricingTheoremApplicationResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:FinancialMathematicalResultAccount ;
- rdfs:label "financialPricingTheoremApplicationResult"@en ;
- rdfs:comment "Proposed derived result."@en .
-
-e:financialPricingTheoremApplicationEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPricingTheoremApplicationEvidence"@en ;
- rdfs:comment "Proof or review, not automatic validity."@en .
-
-e:financialPricingTheoremApplicationChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingTheoremApplication ; rdfs:range e:Proposition ;
- rdfs:label "financialPricingTheoremApplicationChallenge"@en ;
- rdfs:comment "Candidate exception or counterexample."@en .
-
-e:financialPricingDiscrepancyAssessmentModelValue a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingDiscrepancyAssessment ; rdfs:range e:FinancialModelImpliedValueAccount ;
- rdfs:label "financialPricingDiscrepancyAssessmentModelValue"@en ;
- rdfs:comment "Model valuation being compared."@en .
-
-e:financialPricingDiscrepancyAssessmentQuotation a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingDiscrepancyAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingDiscrepancyAssessmentQuotation"@en ;
- rdfs:comment "Reported market quote or valuation, not a confirmed executable trade."@en .
-
-e:financialPricingDiscrepancyAssessmentExplanation a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingDiscrepancyAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialPricingDiscrepancyAssessmentExplanation"@en ;
- rdfs:comment "Candidate reason for discrepancy."@en .
-
-e:financialPricingDiscrepancyAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingDiscrepancyAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPricingDiscrepancyAssessmentEvidence"@en ;
- rdfs:comment "Observed source or model analysis."@en .
-
-e:financialPricingDiscrepancyAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingDiscrepancyAssessment ; rdfs:range e:Context ;
- rdfs:label "financialPricingDiscrepancyAssessmentContext"@en ;
- rdfs:comment "Comparison scope."@en .
-
-e:financialPricingMechanismComparisonCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingMechanismComparison ; rdfs:range e:FinancialPricingFrameworkAccount ;
- rdfs:label "financialPricingMechanismComparisonCandidate"@en ;
- rdfs:comment "Competing established or unfamiliar pricing framework."@en .
-
-e:financialPricingMechanismComparisonCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingMechanismComparison ; rdfs:range e:InformationContent ;
- rdfs:label "financialPricingMechanismComparisonCriterion"@en ;
- rdfs:comment "Comparison criterion."@en .
-
-e:financialPricingMechanismComparisonEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingMechanismComparison ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPricingMechanismComparisonEvidence"@en ;
- rdfs:comment "Evidence bearing on applicability."@en .
-
-e:financialPricingMechanismComparisonChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingMechanismComparison ; rdfs:range e:Proposition ;
- rdfs:label "financialPricingMechanismComparisonChallenge"@en ;
- rdfs:comment "Potential rebuttal or limitation."@en .
-
-e:financialPricingMechanismComparisonContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialPricingMechanismComparison ; rdfs:range e:Context ;
- rdfs:label "financialPricingMechanismComparisonContext"@en ;
- rdfs:comment "Domain and market setting."@en .
-
-e:financialPricingGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialPricingFrameworkAccount ;
- rdfs:label "financialPricingGeneralisationAssessmentSource"@en ;
- rdfs:comment "Source theory or model."@en .
-
-e:financialPricingGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialPricingFrameworkAccount ;
- rdfs:label "financialPricingGeneralisationAssessmentTarget"@en ;
- rdfs:comment "Candidate unfamiliar application."@en .
-
-e:financialPricingGeneralisationAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialPricingGeneralisationAssessmentCondition"@en ;
- rdfs:comment "Proposed transfer assumption."@en .
-
-e:financialPricingGeneralisationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:subPropertyOf e:hasEvidence ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialPricingGeneralisationAssessmentEvidence"@en ;
- rdfs:comment "Evidence of transferability."@en .
-
-e:financialPricingGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialPricingGeneralisationAssessmentChallenge"@en ;
- rdfs:comment "Counterexample or failure of analogy."@en .

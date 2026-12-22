@@ -2,34 +2,27 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-spatial-structure> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-spatial-structure/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-property-markets>,
-             <https://w3id.org/effo/ontology/domains/development-economics-rural-urban-migration> ;
- rdfs:label "Spatial location, accessibility and movement"@en ;
- rdfs:comment "Optional contextual descriptions of location, accessibility and movement in urban and other spatial systems. No actual movement, causal effect, optimal location, settlement boundary or legal applicability is inferred from a description."@en ;
- rdfs:seeAlso <https://mitpress.mit.edu/9780262016360/lectures-on-urban-economics/>, <https://www.gov.uk/guidance/national-planning-policy-framework-chapter-15-promoting-sustainable-transport-tr1-8>, <https://www.legislation.gov.uk/ukpga/1990/8/section/13> .
+e:SpatialAccessibilityAssessment a owl:Class ;
+    rdfs:label "Spatial accessibility assessment"@en ;
+    rdfs:comment "A contextual appraisal of potential, reported or modelled ability to reach or access a destination, opportunity or service. Accessibility can depend on time, infrastructure, ability, cost or other conditions, none of which is fixed by classification."@en ;
+    rdfs:subClassOf e:SpatialInteractionAccount .
 
-e:SpatialLocationAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Spatial location account"@en ; rdfs:comment "A contextual, possibly uncertain or hypothetical description placing a subject relative to a place or reference system; it is distinct from the subject, the place and a proven location."@en .
-e:SpatialAccessibilityAssessment a owl:Class ; rdfs:subClassOf e:SpatialInteractionAccount ;
- rdfs:label "Spatial accessibility assessment"@en ; rdfs:comment "A contextual appraisal of potential, reported or modelled ability to reach or access a destination, opportunity or service. Accessibility can depend on time, infrastructure, ability, cost or other conditions, none of which is fixed by classification."@en .
-e:SpatialMovementAccount a owl:Class ; rdfs:subClassOf e:SpatialInteractionAccount ;
- rdfs:label "Spatial movement account"@en ; rdfs:comment "An account of actual-as-reported, potential, modelled or hypothetical movement or connection between referents; not itself an actual journey, transaction, migration or causal effect."@en .
+e:SpatialLocationAccount a owl:Class ;
+    rdfs:label "Spatial location account"@en ;
+    rdfs:comment "A contextual, possibly uncertain or hypothetical description placing a subject relative to a place or reference system; it is distinct from the subject, the place and a proven location."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:spatialLocationSubject a owl:ObjectProperty ; rdfs:domain e:SpatialLocationAccount ; rdfs:range e:Entity ;
- rdfs:label "has spatial location subject"@en ; rdfs:comment "Entity whose position is described, without establishing that the proposed location is accurate or current."@en .
-e:spatialLocationReferent a owl:ObjectProperty ; rdfs:domain e:SpatialLocationAccount ; rdfs:range e:Entity ;
- rdfs:label "has spatial location referent"@en ; rdfs:comment "Place, region, coordinate system or other reference considered; does not assert a globally unique boundary or actual location."@en .
-e:spatialLocationContext a owl:ObjectProperty ; rdfs:domain e:SpatialLocationAccount ; rdfs:range e:Context ;
- rdfs:label "has spatial location context"@en ; rdfs:comment "Temporal, geographic, institutional or model scope of the location description."@en .
-e:spatialLocationProposition a owl:ObjectProperty ; rdfs:domain e:SpatialLocationAccount ; rdfs:range e:Proposition ;
- rdfs:label "has spatial location proposition"@en ; rdfs:comment "Claim about the subject and location, not an assertion that the claim holds."@en .
-e:spatialMovementOrigin a owl:ObjectProperty ; rdfs:domain e:SpatialMovementAccount ; rdfs:range e:Entity ;
- rdfs:label "has spatial movement origin"@en ; rdfs:comment "Origin referent in a movement description; does not establish departure or physical movement."@en .
-e:spatialMovementDestination a owl:ObjectProperty ; rdfs:domain e:SpatialMovementAccount ; rdfs:range e:Entity ;
- rdfs:label "has spatial movement destination"@en ; rdfs:comment "Destination referent in a movement description; does not establish arrival, travel or legal access."@en .
-e:spatialInteractionModel a owl:ObjectProperty ; rdfs:domain e:SpatialInteractionAccount ; rdfs:range e:ModelSpecification ;
- rdfs:label "has spatial interaction model"@en ; rdfs:comment "A model considered for the interaction account; the link does not establish its assumptions or empirical adequacy."@en .
-e:spatialInteractionEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:SpatialInteractionAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has spatial interaction evidence assessment"@en ; rdfs:comment "A separate assessment of evidence relevant to an interaction description, which may be supportive, conflicting or unresolved."@en .
+e:SpatialMovementAccount a owl:Class ;
+    rdfs:label "Spatial movement account"@en ;
+    rdfs:comment "An account of actual-as-reported, potential, modelled or hypothetical movement or connection between referents; not itself an actual journey, transaction, migration or causal effect."@en ;
+    rdfs:subClassOf e:SpatialInteractionAccount .
+
+<urn:effo:general-consolidation:domains/real-estate-urban-economics-spatial-structure> a owl:Ontology ;
+    rdfs:label "Spatial location, accessibility and movement"@en ;
+    rdfs:comment "Optional contextual descriptions of location, accessibility and movement in urban and other spatial systems. No actual movement, causal effect, optimal location, settlement boundary or legal applicability is inferred from a description."@en ;
+    rdfs:seeAlso <https://mitpress.mit.edu/9780262016360/lectures-on-urban-economics/>,
+        <https://www.gov.uk/guidance/national-planning-policy-framework-chapter-15-promoting-sustainable-transport-tr1-8>,
+        <https://www.legislation.gov.uk/ukpga/1990/8/section/13> ;
+    owl:imports <urn:effo:general-consolidation:domains/development-economics-rural-urban-migration>,
+        <urn:effo:general-consolidation:domains/real-estate-urban-economics-property-markets> .
+

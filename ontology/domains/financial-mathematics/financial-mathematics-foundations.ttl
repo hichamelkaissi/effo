@@ -1,281 +1,73 @@
-# EFFO FM1: open-world foundations for financial mathematics. No global pricing, probability, no-arbitrage or market-equilibrium axioms.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-foundations> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-foundations/0.1.0-alpha.5> ;
-  owl:imports <https://w3id.org/effo/ontology/core/decisions>,
-  <https://w3id.org/effo/ontology/epistemic-evaluation> ;
-  rdfs:label "EFFO Financial Mathematics FM1: foundations and model interpretation"@en ;
-  rdfs:comment "Optional foundational vocabulary for time-value conventions, mathematical structures, conditional model results, assumptions, competing explanations, evaluation and cross-domain transfer. Distinguishes source-attributed mathematical content from actual financial events. Neither risk-neutral valuation, diffusion, replicability, market completeness, no arbitrage, discount-curve existence, stochastic independence, model success nor legal compliance is presupposed."@en ;
-  rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>,
-               <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
-               <https://www.w3.org/TR/owl2-syntax/> .
+e:FinancialFlowPatternSpecification a owl:Class ;
+    rdfs:label "FinancialFlowPatternSpecification"@en ;
+    rdfs:comment "Representation of possibly contingent, irregular or unknown future cash-flow patterns; not evidence that a payment took place."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:FinancialMathematicalInquiry a owl:Class ;
-  rdfs:subClassOf e:ScientificInvestigation ;
-  rdfs:label "FinancialMathematicalInquiry"@en ;
-  rdfs:comment "A context-qualified inquiry into a financial or economic mathematical question. Does not imply that a unique model or proof exists."@en .
-
-e:FinancialMathematicalModelAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialMathematicalModelAccount"@en ;
-  rdfs:comment "Source-attributed description of a proposed mathematical model, its intended use and scope. No model validity, empirical truth or valuation result follows."@en .
-
-e:FinancialMathematicalStructureAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialMathematicalStructureAccount"@en ;
-  rdfs:comment "Account of spaces, mappings, orderings, dynamics or other structures in a mathematical model; no compulsory probability space, time index or differentiability."@en .
-
-e:FinancialQuantitySpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialQuantitySpecification"@en ;
-  rdfs:comment "Describes a modelled or observed financial quantity, including its units, timing, sign and convention where known. Not itself an observed magnitude."@en .
-
-e:FinancialTimeValueConvention a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialTimeValueConvention"@en ;
-  rdfs:comment "Information-level convention concerning time value, accumulation, compounding or discounting, which may be deterministic, stochastic, negative, nonstandard or context-specific."@en .
-
-e:FinancialFlowPatternSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialFlowPatternSpecification"@en ;
-  rdfs:comment "Representation of possibly contingent, irregular or unknown future cash-flow patterns; not evidence that a payment took place."@en .
-
-e:FinancialModelAssumptionAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialModelAssumptionAccount"@en ;
-  rdfs:comment "Explicitly adopted mathematical or economic condition within a model, not a proposition known to be true in the world."@en .
-
-e:FinancialModelApplicationAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialModelApplicationAccount"@en ;
-  rdfs:comment "Record of use of a specified mathematical representation for a particular subject and context. Does not entail a realised trade, payment or economic outcome."@en .
-
-e:FinancialMathematicalResultAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialMathematicalResultAccount"@en ;
-  rdfs:comment "Attributed statement of model-conditional mathematical output, theorem, calculation or numerical result. Not automatically an empirical fact or market price."@en .
+    rdfs:label "FinancialMathematicalInquiry"@en ;
+    rdfs:comment "A context-qualified inquiry into a financial or economic mathematical question. Does not imply that a unique model or proof exists."@en ;
+    rdfs:subClassOf e:ScientificInvestigation .
 
 e:FinancialMathematicalMethodComparison a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "FinancialMathematicalMethodComparison"@en ;
-  rdfs:comment "Reviewable comparison of different mathematical methods, approximations or model interpretations without a preferred universal technique."@en .
+    rdfs:label "FinancialMathematicalMethodComparison"@en ;
+    rdfs:comment "Reviewable comparison of different mathematical methods, approximations or model interpretations without a preferred universal technique."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:FinancialMathematicalValidationAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "FinancialMathematicalValidationAssessment"@en ;
-  rdfs:comment "Evidence-qualified appraisal of model soundness, implementation, outcomes, limitations or fit for a stated purpose. Not an assertion of correctness."@en .
+e:FinancialMathematicalModelAccount a owl:Class ;
+    rdfs:label "FinancialMathematicalModelAccount"@en ;
+    rdfs:comment "Source-attributed description of a proposed mathematical model, its intended use and scope. No model validity, empirical truth or valuation result follows."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:FinancialMathematicalRegulatoryAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "FinancialMathematicalRegulatoryAssessment"@en ;
-  rdfs:comment "Contextual assessment of regulatory scope, methodology, compliance or model governance; does not assert that a regulation applies or has been satisfied."@en .
+    rdfs:label "FinancialMathematicalRegulatoryAssessment"@en ;
+    rdfs:comment "Contextual assessment of regulatory scope, methodology, compliance or model governance; does not assert that a regulation applies or has been satisfied."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:financialMathematicalInquiryQuestion a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalInquiry ; rdfs:range e:Proposition ;
-  rdfs:label "financialMathematicalInquiryQuestion"@en ;
-  rdfs:comment "Research question under investigation, not an asserted truth."@en .
+e:FinancialMathematicalResultAccount a owl:Class ;
+    rdfs:label "FinancialMathematicalResultAccount"@en ;
+    rdfs:comment "Attributed statement of model-conditional mathematical output, theorem, calculation or numerical result. Not automatically an empirical fact or market price."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalInquirySubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalInquiry ; rdfs:range e:Entity ;
-  rdfs:label "financialMathematicalInquirySubject"@en ;
-  rdfs:comment "Financial, economic or cross-domain subject of the inquiry."@en .
+e:FinancialMathematicalStructureAccount a owl:Class ;
+    rdfs:label "FinancialMathematicalStructureAccount"@en ;
+    rdfs:comment "Account of spaces, mappings, orderings, dynamics or other structures in a mathematical model; no compulsory probability space, time index or differentiability."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalInquiryContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalInquiry ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalInquiryContext"@en ;
-  rdfs:comment "Context in which the question is examined."@en .
+e:FinancialMathematicalValidationAssessment a owl:Class ;
+    rdfs:label "FinancialMathematicalValidationAssessment"@en ;
+    rdfs:comment "Evidence-qualified appraisal of model soundness, implementation, outcomes, limitations or fit for a stated purpose. Not an assertion of correctness."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:financialMathematicalInquirySource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalInquiry ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialMathematicalInquirySource"@en ;
-  rdfs:comment "Versioned research source of the inquiry."@en .
+e:FinancialModelApplicationAccount a owl:Class ;
+    rdfs:label "FinancialModelApplicationAccount"@en ;
+    rdfs:comment "Record of use of a specified mathematical representation for a particular subject and context. Does not entail a realised trade, payment or economic outcome."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalModelAccountTarget a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:Entity ;
-  rdfs:label "financialMathematicalModelAccountTarget"@en ;
-  rdfs:comment "Entity or system the candidate model concerns."@en .
+e:FinancialModelAssumptionAccount a owl:Class ;
+    rdfs:label "FinancialModelAssumptionAccount"@en ;
+    rdfs:comment "Explicitly adopted mathematical or economic condition within a model, not a proposition known to be true in the world."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalModelAccountStructure a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:FinancialMathematicalStructureAccount ;
-  rdfs:label "financialMathematicalModelAccountStructure"@en ;
-  rdfs:comment "Optional mathematical structure proposed by the model."@en .
+e:FinancialQuantitySpecification a owl:Class ;
+    rdfs:label "FinancialQuantitySpecification"@en ;
+    rdfs:comment "Describes a modelled or observed financial quantity, including its units, timing, sign and convention where known. Not itself an observed magnitude."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalModelAccountAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialMathematicalModelAccountAssumption"@en ;
-  rdfs:comment "Explicitly recorded assumption; no real-world truth follows."@en .
+e:FinancialTimeValueConvention a owl:Class ;
+    rdfs:label "FinancialTimeValueConvention"@en ;
+    rdfs:comment "Information-level convention concerning time value, accumulation, compounding or discounting, which may be deterministic, stochastic, negative, nonstandard or context-specific."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:financialMathematicalModelAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalModelAccountContext"@en ;
-  rdfs:comment "Context in which the model is described or used."@en .
+<urn:effo:general-consolidation:domains/financial-mathematics-foundations> a owl:Ontology ;
+    rdfs:label "EFFO Financial Mathematics FM1: foundations and model interpretation"@en ;
+    rdfs:comment "Optional foundational vocabulary for time-value conventions, mathematical structures, conditional model results, assumptions, competing explanations, evaluation and cross-domain transfer. Distinguishes source-attributed mathematical content from actual financial events. Neither risk-neutral valuation, diffusion, replicability, market completeness, no arbitrage, discount-curve existence, stochastic independence, model success nor legal compliance is presupposed."@en ;
+    rdfs:seeAlso <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
+        <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>,
+        <https://www.w3.org/TR/owl2-syntax/> ;
+    owl:imports <urn:effo:general-consolidation:core/decisions>,
+        <urn:effo:general-consolidation:epistemic-evaluation> .
 
-e:financialMathematicalModelAccountQuantity a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:FinancialQuantitySpecification ;
-  rdfs:label "financialMathematicalModelAccountQuantity"@en ;
-  rdfs:comment "Quantity that the model describes, without an implied value."@en .
-
-e:financialMathematicalModelAccountCashFlow a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalModelAccount ; rdfs:range e:FinancialFlowPatternSpecification ;
-  rdfs:label "financialMathematicalModelAccountCashFlow"@en ;
-  rdfs:comment "Possible modelled flow pattern, not a realised flow."@en .
-
-e:financialMathematicalStructureAccountExpression a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalStructureAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialMathematicalStructureAccountExpression"@en ;
-  rdfs:comment "Expression defining all or part of a structure; may be non-probabilistic."@en .
-
-e:financialMathematicalStructureAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalStructureAccount ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalStructureAccountContext"@en ;
-  rdfs:comment "Scope of a mathematical structure."@en .
-
-e:financialQuantitySpecificationSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialQuantitySpecification ; rdfs:range e:Entity ;
-  rdfs:label "financialQuantitySpecificationSubject"@en ;
-  rdfs:comment "Thing whose financial quantity is described."@en .
-
-e:financialQuantitySpecificationConvention a owl:ObjectProperty ;
-  rdfs:domain e:FinancialQuantitySpecification ; rdfs:range e:InformationContent ;
-  rdfs:label "financialQuantitySpecificationConvention"@en ;
-  rdfs:comment "Optional unit, sign, return, accrual or measurement convention."@en .
-
-e:financialQuantitySpecificationPeriod a owl:ObjectProperty ;
-  rdfs:domain e:FinancialQuantitySpecification ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialQuantitySpecificationPeriod"@en ;
-  rdfs:comment "Optional interval or reference time relevant to quantity."@en .
-
-e:financialTimeValueConventionContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueConvention ; rdfs:range e:Context ;
-  rdfs:label "financialTimeValueConventionContext"@en ;
-  rdfs:comment "Context within which time-value convention is posited."@en .
-
-e:financialTimeValueConventionRule a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueConvention ; rdfs:range e:InformationContent ;
-  rdfs:label "financialTimeValueConventionRule"@en ;
-  rdfs:comment "Formula, schedule, curve or other representation of time value."@en .
-
-e:financialTimeValueConventionAssumption a owl:ObjectProperty ;
-  rdfs:domain e:FinancialTimeValueConvention ; rdfs:range e:FinancialModelAssumptionAccount ;
-  rdfs:label "financialTimeValueConventionAssumption"@en ;
-  rdfs:comment "Assumption required by the convention, not an empirical law."@en .
-
-e:financialFlowPatternSpecificationSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialFlowPatternSpecification ; rdfs:range e:Entity ;
-  rdfs:label "financialFlowPatternSpecificationSubject"@en ;
-  rdfs:comment "Arrangement, position or object represented by a flow pattern."@en .
-
-e:financialFlowPatternSpecificationCondition a owl:ObjectProperty ;
-  rdfs:domain e:FinancialFlowPatternSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "financialFlowPatternSpecificationCondition"@en ;
-  rdfs:comment "Hypothetical contingency or applicability condition, not assumed to hold."@en .
-
-e:financialFlowPatternSpecificationTimeBasis a owl:ObjectProperty ;
-  rdfs:domain e:FinancialFlowPatternSpecification ; rdfs:range e:TemporalContext ;
-  rdfs:label "financialFlowPatternSpecificationTimeBasis"@en ;
-  rdfs:comment "Optional timing basis of a prospective flow."@en .
-
-e:financialModelAssumptionAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelAssumptionAccount ; rdfs:range e:Proposition ;
-  rdfs:label "financialModelAssumptionAccountClaim"@en ;
-  rdfs:comment "The proposition provisionally adopted in a model."@en .
-
-e:financialModelAssumptionAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelAssumptionAccount ; rdfs:range e:Context ;
-  rdfs:label "financialModelAssumptionAccountContext"@en ;
-  rdfs:comment "Setting limiting the assumption."@en .
-
-e:financialModelApplicationAccountModel a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelApplicationAccount ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialModelApplicationAccountModel"@en ;
-  rdfs:comment "Model used by this application; no validity implied."@en .
-
-e:financialModelApplicationAccountSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelApplicationAccount ; rdfs:range e:Entity ;
-  rdfs:label "financialModelApplicationAccountSubject"@en ;
-  rdfs:comment "Subject considered by an application."@en .
-
-e:financialModelApplicationAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialModelApplicationAccount ; rdfs:range e:Context ;
-  rdfs:label "financialModelApplicationAccountContext"@en ;
-  rdfs:comment "Context of the application."@en .
-
-e:financialMathematicalResultAccountApplication a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:FinancialModelApplicationAccount ;
-  rdfs:label "financialMathematicalResultAccountApplication"@en ;
-  rdfs:comment "Application on which a reported mathematical conclusion depends."@en .
-
-e:financialMathematicalResultAccountProposition a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:Proposition ;
-  rdfs:label "financialMathematicalResultAccountProposition"@en ;
-  rdfs:comment "Reported conditional conclusion; it is not automatically asserted."@en .
-
-e:financialMathematicalResultAccountRepresentation a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalResultAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "financialMathematicalResultAccountRepresentation"@en ;
-  rdfs:comment "Formula, symbolic statement, data product or output description."@en .
-
-e:financialMathematicalMethodComparisonCandidate a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalMethodComparison ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialMathematicalMethodComparisonCandidate"@en ;
-  rdfs:comment "Model or method included in a comparison."@en .
-
-e:financialMathematicalMethodComparisonEvidence a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalMethodComparison ; rdfs:range e:EvidenceItem ;
-  rdfs:label "financialMathematicalMethodComparisonEvidence"@en ;
-  rdfs:comment "Evidence considered by method comparison."@en .
-
-e:financialMathematicalMethodComparisonContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalMethodComparison ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalMethodComparisonContext"@en ;
-  rdfs:comment "Applicable comparison setting."@en .
-
-e:financialMathematicalValidationAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalValidationAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialMathematicalValidationAssessmentTarget"@en ;
-  rdfs:comment "Candidate model under appraisal."@en .
-
-
-e:financialMathematicalValidationAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalValidationAssessment ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalValidationAssessmentContext"@en ;
-  rdfs:comment "Validation scope and intended use."@en .
-
-e:financialMathematicalValidationAssessmentChallenge a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalValidationAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "financialMathematicalValidationAssessmentChallenge"@en ;
-  rdfs:comment "Potential limitation, counterexample or challenge under review."@en .
-
-e:financialMathematicalGeneralisationAssessmentSource a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialMathematicalGeneralisationAssessmentSource"@en ;
-  rdfs:comment "Origin model providing a possible analogue."@en .
-
-e:financialMathematicalGeneralisationAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
-  rdfs:label "financialMathematicalGeneralisationAssessmentTarget"@en ;
-  rdfs:comment "Possibly unfamiliar target model, not assumed equivalent to the origin."@en .
-
-e:financialMathematicalRegulatoryAssessmentSubject a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Entity ;
-  rdfs:label "financialMathematicalRegulatoryAssessmentSubject"@en ;
-  rdfs:comment "Entity or model use considered under a regulatory interpretation."@en .
-
-e:financialMathematicalRegulatoryAssessmentSource a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:SourceVersion ;
-  rdfs:label "financialMathematicalRegulatoryAssessmentSource"@en ;
-  rdfs:comment "Versioned regulatory source, with effective date and jurisdiction encoded by source/context."@en .
-
-e:financialMathematicalRegulatoryAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Context ;
-  rdfs:label "financialMathematicalRegulatoryAssessmentContext"@en ;
-  rdfs:comment "Jurisdictional, temporal and institutional scope of a review of regulatory matters, methodology, compliance or model governance. The regulatoryAssessmentContext role qualifies the applicability of a particular rule."@en ;
-  rdfs:seeAlso e:regulatoryAssessmentContext .
-
-e:financialMathematicalRegulatoryAssessmentProposition a owl:ObjectProperty ;
-  rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "financialMathematicalRegulatoryAssessmentProposition"@en ;
-  rdfs:comment "Candidate interpretation of regulatory applicability or compliance, not an established fact."@en .

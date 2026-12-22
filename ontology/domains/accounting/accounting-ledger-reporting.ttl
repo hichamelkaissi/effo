@@ -3,77 +3,62 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/accounting-ledger-reporting> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-ledger-reporting/0.1.0-alpha.3> ;
-  owl:imports <https://w3id.org/effo/ontology/core/economic-financial-core> ;
-  rdfs:label "Accounting ledger and reporting concepts"@en ;
-  rdfs:comment "Reusable accounting-record vocabulary. Journal entries, economic events, accounting recognition and reported statement lines are distinct; no chart of accounts or standard is exhaustive."@en .
+e:AccountingFinancialStatement a owl:Class ;
+    rdfs:label "AccountingFinancialStatement"@en ;
+    rdfs:comment "Period-specific reported accounting presentation under an identifiable framework, not the economic situation itself."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:AccountingLedger a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingLedger"@en ; rdfs:comment "Versioned logical collection of accounting accounts; not the economic entities or transactions represented."@en .
+e:AccountingLedger a owl:Class ;
+    rdfs:label "AccountingLedger"@en ;
+    rdfs:comment "Versioned logical collection of accounting accounts; not the economic entities or transactions represented."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:AccountingLedgerAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingLedgerAccount"@en ; rdfs:comment "Identified account within a ledger or chart of accounts; account category is framework-dependent and open-ended."@en .
+e:accountingJournalEntryPosting a owl:ObjectProperty ;
+    rdfs:label "accountingJournalEntryPosting"@en ;
+    rdfs:comment "Posting recorded as part of the journal entry."@en ;
+    rdfs:domain e:AccountingJournalEntry ;
+    rdfs:range e:AccountingPosting .
 
-e:AccountingJournalEntry a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingJournalEntry"@en ; rdfs:comment "Accountable recording of one journal entry, distinct from the underlying economic event and from proof of its correctness."@en .
+e:accountingLedgerAccountIdentifier a owl:DatatypeProperty ;
+    rdfs:label "accountingLedgerAccountIdentifier"@en ;
+    rdfs:comment "Identifier under a chosen chart of accounts, not a universal numeric account code."@en ;
+    rdfs:domain e:AccountingLedgerAccount ;
+    rdfs:range xsd:string .
 
-e:AccountingPosting a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingPosting"@en ; rdfs:comment "An individual posting to an accounting account under a specified entry and measurement basis."@en .
+e:accountingPostingDirection a owl:DatatypeProperty ;
+    rdfs:label "accountingPostingDirection"@en ;
+    rdfs:comment "Posting direction under its accounting convention; not restricted to a globally fixed list."@en ;
+    rdfs:domain e:AccountingPosting ;
+    rdfs:range xsd:string .
 
-e:AccountingFinancialStatement a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingFinancialStatement"@en ; rdfs:comment "Period-specific reported accounting presentation under an identifiable framework, not the economic situation itself."@en .
+e:accountingStatementLineCaption a owl:DatatypeProperty ;
+    rdfs:label "accountingStatementLineCaption"@en ;
+    rdfs:comment "Presentation caption under the reported accounting framework."@en ;
+    rdfs:domain e:AccountingStatementLine ;
+    rdfs:range xsd:string .
 
-e:AccountingStatementLine a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "AccountingStatementLine"@en ; rdfs:comment "An identified presentation item in a financial statement, not a universal asset or liability classification."@en .
+<urn:effo:general-consolidation:domains/accounting-ledger-reporting> a owl:Ontology ;
+    rdfs:label "Accounting ledger and reporting concepts"@en ;
+    rdfs:comment "Reusable accounting-record vocabulary. Journal entries, economic events, accounting recognition and reported statement lines are distinct; no chart of accounts or standard is exhaustive."@en ;
+    owl:imports <urn:effo:general-consolidation:core/economic-financial-core> .
 
-e:accountingLedgerAccountLedger a owl:ObjectProperty ; rdfs:domain e:AccountingLedgerAccount ; rdfs:range e:AccountingLedger ;
-  rdfs:label "accountingLedgerAccountLedger"@en ; rdfs:comment "Identified ledger to which the account belongs."@en .
+e:AccountingJournalEntry a owl:Class ;
+    rdfs:label "AccountingJournalEntry"@en ;
+    rdfs:comment "Accountable recording of one journal entry, distinct from the underlying economic event and from proof of its correctness."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:accountingJournalEntryFramework a owl:ObjectProperty ; rdfs:domain e:AccountingJournalEntry ; rdfs:range e:AccountingFramework ;
-  rdfs:label "accountingJournalEntryFramework"@en ; rdfs:comment "Accounting convention qualifying journal interpretation and posting rules."@en .
+e:AccountingLedgerAccount a owl:Class ;
+    rdfs:label "AccountingLedgerAccount"@en ;
+    rdfs:comment "Identified account within a ledger or chart of accounts; account category is framework-dependent and open-ended."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:accountingJournalEntrySource a owl:ObjectProperty ; rdfs:domain e:AccountingJournalEntry ; rdfs:range e:SourceVersion ;
-  rdfs:label "accountingJournalEntrySource"@en ; rdfs:comment "Versioned source recording or supporting the journal entry; does not prove its correctness."@en .
+e:AccountingStatementLine a owl:Class ;
+    rdfs:label "AccountingStatementLine"@en ;
+    rdfs:comment "An identified presentation item in a financial statement, not a universal asset or liability classification."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:accountingJournalEntryPosting a owl:ObjectProperty ; rdfs:domain e:AccountingJournalEntry ; rdfs:range e:AccountingPosting ;
-  rdfs:label "accountingJournalEntryPosting"@en ; rdfs:comment "Posting recorded as part of the journal entry."@en .
+e:AccountingPosting a owl:Class ;
+    rdfs:label "AccountingPosting"@en ;
+    rdfs:comment "An individual posting to an accounting account under a specified entry and measurement basis."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:accountingJournalEntryPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingJournalEntry ; rdfs:range e:TemporalContext ;
-  rdfs:label "accountingJournalEntryPeriod"@en ; rdfs:comment "Period to which the recorded accounting entry is attributed."@en .
-
-e:accountingJournalEntryUnderlyingOccurrence a owl:ObjectProperty ; rdfs:domain e:AccountingJournalEntry ; rdfs:range e:Occurrence ;
-  rdfs:label "accountingJournalEntryUnderlyingOccurrence"@en ; rdfs:comment "Optional occurrence represented by the entry; a journal entry is not automatically an observed occurrence."@en .
-
-e:accountingPostingAccount a owl:ObjectProperty ; rdfs:domain e:AccountingPosting ; rdfs:range e:AccountingLedgerAccount ;
-  rdfs:label "accountingPostingAccount"@en ; rdfs:comment "Ledger account referenced by the posting."@en .
-
-e:accountingPostingAmount a owl:ObjectProperty ; rdfs:domain e:AccountingPosting ; rdfs:range e:QuantityValue ;
-  rdfs:label "accountingPostingAmount"@en ; rdfs:comment "Unit-bearing quantity for the posting; monetary unit and sign are not inferred from account labels."@en .
-
-e:accountingFinancialStatementFramework a owl:ObjectProperty ; rdfs:domain e:AccountingFinancialStatement ; rdfs:range e:AccountingFramework ;
-  rdfs:label "accountingFinancialStatementFramework"@en ; rdfs:comment "Accounting framework used for statement presentation."@en .
-
-e:accountingFinancialStatementPeriod a owl:ObjectProperty ; rdfs:domain e:AccountingFinancialStatement ; rdfs:range e:TemporalContext ;
-  rdfs:label "accountingFinancialStatementPeriod"@en ; rdfs:comment "Reporting period for the statement."@en .
-
-e:accountingFinancialStatementLine a owl:ObjectProperty ; rdfs:domain e:AccountingFinancialStatement ; rdfs:range e:AccountingStatementLine ;
-  rdfs:label "accountingFinancialStatementLine"@en ; rdfs:comment "Presentation item included in the statement."@en .
-
-e:accountingStatementLineMeasurement a owl:ObjectProperty ; rdfs:domain e:AccountingStatementLine ; rdfs:range e:MonetaryMeasurement ;
-  rdfs:label "accountingStatementLineMeasurement"@en ; rdfs:comment "Context- and basis-qualified monetary amount represented on a statement line."@en .
-
-e:accountingStatementLineRecognition a owl:ObjectProperty ; rdfs:domain e:AccountingStatementLine ; rdfs:range e:AccountingRecognitionRecord ;
-  rdfs:label "accountingStatementLineRecognition"@en ; rdfs:comment "Recognition assessment applicable to this statement item, where identified."@en .
-
-e:accountingStatementLineAccount a owl:ObjectProperty ; rdfs:domain e:AccountingStatementLine ; rdfs:range e:AccountingLedgerAccount ;
-  rdfs:label "accountingStatementLineAccount"@en ; rdfs:comment "Optional ledger-account trace; presentation lines may aggregate accounts."@en .
-
-e:accountingLedgerAccountIdentifier a owl:DatatypeProperty ; rdfs:domain e:AccountingLedgerAccount ; rdfs:range xsd:string ;
-  rdfs:label "accountingLedgerAccountIdentifier"@en ; rdfs:comment "Identifier under a chosen chart of accounts, not a universal numeric account code."@en .
-
-e:accountingPostingDirection a owl:DatatypeProperty ; rdfs:domain e:AccountingPosting ; rdfs:range xsd:string ;
-  rdfs:label "accountingPostingDirection"@en ; rdfs:comment "Posting direction under its accounting convention; not restricted to a globally fixed list."@en .
-
-e:accountingStatementLineCaption a owl:DatatypeProperty ; rdfs:domain e:AccountingStatementLine ; rdfs:range xsd:string ;
-  rdfs:label "accountingStatementLineCaption"@en ; rdfs:comment "Presentation caption under the reported accounting framework."@en .

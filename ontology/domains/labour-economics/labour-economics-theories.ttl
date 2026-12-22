@@ -1,37 +1,43 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-theories> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-theories/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-foundations>, <https://w3id.org/effo/ontology/domains/effo-integrated-epistemic> ;
- rdfs:label "EFFO labour economics theory bridge (LE1)"@en ;
- rdfs:comment "Explicit representation of model-relative labour mechanisms, candidate predictions, assumptions, evidence and competing explanations without ontology-level endorsement."@en .
+e:LabourDemandSpecification a owl:Class ;
+    rdfs:label "Labour Demand Specification"@en ;
+    rdfs:comment "Model-relative intended hiring or use of labour, distinct from realised engagement."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
 
-e:LabourMarketModelDescription a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Market Model Description"@en ; rdfs:comment "Description of a labour-market model, without assertion that the model holds in reality."@en .
-e:LabourSupplySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Supply Specification"@en ; rdfs:comment "Model-relative offer of labour, including participation, hours or effort, not an observed work activity."@en .
-e:LabourDemandSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Demand Specification"@en ; rdfs:comment "Model-relative intended hiring or use of labour, distinct from realised engagement."@en .
-e:LabourMatchingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Matching Specification"@en ; rdfs:comment "Model-relative matching of participants and opportunities; no existence or efficiency assumption."@en .
-e:LabourMarketPowerAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Market Power Assessment"@en ; rdfs:comment "Model- or evidence-relative characterisation of labour-market power, including monopsony or bargaining power."@en .
-e:LabourTheoryApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Labour Theory Application"@en ; rdfs:comment "An evaluation of a candidate labour theory in a specified context and model, not a theorem proof."@en .
+e:LabourMarketModelDescription a owl:Class ;
+    rdfs:label "Labour Market Model Description"@en ;
+    rdfs:comment "Description of a labour-market model, without assertion that the model holds in reality."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:labourModelSpecification a owl:ObjectProperty ; rdfs:domain e:LabourMarketModelDescription ; rdfs:range e:ModelSpecification ; rdfs:label "labourModelSpecification"@en ; rdfs:comment "Existing EFFO model used to interpret the labour theory description."@en .
-e:labourModelClaim a owl:ObjectProperty ; rdfs:domain e:LabourMarketModelDescription ; rdfs:range e:Proposition ; rdfs:label "labourModelClaim"@en ; rdfs:comment "Proposition claimed within the labour model."@en .
-e:labourSupplyModel a owl:ObjectProperty ; rdfs:domain e:LabourSupplySpecification ; rdfs:range e:ModelSpecification ; rdfs:label "labourSupplyModel"@en ; rdfs:comment "Model in which labour supply is described."@en .
-e:labourSupplyClaim a owl:ObjectProperty ; rdfs:domain e:LabourSupplySpecification ; rdfs:range e:Proposition ; rdfs:label "labourSupplyClaim"@en ; rdfs:comment "Conditional supply relation without guaranteed monotonicity or responsiveness."@en .
-e:labourDemandModel a owl:ObjectProperty ; rdfs:domain e:LabourDemandSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "labourDemandModel"@en ; rdfs:comment "Model in which labour demand is described."@en .
-e:labourDemandClaim a owl:ObjectProperty ; rdfs:domain e:LabourDemandSpecification ; rdfs:range e:Proposition ; rdfs:label "labourDemandClaim"@en ; rdfs:comment "Conditional demand relation without guaranteed downward slope."@en .
-e:labourMatchingModel a owl:ObjectProperty ; rdfs:domain e:LabourMatchingSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "labourMatchingModel"@en ; rdfs:comment "Model underlying the matching description."@en .
-e:labourMatchingClaim a owl:ObjectProperty ; rdfs:domain e:LabourMatchingSpecification ; rdfs:range e:Proposition ; rdfs:label "labourMatchingClaim"@en ; rdfs:comment "Conditional matching relation without existence or uniqueness claims."@en .
-e:labourPowerModel a owl:ObjectProperty ; rdfs:domain e:LabourMarketPowerAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "labourPowerModel"@en ; rdfs:comment "Model under which market power is assessed."@en .
-e:labourPowerClaim a owl:ObjectProperty ; rdfs:domain e:LabourMarketPowerAssessment ; rdfs:range e:Proposition ; rdfs:label "labourPowerClaim"@en ; rdfs:comment "Claim concerning market power; not automatically an empirical finding."@en .
-e:labourApplicationModel a owl:ObjectProperty ; rdfs:domain e:LabourTheoryApplication ; rdfs:range e:ModelSpecification ; rdfs:label "labourApplicationModel"@en ; rdfs:comment "Specific model used for the labour-theory application."@en .
-e:labourApplicationClaim a owl:ObjectProperty ; rdfs:domain e:LabourTheoryApplication ; rdfs:range e:Proposition ; rdfs:label "labourApplicationClaim"@en ; rdfs:comment "Candidate conclusion that must not be promoted into an unqualified fact."@en .
-e:labourApplicationContext a owl:ObjectProperty ; rdfs:domain e:LabourTheoryApplication ; rdfs:range e:Context ; rdfs:label "labourApplicationContext"@en ; rdfs:comment "Context in which theoretical transfer or interpretation is evaluated."@en .
-e:labourApplicationEvidence a owl:ObjectProperty ; rdfs:domain e:LabourTheoryApplication ; rdfs:range e:EvidenceItem ; rdfs:label "labourApplicationEvidence"@en ; rdfs:comment "Evidence associated with the application; presence alone does not demonstrate validity."@en .
+e:LabourMarketPowerAssessment a owl:Class ;
+    rdfs:label "Labour Market Power Assessment"@en ;
+    rdfs:comment "Model- or evidence-relative characterisation of labour-market power, including monopsony or bargaining power."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-# A model description is not realised work; OWL makes this boundary explicit.
-e:LabourSupplySpecification owl:disjointWith e:LabourWorkActivity .
-e:LabourDemandSpecification owl:disjointWith e:LabourWorkActivity .
-e:LabourTheoryApplication owl:disjointWith e:LabourWorkActivity .
+e:LabourMatchingSpecification a owl:Class ;
+    rdfs:label "Labour Matching Specification"@en ;
+    rdfs:comment "Model-relative matching of participants and opportunities; no existence or efficiency assumption."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourSupplySpecification a owl:Class ;
+    rdfs:label "Labour Supply Specification"@en ;
+    rdfs:comment "Model-relative offer of labour, including participation, hours or effort, not an observed work activity."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourTheoryApplication a owl:Class ;
+    rdfs:label "Labour Theory Application"@en ;
+    rdfs:comment "An evaluation of a candidate labour theory in a specified context and model, not a theorem proof."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+<urn:effo:general-consolidation:domains/labour-economics-theories> a owl:Ontology ;
+    rdfs:label "EFFO labour economics theory bridge (LE1)"@en ;
+    rdfs:comment "Explicit representation of model-relative labour mechanisms, candidate predictions, assumptions, evidence and competing explanations without ontology-level endorsement."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/effo-integrated-epistemic>,
+        <urn:effo:general-consolidation:domains/labour-economics-foundations> .
+

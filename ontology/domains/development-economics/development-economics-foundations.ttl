@@ -2,131 +2,41 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/development-economics-foundations> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-foundations/0.1.0-alpha.4> ;
-  owl:imports <https://w3id.org/effo/ontology/core/decisions> ;
-  rdfs:label "EFFO development economics foundations (DE1)"@en ;
-  rdfs:comment "Opt-in account of development inquiries, heterogeneous development situations, qualified outcomes, candidate constraints, pathways and comparisons. It neither makes growth identical to development nor imposes developmental stages, a universal welfare metric, causal determinism, population stereotypes, normative policy prescriptions or empirical truth."@en ;
-  rdfs:seeAlso <https://search.worldcat.org/isbn/9781292291154>,
-               <https://search.worldcat.org/isbn/9780444535382>,
-               <https://search.worldcat.org/isbn/9780691159270> .
-
-e:DevelopmentInquiry a owl:Class ;
-  rdfs:subClassOf e:ScientificInvestigation ;
-  rdfs:label "DevelopmentInquiry"@en ;
-  rdfs:comment "An investigation of an economic or broader development question, including rival interpretations and outcomes under an explicitly specified or incomplete scope."@en .
-
-e:DevelopmentSituationAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentSituationAccount"@en ;
-  rdfs:comment "A contextual description of development conditions for a population, territory, system or other unit; not a claim that a deficit, ranking or causal explanation is established."@en .
-
-e:DevelopmentOutcomeAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "DevelopmentOutcomeAssessment"@en ;
-  rdfs:comment "A revisable, source-sensitive appraisal of a development outcome; welfare, income, capabilities and distribution remain distinct dimensions."@en .
+e:DevelopmentComparisonRecord a owl:Class ;
+    rdfs:label "DevelopmentComparisonRecord"@en ;
+    rdfs:comment "A comparison of development situations or hypotheses with explicit contextual and evidential scope, not an unconditional ranking of populations or countries."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:DevelopmentConstraintAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "DevelopmentConstraintAssessment"@en ;
-  rdfs:comment "An evidence-qualified candidate account of a constraint, obstacle or coordination problem; naming a constraint does not establish causation."@en .
+    rdfs:label "DevelopmentConstraintAssessment"@en ;
+    rdfs:comment "An evidence-qualified candidate account of a constraint, obstacle or coordination problem; naming a constraint does not establish causation."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:DevelopmentInquiry a owl:Class ;
+    rdfs:label "DevelopmentInquiry"@en ;
+    rdfs:comment "An investigation of an economic or broader development question, including rival interpretations and outcomes under an explicitly specified or incomplete scope."@en ;
+    rdfs:subClassOf e:ScientificInvestigation .
+
+e:DevelopmentOutcomeAssessment a owl:Class ;
+    rdfs:label "DevelopmentOutcomeAssessment"@en ;
+    rdfs:comment "A revisable, source-sensitive appraisal of a development outcome; welfare, income, capabilities and distribution remain distinct dimensions."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
 e:DevelopmentPathwaySpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentPathwaySpecification"@en ;
-  rdfs:comment "A proposed or reported sequence of transformations, interventions or mechanisms associated with development; neither a necessary development stage nor an effective policy is entailed."@en .
+    rdfs:label "DevelopmentPathwaySpecification"@en ;
+    rdfs:comment "A proposed or reported sequence of transformations, interventions or mechanisms associated with development; neither a necessary development stage nor an effective policy is entailed."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:DevelopmentComparisonRecord a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentComparisonRecord"@en ;
-  rdfs:comment "A comparison of development situations or hypotheses with explicit contextual and evidential scope, not an unconditional ranking of populations or countries."@en .
+e:DevelopmentSituationAccount a owl:Class ;
+    rdfs:label "DevelopmentSituationAccount"@en ;
+    rdfs:comment "A contextual description of development conditions for a population, territory, system or other unit; not a claim that a deficit, ranking or causal explanation is established."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentInquirySituation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInquiry ;
-  rdfs:range e:DevelopmentSituationAccount ;
-  rdfs:label "developmentInquirySituation"@en ;
-  rdfs:comment "Situation being investigated; does not establish that its description is true."@en .
+<urn:effo:general-consolidation:domains/development-economics-foundations> a owl:Ontology ;
+    rdfs:label "EFFO development economics foundations (DE1)"@en ;
+    rdfs:comment "Opt-in account of development inquiries, heterogeneous development situations, qualified outcomes, candidate constraints, pathways and comparisons. It neither makes growth identical to development nor imposes developmental stages, a universal welfare metric, causal determinism, population stereotypes, normative policy prescriptions or empirical truth."@en ;
+    rdfs:seeAlso <https://search.worldcat.org/isbn/9780444535382>,
+        <https://search.worldcat.org/isbn/9780691159270>,
+        <https://search.worldcat.org/isbn/9781292291154> ;
+    owl:imports <urn:effo:general-consolidation:core/decisions> .
 
-e:developmentInquiryOutcome a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInquiry ;
-  rdfs:range e:DevelopmentOutcomeAssessment ;
-  rdfs:label "developmentInquiryOutcome"@en ;
-  rdfs:comment "Outcome assessment considered by the inquiry, not an endorsed outcome."@en .
-
-e:developmentInquiryConstraint a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInquiry ;
-  rdfs:range e:DevelopmentConstraintAssessment ;
-  rdfs:label "developmentInquiryConstraint"@en ;
-  rdfs:comment "Candidate constraint examined without presuming it binds."@en .
-
-e:developmentInquiryPathway a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInquiry ;
-  rdfs:range e:DevelopmentPathwaySpecification ;
-  rdfs:label "developmentInquiryPathway"@en ;
-  rdfs:comment "Potential development pathway under consideration, not an enacted or effective policy."@en .
-
-e:developmentInquiryQuestion a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInquiry ;
-  rdfs:range e:Proposition ;
-  rdfs:label "developmentInquiryQuestion"@en ;
-  rdfs:comment "Research question or proposition under inquiry; not an accepted fact."@en .
-
-e:developmentSituationAccountSubject a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentSituationAccount ;
-  rdfs:range e:Entity ;
-  rdfs:label "developmentSituationAccountSubject"@en ;
-  rdfs:comment "Population, place, organisation or other referent described, without presuming a country classification."@en .
-
-e:developmentSituationAccountContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentSituationAccount ;
-  rdfs:range e:Context ;
-  rdfs:label "developmentSituationAccountContext"@en ;
-  rdfs:comment "Time, geography, institutional setting or other relevant scope."@en .
-
-e:developmentSituationAccountMeasurement a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentSituationAccount ;
-  rdfs:range e:EconomicMeasurementRecord ;
-  rdfs:label "developmentSituationAccountMeasurement"@en ;
-  rdfs:comment "Associated separately qualified measurement; no default welfare interpretation."@en .
-
-e:developmentOutcomeAssessmentProposition a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentOutcomeAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "developmentOutcomeAssessmentProposition"@en ;
-  rdfs:comment "Target proposition under appraisal; no automatic truth inference."@en .
-
-e:developmentConstraintAssessmentProposition a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentConstraintAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "developmentConstraintAssessmentProposition"@en ;
-  rdfs:comment "Candidate constraint proposition being assessed, not a proven causal restriction."@en .
-
-e:developmentPathwaySpecificationMechanism a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentPathwaySpecification ;
-  rdfs:range e:EconomicMechanismRecord ;
-  rdfs:label "developmentPathwaySpecificationMechanism"@en ;
-  rdfs:comment "Modelled or proposed economic mechanism, not evidence of actual occurrence."@en .
-
-e:developmentPathwaySpecificationContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentPathwaySpecification ;
-  rdfs:range e:Context ;
-  rdfs:label "developmentPathwaySpecificationContext"@en ;
-  rdfs:comment "Conditions under which a pathway is envisaged or reported."@en .
-
-e:developmentComparisonRecordSituation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentComparisonRecord ;
-  rdfs:range e:DevelopmentSituationAccount ;
-  rdfs:label "developmentComparisonRecordSituation"@en ;
-  rdfs:comment "Situation compared; permits multiple incomparable units or periods."@en .
-
-e:developmentComparisonRecordQuestion a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentComparisonRecord ;
-  rdfs:range e:Proposition ;
-  rdfs:label "developmentComparisonRecordQuestion"@en ;
-  rdfs:comment "Explicit comparability or research proposition, not a universal ranking rule."@en .
-
-e:developmentComparisonRecordEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentComparisonRecord ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentComparisonRecordEvidence"@en ;
-  rdfs:comment "Evidence used to support or challenge a comparison."@en .

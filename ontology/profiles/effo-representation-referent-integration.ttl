@@ -1,34 +1,19 @@
-# RR1 optional composition. Do not import into all EFFO modules by default.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/profiles/effo-representation-referent-integration>
- a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/profiles/effo-representation-referent-integration/0.1.0-alpha.4> ;
- owl:imports <https://w3id.org/effo/ontology/extensions/epistemology/representation-referent-bridges>,
-             <https://w3id.org/effo/ontology/core/measurement>,
-             <https://w3id.org/effo/ontology/core/value-money>,
-             <https://w3id.org/effo/ontology/core/agents>,
-             <https://w3id.org/effo/ontology/domains/international-economics-finance/international-economics-finance-integration-profile> ;
- rdfs:label "EFFO RR1: optional cross-domain representational alignment"@en ;
- rdfs:comment "Conservative, one-way alignments of existing properties to broad aboutness, attribution, propositional reference and explicit denotation. No e:scopedNetworkLinkDescriptionFrom/To mapping to actual relation participants; no description-to-world typing, automatic realisation, payment, causal transmission or scientific truth."@en .
-
-# An accounting subject or hypothetical IEF subject is a subject of information,
-# NOT necessarily the actual object/event denoted by the complete account.
 e:measurementSubject rdfs:subPropertyOf e:representationAbout .
-e:valueSubject rdfs:subPropertyOf e:representationAbout .
-e:externalRelationSubject rdfs:subPropertyOf e:representationAbout .
-e:internationalExposureDescriptionBearer rdfs:subPropertyOf e:representationAbout .
-e:disturbanceDescriptionSubject rdfs:subPropertyOf e:representationAbout .
-e:adjustmentDescriptionSubject rdfs:subPropertyOf e:representationAbout .
-e:policyInterventionDescriptionTarget rdfs:subPropertyOf e:representationAbout .
 
-# Existing explicit model-to-actual-agent association is a stronger denotation.
 e:representsActualAgent rdfs:subPropertyOf e:representationDenotes .
 
-# General provenance and proposition reference, not proof of truth.
+e:valueSubject rdfs:subPropertyOf e:representationAbout .
 
-e:externalRelationProposition rdfs:subPropertyOf e:representationProposition .
-e:scopedMechanismHypothesisPremise rdfs:subPropertyOf e:representationProposition .
-e:scopedMechanismHypothesisConclusion rdfs:subPropertyOf e:representationProposition .
+<urn:effo:general-consolidation:profiles/effo-representation-referent-integration> a owl:Ontology ;
+    rdfs:label "EFFO RR1: optional cross-domain representational alignment"@en ;
+    rdfs:comment "Conservative, one-way alignments of existing properties to broad aboutness, attribution, propositional reference and explicit denotation. No e:scopedNetworkLinkDescriptionFrom/To mapping to actual relation participants; no description-to-world typing, automatic realisation, payment, causal transmission or scientific truth."@en ;
+    owl:imports <urn:effo:general-consolidation:core/agents>,
+        <urn:effo:general-consolidation:core/measurement>,
+        <urn:effo:general-consolidation:core/value-money>,
+        <urn:effo:general-consolidation:domains/international-economics-finance/international-economics-finance-integration-profile>,
+        <urn:effo:general-consolidation:extensions/epistemology/representation-referent-bridges> .
+

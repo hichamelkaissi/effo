@@ -1,35 +1,32 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/household-finance-insurance-retirement> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/household-finance-insurance-retirement/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/household-finance-borrowing-debt>, <https://w3id.org/effo/ontology/domains/actuarial-finance-insurance-pensions-longevity> ;
- rdfs:label "Household insurance and retirement"@en ;
- rdfs:comment "Contextual household insurance, retirement and life-course financial accounts; accounts do not establish coverage, entitlements, contributions or future outcomes."@en ;
- rdfs:seeAlso <https://handbook.fca.org.uk/handbook/icobs5>, <https://www.thepensionsregulator.gov.uk/en/employers/setting-up-a-business-what-to-do-for-automatic-enrolment> .
-e:HouseholdInsuranceAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
- rdfs:label "Household insurance account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical insurance or risk sharing relevant to a household. It does not establish a policy, coverage, eligibility, payment or protection."@en .
-e:HouseholdRetirementFinanceAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
- rdfs:label "Household retirement finance account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financial arrangements, resources or decisions related to retirement. It does not imply a pension scheme, entitlement, retirement, adequacy or realised income."@en .
-e:HouseholdPensionAccount a owl:Class ; rdfs:subClassOf e:HouseholdRetirementFinanceAccount ;
- rdfs:label "Household pension account"@en ; rdfs:comment "A contextual description of pension-related arrangements, terms, contributions or benefits relevant to a household; it is not an actual pension contract, enrolment, accrued right or payment."@en .
-e:HouseholdLifeCourseFinanceAccount a owl:Class ; rdfs:subClassOf e:HouseholdFinanceAccount ;
- rdfs:label "Household life course finance account"@en ; rdfs:comment "A contextual description of household financial circumstances, decisions or models across actual-as-reported, proposed or hypothetical life periods and transitions. It does not impose a universal life-cycle pattern or predict an individual outcome."@en .
-e:householdInsuranceArrangementAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdInsuranceAccount ; rdfs:range e:InsuranceArrangementAccount ;
- rdfs:label "considers insurance arrangement in household insurance account"@en ; rdfs:comment "An insurance arrangement description considered for a household; no actual coverage, contract, beneficiary or claim follows."@en .
-e:householdInsuranceCoverageSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdInsuranceAccount ; rdfs:range e:InsuranceCoverageSpecification ;
- rdfs:label "considers coverage specification in household insurance account"@en ; rdfs:comment "A coverage description considered in a household account, not proof of eligibility, legal entitlement, accepted claim or payment."@en .
-e:householdRetirementProvisionArrangement a owl:ObjectProperty ; rdfs:domain e:HouseholdRetirementFinanceAccount ; rdfs:range e:RetirementProvisionArrangementAccount ;
- rdfs:label "considers retirement provision arrangement in household retirement finance"@en ; rdfs:comment "A retirement arrangement description considered in the household account, not proof of membership, legal validity or payment."@en .
-e:householdPensionParticipationAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdPensionAccount ; rdfs:range e:PensionParticipationAccount ;
- rdfs:label "considers pension participation account in household pension account"@en ; rdfs:comment "A participation description considered in the pension account; it does not establish membership or employment."@en .
-e:householdPensionBenefitSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdPensionAccount ; rdfs:range e:PensionBenefitSpecification ;
- rdfs:label "considers benefit specification in household pension account"@en ; rdfs:comment "A pension benefit description considered by the account, not a vested entitlement or realised benefit."@en .
-e:householdPensionContributionSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdPensionAccount ; rdfs:range e:PensionContributionSpecification ;
- rdfs:label "considers contribution specification in household pension account"@en ; rdfs:comment "A pension contribution description considered by the account, not proof of a due or executed payment."@en .
-e:householdLifeCourseRetirementAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdLifeCourseFinanceAccount ; rdfs:range e:HouseholdRetirementFinanceAccount ;
- rdfs:label "considers retirement finance in household life course account"@en ; rdfs:comment "A retirement finance description considered in a life-course account, without assuming retirement or pension participation."@en .
-e:householdLifeCourseStateSpecification a owl:ObjectProperty ; rdfs:domain e:HouseholdLifeCourseFinanceAccount ; rdfs:range e:LifeCourseStateSpecification ;
- rdfs:label "considers life course state specification in household finance"@en ; rdfs:comment "A life-course state description considered by the account, not proof that any person occupies or will occupy the state."@en .
-e:householdLifeCourseSavingAccount a owl:ObjectProperty ; rdfs:domain e:HouseholdLifeCourseFinanceAccount ; rdfs:range e:HouseholdSavingAccount ;
- rdfs:label "considers saving in household life course finance"@en ; rdfs:comment "A saving description considered in a life-course account, without assuming its truth or a universal saving trajectory."@en .
+
+e:HouseholdInsuranceAccount a owl:Class ;
+    rdfs:label "Household insurance account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical insurance or risk sharing relevant to a household. It does not establish a policy, coverage, eligibility, payment or protection."@en ;
+    rdfs:subClassOf e:HouseholdFinanceAccount .
+
+e:HouseholdLifeCourseFinanceAccount a owl:Class ;
+    rdfs:label "Household life course finance account"@en ;
+    rdfs:comment "A contextual description of household financial circumstances, decisions or models across actual-as-reported, proposed or hypothetical life periods and transitions. It does not impose a universal life-cycle pattern or predict an individual outcome."@en ;
+    rdfs:subClassOf e:HouseholdFinanceAccount .
+
+e:HouseholdPensionAccount a owl:Class ;
+    rdfs:label "Household pension account"@en ;
+    rdfs:comment "A contextual description of pension-related arrangements, terms, contributions or benefits relevant to a household; it is not an actual pension contract, enrolment, accrued right or payment."@en ;
+    rdfs:subClassOf e:HouseholdRetirementFinanceAccount .
+
+<urn:effo:general-consolidation:domains/household-finance-insurance-retirement> a owl:Ontology ;
+    rdfs:label "Household insurance and retirement"@en ;
+    rdfs:comment "Contextual household insurance, retirement and life-course financial accounts; accounts do not establish coverage, entitlements, contributions or future outcomes."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/icobs5>,
+        <https://www.thepensionsregulator.gov.uk/en/employers/setting-up-a-business-what-to-do-for-automatic-enrolment> ;
+    owl:imports <urn:effo:general-consolidation:domains/actuarial-finance-insurance-pensions-longevity>,
+        <urn:effo:general-consolidation:domains/household-finance-borrowing-debt> .
+
+e:HouseholdRetirementFinanceAccount a owl:Class ;
+    rdfs:label "Household retirement finance account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical financial arrangements, resources or decisions related to retirement. It does not imply a pension scheme, entitlement, retirement, adequacy or realised income."@en ;
+    rdfs:subClassOf e:HouseholdFinanceAccount .
+

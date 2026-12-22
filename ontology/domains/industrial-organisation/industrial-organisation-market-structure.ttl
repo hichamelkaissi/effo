@@ -2,167 +2,41 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/industrial-organisation-market-structure> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-market-structure/0.1.0-alpha.2> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-foundations> ;
-  rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
-    <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
-    <https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-1> ;
-  rdfs:label "EFFO X: industrial organisation market structure, rivalry and market power"@en ;
-  rdfs:comment "Conditional, context-sensitive accounts of market structures, participation, concentration and possible market power. Structural indicators do not entail dominance, anti-competitive effects, consumer harm or legal infringement. Regulatory thresholds are jurisdiction- and procedure-specific, not universal ontology axioms."@en .
-
-e:MarketStructureSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "MarketStructureSpecification"@en ;
-  rdfs:comment "Model-indexed description of participation, interaction and supply or demand organisation within a candidate market scope; no monopoly, rivalry or efficiency conclusion follows."@en .
+e:CompetitionScenarioComparison a owl:Class ;
+    rdfs:label "CompetitionScenarioComparison"@en ;
+    rdfs:comment "Comparison of multiple candidate competitive situations, baselines or counterfactuals with explicitly qualified propositions; not an automatic prediction or welfare verdict."@en ;
+    rdfs:subClassOf e:ModelComparison .
 
 e:MarketParticipationRecord a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "MarketParticipationRecord"@en ;
-  rdfs:comment "Attributed description of a participant and its possible role or presence in a proposed market scope; does not establish legal control, market share or competitive significance."@en .
-
-e:MarketStructureIndicator a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "MarketStructureIndicator"@en ;
-  rdfs:comment "Contextual measurement or estimate of a structural feature such as shares, capacity, concentration, contestability or network dependence; not itself an assessment of harm."@en .
+    rdfs:label "MarketParticipationRecord"@en ;
+    rdfs:comment "Attributed description of a participant and its possible role or presence in a proposed market scope; does not establish legal control, market share or competitive significance."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:MarketPowerAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "MarketPowerAssessment"@en ;
-  rdfs:comment "Attributed and revisable claim about an actor or group having ability to affect terms of trade under an explicit scope, model and evidence; not a legal dominance finding."@en .
+    rdfs:label "MarketPowerAssessment"@en ;
+    rdfs:comment "Attributed and revisable claim about an actor or group having ability to affect terms of trade under an explicit scope, model and evidence; not a legal dominance finding."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MarketStructureIndicator a owl:Class ;
+    rdfs:label "MarketStructureIndicator"@en ;
+    rdfs:comment "Contextual measurement or estimate of a structural feature such as shares, capacity, concentration, contestability or network dependence; not itself an assessment of harm."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:MarketStructureSpecification a owl:Class ;
+    rdfs:label "MarketStructureSpecification"@en ;
+    rdfs:comment "Model-indexed description of participation, interaction and supply or demand organisation within a candidate market scope; no monopoly, rivalry or efficiency conclusion follows."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:RivalryMechanismAccount a owl:Class ;
-  rdfs:subClassOf e:EconomicMechanismRecord ;
-  rdfs:label "RivalryMechanismAccount"@en ;
-  rdfs:comment "Attributed explanation of competitive interaction or the absence of effective rivalry under stated premises; compatible with price, quality, innovation, entry or unanticipated mechanisms."@en .
+    rdfs:label "RivalryMechanismAccount"@en ;
+    rdfs:comment "Attributed explanation of competitive interaction or the absence of effective rivalry under stated premises; compatible with price, quality, innovation, entry or unanticipated mechanisms."@en ;
+    rdfs:subClassOf e:EconomicMechanismRecord .
 
-e:CompetitionScenarioComparison a owl:Class ;
-  rdfs:subClassOf e:ModelComparison ;
-  rdfs:label "CompetitionScenarioComparison"@en ;
-  rdfs:comment "Comparison of multiple candidate competitive situations, baselines or counterfactuals with explicitly qualified propositions; not an automatic prediction or welfare verdict."@en .
-
-e:marketStructureSpecificationScope a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureSpecification ; rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "marketStructureSpecificationScope"@en ;
-  rdfs:comment "Candidate market scope to which this structural description is relative."@en .
-
-e:marketStructureSpecificationModel a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "marketStructureSpecificationModel"@en ;
-  rdfs:comment "Analytical specification under which this structure is interpreted."@en .
-
-e:marketStructureSpecificationParticipation a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureSpecification ; rdfs:range e:MarketParticipationRecord ;
-  rdfs:label "marketStructureSpecificationParticipation"@en ;
-  rdfs:comment "Market participation considered in this structure; not a closed list."@en .
-
-e:marketStructureSpecificationIndicator a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureSpecification ; rdfs:range e:MarketStructureIndicator ;
-  rdfs:label "marketStructureSpecificationIndicator"@en ;
-  rdfs:comment "Structural indicator offered as evidence or a measurement, not as a power finding."@en .
-
-e:marketStructureSpecificationClaim a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "marketStructureSpecificationClaim"@en ;
-  rdfs:comment "Attributed claim about structural characteristics, not an asserted market fact."@en .
-
-e:marketParticipationRecordActor a owl:ObjectProperty ;
-  rdfs:domain e:MarketParticipationRecord ; rdfs:range e:Entity ;
-  rdfs:label "marketParticipationRecordActor"@en ;
-  rdfs:comment "Entity considered as a participant, including non-firm platform sides or potential entrants."@en .
-
-e:marketParticipationRecordScope a owl:ObjectProperty ;
-  rdfs:domain e:MarketParticipationRecord ; rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "marketParticipationRecordScope"@en ;
-  rdfs:comment "Scope relative to which participation is considered."@en .
-
-e:marketParticipationRecordClaim a owl:ObjectProperty ;
-  rdfs:domain e:MarketParticipationRecord ; rdfs:range e:Proposition ;
-  rdfs:label "marketParticipationRecordClaim"@en ;
-  rdfs:comment "Proposition specifying observed, planned or hypothetical participation."@en .
-
-e:marketStructureIndicatorScope a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureIndicator ; rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "marketStructureIndicatorScope"@en ;
-  rdfs:comment "Candidate scope and denominator underlying a market indicator."@en .
-
-e:marketStructureIndicatorClaim a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureIndicator ; rdfs:range e:Proposition ;
-  rdfs:label "marketStructureIndicatorClaim"@en ;
-  rdfs:comment "Proposition expressing an estimated measurement or qualitative indicator."@en .
-
-e:marketStructureIndicatorEvidence a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureIndicator ; rdfs:range e:EvidenceItem ;
-  rdfs:label "marketStructureIndicatorEvidence"@en ;
-  rdfs:comment "Evidence offered for the indicator, without an accuracy presumption."@en .
-
-e:marketStructureIndicatorMethod a owl:ObjectProperty ;
-  rdfs:domain e:MarketStructureIndicator ; rdfs:range e:AssessmentMethod ;
-  rdfs:label "marketStructureIndicatorMethod"@en ;
-  rdfs:comment "Assessment or measurement method, including its source-specific convention."@en .
-
-e:marketPowerAssessmentActor a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:Entity ;
-  rdfs:label "marketPowerAssessmentActor"@en ;
-  rdfs:comment "Actor or collective entity whose possible market power is assessed."@en .
-
-e:marketPowerAssessmentScope a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:MarketScopeAssessment ;
-  rdfs:label "marketPowerAssessmentScope"@en ;
-  rdfs:comment "Candidate market scope for the power assessment."@en .
-
-e:marketPowerAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "marketPowerAssessmentClaim"@en ;
-  rdfs:comment "Claim about potential market power; not a legal finding."@en .
-
-e:marketPowerAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "marketPowerAssessmentEvidence"@en ;
-  rdfs:comment "Evidence considered for a market-power assessment; may conflict with other evidence."@en .
-
-e:marketPowerAssessmentConstraint a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:CompetitiveConstraintAssessment ;
-  rdfs:label "marketPowerAssessmentConstraint"@en ;
-  rdfs:comment "A candidate constraint that could weaken or qualify the market-power claim."@en .
-
-e:marketPowerAssessmentModel a owl:ObjectProperty ;
-  rdfs:domain e:MarketPowerAssessment ; rdfs:range e:ModelSpecification ;
-  rdfs:label "marketPowerAssessmentModel"@en ;
-  rdfs:comment "Model and assumptions under which market power is assessed."@en .
-
-e:rivalryMechanismAccountStructure a owl:ObjectProperty ;
-  rdfs:domain e:RivalryMechanismAccount ; rdfs:range e:MarketStructureSpecification ;
-  rdfs:label "rivalryMechanismAccountStructure"@en ;
-  rdfs:comment "Proposed structure supporting an account of rivalry or coordination."@en .
-
-e:rivalryMechanismAccountConstraint a owl:ObjectProperty ;
-  rdfs:domain e:RivalryMechanismAccount ; rdfs:range e:CompetitiveConstraintAssessment ;
-  rdfs:label "rivalryMechanismAccountConstraint"@en ;
-  rdfs:comment "Candidate constraining mechanism relevant to an account."@en .
-
-e:rivalryMechanismAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:RivalryMechanismAccount ; rdfs:range e:Proposition ;
-  rdfs:label "rivalryMechanismAccountClaim"@en ;
-  rdfs:comment "Explanatory proposition associated with this rivalry mechanism."@en .
-
-e:rivalryMechanismAccountGame a owl:ObjectProperty ;
-  rdfs:domain e:RivalryMechanismAccount ; rdfs:range e:GameSpecification ;
-  rdfs:label "rivalryMechanismAccountGame"@en ;
-  rdfs:comment "Optional game-theoretic specification where appropriate."@en .
-
-e:competitionScenarioComparisonStructure a owl:ObjectProperty ;
-  rdfs:domain e:CompetitionScenarioComparison ; rdfs:range e:MarketStructureSpecification ;
-  rdfs:label "competitionScenarioComparisonStructure"@en ;
-  rdfs:comment "One structure evaluated in a comparison."@en .
-
-e:competitionScenarioComparisonPower a owl:ObjectProperty ;
-  rdfs:domain e:CompetitionScenarioComparison ; rdfs:range e:MarketPowerAssessment ;
-  rdfs:label "competitionScenarioComparisonPower"@en ;
-  rdfs:comment "One candidate power assessment considered in a comparison."@en .
-
-e:competitionScenarioComparisonClaim a owl:ObjectProperty ;
-  rdfs:domain e:CompetitionScenarioComparison ; rdfs:range e:Proposition ;
-  rdfs:label "competitionScenarioComparisonClaim"@en ;
-  rdfs:comment "Qualified comparison claim, not an established counterfactual."@en .
+<urn:effo:general-consolidation:domains/industrial-organisation-market-structure> a owl:Ontology ;
+    rdfs:label "EFFO X: industrial organisation market structure, rivalry and market power"@en ;
+    rdfs:comment "Conditional, context-sensitive accounts of market structures, participation, concentration and possible market power. Structural indicators do not entail dominance, anti-competitive effects, consumer harm or legal infringement. Regulatory thresholds are jurisdiction- and procedure-specific, not universal ontology axioms."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
+        <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
+        <https://www.justice.gov/atr/merger-guidelines/applying-merger-guidelines/guideline-1> ;
+    owl:imports <urn:effo:general-consolidation:domains/industrial-organisation-foundations> .
 

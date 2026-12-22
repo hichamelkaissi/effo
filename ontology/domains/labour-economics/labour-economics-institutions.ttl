@@ -2,54 +2,45 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-institutions> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-institutions/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-le3> ;
-  rdfs:label "EFFO LE4 labour-market institutions"@en ;
-  rdfs:comment "Institutional arrangements, rule applicability, measurement conventions and policy claims are distinct from observed behaviour or legal compliance."@en .
+e:InformalWorkAssessment a owl:Class ;
+    rdfs:label "Informal Work Assessment"@en ;
+    rdfs:comment "Scheme-qualified assessment of formal or informal work characteristics; no global mutually exclusive taxonomy."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourMarketInstitutionArrangement a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Market Institution Arrangement"@en ; rdfs:comment "Description of a labour-market arrangement, practice or coordination mechanism; does not assume a single jurisdiction or enforcement regime."@en .
-e:LabourInstitutionalCoverageAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Institutional Coverage Assessment"@en ; rdfs:comment "Qualified finding about whose work or engagement is covered under a specified institution, time and jurisdiction."@en .
-e:LabourPolicyInterventionDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Policy Intervention Description"@en ; rdfs:comment "Proposed, enacted or evaluated labour-market intervention distinguished by source, legal status and time."@en .
-e:LabourRegulatoryInterpretation a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Regulatory Interpretation"@en ; rdfs:comment "Attributed interpretation of a labour rule or regulatory statement, without a universal compliance inference."@en .
-e:LabourInstitutionalOutcomeAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Institutional Outcome Assessment"@en ; rdfs:comment "Evidence- or model-qualified account of institutional effects, potentially contested or revised."@en .
-e:OccupationalClassificationMapping a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Occupational Classification Mapping"@en ; rdfs:comment "Versioned mapping of work, occupation or tasks to a named scheme such as ISCO; not an intrinsic occupation identity."@en .
-e:InformalWorkAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Informal Work Assessment"@en ; rdfs:comment "Scheme-qualified assessment of formal or informal work characteristics; no global mutually exclusive taxonomy."@en .
+e:LabourInstitutionalCoverageAssessment a owl:Class ;
+    rdfs:label "Labour Institutional Coverage Assessment"@en ;
+    rdfs:comment "Qualified finding about whose work or engagement is covered under a specified institution, time and jurisdiction."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:labourInstitutionRule a owl:ObjectProperty ; rdfs:domain e:LabourMarketInstitutionArrangement ; rdfs:range e:InstitutionalRule ;
-  rdfs:label "labourInstitutionRule"@en ; rdfs:comment "Reuse EFFO institutional rule vocabulary rather than inventing a labour-specific legal-rule class."@en .
-e:labourInstitutionMarket a owl:ObjectProperty ; rdfs:domain e:LabourMarketInstitutionArrangement ; rdfs:range e:LabourMarketSetting ;
-  rdfs:label "labourInstitutionMarket"@en ; rdfs:comment "Market to which the recorded arrangement pertains, without universal coverage."@en .
-e:labourInstitutionClaim a owl:ObjectProperty ; rdfs:domain e:LabourMarketInstitutionArrangement ; rdfs:range e:Proposition ;
-  rdfs:label "labourInstitutionClaim"@en ; rdfs:comment "Attributed proposition describing an institution or its operation."@en .
-e:labourCoverageRule a owl:ObjectProperty ; rdfs:domain e:LabourInstitutionalCoverageAssessment ; rdfs:range e:InstitutionalRule ;
-  rdfs:label "labourCoverageRule"@en ; rdfs:comment "Rule interpreted for the coverage assessment."@en .
-e:labourCoverageSubject a owl:ObjectProperty ; rdfs:domain e:LabourInstitutionalCoverageAssessment ; rdfs:range e:EconomicAgent ;
-  rdfs:label "labourCoverageSubject"@en ; rdfs:comment "Economic participant whose coverage is under assessment."@en .
-e:labourCoverageClaim a owl:ObjectProperty ; rdfs:domain e:LabourInstitutionalCoverageAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourCoverageClaim"@en ; rdfs:comment "Qualified outcome of a coverage assessment."@en .
-e:labourPolicyRule a owl:ObjectProperty ; rdfs:domain e:LabourPolicyInterventionDescription ; rdfs:range e:InstitutionalRule ;
-  rdfs:label "labourPolicyRule"@en ; rdfs:comment "Optional governing institutional rule; a proposal may have none."@en .
-e:labourPolicyClaim a owl:ObjectProperty ; rdfs:domain e:LabourPolicyInterventionDescription ; rdfs:range e:Proposition ;
-  rdfs:label "labourPolicyClaim"@en ; rdfs:comment "Statement of policy scope or expected effects, not automatically endorsed."@en .
-e:labourInstitutionOutcomeClaim a owl:ObjectProperty ; rdfs:domain e:LabourInstitutionalOutcomeAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourInstitutionOutcomeClaim"@en ; rdfs:comment "Empirical, normative or theoretical evaluation with separately represented evidence."@en .
-e:labourInstitutionOutcomeEvidence a owl:ObjectProperty ; rdfs:domain e:LabourInstitutionalOutcomeAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "labourInstitutionOutcomeEvidence"@en ; rdfs:comment "Evidence supporting or contesting an institutional-effect claim."@en .
-e:labourRegulatoryClaim a owl:ObjectProperty ; rdfs:domain e:LabourRegulatoryInterpretation ; rdfs:range e:Proposition ;
-  rdfs:label "labourRegulatoryClaim"@en ; rdfs:comment "Jurisdiction- and version-qualified interpretation, not a definitive legal judgement."@en .
-e:occupationMappingClaim a owl:ObjectProperty ; rdfs:domain e:OccupationalClassificationMapping ; rdfs:range e:Proposition ;
-  rdfs:label "occupationMappingClaim"@en ; rdfs:comment "Classification statement conditional on the occupational scheme and coding version."@en .
-e:informalWorkClaim a owl:ObjectProperty ; rdfs:domain e:InformalWorkAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "informalWorkClaim"@en ; rdfs:comment "Declared statistical definition and evidence for an informality classification."@en .
+e:LabourInstitutionalOutcomeAssessment a owl:Class ;
+    rdfs:label "Labour Institutional Outcome Assessment"@en ;
+    rdfs:comment "Evidence- or model-qualified account of institutional effects, potentially contested or revised."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourPolicyInterventionDescription owl:disjointWith e:LabourWorkActivity .
-e:LabourRegulatoryInterpretation owl:disjointWith e:LabourWorkActivity .
+e:LabourMarketInstitutionArrangement a owl:Class ;
+    rdfs:label "Labour Market Institution Arrangement"@en ;
+    rdfs:comment "Description of a labour-market arrangement, practice or coordination mechanism; does not assume a single jurisdiction or enforcement regime."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourPolicyInterventionDescription a owl:Class ;
+    rdfs:label "Labour Policy Intervention Description"@en ;
+    rdfs:comment "Proposed, enacted or evaluated labour-market intervention distinguished by source, legal status and time."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourRegulatoryInterpretation a owl:Class ;
+    rdfs:label "Labour Regulatory Interpretation"@en ;
+    rdfs:comment "Attributed interpretation of a labour rule or regulatory statement, without a universal compliance inference."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:OccupationalClassificationMapping a owl:Class ;
+    rdfs:label "Occupational Classification Mapping"@en ;
+    rdfs:comment "Versioned mapping of work, occupation or tasks to a named scheme such as ISCO; not an intrinsic occupation identity."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/labour-economics-institutions> a owl:Ontology ;
+    rdfs:label "EFFO LE4 labour-market institutions"@en ;
+    rdfs:comment "Institutional arrangements, rule applicability, measurement conventions and policy claims are distinct from observed behaviour or legal compliance."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-le3> .
 

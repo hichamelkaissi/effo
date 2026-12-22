@@ -2,41 +2,25 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/environmental-climate-economics-transition> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/environmental-climate-economics-transition/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/environmental-climate-economics-climate-risk>, <https://w3id.org/effo/ontology/domains/environmental-climate-economics-policy-market-mechanisms> ;
- rdfs:label "EFFO environmental and climate economics: responses and transitions (EC7)"@en ;
- rdfs:comment "Open-world accounts of interventions and evolving systems, including mitigation, adaptation, innovation, substitution, behavioural and institutional change. Objectives, implementation, effectiveness and side effects remain distinct. No prescribed technology, trajectory, optimality or legal applicability."@en ;
- rdfs:seeAlso <https://eur-lex.europa.eu/eli/reg/2021/1119/oj>, <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A22016A1019%2801%29>, <https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7>, <https://www.ipcc.ch/report/ar6/wg2/> .
-
 e:EnvironmentalResponseAccount a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- owl:disjointWith e:Occurrence ;
- rdfs:label "Environmental response account"@en ;
- rdfs:comment "Scoped description of a contemplated or reported response to environmental conditions, pressures or risks, including mitigation, adaptation and restoration. Not its execution or evidence of efficacy; purposes may overlap or conflict."@en .
+    rdfs:label "Environmental response account"@en ;
+    rdfs:comment "Scoped description of a contemplated or reported response to environmental conditions, pressures or risks, including mitigation, adaptation and restoration. Not its execution or evidence of efficacy; purposes may overlap or conflict."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
 
 e:EnvironmentalTransitionPathwayAccount a owl:Class ;
- rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
- owl:disjointWith e:Occurrence ;
- rdfs:label "Environmental transition pathway account"@en ;
- rdfs:comment "Contextual description of a possible or reported trajectory of environmental-economic transformation, including technological, institutional, distributional or behavioural change. Does not require a linear sequence, a prescribed endpoint or actual transition."@en .
+    rdfs:label "Environmental transition pathway account"@en ;
+    rdfs:comment "Contextual description of a possible or reported trajectory of environmental-economic transformation, including technological, institutional, distributional or behavioural change. Does not require a linear sequence, a prescribed endpoint or actual transition."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
 
-e:environmentalResponseObjective a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalResponseAccount ; rdfs:range e:Proposition ;
- rdfs:label "has environmental response objective"@en ;
- rdfs:comment "Intended outcome or evaluative objective, including reduction of drivers or susceptibility; not a proposition asserted true or achieved."@en .
+<urn:effo:general-consolidation:domains/environmental-climate-economics-transition> a owl:Ontology ;
+    rdfs:label "EFFO environmental and climate economics: responses and transitions (EC7)"@en ;
+    rdfs:comment "Open-world accounts of interventions and evolving systems, including mitigation, adaptation, innovation, substitution, behavioural and institutional change. Objectives, implementation, effectiveness and side effects remain distinct. No prescribed technology, trajectory, optimality or legal applicability."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/eli/reg/2021/1119/oj>,
+        <https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A22016A1019%2801%29>,
+        <https://unfccc.int/topics/adaptation-and-resilience/the-big-picture/new-elements-and-dimensions-of-adaptation-under-the-paris-agreement-article-7>,
+        <https://www.ipcc.ch/report/ar6/wg2/> ;
+    owl:imports <urn:effo:general-consolidation:domains/environmental-climate-economics-climate-risk>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-policy-market-mechanisms> .
 
-e:environmentalResponseRisk a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalResponseAccount ; rdfs:range e:RiskSituationSpecification ;
- rdfs:label "addresses considered environmental risk situation"@en ;
- rdfs:comment "Risk considered in a response, without presuming reduction, effectiveness or even actual exposure."@en .
-
-e:environmentalPathwayResponse a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalTransitionPathwayAccount ; rdfs:range e:EnvironmentalResponseAccount ;
- rdfs:label "includes considered environmental response"@en ;
- rdfs:comment "Response considered within a pathway; no execution, temporal order, completeness or compatibility is inferred."@en .
-
-e:environmentalPathwayMechanism a owl:ObjectProperty ;
- rdfs:domain e:EnvironmentalTransitionPathwayAccount ; rdfs:range e:EconomicMechanismRecord ;
- rdfs:label "has candidate environmental transition mechanism"@en ;
- rdfs:comment "Candidate mechanism such as innovation, diffusion, learning, lock-in, rebound or substitution; no causal validity or beneficial direction follows."@en .

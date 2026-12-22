@@ -1,271 +1,48 @@
-# EFFO XII DE8 -- development intervention and causal evaluation semantics.
-# Canonical vocabulary only; hypothetical cases belong in the tests.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/development-economics-interventions-causal-evaluation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/development-economics-interventions-causal-evaluation/0.1.0-alpha.5> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/development-economics-finance-trade-technology-sustainability>, <https://w3id.org/effo/ontology/domains/causal-identification>,
-    <https://w3id.org/effo/ontology/domains/statistical-inference> ;
-  rdfs:label "EFFO development interventions and causal evaluation (DE8)"@en ;
-  rdfs:comment "DE8 reuses generic EFFO causal identification, statistical inference, models, evidence and prior development modules. Intervention specification, assignment, delivery, outcome observation, effect estimation, warrants, threats, policy transport and normative appraisal are distinct. Randomisation is not assured by assignment; a numerical estimate is not a proven causal effect; a source-context effect never guarantees effectiveness in a new setting. Experimental, quasi-experimental, observational, theory-based and unfamiliar evaluations remain representable. No fixed estimator, statistical threshold, population taxonomy or evidence ranking is imposed."@en ;
-  rdfs:seeAlso <https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html>,
-    <https://www.gov.uk/government/publications/the-magenta-book/magenta-book-annex-a-analytical-methods-for-use-within-an-evaluation-html> .
-
-e:DevelopmentInterventionSpecification a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentInterventionSpecification"@en ;
-  rdfs:comment "Source- and context-qualified description of a proposed, implemented-as-reported, historical, adaptive or hypothetical development intervention; neither implementation nor entitlement follows."@en .
-
-e:DevelopmentEvaluationDesign a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentEvaluationDesign"@en ;
-  rdfs:comment "Proposed or reported evaluation design identifying intervention, population, outcomes, comparison strategy and assumptions; design does not establish execution, randomisation or causal identification."@en .
-
 e:DevelopmentAssignmentAccount a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentAssignmentAccount"@en ;
-  rdfs:comment "Record of planned, claimed or observed assignment, offer, encouragement or exposure under a design, distinct from actual receipt and compliance; never presumes valid randomisation."@en .
-
-e:DevelopmentImplementationAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentImplementationAssessment"@en ;
-  rdfs:comment "Evidence-qualified appraisal of programme delivery, take-up, adherence, deviations, contamination and implementation variation; not a realised benefit or a causal estimate."@en .
+    rdfs:label "DevelopmentAssignmentAccount"@en ;
+    rdfs:comment "Record of planned, claimed or observed assignment, offer, encouragement or exposure under a design, distinct from actual receipt and compliance; never presumes valid randomisation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:DevelopmentCausalEffectAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentCausalEffectAssessment"@en ;
-  rdfs:comment "Source- and estimand-specific report or assessment of a causal-effect estimate or identification argument; does not entail a true causal effect, general validity or statistical significance."@en .
+    rdfs:label "DevelopmentCausalEffectAssessment"@en ;
+    rdfs:comment "Source- and estimand-specific report or assessment of a causal-effect estimate or identification argument; does not entail a true causal effect, general validity or statistical significance."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:DevelopmentEvaluationThreatAssessment a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentEvaluationThreatAssessment"@en ;
-  rdfs:comment "Scoped assessment of threats to inference, measurement, validity, ethics or interpretation such as attrition, spillovers, selection, interference or missing counterfactual support; no automatic invalidation."@en .
+e:DevelopmentEvaluationDesign a owl:Class ;
+    rdfs:label "DevelopmentEvaluationDesign"@en ;
+    rdfs:comment "Proposed or reported evaluation design identifying intervention, population, outcomes, comparison strategy and assumptions; design does not establish execution, randomisation or causal identification."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:DevelopmentEvaluationSynthesis a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "DevelopmentEvaluationSynthesis"@en ;
-  rdfs:comment "Comparison of multiple intervention designs, studies, rival explanations, effect estimates or implementation contexts, including conflicting or incomplete evidence, without averaging or endorsing by default."@en .
+    rdfs:label "DevelopmentEvaluationSynthesis"@en ;
+    rdfs:comment "Comparison of multiple intervention designs, studies, rival explanations, effect estimates or implementation contexts, including conflicting or incomplete evidence, without averaging or endorsing by default."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentInterventionSpecificationTarget a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInterventionSpecification ; rdfs:range e:Entity ;
-  rdfs:label "developmentInterventionSpecificationTarget"@en ;
-  rdfs:comment "People, firms, communities, ecological systems or other affected units; targeting does not prove eligibility, exposure or receipt."@en .
+e:DevelopmentEvaluationThreatAssessment a owl:Class ;
+    rdfs:label "DevelopmentEvaluationThreatAssessment"@en ;
+    rdfs:comment "Scoped assessment of threats to inference, measurement, validity, ethics or interpretation such as attrition, spillovers, selection, interference or missing counterfactual support; no automatic invalidation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentInterventionSpecificationMechanism a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInterventionSpecification ; rdfs:range e:EconomicMechanismRecord ;
-  rdfs:label "developmentInterventionSpecificationMechanism"@en ;
-  rdfs:comment "Modelled theory of change or candidate mechanism; no realised pathway or causal effect follows."@en .
+e:DevelopmentImplementationAssessment a owl:Class ;
+    rdfs:label "DevelopmentImplementationAssessment"@en ;
+    rdfs:comment "Evidence-qualified appraisal of programme delivery, take-up, adherence, deviations, contamination and implementation variation; not a realised benefit or a causal estimate."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentInterventionSpecificationObjective a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInterventionSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "developmentInterventionSpecificationObjective"@en ;
-  rdfs:comment "Stated evaluative or policy goal, not an achieved outcome or universally agreed normative end."@en .
+e:DevelopmentInterventionSpecification a owl:Class ;
+    rdfs:label "DevelopmentInterventionSpecification"@en ;
+    rdfs:comment "Source- and context-qualified description of a proposed, implemented-as-reported, historical, adaptive or hypothetical development intervention; neither implementation nor entitlement follows."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:developmentInterventionSpecificationContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInterventionSpecification ; rdfs:range e:Context ;
-  rdfs:label "developmentInterventionSpecificationContext"@en ;
-  rdfs:comment "Institutional, temporal, spatial and policy setting; may be partial or contested."@en .
+<urn:effo:general-consolidation:domains/development-economics-interventions-causal-evaluation> a owl:Ontology ;
+    rdfs:label "EFFO development interventions and causal evaluation (DE8)"@en ;
+    rdfs:comment "DE8 reuses generic EFFO causal identification, statistical inference, models, evidence and prior development modules. Intervention specification, assignment, delivery, outcome observation, effect estimation, warrants, threats, policy transport and normative appraisal are distinct. Randomisation is not assured by assignment; a numerical estimate is not a proven causal effect; a source-context effect never guarantees effectiveness in a new setting. Experimental, quasi-experimental, observational, theory-based and unfamiliar evaluations remain representable. No fixed estimator, statistical threshold, population taxonomy or evidence ranking is imposed."@en ;
+    rdfs:seeAlso <https://www.gov.uk/government/publications/the-magenta-book/magenta-book-annex-a-analytical-methods-for-use-within-an-evaluation-html>,
+        <https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html> ;
+    owl:imports <urn:effo:general-consolidation:domains/causal-identification>,
+        <urn:effo:general-consolidation:domains/development-economics-finance-trade-technology-sustainability>,
+        <urn:effo:general-consolidation:domains/statistical-inference> .
 
-e:developmentInterventionSpecificationSource a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentInterventionSpecification ; rdfs:range e:SourceVersion ;
-  rdfs:label "developmentInterventionSpecificationSource"@en ;
-  rdfs:comment "Versioned account of policy content, status or implementation; source authenticity does not establish truth."@en .
-
-e:developmentEvaluationDesignIntervention a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:DevelopmentInterventionSpecification ;
-  rdfs:label "developmentEvaluationDesignIntervention"@en ;
-  rdfs:comment "Proposed or evaluated intervention; design alone does not establish an executed programme."@en .
-
-e:developmentEvaluationDesignPopulation a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:Entity ;
-  rdfs:label "developmentEvaluationDesignPopulation"@en ;
-  rdfs:comment "Target, eligible, sampling or analysis population described in the design, without presumed representativeness."@en .
-
-e:developmentEvaluationDesignOutcome a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:InformationContent ;
-  rdfs:label "developmentEvaluationDesignOutcome"@en ;
-  rdfs:comment "Defined outcome, indicator, construct or measurement protocol, not an observed effect."@en .
-
-e:developmentEvaluationDesignEstimand a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:InformationContent ;
-  rdfs:label "developmentEvaluationDesignEstimand"@en ;
-  rdfs:comment "Explicit causal target such as intention-to-treat, effect on treated, distributional or spillover estimand, without mandatory family."@en .
-
-e:developmentEvaluationDesignIdentification a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:CausalIdentificationArgument ;
-  rdfs:label "developmentEvaluationDesignIdentification"@en ;
-  rdfs:comment "Existing EFFO statistical identification argument, potentially disputed or partially identifying."@en .
-
-e:developmentEvaluationDesignModel a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:ModelSpecification ;
-  rdfs:label "developmentEvaluationDesignModel"@en ;
-  rdfs:comment "Versioned statistical, behavioural or implementation model with its assumptions."@en .
-
-e:developmentEvaluationDesignContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationDesign ; rdfs:range e:Context ;
-  rdfs:label "developmentEvaluationDesignContext"@en ;
-  rdfs:comment "Place, programme version, assessment horizon or relevant evaluation setting."@en .
-
-e:developmentAssignmentAccountDesign a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAssignmentAccount ; rdfs:range e:DevelopmentEvaluationDesign ;
-  rdfs:label "developmentAssignmentAccountDesign"@en ;
-  rdfs:comment "The design under which assignment or encouragement is represented; no randomisation assertion."@en .
-
-e:developmentAssignmentAccountUnit a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAssignmentAccount ; rdfs:range e:Entity ;
-  rdfs:label "developmentAssignmentAccountUnit"@en ;
-  rdfs:comment "Individual, cluster, school, market, village or other assignment unit."@en .
-
-e:developmentAssignmentAccountAlternative a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAssignmentAccount ; rdfs:range e:InformationContent ;
-  rdfs:label "developmentAssignmentAccountAlternative"@en ;
-  rdfs:comment "Assigned or offered variant, comparison condition or encouragement; not proof of treatment receipt."@en .
-
-e:developmentAssignmentAccountClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAssignmentAccount ; rdfs:range e:Proposition ;
-  rdfs:label "developmentAssignmentAccountClaim"@en ;
-  rdfs:comment "Evidence-attributed claim of assignment procedure, allocation or adherence."@en .
-
-e:developmentAssignmentAccountSource a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentAssignmentAccount ; rdfs:range e:SourceVersion ;
-  rdfs:label "developmentAssignmentAccountSource"@en ;
-  rdfs:comment "Auditable source for assignment procedures and implementation claims."@en .
-
-e:developmentImplementationAssessmentIntervention a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentImplementationAssessment ; rdfs:range e:DevelopmentInterventionSpecification ;
-  rdfs:label "developmentImplementationAssessmentIntervention"@en ;
-  rdfs:comment "Intervention whose realisation, adherence or deviations are under evaluation."@en .
-
-e:developmentImplementationAssessmentAssignment a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentImplementationAssessment ; rdfs:range e:DevelopmentAssignmentAccount ;
-  rdfs:label "developmentImplementationAssessmentAssignment"@en ;
-  rdfs:comment "Potential assignment record, without inferring actual delivery from allocation."@en .
-
-e:developmentImplementationAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentImplementationAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentImplementationAssessmentEvidence"@en ;
-  rdfs:comment "Evidence of implementation, non-compliance, take-up or operational departures."@en .
-
-e:developmentImplementationAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentImplementationAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentImplementationAssessmentClaim"@en ;
-  rdfs:comment "Attributed account of what was delivered or experienced, potentially inconsistent with assignment."@en .
-
-e:developmentImplementationAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentImplementationAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentImplementationAssessmentContext"@en ;
-  rdfs:comment "Implementation time, delivery setting or organisational context."@en .
-
-e:developmentCausalEffectAssessmentDesign a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:DevelopmentEvaluationDesign ;
-  rdfs:label "developmentCausalEffectAssessmentDesign"@en ;
-  rdfs:comment "Evaluation design underpinning the reported or disputed estimate."@en .
-
-e:developmentCausalEffectAssessmentIdentification a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:CausalIdentificationArgument ;
-  rdfs:label "developmentCausalEffectAssessmentIdentification"@en ;
-  rdfs:comment "Causal identification case; relation does not certify its assumptions."@en .
-
-e:developmentCausalEffectAssessmentEstimate a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:StatisticalInferenceResult ;
-  rdfs:label "developmentCausalEffectAssessmentEstimate"@en ;
-  rdfs:comment "Reported statistical result, not a causal event or verified effect."@en .
-
-e:developmentCausalEffectAssessmentOutcome a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:DevelopmentOutcomeAssessment ;
-  rdfs:label "developmentCausalEffectAssessmentOutcome"@en ;
-  rdfs:comment "Development-outcome appraisal, potentially nonmonetary and multidimensional."@en .
-
-e:developmentCausalEffectAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentCausalEffectAssessmentEvidence"@en ;
-  rdfs:comment "One or more potentially dependent, incomplete or conflicting evidential supports."@en .
-
-e:developmentCausalEffectAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentCausalEffectAssessmentClaim"@en ;
-  rdfs:comment "Attributed estimate, interpretation, null finding or causal hypothesis; no automatic truth."@en .
-
-e:developmentCausalEffectAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentCausalEffectAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentCausalEffectAssessmentContext"@en ;
-  rdfs:comment "Target population, treatment version, temporal horizon and analytic conditions."@en .
-
-e:developmentEvaluationThreatAssessmentDesign a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationThreatAssessment ; rdfs:range e:DevelopmentEvaluationDesign ;
-  rdfs:label "developmentEvaluationThreatAssessmentDesign"@en ;
-  rdfs:comment "Design potentially affected by the identified validity or implementation concern."@en .
-
-e:developmentEvaluationThreatAssessmentTarget a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationThreatAssessment ; rdfs:range e:InformationContent ;
-  rdfs:label "developmentEvaluationThreatAssessmentTarget"@en ;
-  rdfs:comment "Assumption, indicator, design feature or effect finding whose warrant is challenged."@en .
-
-e:developmentEvaluationThreatAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationThreatAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentEvaluationThreatAssessmentEvidence"@en ;
-  rdfs:comment "Evidence bearing on a validity or conduct concern; no built-in verdict."@en .
-
-e:developmentEvaluationThreatAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationThreatAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentEvaluationThreatAssessmentClaim"@en ;
-  rdfs:comment "Explicit, possibly disputed claim about bias, attrition, interference or another threat."@en .
-
-e:developmentEvaluationThreatAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationThreatAssessment ; rdfs:range e:Context ;
-  rdfs:label "developmentEvaluationThreatAssessmentContext"@en ;
-  rdfs:comment "Conditions under which an inferential threat might or might not apply."@en .
-
-e:developmentPolicyTransferAssessmentFinding a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:DevelopmentCausalEffectAssessment ;
-  rdfs:label "developmentPolicyTransferAssessmentFinding"@en ;
-  rdfs:comment "Source-context finding under examination for transfer; does not transfer automatically."@en .
-
-e:developmentPolicyTransferAssessmentIntervention a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:DevelopmentInterventionSpecification ;
-  rdfs:label "developmentPolicyTransferAssessmentIntervention"@en ;
-  rdfs:comment "Candidate intervention variant for new implementation or scaling."@en .
-
-
-e:developmentPolicyTransferAssessmentAssumption a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentPolicyTransferAssessmentAssumption"@en ;
-  rdfs:comment "Claim about effect modifiers, context similarity, generalisation or transportability."@en .
-
-
-e:developmentPolicyTransferAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "developmentPolicyTransferAssessmentClaim"@en ;
-  rdfs:comment "Potentially contested judgement about transfer, scale, feasibility or effectiveness."@en .
-
-e:developmentEvaluationSynthesisStudy a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:InformationContent ;
-  rdfs:label "developmentEvaluationSynthesisStudy"@en ;
-  rdfs:comment "Candidate study, evaluation or novel research report, including unidentified or inconclusive evidence."@en .
-
-e:developmentEvaluationSynthesisEffect a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:DevelopmentCausalEffectAssessment ;
-  rdfs:label "developmentEvaluationSynthesisEffect"@en ;
-  rdfs:comment "One of multiple effect assessments considered without automatic arithmetic pooling."@en .
-
-e:developmentEvaluationSynthesisThreat a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:DevelopmentEvaluationThreatAssessment ;
-  rdfs:label "developmentEvaluationSynthesisThreat"@en ;
-  rdfs:comment "Relevant threat assessment, distinguishing conflicting results from inconsistent ontology axioms."@en .
-
-e:developmentEvaluationSynthesisEvidence a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:EvidenceItem ;
-  rdfs:label "developmentEvaluationSynthesisEvidence"@en ;
-  rdfs:comment "Potentially correlated or conflicting supporting evidence in the comparison."@en .
-
-e:developmentEvaluationSynthesisContext a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:Context ;
-  rdfs:label "developmentEvaluationSynthesisContext"@en ;
-  rdfs:comment "Evidence-selection, comparative, methodological or temporal context."@en .
-
-e:developmentEvaluationSynthesisQuestion a owl:ObjectProperty ;
-  rdfs:domain e:DevelopmentEvaluationSynthesis ; rdfs:range e:Proposition ;
-  rdfs:label "developmentEvaluationSynthesisQuestion"@en ;
-  rdfs:comment "Specific review question or context-qualified conclusion, not an empirical universal."@en .

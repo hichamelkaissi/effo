@@ -1,87 +1,129 @@
-# EFFO FT9: source-qualified RegTech, SupTech, identity, cyber risk, resilience and incident reporting.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-regtech-resilience> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-regtech-resilience/0.1.0-alpha.4> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-financial-ai>, <https://w3id.org/effo/ontology/core/rights-obligations> ;
- rdfs:label "EFFO FT9: RegTech, SupTech, digital identity, cybersecurity and operational resilience"@en ;
- rdfs:comment "Jurisdiction-, source-, model- and time-qualified accounts of digital compliance, identity, operational resilience and supervisory claims. Descriptions and controls do not entail legal compliance, valid identity, lawful data access, absence of cyber risk, operational incident occurrence or successful recovery. Ontological categories are not certificates."@en ;
- rdfs:seeAlso <https://www.fca.org.uk/firms/operational-resilience>, <https://eur-lex.europa.eu/eli/reg/2022/2554/oj>, <https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/>, <https://www.fca.org.uk/firms/outsourcing-and-operational-resilience> .
+e:AccessAuthorisationAssessment a owl:Class ;
+    rdfs:label "AccessAuthorisationAssessment"@en ;
+    rdfs:comment "Assessment of an attempted or proposed access under specified authority, purpose and conditions; not proof of lawful access."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:TechnologyComplianceArrangementAccount a owl:Class ; rdfs:subClassOf e:DigitalFinancialArrangementAccount ; rdfs:label "TechnologyComplianceArrangementAccount"@en ; rdfs:comment "Attributed description of technology-mediated compliance or supervisory interaction; not proof of permission or compliance."@en .
-e:RegulatoryTechnologyProcedureAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RegulatoryTechnologyProcedureAccount"@en ; rdfs:comment "Description of a reporting, monitoring, detection or rule-interpretation procedure used by a regulated actor."@en .
-e:SupervisoryTechnologyProcedureAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SupervisoryTechnologyProcedureAccount"@en ; rdfs:comment "Description of a technology-supported supervisory or public-authority workflow; not proof of legal power or outcome."@en .
-e:DigitalRegulatoryReportAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalRegulatoryReportAccount"@en ; rdfs:comment "Versioned account of data submitted, prepared or alleged to be submitted to an authority; not proof of acceptance or accuracy."@en .
-e:RegulatoryMachineRuleAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RegulatoryMachineRuleAccount"@en ; rdfs:comment "Machine-interpretable encoding or interpretation of purported regulatory conditions; not itself an authoritative rule."@en .
-e:TechnologyComplianceAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "TechnologyComplianceAssessment"@en ; rdfs:comment "Jurisdiction-, time- and evidence-qualified appraisal of a requirement or compliance claim; not certification."@en .
-e:SupervisoryFindingAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SupervisoryFindingAccount"@en ; rdfs:comment "Attributed description of an inspection, supervisory signal or finding, distinct from an authoritative determination."@en .
-e:DigitalIdentityAssertionAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalIdentityAssertionAccount"@en ; rdfs:comment "Source-qualified assertion connecting an identifier, actor and context, without proving the actor identity."@en .
-e:IdentityVerificationAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "IdentityVerificationAssessment"@en ; rdfs:comment "Evidence-qualified appraisal of an identity assertion, using no mandatory biometric or identifier technology."@en .
-e:DigitalCredentialSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalCredentialSpecification"@en ; rdfs:comment "Description of credential, proof, key or attestation mechanism; possession does not establish entitlement or identity."@en .
-e:AuthenticationEventAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AuthenticationEventAccount"@en ; rdfs:comment "Report or plan of an authentication interaction, not a verified authentication occurrence."@en .
-e:AuthenticationOccurrence a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "AuthenticationOccurrence"@en ; rdfs:comment "Independently warranted occurrence of an authentication interaction; does not imply lawful authorisation or account ownership."@en .
-e:AccessAuthorisationAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "AccessAuthorisationAssessment"@en ; rdfs:comment "Assessment of an attempted or proposed access under specified authority, purpose and conditions; not proof of lawful access."@en .
-e:CyberRiskScenarioAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CyberRiskScenarioAccount"@en ; rdfs:comment "Conditional description of adverse cyber or technology states, incidents or attack scenarios; does not assert they occurred."@en .
-e:OperationalIncidentAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "OperationalIncidentAccount"@en ; rdfs:comment "Attributed report of service interruption, integrity failure or other operational incident; not itself an incident."@en .
-e:OperationalIncidentOccurrence a owl:Class ; rdfs:subClassOf e:Occurrence ; rdfs:label "OperationalIncidentOccurrence"@en ; rdfs:comment "Independently warranted occurrence of an operational disruption or integrity-affecting event."@en .
-e:CriticalServiceDependencyAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "CriticalServiceDependencyAccount"@en ; rdfs:comment "Contextual map of dependencies of a service on people, processes, data, technologies, facilities or third parties."@en .
-e:OperationalImpactToleranceAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "OperationalImpactToleranceAccount"@en ; rdfs:comment "Description of a context-specific maximum tolerable impact or disruption measure; not proof that it was met."@en .
-e:OperationalResilienceAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "OperationalResilienceAssessment"@en ; rdfs:comment "Evidence- and scenario-qualified appraisal of ability to withstand, respond to and recover from disruption."@en .
-e:DigitalThirdPartyRiskAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalThirdPartyRiskAccount"@en ; rdfs:comment "Description of outsourcing, concentration, subcontracting or technology-dependency risks, not an established failure."@en .
-e:DigitalIncidentReportAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DigitalIncidentReportAccount"@en ; rdfs:comment "Report prepared or submitted using one or more taxonomies or templates, distinct from the actual operational incident."@en .
-e:ResponseRecoveryProcedureAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ResponseRecoveryProcedureAccount"@en ; rdfs:comment "Specified or reported detection, response, recovery, remediation or communication steps; not their execution."@en .
-e:ResilienceTestAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ResilienceTestAccount"@en ; rdfs:comment "Description of resilience testing or simulation assumptions, scope and reported results, not proof of actual resilience."@en .
+e:AuthenticationEventAccount a owl:Class ;
+    rdfs:label "AuthenticationEventAccount"@en ;
+    rdfs:comment "Report or plan of an authentication interaction, not a verified authentication occurrence."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:technologyComplianceSubject a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceArrangementAccount ; rdfs:range e:Entity ; rdfs:label "technologyComplianceSubject"@en ; rdfs:comment "Actor, service or system considered, without inferring regulated status."@en .
-e:technologyComplianceSource a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceArrangementAccount ; rdfs:range e:SourceVersion ; rdfs:label "technologyComplianceSource"@en ; rdfs:comment "Versioned source describing arrangement; not endorsement."@en .
-e:technologyComplianceProcedure a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceArrangementAccount ; rdfs:range e:RegulatoryTechnologyProcedureAccount ; rdfs:label "technologyComplianceProcedure"@en ; rdfs:comment "Technology procedure associated with compliance activity."@en .
-e:technologyComplianceContext a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceArrangementAccount ; rdfs:range e:Context ; rdfs:label "technologyComplianceContext"@en ; rdfs:comment "Relevant jurisdictional, institutional, technological or hypothetical scope."@en .
-e:regTechProcedureInput a owl:ObjectProperty ; rdfs:domain e:RegulatoryTechnologyProcedureAccount ; rdfs:range e:InformationContent ; rdfs:label "regTechProcedureInput"@en ; rdfs:comment "Attributed inputs or reporting records, not guaranteed reliable data."@en .
-e:regTechProcedureRule a owl:ObjectProperty ; rdfs:domain e:RegulatoryTechnologyProcedureAccount ; rdfs:range e:RegulatoryMachineRuleAccount ; rdfs:label "regTechProcedureRule"@en ; rdfs:comment "Executable or representational rule interpretation, not authoritative rule text."@en .
-e:supTechProcedureFinding a owl:ObjectProperty ; rdfs:domain e:SupervisoryTechnologyProcedureAccount ; rdfs:range e:SupervisoryFindingAccount ; rdfs:label "supTechProcedureFinding"@en ; rdfs:comment "Reported supervisory output, not legally binding determination."@en .
-e:supTechProcedureSource a owl:ObjectProperty ; rdfs:domain e:SupervisoryTechnologyProcedureAccount ; rdfs:range e:SourceVersion ; rdfs:label "supTechProcedureSource"@en ; rdfs:comment "Evidence source for supervisory procedure account."@en .
-e:digitalReportSubject a owl:ObjectProperty ; rdfs:domain e:DigitalRegulatoryReportAccount ; rdfs:range e:Entity ; rdfs:label "digitalReportSubject"@en ; rdfs:comment "System or actor described in report without certifying reporting obligations."@en .
-e:digitalReportClaim a owl:ObjectProperty ; rdfs:domain e:DigitalRegulatoryReportAccount ; rdfs:range e:Proposition ; rdfs:label "digitalReportClaim"@en ; rdfs:comment "Report claim, which may be disputed or incomplete."@en .
-e:digitalReportSource a owl:ObjectProperty ; rdfs:domain e:DigitalRegulatoryReportAccount ; rdfs:range e:SourceVersion ; rdfs:label "digitalReportSource"@en ; rdfs:comment "Version of report or cited source."@en .
-e:machineRuleText a owl:ObjectProperty ; rdfs:domain e:RegulatoryMachineRuleAccount ; rdfs:range e:LegalRuleText ; rdfs:label "machineRuleText"@en ; rdfs:comment "Rule text purported to be represented by machine encoding, not automatic equivalence."@en .
-e:machineRuleCondition a owl:ObjectProperty ; rdfs:domain e:RegulatoryMachineRuleAccount ; rdfs:range e:Proposition ; rdfs:label "machineRuleCondition"@en ; rdfs:comment "Interpreted condition whose correctness is separately assessed."@en .
-e:complianceAssessmentSubject a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceAssessment ; rdfs:range e:Entity ; rdfs:label "complianceAssessmentSubject"@en ; rdfs:comment "Subject of qualified compliance evaluation."@en .
-e:complianceAssessmentJurisdiction a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceAssessment ; rdfs:range e:Jurisdiction ; rdfs:label "complianceAssessmentJurisdiction"@en ; rdfs:comment "Jurisdiction whose rules are being evaluated."@en .
-e:complianceAssessmentEvidence a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceAssessment ; rdfs:range e:InformationContent ; rdfs:label "complianceAssessmentEvidence"@en ; rdfs:comment "Evidential basis, not guaranteed sufficient."@en .
-e:complianceAssessmentContext a owl:ObjectProperty ; rdfs:domain e:TechnologyComplianceAssessment ; rdfs:range e:Context ; rdfs:label "complianceAssessmentContext"@en ; rdfs:comment "Time, applicability and other qualified context."@en .
-e:identityAssertionSubject a owl:ObjectProperty ; rdfs:domain e:DigitalIdentityAssertionAccount ; rdfs:range e:Entity ; rdfs:label "identityAssertionSubject"@en ; rdfs:comment "Purported identity subject without deciding personhood or authenticity."@en .
-e:identityAssertionCredential a owl:ObjectProperty ; rdfs:domain e:DigitalIdentityAssertionAccount ; rdfs:range e:DigitalCredentialSpecification ; rdfs:label "identityAssertionCredential"@en ; rdfs:comment "Claimed credential or attestation used in identity assertion."@en .
-e:identityAssertionSource a owl:ObjectProperty ; rdfs:domain e:DigitalIdentityAssertionAccount ; rdfs:range e:SourceVersion ; rdfs:label "identityAssertionSource"@en ; rdfs:comment "Attributed origin of asserted identity."@en .
-e:identityVerificationTarget a owl:ObjectProperty ; rdfs:domain e:IdentityVerificationAssessment ; rdfs:range e:DigitalIdentityAssertionAccount ; rdfs:label "identityVerificationTarget"@en ; rdfs:comment "Identity assertion being evaluated; no automatic authentication or permission."@en .
-e:identityVerificationEvidence a owl:ObjectProperty ; rdfs:domain e:IdentityVerificationAssessment ; rdfs:range e:InformationContent ; rdfs:label "identityVerificationEvidence"@en ; rdfs:comment "Evidence used to evaluate asserted identity."@en .
-e:credentialClaim a owl:ObjectProperty ; rdfs:domain e:DigitalCredentialSpecification ; rdfs:range e:Proposition ; rdfs:label "credentialClaim"@en ; rdfs:comment "Credential meaning claimed by source, not a verified entitlement."@en .
-e:authenticationAccountClaim a owl:ObjectProperty ; rdfs:domain e:AuthenticationEventAccount ; rdfs:range e:Proposition ; rdfs:label "authenticationAccountClaim"@en ; rdfs:comment "Claim about authentication outcome, not occurrence."@en .
-e:authenticationAccountWitness a owl:ObjectProperty ; rdfs:domain e:AuthenticationEventAccount ; rdfs:range e:AuthenticationOccurrence ; rdfs:label "authenticationAccountWitness"@en ; rdfs:comment "Link to independently warranted occurrence only."@en .
-e:accessAssessmentIdentity a owl:ObjectProperty ; rdfs:domain e:AccessAuthorisationAssessment ; rdfs:range e:DigitalIdentityAssertionAccount ; rdfs:label "accessAssessmentIdentity"@en ; rdfs:comment "Reported identity associated with access assessment."@en .
-e:accessAssessmentCondition a owl:ObjectProperty ; rdfs:domain e:AccessAuthorisationAssessment ; rdfs:range e:Proposition ; rdfs:label "accessAssessmentCondition"@en ; rdfs:comment "Scope or permission condition under examination, not automatically satisfied."@en .
-e:accessAssessmentContext a owl:ObjectProperty ; rdfs:domain e:AccessAuthorisationAssessment ; rdfs:range e:Context ; rdfs:label "accessAssessmentContext"@en ; rdfs:comment "Purpose, time or system context of access judgement."@en .
-e:cyberScenarioTarget a owl:ObjectProperty ; rdfs:domain e:CyberRiskScenarioAccount ; rdfs:range e:Entity ; rdfs:label "cyberScenarioTarget"@en ; rdfs:comment "Service, network or unfamiliar system affected in hypothetical risk scenario."@en .
-e:cyberScenarioCondition a owl:ObjectProperty ; rdfs:domain e:CyberRiskScenarioAccount ; rdfs:range e:Proposition ; rdfs:label "cyberScenarioCondition"@en ; rdfs:comment "Assumed threat, vulnerability or condition without asserting real occurrence."@en .
-e:cyberScenarioDependency a owl:ObjectProperty ; rdfs:domain e:CyberRiskScenarioAccount ; rdfs:range e:CriticalServiceDependencyAccount ; rdfs:label "cyberScenarioDependency"@en ; rdfs:comment "Dependency considered in conditional risk transmission."@en .
-e:operationalIncidentClaim a owl:ObjectProperty ; rdfs:domain e:OperationalIncidentAccount ; rdfs:range e:Proposition ; rdfs:label "operationalIncidentClaim"@en ; rdfs:comment "Allegation about disruption or other incident, not evidence of occurrence."@en .
-e:operationalIncidentWitness a owl:ObjectProperty ; rdfs:domain e:OperationalIncidentAccount ; rdfs:range e:OperationalIncidentOccurrence ; rdfs:label "operationalIncidentWitness"@en ; rdfs:comment "Independently documented incident occurrence."@en .
-e:operationalIncidentSource a owl:ObjectProperty ; rdfs:domain e:OperationalIncidentAccount ; rdfs:range e:SourceVersion ; rdfs:label "operationalIncidentSource"@en ; rdfs:comment "Versioned source of account or report."@en .
-e:criticalServiceSubject a owl:ObjectProperty ; rdfs:domain e:CriticalServiceDependencyAccount ; rdfs:range e:Entity ; rdfs:label "criticalServiceSubject"@en ; rdfs:comment "Service whose delivery is being mapped, not necessarily regulated or critical."@en .
-e:criticalServiceDependency a owl:ObjectProperty ; rdfs:domain e:CriticalServiceDependencyAccount ; rdfs:range e:Entity ; rdfs:label "criticalServiceDependency"@en ; rdfs:comment "Potential dependency, including human and fourth-party dependencies."@en .
-e:criticalServiceContext a owl:ObjectProperty ; rdfs:domain e:CriticalServiceDependencyAccount ; rdfs:range e:Context ; rdfs:label "criticalServiceContext"@en ; rdfs:comment "Time, scope, service environment or model used in dependency mapping."@en .
-e:impactToleranceService a owl:ObjectProperty ; rdfs:domain e:OperationalImpactToleranceAccount ; rdfs:range e:Entity ; rdfs:label "impactToleranceService"@en ; rdfs:comment "Service described by proposed impact tolerance."@en .
-e:impactToleranceMeasure a owl:ObjectProperty ; rdfs:domain e:OperationalImpactToleranceAccount ; rdfs:range e:InformationContent ; rdfs:label "impactToleranceMeasure"@en ; rdfs:comment "Time, value, transaction or human-harm measure without assuming a single metric."@en .
-e:resilienceAssessmentService a owl:ObjectProperty ; rdfs:domain e:OperationalResilienceAssessment ; rdfs:range e:Entity ; rdfs:label "resilienceAssessmentService"@en ; rdfs:comment "Service or system subject to context-qualified appraisal."@en .
-e:resilienceAssessmentTolerance a owl:ObjectProperty ; rdfs:domain e:OperationalResilienceAssessment ; rdfs:range e:OperationalImpactToleranceAccount ; rdfs:label "resilienceAssessmentTolerance"@en ; rdfs:comment "Relevant tolerance account; linking does not prove compliance."@en .
-e:resilienceAssessmentEvidence a owl:ObjectProperty ; rdfs:domain e:OperationalResilienceAssessment ; rdfs:range e:InformationContent ; rdfs:label "resilienceAssessmentEvidence"@en ; rdfs:comment "Reported evidence or counterevidence for resilience assessment."@en .
-e:thirdPartyRiskDependency a owl:ObjectProperty ; rdfs:domain e:DigitalThirdPartyRiskAccount ; rdfs:range e:CriticalServiceDependencyAccount ; rdfs:label "thirdPartyRiskDependency"@en ; rdfs:comment "Service dependency or concentration mechanism under discussion."@en .
-e:thirdPartyRiskCondition a owl:ObjectProperty ; rdfs:domain e:DigitalThirdPartyRiskAccount ; rdfs:range e:Proposition ; rdfs:label "thirdPartyRiskCondition"@en ; rdfs:comment "Assumption about supplier failure, dependency or concentration, not a realised loss."@en .
-e:incidentReportSubject a owl:ObjectProperty ; rdfs:domain e:DigitalIncidentReportAccount ; rdfs:range e:OperationalIncidentAccount ; rdfs:label "incidentReportSubject"@en ; rdfs:comment "Attributed incident account being reported, not an actual incident."@en .
-e:incidentReportFormat a owl:ObjectProperty ; rdfs:domain e:DigitalIncidentReportAccount ; rdfs:range e:InformationContent ; rdfs:label "incidentReportFormat"@en ; rdfs:comment "Format or taxonomy e.g. FIRE, not an obligation to use it."@en .
-e:recoveryProcedureTarget a owl:ObjectProperty ; rdfs:domain e:ResponseRecoveryProcedureAccount ; rdfs:range e:Entity ; rdfs:label "recoveryProcedureTarget"@en ; rdfs:comment "Service or process whose recovery is described."@en .
-e:recoveryProcedureCondition a owl:ObjectProperty ; rdfs:domain e:ResponseRecoveryProcedureAccount ; rdfs:range e:Proposition ; rdfs:label "recoveryProcedureCondition"@en ; rdfs:comment "Trigger, precondition or assumed restoration outcome."@en .
-e:resilienceTestScenario a owl:ObjectProperty ; rdfs:domain e:ResilienceTestAccount ; rdfs:range e:CyberRiskScenarioAccount ; rdfs:label "resilienceTestScenario"@en ; rdfs:comment "Scenario described in testing plan or report."@en .
-e:resilienceTestEvidence a owl:ObjectProperty ; rdfs:domain e:ResilienceTestAccount ; rdfs:range e:InformationContent ; rdfs:label "resilienceTestEvidence"@en ; rdfs:comment "Attributed test evidence; not certification."@en .
-e:riskTransferEvidence a owl:ObjectProperty ; rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ; rdfs:label "riskTransferEvidence"@en ; rdfs:comment "Supporting or defeating evidence for transfer."@en .
+e:AuthenticationOccurrence a owl:Class ;
+    rdfs:label "AuthenticationOccurrence"@en ;
+    rdfs:comment "Independently warranted occurrence of an authentication interaction; does not imply lawful authorisation or account ownership."@en ;
+    rdfs:subClassOf e:Occurrence .
+
+e:CriticalServiceDependencyAccount a owl:Class ;
+    rdfs:label "CriticalServiceDependencyAccount"@en ;
+    rdfs:comment "Contextual map of dependencies of a service on people, processes, data, technologies, facilities or third parties."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:CyberRiskScenarioAccount a owl:Class ;
+    rdfs:label "CyberRiskScenarioAccount"@en ;
+    rdfs:comment "Conditional description of adverse cyber or technology states, incidents or attack scenarios; does not assert they occurred."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalCredentialSpecification a owl:Class ;
+    rdfs:label "DigitalCredentialSpecification"@en ;
+    rdfs:comment "Description of credential, proof, key or attestation mechanism; possession does not establish entitlement or identity."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalIdentityAssertionAccount a owl:Class ;
+    rdfs:label "DigitalIdentityAssertionAccount"@en ;
+    rdfs:comment "Source-qualified assertion connecting an identifier, actor and context, without proving the actor identity."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalIncidentReportAccount a owl:Class ;
+    rdfs:label "DigitalIncidentReportAccount"@en ;
+    rdfs:comment "Report prepared or submitted using one or more taxonomies or templates, distinct from the actual operational incident."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalRegulatoryReportAccount a owl:Class ;
+    rdfs:label "DigitalRegulatoryReportAccount"@en ;
+    rdfs:comment "Versioned account of data submitted, prepared or alleged to be submitted to an authority; not proof of acceptance or accuracy."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:DigitalThirdPartyRiskAccount a owl:Class ;
+    rdfs:label "DigitalThirdPartyRiskAccount"@en ;
+    rdfs:comment "Description of outsourcing, concentration, subcontracting or technology-dependency risks, not an established failure."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:IdentityVerificationAssessment a owl:Class ;
+    rdfs:label "IdentityVerificationAssessment"@en ;
+    rdfs:comment "Evidence-qualified appraisal of an identity assertion, using no mandatory biometric or identifier technology."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:OperationalImpactToleranceAccount a owl:Class ;
+    rdfs:label "OperationalImpactToleranceAccount"@en ;
+    rdfs:comment "Description of a context-specific maximum tolerable impact or disruption measure; not proof that it was met."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:OperationalIncidentAccount a owl:Class ;
+    rdfs:label "OperationalIncidentAccount"@en ;
+    rdfs:comment "Attributed report of service interruption, integrity failure or other operational incident; not itself an incident."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:OperationalIncidentOccurrence a owl:Class ;
+    rdfs:label "OperationalIncidentOccurrence"@en ;
+    rdfs:comment "Independently warranted occurrence of an operational disruption or integrity-affecting event."@en ;
+    rdfs:subClassOf e:Occurrence .
+
+e:OperationalResilienceAssessment a owl:Class ;
+    rdfs:label "OperationalResilienceAssessment"@en ;
+    rdfs:comment "Evidence- and scenario-qualified appraisal of ability to withstand, respond to and recover from disruption."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+e:RegulatoryMachineRuleAccount a owl:Class ;
+    rdfs:label "RegulatoryMachineRuleAccount"@en ;
+    rdfs:comment "Machine-interpretable encoding or interpretation of purported regulatory conditions; not itself an authoritative rule."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:RegulatoryTechnologyProcedureAccount a owl:Class ;
+    rdfs:label "RegulatoryTechnologyProcedureAccount"@en ;
+    rdfs:comment "Description of a reporting, monitoring, detection or rule-interpretation procedure used by a regulated actor."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ResilienceTestAccount a owl:Class ;
+    rdfs:label "ResilienceTestAccount"@en ;
+    rdfs:comment "Description of resilience testing or simulation assumptions, scope and reported results, not proof of actual resilience."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:ResponseRecoveryProcedureAccount a owl:Class ;
+    rdfs:label "ResponseRecoveryProcedureAccount"@en ;
+    rdfs:comment "Specified or reported detection, response, recovery, remediation or communication steps; not their execution."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SupervisoryFindingAccount a owl:Class ;
+    rdfs:label "SupervisoryFindingAccount"@en ;
+    rdfs:comment "Attributed description of an inspection, supervisory signal or finding, distinct from an authoritative determination."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:SupervisoryTechnologyProcedureAccount a owl:Class ;
+    rdfs:label "SupervisoryTechnologyProcedureAccount"@en ;
+    rdfs:comment "Description of a technology-supported supervisory or public-authority workflow; not proof of legal power or outcome."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:TechnologyComplianceArrangementAccount a owl:Class ;
+    rdfs:label "TechnologyComplianceArrangementAccount"@en ;
+    rdfs:comment "Attributed description of technology-mediated compliance or supervisory interaction; not proof of permission or compliance."@en ;
+    rdfs:subClassOf e:DigitalFinancialArrangementAccount .
+
+e:TechnologyComplianceAssessment a owl:Class ;
+    rdfs:label "TechnologyComplianceAssessment"@en ;
+    rdfs:comment "Jurisdiction-, time- and evidence-qualified appraisal of a requirement or compliance claim; not certification."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
+
+<urn:effo:general-consolidation:domains/financial-technology-digital-finance-regtech-resilience> a owl:Ontology ;
+    rdfs:label "EFFO FT9: RegTech, SupTech, digital identity, cybersecurity and operational resilience"@en ;
+    rdfs:comment "Jurisdiction-, source-, model- and time-qualified accounts of digital compliance, identity, operational resilience and supervisory claims. Descriptions and controls do not entail legal compliance, valid identity, lawful data access, absence of cyber risk, operational incident occurrence or successful recovery. Ontological categories are not certificates."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/eli/reg/2022/2554/oj>,
+        <https://www.fca.org.uk/firms/operational-resilience>,
+        <https://www.fca.org.uk/firms/outsourcing-and-operational-resilience>,
+        <https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/> ;
+    owl:imports <urn:effo:general-consolidation:core/rights-obligations>,
+        <urn:effo:general-consolidation:domains/financial-technology-digital-finance-financial-ai> .
+

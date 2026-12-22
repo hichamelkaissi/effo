@@ -2,49 +2,37 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-resource-allocation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-resource-allocation/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/energy-natural-resource-economics-foundations> ;
- rdfs:label "Natural resource allocation and dynamics"@en ;
- rdfs:comment "Contextual resource renewal, depletion, allocation and management, including historical, hypothetical and prospective descriptions. No conclusion about truth, optimality, ownership or regulatory compliance follows from an account."@en ;
- rdfs:seeAlso <https://doi.org/10.4324/9781003213734>, <https://doi.org/10.1017/CBO9780511781087>, <https://www.legislation.gov.uk/ukpga/2020/22/section/1>, <https://www.legislation.gov.uk/ukpga/1998/17/section/3> .
-
-e:ResourceRenewabilityAssessment a owl:Class ;
- rdfs:subClassOf e:ResourceDynamicsAccount ;
- rdfs:label "Resource renewability assessment"@en ;
- rdfs:comment "A context-qualified account examining whether, how and over what timescale a resource can replenish. A renewable classification does not establish that current use is sustainable or that replenishment exceeds withdrawals."@en .
+e:ResourceAllocationAccount a owl:Class ;
+    rdfs:label "Resource allocation account"@en ;
+    rdfs:comment "An account of actual, proposed, modelled or hypothetical distribution of a resource across uses, agents, places or times, including intertemporal allocation. It need not describe an efficient allocation or an actual transfer."@en ;
+    rdfs:subClassOf e:ResourceDynamicsAccount .
 
 e:ResourceDepletionAssessment a owl:Class ;
- rdfs:subClassOf e:ResourceDynamicsAccount ;
- rdfs:label "Resource depletion assessment"@en ;
- rdfs:comment "A context-qualified account examining an observed, estimated, modelled or hypothetical reduction in resource availability; neither a decline nor its cause is established merely by the existence of the account."@en .
-
-e:ResourceAllocationAccount a owl:Class ;
- rdfs:subClassOf e:ResourceDynamicsAccount ;
- rdfs:label "Resource allocation account"@en ;
- rdfs:comment "An account of actual, proposed, modelled or hypothetical distribution of a resource across uses, agents, places or times, including intertemporal allocation. It need not describe an efficient allocation or an actual transfer."@en .
-
-e:ResourceStockChangeAccount a owl:Class ;
- rdfs:subClassOf e:ResourceDynamicsAccount ;
- rdfs:label "Resource stock change account"@en ;
- rdfs:comment "A scoped account considering physical stock observations and possible changes between them, including withdrawal, replenishment, discovery and remeasurement. It does not imply that those changes balance or occur."@en .
+    rdfs:label "Resource depletion assessment"@en ;
+    rdfs:comment "A context-qualified account examining an observed, estimated, modelled or hypothetical reduction in resource availability; neither a decline nor its cause is established merely by the existence of the account."@en ;
+    rdfs:subClassOf e:ResourceDynamicsAccount .
 
 e:ResourceManagementPlan a owl:Class ;
- rdfs:subClassOf e:ActivityPlan ;
- rdfs:label "Resource management plan"@en ;
- rdfs:comment "A description of intended resource management activity or strategy, distinct from implementation and its outcomes. It may but need not be a legally prescribed plan."@en .
+    rdfs:label "Resource management plan"@en ;
+    rdfs:comment "A description of intended resource management activity or strategy, distinct from implementation and its outcomes. It may but need not be a legally prescribed plan."@en ;
+    rdfs:subClassOf e:ActivityPlan .
 
-e:resourceDynamicsPhysicalObservation a owl:ObjectProperty ;
- rdfs:domain e:ResourceDynamicsAccount ; rdfs:range e:PhysicalQuantityObservation ;
- rdfs:label "has resource dynamics physical observation"@en ;
- rdfs:comment "A physical observation considered in a dynamics account, including a stock or flow observation; use does not certify reliability, completeness or causal relevance."@en .
+e:ResourceRenewabilityAssessment a owl:Class ;
+    rdfs:label "Resource renewability assessment"@en ;
+    rdfs:comment "A context-qualified account examining whether, how and over what timescale a resource can replenish. A renewable classification does not establish that current use is sustainable or that replenishment exceeds withdrawals."@en ;
+    rdfs:subClassOf e:ResourceDynamicsAccount .
 
-e:resourceDynamicsManagementPlan a owl:ObjectProperty ;
- rdfs:domain e:ResourceDynamicsAccount ; rdfs:range e:ResourceManagementPlan ;
- rdfs:label "considers resource management plan"@en ;
- rdfs:comment "A plan considered in a resource dynamics account, not evidence that the plan was carried out or achieved its objectives."@en .
+e:ResourceStockChangeAccount a owl:Class ;
+    rdfs:label "Resource stock change account"@en ;
+    rdfs:comment "A scoped account considering physical stock observations and possible changes between them, including withdrawal, replenishment, discovery and remeasurement. It does not imply that those changes balance or occur."@en ;
+    rdfs:subClassOf e:ResourceDynamicsAccount .
 
-e:resourceDynamicsAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:ResourceDynamicsAccount ; rdfs:range e:Proposition ;
- rdfs:label "has resource dynamics assessment criterion"@en ;
- rdfs:comment "A proposition expressing a criterion considered when assessing resource dynamics; its use does not assert that the criterion is satisfied or legally applicable."@en .
+<urn:effo:general-consolidation:domains/energy-natural-resource-economics-resource-allocation> a owl:Ontology ;
+    rdfs:label "Natural resource allocation and dynamics"@en ;
+    rdfs:comment "Contextual resource renewal, depletion, allocation and management, including historical, hypothetical and prospective descriptions. No conclusion about truth, optimality, ownership or regulatory compliance follows from an account."@en ;
+    rdfs:seeAlso <https://doi.org/10.1017/CBO9780511781087>,
+        <https://doi.org/10.4324/9781003213734>,
+        <https://www.legislation.gov.uk/ukpga/1998/17/section/3>,
+        <https://www.legislation.gov.uk/ukpga/2020/22/section/1> ;
+    owl:imports <urn:effo:general-consolidation:domains/energy-natural-resource-economics-foundations> .
+

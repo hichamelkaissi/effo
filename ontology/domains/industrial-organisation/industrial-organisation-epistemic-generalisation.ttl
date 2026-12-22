@@ -1,144 +1,42 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-epistemic-generalisation/0.1.0-alpha.6> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-competition-policy> ;
-  rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
-    <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
-    <https://www.ftc.gov/system/files/ftc_gov/pdf/2023_merger_guidelines_final_12.18.2023.pdf> ;
-  rdfs:label "EFFO X: industrial organisation epistemic evaluation and novel-case generalisation"@en ;
-  rdfs:comment "Opt-in, context-bound account of alternative theories, evidence conflict, defeaters, revision and transport to unfamiliar markets. Uses EFFO's pre-existing epistemic and model-representation primitives. Explicit assessment and evidence traceability do NOT entail scientific truth, proof, causal establishment, welfare effects or legal infringement. A property chain only surfaces referenced evidence. Current and historical competition guidance require independent versioned jurisdiction-specific applicability assessment."@en .
-
-e:IndustrialHypothesisAssessment a owl:Class ;
-  rdfs:subClassOf e:EvidenceAssessment ;
-  rdfs:label "industrial hypothesis assessment"@en ;
-  rdfs:comment "An identified, attributable assessment of an industrial-conduct explanation in an inquiry. Neither truth, proof nor causal confirmation follows from a candidate assessment."@en .
-
 e:IndustrialInferenceCandidate a owl:Class ;
-  rdfs:subClassOf e:InformationContent ;
-  rdfs:label "industrial inference candidate"@en ;
-  rdfs:comment "A conditional proposed conclusion associated with an evidence-qualified hypothesis assessment; not a proved theorem, established fact or legal decision."@en .
-
-e:industrialOrganisationInquiryAssessment a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialOrganisationInquiry ;
-  rdfs:range e:IndustrialHypothesisAssessment ;
-  rdfs:label "inquiry assessment"@en ;
-  rdfs:comment "An inquiry considers an identified hypothesis assessment; not an adoption of its conclusion."@en .
-
-e:industrialHypothesisAssessmentAssessedAccount a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:IndustrialConductAccount ;
-  rdfs:label "assessed account"@en ;
-  rdfs:comment "Candidate explanatory account being assessed; not accepted by the link."@en .
-
-e:industrialHypothesisAssessmentModel a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:ModelSpecification ;
-  rdfs:label "assessment model"@en ;
-  rdfs:comment "Explicit model under which the assessment is framed."@en .
-
-e:industrialHypothesisAssessmentClaim a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "assessment claim"@en ;
-  rdfs:comment "Claim evaluated by the assessment; not an asserted truth."@en .
-
-e:industrialHypothesisAssessmentEvidence a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "assessment evidence"@en ;
-  rdfs:comment "Evidence cited or examined in this assessment; does not imply that it supports the conclusion."@en .
-
-e:industrialHypothesisAssessmentContext a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:Context ;
-  rdfs:label "industrial hypothesis assessment context"@en ;
-  rdfs:comment "Context under which this specific assessment is made."@en .
-
-e:industrialHypothesisAssessmentSource a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:SourceVersion ;
-  rdfs:label "industrial hypothesis assessment source"@en ;
-  rdfs:comment "Versioned source for the hypothesis assessment."@en .
-
-e:industrialHypothesisAssessmentDefeater a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:CandidateDefeaterRecord ;
-  rdfs:label "assessment defeater"@en ;
-  rdfs:comment "Potential defeater registered for the assessed account."@en .
-
-e:industrialHypothesisAssessmentAlternative a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialHypothesisAssessment ;
-  rdfs:range e:IndustrialConductAccount ;
-  rdfs:label "assessment alternative"@en ;
-  rdfs:comment "Rival candidate explanation evaluated alongside the assessed account."@en .
+    rdfs:label "industrial inference candidate"@en ;
+    rdfs:comment "A conditional proposed conclusion associated with an evidence-qualified hypothesis assessment; not a proved theorem, established fact or legal decision."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:industrialOrganisationInquiryReferencedEvidence a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialOrganisationInquiry ;
-  rdfs:range e:EvidenceItem ;
-  owl:propertyChainAxiom ( e:industrialOrganisationInquiryAssessment e:industrialHypothesisAssessmentEvidence ) ;
-  rdfs:label "inquiry referenced evidence"@en ;
-  rdfs:comment "Evidence referenced by assessments belonging to this inquiry; evidence is not thereby confirmed, supportive or sufficient."@en .
+    rdfs:label "inquiry referenced evidence"@en ;
+    rdfs:comment "Evidence referenced by assessments belonging to this inquiry; evidence is not thereby confirmed, supportive or sufficient."@en ;
+    rdfs:domain e:IndustrialOrganisationInquiry ;
+    rdfs:range e:EvidenceItem ;
+    owl:propertyChainAxiom ( e:industrialOrganisationInquiryAssessment e:industrialHypothesisAssessmentEvidence ) .
 
-e:industrialEvidenceDisagreementAssessment a owl:ObjectProperty ;
-  rdfs:domain e:EvidenceDisagreementRecord ;
-  rdfs:range e:IndustrialHypothesisAssessment ;
-  rdfs:label "disagreement assessment"@en ;
-  rdfs:comment "Assessment whose interpretation or evidence is involved in a recorded disagreement."@en .
+<urn:effo:general-consolidation:domains/industrial-organisation-epistemic-generalisation> a owl:Ontology ;
+    rdfs:label "EFFO X: industrial organisation epistemic evaluation and novel-case generalisation"@en ;
+    rdfs:comment "Opt-in, context-bound account of alternative theories, evidence conflict, defeaters, revision and transport to unfamiliar markets. Uses EFFO's pre-existing epistemic and model-representation primitives. Explicit assessment and evidence traceability do NOT entail scientific truth, proof, causal establishment, welfare effects or legal infringement. A property chain only surfaces referenced evidence. Current and historical competition guidance require independent versioned jurisdiction-specific applicability assessment."@en ;
+    rdfs:seeAlso <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
+        <https://www.ftc.gov/system/files/ftc_gov/pdf/2023_merger_guidelines_final_12.18.2023.pdf>,
+        <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version> ;
+    owl:imports <urn:effo:general-consolidation:domains/industrial-organisation-competition-policy> .
 
-e:industrialEvidenceDisagreementEvidence a owl:ObjectProperty ;
-  rdfs:domain e:EvidenceDisagreementRecord ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "disagreement evidence"@en ;
-  rdfs:comment "Evidence source contributing to the recorded disagreement; no automatic contradiction inference."@en .
+e:industrialHypothesisAssessmentEvidence a owl:ObjectProperty ;
+    rdfs:label "assessment evidence"@en ;
+    rdfs:comment "Evidence cited or examined in this assessment; does not imply that it supports the conclusion."@en ;
+    rdfs:domain e:IndustrialHypothesisAssessment ;
+    rdfs:range e:EvidenceItem .
 
-e:industrialEvidenceDisagreementClaim a owl:ObjectProperty ;
-  rdfs:domain e:EvidenceDisagreementRecord ;
-  rdfs:range e:Proposition ;
-  rdfs:label "disagreement claim"@en ;
-  rdfs:comment "Candidate competing claim associated with an evidential disagreement."@en .
+e:industrialOrganisationInquiryAssessment a owl:ObjectProperty ;
+    rdfs:label "inquiry assessment"@en ;
+    rdfs:comment "An inquiry considers an identified hypothesis assessment; not an adoption of its conclusion."@en ;
+    rdfs:domain e:IndustrialOrganisationInquiry ;
+    rdfs:range e:IndustrialHypothesisAssessment .
 
-e:industrialTransferAssessmentAccount a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ;
-  rdfs:range e:IndustrialConductAccount ;
-  rdfs:label "transfer account"@en ;
-  rdfs:comment "Candidate explanation whose transfer conditions are being assessed."@en .
+e:IndustrialHypothesisAssessment a owl:Class ;
+    rdfs:label "industrial hypothesis assessment"@en ;
+    rdfs:comment "An identified, attributable assessment of an industrial-conduct explanation in an inquiry. Neither truth, proof nor causal confirmation follows from a candidate assessment."@en ;
+    rdfs:subClassOf e:EvidenceAssessment .
 
-e:industrialTransferAssessmentCandidateClaim a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ;
-  rdfs:range e:Proposition ;
-  rdfs:label "transfer candidate claim"@en ;
-  rdfs:comment "Conditional candidate conclusion in the new context; not an inferred real-world fact."@en .
-
-e:industrialTransferAssessmentDefeater a owl:ObjectProperty ;
-  rdfs:domain e:ContextTransferAssessment ;
-  rdfs:range e:CandidateDefeaterRecord ;
-  rdfs:label "transfer defeater"@en ;
-  rdfs:comment "A potential blocker or limitation to transporting the mechanism."@en .
-
-
-e:industrialDefeaterAccountEvidence a owl:ObjectProperty ;
-  rdfs:domain e:CandidateDefeaterRecord ;
-  rdfs:range e:EvidenceItem ;
-  rdfs:label "defeater evidence"@en ;
-  rdfs:comment "Cited evidence for considering a particular defeater."@en .
-
-e:industrialNovelCaseMappingInquiry a owl:ObjectProperty ;
-  rdfs:domain e:NovelCaseMapping ;
-  rdfs:range e:IndustrialOrganisationInquiry ;
-  rdfs:label "mapping inquiry"@en ;
-  rdfs:comment "Investigation in which the unfamiliar-case mapping is proposed."@en .
-
-e:industrialInferenceCandidateAssessment a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialInferenceCandidate ;
-  rdfs:range e:IndustrialHypothesisAssessment ;
-  rdfs:label "candidate assessment"@en ;
-  rdfs:comment "Assessment from which a candidate conclusion is drawn conditionally."@en .
-
-e:industrialInferenceCandidateContent a owl:ObjectProperty ;
-  rdfs:domain e:IndustrialInferenceCandidate ;
-  rdfs:range e:Proposition ;
-  rdfs:label "candidate content"@en ;
-  rdfs:comment "Proposed conditional result, not a confirmed inference or empirical conclusion."@en .

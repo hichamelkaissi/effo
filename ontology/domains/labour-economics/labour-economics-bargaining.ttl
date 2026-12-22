@@ -2,50 +2,51 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-bargaining> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-bargaining/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-contracts>, <https://w3id.org/effo/ontology/domains/labour-economics-matching> ;
-  rdfs:label "EFFO LE3 bargaining, unions and strategic wage formation"@en ;
-  rdfs:comment "Represents individual and collective bargaining, disagreement, power and conditional bargaining predictions without universal Nash or equilibrium assumptions."@en .
+e:CollectiveLabourAgreementDescription a owl:Class ;
+    rdfs:label "Collective Labour Agreement Description"@en ;
+    rdfs:comment "Description of negotiated collective terms, not proof that an agreement has been executed or applies to everyone."@en ;
+    rdfs:subClassOf e:LabourContractDescription .
 
-e:LabourBargainingEpisode a owl:Class ; rdfs:subClassOf e:RelationOccurrence ;
-  rdfs:label "Labour Bargaining Episode"@en ; rdfs:comment "Negotiation or bargaining occurrence, potentially multi-party and unresolved."@en .
-e:LabourBargainingPosition a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Bargaining Position"@en ; rdfs:comment "Proposal, demand, counteroffer or stated preference within an identified episode."@en .
-e:CollectiveLabourRepresentation a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Collective Labour Representation"@en ; rdfs:comment "Description of representation, union mandate or representative capacity in a context."@en .
-e:CollectiveLabourAgreementDescription a owl:Class ; rdfs:subClassOf e:LabourContractDescription ;
-  rdfs:label "Collective Labour Agreement Description"@en ; rdfs:comment "Description of negotiated collective terms, not proof that an agreement has been executed or applies to everyone."@en .
-e:LabourDisagreementOption a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Disagreement Option"@en ; rdfs:comment "Threat point, outside option or fallback defined for a specific bargaining model or episode."@en .
-e:LabourBargainingModel a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Bargaining Model"@en ; rdfs:comment "Model of negotiation or wage setting with explicit assumptions about information, power and strategic moves."@en .
-e:LabourBargainingOutcomeRecord a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Bargaining Outcome Record"@en ; rdfs:comment "Attributed result of bargaining, including stalemate or agreement, not automatically performance."@en .
-e:LabourDisputeEpisode a owl:Class ; rdfs:subClassOf e:RelationOccurrence ;
-  rdfs:label "Labour Dispute Episode"@en ; rdfs:comment "Strike, lockout, mediation, arbitration or other labour dispute under a specific institutional setting."@en .
+e:CollectiveLabourRepresentation a owl:Class ;
+    rdfs:label "Collective Labour Representation"@en ;
+    rdfs:comment "Description of representation, union mandate or representative capacity in a context."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:bargainingParticipant a owl:ObjectProperty ; rdfs:domain e:LabourBargainingEpisode ; rdfs:range e:EconomicAgent ;
-  rdfs:label "bargainingParticipant"@en ; rdfs:comment "Participant in negotiation, without imposing a worker/employer-only pair."@en .
-e:bargainingPosition a owl:ObjectProperty ; rdfs:domain e:LabourBargainingEpisode ; rdfs:range e:LabourBargainingPosition ;
-  rdfs:label "bargainingPosition"@en ; rdfs:comment "Position stated within a negotiation."@en .
-e:bargainingOutcome a owl:ObjectProperty ; rdfs:domain e:LabourBargainingEpisode ; rdfs:range e:LabourBargainingOutcomeRecord ;
-  rdfs:label "bargainingOutcome"@en ; rdfs:comment "Documented outcome record, which may be unresolved or contested."@en .
-e:bargainingModelSpecification a owl:ObjectProperty ; rdfs:domain e:LabourBargainingModel ; rdfs:range e:ModelSpecification ;
-  rdfs:label "bargainingModelSpecification"@en ; rdfs:comment "Model assumptions applicable to a particular theoretical bargaining exercise."@en .
-e:bargainingModelClaim a owl:ObjectProperty ; rdfs:domain e:LabourBargainingModel ; rdfs:range e:Proposition ;
-  rdfs:label "bargainingModelClaim"@en ; rdfs:comment "Conditional prediction or solution concept, not a general law."@en .
-e:bargainingDisagreementClaim a owl:ObjectProperty ; rdfs:domain e:LabourDisagreementOption ; rdfs:range e:Proposition ;
-  rdfs:label "bargainingDisagreementClaim"@en ; rdfs:comment "Scope-qualified outside option or breakdown value."@en .
-e:bargainingOutcomeClaim a owl:ObjectProperty ; rdfs:domain e:LabourBargainingOutcomeRecord ; rdfs:range e:Proposition ;
-  rdfs:label "bargainingOutcomeClaim"@en ; rdfs:comment "Qualified statement reporting an outcome."@en .
-e:collectiveRepresentationClaim a owl:ObjectProperty ; rdfs:domain e:CollectiveLabourRepresentation ; rdfs:range e:Proposition ;
-  rdfs:label "collectiveRepresentationClaim"@en ; rdfs:comment "Representation and authority claim that can be supported or challenged."@en .
-e:collectiveAgreementTerms a owl:ObjectProperty ; rdfs:domain e:CollectiveLabourAgreementDescription ; rdfs:range e:EmploymentTermsSpecification ;
-  rdfs:label "collectiveAgreementTerms"@en ; rdfs:comment "Collective terms represented without assuming applicability to each individual."@en .
-e:labourDisputeClaim a owl:ObjectProperty ; rdfs:domain e:LabourDisputeEpisode ; rdfs:range e:Proposition ;
-  rdfs:label "labourDisputeClaim"@en ; rdfs:comment "Claim associated with a dispute, not an automatically established cause."@en .
+e:LabourBargainingEpisode a owl:Class ;
+    rdfs:label "Labour Bargaining Episode"@en ;
+    rdfs:comment "Negotiation or bargaining occurrence, potentially multi-party and unresolved."@en ;
+    rdfs:subClassOf e:RelationOccurrence .
 
-e:LabourBargainingModel owl:disjointWith e:LabourWorkActivity .
-e:LabourBargainingOutcomeRecord owl:disjointWith e:LabourWorkActivity .
+e:LabourBargainingModel a owl:Class ;
+    rdfs:label "Labour Bargaining Model"@en ;
+    rdfs:comment "Model of negotiation or wage setting with explicit assumptions about information, power and strategic moves."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourBargainingOutcomeRecord a owl:Class ;
+    rdfs:label "Labour Bargaining Outcome Record"@en ;
+    rdfs:comment "Attributed result of bargaining, including stalemate or agreement, not automatically performance."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourWorkActivity .
+
+e:LabourBargainingPosition a owl:Class ;
+    rdfs:label "Labour Bargaining Position"@en ;
+    rdfs:comment "Proposal, demand, counteroffer or stated preference within an identified episode."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourDisagreementOption a owl:Class ;
+    rdfs:label "Labour Disagreement Option"@en ;
+    rdfs:comment "Threat point, outside option or fallback defined for a specific bargaining model or episode."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourDisputeEpisode a owl:Class ;
+    rdfs:label "Labour Dispute Episode"@en ;
+    rdfs:comment "Strike, lockout, mediation, arbitration or other labour dispute under a specific institutional setting."@en ;
+    rdfs:subClassOf e:RelationOccurrence .
+
+<urn:effo:general-consolidation:domains/labour-economics-bargaining> a owl:Ontology ;
+    rdfs:label "EFFO LE3 bargaining, unions and strategic wage formation"@en ;
+    rdfs:comment "Represents individual and collective bargaining, disagreement, power and conditional bargaining predictions without universal Nash or equilibrium assumptions."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-contracts>,
+        <urn:effo:general-consolidation:domains/labour-economics-matching> .
 

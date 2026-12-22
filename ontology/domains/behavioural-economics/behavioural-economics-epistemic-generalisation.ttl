@@ -1,136 +1,37 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-epistemic-generalisation/0.1.0-alpha.5> ;
- owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-finance-policy> ;
- rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
- rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
- rdfs:seeAlso <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>,
-  <https://www.fca.org.uk/publications/good-and-poor-practice/consumer-understanding-good-practice-areas-improvement>,
-  <https://handbook.fca.org.uk/handbook/prin2a/prin2as5> .
-
-# Sources: Nagel, Knowledge; Godfrey-Smith, Theory and Reality (2nd ed.);
-# Dhami, The Foundations of Behavioral Economic Analysis (2016);
-# Bernheim, DellaVigna and Laibson, Handbook of Behavioral Economics vol. 1 (2018);
-# Camerer, Loewenstein and Rabin, Advances in Behavioral Economics;
-# FCA FG22/5 and Consumer Duty guidance. References inform vocabulary only.
-# Reuse existing EFFO EvidenceAssessment, Context, Proposition, SourceVersion,
-# ModelSpecification, EvidenceItem and BehaviouralExplanationRecord.
-# No closed-world inference, inferred truth or default hypothesis selection.
-
-e:BehaviouralInquiryCase a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "BehaviouralInquiryCase"@en ;
- rdfs:comment "An identified inquiry spanning one or more observations, explanations and competing contexts. The inquiry itself has no implied answer."@en .
-
 e:CandidateTheoryAssessment a owl:Class ;
- rdfs:subClassOf e:EvidenceAssessment ;
- rdfs:label "CandidateTheoryAssessment"@en ;
- rdfs:comment "Attributed and potentially provisional evaluation of a candidate behavioural explanation against specified evidence, assumptions and methods; not a truth declaration."@en .
-
-e:caseObservation a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:ObservedChoiceRecord ;
- rdfs:label "caseObservation"@en ;
- rdfs:comment "Observed choice considered in the inquiry; the inquiry may have no observed-choice record."@en .
-
-e:caseQuestion a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:Proposition ;
- rdfs:label "caseQuestion"@en ;
- rdfs:comment "Question or proposition under scrutiny; not automatically asserted."@en .
-
-e:caseCandidateAccount a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:BehaviouralExplanationRecord ;
- rdfs:label "caseCandidateAccount"@en ;
- rdfs:comment "Candidate explanation considered in the case; competing explanations are permitted."@en .
-
-e:caseScope a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:Context ;
- rdfs:label "caseScope"@en ;
- rdfs:comment "Context in which the inquiry is conducted."@en .
-
-e:caseSource a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:SourceVersion ;
- rdfs:label "caseSource"@en ;
- rdfs:comment "Document or dataset version from which the case is constructed."@en .
-
-e:assessedCandidate a owl:ObjectProperty ;
- rdfs:domain e:CandidateTheoryAssessment ; rdfs:range e:BehaviouralExplanationRecord ;
- rdfs:label "assessedCandidate"@en ;
- rdfs:comment "Explanation evaluated without deeming it correct."@en .
-
-e:assessmentCase a owl:ObjectProperty ;
- rdfs:domain e:CandidateTheoryAssessment ; rdfs:range e:BehaviouralInquiryCase ;
- rdfs:label "assessmentCase"@en ;
- rdfs:comment "Inquiry to which this evaluation relates."@en .
-
-e:assessmentPremise a owl:ObjectProperty ;
- rdfs:domain e:CandidateTheoryAssessment ; rdfs:range e:Proposition ;
- rdfs:label "assessmentPremise"@en ;
- rdfs:comment "Explicit theoretical or methodological premise used by an assessment."@en .
-
-e:assessmentEvidenceItem a owl:ObjectProperty ;
- rdfs:domain e:CandidateTheoryAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "assessmentEvidenceItem"@en ;
- rdfs:comment "Evidence considered in the assessment; no inference of support or sufficiency."@en .
-
-e:assessmentFinding a owl:ObjectProperty ;
- rdfs:domain e:CandidateTheoryAssessment ; rdfs:range e:Proposition ;
- rdfs:label "assessmentFinding"@en ;
- rdfs:comment "Attributed finding as proposition, not asserted truth."@en .
-
-e:conflictFirstFinding a owl:ObjectProperty ;
- rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Proposition ;
- rdfs:label "conflictFirstFinding"@en ;
- rdfs:comment "First reported finding of an alleged tension."@en .
-
-e:conflictSecondFinding a owl:ObjectProperty ;
- rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Proposition ;
- rdfs:label "conflictSecondFinding"@en ;
- rdfs:comment "Second reported finding of an alleged tension."@en .
-
-e:conflictContext a owl:ObjectProperty ;
- rdfs:domain e:EvidenceDisagreementRecord ; rdfs:range e:Context ;
- rdfs:label "conflictContext"@en ;
- rdfs:comment "Scope in which the evidential tension is assessed."@en .
-
-e:transferCandidate a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:BehaviouralExplanationRecord ;
- rdfs:label "transferCandidate"@en ;
- rdfs:comment "Model-relative account being considered for transfer."@en .
-
-e:novelMappedCase a owl:ObjectProperty ;
- rdfs:domain e:NovelCaseMapping ; rdfs:range e:BehaviouralInquiryCase ;
- rdfs:label "novelMappedCase"@en ;
- rdfs:comment "The unfamiliar case for which a correspondence is proposed."@en .
-
-
-e:defeaterEvidence a owl:ObjectProperty ;
- rdfs:domain e:CandidateDefeaterRecord ; rdfs:range e:EvidenceItem ;
- rdfs:label "defeaterEvidence"@en ;
- rdfs:comment "Evidence adduced for a counterconsideration."@en .
-
-e:generalisationCase a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralModelComparison ; rdfs:range e:BehaviouralInquiryCase ;
- rdfs:label "generalisationCase"@en ;
- rdfs:comment "Inquiry included in a cross-case comparison."@en .
-
-e:generalisationTransfer a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralModelComparison ; rdfs:range e:ContextTransferAssessment ;
- rdfs:label "generalisationTransfer"@en ;
- rdfs:comment "Transfer assessment considered in a generalisation comparison."@en .
+    rdfs:label "CandidateTheoryAssessment"@en ;
+    rdfs:comment "Attributed and potentially provisional evaluation of a candidate behavioural explanation against specified evidence, assumptions and methods; not a truth declaration."@en ;
+    rdfs:subClassOf e:EvidenceAssessment ;
+    owl:disjointWith e:ObservedChoiceRecord .
 
 e:caseCandidateEvidence a owl:ObjectProperty ;
- rdfs:domain e:BehaviouralInquiryCase ; rdfs:range e:EvidenceItem ;
- rdfs:label "caseCandidateEvidence"@en ;
- rdfs:comment "Evidence cited by a candidate explanatory account; may be inferred by a qualified property chain and is NOT evidence that the account is correct."@en .
+    rdfs:label "caseCandidateEvidence"@en ;
+    rdfs:comment "Evidence cited by a candidate explanatory account; may be inferred by a qualified property chain and is NOT evidence that the account is correct."@en ;
+    rdfs:domain e:BehaviouralInquiryCase ;
+    rdfs:range e:EvidenceItem ;
+    owl:propertyChainAxiom ( e:caseCandidateAccount e:mechanismEvidence ) .
 
-# OWL 2 property chain: candidate account evidence is accessible from its case.
-# Since evidence belongs to a *candidate*, this derivation is not a claim
-# that the explanation is correct, supported or causally established.
-e:caseCandidateEvidence owl:propertyChainAxiom (e:caseCandidateAccount e:mechanismEvidence) .
+<urn:effo:general-consolidation:domains/behavioural-economics-epistemic-generalisation> a owl:Ontology ;
+    rdfs:label "EFFO behavioural economics: epistemic evaluation and unseen-case transfer (BE7)"@en ;
+    rdfs:comment "Opt-in, case-based assessment and generalisation, with explicit uncertainty, contradictory evidence, transfer premises and revisions. No observation, association, source citation or model fit automatically establishes causality, truth, knowledge, welfare or regulatory compliance."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/prin2a/prin2as5>,
+        <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf>,
+        <https://www.fca.org.uk/publications/good-and-poor-practice/consumer-understanding-good-practice-areas-improvement> ;
+    owl:imports <urn:effo:general-consolidation:domains/behavioural-economics-finance-policy> .
 
-# A class disjointness guards conflating assessments with observed decisions.
-# Both are information records; the distinction is about epistemic role.
-e:CandidateTheoryAssessment owl:disjointWith e:ObservedChoiceRecord .
+e:caseCandidateAccount a owl:ObjectProperty ;
+    rdfs:label "caseCandidateAccount"@en ;
+    rdfs:comment "Candidate explanation considered in the case; competing explanations are permitted."@en ;
+    rdfs:domain e:BehaviouralInquiryCase ;
+    rdfs:range e:BehaviouralExplanationRecord .
+
+e:BehaviouralInquiryCase a owl:Class ;
+    rdfs:label "BehaviouralInquiryCase"@en ;
+    rdfs:comment "An identified inquiry spanning one or more observations, explanations and competing contexts. The inquiry itself has no implied answer."@en ;
+    rdfs:subClassOf e:InformationContent .
+

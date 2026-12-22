@@ -2,35 +2,31 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/health-economics-services-access> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/health-economics-services-access/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/health-economics-foundations> ;
- rdfs:label "Healthcare services and access"@en ;
- rdfs:comment "Opt-in contextual accounts of service capacity, access, use and quality. No actual provision, clinical outcome, equal access, legal entitlement or efficiency is inferred from a description."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2006/41/section/3>, <https://www.who.int/health-topics/universal-health-coverage>, <https://doi.org/10.4324/9781003308409> .
+e:HealthServiceAccessAssessment a owl:Class ;
+    rdfs:label "Health service access assessment"@en ;
+    rdfs:comment "Contextual appraisal of opportunities, barriers or conditions affecting access to health services for a subject or population. No actual utilisation, clinical benefit, entitlement or equitable access follows."@en ;
+    rdfs:subClassOf e:HealthServiceAccount .
 
-e:HealthServiceCapacityAccount a owl:Class ; rdfs:subClassOf e:HealthServiceAccount ;
- rdfs:label "Health service capacity account"@en ; rdfs:comment "Contextual description of reported, planned, estimated or hypothetical resources, capability or capacity to deliver health services. Capacity is not actual provision, demand met or effective access."@en .
-e:HealthServiceAccessAssessment a owl:Class ; rdfs:subClassOf e:HealthServiceAccount ;
- rdfs:label "Health service access assessment"@en ; rdfs:comment "Contextual appraisal of opportunities, barriers or conditions affecting access to health services for a subject or population. No actual utilisation, clinical benefit, entitlement or equitable access follows."@en .
-e:HealthServiceUtilisationAccount a owl:Class ; rdfs:subClassOf e:HealthServiceAccount ;
- rdfs:label "Health service utilisation account"@en ; rdfs:comment "Contextual description of observed-as-reported, estimated, proposed or hypothetical service use. It is not itself an actual care process or evidence of need, quality, access for all or a health outcome."@en .
-e:HealthServiceQualityAssessment a owl:Class ; rdfs:subClassOf e:HealthServiceAccount ;
- rdfs:label "Health service quality assessment"@en ; rdfs:comment "Contextual appraisal of service characteristics or performance using specified or incomplete criteria. It does not assert clinical efficacy, patient benefit, legal compliance or a universal quality measure."@en .
+e:HealthServiceCapacityAccount a owl:Class ;
+    rdfs:label "Health service capacity account"@en ;
+    rdfs:comment "Contextual description of reported, planned, estimated or hypothetical resources, capability or capacity to deliver health services. Capacity is not actual provision, demand met or effective access."@en ;
+    rdfs:subClassOf e:HealthServiceAccount .
 
-e:healthServiceAccountProvider a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:Entity ;
- rdfs:label "has health service account provider"@en ; rdfs:comment "Person, organisation, system or other provider considered in the service account; not proof of actual provision, qualification or authority."@en .
-e:healthServiceAccountPopulation a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:Entity ;
- rdfs:label "has health service account population"@en ; rdfs:comment "Person, group or population considered in a service account; not an assertion that each member accessed, used or was entitled to the service."@en .
-e:healthServiceAccountResourceUse a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:HealthResourceUseAccount ;
- rdfs:label "considers health service resource use account"@en ; rdfs:comment "Resource-use description considered in the service account, without asserting actual use, expenditure or adequacy."@en .
-e:healthServiceAccountOutcome a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:HealthOutcomeAccount ;
- rdfs:label "considers health service outcome account"@en ; rdfs:comment "Outcome description considered with the service; neither occurrence nor a causal effect of the service is implied."@en .
-e:healthServiceAccountEvidence a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "has health service evidence assessment"@en ; rdfs:comment "Separately identified assessment of relevant evidence; it may support, challenge or leave a claim unresolved."@en .
-e:healthServiceAccountModel a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:ModelSpecification ;
- rdfs:label "has health service account model"@en ; rdfs:comment "Model considered in the service account, without establishing its assumptions, accuracy or applicability."@en .
-e:healthServiceAccountAccess a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:HealthServiceAccessAssessment ;
- rdfs:label "considers health service access assessment"@en ; rdfs:comment "Access assessment considered alongside a service description; its existence does not establish that access is adequate or equal."@en .
-e:healthServiceAccountQuality a owl:ObjectProperty ; rdfs:domain e:HealthServiceAccount ; rdfs:range e:HealthServiceQualityAssessment ;
- rdfs:label "considers health service quality assessment"@en ; rdfs:comment "Quality assessment considered alongside a service description, without automatically endorsing its criteria or conclusions."@en .
+e:HealthServiceQualityAssessment a owl:Class ;
+    rdfs:label "Health service quality assessment"@en ;
+    rdfs:comment "Contextual appraisal of service characteristics or performance using specified or incomplete criteria. It does not assert clinical efficacy, patient benefit, legal compliance or a universal quality measure."@en ;
+    rdfs:subClassOf e:HealthServiceAccount .
+
+e:HealthServiceUtilisationAccount a owl:Class ;
+    rdfs:label "Health service utilisation account"@en ;
+    rdfs:comment "Contextual description of observed-as-reported, estimated, proposed or hypothetical service use. It is not itself an actual care process or evidence of need, quality, access for all or a health outcome."@en ;
+    rdfs:subClassOf e:HealthServiceAccount .
+
+<urn:effo:general-consolidation:domains/health-economics-services-access> a owl:Ontology ;
+    rdfs:label "Healthcare services and access"@en ;
+    rdfs:comment "Opt-in contextual accounts of service capacity, access, use and quality. No actual provision, clinical outcome, equal access, legal entitlement or efficiency is inferred from a description."@en ;
+    rdfs:seeAlso <https://doi.org/10.4324/9781003308409>,
+        <https://www.legislation.gov.uk/ukpga/2006/41/section/3>,
+        <https://www.who.int/health-topics/universal-health-coverage> ;
+    owl:imports <urn:effo:general-consolidation:domains/health-economics-foundations> .
+

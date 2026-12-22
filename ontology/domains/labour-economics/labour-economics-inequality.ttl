@@ -2,50 +2,44 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/labour-economics-inequality> a owl:Ontology ;
-  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-inequality/0.1.0-alpha.1> ;
-  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-institutions> ;
-  rdfs:label "EFFO LE4 labour inequality and discrimination"@en ;
-  rdfs:comment "Descriptive gaps, distributional measurements, causal mechanisms and normative findings remain independently qualified."@en .
+e:LabourDiscriminationAssessment a owl:Class ;
+    rdfs:label "Labour Discrimination Assessment"@en ;
+    rdfs:comment "Evidence-based examination of discriminatory mechanisms with explicit context and alternative explanations."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:LabourOutcomeDistributionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Outcome Distribution Assessment"@en ; rdfs:comment "Measured or simulated distribution of wages, employment, opportunities or wellbeing for an identified population."@en .
-e:LabourGroupComparison a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Group Comparison"@en ; rdfs:comment "Group-level comparison using named population definitions, variables, periods and identification strategy."@en .
-e:LabourDisparityObservation a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Disparity Observation"@en ; rdfs:comment "Observation or estimate of a difference between groups, not itself a finding of discrimination."@en .
-e:LabourDiscriminationHypothesis a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Discrimination Hypothesis"@en ; rdfs:comment "Competing proposed explanation involving discriminatory behaviour, rules or outcomes; not established by a gap alone."@en .
-e:LabourDiscriminationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Discrimination Assessment"@en ; rdfs:comment "Evidence-based examination of discriminatory mechanisms with explicit context and alternative explanations."@en .
-e:LabourInequalityMechanismSpecification a owl:Class ; rdfs:subClassOf e:LabourMarketMechanismDescription ;
-  rdfs:label "Labour Inequality Mechanism Specification"@en ; rdfs:comment "Model-relative mechanism for wage or opportunity inequality, including technology, sorting or institutions."@en .
-e:LabourDistributionDecomposition a owl:Class ; rdfs:subClassOf e:InformationContent ;
-  rdfs:label "Labour Distribution Decomposition"@en ; rdfs:comment "Named decomposition of an observed or modelled distribution, conditional on counterfactual and identification assumptions."@en .
+e:LabourDisparityObservation a owl:Class ;
+    rdfs:label "Labour Disparity Observation"@en ;
+    rdfs:comment "Observation or estimate of a difference between groups, not itself a finding of discrimination."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:LabourDiscriminationHypothesis .
 
-e:labourDistributionPopulation a owl:ObjectProperty ; rdfs:domain e:LabourOutcomeDistributionAssessment ; rdfs:range e:EconomicPopulation ;
-  rdfs:label "labourDistributionPopulation"@en ; rdfs:comment "Population over which the labour outcome is measured or modelled."@en .
-e:labourDistributionClaim a owl:ObjectProperty ; rdfs:domain e:LabourOutcomeDistributionAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourDistributionClaim"@en ; rdfs:comment "Qualified statement about a distribution, not a welfare conclusion."@en .
-e:labourComparisonClaim a owl:ObjectProperty ; rdfs:domain e:LabourGroupComparison ; rdfs:range e:Proposition ;
-  rdfs:label "labourComparisonClaim"@en ; rdfs:comment "Description of the comparison and relevant scope."@en .
-e:labourDisparityClaim a owl:ObjectProperty ; rdfs:domain e:LabourDisparityObservation ; rdfs:range e:Proposition ;
-  rdfs:label "labourDisparityClaim"@en ; rdfs:comment "Estimated disparity; cannot by itself establish discrimination."@en .
-e:labourDiscriminationHypothesisClaim a owl:ObjectProperty ; rdfs:domain e:LabourDiscriminationHypothesis ; rdfs:range e:Proposition ;
-  rdfs:label "labourDiscriminationHypothesisClaim"@en ; rdfs:comment "Hypothesised discriminatory mechanism without presumed confirmation."@en .
-e:labourDiscriminationAssessmentClaim a owl:ObjectProperty ; rdfs:domain e:LabourDiscriminationAssessment ; rdfs:range e:Proposition ;
-  rdfs:label "labourDiscriminationAssessmentClaim"@en ; rdfs:comment "Assessment conclusion, including inconclusive or contested conclusions."@en .
-e:labourDiscriminationEvidence a owl:ObjectProperty ; rdfs:domain e:LabourDiscriminationAssessment ; rdfs:range e:EvidenceItem ;
-  rdfs:label "labourDiscriminationEvidence"@en ; rdfs:comment "Explicit cited evidence for or against the discrimination hypothesis."@en .
-e:labourInequalityMechanismModel a owl:ObjectProperty ; rdfs:domain e:LabourInequalityMechanismSpecification ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourInequalityMechanismModel"@en ; rdfs:comment "Economic model defining the proposed inequality mechanism."@en .
-e:labourInequalityMechanismClaim a owl:ObjectProperty ; rdfs:domain e:LabourInequalityMechanismSpecification ; rdfs:range e:Proposition ;
-  rdfs:label "labourInequalityMechanismClaim"@en ; rdfs:comment "Model-conditional proposed causal or associational mechanism."@en .
-e:labourDecompositionModel a owl:ObjectProperty ; rdfs:domain e:LabourDistributionDecomposition ; rdfs:range e:ModelSpecification ;
-  rdfs:label "labourDecompositionModel"@en ; rdfs:comment "Specification underlying a decomposition and its counterfactuals."@en .
-e:labourDecompositionClaim a owl:ObjectProperty ; rdfs:domain e:LabourDistributionDecomposition ; rdfs:range e:Proposition ;
-  rdfs:label "labourDecompositionClaim"@en ; rdfs:comment "Model-relative components and interpretations, not automatically causal."@en .
+e:LabourDistributionDecomposition a owl:Class ;
+    rdfs:label "Labour Distribution Decomposition"@en ;
+    rdfs:comment "Named decomposition of an observed or modelled distribution, conditional on counterfactual and identification assumptions."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-# A statistical gap neither establishes discrimination nor rules it out.
-e:LabourDisparityObservation owl:disjointWith e:LabourDiscriminationHypothesis .
+e:LabourGroupComparison a owl:Class ;
+    rdfs:label "Labour Group Comparison"@en ;
+    rdfs:comment "Group-level comparison using named population definitions, variables, periods and identification strategy."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:LabourInequalityMechanismSpecification a owl:Class ;
+    rdfs:label "Labour Inequality Mechanism Specification"@en ;
+    rdfs:comment "Model-relative mechanism for wage or opportunity inequality, including technology, sorting or institutions."@en ;
+    rdfs:subClassOf e:LabourMarketMechanismDescription .
+
+e:LabourOutcomeDistributionAssessment a owl:Class ;
+    rdfs:label "Labour Outcome Distribution Assessment"@en ;
+    rdfs:comment "Measured or simulated distribution of wages, employment, opportunities or wellbeing for an identified population."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/labour-economics-inequality> a owl:Ontology ;
+    rdfs:label "EFFO LE4 labour inequality and discrimination"@en ;
+    rdfs:comment "Descriptive gaps, distributional measurements, causal mechanisms and normative findings remain independently qualified."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/labour-economics-institutions> .
+
+e:LabourDiscriminationHypothesis a owl:Class ;
+    rdfs:label "Labour Discrimination Hypothesis"@en ;
+    rdfs:comment "Competing proposed explanation involving discriminatory behaviour, rules or outcomes; not established by a gap alone."@en ;
+    rdfs:subClassOf e:InformationContent .
 

@@ -1,602 +1,92 @@
-# FM7 model-qualified fixed income, curves, stochastic interest-rate dynamics and risk.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures/0.1.0-alpha.6> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-contingent-claims-replication> ;
- rdfs:label "EFFO FM7 interest-rate models, fixed income and term structures"@en ;
- rdfs:comment "Optional information-level semantics for fixed-income cash-flow models, term structures, rate dynamics, contingent rate claims, benchmark provenance, model comparisons and conditional valuations. Reuses FM2-FM6. Does not assert observed rates are arbitrage free, negative rates are excluded, forward rates predict realised future rates, duration immunisation succeeds, or a modelled payment is executed."@en ;
- rdfs:seeAlso <https://www.bankofengland.co.uk/markets/sonia%20benchmark/sonia%20key%20features%20and%20policies>, <https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/eurostr_overview.en.html>, <https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/ecb.eamr202612.en.html> .
-
-e:FinancialRateTermStructureModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalModelAccount ;
- rdfs:label "FinancialRateTermStructureModelAccount"@en ;
- rdfs:comment "A model-specific account of term dependent discounting, rate quotations or state-contingent interest dynamics; not an observed market curve."@en .
-
-e:FinancialRateCurveConstructionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialRateCurveConstructionAccount"@en ;
- rdfs:comment "A specified construction or inference method for a curve from selected inputs, with optional bootstrapping, optimisation or novel methods."@en .
-
-e:FinancialYieldCurveObservationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialYieldCurveObservationAccount"@en ;
- rdfs:comment "Source-attributed recorded curve or set of rate observations with dates, conventions and scope; not automatically risk-free or executable."@en .
-
-e:FinancialSpotForwardRelationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialSpotForwardRelationAccount"@en ;
- rdfs:comment "A conditional mapping between spot, discount, forward or related rate representations under explicit conventions."@en .
-
-e:FinancialFixedIncomeCashFlowModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalModelAccount ;
- rdfs:label "FinancialFixedIncomeCashFlowModelAccount"@en ;
- rdfs:comment "A financial cash-flow model for debt, structured payments or novel fixed-income arrangements without implying payment."@en .
-
 e:FinancialBondValuationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialBondValuationAccount"@en ;
- rdfs:comment "Conditional price or valuation assessment for fixed-income instruments, distinct from an observed trade or accounting measurement."@en .
-
-e:FinancialRateDynamicsModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialDynamicModelAccount ;
- rdfs:label "FinancialRateDynamicsModelAccount"@en ;
- rdfs:comment "Candidate dynamics of one or more rates, curves or state variables, including non-Markov, jump, negative-rate or unfamiliar dynamics."@en .
-
-e:FinancialInterestRateContingencyAccount a owl:Class ;
- rdfs:subClassOf e:FinancialContingentClaimModelAccount ;
- rdfs:label "FinancialInterestRateContingencyAccount"@en ;
- rdfs:comment "Mathematical account of a claim dependent on rates, curves, paths or other evolving variables without asserting a valid legal claim."@en .
-
-e:FinancialCurveInterpolationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialCurveInterpolationAccount"@en ;
- rdfs:comment "Specified interpolation or extrapolation approach for a rate or discount curve; not a theorem guaranteeing market consistency."@en .
-
-e:FinancialTermStructureConsistencyAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialTermStructureConsistencyAssessment"@en ;
- rdfs:comment "Qualified assessment of curve or model consistency under stated admissibility, arbitrage, data and market constraints."@en .
-
-e:FinancialRateRiskSensitivityAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialRateRiskSensitivityAssessment"@en ;
- rdfs:comment "Conditional rate-sensitivity evaluation, including duration, convexity, non-parallel shifts or unfamiliar functional sensitivities."@en .
-
-e:FinancialFixedIncomeHedgeAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialFixedIncomeHedgeAssessment"@en ;
- rdfs:comment "Model-local evaluation of a hedging or immunisation proposal, including basis, liquidity and residual risk."@en .
-
-e:FinancialRateCalibrationAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialRateCalibrationAssessment"@en ;
- rdfs:comment "Review of model or curve calibration to observations with methods, data and limitations recorded."@en .
-
-e:FinancialRateModelComparisonAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
- rdfs:label "FinancialRateModelComparisonAccount"@en ;
- rdfs:comment "Evidence-qualified comparison of rival curve, discounting, short-rate or multi-factor dynamic accounts."@en .
+    rdfs:label "FinancialBondValuationAccount"@en ;
+    rdfs:comment "Conditional price or valuation assessment for fixed-income instruments, distinct from an observed trade or accounting measurement."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
 
 e:FinancialCrossCurrencyRateAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialCrossCurrencyRateAccount"@en ;
- rdfs:comment "Model-local description of rates, discounting, basis or conversion relationships across units/currencies without mandatory covered interest parity."@en .
+    rdfs:label "FinancialCrossCurrencyRateAccount"@en ;
+    rdfs:comment "Model-local description of rates, discounting, basis or conversion relationships across units/currencies without mandatory covered interest parity."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialCurveInterpolationAccount a owl:Class ;
+    rdfs:label "FinancialCurveInterpolationAccount"@en ;
+    rdfs:comment "Specified interpolation or extrapolation approach for a rate or discount curve; not a theorem guaranteeing market consistency."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialFixedIncomeCashFlowModelAccount a owl:Class ;
+    rdfs:label "FinancialFixedIncomeCashFlowModelAccount"@en ;
+    rdfs:comment "A financial cash-flow model for debt, structured payments or novel fixed-income arrangements without implying payment."@en ;
+    rdfs:subClassOf e:FinancialMathematicalModelAccount .
+
+e:FinancialFixedIncomeHedgeAssessment a owl:Class ;
+    rdfs:label "FinancialFixedIncomeHedgeAssessment"@en ;
+    rdfs:comment "Model-local evaluation of a hedging or immunisation proposal, including basis, liquidity and residual risk."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialInterestRateContingencyAccount a owl:Class ;
+    rdfs:label "FinancialInterestRateContingencyAccount"@en ;
+    rdfs:comment "Mathematical account of a claim dependent on rates, curves, paths or other evolving variables without asserting a valid legal claim."@en ;
+    rdfs:subClassOf e:FinancialContingentClaimModelAccount .
 
 e:FinancialLiquidityCreditAdjustmentAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialLiquidityCreditAdjustmentAccount"@en ;
- rdfs:comment "Optional model-local spread, credit, liquidity or collateral adjustment to rate-based valuation, without assuming a universal additive decomposition."@en .
+    rdfs:label "FinancialLiquidityCreditAdjustmentAccount"@en ;
+    rdfs:comment "Optional model-local spread, credit, liquidity or collateral adjustment to rate-based valuation, without assuming a universal additive decomposition."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialRateCalibrationAssessment a owl:Class ;
+    rdfs:label "FinancialRateCalibrationAssessment"@en ;
+    rdfs:comment "Review of model or curve calibration to observations with methods, data and limitations recorded."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialRateCurveConstructionAccount a owl:Class ;
+    rdfs:label "FinancialRateCurveConstructionAccount"@en ;
+    rdfs:comment "A specified construction or inference method for a curve from selected inputs, with optional bootstrapping, optimisation or novel methods."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialRateDynamicsModelAccount a owl:Class ;
+    rdfs:label "FinancialRateDynamicsModelAccount"@en ;
+    rdfs:comment "Candidate dynamics of one or more rates, curves or state variables, including non-Markov, jump, negative-rate or unfamiliar dynamics."@en ;
+    rdfs:subClassOf e:FinancialDynamicModelAccount .
+
+e:FinancialRateModelComparisonAccount a owl:Class ;
+    rdfs:label "FinancialRateModelComparisonAccount"@en ;
+    rdfs:comment "Evidence-qualified comparison of rival curve, discounting, short-rate or multi-factor dynamic accounts."@en ;
+    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
+
+e:FinancialRateRiskSensitivityAssessment a owl:Class ;
+    rdfs:label "FinancialRateRiskSensitivityAssessment"@en ;
+    rdfs:comment "Conditional rate-sensitivity evaluation, including duration, convexity, non-parallel shifts or unfamiliar functional sensitivities."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialRateTermStructureModelAccount a owl:Class ;
+    rdfs:label "FinancialRateTermStructureModelAccount"@en ;
+    rdfs:comment "A model-specific account of term dependent discounting, rate quotations or state-contingent interest dynamics; not an observed market curve."@en ;
+    rdfs:subClassOf e:FinancialMathematicalModelAccount .
+
+e:FinancialSpotForwardRelationAccount a owl:Class ;
+    rdfs:label "FinancialSpotForwardRelationAccount"@en ;
+    rdfs:comment "A conditional mapping between spot, discount, forward or related rate representations under explicit conventions."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialTermStructureConsistencyAssessment a owl:Class ;
+    rdfs:label "FinancialTermStructureConsistencyAssessment"@en ;
+    rdfs:comment "Qualified assessment of curve or model consistency under stated admissibility, arbitrage, data and market constraints."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialYieldCurveObservationAccount a owl:Class ;
+    rdfs:label "FinancialYieldCurveObservationAccount"@en ;
+    rdfs:comment "Source-attributed recorded curve or set of rate observations with dates, conventions and scope; not automatically risk-free or executable."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+<urn:effo:general-consolidation:domains/financial-mathematics-fixed-income-term-structures> a owl:Ontology ;
+    rdfs:label "EFFO FM7 interest-rate models, fixed income and term structures"@en ;
+    rdfs:comment "Optional information-level semantics for fixed-income cash-flow models, term structures, rate dynamics, contingent rate claims, benchmark provenance, model comparisons and conditional valuations. Reuses FM2-FM6. Does not assert observed rates are arbitrage free, negative rates are excluded, forward rates predict realised future rates, duration immunisation succeeds, or a modelled payment is executed."@en ;
+    rdfs:seeAlso <https://www.bankofengland.co.uk/markets/sonia%20benchmark/sonia%20key%20features%20and%20policies>,
+        <https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/ecb.eamr202612.en.html>,
+        <https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/eurostr_overview.en.html> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-contingent-claims-replication> .
 
-e:financialRateTermStructureModelAccountSubject a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:Entity ;
- rdfs:label "financialRateTermStructureModelAccountSubject"@en ;
- rdfs:comment "Market, portfolio or other subject of the model."@en .
-
-e:financialRateTermStructureModelAccountCurve a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialRateTermStructureModelAccountCurve"@en ;
- rdfs:comment "Related term structure representation from FM2."@en .
-
-e:financialRateTermStructureModelAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:FinancialMathematicalStructureAccount ;
- rdfs:label "financialRateTermStructureModelAccountMethod"@en ;
- rdfs:comment "Curve modelling methodology."@en .
-
-e:financialRateTermStructureModelAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialRateTermStructureModelAccountAssumption"@en ;
- rdfs:comment "Explicit market and mathematical assumptions."@en .
-
-e:financialRateTermStructureModelAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:Context ;
- rdfs:label "financialRateTermStructureModelAccountContext"@en ;
- rdfs:comment "Market, tenor, collateral and temporal scope."@en .
-
-e:financialRateTermStructureModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialRateTermStructureModelAccountSource"@en ;
- rdfs:comment "Versioned scientific, data or regulatory provenance."@en .
-
-e:financialRateTermStructureModelAccountDynamics a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:FinancialRateDynamicsModelAccount ;
- rdfs:label "financialRateTermStructureModelAccountDynamics"@en ;
- rdfs:comment "Optional stochastic or other proposed evolution."@en .
-
-e:financialRateTermStructureModelAccountComparison a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateTermStructureModelAccount ; rdfs:range e:FinancialRateModelComparisonAccount ;
- rdfs:label "financialRateTermStructureModelAccountComparison"@en ;
- rdfs:comment "Comparison of competing term structure accounts."@en .
-
-e:financialRateCurveConstructionAccountInput a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateCurveConstructionAccountInput"@en ;
- rdfs:comment "Quote, cash flow or other candidate input."@en .
-
-e:financialRateCurveConstructionAccountConvention a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:FinancialRateQuotationAccount ;
- rdfs:label "financialRateCurveConstructionAccountConvention"@en ;
- rdfs:comment "Applicable FM2 quotation or timing convention."@en .
-
-e:financialRateCurveConstructionAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateCurveConstructionAccountMethod"@en ;
- rdfs:comment "Candidate fitting, bootstrapping or novel method."@en .
-
-e:financialRateCurveConstructionAccountCurve a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialRateCurveConstructionAccountCurve"@en ;
- rdfs:comment "Resulting conceptual curve."@en .
-
-e:financialRateCurveConstructionAccountUncertainty a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateCurveConstructionAccountUncertainty"@en ;
- rdfs:comment "Uncertainty regarding method, data or interpolation."@en .
-
-e:financialRateCurveConstructionAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCurveConstructionAccount ; rdfs:range e:Context ;
- rdfs:label "financialRateCurveConstructionAccountContext"@en ;
- rdfs:comment "As-of date, currency and market context."@en .
-
-e:financialYieldCurveObservationAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialYieldCurveObservationAccountSource"@en ;
- rdfs:comment "Published observations and their provenance."@en .
-
-e:financialYieldCurveObservationAccountMaturity a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialYieldCurveObservationAccountMaturity"@en ;
- rdfs:comment "Observed maturity, tenor or horizon designation."@en .
-
-e:financialYieldCurveObservationAccountValue a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialYieldCurveObservationAccountValue"@en ;
- rdfs:comment "Recorded yield or rate magnitude, with convention elsewhere."@en .
-
-e:financialYieldCurveObservationAccountConvention a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:FinancialRateQuotationAccount ;
- rdfs:label "financialYieldCurveObservationAccountConvention"@en ;
- rdfs:comment "Quoted convention for the observation."@en .
-
-e:financialYieldCurveObservationAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:Context ;
- rdfs:label "financialYieldCurveObservationAccountContext"@en ;
- rdfs:comment "Publication date, instrument set and currency."@en .
-
-e:financialYieldCurveObservationAccountBenchmark a owl:ObjectProperty ;
- rdfs:domain e:FinancialYieldCurveObservationAccount ; rdfs:range e:FinancialReferenceRateAccount ;
- rdfs:label "financialYieldCurveObservationAccountBenchmark"@en ;
- rdfs:comment "Related benchmark where explicitly identified."@en .
-
-e:financialSpotForwardRelationAccountSpot a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialSpotForwardRelationAccountSpot"@en ;
- rdfs:comment "Spot or zero-rate term representation."@en .
-
-e:financialSpotForwardRelationAccountForward a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialSpotForwardRelationAccountForward"@en ;
- rdfs:comment "Forward term representation."@en .
-
-e:financialSpotForwardRelationAccountDiscount a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:FinancialDiscountConventionAccount ;
- rdfs:label "financialSpotForwardRelationAccountDiscount"@en ;
- rdfs:comment "FM2 discounting convention considered."@en .
-
-e:financialSpotForwardRelationAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialSpotForwardRelationAccountCondition"@en ;
- rdfs:comment "Prerequisites for the relation, not asserted true."@en .
-
-e:financialSpotForwardRelationAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialSpotForwardRelationAccountMethod"@en ;
- rdfs:comment "Conversion or derivation scheme."@en .
-
-e:financialSpotForwardRelationAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialSpotForwardRelationAccount ; rdfs:range e:Context ;
- rdfs:label "financialSpotForwardRelationAccountContext"@en ;
- rdfs:comment "Time, market and units for the relation."@en .
-
-e:financialFixedIncomeCashFlowModelAccountInstrument a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeCashFlowModelAccount ; rdfs:range e:FinancialInstrument ;
- rdfs:label "financialFixedIncomeCashFlowModelAccountInstrument"@en ;
- rdfs:comment "Optional EFFO instrument being described."@en .
-
-e:financialFixedIncomeCashFlowModelAccountSchedule a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeCashFlowModelAccount ; rdfs:range e:FinancialCashFlowScheduleAccount ;
- rdfs:label "financialFixedIncomeCashFlowModelAccountSchedule"@en ;
- rdfs:comment "FM2 cash-flow schedule or candidate flow."@en .
-
-e:financialFixedIncomeCashFlowModelAccountPaymentCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeCashFlowModelAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialFixedIncomeCashFlowModelAccountPaymentCondition"@en ;
- rdfs:comment "Contingent or counterfactual payment condition."@en .
-
-e:financialFixedIncomeCashFlowModelAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeCashFlowModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialFixedIncomeCashFlowModelAccountAssumption"@en ;
- rdfs:comment "Assumptions on default, exercise, currency or timing."@en .
-
-e:financialFixedIncomeCashFlowModelAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeCashFlowModelAccount ; rdfs:range e:Context ;
- rdfs:label "financialFixedIncomeCashFlowModelAccountContext"@en ;
- rdfs:comment "Portfolio or instrument application setting."@en .
-
-e:financialBondValuationAccountInstrument a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:FinancialInstrument ;
- rdfs:label "financialBondValuationAccountInstrument"@en ;
- rdfs:comment "Instrument or possible future instrument."@en .
-
-e:financialBondValuationAccountFlow a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:FinancialFixedIncomeCashFlowModelAccount ;
- rdfs:label "financialBondValuationAccountFlow"@en ;
- rdfs:comment "Underlying conditional fixed income flow model."@en .
-
-e:financialBondValuationAccountDiscount a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialBondValuationAccountDiscount"@en ;
- rdfs:comment "Discount curve chosen by the model."@en .
-
-e:financialBondValuationAccountResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:FinancialMathematicalResultAccount ;
- rdfs:label "financialBondValuationAccountResult"@en ;
- rdfs:comment "Qualified result, not realised trade price."@en .
-
-e:financialBondValuationAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialBondValuationAccountAssumption"@en ;
- rdfs:comment "Model assumptions including credit and collateral."@en .
-
-e:financialBondValuationAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialBondValuationAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialBondValuationAccountSource"@en ;
- rdfs:comment "Source supporting the valuation."@en .
-
-e:financialRateDynamicsModelAccountProcess a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialRateDynamicsModelAccountProcess"@en ;
- rdfs:comment "Optional FM3 random process."@en .
-
-e:financialRateDynamicsModelAccountEquation a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
- rdfs:label "financialRateDynamicsModelAccountEquation"@en ;
- rdfs:comment "Optional FM4 evolution equation."@en .
-
-e:financialRateDynamicsModelAccountFactor a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateDynamicsModelAccountFactor"@en ;
- rdfs:comment "Candidate state factor or latent component."@en .
-
-e:financialRateDynamicsModelAccountMeasure a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:FinancialMeasureInterpretationAccount ;
- rdfs:label "financialRateDynamicsModelAccountMeasure"@en ;
- rdfs:comment "Model-specific physical or pricing measure."@en .
-
-e:financialRateDynamicsModelAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialRateDynamicsModelAccountAssumption"@en ;
- rdfs:comment "Model-specific regularity and market conditions."@en .
-
-e:financialRateDynamicsModelAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:Context ;
- rdfs:label "financialRateDynamicsModelAccountContext"@en ;
- rdfs:comment "Maturities, time horizon, market and measure."@en .
-
-e:financialRateDynamicsModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateDynamicsModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialRateDynamicsModelAccountSource"@en ;
- rdfs:comment "Source of proposed rate dynamics."@en .
-
-e:financialInterestRateContingencyAccountPayoff a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:PayoffSpecification ;
- rdfs:label "financialInterestRateContingencyAccountPayoff"@en ;
- rdfs:comment "Existing EFFO payoff specification."@en .
-
-e:financialInterestRateContingencyAccountCurve a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialInterestRateContingencyAccountCurve"@en ;
- rdfs:comment "Related forward, discount or other term structure."@en .
-
-e:financialInterestRateContingencyAccountPath a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:FinancialPathContingencyAccount ;
- rdfs:label "financialInterestRateContingencyAccountPath"@en ;
- rdfs:comment "Possible path dependence, not always necessary."@en .
-
-e:financialInterestRateContingencyAccountValuation a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:FinancialClaimValuationAccount ;
- rdfs:label "financialInterestRateContingencyAccountValuation"@en ;
- rdfs:comment "FM6 valuation qualified by chosen model."@en .
-
-e:financialInterestRateContingencyAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialInterestRateContingencyAccountCondition"@en ;
- rdfs:comment "Financial claim conditions, not observed fulfilment."@en .
-
-e:financialInterestRateContingencyAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialInterestRateContingencyAccount ; rdfs:range e:Context ;
- rdfs:label "financialInterestRateContingencyAccountContext"@en ;
- rdfs:comment "Contract and valuation context."@en .
-
-e:financialCurveInterpolationAccountInput a owl:ObjectProperty ;
- rdfs:domain e:FinancialCurveInterpolationAccount ; rdfs:range e:FinancialYieldCurveObservationAccount ;
- rdfs:label "financialCurveInterpolationAccountInput"@en ;
- rdfs:comment "Observed curve data or knots."@en .
-
-e:financialCurveInterpolationAccountMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialCurveInterpolationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialCurveInterpolationAccountMethod"@en ;
- rdfs:comment "Interpolation or extrapolation method."@en .
-
-e:financialCurveInterpolationAccountConstraint a owl:ObjectProperty ;
- rdfs:domain e:FinancialCurveInterpolationAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialCurveInterpolationAccountConstraint"@en ;
- rdfs:comment "Assumed smoothness, monotonicity or other property."@en .
-
-e:financialCurveInterpolationAccountResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialCurveInterpolationAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialCurveInterpolationAccountResult"@en ;
- rdfs:comment "Proposed completed curve."@en .
-
-e:financialCurveInterpolationAccountChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialCurveInterpolationAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialCurveInterpolationAccountChallenge"@en ;
- rdfs:comment "Extrapolation or negative-rate counterexample."@en .
-
-e:financialTermStructureConsistencyAssessmentModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialTermStructureConsistencyAssessment ; rdfs:range e:FinancialRateTermStructureModelAccount ;
- rdfs:label "financialTermStructureConsistencyAssessmentModel"@en ;
- rdfs:comment "Model assessed."@en .
-
-e:financialTermStructureConsistencyAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialTermStructureConsistencyAssessment ; rdfs:range e:FinancialNoArbitrageConditionAccount ;
- rdfs:label "financialTermStructureConsistencyAssessmentCondition"@en ;
- rdfs:comment "No-arbitrage or other candidate condition."@en .
-
-e:financialTermStructureConsistencyAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialTermStructureConsistencyAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialTermStructureConsistencyAssessmentEvidence"@en ;
- rdfs:comment "Evidence or mathematical reasoning provided."@en .
-
-e:financialTermStructureConsistencyAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialTermStructureConsistencyAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialTermStructureConsistencyAssessmentChallenge"@en ;
- rdfs:comment "Counterexample, model mismatch or violation claim."@en .
-
-e:financialTermStructureConsistencyAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialTermStructureConsistencyAssessment ; rdfs:range e:Context ;
- rdfs:label "financialTermStructureConsistencyAssessmentContext"@en ;
- rdfs:comment "Market, trading and theoretical context."@en .
-
-e:financialRateRiskSensitivityAssessmentValuation a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:FinancialBondValuationAccount ;
- rdfs:label "financialRateRiskSensitivityAssessmentValuation"@en ;
- rdfs:comment "Valuation subject to sensitivities."@en .
-
-e:financialRateRiskSensitivityAssessmentFactor a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateRiskSensitivityAssessmentFactor"@en ;
- rdfs:comment "Rate, tenor or state risk dimension."@en .
-
-e:financialRateRiskSensitivityAssessmentScenario a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateRiskSensitivityAssessmentScenario"@en ;
- rdfs:comment "Yield curve movement, including nonparallel shifts."@en .
-
-e:financialRateRiskSensitivityAssessmentMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateRiskSensitivityAssessmentMethod"@en ;
- rdfs:comment "Duration, convexity or novel differential analysis."@en .
-
-e:financialRateRiskSensitivityAssessmentUncertainty a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateRiskSensitivityAssessmentUncertainty"@en ;
- rdfs:comment "Approximation error, optionality or model mismatch."@en .
-
-e:financialRateRiskSensitivityAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateRiskSensitivityAssessment ; rdfs:range e:Context ;
- rdfs:label "financialRateRiskSensitivityAssessmentContext"@en ;
- rdfs:comment "Portfolio and time horizon of risk assessment."@en .
-
-e:financialFixedIncomeHedgeAssessmentPolicy a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:FinancialHedgingPolicyAccount ;
- rdfs:label "financialFixedIncomeHedgeAssessmentPolicy"@en ;
- rdfs:comment "FM6 candidate hedging policy."@en .
-
-e:financialFixedIncomeHedgeAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:FinancialBondValuationAccount ;
- rdfs:label "financialFixedIncomeHedgeAssessmentTarget"@en ;
- rdfs:comment "Target valuation or exposure."@en .
-
-e:financialFixedIncomeHedgeAssessmentSensitivity a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:FinancialRateRiskSensitivityAssessment ;
- rdfs:label "financialFixedIncomeHedgeAssessmentSensitivity"@en ;
- rdfs:comment "Selected model sensitivity to address."@en .
-
-e:financialFixedIncomeHedgeAssessmentResidual a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialFixedIncomeHedgeAssessmentResidual"@en ;
- rdfs:comment "Remaining or non-parallel exposure."@en .
-
-e:financialFixedIncomeHedgeAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialFixedIncomeHedgeAssessmentEvidence"@en ;
- rdfs:comment "Supporting empirical or mathematical evidence."@en .
-
-e:financialFixedIncomeHedgeAssessmentConstraint a owl:ObjectProperty ;
- rdfs:domain e:FinancialFixedIncomeHedgeAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialFixedIncomeHedgeAssessmentConstraint"@en ;
- rdfs:comment "Trading and collateral constraint."@en .
-
-e:financialRateCalibrationAssessmentModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:FinancialRateTermStructureModelAccount ;
- rdfs:label "financialRateCalibrationAssessmentModel"@en ;
- rdfs:comment "Term structure model under calibration."@en .
-
-e:financialRateCalibrationAssessmentObservation a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:FinancialYieldCurveObservationAccount ;
- rdfs:label "financialRateCalibrationAssessmentObservation"@en ;
- rdfs:comment "Source-tagged observation."@en .
-
-e:financialRateCalibrationAssessmentMethod a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateCalibrationAssessmentMethod"@en ;
- rdfs:comment "Estimation or calibration method."@en .
-
-e:financialRateCalibrationAssessmentDiscrepancy a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialRateCalibrationAssessmentDiscrepancy"@en ;
- rdfs:comment "Residuals or diagnostic estimates."@en .
-
-e:financialRateCalibrationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRateCalibrationAssessmentEvidence"@en ;
- rdfs:comment "Validation evidence."@en .
-
-e:financialRateCalibrationAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateCalibrationAssessment ; rdfs:range e:Context ;
- rdfs:label "financialRateCalibrationAssessmentContext"@en ;
- rdfs:comment "As-of-date and population of eligible observations."@en .
-
-e:financialRateModelComparisonAccountCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateModelComparisonAccount ; rdfs:range e:FinancialRateTermStructureModelAccount ;
- rdfs:label "financialRateModelComparisonAccountCandidate"@en ;
- rdfs:comment "One of several competing models."@en .
-
-e:financialRateModelComparisonAccountCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateModelComparisonAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialRateModelComparisonAccountCriterion"@en ;
- rdfs:comment "Scope-qualified comparison criterion."@en .
-
-e:financialRateModelComparisonAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateModelComparisonAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRateModelComparisonAccountEvidence"@en ;
- rdfs:comment "Supporting evidence for the comparison."@en .
-
-e:financialRateModelComparisonAccountChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateModelComparisonAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialRateModelComparisonAccountChallenge"@en ;
- rdfs:comment "Counterexample or unidentified modelling assumption."@en .
-
-e:financialRateModelComparisonAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRateModelComparisonAccount ; rdfs:range e:Context ;
- rdfs:label "financialRateModelComparisonAccountContext"@en ;
- rdfs:comment "Comparison domain and horizon."@en .
-
-e:financialRateBenchmarkReviewReference a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:FinancialReferenceRateAccount ;
- rdfs:label "financialRateBenchmarkReviewReference"@en ;
- rdfs:comment "Existing FM2 benchmark account."@en .
-
-e:financialRateBenchmarkReviewCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialRateBenchmarkReviewCondition"@en ;
- rdfs:comment "Attributed benchmark eligibility or methodology claim."@en .
-
-e:financialRateBenchmarkReviewEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRateBenchmarkReviewEvidence"@en ;
- rdfs:comment "Applicability and source assessment evidence."@en .
-
-e:financialRateBenchmarkReviewContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Context ;
- rdfs:label "financialRateBenchmarkReviewContext"@en ;
- rdfs:comment "Currency, jurisdiction, period and institution."@en .
-
-e:financialCrossCurrencyRateAccountCurrency a owl:ObjectProperty ;
- rdfs:domain e:FinancialCrossCurrencyRateAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialCrossCurrencyRateAccountCurrency"@en ;
- rdfs:comment "Currency, unit or denomination under consideration."@en .
-
-e:financialCrossCurrencyRateAccountRate a owl:ObjectProperty ;
- rdfs:domain e:FinancialCrossCurrencyRateAccount ; rdfs:range e:FinancialTermStructureAccount ;
- rdfs:label "financialCrossCurrencyRateAccountRate"@en ;
- rdfs:comment "Rate curve selected for a denomination."@en .
-
-e:financialCrossCurrencyRateAccountBasis a owl:ObjectProperty ;
- rdfs:domain e:FinancialCrossCurrencyRateAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialCrossCurrencyRateAccountBasis"@en ;
- rdfs:comment "Candidate basis or conversion adjustment."@en .
-
-e:financialCrossCurrencyRateAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialCrossCurrencyRateAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialCrossCurrencyRateAccountAssumption"@en ;
- rdfs:comment "Optional parity or collateral conditions."@en .
-
-e:financialCrossCurrencyRateAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialCrossCurrencyRateAccount ; rdfs:range e:Context ;
- rdfs:label "financialCrossCurrencyRateAccountContext"@en ;
- rdfs:comment "Settlement and FX conversion environment."@en .
-
-e:financialRateGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialRateTermStructureModelAccount ;
- rdfs:label "financialRateGeneralisationAssessmentSource"@en ;
- rdfs:comment "Source model or domain."@en .
-
-e:financialRateGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialMathematicalModelAccount ;
- rdfs:label "financialRateGeneralisationAssessmentTarget"@en ;
- rdfs:comment "Novel destination model, possibly outside finance."@en .
-
-e:financialRateGeneralisationAssessmentBridge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialRateGeneralisationAssessmentBridge"@en ;
- rdfs:comment "Explicit proposed correspondence condition."@en .
-
-e:financialRateGeneralisationAssessmentEvidence a owl:ObjectProperty ;
- rdfs:subPropertyOf e:hasEvidence ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRateGeneralisationAssessmentEvidence"@en ;
- rdfs:comment "Evidence supporting transfer."@en .
-
-e:financialRateGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialRateGeneralisationAssessmentChallenge"@en ;
- rdfs:comment "Non-transferability or unknown condition."@en .
-
-e:financialLiquidityCreditAdjustmentAccountValuation a owl:ObjectProperty ;
- rdfs:domain e:FinancialLiquidityCreditAdjustmentAccount ; rdfs:range e:FinancialBondValuationAccount ;
- rdfs:label "financialLiquidityCreditAdjustmentAccountValuation"@en ;
- rdfs:comment "Valuation to which a candidate adjustment applies."@en .
-
-e:financialLiquidityCreditAdjustmentAccountFactor a owl:ObjectProperty ;
- rdfs:domain e:FinancialLiquidityCreditAdjustmentAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialLiquidityCreditAdjustmentAccountFactor"@en ;
- rdfs:comment "Funding, liquidity, counterparty, collateral or novel factor."@en .
-
-e:financialLiquidityCreditAdjustmentAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialLiquidityCreditAdjustmentAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialLiquidityCreditAdjustmentAccountAssumption"@en ;
- rdfs:comment "Decomposition and calibration assumptions."@en .
-
-e:financialLiquidityCreditAdjustmentAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialLiquidityCreditAdjustmentAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialLiquidityCreditAdjustmentAccountSource"@en ;
- rdfs:comment "Source for proposed model adjustment."@en .
-
-e:financialLiquidityCreditAdjustmentAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialLiquidityCreditAdjustmentAccount ; rdfs:range e:Context ;
- rdfs:label "financialLiquidityCreditAdjustmentAccountContext"@en ;
- rdfs:comment "Entity, contract and market setting."@en .

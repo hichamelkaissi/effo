@@ -2,43 +2,29 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/political-economy-collective-action-and-advocacy> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/political-economy-collective-action-and-advocacy/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/political-economy-policy-formation> ;
- rdfs:label "Political economy collective action and advocacy"@en ;
- rdfs:comment "Contextual accounts and assessments of collective action, interests, advocacy and political influence, without assuming a real action, motive, effect or legal status."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2014/4/section/2> .
+e:InterestGroupAccount a owl:Class ;
+    rdfs:label "Interest group account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical group or network associated with an interest. It does not establish organisation, membership, common preferences or actual coordination."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
 
-e:InterestGroupAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Interest group account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical group or network associated with an interest. It does not establish organisation, membership, common preferences or actual coordination."@en .
-e:PoliticalCollectiveActionAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political collective action account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical individual or group action in relation to a collective concern. It need not describe an actual action, unified objective, agreement or successful cooperation."@en .
-e:PoliticalAdvocacyAccount a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAccount ;
- rdfs:label "Political advocacy account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical communication, representation or other activity intended or understood to affect collective decisions, institutions or policies; no actual communication, intent, success or legal classification follows."@en .
-e:PoliticalInfluenceAssessment a owl:Class ; rdfs:subClassOf e:PoliticalEconomyAssessment ;
- rdfs:label "Political influence assessment"@en ; rdfs:comment "An assessment of possible, reported, modelled or hypothetical political influence, including competing explanations and capture claims. It does not establish influence, causation, misconduct or capture."@en .
+e:PoliticalAdvocacyAccount a owl:Class ;
+    rdfs:label "Political advocacy account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical communication, representation or other activity intended or understood to affect collective decisions, institutions or policies; no actual communication, intent, success or legal classification follows."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
 
-e:interestGroupSubject a owl:ObjectProperty ; rdfs:domain e:InterestGroupAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers subject in interest group account"@en ; rdfs:comment "A person, organisation, population, model representation or other subject considered in the account; this does not assert membership, shared interests or representation."@en .
-e:interestGroupInterestProposition a owl:ObjectProperty ; rdfs:domain e:InterestGroupAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers interest proposition in interest group account"@en ; rdfs:comment "A proposition concerning an attributed, modelled, disputed or hypothetical interest; its association is not an assertion of the proposition or an individual's preference."@en .
-e:collectiveActionGroupAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalCollectiveActionAccount ; rdfs:range e:InterestGroupAccount ;
- rdfs:label "considers interest group in collective action account"@en ; rdfs:comment "Links a collective action description with a related interest group description, without asserting participation, coordination or motive."@en .
-e:collectiveActionParticipantSubject a owl:ObjectProperty ; rdfs:domain e:PoliticalCollectiveActionAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers participant subject in collective action"@en ; rdfs:comment "A subject described as a participant or potential participant; the relation does not establish actual participation."@en .
-e:collectiveActionProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalCollectiveActionAccount ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in collective action"@en ; rdfs:comment "A claim or assumption concerning collective action, its incentives, contributions or outcomes, without asserting the claim."@en .
-e:politicalAdvocacyGroupAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalAdvocacyAccount ; rdfs:range e:InterestGroupAccount ;
- rdfs:label "considers interest group in political advocacy"@en ; rdfs:comment "Links an advocacy account and a related interest group account without establishing actual advocacy or authority to represent."@en .
-e:politicalAdvocacySubject a owl:ObjectProperty ; rdfs:domain e:PoliticalAdvocacyAccount ; rdfs:range e:Entity ; rdfs:subPropertyOf e:politicalEconomySubject ;
- rdfs:label "considers subject in political advocacy"@en ; rdfs:comment "A subject associated with an advocacy account, such as an alleged advocate, audience or represented party, without asserting a specific role or relationship."@en .
-e:politicalAdvocacyPolicyAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalAdvocacyAccount ; rdfs:range e:PublicPolicyAccount ; rdfs:subPropertyOf e:politicalEconomyPolicyAccount ;
- rdfs:label "considers policy in political advocacy"@en ; rdfs:comment "A policy description considered in an advocacy account, without establishing communication, support, opposition, adoption or effect."@en .
-e:politicalAdvocacyDecisionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalAdvocacyAccount ; rdfs:range e:CollectiveDecisionAccount ;
- rdfs:label "considers collective decision in political advocacy"@en ; rdfs:comment "A related collective decision account; association does not establish contact or influence over the decision."@en .
-e:politicalInfluenceAdvocacyAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalInfluenceAssessment ; rdfs:range e:PoliticalAdvocacyAccount ;
- rdfs:label "considers advocacy in political influence assessment"@en ; rdfs:comment "An advocacy description considered by an influence assessment, without establishing actual advocacy, influence or causation."@en .
-e:politicalInfluenceInstitutionAccount a owl:ObjectProperty ; rdfs:domain e:PoliticalInfluenceAssessment ; rdfs:range e:PoliticalInstitutionAccount ; rdfs:subPropertyOf e:politicalEconomyInstitutionAccount ;
- rdfs:label "considers institution in political influence assessment"@en ; rdfs:comment "An institutional description considered in an influence assessment, without establishing capture, control or institutional effect."@en .
-e:politicalInfluenceProposition a owl:ObjectProperty ; rdfs:domain e:PoliticalInfluenceAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:politicalEconomyProposition ;
- rdfs:label "considers proposition in political influence assessment"@en ; rdfs:comment "An attributed, competing or hypothetical proposition about influence or capture, without asserting it as fact."@en .
+e:PoliticalCollectiveActionAccount a owl:Class ;
+    rdfs:label "Political collective action account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical individual or group action in relation to a collective concern. It need not describe an actual action, unified objective, agreement or successful cooperation."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAccount .
+
+e:PoliticalInfluenceAssessment a owl:Class ;
+    rdfs:label "Political influence assessment"@en ;
+    rdfs:comment "An assessment of possible, reported, modelled or hypothetical political influence, including competing explanations and capture claims. It does not establish influence, causation, misconduct or capture."@en ;
+    rdfs:subClassOf e:PoliticalEconomyAssessment .
+
+<urn:effo:general-consolidation:domains/political-economy-collective-action-and-advocacy> a owl:Ontology ;
+    rdfs:label "Political economy collective action and advocacy"@en ;
+    rdfs:comment "Contextual accounts and assessments of collective action, interests, advocacy and political influence, without assuming a real action, motive, effect or legal status."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2014/4/section/2> ;
+    owl:imports <urn:effo:general-consolidation:domains/political-economy-policy-formation> .
+

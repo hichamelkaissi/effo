@@ -1,33 +1,31 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/entrepreneurial-finance-investment-valuation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-investment-valuation/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/entrepreneurial-finance-funding-sources> ;
- rdfs:label "Entrepreneurial investment, valuation and ownership"@en ;
- rdfs:comment "Contextual descriptions of entrepreneurial investment, valuation, ownership and dilution, distinct from actual investments, ownership and market outcomes."@en ;
- rdfs:seeAlso <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/what-is-a-term-sheet>, <https://handbook.fca.org.uk/handbook/coll8> .
-e:EntrepreneurialInvestmentAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial investment account"@en ; rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical investment concerning entrepreneurial activity. It does not establish a commitment, transaction, holding or return."@en .
-e:EntrepreneurialValuationAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial valuation assessment"@en ; rdfs:comment "A contextual assessment of a reported, estimated, proposed or hypothetical valuation associated with entrepreneurial activity. The valuation basis, subject, date and method may vary; no agreed price, realisable amount or correct value is implied."@en .
-e:EntrepreneurialOwnershipAccount a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial ownership account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical ownership or economic interests in an entrepreneurial venture. It is not itself an ownership right, financial position or proof of a share issue."@en .
-e:EntrepreneurialDilutionAssessment a owl:Class ; rdfs:subClassOf e:EntrepreneurialFinanceAccount ;
- rdfs:label "Entrepreneurial dilution assessment"@en ; rdfs:comment "A contextual assessment of possible, reported or modelled changes in relative interests, rights or economic participation under a specified or implicit basis. It does not establish an actual issue, ownership change, loss or welfare conclusion."@en .
-e:entrepreneurialInvestmentValuationAssessment a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialInvestmentAccount ; rdfs:range e:EntrepreneurialValuationAssessment ;
- rdfs:label "considers valuation in entrepreneurial investment"@en ; rdfs:comment "A valuation assessment considered in an investment account; this does not establish agreement on price or execution."@en .
-e:entrepreneurialInvestmentFundingArrangement a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialInvestmentAccount ; rdfs:range e:EntrepreneurialFundingArrangementAccount ;
- rdfs:label "considers funding arrangement in entrepreneurial investment"@en ; rdfs:comment "A funding description considered in an investment account, not proof of a contract or transfer."@en .
-e:entrepreneurialValuationRecord a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialValuationAssessment ; rdfs:range e:ValuationRecord ;
- rdfs:label "considers valuation record in entrepreneurial valuation assessment"@en ; rdfs:comment "A method-specific monetary valuation record considered in the assessment; it does not establish correctness, a market price or a realised transaction."@en .
-e:entrepreneurialValuationSubject a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialValuationAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:entrepreneurialFinanceSubject ;
- rdfs:label "has entrepreneurial valuation subject"@en ; rdfs:comment "A venture, asset, instrument, project or other subject considered in the valuation assessment, without assuming its ownership or a transaction."@en .
-e:entrepreneurialOwnershipPosition a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialOwnershipAccount ; rdfs:range e:FinancialPosition ; rdfs:subPropertyOf e:entrepreneurialFinanceFinancialPosition ;
- rdfs:label "considers financial position in entrepreneurial ownership account"@en ; rdfs:comment "An identified financial position considered in an ownership description; the link does not establish its bearer, ownership or participation in a particular investment."@en .
-e:entrepreneurialDilutionOwnershipAccount a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialDilutionAssessment ; rdfs:range e:EntrepreneurialOwnershipAccount ;
- rdfs:label "considers ownership in entrepreneurial dilution assessment"@en ; rdfs:comment "An ownership description considered in a dilution assessment, without implying a completed share issue or actual dilution."@en .
-e:entrepreneurialValuationMethod a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialValuationAssessment ; rdfs:range e:AssessmentMethod ;
- rdfs:label "has entrepreneurial valuation assessment method"@en ; rdfs:comment "A method specified or considered in an assessment, not evidence that it was used, suitable or accurate."@en .
-e:entrepreneurialValuationUncertainty a owl:ObjectProperty ; rdfs:domain e:EntrepreneurialValuationAssessment ; rdfs:range e:UncertaintyDescription ;
- rdfs:label "has entrepreneurial valuation uncertainty description"@en ; rdfs:comment "A description of uncertainty considered in the assessment; it does not imply a unique probability or outcome."@en .
+
+e:EntrepreneurialDilutionAssessment a owl:Class ;
+    rdfs:label "Entrepreneurial dilution assessment"@en ;
+    rdfs:comment "A contextual assessment of possible, reported or modelled changes in relative interests, rights or economic participation under a specified or implicit basis. It does not establish an actual issue, ownership change, loss or welfare conclusion."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialInvestmentAccount a owl:Class ;
+    rdfs:label "Entrepreneurial investment account"@en ;
+    rdfs:comment "A contextual description of a reported, proposed, modelled or hypothetical investment concerning entrepreneurial activity. It does not establish a commitment, transaction, holding or return."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialOwnershipAccount a owl:Class ;
+    rdfs:label "Entrepreneurial ownership account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical ownership or economic interests in an entrepreneurial venture. It is not itself an ownership right, financial position or proof of a share issue."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+e:EntrepreneurialValuationAssessment a owl:Class ;
+    rdfs:label "Entrepreneurial valuation assessment"@en ;
+    rdfs:comment "A contextual assessment of a reported, estimated, proposed or hypothetical valuation associated with entrepreneurial activity. The valuation basis, subject, date and method may vary; no agreed price, realisable amount or correct value is implied."@en ;
+    rdfs:subClassOf e:EntrepreneurialFinanceAccount .
+
+<urn:effo:general-consolidation:domains/entrepreneurial-finance-investment-valuation> a owl:Ontology ;
+    rdfs:label "Entrepreneurial investment, valuation and ownership"@en ;
+    rdfs:comment "Contextual descriptions of entrepreneurial investment, valuation, ownership and dilution, distinct from actual investments, ownership and market outcomes."@en ;
+    rdfs:seeAlso <https://handbook.fca.org.uk/handbook/coll8>,
+        <https://www.british-business-bank.co.uk/businesses/business-guidance/guidance-articles/business-essentials/what-is-a-term-sheet> ;
+    owl:imports <urn:effo:general-consolidation:domains/entrepreneurial-finance-funding-sources> .
+

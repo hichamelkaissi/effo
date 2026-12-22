@@ -1,60 +1,15 @@
-# FIR6: information-exchange descriptions, not actual communications or legal determinations.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-information-exchange> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/institutional-information-exchange/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-institutions-regulation/prudential-assessment>, <https://w3id.org/effo/ontology/domains/banking-institutional-oversight> ;
- rdfs:label "EFFO contextual institutional information exchange"@en ;
- rdfs:comment "General information-exchange specifications: reported, proposed, hypothetical or contested sender, recipient, content, oversight, context, provenance and evidence. No bank-only communication classification, mandatory FCA notification, effective statutory power, authenticated delivery, receipt, legal compliance, truth, causation or executed supervisory act follows. Basel Core Principles and UK FCA/PRA guidance provide domain test cases, not universally binding axioms."@en .
-
 e:InstitutionalInformationExchangeSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Institutional information exchange specification"@en ;
- rdfs:comment "An information-content description of possible, reported, disputed or modelled communication between parties; not a communication event, verified delivery, established legal reporting duty or knowledge claim. Applicable to non-financial and previously unseen domains."@en .
+    rdfs:label "Institutional information exchange specification"@en ;
+    rdfs:comment "An information-content description of possible, reported, disputed or modelled communication between parties; not a communication event, verified delivery, established legal reporting duty or knowledge claim. Applicable to non-financial and previously unseen domains."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:exchangeSender a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:Entity ;
- rdfs:label "exchangeSender"@en ;
- rdfs:comment "Described sender or originating institution, not proof that any message was transmitted."@en .
+<urn:effo:general-consolidation:domains/financial-institutions-regulation/institutional-information-exchange> a owl:Ontology ;
+    rdfs:label "EFFO contextual institutional information exchange"@en ;
+    rdfs:comment "General information-exchange specifications: reported, proposed, hypothetical or contested sender, recipient, content, oversight, context, provenance and evidence. No bank-only communication classification, mandatory FCA notification, effective statutory power, authenticated delivery, receipt, legal compliance, truth, causation or executed supervisory act follows. Basel Core Principles and UK FCA/PRA guidance provide domain test cases, not universally binding axioms."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/banking-institutional-oversight>,
+        <urn:effo:general-consolidation:domains/financial-institutions-regulation/prudential-assessment> .
 
-e:exchangeRecipient a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:Entity ;
- rdfs:label "exchangeRecipient"@en ;
- rdfs:comment "Described intended recipient, including a regulator, auditor, counterparty or unfamiliar organisation; no delivery is entailed."@en .
-
-e:exchangeContent a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "exchangeContent"@en ;
- rdfs:comment "Content of a proposed, alleged, modelled, scheduled or documented information exchange; its factual truth is not inferred."@en .
-
-e:exchangeOversightAccount a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:InstitutionalOversightSpecification ;
- rdfs:label "exchangeOversightAccount"@en ;
- rdfs:comment "Related oversight description, without implying legal competence, duty or jurisdiction."@en .
-
-e:exchangeSupervisoryAccount a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:SupervisoryReviewSpecification ;
- rdfs:label "exchangeSupervisoryAccount"@en ;
- rdfs:comment "Related supervisory appraisal, without treating the exchange as an examination or intervention."@en .
-
-e:exchangeProposition a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:Proposition ;
- rdfs:label "exchangeProposition"@en ;
- rdfs:comment "Statement about receipt, accuracy, obligation, adequacy or reliability, recorded as a proposition rather than established fact."@en .
-
-e:exchangeContext a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:Context ;
- rdfs:label "exchangeContext"@en ;
- rdfs:comment "Temporal, jurisdictional, scenario and communication context without a fixed reporting regime."@en .
-
-e:exchangeSource a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "exchangeSource"@en ;
- rdfs:comment "Versioned source of the exchange description; does not certify a sent record or a regulator decision."@en .
-
-e:exchangeEvidenceAssessment a owl:ObjectProperty ;
- rdfs:domain e:InstitutionalInformationExchangeSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "exchangeEvidenceAssessment"@en ;
- rdfs:comment "Separate appraisal of evidence for the reported information and its exchange; not automatic endorsement."@en .

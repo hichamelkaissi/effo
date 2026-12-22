@@ -1,70 +1,14 @@
-# PET3: attributed statutory and economic incidence; no law, model or claim is automatically true.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/public-economics/tax-incidence-assessments> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/public-economics/tax-incidence-assessments/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/public-economics/collective-provision-assessments> ;
- rdfs:label "EFFO contextual taxation, incidence and behavioural assessments"@en ;
- rdfs:comment "Separates (i) source-relative legal incidence and statutory assignment, (ii) economic incidence, (iii) behavioural prediction and (iv) actual observed activity. Reuses PET1, PET2 and microeconomic welfare rather than creating universal taxes, elasticities, tax bases or government roles. OECD, IMF and UK sources have distinct classificatory and legal authority; they are reference sources, not universally binding axioms. Applies to novel non-financial levies and resource-sharing rules."@en .
-
 e:TaxIncidenceAssessmentSpecification a owl:Class ;
- rdfs:subClassOf e:InformationContent ;
- rdfs:label "Tax incidence and behavioural assessment specification"@en ;
- rdfs:comment "A potentially proposed, contested, hypothetical, historical or model-based information object addressing legal or economic incidence and responses to an institutional levy or transfer. Not itself a tax, licence, statutory debt, actual payment, observed shift in prices, causal finding, policy evaluation or legal judgement."@en .
+    rdfs:label "Tax incidence and behavioural assessment specification"@en ;
+    rdfs:comment "A potentially proposed, contested, hypothetical, historical or model-based information object addressing legal or economic incidence and responses to an institutional levy or transfer. Not itself a tax, licence, statutory debt, actual payment, observed shift in prices, causal finding, policy evaluation or legal judgement."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:incidenceFiscalAccount a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:PublicFinanceArrangementSpecification ;
- rdfs:label "incidenceFiscalAccount"@en ;
- rdfs:comment "Corresponding PET1 fiscal arrangement. Multiple assessments may compete about a single arrangement; this link establishes no tax liability or realised transfer."@en .
+<urn:effo:general-consolidation:domains/public-economics/tax-incidence-assessments> a owl:Ontology ;
+    rdfs:label "EFFO contextual taxation, incidence and behavioural assessments"@en ;
+    rdfs:comment "Separates (i) source-relative legal incidence and statutory assignment, (ii) economic incidence, (iii) behavioural prediction and (iv) actual observed activity. Reuses PET1, PET2 and microeconomic welfare rather than creating universal taxes, elasticities, tax bases or government roles. OECD, IMF and UK sources have distinct classificatory and legal authority; they are reference sources, not universally binding axioms. Applies to novel non-financial levies and resource-sharing rules."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/public-economics/collective-provision-assessments> .
 
-e:incidenceRule a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:InstitutionalRule ;
- rdfs:label "incidenceRule"@en ;
- rdfs:comment "Rule considered in assessing who is legally named; the reference does not certify applicability, enactment, or compliance."@en .
-
-e:incidenceStatutoryParty a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:Entity ;
- rdfs:label "incidenceStatutoryParty"@en ;
- rdfs:comment "Party identified as statutorily responsible by a specified account; attribution alone does not establish a legally liable taxpayer."@en .
-
-e:incidenceEconomicParty a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:Entity ;
- rdfs:label "incidenceEconomicParty"@en ;
- rdfs:comment "Party hypothesised or reported to bear an economic burden or benefit, possibly distinct from a statutory payer; not an actual measured burden."@en .
-
-e:incidenceBehaviourAccount a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:InformationContent ;
- rdfs:label "incidenceBehaviourAccount"@en ;
- rdfs:comment "Description of adjustment, elasticities, avoidance, substitution, behavioural mechanisms or competing responses; no realised behaviour or causal effect follows."@en .
-
-e:incidenceWelfareAccount a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:WelfareEvaluationSpecification ;
- rdfs:label "incidenceWelfareAccount"@en ;
- rdfs:comment "Model-dependent normative or distributive appraisal; not evidence of social efficiency or the truth of the underlying incidence claim."@en .
-
-e:incidenceProposition a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:Proposition ;
- rdfs:label "incidenceProposition"@en ;
- rdfs:comment "Attributed, rival or conditional statements about statutory incidence, economic incidence, pass-through or responses; not asserted as world facts."@en .
-
-e:incidenceContext a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:Context ;
- rdfs:label "incidenceContext"@en ;
- rdfs:comment "Policy version, time, legal territory, population, modelling assumptions or counterfactual context; no automatic transfer across settings."@en .
-
-e:incidenceSource a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:SourceVersion ;
- rdfs:label "incidenceSource"@en ;
- rdfs:comment "Versioned documentary testimony or classification scheme; source presence does not entail factual or legal authority."@en .
-
-e:incidenceModel a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:ModelSpecification ;
- rdfs:label "incidenceModel"@en ;
- rdfs:comment "Economic or behavioural model underpinning an incidence statement; no model fit or correctness is implied."@en .
-
-e:incidenceEvidenceAssessment a owl:ObjectProperty ;
- rdfs:domain e:TaxIncidenceAssessmentSpecification ; rdfs:range e:EvidenceAssessment ;
- rdfs:label "incidenceEvidenceAssessment"@en ;
- rdfs:comment "Separately recorded appraisal of supporting, conflicting or inconclusive evidence; cannot silently upgrade a proposition to verified knowledge."@en .

@@ -1,92 +1,19 @@
-# EFFO MM2: trading intentions, quotations and market interest views.
-# Canonical TBox only. Historical or hypothetical KG instances stay in test data.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/market-microstructure/trading-interests>
-    a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/effo/ontology/domains/market-microstructure/trading-interests/0.1.0-alpha.1> ;
-    owl:imports <https://w3id.org/effo/ontology/domains/market-microstructure/market-mechanisms> ;
-    rdfs:label "EFFO contextual trading interests and market views"@en ;
-    rdfs:comment "Reusable descriptions of proposed, reported, cancelled, disputed, indicative or modelled trading interests and scoped collections of them. A trade instruction, quotation, indication of interest or book display does not itself entail acceptance, matching, execution, price discovery, settlement, ownership, consent, market efficiency or actual availability. No order-side, limit-order, continuous-time, exchange, financial asset or completeness requirement is imposed."@en .
+e:MarketInterestView a owl:Class ;
+    rdfs:label "Market interest view"@en ;
+    rdfs:comment "Partial, source/model/time-qualified view of one or more trading interests, potentially resembling an order-book snapshot, an indicative dealer quote panel or a decentralised set of proposals. A view need not enumerate every available interest; there is no mandatory ranking, price-time priority or live-feed interpretation."@en ;
+    rdfs:subClassOf e:InformationContent .
 
 e:TradingInterestRecord a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
     rdfs:label "Trading interest record"@en ;
-    rdfs:comment "Contextual attributed representation of an intended, possible, quoted, indicative, recorded or contested trading interest, including an order candidate or an offer to allocate a non-financial entitlement. Its existence does not establish acceptance, matching, execution or a firm price. A record may be incomplete, revised or withdrawn."@en .
+    rdfs:comment "Contextual attributed representation of an intended, possible, quoted, indicative, recorded or contested trading interest, including an order candidate or an offer to allocate a non-financial entitlement. Its existence does not establish acceptance, matching, execution or a firm price. A record may be incomplete, revised or withdrawn."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:MarketInterestView a owl:Class ;
-    rdfs:subClassOf e:InformationContent ;
-    rdfs:label "Market interest view"@en ;
-    rdfs:comment "Partial, source/model/time-qualified view of one or more trading interests, potentially resembling an order-book snapshot, an indicative dealer quote panel or a decentralised set of proposals. A view need not enumerate every available interest; there is no mandatory ranking, price-time priority or live-feed interpretation."@en .
+<urn:effo:general-consolidation:domains/market-microstructure/trading-interests> a owl:Ontology ;
+    rdfs:label "EFFO contextual trading interests and market views"@en ;
+    rdfs:comment "Reusable descriptions of proposed, reported, cancelled, disputed, indicative or modelled trading interests and scoped collections of them. A trade instruction, quotation, indication of interest or book display does not itself entail acceptance, matching, execution, price discovery, settlement, ownership, consent, market efficiency or actual availability. No order-side, limit-order, continuous-time, exchange, financial asset or completeness requirement is imposed."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/market-microstructure/market-mechanisms> .
 
-e:interestTradingAccount a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:MarketTradingSpecification ;
-    rdfs:label "Related trading account"@en ;
-    rdfs:comment "Optional existing market-trading description links subject, market and participants without copying their identity or asserting an executed event."@en .
-
-e:interestMechanism a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:MarketMechanismSpecification ;
-    rdfs:label "Applicable described trading mechanism"@en ;
-    rdfs:comment "Mechanism under which an interest is described; does not assert rule validity, acceptance or operation."@en .
-
-e:interestCharacterisation a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:InformationContent ;
-    rdfs:label "Attributed interest characterisation"@en ;
-    rdfs:comment "Descriptive information distinguishing a limit, market, negotiated, indicative, conditional or as-yet-unseen intention without imposing an exhaustive kind taxonomy."@en .
-
-e:interestTerms a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:InformationContent ;
-    rdfs:label "Described interest or quotation terms"@en ;
-    rdfs:comment "Attributed prices, quantities, units, sides, validity, quotation or other optional terms; their description is neither a firm quote nor a realised transaction price."@en .
-
-e:interestCondition a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:Proposition ;
-    rdfs:label "Proposed interest condition"@en ;
-    rdfs:comment "Contingency or asserted precondition (including a proposed cancellation, revision or trigger), not proof it is satisfied."@en .
-
-e:interestContext a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:Context ;
-    rdfs:label "Interest applicability context"@en ;
-    rdfs:comment "Optional venue, observation, market, timing or study context; no implicit global timestamp or validity window."@en .
-
-e:interestSource a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:SourceVersion ;
-    rdfs:label "Versioned source of interest record"@en ;
-    rdfs:comment "Documentary or model attribution, not independent confirmation, participant authorisation or empirical truth."@en .
-
-e:interestModel a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:ModelSpecification ;
-    rdfs:label "Interest interpretation model"@en ;
-    rdfs:comment "Optional model defining a hypothetical interest or its reading; no model-independent market behaviour follows."@en .
-
-e:interestRevises a owl:ObjectProperty ;
-    rdfs:domain e:TradingInterestRecord ; rdfs:range e:TradingInterestRecord ;
-    rdfs:label "Interest record revises"@en ;
-    rdfs:comment "Explicit version-to-version relationship; neither invalidates the earlier claim under OWL nor makes the new record true, effective or executed."@en .
-
-e:viewMechanism a owl:ObjectProperty ;
-    rdfs:domain e:MarketInterestView ; rdfs:range e:MarketMechanismSpecification ;
-    rdfs:label "View's described mechanism"@en ;
-    rdfs:comment "Optional proposed mechanism represented by the view. It need not be a continuous order-book exchange."@en .
-
-e:viewInterest a owl:ObjectProperty ;
-    rdfs:domain e:MarketInterestView ; rdfs:range e:TradingInterestRecord ;
-    rdfs:label "Interest represented by view"@en ;
-    rdfs:comment "An interest explicitly included in the partial view. Membership is not order acceptance, completeness or evidence that other interests are absent."@en .
-
-e:viewContext a owl:ObjectProperty ;
-    rdfs:domain e:MarketInterestView ; rdfs:range e:Context ;
-    rdfs:label "View scope or observation context"@en ;
-    rdfs:comment "Particular time, source, venue, audience or model scope. Distinct views need not cover identical information."@en .
-
-e:viewSource a owl:ObjectProperty ;
-    rdfs:domain e:MarketInterestView ; rdfs:range e:SourceVersion ;
-    rdfs:label "Versioned view source"@en ;
-    rdfs:comment "Attributed source of this view, not proof of the market's actual full order book or live quotes."@en .
-
-e:viewPrior a owl:ObjectProperty ;
-    rdfs:domain e:MarketInterestView ; rdfs:range e:MarketInterestView ;
-    rdfs:label "Earlier view explicitly compared"@en ;
-    rdfs:comment "Explicit relation between views; no automatic deletion, sequence completeness, temporal ordering or lifecycle state inference."@en .

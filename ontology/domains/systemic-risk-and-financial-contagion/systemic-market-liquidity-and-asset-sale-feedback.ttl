@@ -2,49 +2,28 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/systemic-market-liquidity-and-asset-sale-feedback> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/systemic-market-liquidity-and-asset-sale-feedback/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/systemic-liquidity-stress-and-financial-distress>, <https://w3id.org/effo/ontology/domains/market-microstructure/execution-liquidity> ;
- rdfs:label "Systemic market liquidity and asset sale feedback"@en ;
- rdfs:comment "Contextual assessments of market liquidity, accounts of possible asset sales and hypotheses about price feedback. No trade, loss, price change, contagion or causal finding is established by an account."@en ;
- rdfs:seeAlso <https://www.fsb.org/2023/12/revised-policy-recommendations-to-address-structural-vulnerabilities-from-liquidity-mismatch-in-open-ended-funds/>, <https://www.bankofengland.co.uk/financial-stability-in-focus/2023/october-2023>, <https://doi.org/10.1007/978-3-319-33930-6> .
+e:AssetSaleAccount a owl:Class ;
+    rdfs:label "Asset sale account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled, hypothetical or disputed asset selling. It is not an executed sale and does not imply that selling is forced, distressed, underpriced or systemically significant."@en ;
+    rdfs:subClassOf e:MarketTradingSpecification .
 
-e:SystemicMarketLiquidityAssessment a owl:Class ; rdfs:subClassOf e:SystemicLiquidityStressAssessment, e:MarketLiquidityEvaluation ;
- rdfs:label "Systemic market liquidity assessment"@en ; rdfs:comment "A contextual evaluation of market liquidity or exchange frictions considered in relation to system-wide liquidity stress. It may be qualitative, quantitative, modelled, incomplete or contested and does not establish illiquidity, a realised price change, loss or systemic disruption."@en .
-e:AssetSaleAccount a owl:Class ; rdfs:subClassOf e:MarketTradingSpecification ;
- rdfs:label "Asset sale account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled, hypothetical or disputed asset selling. It is not an executed sale and does not imply that selling is forced, distressed, underpriced or systemically significant."@en .
-e:AssetSalePriceFeedbackHypothesis a owl:Class ; rdfs:subClassOf e:SystemicStressTransmissionHypothesis ;
- rdfs:label "Asset sale price feedback hypothesis"@en ; rdfs:comment "A contextual hypothesis about possible interactions among asset selling, market liquidity, valuation changes and further responses. It does not establish that any sale, price effect, feedback, contagion or amplification occurred."@en .
+e:AssetSalePriceFeedbackHypothesis a owl:Class ;
+    rdfs:label "Asset sale price feedback hypothesis"@en ;
+    rdfs:comment "A contextual hypothesis about possible interactions among asset selling, market liquidity, valuation changes and further responses. It does not establish that any sale, price effect, feedback, contagion or amplification occurred."@en ;
+    rdfs:subClassOf e:SystemicStressTransmissionHypothesis .
 
-e:systemicMarketLiquiditySubject a owl:ObjectProperty ; rdfs:domain e:SystemicMarketLiquidityAssessment ; rdfs:range e:Entity ; rdfs:subPropertyOf e:liquidityTarget, e:systemicLiquidityStressAssessmentSubject ;
- rdfs:label "considers subject in systemic market liquidity assessment"@en ; rdfs:comment "A market, instrument, service, institution or other subject under assessment, without establishing its liquidity or systemic importance."@en .
-e:systemicMarketLiquidityAssetSaleAccount a owl:ObjectProperty ; rdfs:domain e:SystemicMarketLiquidityAssessment ; rdfs:range e:AssetSaleAccount ;
- rdfs:label "considers asset sale account in systemic market liquidity assessment"@en ; rdfs:comment "A possible or reported asset sale considered in a liquidity assessment, not an executed trade or established impact."@en .
-e:systemicMarketLiquidityFeedbackHypothesis a owl:ObjectProperty ; rdfs:domain e:SystemicMarketLiquidityAssessment ; rdfs:range e:AssetSalePriceFeedbackHypothesis ;
- rdfs:label "considers asset sale price feedback hypothesis in systemic market liquidity assessment"@en ; rdfs:comment "A feedback hypothesis considered by the assessment; no feedback or causal effect follows from the link."@en .
-e:systemicMarketLiquidityProposition a owl:ObjectProperty ; rdfs:domain e:SystemicMarketLiquidityAssessment ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicLiquidityStressAssessmentProposition ;
- rdfs:label "considers proposition in systemic market liquidity assessment"@en ; rdfs:comment "An attributed or hypothetical proposition about liquidity, selling or price effects, which is not asserted by association."@en .
-e:assetSaleAccountSubject a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:Entity ;
- rdfs:label "considers subject in asset sale account"@en ; rdfs:comment "A possible seller, intermediary, investor or other participant in the described activity; the link does not establish participation or a sale."@en .
-e:assetSaleAccountAsset a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:Entity ;
- rdfs:label "considers asset in asset sale account"@en ; rdfs:comment "An asset or other item considered in a sale description, without implying ownership, tradability, transfer or a financial-instrument classification."@en .
-e:assetSaleAccountProposition a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:Proposition ;
- rdfs:label "considers proposition in asset sale account"@en ; rdfs:comment "A source-attributed, modelled or hypothetical claim concerning selling or its possible conditions; the claim is not asserted."@en .
-e:assetSaleAccountExecutionEvaluation a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:ExecutionEvaluationRecord ;
- rdfs:label "considers execution evaluation in asset sale account"@en ; rdfs:comment "A related evaluation of possible or reported execution, not evidence that an execution occurred."@en .
-e:assetSaleAccountFinancialDistressAssessment a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:FinancialDistressAssessment ;
- rdfs:label "considers financial distress assessment in asset sale account"@en ; rdfs:comment "A related assessment of financial difficulty; association does not establish distress, a forced sale or any causal relation."@en .
-e:assetSaleAccountContext a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:Context ;
- rdfs:label "has asset sale account context"@en ; rdfs:comment "A context qualifying an asset sale description, without establishing that it applies or occurred."@en .
-e:assetSaleAccountSource a owl:ObjectProperty ; rdfs:domain e:AssetSaleAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "has asset sale account source"@en ; rdfs:comment "A source version associated with the account, without implying that its contents are true."@en .
-e:assetSalePriceFeedbackSaleAccount a owl:ObjectProperty ; rdfs:domain e:AssetSalePriceFeedbackHypothesis ; rdfs:range e:AssetSaleAccount ;
- rdfs:label "considers asset sale account in price feedback hypothesis"@en ; rdfs:comment "A sale description considered in a possible feedback mechanism; no trade or effect follows."@en .
-e:assetSalePriceFeedbackLiquidityEvaluation a owl:ObjectProperty ; rdfs:domain e:AssetSalePriceFeedbackHypothesis ; rdfs:range e:MarketLiquidityEvaluation ;
- rdfs:label "considers market liquidity evaluation in asset sale price feedback hypothesis"@en ; rdfs:comment "A market liquidity evaluation considered in the hypothesis, without establishing a lack of liquidity or a price effect."@en .
-e:assetSalePriceFeedbackProposition a owl:ObjectProperty ; rdfs:domain e:AssetSalePriceFeedbackHypothesis ; rdfs:range e:Proposition ; rdfs:subPropertyOf e:systemicStressTransmissionProposition ;
- rdfs:label "considers proposition in asset sale price feedback hypothesis"@en ; rdfs:comment "A proposed or contested proposition about selling, prices or responses; the link neither asserts it nor proves amplification."@en .
-e:assetSalePriceFeedbackMeasurement a owl:ObjectProperty ; rdfs:domain e:AssetSalePriceFeedbackHypothesis ; rdfs:range e:EconomicMeasurementRecord ;
- rdfs:label "considers measurement in asset sale price feedback hypothesis"@en ; rdfs:comment "A contextual observation, estimate or model output considered in the hypothesis, without establishing its validity, unit, direction or causal interpretation."@en .
-e:assetSalePriceFeedbackAmplificationAssessment a owl:ObjectProperty ; rdfs:domain e:AssetSalePriceFeedbackHypothesis ; rdfs:range e:StressAmplificationAssessment ;
- rdfs:label "considers amplification assessment in asset sale price feedback hypothesis"@en ; rdfs:comment "An associated assessment of possible amplification, without implying the result or the existence of feedback."@en .
+e:SystemicMarketLiquidityAssessment a owl:Class ;
+    rdfs:label "Systemic market liquidity assessment"@en ;
+    rdfs:comment "A contextual evaluation of market liquidity or exchange frictions considered in relation to system-wide liquidity stress. It may be qualitative, quantitative, modelled, incomplete or contested and does not establish illiquidity, a realised price change, loss or systemic disruption."@en ;
+    rdfs:subClassOf e:MarketLiquidityEvaluation,
+        e:SystemicLiquidityStressAssessment .
+
+<urn:effo:general-consolidation:domains/systemic-market-liquidity-and-asset-sale-feedback> a owl:Ontology ;
+    rdfs:label "Systemic market liquidity and asset sale feedback"@en ;
+    rdfs:comment "Contextual assessments of market liquidity, accounts of possible asset sales and hypotheses about price feedback. No trade, loss, price change, contagion or causal finding is established by an account."@en ;
+    rdfs:seeAlso <https://doi.org/10.1007/978-3-319-33930-6>,
+        <https://www.bankofengland.co.uk/financial-stability-in-focus/2023/october-2023>,
+        <https://www.fsb.org/2023/12/revised-policy-recommendations-to-address-structural-vulnerabilities-from-liquidity-mismatch-in-open-ended-funds/> ;
+    owl:imports <urn:effo:general-consolidation:domains/market-microstructure/execution-liquidity>,
+        <urn:effo:general-consolidation:domains/systemic-liquidity-stress-and-financial-distress> .
+

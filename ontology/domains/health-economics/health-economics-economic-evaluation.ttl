@@ -2,45 +2,42 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/health-economics-economic-evaluation> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/health-economics-economic-evaluation/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/domains/health-economics-services-access> ;
- rdfs:label "Health economic evaluation"@en ;
- rdfs:comment "Optional contextual descriptions of health economic evaluations, comparisons, outcome measures and cost accounts. No clinical benefit, observed expenditure, universal valuation method, ratio or funding decision is implied."@en ;
- rdfs:seeAlso <https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/>, <https://www.legislation.gov.uk/uksi/2013/259/contents/made> .
+e:HealthCostAccount a owl:Class ;
+    rdfs:label "Health cost account"@en ;
+    rdfs:comment "Contextual description of reported, estimated, prospective or hypothetical monetary costs or cost components related to health or care; distinct from actual payment and from a physical resource-use account."@en ;
+    rdfs:subClassOf e:InformationContent .
 
-e:HealthEconomicEvaluation a owl:Class ; rdfs:subClassOf e:HealthEconomicAssessment ;
- rdfs:label "Health economic evaluation"@en ; rdfs:comment "Contextual description of a proposed, reported, modelled or hypothetical economic evaluation of health-related alternatives. It is not an executed decision, realised expenditure, verified clinical result or proof of cost effectiveness."@en .
-e:HealthEconomicComparisonAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health economic comparison account"@en ; rdfs:comment "A scoped description of a comparison among health-related alternatives, potentially concerning costs, outcomes, uncertainty or other consequences. It need not be complete or numeric and does not establish dominance, preferred choice or causal validity."@en .
-e:HealthOutcomeMeasureAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health outcome measure account"@en ; rdfs:comment "A contextual description of an observed-as-reported, estimated or modelled measure of a health outcome, distinct from the health state, the outcome itself and any monetary valuation. The method, unit and valuation convention can vary."@en .
-e:HealthCostAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Health cost account"@en ; rdfs:comment "Contextual description of reported, estimated, prospective or hypothetical monetary costs or cost components related to health or care; distinct from actual payment and from a physical resource-use account."@en .
+e:HealthEconomicEvaluation a owl:Class ;
+    rdfs:label "Health economic evaluation"@en ;
+    rdfs:comment "Contextual description of a proposed, reported, modelled or hypothetical economic evaluation of health-related alternatives. It is not an executed decision, realised expenditure, verified clinical result or proof of cost effectiveness."@en ;
+    rdfs:subClassOf e:HealthEconomicAssessment .
 
-e:healthEvaluationComparison a owl:ObjectProperty ; rdfs:domain e:HealthEconomicEvaluation ; rdfs:range e:HealthEconomicComparisonAccount ;
- rdfs:label "has health economic evaluation comparison"@en ; rdfs:comment "A comparison considered in the evaluation, without asserting that it was computed correctly or that one alternative is preferable."@en .
-e:healthEvaluationMethod a owl:ObjectProperty ; rdfs:domain e:HealthEconomicEvaluation ; rdfs:range e:AssessmentMethod ;
- rdfs:label "has health economic evaluation method"@en ; rdfs:comment "A method specified or considered for the evaluation; the link does not establish its execution, suitability or regulatory applicability."@en .
-e:healthEvaluationUncertainty a owl:ObjectProperty ; rdfs:domain e:HealthEconomicEvaluation ; rdfs:range e:UncertaintyDescription ;
- rdfs:label "has health economic evaluation uncertainty"@en ; rdfs:comment "Description of uncertainty considered in the evaluation, which may be qualitative, model-based or non-probabilistic."@en .
-e:healthComparisonCandidateAlternative a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:HealthEconomicAlternativeAccount ;
- rdfs:label "has candidate health comparison alternative"@en ; rdfs:comment "An alternative considered as a candidate in this comparison; no intervention delivery or preferred status follows."@en .
-e:healthComparisonReferenceAlternative a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:HealthEconomicAlternativeAccount ;
- rdfs:label "has reference health comparison alternative"@en ; rdfs:comment "A reference or comparator alternative for this comparison; the role is contextual and does not imply actual provision or a globally privileged baseline."@en .
-e:healthComparisonContext a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:Context ;
- rdfs:label "has health economic comparison context"@en ; rdfs:comment "Time, population, jurisdiction, perspective or other scope of the comparison."@en .
-e:healthComparisonProposition a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:Proposition ;
- rdfs:label "has health economic comparison proposition"@en ; rdfs:comment "A proposed, reported or hypothetical comparison claim, not an assertion of its truth."@en .
-e:healthComparisonOutcomeMeasure a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:HealthOutcomeMeasureAccount ;
- rdfs:label "considers health comparison outcome measure"@en ; rdfs:comment "An outcome measure description considered in the comparison, without implying effect, comparability, validity or a numerical result."@en .
-e:healthComparisonCostAccount a owl:ObjectProperty ; rdfs:domain e:HealthEconomicComparisonAccount ; rdfs:range e:HealthCostAccount ;
- rdfs:label "considers health comparison cost account"@en ; rdfs:comment "Cost description considered in the comparison, not proof of expenditure, complete cost capture or correct attribution."@en .
-e:healthOutcomeMeasureOutcome a owl:ObjectProperty ; rdfs:domain e:HealthOutcomeMeasureAccount ; rdfs:range e:HealthOutcomeAccount ;
- rdfs:label "has measured health outcome account"@en ; rdfs:comment "Outcome description to which the measure relates, without establishing actual improvement or a causal effect."@en .
-e:healthOutcomeMeasureQuantity a owl:ObjectProperty ; rdfs:domain e:HealthOutcomeMeasureAccount ; rdfs:range e:QuantityValue ;
- rdfs:label "has health outcome measure quantity"@en ; rdfs:comment "A separately represented quantity associated with the measure; its unit, method and time basis must be separately specified where known."@en .
-e:healthCostMonetaryMeasurement a owl:ObjectProperty ; rdfs:domain e:HealthCostAccount ; rdfs:range e:MonetaryMeasurement ;
- rdfs:label "has health cost monetary measurement"@en ; rdfs:comment "A monetary measurement considered in the cost account; no actual payment, observed price or correct valuation follows."@en .
-e:healthCostResourceUseAccount a owl:ObjectProperty ; rdfs:domain e:HealthCostAccount ; rdfs:range e:HealthResourceUseAccount ;
- rdfs:label "has related health resource use account"@en ; rdfs:comment "Resource-use description considered in the cost account; the link does not itself supply a unit cost, valuation rule or actual utilisation."@en .
+e:HealthOutcomeMeasureAccount a owl:Class ;
+    rdfs:label "Health outcome measure account"@en ;
+    rdfs:comment "A contextual description of an observed-as-reported, estimated or modelled measure of a health outcome, distinct from the health state, the outcome itself and any monetary valuation. The method, unit and valuation convention can vary."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:healthComparisonCandidateAlternative a owl:ObjectProperty ;
+    rdfs:label "has candidate health comparison alternative"@en ;
+    rdfs:comment "An alternative considered as a candidate in this comparison; no intervention delivery or preferred status follows."@en ;
+    rdfs:domain e:HealthEconomicComparisonAccount ;
+    rdfs:range e:HealthEconomicAlternativeAccount .
+
+e:healthComparisonReferenceAlternative a owl:ObjectProperty ;
+    rdfs:label "has reference health comparison alternative"@en ;
+    rdfs:comment "A reference or comparator alternative for this comparison; the role is contextual and does not imply actual provision or a globally privileged baseline."@en ;
+    rdfs:domain e:HealthEconomicComparisonAccount ;
+    rdfs:range e:HealthEconomicAlternativeAccount .
+
+<urn:effo:general-consolidation:domains/health-economics-economic-evaluation> a owl:Ontology ;
+    rdfs:label "Health economic evaluation"@en ;
+    rdfs:comment "Optional contextual descriptions of health economic evaluations, comparisons, outcome measures and cost accounts. No clinical benefit, observed expenditure, universal valuation method, ratio or funding decision is implied."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/uksi/2013/259/contents/made>,
+        <https://www.nice.org.uk/process/pmg36/chapter/economic-evaluation-2/> ;
+    owl:imports <urn:effo:general-consolidation:domains/health-economics-services-access> .
+
+e:HealthEconomicComparisonAccount a owl:Class ;
+    rdfs:label "Health economic comparison account"@en ;
+    rdfs:comment "A scoped description of a comparison among health-related alternatives, potentially concerning costs, outcomes, uncertainty or other consequences. It need not be complete or numeric and does not establish dominance, preferred choice or causal validity."@en ;
+    rdfs:subClassOf e:InformationContent .
+

@@ -1,22 +1,26 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-<https://w3id.org/effo/ontology/domains/information-economics-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/information-economics-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/decisions>, <https://w3id.org/effo/ontology/domains/signalling-screening> ;
- rdfs:label "Information economics foundations"@en ;
- rdfs:comment "Contextual accounts of information, beliefs and economic decisions, distinct from actual knowledge, empirical facts or established effects."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/8/part/VI/crossheading/compensation/2026-01-19> .
-e:InformationEconomicsAccount a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Information economics account"@en ; rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical information, beliefs, communication or economic decisions; it does not establish knowledge, truth, actual behaviour or causal effects."@en .
-e:InformationStructureAccount a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ; rdfs:label "Information structure account"@en ; rdfs:comment "A contextual description of possible or attributed information availability, observations, uncertainty or information relationships; it does not establish access, knowledge, common knowledge or correct beliefs."@en .
-e:InformationEconomicsAssessment a owl:Class ; rdfs:subClassOf e:InformationEconomicsAccount ; rdfs:label "Information economics assessment"@en ; rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical economic implications of information, beliefs or decisions; no truth, rationality, equilibrium, causation or welfare conclusion follows."@en .
-e:informationEconomicsSubject a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:Entity ; rdfs:label "has information economics subject"@en ; rdfs:comment "A subject considered in an account, including a person, group, model participant or resource; no participation, access or knowledge is inferred."@en .
-e:informationEconomicsContext a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:Context ; rdfs:label "has information economics context"@en ; rdfs:comment "Temporal, institutional, geographical, model or other scope of the account."@en .
-e:informationEconomicsProposition a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:Proposition ; rdfs:label "considers proposition in information economics"@en ; rdfs:comment "A claim or assumption considered in the account, without asserting its truth or its adoption by an agent."@en .
-e:informationEconomicsSource a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:SourceVersion ; rdfs:label "has information economics source"@en ; rdfs:comment "A source version associated with an account; the link does not establish accuracy or support."@en .
-e:informationEconomicsEvidenceAssessment a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:EvidenceAssessment ; rdfs:label "has information economics evidence assessment"@en ; rdfs:comment "An evidence assessment associated with the account, without asserting support or truth."@en .
-e:informationEconomicsStructureAccount a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:InformationStructureAccount ; rdfs:label "considers information structure account"@en ; rdfs:comment "An information-structure description considered by the account; no actual access or knowledge follows."@en .
-e:informationEconomicsBeliefRecord a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:BeliefRecord ; rdfs:label "considers belief record in information economics"@en ; rdfs:comment "An attributed belief record considered by the account, without establishing truth, accuracy or rationality."@en .
-e:informationEconomicsPrivateTypeSpecification a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:PrivateTypeSpecification ; rdfs:label "considers private type specification in information economics"@en ; rdfs:comment "A model-specific private-type description, not an observed characteristic of a person or firm."@en .
-e:informationEconomicsDecisionSituation a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAccount ; rdfs:range e:DecisionSituation ; rdfs:label "considers decision situation in information economics"@en ; rdfs:comment "A scoped decision description; no actual decision or selection follows."@en .
-e:informationEconomicsMechanismRecord a owl:ObjectProperty ; rdfs:domain e:InformationEconomicsAssessment ; rdfs:range e:EconomicMechanismRecord ; rdfs:label "considers mechanism record in information economics assessment"@en ; rdfs:comment "A model-local or attributed mechanism considered in an assessment, without establishing causal effect or empirical validity."@en .
+
+e:InformationEconomicsAssessment a owl:Class ;
+    rdfs:label "Information economics assessment"@en ;
+    rdfs:comment "A contextual assessment of reported, proposed, modelled or hypothetical economic implications of information, beliefs or decisions; no truth, rationality, equilibrium, causation or welfare conclusion follows."@en ;
+    rdfs:subClassOf e:InformationEconomicsAccount .
+
+e:InformationStructureAccount a owl:Class ;
+    rdfs:label "Information structure account"@en ;
+    rdfs:comment "A contextual description of possible or attributed information availability, observations, uncertainty or information relationships; it does not establish access, knowledge, common knowledge or correct beliefs."@en ;
+    rdfs:subClassOf e:InformationEconomicsAccount .
+
+<urn:effo:general-consolidation:domains/information-economics-foundations> a owl:Ontology ;
+    rdfs:label "Information economics foundations"@en ;
+    rdfs:comment "Contextual accounts of information, beliefs and economic decisions, distinct from actual knowledge, empirical facts or established effects."@en ;
+    rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/2000/8/part/VI/crossheading/compensation/2026-01-19> ;
+    owl:imports <urn:effo:general-consolidation:core/decisions>,
+        <urn:effo:general-consolidation:domains/signalling-screening> .
+
+e:InformationEconomicsAccount a owl:Class ;
+    rdfs:label "Information economics account"@en ;
+    rdfs:comment "A contextual description of reported, proposed, modelled or hypothetical information, beliefs, communication or economic decisions; it does not establish knowledge, truth, actual behaviour or causal effects."@en ;
+    rdfs:subClassOf e:InformationContent .
+

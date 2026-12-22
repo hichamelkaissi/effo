@@ -1,0 +1,28 @@
+@prefix effo: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shape: <urn:effo:general-consolidation:shapes:> .
+
+shape:QualifiedRelationRecordShape a sh:NodeShape ;
+    sh:targetClass effo:QualifiedRelationRecord ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path effo:qualifiedRelationSubject ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path effo:qualifiedRelationObject ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI
+    ] ;
+    sh:property [
+        sh:path effo:qualifiedRelationDesignator ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+        sh:class effo:RelationDesignator ;
+        sh:node shape:RelationDesignatorShape
+    ] .
+
+shape:RelationDesignatorShape a sh:NodeShape ;
+    sh:property [
+        sh:path effo:predicateIRI ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:anyURI
+    ] .

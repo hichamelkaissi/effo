@@ -1,514 +1,86 @@
-# FM8: model- and context-conditional portfolio, risk and stochastic-control vocabulary.
-# Candidate optimality and feasibility are assessments, not market events or certified theorems.
 @prefix e: <https://w3id.org/effo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-portfolio-risk-stochastic-control/0.1.0-alpha.7> ;
- owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-fixed-income-term-structures> ;
- rdfs:label "EFFO Financial Mathematics FM8: portfolio, risk and stochastic control"@en ;
- rdfs:comment "Optional, open-ended mathematical decision and risk accounts. Mathematical objectives, feasible sets, control policies and proposed optimality remain model-scoped information; no automatic trading, causal truth, regulatory compliance or unique optimisation criterion follows. Supports unfamiliar mechanisms, data and competing research results."@en ;
- rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>, <https://www.eba.europa.eu/> .
-
-e:FinancialPortfolioDecisionModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalModelAccount ;
- rdfs:label "FinancialPortfolioDecisionModelAccount"@en ;
- rdfs:comment "Scoped mathematical representation of portfolio decisions, holdings or allocations; not a transaction or recommendation."@en .
-
-e:FinancialDecisionObjectiveAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialDecisionObjectiveAccount"@en ;
- rdfs:comment "Candidate mathematical objective, preference criterion or multiobjective relation under identified assumptions."@en .
-
-e:FinancialDecisionFeasibleSetAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialDecisionFeasibleSetAccount"@en ;
- rdfs:comment "Specified feasible set with model-local constraints, not a statement that any candidate can be implemented."@en .
-
-e:FinancialPortfolioAllocationAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialPortfolioAllocationAccount"@en ;
- rdfs:comment "Candidate allocation or exposure mapping, possibly dynamic, incomplete or hypothetical."@en .
-
-e:FinancialRiskFunctionalAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialRiskFunctionalAccount"@en ;
- rdfs:comment "Scoped risk, uncertainty or loss evaluation functional without a mandated measure or axiom system."@en .
-
-e:FinancialRiskPreferenceAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialRiskPreferenceAssessment"@en ;
- rdfs:comment "Conditional comparison of candidate outcomes using an explicitly selected risk or preference order."@en .
-
 e:FinancialCandidateOptimalityAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialCandidateOptimalityAssessment"@en ;
- rdfs:comment "A claimed optimum, bound or certificate relative to a nominated mathematical problem; not independently verified."@en .
-
-e:FinancialDecisionRobustnessAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialDecisionRobustnessAssessment"@en ;
- rdfs:comment "Qualified analysis of sensitivity, distributional ambiguity, adversarial scenarios or model misspecification."@en .
-
-e:FinancialDynamicDecisionPolicyAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialDynamicDecisionPolicyAccount"@en ;
- rdfs:comment "Candidate time- or information-dependent policy; not proof of admissibility, optimality or execution."@en .
-
-e:FinancialStochasticControlModelAccount a owl:Class ;
- rdfs:subClassOf e:FinancialDynamicModelAccount ;
- rdfs:label "FinancialStochasticControlModelAccount"@en ;
- rdfs:comment "Scoped controlled stochastic or nonstandard dynamics, permitting unobserved states, jumps and unknown mechanisms."@en .
-
-e:FinancialValueFunctionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalResultAccount ;
- rdfs:label "FinancialValueFunctionAccount"@en ;
- rdfs:comment "Candidate conditional value function or value relation, not a financial asset valuation or realised gain."@en .
-
-e:FinancialStoppingDecisionAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
- rdfs:label "FinancialStoppingDecisionAccount"@en ;
- rdfs:comment "Proposed stopping or intervention condition relative to information and admissible rules; not an observed decision."@en .
+    rdfs:label "FinancialCandidateOptimalityAssessment"@en ;
+    rdfs:comment "A claimed optimum, bound or certificate relative to a nominated mathematical problem; not independently verified."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
 e:FinancialDecisionConstraintAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialDecisionConstraintAssessment"@en ;
- rdfs:comment "Assessment of financial, mathematical, operational or regulatory limits for a particular decision context."@en .
+    rdfs:label "FinancialDecisionConstraintAssessment"@en ;
+    rdfs:comment "Assessment of financial, mathematical, operational or regulatory limits for a particular decision context."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
 
-e:FinancialRiskModelComparisonAccount a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
- rdfs:label "FinancialRiskModelComparisonAccount"@en ;
- rdfs:comment "Contextual comparison of portfolio risk models, optimisation methods or competing accounts."@en .
+e:FinancialDecisionFeasibleSetAccount a owl:Class ;
+    rdfs:label "FinancialDecisionFeasibleSetAccount"@en ;
+    rdfs:comment "Specified feasible set with model-local constraints, not a statement that any candidate can be implemented."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialDecisionObjectiveAccount a owl:Class ;
+    rdfs:label "FinancialDecisionObjectiveAccount"@en ;
+    rdfs:comment "Candidate mathematical objective, preference criterion or multiobjective relation under identified assumptions."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialDecisionRobustnessAssessment a owl:Class ;
+    rdfs:label "FinancialDecisionRobustnessAssessment"@en ;
+    rdfs:comment "Qualified analysis of sensitivity, distributional ambiguity, adversarial scenarios or model misspecification."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialDynamicDecisionPolicyAccount a owl:Class ;
+    rdfs:label "FinancialDynamicDecisionPolicyAccount"@en ;
+    rdfs:comment "Candidate time- or information-dependent policy; not proof of admissibility, optimality or execution."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialPortfolioAllocationAccount a owl:Class ;
+    rdfs:label "FinancialPortfolioAllocationAccount"@en ;
+    rdfs:comment "Candidate allocation or exposure mapping, possibly dynamic, incomplete or hypothetical."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialPortfolioDecisionModelAccount a owl:Class ;
+    rdfs:label "FinancialPortfolioDecisionModelAccount"@en ;
+    rdfs:comment "Scoped mathematical representation of portfolio decisions, holdings or allocations; not a transaction or recommendation."@en ;
+    rdfs:subClassOf e:FinancialMathematicalModelAccount .
 
 e:FinancialRiskEvidenceAssessment a owl:Class ;
- rdfs:subClassOf e:FinancialMathematicalValidationAssessment ;
- rdfs:label "FinancialRiskEvidenceAssessment"@en ;
- rdfs:comment "Source-qualified challenge or corroboration of risk or decision claims with data and uncertainty."@en .
+    rdfs:label "FinancialRiskEvidenceAssessment"@en ;
+    rdfs:comment "Source-qualified challenge or corroboration of risk or decision claims with data and uncertainty."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialRiskFunctionalAccount a owl:Class ;
+    rdfs:label "FinancialRiskFunctionalAccount"@en ;
+    rdfs:comment "Scoped risk, uncertainty or loss evaluation functional without a mandated measure or axiom system."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialRiskModelComparisonAccount a owl:Class ;
+    rdfs:label "FinancialRiskModelComparisonAccount"@en ;
+    rdfs:comment "Contextual comparison of portfolio risk models, optimisation methods or competing accounts."@en ;
+    rdfs:subClassOf e:FinancialMathematicalMethodComparison .
+
+e:FinancialRiskPreferenceAssessment a owl:Class ;
+    rdfs:label "FinancialRiskPreferenceAssessment"@en ;
+    rdfs:comment "Conditional comparison of candidate outcomes using an explicitly selected risk or preference order."@en ;
+    rdfs:subClassOf e:FinancialMathematicalValidationAssessment .
+
+e:FinancialStochasticControlModelAccount a owl:Class ;
+    rdfs:label "FinancialStochasticControlModelAccount"@en ;
+    rdfs:comment "Scoped controlled stochastic or nonstandard dynamics, permitting unobserved states, jumps and unknown mechanisms."@en ;
+    rdfs:subClassOf e:FinancialDynamicModelAccount .
+
+e:FinancialStoppingDecisionAccount a owl:Class ;
+    rdfs:label "FinancialStoppingDecisionAccount"@en ;
+    rdfs:comment "Proposed stopping or intervention condition relative to information and admissible rules; not an observed decision."@en ;
+    rdfs:subClassOf e:FinancialMathematicalStructureAccount .
+
+e:FinancialValueFunctionAccount a owl:Class ;
+    rdfs:label "FinancialValueFunctionAccount"@en ;
+    rdfs:comment "Candidate conditional value function or value relation, not a financial asset valuation or realised gain."@en ;
+    rdfs:subClassOf e:FinancialMathematicalResultAccount .
+
+<urn:effo:general-consolidation:domains/financial-mathematics-portfolio-risk-stochastic-control> a owl:Ontology ;
+    rdfs:label "EFFO Financial Mathematics FM8: portfolio, risk and stochastic control"@en ;
+    rdfs:comment "Optional, open-ended mathematical decision and risk accounts. Mathematical objectives, feasible sets, control policies and proposed optimality remain model-scoped information; no automatic trading, causal truth, regulatory compliance or unique optimisation criterion follows. Supports unfamiliar mechanisms, data and competing research results."@en ;
+    rdfs:seeAlso <https://www.eba.europa.eu/>,
+        <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm> ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-mathematics-fixed-income-term-structures> .
 
-e:financialPortfolioDecisionModelAccountSubject a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:Entity ;
- rdfs:label "financialPortfolioDecisionModelAccountSubject"@en ;
- rdfs:comment "Portfolio or other decision subject."@en .
-
-e:financialPortfolioDecisionModelAccountAllocation a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:FinancialPortfolioAllocationAccount ;
- rdfs:label "financialPortfolioDecisionModelAccountAllocation"@en ;
- rdfs:comment "Candidate allocation, not a realised position."@en .
-
-e:financialPortfolioDecisionModelAccountObjective a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:FinancialDecisionObjectiveAccount ;
- rdfs:label "financialPortfolioDecisionModelAccountObjective"@en ;
- rdfs:comment "Optional competing decision criterion."@en .
-
-e:financialPortfolioDecisionModelAccountFeasibleSet a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:FinancialDecisionFeasibleSetAccount ;
- rdfs:label "financialPortfolioDecisionModelAccountFeasibleSet"@en ;
- rdfs:comment "Stated mathematical constraints."@en .
-
-e:financialPortfolioDecisionModelAccountInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPortfolioDecisionModelAccountInformation"@en ;
- rdfs:comment "Information available at decision time."@en .
-
-e:financialPortfolioDecisionModelAccountModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:ModelSpecification ;
- rdfs:label "financialPortfolioDecisionModelAccountModel"@en ;
- rdfs:comment "Applicable formal model."@en .
-
-e:financialPortfolioDecisionModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioDecisionModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialPortfolioDecisionModelAccountSource"@en ;
- rdfs:comment "Versioned evidence or research source."@en .
-
-e:financialDecisionObjectiveAccountCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionObjectiveAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDecisionObjectiveAccountCriterion"@en ;
- rdfs:comment "Utility, loss, preference or novel criterion."@en .
-
-e:financialDecisionObjectiveAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionObjectiveAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialDecisionObjectiveAccountAssumption"@en ;
- rdfs:comment "Explicit assumptions behind the objective."@en .
-
-e:financialDecisionObjectiveAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionObjectiveAccount ; rdfs:range e:Context ;
- rdfs:label "financialDecisionObjectiveAccountContext"@en ;
- rdfs:comment "Decision interpretation and scope."@en .
-
-e:financialDecisionObjectiveAccountPreference a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionObjectiveAccount ; rdfs:range e:PreferenceRelationRecord ;
- rdfs:label "financialDecisionObjectiveAccountPreference"@en ;
- rdfs:comment "Optional existing EFFO preference record."@en .
-
-e:financialDecisionFeasibleSetAccountConstraint a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionFeasibleSetAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialDecisionFeasibleSetAccountConstraint"@en ;
- rdfs:comment "Candidate mathematical or institutional constraint; not guaranteed satisfied."@en .
-
-e:financialDecisionFeasibleSetAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionFeasibleSetAccount ; rdfs:range e:Context ;
- rdfs:label "financialDecisionFeasibleSetAccountContext"@en ;
- rdfs:comment "Time and applicability."@en .
-
-e:financialDecisionFeasibleSetAccountAdmissibility a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionFeasibleSetAccount ; rdfs:range e:FinancialAdmissibleStrategyAccount ;
- rdfs:label "financialDecisionFeasibleSetAccountAdmissibility"@en ;
- rdfs:comment "Related FM5 strategy admissibility account."@en .
-
-e:financialDecisionFeasibleSetAccountUncertainty a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionFeasibleSetAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDecisionFeasibleSetAccountUncertainty"@en ;
- rdfs:comment "Specification or uncertainty about constraints."@en .
-
-e:financialPortfolioAllocationAccountComponent a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioAllocationAccount ; rdfs:range e:Entity ;
- rdfs:label "financialPortfolioAllocationAccountComponent"@en ;
- rdfs:comment "Assets, risk factors, obligations or other components."@en .
-
-e:financialPortfolioAllocationAccountWeight a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioAllocationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPortfolioAllocationAccountWeight"@en ;
- rdfs:comment "Symbolic or numerical representation of allocation weight."@en .
-
-e:financialPortfolioAllocationAccountHorizon a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioAllocationAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialPortfolioAllocationAccountHorizon"@en ;
- rdfs:comment "Timing of proposed allocation."@en .
-
-e:financialPortfolioAllocationAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialPortfolioAllocationAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialPortfolioAllocationAccountCondition"@en ;
- rdfs:comment "Condition on allocation or its implementation."@en .
-
-e:financialRiskFunctionalAccountDomain a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRiskFunctionalAccountDomain"@en ;
- rdfs:comment "Candidate losses, distributions, path spaces or outcomes."@en .
-
-e:financialRiskFunctionalAccountCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRiskFunctionalAccountCriterion"@en ;
- rdfs:comment "Risk measure functional and mathematical definitions."@en .
-
-e:financialRiskFunctionalAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialRiskFunctionalAccountAssumption"@en ;
- rdfs:comment "Conditions for the risk evaluation."@en .
-
-e:financialRiskFunctionalAccountModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:FinancialUncertaintyModelAccount ;
- rdfs:label "financialRiskFunctionalAccountModel"@en ;
- rdfs:comment "Related FM3 uncertainty description."@en .
-
-e:financialRiskFunctionalAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRiskFunctionalAccountEvidence"@en ;
- rdfs:comment "Evidence used to evaluate a risk account."@en .
-
-e:financialRiskFunctionalAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskFunctionalAccount ; rdfs:range e:Context ;
- rdfs:label "financialRiskFunctionalAccountContext"@en ;
- rdfs:comment "Interpretation, risk horizon and units."@en .
-
-e:financialRiskPreferenceAssessmentCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskPreferenceAssessment ; rdfs:range e:FinancialPortfolioAllocationAccount ;
- rdfs:label "financialRiskPreferenceAssessmentCandidate"@en ;
- rdfs:comment "Portfolio or outcome being compared."@en .
-
-e:financialRiskPreferenceAssessmentAlternative a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskPreferenceAssessment ; rdfs:range e:FinancialPortfolioAllocationAccount ;
- rdfs:label "financialRiskPreferenceAssessmentAlternative"@en ;
- rdfs:comment "Comparison candidate."@en .
-
-e:financialRiskPreferenceAssessmentCriterion a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskPreferenceAssessment ; rdfs:range e:FinancialDecisionObjectiveAccount ;
- rdfs:label "financialRiskPreferenceAssessmentCriterion"@en ;
- rdfs:comment "Explicit preference or risk criterion."@en .
-
-e:financialRiskPreferenceAssessmentQualification a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskPreferenceAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialRiskPreferenceAssessmentQualification"@en ;
- rdfs:comment "Conditional assessment, not universal dominance."@en .
-
-e:financialOptimisationProblemAccountObjective a owl:ObjectProperty ;
- rdfs:domain e:OptimisationProblem ; rdfs:range e:FinancialDecisionObjectiveAccount ;
- rdfs:label "financialOptimisationProblemAccountObjective"@en ;
- rdfs:comment "Chosen objective, possibly several."@en .
-
-e:financialOptimisationProblemAccountFeasibleSet a owl:ObjectProperty ;
- rdfs:domain e:OptimisationProblem ; rdfs:range e:FinancialDecisionFeasibleSetAccount ;
- rdfs:label "financialOptimisationProblemAccountFeasibleSet"@en ;
- rdfs:comment "Candidate feasible constraints."@en .
-
-e:financialOptimisationProblemAccountDecisionVariable a owl:ObjectProperty ;
- rdfs:domain e:OptimisationProblem ; rdfs:range e:InformationContent ;
- rdfs:label "financialOptimisationProblemAccountDecisionVariable"@en ;
- rdfs:comment "Decision quantities or policy functions."@en .
-
-
-e:financialOptimisationProblemAccountAssumption a owl:ObjectProperty ;
- rdfs:domain e:OptimisationProblem ; rdfs:range e:FinancialModelAssumptionAccount ;
- rdfs:label "financialOptimisationProblemAccountAssumption"@en ;
- rdfs:comment "Premises of decision problem."@en .
-
-e:financialOptimisationProblemAccountContext a owl:ObjectProperty ;
- rdfs:domain e:OptimisationProblem ; rdfs:range e:Context ;
- rdfs:label "financialOptimisationProblemAccountContext"@en ;
- rdfs:comment "Information and applicability scope."@en .
-
-e:financialCandidateOptimalityAssessmentProblem a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:OptimisationProblem ;
- rdfs:label "financialCandidateOptimalityAssessmentProblem"@en ;
- rdfs:comment "Problem against which optimality is evaluated."@en .
-
-e:financialCandidateOptimalityAssessmentCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialCandidateOptimalityAssessmentCandidate"@en ;
- rdfs:comment "Candidate portfolio, stopping policy or control."@en .
-
-e:financialCandidateOptimalityAssessmentCertificate a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialCandidateOptimalityAssessmentCertificate"@en ;
- rdfs:comment "Optional proof, algorithm, dual bound or argument."@en .
-
-e:financialCandidateOptimalityAssessmentGap a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialCandidateOptimalityAssessmentGap"@en ;
- rdfs:comment "Optional residual or approximation gap."@en .
-
-e:financialCandidateOptimalityAssessmentCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialCandidateOptimalityAssessmentCondition"@en ;
- rdfs:comment "Hypotheses supporting proposed optimality."@en .
-
-e:financialCandidateOptimalityAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:FinancialCandidateOptimalityAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialCandidateOptimalityAssessmentChallenge"@en ;
- rdfs:comment "Counterexample, numerical challenge or observation."@en .
-
-e:financialDecisionRobustnessAssessmentModel a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRobustnessAssessment ; rdfs:range e:OptimisationProblem ;
- rdfs:label "financialDecisionRobustnessAssessmentModel"@en ;
- rdfs:comment "Nominal decision problem."@en .
-
-e:financialDecisionRobustnessAssessmentAmbiguity a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRobustnessAssessment ; rdfs:range e:FinancialUncertaintyModelAccount ;
- rdfs:label "financialDecisionRobustnessAssessmentAmbiguity"@en ;
- rdfs:comment "Alternative distribution or unknown law."@en .
-
-e:financialDecisionRobustnessAssessmentScenario a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRobustnessAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialDecisionRobustnessAssessmentScenario"@en ;
- rdfs:comment "Perturbation, stress or adversarial setting."@en .
-
-e:financialDecisionRobustnessAssessmentResult a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRobustnessAssessment ; rdfs:range e:FinancialMathematicalResultAccount ;
- rdfs:label "financialDecisionRobustnessAssessmentResult"@en ;
- rdfs:comment "Conditional robustness finding."@en .
-
-e:financialDecisionRobustnessAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionRobustnessAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDecisionRobustnessAssessmentEvidence"@en ;
- rdfs:comment "Evidence including tests or counterexamples."@en .
-
-e:financialDynamicDecisionPolicyAccountControl a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicDecisionPolicyAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicDecisionPolicyAccountControl"@en ;
- rdfs:comment "Action or decision rule representation."@en .
-
-e:financialDynamicDecisionPolicyAccountInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicDecisionPolicyAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicDecisionPolicyAccountInformation"@en ;
- rdfs:comment "Available information or adaptedness conditions."@en .
-
-e:financialDynamicDecisionPolicyAccountAdmissibility a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicDecisionPolicyAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialDynamicDecisionPolicyAccountAdmissibility"@en ;
- rdfs:comment "Explicit admissibility conditions, not asserted true."@en .
-
-e:financialDynamicDecisionPolicyAccountHorizon a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicDecisionPolicyAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialDynamicDecisionPolicyAccountHorizon"@en ;
- rdfs:comment "Decision dates and horizon."@en .
-
-e:financialDynamicDecisionPolicyAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDynamicDecisionPolicyAccount ; rdfs:range e:Context ;
- rdfs:label "financialDynamicDecisionPolicyAccountContext"@en ;
- rdfs:comment "Decision-maker and market conditions."@en .
-
-e:financialStochasticControlModelAccountDynamics a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:FinancialDynamicEquationSpecification ;
- rdfs:label "financialStochasticControlModelAccountDynamics"@en ;
- rdfs:comment "FM4 equation or dynamic mechanism."@en .
-
-e:financialStochasticControlModelAccountPolicy a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:FinancialDynamicDecisionPolicyAccount ;
- rdfs:label "financialStochasticControlModelAccountPolicy"@en ;
- rdfs:comment "Candidate state-dependent policy."@en .
-
-e:financialStochasticControlModelAccountNoise a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
- rdfs:label "financialStochasticControlModelAccountNoise"@en ;
- rdfs:comment "FM3 process or uncertain driver."@en .
-
-e:financialStochasticControlModelAccountObjective a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:FinancialDecisionObjectiveAccount ;
- rdfs:label "financialStochasticControlModelAccountObjective"@en ;
- rdfs:comment "Selected objective or cost."@en .
-
-e:financialStochasticControlModelAccountConstraint a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:FinancialDecisionFeasibleSetAccount ;
- rdfs:label "financialStochasticControlModelAccountConstraint"@en ;
- rdfs:comment "Modelled constraints."@en .
-
-e:financialStochasticControlModelAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:Context ;
- rdfs:label "financialStochasticControlModelAccountContext"@en ;
- rdfs:comment "Horizon and information setting."@en .
-
-e:financialStochasticControlModelAccountSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialStochasticControlModelAccount ; rdfs:range e:SourceVersion ;
- rdfs:label "financialStochasticControlModelAccountSource"@en ;
- rdfs:comment "Source of proposed dynamics."@en .
-
-e:financialValueFunctionAccountProblem a owl:ObjectProperty ;
- rdfs:domain e:FinancialValueFunctionAccount ; rdfs:range e:OptimisationProblem ;
- rdfs:label "financialValueFunctionAccountProblem"@en ;
- rdfs:comment "Associated decision problem."@en .
-
-e:financialValueFunctionAccountPolicy a owl:ObjectProperty ;
- rdfs:domain e:FinancialValueFunctionAccount ; rdfs:range e:FinancialDynamicDecisionPolicyAccount ;
- rdfs:label "financialValueFunctionAccountPolicy"@en ;
- rdfs:comment "Candidate policy used for value relation."@en .
-
-e:financialValueFunctionAccountRepresentation a owl:ObjectProperty ;
- rdfs:domain e:FinancialValueFunctionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialValueFunctionAccountRepresentation"@en ;
- rdfs:comment "Expression, recursion, PDE or novel representation."@en .
-
-e:financialValueFunctionAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialValueFunctionAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialValueFunctionAccountCondition"@en ;
- rdfs:comment "Conditional hypotheses."@en .
-
-e:financialValueFunctionAccountApproximation a owl:ObjectProperty ;
- rdfs:domain e:FinancialValueFunctionAccount ; rdfs:range e:FinancialDynamicApproximationAccount ;
- rdfs:label "financialValueFunctionAccountApproximation"@en ;
- rdfs:comment "Related FM4 numerical approximation."@en .
-
-e:financialStoppingDecisionAccountPolicy a owl:ObjectProperty ;
- rdfs:domain e:FinancialStoppingDecisionAccount ; rdfs:range e:FinancialDynamicDecisionPolicyAccount ;
- rdfs:label "financialStoppingDecisionAccountPolicy"@en ;
- rdfs:comment "Stopping policy or rule."@en .
-
-e:financialStoppingDecisionAccountInformation a owl:ObjectProperty ;
- rdfs:domain e:FinancialStoppingDecisionAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialStoppingDecisionAccountInformation"@en ;
- rdfs:comment "Information relevant to stopping decision."@en .
-
-e:financialStoppingDecisionAccountPayoff a owl:ObjectProperty ;
- rdfs:domain e:FinancialStoppingDecisionAccount ; rdfs:range e:PayoffSpecification ;
- rdfs:label "financialStoppingDecisionAccountPayoff"@en ;
- rdfs:comment "Related potential payoff; no exercise inferred."@en .
-
-e:financialStoppingDecisionAccountCondition a owl:ObjectProperty ;
- rdfs:domain e:FinancialStoppingDecisionAccount ; rdfs:range e:Proposition ;
- rdfs:label "financialStoppingDecisionAccountCondition"@en ;
- rdfs:comment "Candidate stopping condition."@en .
-
-e:financialStoppingDecisionAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialStoppingDecisionAccount ; rdfs:range e:Context ;
- rdfs:label "financialStoppingDecisionAccountContext"@en ;
- rdfs:comment "Time horizon and decision conditions."@en .
-
-e:financialDecisionConstraintAssessmentProblem a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionConstraintAssessment ; rdfs:range e:OptimisationProblem ;
- rdfs:label "financialDecisionConstraintAssessmentProblem"@en ;
- rdfs:comment "Scoped decision problem under review."@en .
-
-e:financialDecisionConstraintAssessmentRule a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionConstraintAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialDecisionConstraintAssessmentRule"@en ;
- rdfs:comment "Potential binding mathematical or regulatory rule."@en .
-
-e:financialDecisionConstraintAssessmentEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionConstraintAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDecisionConstraintAssessmentEvidence"@en ;
- rdfs:comment "Support for feasibility assessment."@en .
-
-e:financialDecisionConstraintAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialDecisionConstraintAssessment ; rdfs:range e:Context ;
- rdfs:label "financialDecisionConstraintAssessmentContext"@en ;
- rdfs:comment "Institutional and legal applicability."@en .
-
-e:financialRiskModelComparisonAccountCandidate a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskModelComparisonAccount ; rdfs:range e:ModelSpecification ;
- rdfs:label "financialRiskModelComparisonAccountCandidate"@en ;
- rdfs:comment "Model or framework considered."@en .
-
-e:financialRiskModelComparisonAccountMetric a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskModelComparisonAccount ; rdfs:range e:InformationContent ;
- rdfs:label "financialRiskModelComparisonAccountMetric"@en ;
- rdfs:comment "Model comparison criterion."@en .
-
-e:financialRiskModelComparisonAccountEvidence a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskModelComparisonAccount ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRiskModelComparisonAccountEvidence"@en ;
- rdfs:comment "Independent corroboration or disconfirmation."@en .
-
-e:financialRiskModelComparisonAccountContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskModelComparisonAccount ; rdfs:range e:Context ;
- rdfs:label "financialRiskModelComparisonAccountContext"@en ;
- rdfs:comment "Population, purpose and data setting."@en .
-
-e:financialRiskEvidenceAssessmentClaim a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskEvidenceAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialRiskEvidenceAssessmentClaim"@en ;
- rdfs:comment "Proposition evaluated, rather than asserted."@en .
-
-e:financialRiskEvidenceAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskEvidenceAssessment ; rdfs:range e:SourceVersion ;
- rdfs:label "financialRiskEvidenceAssessmentSource"@en ;
- rdfs:comment "Versioned source or experiment."@en .
-
-e:financialRiskEvidenceAssessmentObservation a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskEvidenceAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRiskEvidenceAssessmentObservation"@en ;
- rdfs:comment "Observed evidence, not a theorem."@en .
-
-e:financialRiskEvidenceAssessmentDefeater a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskEvidenceAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialRiskEvidenceAssessmentDefeater"@en ;
- rdfs:comment "Counterevidence or epistemic defeater."@en .
-
-e:financialRiskEvidenceAssessmentContext a owl:ObjectProperty ;
- rdfs:domain e:FinancialRiskEvidenceAssessment ; rdfs:range e:Context ;
- rdfs:label "financialRiskEvidenceAssessmentContext"@en ;
- rdfs:comment "Scope qualifying an assessment of financial risk evidence."@en .
-
-
-e:financialDecisionRegulatoryReviewRequirement a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:Proposition ;
- rdfs:label "financialDecisionRegulatoryReviewRequirement"@en ;
- rdfs:comment "Reported regulatory requirement awaiting applicability checks."@en .
-
-e:financialDecisionRegulatoryReviewPortfolio a owl:ObjectProperty ;
- rdfs:domain e:FinancialMathematicalRegulatoryAssessment ; rdfs:range e:FinancialPortfolioDecisionModelAccount ;
- rdfs:label "financialDecisionRegulatoryReviewPortfolio"@en ;
- rdfs:comment "Decision problem considered."@en .
-
-e:financialDecisionGeneralisationAssessmentSource a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialDecisionGeneralisationAssessmentSource"@en ;
- rdfs:comment "Original mathematical structure or report."@en .
-
-e:financialDecisionGeneralisationAssessmentTarget a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:InformationContent ;
- rdfs:label "financialDecisionGeneralisationAssessmentTarget"@en ;
- rdfs:comment "Unfamiliar target domain or problem."@en .
-
-e:financialDecisionGeneralisationAssessmentChallenge a owl:ObjectProperty ;
- rdfs:domain e:ContextTransferAssessment ; rdfs:range e:EvidenceItem ;
- rdfs:label "financialDecisionGeneralisationAssessmentChallenge"@en ;
- rdfs:comment "Possible counterexample or limitation."@en .

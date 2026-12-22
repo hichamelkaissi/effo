@@ -2,33 +2,37 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/effo/ontology/domains/real-estate-urban-economics-foundations> a owl:Ontology ;
- owl:versionIRI <https://w3id.org/effo/ontology/domains/real-estate-urban-economics-foundations/0.1.0-alpha.1> ;
- owl:imports <https://w3id.org/effo/ontology/core/activities>, <https://w3id.org/effo/ontology/core/measurement> ;
- rdfs:label "Real estate and urban economics foundations"@en ;
- rdfs:comment "Opt-in foundations for land, structures, markets and contextual descriptions of land use and spatial interaction. Classification does not establish ownership, market value, legal use, causal relations or empirical truth."@en ;
- rdfs:seeAlso <https://www.legislation.gov.uk/ukpga/1990/8/section/55>, <https://www.legislation.gov.uk/ukpga/2002/9/contents>, <https://mitpress.mit.edu/9780262016360/lectures-on-urban-economics/> .
+e:BuiltStructure a owl:Class ;
+    rdfs:label "Built structure"@en ;
+    rdfs:comment "Identifiable constructed physical structure, independently of the land, title, tenancy, intended use and valuation associated with it."@en ;
+    rdfs:subClassOf e:PersistentEntity .
 
-e:LandArea a owl:Class ; rdfs:subClassOf e:PersistentEntity ;
- rdfs:label "Land area"@en ; rdfs:comment "Identifiable area of land considered at a specified scale; its boundaries, use, economic status and legal rights may be uncertain or change over time."@en .
-e:BuiltStructure a owl:Class ; rdfs:subClassOf e:PersistentEntity ;
- rdfs:label "Built structure"@en ; rdfs:comment "Identifiable constructed physical structure, independently of the land, title, tenancy, intended use and valuation associated with it."@en .
-e:RealEstateMarket a owl:Class ; rdfs:subClassOf e:Market ;
- rdfs:label "Real estate market"@en ; rdfs:comment "Identified setting for possible exchange of interests in land or built structures; no transaction, market equilibrium or uniform price follows."@en .
-e:LandUseAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Land use account"@en ; rdfs:comment "Contextual description of actual, proposed, reported or hypothetical use of land or structures; neither an actual use nor planning permission follows from the description."@en .
-e:SpatialInteractionAccount a owl:Class ; rdfs:subClassOf e:InformationContent ;
- rdfs:label "Spatial interaction account"@en ; rdfs:comment "Contextual account of a reported, modelled or possible spatial relationship between referents, including proximity, accessibility, movement and dependence; the relation, causation and its interpretation require separate support."@en .
+e:LandArea a owl:Class ;
+    rdfs:label "Land area"@en ;
+    rdfs:comment "Identifiable area of land considered at a specified scale; its boundaries, use, economic status and legal rights may be uncertain or change over time."@en ;
+    rdfs:subClassOf e:PersistentEntity .
 
-e:landUseAccountSubject a owl:ObjectProperty ; rdfs:domain e:LandUseAccount ; rdfs:range e:Entity ;
- rdfs:label "has land use account subject"@en ; rdfs:comment "Land, structure or other subject considered, without implying ownership or actual use."@en .
-e:landUseAccountContext a owl:ObjectProperty ; rdfs:domain e:LandUseAccount ; rdfs:range e:Context ;
- rdfs:label "has land use account context"@en ; rdfs:comment "Time, place, institutional or other scope of the description; not automatic legal applicability."@en .
-e:landUseAccountProposition a owl:ObjectProperty ; rdfs:domain e:LandUseAccount ; rdfs:range e:Proposition ;
- rdfs:label "has land use account proposition"@en ; rdfs:comment "Reported or modelled proposition about land use; not an assertion that it is true."@en .
-e:spatialInteractionReferent a owl:ObjectProperty ; rdfs:domain e:SpatialInteractionAccount ; rdfs:range e:Entity ;
- rdfs:label "has spatial interaction referent"@en ; rdfs:comment "Subject considered in a spatial relationship; does not assign a directional role, actual location or causal influence."@en .
-e:spatialInteractionContext a owl:ObjectProperty ; rdfs:domain e:SpatialInteractionAccount ; rdfs:range e:Context ;
- rdfs:label "has spatial interaction context"@en ; rdfs:comment "Scope qualifying the spatial account, including scale, geography, time or model setting."@en .
-e:spatialInteractionProposition a owl:ObjectProperty ; rdfs:domain e:SpatialInteractionAccount ; rdfs:range e:Proposition ;
- rdfs:label "has spatial interaction proposition"@en ; rdfs:comment "Proposition considered in a spatial account, not an assertion that the relationship or explanation holds."@en .
+e:LandUseAccount a owl:Class ;
+    rdfs:label "Land use account"@en ;
+    rdfs:comment "Contextual description of actual, proposed, reported or hypothetical use of land or structures; neither an actual use nor planning permission follows from the description."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:RealEstateMarket a owl:Class ;
+    rdfs:label "Real estate market"@en ;
+    rdfs:comment "Identified setting for possible exchange of interests in land or built structures; no transaction, market equilibrium or uniform price follows."@en ;
+    rdfs:subClassOf e:Market .
+
+e:SpatialInteractionAccount a owl:Class ;
+    rdfs:label "Spatial interaction account"@en ;
+    rdfs:comment "Contextual account of a reported, modelled or possible spatial relationship between referents, including proximity, accessibility, movement and dependence; the relation, causation and its interpretation require separate support."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+<urn:effo:general-consolidation:domains/real-estate-urban-economics-foundations> a owl:Ontology ;
+    rdfs:label "Real estate and urban economics foundations"@en ;
+    rdfs:comment "Opt-in foundations for land, structures, markets and contextual descriptions of land use and spatial interaction. Classification does not establish ownership, market value, legal use, causal relations or empirical truth."@en ;
+    rdfs:seeAlso <https://mitpress.mit.edu/9780262016360/lectures-on-urban-economics/>,
+        <https://www.legislation.gov.uk/ukpga/1990/8/section/55>,
+        <https://www.legislation.gov.uk/ukpga/2002/9/contents> ;
+    owl:imports <urn:effo:general-consolidation:core/activities>,
+        <urn:effo:general-consolidation:core/measurement> .
+
