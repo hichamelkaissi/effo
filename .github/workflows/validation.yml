@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -38,6 +40,27 @@ jobs:
         run: python -m scripts.check_architecture_baseline --check --json > validation-results/architecture.json
       - name: Check vocabulary and import coherence
         run: python -m scripts.check_ontology_coherence --check --json > validation-results/ontology-coherence.json
+      - name: Verify retirement compatibility and package authoring profiles
+        if: github.event_name == 'pull_request'
+        env:
+          EFFO_RETIREMENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$EFFO_RETIREMENT_BASE" HEAD -- registry/governance/property-retirements.json ontology/compatibility/; then
+            exit 0
+          fi
+          python -m scripts.check_retirement_compatibility --baseline "$EFFO_RETIREMENT_BASE" \
+            > validation-results/property-retirements.json
+          mkdir -p authoring-distribution
+          python -m scripts.build_alpha_candidate \
+            --select https://w3id.org/effo/ontology/profiles/effo-evidence-authoring \
+            --output authoring-distribution/effo-evidence-authoring.zip
+      - name: Upload the consolidated authoring bundle
+        if: success() && hashFiles('authoring-distribution/effo-evidence-authoring.zip') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: effo-evidence-authoring
+          path: authoring-distribution/effo-evidence-authoring.zip
+          if-no-files-found: error
       - name: Upload Python and SHACL evidence
         if: always()
         uses: actions/upload-artifact@v6

@@ -14,6 +14,7 @@ MODULES = (
     "ontology/extensions/epistemology/analytical-reference-query-mappings.ttl",
     "ontology/compatibility/actuarial-finance-insurance/evidence-query-mappings.ttl",
     "ontology/compatibility/actuarial-finance-insurance/assessment-and-challenge-evidence-query-mappings.ttl",
+    "ontology/compatibility/institutional-economics-economic-history/historical-assessment-evidence-query-mappings.ttl",
 )
 
 
