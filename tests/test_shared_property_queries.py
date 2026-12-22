@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 E = Namespace("https://w3id.org/effo/")
 EX = Namespace("https://example.org/shared-property-queries/")
 PROFILE = str(E) + "ontology/profiles/effo-shared-property-queries"
-FOUNDATION = str(E) + "ontology/shared-reference-properties"
+FOUNDATION = str(E) + "ontology/extensions/epistemology/shared-reference-properties"
 FAMILIES = {E.hasScopeContext, E.hasDocumentarySource, E.referencesProposition, E.hasSubjectMatter}
 
 
@@ -27,7 +27,7 @@ def profile_graphs():
 
 def test_shared_reference_vocabulary_can_load_without_domain_modules():
     modules, imports, _ = profile_graphs()
-    paths = [item["path"] for item in plan(modules, [FOUNDATION])]
+    paths = [item["path"] for item in plan(modules, modules[FOUNDATION]["imports"])]
     assert all(path.startswith("ontology/foundations/") for path in paths)
     for prop in FAMILIES:
         assert (prop, RDF.type, OWL.ObjectProperty) in imports
