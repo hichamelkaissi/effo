@@ -1,0 +1,81 @@
+name: OWL profile validation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/owl-profile-validation.yml'
+      - 'tools/owl-validation/**'
+      - 'scripts/inspect_ontology_modules.py'
+  schedule:
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  isolated-owl-profiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - id: effo_java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
+      - name: Restore compatible Maven cache on a changed dependency key
+        if: ${{ steps.effo_java.outputs['cache-hit'] != 'true' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.effo_java.outputs['cache-primary-key'] }}
+          restore-keys: |
+            setup-java-Linux-x64-maven-
+      - name: Plan standalone ontology import closures
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python - <<'PY'
+          from pathlib import Path
+          from scripts.inspect_ontology_modules import inventory, plan
+
+          modules = inventory(Path.cwd())
+          plan(modules, modules)
+          dependencies = {iri for record in modules.values() for iri in record['imports']}
+          advertised = {iri for iri, record in modules.items()
+                        if record['path'].startswith('ontology/profiles/')
+                        or record['path'] == 'ontology/effo.ttl'}
+          roots = sorted(advertised | (modules.keys() - dependencies))
+          output = Path('validation-results')
+          output.mkdir(exist_ok=True)
+          with (output / 'owl-ontology-catalogue.tsv').open('w', encoding='utf-8') as catalogue:
+              for iri, record in sorted(modules.items()):
+                  catalogue.write(f"{iri}\t{record['path']}\n")
+          with (output / 'owl-profile-plan.tsv').open('w', encoding='utf-8') as manifest:
+              for root in roots:
+                  members = [record['iri'] for record in plan(modules, [root])]
+                  manifest.write('\t'.join([root, *members]) + '\n')
+          print(f'Planned {len(roots)} isolated entry points across {len(modules)} ontology modules.')
+          PY
+      - name: Validate OWL 2 DL and run HermiT for every planned entry point
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec -Dexec.executable=java \
+            "-Dexec.args=-classpath %classpath org.effo.validation.OwlProfileSweep $GITHUB_WORKSPACE $GITHUB_WORKSPACE/validation-results/owl-ontology-catalogue.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-plan.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-results.tsv" \
+            2>&1 | tee validation-results/owl-profile-sweep.log
+      - name: Upload isolated profile results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: owl-profile-results
+          path: validation-results/
+          if-no-files-found: error

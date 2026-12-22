@@ -184,6 +184,8 @@ python -m pytest tests -q --strict-markers -o xfail_strict=true
 
 [Foundation validation](.github/workflows/validation.yml) runs the Python and SHACL contracts and an independent OWL 2 DL and HermiT job. The Python suite includes a positive and negative entailment case for each published domain, SHACL mutations of valid records, qualified graph export, and the historical architecture locks. Successful reasoning over these authored cases is engineering evidence. Scientific evaluation still requires independent cases.
 
+The separate [OWL profile validation](.github/workflows/owl-profile-validation.yml) workflow checks each standalone profile and any additional local import heads. It resolves each closure offline and reports OWL 2 DL conformance, consistency and named-class satisfiability for each entry point.
+
 The standalone validation tools use shared examples from [`validation/examples/`](validation/examples/). Historical test reports and locks refer to the suite at the commit recorded in those artefacts.
 
 ## Repository map
