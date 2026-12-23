@@ -17,17 +17,7 @@ EFFO treats knowledge as something that can be traced, questioned and interprete
 
 ## Connected knowledge and reasoning
 
-```mermaid
-flowchart TB
-    S["Sources and observations"] --> K["EFFO knowledge graph"]
-    D["Specialist domain concepts"] --> K
-    P["Shared parent concepts"] --> D
-    K --> C["Attributed claims and explanations"]
-    K --> M["Models, assumptions and evidence"]
-    C <--> M
-    K --> Q["Reasoning and cross-domain queries"]
-    Q --> U["Conditional findings and open questions"]
-```
+![EFFO knowledge graph connects sources and specialist concepts to claims, models, evidence and cross-domain reasoning.](assets/effo-knowledge-diagram.png)
 
 EFFO connects specialist vocabularies across economics and finance. A graph can link an instrument, institution or transaction to observations and theories about it, while distinguishing the subject from a source's claims.
 
