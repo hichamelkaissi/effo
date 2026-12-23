@@ -1,0 +1,38 @@
+name: Prepare complete ontology
+on:
+  push:
+    branches: [publish-effo-version-1]
+permissions:
+  contents: write
+jobs:
+  export:
+    if: "!contains(github.event.head_commit.message, '[ontology-export]')"
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m scripts.effo_migrate schema effo-complete.ttl
+      - name: Check export vocabulary
+        run: |
+          python - <<'PY'
+          from rdflib import Graph, OWL, RDF, URIRef
+          graph = Graph().parse("effo-complete.ttl", format="turtle")
+          for kind, expected in [(OWL.Class, 1905), (OWL.ObjectProperty, 493), (OWL.DatatypeProperty, 251)]:
+              terms = {term for term in graph.subjects(RDF.type, kind)
+                       if isinstance(term, URIRef) and str(term).startswith("https://w3id.org/effo/")}
+              assert len(terms) == expected, (kind, len(terms), expected)
+          assert not list(graph.triples((None, OWL.imports, None)))
+          print(f"Verified {len(graph)} triples and the complete vocabulary")
+          PY
+      - name: Commit export
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add effo-complete.ttl
+          git commit -m "[ontology-export] Publish complete EFFO ontology"
+          git push
