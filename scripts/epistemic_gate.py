@@ -16,15 +16,26 @@ def status(graph, record, predicate):
     return None
 
 
-def decide(graph, use, proposition, scope, record):
+def decide(graph, use, proposition, scope, record, *, explain=False):
     """scope is the cited source version for attribution, the review context otherwise."""
     grounds = {record}
     limitations = set()
 
+    premises = {}
+    evidence = {}
+    challenges = set()
+    warrants = {}
+    model = None
+
     def result(decision, reason):
-        return {"decision": decision, "reason": reason, "use": use,
+        answer = {"decision": decision, "reason": reason, "use": use,
                 "proposition": str(proposition), "scope": str(scope),
                 "grounds": sorted(map(str, grounds)), "limitations": sorted(limitations)}
+        if explain:
+            answer.update(record=str(record), model=str(model) if model is not None else None,
+                          premises=premises, evidence=evidence, warrants=warrants,
+                          challenges=sorted(map(str, challenges)))
+        return answer
 
     def one(subject, predicate):
         return _single_iri(graph, subject, predicate)
@@ -61,6 +72,8 @@ def decide(graph, use, proposition, scope, record):
                     and one(assessment, E.modelAssumptionAssessment) == model):
                 grounds.update((assessment, premise))
                 states[premise].add(status(graph, assessment, E.assumptionDisposition))
+        premises.update({str(term): sorted(value for value in states[term] if value is not None)
+                         for term in sorted(required, key=str)})
         if any("rejected" in values for values in states.values()):
             return result("blocked-for-application", "A required premise has a recorded rejection.")
         overall = set(map(str, graph.objects(record, E.premiseApplicabilityStatus)))
@@ -83,24 +96,31 @@ def decide(graph, use, proposition, scope, record):
     if any(status(graph, r, E.guardianDispositionStatus) != "supported" for r in reviews):
         grounds.update(reviews)
         return result("unresolved", "The snapshot contains competing or incomplete dispositions.")
-    warrants = set(graph.objects(record, E.guardianDispositionWarrant))
-    if not warrants:
+    reviewed_warrants = set(graph.objects(record, E.guardianDispositionWarrant))
+    if not reviewed_warrants:
         return result("unresolved", "No reviewed causal-identification warrant.")
-    for warrant in sorted(warrants, key=str):
+    for warrant in sorted(reviewed_warrants, key=str):
         grounds.add(warrant)
         limitations.update(map(str, graph.objects(warrant, E.guardianWarrantLimitation)))
-        grounds.update(graph.objects(warrant, E.guardianWarrantPremise))
-        challenges = set(graph.subjects(E.guardianChallengeWarrant, warrant))
+        warrant_premises = set(graph.objects(warrant, E.guardianWarrantPremise))
+        warrants[str(warrant)] = sorted(map(str, warrant_premises))
+        grounds.update(warrant_premises)
+        challenges.update(graph.subjects(E.guardianChallengeWarrant, warrant))
         grounds.update(challenges)
-        evidence = set(graph.objects(warrant, E.guardianWarrantEvidence))
+        items = set(graph.objects(warrant, E.guardianWarrantEvidence))
+        if explain:
+            for item in sorted(items, key=str):
+                source = one(item, E.evidenceSource)
+                if typed(item, E.EvidenceItem) and source is not None and typed(source, E.SourceVersion):
+                    evidence[str(item)] = str(source)
         if (challenges or not typed(warrant, E.GuardianInferenceWarrant)
                 or not typed(warrant, E.CausalIdentificationArgument)
                 or one(warrant, E.guardianWarrantConclusion) != proposition
                 or one(warrant, E.guardianWarrantContext) != scope
                 or status(graph, warrant, E.guardianWarrantDisposition) != "supported"
-                or not any(graph.objects(warrant, E.guardianWarrantPremise)) or not evidence):
+                or not warrant_premises or not items):
             return result("unresolved", "A warrant lacks causal grounds or has a recorded challenge.")
-        for item in sorted(evidence, key=str):
+        for item in sorted(items, key=str):
             source = one(item, E.evidenceSource)
             if source is None or not typed(source, E.SourceVersion) or not typed(item, E.EvidenceItem):
                 return result("unresolved", "Warrant evidence lacks identifiable source-version provenance.")

@@ -35,7 +35,9 @@ A caller proposes a use, proposition, scope and record. The [gate](scripts/epist
 python -m scripts.epistemic_gate reviewed.ttl attribution urn:claim:1 urn:source:v1 urn:assertion:1
 ```
 
-For `attribution`, scope identifies the source version. For `model` and `empirical-cause`, it identifies the evaluation context. The JSON decision names its grounds and limitations. Release code must honour the decision and carry the attribution, conditions or review qualifications into the answer. A model review checks explicitly registered scoped-rule premises. A causal review requires its warrants to be explicitly typed as both `GuardianInferenceWarrant` and `CausalIdentificationArgument`. Missing grounds leave a use unresolved. A rejected premise blocks the specific application. Human review establishes graph accuracy and the correspondence between a source passage and its structured proposition.
+Attribution checks the cited source version. Model use requires adopted premises in the specified context. Empirical causality requires a reviewed causal-identification warrant and traceable evidence. The JSON decision reports grounds and limitations. Human review establishes correspondence with the source passage.
+
+The [answer X-ray](docs/answer-xray.md) applies the gate to the final wording, including headlines. It identifies omitted assumptions, lost attribution and unsupported steps between claims. Unrecognised wording stays open for review.
 
 ## Ontology at a glance
 
