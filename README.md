@@ -27,6 +27,16 @@ EFFO connects specialist vocabularies across economics and finance. A graph can 
 
 EFFO also provides a foundation for language-model agents that extract claims, build knowledge graphs and use symbolic reasoning. Controlled tests exercise the ontology. Measuring the effect on LLM extraction and reasoning is a separate evaluation.
 
+### Epistemic gate
+
+A caller proposes a use, proposition, scope and record. The [gate](scripts/epistemic_gate.py) checks them against a current, independently reviewed Turtle snapshot. Supply the snapshot separately from the agent's proposal. For example:
+
+```bash
+python -m scripts.epistemic_gate reviewed.ttl attribution urn:claim:1 urn:source:v1 urn:assertion:1
+```
+
+For `attribution`, scope identifies the source version. For `model` and `empirical-cause`, it identifies the evaluation context. The JSON decision names its grounds and limitations. Release code must honour the decision and carry the attribution, conditions or review qualifications into the answer. A model review checks explicitly registered scoped-rule premises. A causal review requires its warrants to be explicitly typed as both `GuardianInferenceWarrant` and `CausalIdentificationArgument`. Missing grounds leave a use unresolved. A rejected premise blocks the specific application. Human review establishes graph accuracy and the correspondence between a source passage and its structured proposition.
+
 ## Ontology at a glance
 
 | Active authoring vocabulary | Count |
