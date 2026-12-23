@@ -15,21 +15,21 @@
 
 A source can accurately report a finding while leaving its causal explanation open. EFFO gives the claim, its source and the assessment of its grounds distinct identities, so a graph can retain competing explanations and unanswered questions.
 
-## From evidence to reasoned knowledge
+## Connected knowledge and reasoning
 
 ```mermaid
 flowchart TB
-    S["Papers, disclosures and observations"] --> A["Attributed claims"]
-    E["Economic and financial concepts"] --> A
-    A --> R["Model or inference application"]
-    M["Models and assumptions"] --> R
-    V["Evidence and challenges"] --> R
-    R --> C["Contextual assessment"]
-    C --> Q["Knowledge graph and cross-domain queries"]
-    C --> U["Unresolved or conditional conclusions"]
+    S["Sources and observations"] --> K["EFFO knowledge graph"]
+    D["Specialist domain concepts"] --> K
+    P["Shared parent concepts"] --> D
+    K --> C["Attributed claims and explanations"]
+    K --> M["Models, assumptions and evidence"]
+    C <--> M
+    K --> Q["Reasoning and cross-domain queries"]
+    Q --> U["Conditional findings and open questions"]
 ```
 
-The diagram shows a possible workflow. EFFO represents the economic subject and the grounds for a claim. An application can combine those records with OWL reasoning and SHACL validation to examine what follows under stated conditions.
+The graph connects economic subjects to their sources, claims and grounds for assessment. Shared parents connect specialist concepts across domains. Applications can use OWL reasoning and SHACL validation to examine records under stated conditions.
 
 For example, a financial-network paper and a growth-model paper can each specify parameters using their specialist classes. Their common parent, `ModelParameterSpecification`, supports a query across both domains. A proposition's source, assumptions and assessment remain available to inspect.
 
