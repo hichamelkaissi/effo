@@ -1,14 +1,19 @@
-"""Run EFFO's OWLAPI / HermiT validator on the markup ABox and release TBox."""
+"""Run EFFO's OWLAPI / HermiT validator on a literature case and the released EFFO ontology."""
+import argparse
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
-import sys
 
 from rdflib import Graph
 from rdflib.namespace import OWL, RDF
 
-repo = Path(sys.argv[1]).resolve()
-case = Path(__file__).with_name("case.ttl")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("checkout", type=Path, help="EFFO repository checkout")
+parser.add_argument("case", type=Path, nargs="?", default=Path(__file__).with_name("case.ttl"),
+                    help="Turtle case graph (defaults to the markup case)")
+args = parser.parse_args()
+repo = args.checkout.resolve()
+case = args.case.resolve()
 schema = Graph().parse(repo/"effo-complete.ttl", format="turtle")
 graph = schema + Graph().parse(case, format="turtle")
 ontology_iri, = graph.subjects(RDF.type, OWL.Ontology)
@@ -27,4 +32,4 @@ with TemporaryDirectory(prefix="effo-case-") as folder:
     subprocess.run(command, check=True)
     lines = report.read_text().splitlines()
     assert len(lines) == 2 and lines[1].split("\t")[:3] == [str(ontology_iri), "1", "PASS"], lines
-    print("Case + released ontology: OWL 2 DL; HermiT consistent; zero unsatisfiable named classes.")
+    print(f"{case.name} + released ontology: OWL 2 DL; HermiT consistent; zero unsatisfiable named classes.")

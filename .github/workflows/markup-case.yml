@@ -1,4 +1,4 @@
-name: Published markup case
+name: EFFO literature cases
 on:
   push:
     branches: [main]
@@ -33,3 +33,9 @@ jobs:
         run: python replication/standalone-paper/paper_check.py .
       - name: Check OWL 2 DL profile and HermiT consistency on the combined graph
         run: python replication/standalone-paper/run_owl.py .
+      - name: Validate systemic-risk roles and provenance with SHACL
+        run: python replication/standalone-paper/risk_shapes.py
+      - name: Check systemic-risk decisions and the answer X-ray
+        run: python replication/standalone-paper/risk_check.py .
+      - name: Check the systemic-risk graph with the released ontology in OWL 2 DL and HermiT
+        run: python replication/standalone-paper/run_owl.py . replication/standalone-paper/risk_case.ttl

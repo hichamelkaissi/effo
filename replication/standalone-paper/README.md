@@ -19,6 +19,20 @@ python paper_check.py effo
 
 The gate admits ten attributions and documentary agreement on the reported US trend. Independent corroboration remains unresolved, and the dependence trace identifies the source of the cited estimate. The graph distinguishes the US single-year level from French period-average levels. The answer X-ray checks a four-sentence synthesis, supports the first three sentences and holds the last sentence at zero-based character offsets [255, 330). The three-sentence revision is released. The complete wording and span assertions appear in [paper_check.py](paper_check.py).
 
+## Systemic-risk literature case
+
+[risk_case.ttl](risk_case.ttl) connects passages from Hicham El Kaissi’s working paper [arXiv:2611.38328v1](https://arxiv.org/abs/2611.38328v1) and Bryan Hardy, Felipe Saffie and Ina Simonovska’s *Journal of Financial Economics* article [doi:10.1016/j.jfineco.2026.104311](https://doi.org/10.1016/j.jfineco.2026.104311). The four-bank model compares early repayment across liability networks with the same bank-level totals (§VI.A, Table 2). The empirical article estimates how exposed non-exporting suppliers’ receivables and cash respond to depreciation (§4, Table 8 and the discussion on pp. 12–13). The authors’ interpretation of advance payment terms has a separate record from the estimates.
+
+Run the following commands from the package directory in the environment described above. The OWL check also requires Java 17 and Maven.
+
+```sh
+python risk_check.py effo
+python risk_shapes.py
+python run_owl.py effo risk_case.ttl
+```
+
+The [case checks](risk_check.py) evaluate source attributions, a conditional model conclusion, a scoped association, an interpretation of the results and a proposed empirical transfer. All ten attributions pass. The answer X-ray supports the first three sentences and holds the claim of empirical confirmation of bank deferral at character offsets [587, 709). Deleting that sentence releases the synthesis. In a separate control, even a favourable transfer status and a candidate warrant citing the source evidence leave the bridge unresolved without evidence from the target setting. The [case-specific shapes](risk-shapes.ttl) test passage provenance, role assignment, the direction of cash from the actor’s perspective, and the relevant measures and dataset. Four controlled changes delete a locator, reverse the supplier’s role, reverse the bank’s cash leg or delete the panel dataset. Each must produce a violation on the affected node and property. The roles and direction values are explicit case annotations. The checks use the recorded graph without a language model or access to firm-level microdata.
+
 ## Controlled study and inventory
 
 ```sh

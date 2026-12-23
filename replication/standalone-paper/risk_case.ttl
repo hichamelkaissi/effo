@@ -1,0 +1,185 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <urn:effo:gate:> .
+@prefix adopt: <urn:effo:empirical-adoption:> .
+@prefix x: <urn:effo-paper:risk:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix arxiv: <https://arxiv.org/abs/> .
+@prefix jfe: <https://doi.org/10.1016/j.jfineco.2026.> .
+
+# Source versions, with separate records for the working paper and journal article.
+arxiv:2611.38328v1 a e:SourceVersion ;
+  dct:issued "2026" ; dct:type "Working paper, arXiv version 1, 27 November 2026" ;
+  dct:creator "Hicham El Kaissi" ;
+  dct:title "Strategic Repayment on Graphons: Which Payment Freezes Survive Network Sampling" .
+jfe:104311 a e:SourceVersion ; dct:issued "2026" ; dct:type "Journal article, Journal of Financial Economics 183, article 104311" ;
+  dct:creator "Bryan Hardy", "Felipe Saffie", "Ina Simonovska" ;
+  dct:title "Firm-to-firm financial linkages and dollar risk transmission" ;
+  dct:relation <https://data.mendeley.com/datasets/3dyx688tz9/2> .
+
+x:gAbstract a e:ProvenanceRecord ; e:sourceVersion arxiv:2611.38328v1 ;
+  e:sourceLocator "p. 1, abstract, opening sentence" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "banks can defer payments they can afford" ] .
+x:gIntro a e:ProvenanceRecord ; e:sourceVersion arxiv:2611.38328v1 ;
+  e:sourceLocator "p. 1, section I, opening paragraph, terminal settlement" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "paid in full at the final date" ] .
+x:gTable a e:ProvenanceRecord ; e:sourceVersion arxiv:2611.38328v1 ;
+  e:sourceLocator "p. 15, section VI.A, Table 2 and immediately following paragraph" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "Least aggregate repayment" ] .
+x:jData a e:ProvenanceRecord ; e:sourceVersion jfe:104311 ;
+  e:sourceLocator "p. 3, section 2, second paragraph on the quarterly firm panel" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "Capital IQ dataset" ] .
+x:jAmounts a e:ProvenanceRecord ; e:sourceVersion jfe:104311 ;
+  e:sourceLocator "p. 12, section 4, Testable Prediction 2, worked 10% depreciation and 17% exposure scenario; Table 8, columns 1, 3 and 4 on p. 13" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "decline in accounts receivable" ] .
+x:jTiming a e:ProvenanceRecord ; e:sourceVersion jfe:104311 ;
+  e:sourceLocator "p. 12, section 4, Testable Prediction 2, interpretation immediately following the receivables and cash calculation" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "requesting more cash in advance" ] .
+x:jT8 a e:ProvenanceRecord ; e:sourceVersion jfe:104311 ;
+  e:sourceLocator "p. 13, Table 8, columns 1–4 and notes on exposure, fixed effects, and sample quarters" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "Dependent variable in columns" ] .
+x:jBuffer a e:ProvenanceRecord ; e:sourceVersion jfe:104311 ;
+  e:sourceLocator "p. 2, introduction, paragraph interpreting adjustment magnitudes" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "absorb most of the shock" ] .
+
+# Assertions versus the propositions asserted. Numerical values are linked below.
+x:gDelay a e:AssertionRecord ; e:representationSource arxiv:2611.38328v1 ; e:hasProvenance x:gAbstract ; e:assertsContent x:earlyDeferral .
+x:gTerminal a e:AssertionRecord ; e:representationSource arxiv:2611.38328v1 ; e:hasProvenance x:gIntro ; e:assertsContent x:terminalSettlementPossible .
+x:gBounds a e:AssertionRecord ; e:representationSource arxiv:2611.38328v1 ; e:hasProvenance x:gTable ; e:assertsContent x:leastRepaymentRange .
+x:gClearing a e:AssertionRecord ; e:representationSource arxiv:2611.38328v1 ; e:hasProvenance x:gTable ; e:assertsContent x:mechanicalFull .
+x:gMargins a e:AssertionRecord ; e:representationSource arxiv:2611.38328v1 ; e:hasProvenance x:gTable ; e:assertsContent x:fixedMargins .
+x:jPanel a e:AssertionRecord ; e:representationSource jfe:104311 ; e:hasProvenance x:jData ; e:assertsContent x:firmPanel .
+x:jBalances a e:AssertionRecord ; e:representationSource jfe:104311 ; e:hasProvenance x:jAmounts ; e:assertsContent x:receivablesCashChange .
+x:jProfits a e:AssertionRecord ; e:representationSource jfe:104311 ; e:hasProvenance x:jAmounts ; e:assertsContent x:profitChange .
+x:jAdvance a e:AssertionRecord ; e:representationSource jfe:104311 ; e:hasProvenance x:jTiming ; e:assertsContent x:advanceInterpretation .
+x:jAbsorption a e:AssertionRecord ; e:representationSource jfe:104311 ; e:hasProvenance x:jBuffer ; e:assertsContent x:partialTransmission .
+
+x:earlyDeferral a e:Proposition ; rdfs:label "In the two-date model a debtor bank can defer an affordable payment to retain cash for an interim funding need." .
+x:terminalSettlementPossible a e:Proposition ; rdfs:label "Deferred interbank principal can still be repaid in full at terminal settlement." .
+x:leastRepaymentRange a e:Proposition ; rdfs:label "In the specified four-bank comparison, the least equilibrium early repayment fraction ranges from 0.5 to 1 across feasible liability networks with common margins." .
+x:mechanicalFull a e:Proposition ; rdfs:label "Mechanical clearing uniquely yields full early payment across this feasible set." .
+x:fixedMargins a e:Proposition ; rdfs:label "Every bank in the four-bank example has one unit of total nominal liabilities and one unit of nominal claims, held fixed across reconstructions." .
+x:firmPanel a e:Proposition ; rdfs:label "The cross-country estimates use quarterly Capital IQ data on large non-financial firms in 19 emerging markets." .
+x:receivablesCashChange a e:Proposition ; rdfs:label "For a non-exporter with net FX exposure of 17% of assets, a 10% local-currency depreciation implies receivables lower by 0.14 and cash higher by 0.17 percentage points of assets relative to an unexposed firm." .
+x:profitChange a e:Proposition ; rdfs:label "In the same calibration quarterly profits are lower by about 0.4 percentage points of assets relative to an unexposed non-exporter." .
+x:advanceInterpretation a e:Proposition ; rdfs:label "The balance-sheet adjustments are consistent with exposed suppliers asking buyers for more cash in advance on sales." .
+x:partialTransmission a e:Proposition ; rdfs:label "In their sample, the authors interpret the relative adjustments as evidence that exposed firms absorb most of the shock and pass through part via trade credit." .
+
+# The two economic roles and prospective payment legs are graph data, not executed payments.
+# x:actorRole, x:cashLeg, x:payerRole, and x:payeeRole qualify the comparison locally.
+x:bankReading a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:gDelay ;
+  e:scopedReferentInterpretationRecordProposition x:earlyDeferral ;
+  e:scopedReferentInterpretationRecordCandidateReferent x:outgoingExistingPayment ;
+  e:scopedReferentInterpretationRecordContext x:gModelContext ; e:scopedReferentInterpretationRecordModel x:fourBankModel ;
+  g:operationalMeasure x:earlyRepaymentFraction ; x:actorRole x:bankDebtorAssignment ; x:cashLeg x:outgoingExistingPayment .
+x:supplierReading a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:jAdvance ;
+  e:scopedReferentInterpretationRecordProposition x:advanceInterpretation ;
+  e:scopedReferentInterpretationRecordCandidateReferent x:incomingSalePayment ;
+  e:scopedReferentInterpretationRecordContext x:jStudyContext ;
+  g:operationalMeasure x:tradeCreditEvidenceMeasures ; g:dataset x:capitalIQPanel ;
+  x:actorRole x:supplierCreditorAssignment ; x:cashLeg x:incomingSalePayment .
+
+x:Debtor a e:EconomicRoleType ; rdfs:label "debtor" .
+x:Creditor a e:EconomicRoleType ; rdfs:label "creditor" .
+x:bankDebtorAssignment a e:EconomicRoleAssignment ; e:roleBearer x:modelDebtorBank ; e:roleType x:Debtor ; e:assignmentContext x:gModelContext .
+x:bankCreditorAssignment a e:EconomicRoleAssignment ; e:roleBearer x:modelCreditorBank ; e:roleType x:Creditor ; e:assignmentContext x:gModelContext .
+x:supplierCreditorAssignment a e:EconomicRoleAssignment ; e:roleBearer x:representativeSupplier ; e:roleType x:Creditor ; e:assignmentContext x:jStudyContext .
+x:buyerDebtorAssignment a e:EconomicRoleAssignment ; e:roleBearer x:representativeBuyer ; e:roleType x:Debtor ; e:assignmentContext x:jStudyContext .
+x:modelDebtorBank rdfs:label "Paying bank in the model" .
+x:modelCreditorBank rdfs:label "Bank holding the interbank claim in the model" .
+x:representativeSupplier rdfs:label "Non-financial supplier on the selling side of the trade-credit interpretation" .
+x:representativeBuyer rdfs:label "Customer on the purchasing side of that interpretation" .
+x:outgoingExistingPayment a x:CashflowLegDescription ; x:payerRole x:bankDebtorAssignment ; x:payeeRole x:bankCreditorAssignment ;
+  x:timingChange x:laterOnExistingDebt ; rdfs:label "Possible deferral of outgoing interbank principal from early to final settlement" .
+x:incomingSalePayment a x:CashflowLegDescription ; x:payerRole x:buyerDebtorAssignment ; x:payeeRole x:supplierCreditorAssignment ;
+  x:timingChange x:earlierOnSales ; rdfs:label "Inferred request for more incoming cash in advance on sales" .
+x:laterOnExistingDebt rdfs:label "Later payment of existing debt" .
+x:earlierOnSales rdfs:label "More payment up front on sales" .
+
+# The reconstruction result is a finite economic example in the graphon working paper.
+# Its model role is scoped to its reported game, parameters, and common margins.
+x:gModelContext a e:Context ; rdfs:label "Section VI.A, common-margin four-bank two-date model" .
+x:fourBankModel a e:FinancialNetworkStrategicRepaymentModel ; rdfs:label "Four-bank strategic settlement model" ;
+  e:financialNetworkStrategicRepaymentModelSnapshot x:separateCyclesNetwork,x:alternatingCycleNetwork .
+x:separateCyclesNetwork a e:FinancialNetworkSnapshot ; dct:source x:gTable ; rdfs:label "A–B and C–D separate cycles" .
+x:alternatingCycleNetwork a e:FinancialNetworkSnapshot ; dct:source x:gTable ; rdfs:label "A–C–B–D–A alternating cycle" .
+x:earlyRepaymentFraction a e:QuantityKind ; rdfs:label "Nominal-liability-weighted proportion of principal repaid at date 0, evaluated at the least equilibrium" .
+x:fourBankBestResponses a e:Proposition ;
+  rdfs:label "At the stated parameters the two clearing banks repay fully; each fragile dealer's best reply to unit-debtor repayment u is clip(-1/5 + 3u/2)." .
+x:gApplication a e:ConditionalRuleApplicationAssessment ; e:ruleApplicationAssessmentModel x:fourBankModel ;
+  e:ruleApplicationAssessmentRule x:gRule ; e:ruleApplicationCandidateConclusion x:leastRepaymentRange ;
+  e:ruleApplicationAssessmentContext x:gModelContext ; e:ruleApplicationPremiseAssessment x:gA1,x:gA2 ;
+  e:premiseApplicabilityStatus "assumptions-satisfied" ; dct:source x:gTable .
+x:gRule a e:ScopedInferenceRule ; e:ruleSpecification x:fourBankModel ; e:ruleContext x:gModelContext ;
+  e:rulePremise x:fixedMargins,x:fourBankBestResponses ; e:ruleConclusion x:leastRepaymentRange .
+x:gA1 a e:AssumptionAssessment ; e:assessedProposition x:fixedMargins ; e:modelAssumptionAssessment x:fourBankModel ; e:assumptionDisposition "adopted" .
+x:gA2 a e:AssumptionAssessment ; e:assessedProposition x:fourBankBestResponses ; e:modelAssumptionAssessment x:fourBankModel ; e:assumptionDisposition "adopted" .
+
+x:gBounds e:referencesAccount x:separateCyclesResult,x:alternatingCycleResult .
+x:separateCyclesResult a e:InformationContent ; e:referencesModelSpecification x:fourBankModel ;
+  x:reportedQuantity x:half ; dct:source x:separateCyclesNetwork ; rdfs:label "Separate cycles A-B and C-D: least aggregate early repayment" .
+x:alternatingCycleResult a e:InformationContent ; e:referencesModelSpecification x:fourBankModel ;
+  x:reportedQuantity x:full ; dct:source x:alternatingCycleNetwork ; rdfs:label "Alternating cycle A-C-B-D-A: least aggregate early repayment" .
+x:half a e:QuantityValue ; e:quantityNumber 0.50 ; e:quantityUnit x:principalFraction .
+x:full a e:QuantityValue ; e:quantityNumber 1.00 ; e:quantityUnit x:principalFraction .
+x:principalFraction a e:QuantityUnit ; rdfs:label "proportion of nominal interbank principal" .
+
+# Reported empirical scenario, conditional on a 10% depreciation and 17% net exposure.
+x:jStudyContext a e:EpistemicEvaluationContext, e:Context ;
+  rdfs:label "Non-exporting firms in Hardy et al., Table 8, cols. 1–4" ; e:referencePeriod x:panelPeriod ;
+  x:depreciationFraction 0.10 ; x:netFXExposureToAssets 0.17 .
+x:panelPeriod a e:TemporalContext ; rdfs:label "2006Q1 to 2021Q1 (Table 8 sample)" .
+x:capitalIQPanel a e:StatisticalDataset ; rdfs:label "Firm-quarter Capital IQ panel of large non-financial firms across 19 emerging markets" ;
+  dct:source x:jData ; dct:relation <https://data.mendeley.com/datasets/3dyx688tz9/2> .
+x:tradeCreditEvidenceMeasures a e:StatisticalInference ; e:inferenceDataset x:capitalIQPanel ;
+  e:inferenceMethod x:fxInteraction ; dct:source x:jT8 ; dct:hasPart x:arEstimate,x:cashEstimate,x:profitEstimate .
+x:fxInteraction a e:AssessmentMethod ; rdfs:label "Firm and country-industry-time fixed effects; lagged net FX exposure interacted with local-currency depreciation. Outcomes include receivables/assets, cash/assets and profits/assets." .
+x:jBalances e:referencesAccount x:arEstimate,x:cashEstimate . x:jProfits e:referencesAccount x:profitEstimate .
+x:arEstimate a e:StatisticalEstimate ; e:estimateProcedure x:tradeCreditEvidenceMeasures ; e:estimateQuantity x:arMagnitude .
+x:cashEstimate a e:StatisticalEstimate ; e:estimateProcedure x:tradeCreditEvidenceMeasures ; e:estimateQuantity x:cashMagnitude .
+x:profitEstimate a e:StatisticalEstimate ; e:estimateProcedure x:tradeCreditEvidenceMeasures ; e:estimateQuantity x:profitMagnitude .
+x:arMagnitude a e:QuantityValue ; e:quantityNumber -0.14 ; e:quantityUnit x:ppAssets .
+x:cashMagnitude a e:QuantityValue ; e:quantityNumber 0.17 ; e:quantityUnit x:ppAssets .
+x:profitMagnitude a e:QuantityValue ; e:quantityNumber -0.4 ; e:quantityUnit x:ppAssets .
+x:ppAssets a e:QuantityUnit ; rdfs:label "percentage points of assets, exposed versus unexposed scenario" .
+x:jEvidence a e:EvidenceItem ; e:evidenceSource jfe:104311 ; dct:source x:jAmounts,x:jT8 ; g:dataset x:capitalIQPanel .
+x:jAssociation a e:AssociationMechanismRecord ; e:mechanismClaim x:receivablesCashChange ; e:mechanismContext x:jStudyContext ; e:mechanismEvidence x:jEvidence .
+x:jRole a e:ScientificRoleAssignment ; e:scientificRole e:HypothesisRole ; e:roleContent x:advanceInterpretation ; e:roleContext x:jStudyContext ; dct:source x:jTiming .
+x:creditSupplyCaveat a e:CandidateDefeaterRecord ; e:candidateDefeaterChallengeKind "undercutting" ;
+  e:candidateDefeaterTargetProposition x:advanceInterpretation ; dct:source jfe:104311 ;
+  dct:bibliographicCitation "p. 12, section 4, paragraph on firm-level credit supply shocks, immediately before discussion of Table 8" ;
+  rdfs:comment "The authors consider whether firms with greater foreign-currency debt borrow from more exchange-rate-sensitive banks. They judge this channel unlikely at scale." .
+
+# An explicit candidate cross-setting reading. It is the comparison author's
+# proposed use, not a conclusion attributed to either source.
+x:bankTargetContext a e:EpistemicEvaluationContext, e:Context ; rdfs:label "Empirical interbank payments by banks with cash available to pay" .
+x:bankEmpiricalDeferral a e:Proposition ; rdfs:label "The dollar-risk estimates empirically confirm strategic deferral by banks able to pay their interbank obligations." .
+x:roleTimingBridge a e:Proposition ; rdfs:label "The supplier balance-sheet responses identify a debtor bank's capacity and decision to defer an existing outgoing interbank payment." .
+x:bridgeReview a e:EvidenceAssessment ; e:assessmentTarget x:roleTimingBridge ; e:epistemicContext x:bankTargetContext ;
+  rdfs:comment "No matched bank-level observations of obligations due, ability to pay, and actual early-payment timing are supplied by these source passages." .
+x:crossTransfer a e:ContextTransferAssessment ; e:transferSourceContext x:jStudyContext ; e:transferTargetContext x:bankTargetContext ; e:epistemicContext x:bankTargetContext ;
+  e:empiricalTransferPremise x:receivablesCashChange ; adopt:targetProposition x:bankEmpiricalDeferral ; e:transferBridgePremise x:roleTimingBridge ;
+  e:empiricalTransferStatus "unresolved" ; g:sourceUse "association" ; g:sourceRecord x:jAssociation ;
+  g:bridgeAssessment x:bridgeReview ; g:materialDifferences "Non-financial creditor-side responses after depreciation versus banks' debtor-side settlement decisions; quarter-end balance-sheet stocks versus early repayment of affordable obligations." .
+
+# Case-local terms describe the analytical comparison. No payer is asserted to
+# have executed a payment as a consequence of being assigned a role.
+x:CashflowLegDescription a owl:Class ; rdfs:subClassOf e:InformationContent .
+x:actorRole a owl:ObjectProperty ; rdfs:range e:EconomicRoleAssignment .
+x:cashLeg a owl:ObjectProperty ; rdfs:range x:CashflowLegDescription .
+x:payerRole a owl:ObjectProperty ; rdfs:range e:EconomicRoleAssignment .
+x:payeeRole a owl:ObjectProperty ; rdfs:range e:EconomicRoleAssignment .
+x:timingChange a owl:ObjectProperty .
+x:reportedQuantity a owl:ObjectProperty ; rdfs:range e:QuantityValue .
+x:depreciationFraction a owl:DatatypeProperty . x:netFXExposureToAssets a owl:DatatypeProperty .
+g:operationalMeasure a owl:ObjectProperty . g:dataset a owl:ObjectProperty .
+g:sourceUse a owl:DatatypeProperty . g:sourceRecord a owl:ObjectProperty . g:bridgeAssessment a owl:ObjectProperty . g:materialDifferences a owl:DatatypeProperty .
+adopt:targetProposition a owl:ObjectProperty .
+dct:issued a owl:AnnotationProperty . dct:title a owl:AnnotationProperty . dct:creator a owl:AnnotationProperty .
+dct:type a owl:AnnotationProperty . dct:source a owl:AnnotationProperty . dct:relation a owl:AnnotationProperty . dct:hasPart a owl:AnnotationProperty .
+dct:bibliographicCitation a owl:AnnotationProperty .
+oa:TextQuoteSelector a owl:Class . oa:hasSelector a owl:ObjectProperty . oa:exact a owl:DatatypeProperty .

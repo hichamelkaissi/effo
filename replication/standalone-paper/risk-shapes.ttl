@@ -1,0 +1,85 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo-paper:risk:> .
+@prefix shape: <urn:effo-paper:risk-shapes:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+
+# The two identified versions are mandatory, even if an assertion is removed.
+shape:Source a sh:NodeShape ;
+    sh:targetNode <https://arxiv.org/abs/2611.38328v1>, <https://doi.org/10.1016/j.jfineco.2026.104311> ;
+    sh:class e:SourceVersion ;
+    sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path dct:issued ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shape:Passage a sh:NodeShape ; sh:targetClass e:ProvenanceRecord ;
+    sh:property [ sh:path e:sourceVersion ; sh:class e:SourceVersion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:sourceLocator ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path oa:hasSelector ; sh:class oa:TextQuoteSelector ; sh:minCount 1 ] ;
+    sh:property [ sh:path ( oa:hasSelector oa:exact ) ; sh:minCount 1 ; sh:minLength 1 ] .
+
+shape:Attribution a sh:NodeShape ; sh:targetClass e:AssertionRecord ;
+    sh:property [ sh:path e:representationSource ; sh:class e:SourceVersion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:assertsContent ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:hasProvenance ; sh:class e:ProvenanceRecord ; sh:minCount 1 ] ;
+    sh:property [ sh:path ( e:hasProvenance e:sourceVersion ) ; sh:equals e:representationSource ] .
+
+shape:GraphonClaims a sh:NodeShape ; sh:targetNode x:gDelay, x:gBounds ;
+    sh:class e:AssertionRecord ;
+    sh:property [ sh:path e:representationSource ; sh:hasValue <https://arxiv.org/abs/2611.38328v1> ] .
+
+shape:FirmClaims a sh:NodeShape ; sh:targetNode x:jBalances, x:jAdvance ;
+    sh:class e:AssertionRecord ;
+    sh:property [ sh:path e:representationSource ; sh:hasValue <https://doi.org/10.1016/j.jfineco.2026.104311> ] .
+
+@prefix g: <urn:effo:gate:> .
+
+# Both interpretations tie the decision-maker's role to the setting in which
+# the source made the claim. They can share a topic despite opposite cash legs.
+shape:Interpretations a sh:NodeShape ;
+    sh:targetNode x:bankReading, x:supplierReading ; sh:class e:ScopedReferentInterpretationRecord ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordRepresentation ; sh:class e:AssertionRecord ; sh:minCount 1 ] ;
+    sh:property [ sh:path x:actorRole ; sh:class e:EconomicRoleAssignment ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ( x:actorRole e:assignmentContext ) ; sh:equals e:scopedReferentInterpretationRecordContext ] .
+
+shape:GraphonInterpretation a sh:NodeShape ; sh:targetNode x:bankReading ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordContext ; sh:hasValue x:gModelContext ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordRepresentation ; sh:hasValue x:gDelay ] ;
+    sh:property [ sh:path x:actorRole ; sh:hasValue x:bankDebtorAssignment ] ;
+    sh:property [ sh:path x:cashLeg ; sh:hasValue x:outgoingExistingPayment ; sh:maxCount 1 ] ;
+    sh:property [ sh:path g:operationalMeasure ; sh:hasValue x:earlyRepaymentFraction ] .
+
+shape:FirmInterpretation a sh:NodeShape ; sh:targetNode x:supplierReading ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordContext ; sh:hasValue x:jStudyContext ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordRepresentation ; sh:hasValue x:jAdvance ] ;
+    sh:property [ sh:path x:actorRole ; sh:hasValue x:supplierCreditorAssignment ] ;
+    sh:property [ sh:path x:cashLeg ; sh:hasValue x:incomingSalePayment ; sh:maxCount 1 ] ;
+    sh:property [ sh:path g:operationalMeasure ; sh:hasValue x:tradeCreditEvidenceMeasures ] ;
+    sh:property [ sh:path g:dataset ; sh:hasValue x:capitalIQPanel ] .
+
+shape:BankRole a sh:NodeShape ; sh:targetNode x:bankDebtorAssignment ;
+    sh:property [ sh:path e:roleType ; sh:hasValue x:Debtor ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:roleBearer ; sh:hasValue x:modelDebtorBank ; sh:maxCount 1 ] .
+
+shape:SupplierRole a sh:NodeShape ; sh:targetNode x:supplierCreditorAssignment ;
+    sh:property [ sh:path e:roleType ; sh:hasValue x:Creditor ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:roleBearer ; sh:hasValue x:representativeSupplier ; sh:maxCount 1 ] .
+
+shape:GraphonCashLeg a sh:NodeShape ; sh:targetNode x:outgoingExistingPayment ;
+    sh:property [ sh:path x:payerRole ; sh:hasValue x:bankDebtorAssignment ; sh:maxCount 1 ] ;
+    sh:property [ sh:path x:payeeRole ; sh:hasValue x:bankCreditorAssignment ; sh:maxCount 1 ] .
+
+shape:FirmCashLeg a sh:NodeShape ; sh:targetNode x:incomingSalePayment ;
+    sh:property [ sh:path x:payerRole ; sh:hasValue x:buyerDebtorAssignment ; sh:maxCount 1 ] ;
+    sh:property [ sh:path x:payeeRole ; sh:hasValue x:supplierCreditorAssignment ; sh:maxCount 1 ] .
+
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+shape:Magnitude a sh:NodeShape ; sh:targetClass e:QuantityValue ;
+    sh:property [ sh:path e:quantityNumber ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path e:quantityUnit ; sh:class e:QuantityUnit ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+shape:EarlyPayments a sh:NodeShape ; sh:targetNode x:half, x:full ;
+    sh:property [ sh:path e:quantityUnit ; sh:hasValue x:principalFraction ] .
+shape:BalanceSheetChanges a sh:NodeShape ; sh:targetNode x:arMagnitude, x:cashMagnitude, x:profitMagnitude ;
+    sh:property [ sh:path e:quantityUnit ; sh:hasValue x:ppAssets ] .
