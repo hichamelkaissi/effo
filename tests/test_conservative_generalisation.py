@@ -43,6 +43,11 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
                 assert set(old.objects(wrapper, RDFS.subClassOf)) == {domain, EFFO.ContextTransferAssessment}
                 old.remove((wrapper, None, None))
                 seen.add(wrapper)
+        if path == "ontology/effo-general-consolidation.ttl":
+            root = URIRef("urn:effo:general-consolidation:complete")
+            old.add((root, OWL.versionInfo, Literal("1.1.0")))
+            old.add((root, OWL.versionIRI, URIRef(
+                "https://raw.githubusercontent.com/hichamelkaissi/effo/v1.1.0/ontology/effo-general-consolidation.ttl")))
         if path == "ontology/alignments/growth-and-network-models.ttl":
             old.add((EFFO.FinancialNetworkStrategicBankParameters, RDFS.subClassOf, EFFO.ModelParameterSpecification))
             old.add((EFFO.FinancialNetworkStressTransmissionHypothesis, RDFS.subClassOf, EFFO.RiskTransmissionSpecification))
