@@ -11,11 +11,29 @@
   <img src="https://img.shields.io/badge/Version-1.0.0-247F83.svg" alt="Version 1.0.0" />
 </p>
 
-**EFFO** is a modular **OWL 2 DL ontology for economics and finance**. Use it to build context-aware knowledge graphs and apply symbolic reasoning to established theories, new research and competing explanations.
+**EFFO** is a modular **OWL 2 DL ontology for economics and finance**. It provides shared concepts for building knowledge graphs that connect economic and financial subjects with the claims, models, evidence and assumptions used to understand them.
 
-- **Model economic and financial systems.** Reuse shared concepts for agents, institutions, transactions, rights, value and measurements across specialist domains.
-- **Keep claims traceable.** Record who claimed what, which versioned source it came from, and the evidence, assumptions, models and objections that bear on it.
-- **Reason across contexts.** Make the conditions for transferring a result explicit. Represent conditional inferences, alternative explanations and unknowns under open-world semantics.
+A source can accurately report a finding while leaving its causal explanation open. EFFO gives the claim, its source and the assessment of its grounds distinct identities, so a graph can retain competing explanations and unanswered questions.
+
+## From evidence to reasoned knowledge
+
+```mermaid
+flowchart TB
+    S["Papers, disclosures and observations"] --> A["Attributed claims"]
+    E["Economic and financial concepts"] --> A
+    A --> R["Model or inference application"]
+    M["Models and assumptions"] --> R
+    V["Evidence and challenges"] --> R
+    R --> C["Contextual assessment"]
+    C --> Q["Knowledge graph and cross-domain queries"]
+    C --> U["Unresolved or conditional conclusions"]
+```
+
+The diagram shows a possible workflow. EFFO represents the economic subject and the grounds for a claim. An application can combine those records with OWL reasoning and SHACL validation to examine what follows under stated conditions.
+
+For example, a financial-network paper and a growth-model paper can each specify parameters using their specialist classes. Their common parent, `ModelParameterSpecification`, supports a query across both domains. A proposition's source, assumptions and assessment remain available to inspect.
+
+EFFO is designed to help language-model agents construct and use such graphs. Controlled ontology and validation tests exercise the representation. The effect on LLM extraction and reasoning remains a separate evaluation.
 
 ## Ontology at a glance
 
@@ -37,7 +55,7 @@ cd effo
 python -m pip install -r requirements-dev.txt
 ```
 
-The [shared predicates](ontology/shared-authoring-predicates.ttl) and [migration registry](registry/general-consolidation/release.json) support authoring and migration.
+The [migration registry](registry/general-consolidation/release.json) records the property mappings.
 
 | For | Start with |
 | --- | --- |
@@ -60,19 +78,13 @@ python -m scripts.effo_migrate migrate original.ttl authoring.trig --scope LEGAC
 python -m scripts.effo_migrate restore authoring.trig restored.ttl
 ```
 
-Replace `LEGACY_ONTOLOGY_IRI` with a scope returned by the command. The migration applies declared general relations where that historical import scope licenses them. Proposed relations can be enabled individually with `--accept-proposed`. The migrator checks the subject and value types and keeps exact roles in qualified records when a direct projection would lose them. Keep the migration metadata graph to restore the original triples.
+Replace `LEGACY_ONTOLOGY_IRI` with a scope returned by the command. The migrator checks endpoint types, applies relations licensed by that scope and preserves exact roles in qualified records when needed. Proposed relations can be enabled with `--accept-proposed`. Keep the metadata graphs to restore original triples.
 
-### Generalise while retaining specialist concepts
+### Context-transfer migration
 
-Shared parent classes support queries across subjects while specialist types retain context. For example, an instance of `FinancialNetworkStrategicBankParameters` is also a `ModelParameterSpecification`. A query over the parent can include Ramsey and Solow parameters alongside bank parameters when subclass inference is enabled.
+Author transfer assessments with `ContextTransferAssessment` and any supported domain assessment types. Record source and target contexts and bridge premises when supplied. An assessment does not establish that a result transfers.
 
-### Migrating context-transfer assessments
-
-Author a context-transfer assessment with `ContextTransferAssessment` and, when supported by the source, the appropriate domain assessment type. Multiple domains can apply to the same assessment. Add source settings, target settings and bridge premises only when the evidence supplies them. An assessment alone entails no successful transfer.
-
-The five retired wrappers cover information economics, law and economics, political economy, spatial economics and systemic risk.
-
-Run `python -m scripts.effo_migrate generalise input.trig output.trig` on an existing authoring dataset. For a dataset migrated by PR #37 with its intact ledger, this first recovers its pre-PR assertions, then applies the five replacements within their original graphs. Keep both metadata graphs for reversal. `restore-generalisation` recovers the pre-pruning authoring assertions. For data authored directly in the [528-class vocabulary](https://github.com/hichamelkaissi/effo/tree/de1551c9843309c4e945dd29aac6ba52d54b282d), keep that schema available and review any new classifications against the source. The ledger can recover only assertions recorded during migration.
+To migrate earlier authoring data, run `python -m scripts.effo_migrate generalise input.trig output.trig`. With an intact PR #37 ledger, this restores pre-PR assertions before applying the five context-transfer replacements. Keep both metadata graphs. `restore-generalisation` recovers pre-pruning authoring assertions. For records authored directly under the [528-class vocabulary](https://github.com/hichamelkaissi/effo/tree/de1551c9843309c4e945dd29aac6ba52d54b282d), retain that schema and review new classifications against their sources. The ledger restores only recorded assertions.
 
 ## Run the checks
 
@@ -81,7 +93,7 @@ python -m scripts.inspect_ontology_modules
 python -m pytest tests -q --strict-config --strict-markers -o xfail_strict=true
 ```
 
-CI uses Python 3.12. Foundation validation exercises the active migrations and SHACL shapes and runs the original competency suite on the pinned compatibility release. The OWL profile workflow checks OWL 2 DL conformance, consistency and named-class satisfiability across both vocabularies.
+Foundation validation checks migrations, SHACL and the original competency suite. The OWL profile workflow checks OWL 2 DL conformance, consistency and named-class satisfiability across both vocabularies.
 
 Use `python -m scripts.check_ontology_coherence --check --json` to inspect the active object property count and duplicate declarations.
 
