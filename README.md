@@ -8,7 +8,7 @@
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml/badge.svg" alt="Foundation validation" /></a>
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml/badge.svg" alt="OWL profile validation" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0B315C.svg" alt="MIT licence" /></a>
-  <img src="https://img.shields.io/badge/Version-1.0.0-247F83.svg" alt="Version 1.0.0" />
+  <a href="https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Version-1.1.0-247F83.svg" alt="EFFO 1.1.0 release" /></a>
 </p>
 
 **EFFO** is a modular **OWL 2 DL ontology for economics and finance**. It connects economic and financial concepts with the models, claims, evidence and assumptions through which we understand them. Its purpose is to support knowledge graphs and reasoning across established theories, new research and unfamiliar questions.
@@ -47,7 +47,7 @@ The [answer X-ray](docs/answer-xray.md) checks the final wording against those d
 | Object properties (relationships between entities) | 493 |
 | Datatype properties (attributes with literal values) | 251 |
 
-These counts cover the [complete authoring ontology](ontology/effo-general-consolidation.ttl) and its imports.
+These counts cover the [complete ontology in one Turtle file](effo-complete.ttl).
 
 ## Get started
 
@@ -68,10 +68,10 @@ python -m pip install -r requirements-dev.txt
 | Qualified relation records | [Authoring SHACL shapes](constraints/general-consolidation/qualified-relations.ttl) |
 | Pre-consolidation graphs | [Original ontology and validation contracts](https://github.com/hichamelkaissi/effo/tree/110ea9ee9dc358f4f16d9a161ce4d3112885b522) |
 
-Export the complete import closure as one Turtle file:
+Export a fresh copy of the complete ontology:
 
 ```bash
-python -m scripts.effo_migrate schema effo.ttl
+python -m scripts.effo_migrate schema effo-1.1.0.ttl
 ```
 
 To migrate an older graph, choose a historical scope. The TriG output includes restoration metadata:
@@ -101,4 +101,4 @@ Foundation validation checks migrations, SHACL and the original competency suite
 
 Check the property count and duplicate declarations with `python -m scripts.check_ontology_coherence --check --json`.
 
-EFFO version 1.0.0 is released under the [MIT licence](LICENSE).
+EFFO version 1.1.0 is released under the [MIT licence](LICENSE).

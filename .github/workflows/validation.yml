@@ -86,6 +86,17 @@ jobs:
           mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
             compile org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.args="$RUNNER_TEMP/effo-legacy" \
             2>&1 | tee validation-results/owl.txt
+      - name: Validate the published standalone Turtle file with OWL 2 DL and HermiT
+        run: |
+          root="$RUNNER_TEMP/effo-standalone"
+          iri="urn:effo:general-consolidation:resolved:lean"
+          mkdir -p "$root/ontology"
+          cp effo-complete.ttl "$root/ontology/effo-complete.ttl"
+          printf '%s\tontology/effo-complete.ttl\n' "$iri" > "$root/catalogue.tsv"
+          printf '%s\t%s\n' "$iri" "$iri" > "$root/plan.tsv"
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec -Dexec.executable=java \
+            "-Dexec.args=-classpath %classpath org.effo.validation.OwlProfileSweep $root $root/catalogue.tsv $root/plan.tsv $GITHUB_WORKSPACE/validation-results/standalone-owl.tsv"
       - name: Upload independent OWL evidence
         if: always()
         uses: actions/upload-artifact@v6
@@ -93,3 +104,46 @@ jobs:
           name: owl-evidence
           path: validation-results/
           if-no-files-found: error
+
+  publish-1-1-0:
+    name: Publish EFFO 1.1.0
+    needs: [python-shacl, owl]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.before == 'd7de4eb28a2ee9c74110eaf906fdd5c2f6249ad2' &&
+      github.event.head_commit.message == 'Release EFFO 1.1.0'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Tag the validated commit and publish the complete ontology
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.1.0
+          ref="refs/tags/$tag"
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag")
+          existing=$(jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha' <<< "$tags")
+          if [[ -z "$existing" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="$ref" -f sha="$GITHUB_SHA" >/dev/null
+          elif [[ "$existing" != "$GITHUB_SHA" ]]; then
+            echo "The tag already points to another commit." >&2
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          EFFO 1.1.0 adds executable epistemic review for observations, associations, hypotheses,
+          predictions, causal claims, independent corroboration and transfer across settings.
+          The answer X-ray identifies lost qualifications, traces challenges to specific warrants
+          and can return weaker wording supported by the reviewed record.
+
+          Download `effo-complete.ttl` below for the import-free ontology. It contains
+          1,905 named classes, 493 object properties and 251 datatype properties.
+          NOTES
+          gh release create "$tag" effo-complete.ttl --verify-tag --title "EFFO 1.1.0" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" --latest

@@ -448,10 +448,19 @@ def main():
                 # Include each dependency once across all selected roots.
                 selected = [*selected, catalog()["entry_points"]["shared"]]
             schema = read_schema(selected, kind)
+            resolved = URIRef(f"urn:effo:general-consolidation:resolved:{kind}")
+            entries = catalog()["entry_points"]
+            # Only the complete authoring closure has the published download's identity.
+            complete = kind == "lean" and set(selected) == {entries["lean"], entries["shared"]}
+            version = schema.value(URIRef(entries["lean"]), OWL.versionInfo, any=False) if complete else None
             schema.remove((None, OWL.imports, None))
             for ontology in set(schema.subjects(RDF.type, OWL.Ontology)):
                 schema.remove((ontology, None, None))
-            schema.add((URIRef(f"urn:effo:general-consolidation:resolved:{kind}"), RDF.type, OWL.Ontology))
+            schema.add((resolved, RDF.type, OWL.Ontology))
+            if version is not None:
+                schema.add((resolved, OWL.versionInfo, version))
+                version_iri = URIRef(f"https://raw.githubusercontent.com/hichamelkaissi/effo/v{version}/effo-complete.ttl")
+                schema.add((resolved, OWL.versionIRI, version_iri))
             save_file(args.output, schema.serialize(format="turtle", encoding="utf-8"))
             return
         dataset = read_data(args.input)
