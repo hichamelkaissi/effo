@@ -1,0 +1,35 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <urn:effo:gate:> .
+@prefix c: <urn:effo-paper:markup-shapes:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:Version a sh:NodeShape ; sh:targetClass e:SourceVersion ; sh:nodeKind sh:IRI ;
+    sh:pattern "^https://doi[.]org/10[.]" ;
+    sh:property [ sh:path dct:issued ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]{4}$" ] ;
+    sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:minLength 1 ] .
+
+c:Passage a sh:NodeShape ; sh:targetClass e:ProvenanceRecord ;
+    sh:property [ sh:path e:sourceVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+    sh:property [ sh:path e:sourceLocator ; sh:minCount 1 ; sh:minLength 1 ] ;
+    sh:property [ sh:path oa:hasSelector ; sh:minCount 1 ; sh:class oa:TextQuoteSelector ] ;
+    sh:property [ sh:path ( oa:hasSelector oa:exact ) ; sh:minCount 1 ; sh:minLength 1 ] .
+
+c:Assertion a sh:NodeShape ; sh:targetClass e:AssertionRecord ;
+    sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+    sh:property [ sh:path e:assertsContent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+    sh:property [ sh:path e:hasProvenance ; sh:minCount 1 ; sh:class e:ProvenanceRecord ] ;
+    sh:property [ sh:path ( e:hasProvenance e:sourceVersion ) ; sh:equals e:representationSource ] .
+
+c:Interpretation a sh:NodeShape ; sh:targetClass e:ScopedReferentInterpretationRecord ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordRepresentation ; sh:minCount 1 ; sh:class e:AssertionRecord ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordProposition ; sh:minCount 1 ; sh:class e:Proposition ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordCandidateReferent ; sh:minCount 1 ; sh:class e:StatisticalEstimand ] ;
+    sh:property [ sh:path e:scopedReferentInterpretationRecordContext ; sh:minCount 1 ; sh:class e:Context ] ;
+    sh:property [ sh:path ( e:scopedReferentInterpretationRecordContext dct:coverage ) ; sh:minCount 1 ; sh:class e:StatisticalPopulation ] ;
+    sh:property [ sh:path ( e:scopedReferentInterpretationRecordContext e:referencePeriod ) ; sh:minCount 1 ; sh:class e:TemporalContext ] ;
+    sh:property [ sh:path g:operationalMeasure ; sh:minCount 1 ; sh:class e:StatisticalInference ] ;
+    sh:property [ sh:path g:dataset ; sh:minCount 1 ; sh:class e:StatisticalDataset ] ;
+    sh:property [ sh:path ( g:operationalMeasure e:inferenceDataset ) ; sh:equals g:dataset ] .

@@ -1,0 +1,205 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <urn:effo:gate:> .
+@prefix x: <urn:effo-paper:markups:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Source versions are the journal articles. All proposition labels are paraphrases.
+<https://doi.org/10.1093/qje/qjz041> a e:SourceVersion .
+<https://doi.org/10.3982/ECTA22733> a e:SourceVersion .
+x:qFig1 a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.1093/qje/qjz041> ;
+  e:sourceLocator "p. 575, Fig. I and paragraph following Eq. (8)" .
+x:eUS a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.3982/ECTA22733> ;
+  e:sourceLocator "p. 164, opening paragraph of Section 6, on De Loecker et al. (2020)" .
+x:eFR a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.3982/ECTA22733> ;
+  e:sourceLocator "p. 165, Fig. 5 and paragraph beginning Figure 5 shows (levels in the text)" .
+
+x:usTrend a e:Proposition ; rdfs:label "The original Compustat study reports a rise in sales-weighted U.S. markups after 1980." .
+x:usLevel a e:Proposition ; rdfs:label "The original study reports its average U.S. markup at 1.61 in 2016." .
+x:frenchLevels a e:Proposition ; rdfs:label "In the French comparison the aggregate revenue- and quantity-based markup series average 1.08 and 1.45, respectively, over 2010-2019." .
+x:trendA a e:AssertionRecord ; e:representationSource <https://doi.org/10.1093/qje/qjz041> ;
+  e:assertsContent x:usTrend ; e:hasProvenance x:qFig1 .
+x:trendB a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  e:assertsContent x:usTrend ; e:hasProvenance x:eUS .
+x:levelA a e:AssertionRecord ; e:representationSource <https://doi.org/10.1093/qje/qjz041> ;
+  e:assertsContent x:usLevel ; e:hasProvenance x:qFig1 .
+x:levelB a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  e:assertsContent x:frenchLevels ; e:hasProvenance x:eFR .
+
+x:usChange a e:StatisticalEstimand ; rdfs:label "Direction of change in the published sales-weighted U.S. Compustat markup series after 1980" .
+x:usYear a e:StatisticalEstimand ; rdfs:label "U.S. baseline sales-weighted average for 2016" .
+x:frPeriod a e:StatisticalEstimand ; rdfs:label "Period-average levels of the French sales-weighted harmonic aggregate markup, by measurement method" .
+x:iTrendA a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:trendA ; e:scopedReferentInterpretationRecordProposition x:usTrend ;
+  e:scopedReferentInterpretationRecordContext x:usCompustat ; e:scopedReferentInterpretationRecordCandidateReferent x:usChange ;
+  g:operationalMeasure x:usSalesWeightedSeries .
+x:iTrendB a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:trendB ; e:scopedReferentInterpretationRecordProposition x:usTrend ;
+  e:scopedReferentInterpretationRecordContext x:usCompustat ; e:scopedReferentInterpretationRecordCandidateReferent x:usChange ;
+  g:operationalMeasure x:usSalesWeightedSeries .
+x:iLevelA a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:levelA ; e:scopedReferentInterpretationRecordProposition x:usLevel ;
+  e:scopedReferentInterpretationRecordContext x:us2016 ; e:scopedReferentInterpretationRecordCandidateReferent x:usYear ;
+  g:operationalMeasure x:usSalesWeightedSeries .
+x:iLevelB a e:ScopedReferentInterpretationRecord ;
+  e:scopedReferentInterpretationRecordRepresentation x:levelB ; e:scopedReferentInterpretationRecordProposition x:frenchLevels ;
+  e:scopedReferentInterpretationRecordContext x:fr2010to2019 ; e:scopedReferentInterpretationRecordCandidateReferent x:frPeriod ;
+  g:operationalMeasure x:frenchQuantitySeries, x:frenchRevenueSeries .
+
+x:trendComparison a e:ScopedGeneralisationAssessment ;
+  e:scopedGeneralisationAssessmentSourceInterpretation x:iTrendA ; e:scopedGeneralisationAssessmentTargetInterpretation x:iTrendB ;
+  e:scopedGeneralisationAssessmentCandidateConclusion x:usTrend ; e:scopedGeneralisationAssessmentReviewContext x:review ;
+  g:meaningOutcome "equivalent" ; g:findingRelation "agreement" ;
+  g:meaningRationale "The second passage expressly summarises the first study's result for U.S. Compustat firms. Agreement concerns the direction of the reported trend." .
+x:levelComparison a e:ScopedGeneralisationAssessment ;
+  e:scopedGeneralisationAssessmentSourceInterpretation x:iLevelA ; e:scopedGeneralisationAssessmentTargetInterpretation x:iLevelB ;
+  e:scopedGeneralisationAssessmentCandidateConclusion x:levelsConflict ; e:scopedGeneralisationAssessmentReviewContext x:review ;
+  g:meaningOutcome "different" ;
+  g:meaningRationale "The QJE U.S. single-year estimate and the Econometrica French period averages differ in population, dates, and aggregation. The French estimates compare two measurement procedures." .
+
+# Two documentary grounds for reporting the trend share an explicitly cited origin.
+# These are reported findings; neither warrant supplies causal identification.
+x:reviewedTrend a e:GuardianEpistemicDisposition ; e:guardianDispositionStatus "supported" ;
+  e:guardianDispositionProposition x:usTrend ; e:guardianDispositionContext x:review ;
+  e:guardianDispositionWarrant x:original, x:summary ; g:meaningReview x:trendComparison .
+x:original a e:GuardianInferenceWarrant ; e:guardianWarrantContext x:review ;
+  e:guardianWarrantConclusion x:usTrend ; e:guardianWarrantPremise x:figureSupportsDirection ;
+  e:guardianWarrantEvidence x:figureItem ; e:guardianWarrantDisposition "supported" .
+x:summary a e:GuardianInferenceWarrant ; e:guardianWarrantContext x:review ;
+  e:guardianWarrantConclusion x:usTrend ; e:guardianWarrantPremise x:summaryDescribesDirection ;
+  e:guardianWarrantEvidence x:summaryItem ; e:guardianWarrantDisposition "supported" .
+x:figureItem a e:EvidenceItem ; e:evidenceSource <https://doi.org/10.1093/qje/qjz041> ;
+  e:referencesProposition x:usTrend .
+x:summaryItem a e:EvidenceItem ; e:evidenceSource <https://doi.org/10.3982/ECTA22733> ;
+  e:referencesProposition x:usTrend .
+x:citationDependence a e:EvidenceDependenceRecord ; e:evidenceDependenceMember x:figureItem, x:summaryItem ;
+  e:dependenceBasis <https://doi.org/10.1093/qje/qjz041> .
+
+# Numerical records recoverable from the passages. Article B cites the direction
+# of the US change; only article A's assertions carry its two numerical endpoints.
+x:trendA e:referencesAccount x:us1980Estimate, x:us2016Estimate .
+x:levelA e:referencesAccount x:us2016Estimate .
+x:levelB e:referencesAccount x:frRevenueEstimate, x:frQuantityEstimate .
+x:markupRatio a e:QuantityUnit ; rdfs:label "Dimensionless price to marginal cost ratio" .
+x:us1980Estimate a e:StatisticalEstimate ; e:estimateQuantity x:us1980Value ;
+  rdfs:label "US Compustat, 1980; sales-weighted arithmetic average" .
+x:us2016Estimate a e:StatisticalEstimate ; e:estimateQuantity x:us2016Value ;
+  rdfs:label "US Compustat, 2016; sales-weighted arithmetic average" .
+x:frRevenueEstimate a e:StatisticalEstimate ; e:estimateQuantity x:frRevenueValue ;
+  rdfs:label "France, 2010-2019, period average; sales-weighted harmonic aggregate, revenue-based" .
+x:frQuantityEstimate a e:StatisticalEstimate ; e:estimateQuantity x:frQuantityValue ;
+  rdfs:label "France, 2010-2019, period average; sales-weighted harmonic aggregate, quantity-based" .
+x:us1980Value a e:QuantityValue ; e:quantityUnit x:markupRatio ; e:quantityNumber 1.21 .
+x:us2016Value a e:QuantityValue ; e:quantityUnit x:markupRatio ; e:quantityNumber 1.61 .
+x:frRevenueValue a e:QuantityValue ; e:quantityUnit x:markupRatio ; e:quantityNumber 1.08 .
+x:frQuantityValue a e:QuantityValue ; e:quantityUnit x:markupRatio ; e:quantityNumber 1.45 .
+
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# The DOI denotes the journal version in this case; no identifier is invented for source data.
+<https://doi.org/10.1093/qje/qjz041> dct:issued "2020"^^xsd:gYear ;
+  dct:title "The Rise of Market Power and the Macroeconomic Implications" .
+<https://doi.org/10.3982/ECTA22733> dct:issued "2026"^^xsd:gYear ;
+  dct:title "The Hitchhiker’s Guide to Markup Estimation: Assessing Estimates From Financial Data" .
+
+x:qFig1 oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "decreasing to 1.21 in 1980" ] .
+x:eUS oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "average firm-level markups" ] .
+x:eFR oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "Their average level is different" ] .
+x:qInputs a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.1093/qje/qjz041> ;
+  e:sourceLocator "p. 573, paragraph on Compustat financial statements" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "input expenditure, capital stock information" ] .
+x:eInputs a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.3982/ECTA22733> ;
+  e:sourceLocator "p. 154, Section 3, first paragraph" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "product-level revenues and quantities" ] .
+x:eIndex a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.3982/ECTA22733> ;
+  e:sourceLocator "p. 165, Figure 5 caption, last sentence" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "indexed to 1 in 2010" ] .
+x:eCaveat a e:ProvenanceRecord ; e:sourceVersion <https://doi.org/10.3982/ECTA22733> ;
+  e:sourceLocator "p. 165, Section 7, first paragraph" ;
+  oa:hasSelector [ a oa:TextQuoteSelector ; oa:exact "a constant production function over time" ] .
+
+x:trendA rdfs:label "Average Markups" .
+x:trendB rdfs:label "average firm-level markups" .
+x:levelA rdfs:label "average markup" .
+x:levelB rdfs:label "aggregate markups" .
+
+x:qDataClaim a e:AssertionRecord ; e:representationSource <https://doi.org/10.1093/qje/qjz041> ;
+  rdfs:label "Compustat data" ; e:hasProvenance x:qInputs ; e:assertsContent x:qDataProposition .
+x:qDataProposition a e:Proposition ; rdfs:label "The production approach uses firm accounts from Compustat." ; dct:subject x:compustat .
+x:fDataClaim a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  rdfs:label "French manufacturing firms" ; e:hasProvenance x:eInputs ; e:assertsContent x:fDataProposition .
+x:fDataProposition a e:Proposition ; rdfs:label "The French analysis combines FARE financial statements with EAP product revenue and quantities." ; dct:subject x:frLinkedData .
+x:indexClaim a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  rdfs:label "Markup levels" ; e:hasProvenance x:eIndex ; e:assertsContent x:indexProposition .
+x:indexProposition a e:Proposition ; rdfs:label "Figure 5 normalises each series to one in 2010; its vertical scale cannot be read as a markup level." .
+x:frTrendClaim a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  rdfs:label "similar dynamics" ; e:hasProvenance x:eFR ; e:assertsContent x:frTrendProposition .
+x:frTrendProposition a e:Proposition ; rdfs:label "The two French aggregate series move similarly over the period despite their different mean levels." .
+x:caveatClaim a e:AssertionRecord ; e:representationSource <https://doi.org/10.3982/ECTA22733> ;
+  rdfs:label "production function" ; e:hasProvenance x:eCaveat ; e:assertsContent x:stabilityPremise .
+x:stabilityPremise a e:Proposition ; rdfs:label "The authors condition the use of revenue data for recovering trends on stability of the production function over time." .
+x:unconditionalTransfer a e:Proposition ; rdfs:label "A trend from revenue data remains informative regardless of changes in the production function." .
+x:stabilityChallenge a e:CandidateDefeaterRecord ; dct:source x:caveatClaim ;
+  e:candidateDefeaterChallengeKind "undercutting" ; e:candidateDefeaterTargetProposition x:unconditionalTransfer ;
+  e:referencesProposition x:stabilityPremise ;
+  rdfs:comment "The case coder applies the authors' caveat to a proposed unconditional extrapolation. It does not challenge the original U.S. attribution or assert that the production function actually changed." .
+
+# Scope metadata for source interpretations. The trend summary refers back to the
+# Compustat result; it does not claim that the later study re-used its microdata.
+x:iTrendA g:dataset x:compustat . x:iTrendB g:dataset x:compustat .
+x:iLevelA g:dataset x:compustat . x:iLevelB g:dataset x:frLinkedData .
+x:compustat a e:StatisticalDataset ; rdfs:label "Compustat financial statements used in the original U.S. study" ; dct:source x:qInputs .
+x:frLinkedData a e:StatisticalDataset ; rdfs:label "FARE-EAP linked French manufacturing sample" ;
+  dct:source x:eInputs, x:fare, x:eap .
+x:fare a e:StatisticalDataset ; rdfs:label "FARE, French firm accounts (INSEE)" .
+x:eap a e:StatisticalDataset ; rdfs:label "EAP, French product-level manufacturing survey (INSEE)" .
+x:usPopulation a e:StatisticalPopulation ; rdfs:label "U.S. firms in the original Compustat study" .
+x:frPopulation a e:StatisticalPopulation ; rdfs:label "French manufacturing firms in the linked FARE-EAP sample" .
+x:usCompustat a e:Context ; dct:coverage x:usPopulation ; e:referencePeriod x:period1980to2016 .
+x:us2016 a e:Context ; dct:coverage x:usPopulation ; e:referencePeriod x:year2016 .
+x:fr2010to2019 a e:Context ; dct:coverage x:frPopulation ; e:referencePeriod x:period2010to2019 .
+x:period1980to2016 a e:TemporalContext ; rdfs:label "1980 to 2016 (source series)" .
+x:year1980 a e:TemporalContext ; rdfs:label "1980" .
+x:year2016 a e:TemporalContext ; rdfs:label "2016" .
+x:period2010to2019 a e:TemporalContext ; rdfs:label "2010 to 2019 (Figure 5 analysis)" .
+x:usSalesWeightedSeries a e:StatisticalInference ; e:inferenceDataset x:compustat ;
+  e:inferenceMethod x:salesWeightedUS ; dct:hasPart x:us1980Estimate,x:us2016Estimate .
+x:frenchRevenueSeries a e:StatisticalInference ; e:inferenceDataset x:frLinkedData ;
+  e:inferenceMethod x:revenueACF ; dct:hasPart x:frRevenueEstimate .
+x:frenchQuantitySeries a e:StatisticalInference ; e:inferenceDataset x:frLinkedData ;
+  e:inferenceMethod x:quantityMethod ; dct:hasPart x:frQuantityEstimate .
+x:salesWeightedUS a e:AssessmentMethod ; rdfs:label "Production-based firm markup estimates, aggregated by an arithmetic average weighted by firm sales." ; dct:source x:qFig1 .
+x:revenueACF a e:AssessmentMethod ; rdfs:label "Revenue-based ACF specification; sales-weighted harmonic aggregate." ; dct:source x:eFR .
+x:quantityMethod a e:AssessmentMethod ; rdfs:label "Quantity-based baseline; sales-weighted harmonic aggregate." ; dct:source x:eFR .
+x:us1980Estimate e:referencePeriod x:year1980 ; dct:source x:qFig1 .
+x:us2016Estimate e:referencePeriod x:year2016 ; dct:source x:qFig1 .
+x:frRevenueEstimate e:referencePeriod x:period2010to2019 ; dct:source x:eFR .
+x:frQuantityEstimate e:referencePeriod x:period2010to2019 ; dct:source x:eFR .
+
+# The aggregation rule is material when comparing the US estimate with a
+# sales-weighted harmonic mean. It is separately attributable to equation (8).
+x:usAggregation a e:Proposition ;
+  rdfs:label "The US study aggregates firm markups using an arithmetic average weighted by each firm's sales share." .
+x:aggregationClaim a e:AssertionRecord ;
+  e:representationSource <https://doi.org/10.1093/qje/qjz041> ;
+  e:assertsContent x:usAggregation ; e:hasProvenance x:qFig1 .
+
+# Local OWL signature for the review-policy and passage-metadata terms used
+# in this case. These declarations do not import an external ontology.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+oa:TextQuoteSelector a owl:Class .
+oa:hasSelector a owl:ObjectProperty .
+oa:exact a owl:DatatypeProperty .
+g:dataset a owl:ObjectProperty .
+g:operationalMeasure a owl:ObjectProperty .
+g:meaningReview a owl:ObjectProperty .
+g:findingRelation a owl:DatatypeProperty .
+g:meaningOutcome a owl:DatatypeProperty .
+g:meaningRationale a owl:DatatypeProperty .
+dct:issued a owl:AnnotationProperty .
+dct:title a owl:AnnotationProperty .
+dct:coverage a owl:AnnotationProperty .
+dct:hasPart a owl:AnnotationProperty .
+dct:source a owl:AnnotationProperty .
+dct:subject a owl:AnnotationProperty .
