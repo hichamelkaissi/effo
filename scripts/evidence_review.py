@@ -6,16 +6,15 @@ from itertools import combinations, product
 
 from rdflib import Literal, Namespace, RDF, URIRef
 
+from scripts.meaning_review import G, cross_source_check, documentary_comparison
 from scripts.scoped_conditional_reasoning import E, _single_iri
 
 A = Namespace("urn:effo:guardian-accountability:phase6:")
 I = Namespace("urn:effo:guardian-identification:phase8:")
 P = Namespace("urn:effo:guardian-review-policy:phase5:")
 ADOPT = Namespace("urn:effo:empirical-adoption:")
-# Operational fields for distinctions without a corresponding authoring predicate.
-G = Namespace("urn:effo:gate:")
 USES = ("attribution", "model", "observation", "association", "prediction",
-        "hypothesis", "empirical-cause", "corroboration", "transfer")
+        "hypothesis", "empirical-cause", "corroboration", "transfer", "agreement", "contradiction")
 
 
 def strings(terms):
@@ -298,9 +297,6 @@ class Review:
         if not eligible:
             issues = [issue for route in routes for issue in route["issues"]]
             return " ".join(dict.fromkeys(issues)) or "No reviewed warrant."
-        if use == "corroboration" and not any(pairs[tuple(sorted([a["warrant"], b["warrant"]]))]
-                                              for a, b in combinations(eligible, 2)):
-            return "Independent corroboration requires two eligible arguments with reviewed independent evidence."
         for r in eligible:
             out["warrants"][r["warrant"]] = r["premises"]
             out["evidence"].update(r["evidence"])
@@ -308,6 +304,13 @@ class Review:
             out["limitations"].extend(r["limitations"])
             for condition in r["conditions"]:
                 out["qualifications"]["premise:" + condition] = condition
+        if use == "corroboration" and len(eligible) >= 2:
+            error = cross_source_check(self, record, prop, scope, use, out)
+            if error:
+                return error
+        if use == "corroboration" and not any(pairs[tuple(sorted([a["warrant"], b["warrant"]]))]
+                                              for a, b in combinations(eligible, 2)):
+            return "Independent corroboration requires two eligible arguments with reviewed independent evidence."
         return None
 
     def limited_use(self, record, prop, scope, use, out):
@@ -398,11 +401,17 @@ def evaluate(graph, use, prop, scope, record, explain, decide):
                qualifications={}, dependence=[], routes=[])
     if use in {"empirical-cause", "corroboration"}:
         error = review.causal(record, prop, scope, use, out)
+    elif use in {"agreement", "contradiction"}:
+        error = documentary_comparison(review, record, prop, scope, use, out)
     elif use == "transfer":
         error = review.transfer(record, prop, scope, out, decide)
     else:
         error = review.limited_use(record, prop, scope, use, out)
+    if error is None and use == "transfer":
+        error = cross_source_check(review, record, prop, scope, use, out)
     verdicts = {
+        "agreement": ("allow-as-agreement", "Report the reviewed agreement between the sourced claims."),
+        "contradiction": ("allow-as-contradiction", "Report the reviewed contradiction between the sourced claims."),
         "empirical-cause": ("allow-as-reviewed", "Report the causal assessment within its reviewed scope."),
         "corroboration": ("allow-as-corroborated", "The reviewed arguments provide independent corroboration."),
         "hypothesis": ("allow-as-hypothesis", "Present the proposed explanation as a hypothesis."),
@@ -411,7 +420,7 @@ def evaluate(graph, use, prop, scope, record, explain, decide):
         "prediction": ("allow-as-prediction", "Report the issued forecast within its horizon."),
         "transfer": ("allow-as-transferred", "Report the reviewed transfer subject to its bridging conditions."),
     }
-    if use in {"association", "hypothesis", "prediction", "corroboration", "transfer"}:
+    if use in {"association", "hypothesis", "prediction", "corroboration", "transfer", "agreement", "contradiction"}:
         out["qualifications"]["use"] = use
     out["decision"], out["reason"] = ("unresolved", error) if error else verdicts[use]
     out["limitations"].extend(strings(review.terms(record, E.assessmentCaveat)))

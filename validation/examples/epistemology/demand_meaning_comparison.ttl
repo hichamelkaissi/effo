@@ -1,0 +1,35 @@
+# Synthetic papers and passages, for testing comparison of documentary claims.
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <urn:effo:gate:> .
+@prefix x: <urn:demand:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+x:paperA a e:SourceVersion .
+x:paperB a e:SourceVersion .
+x:a a e:AssertionRecord ; rdfs:label "demand" ;
+    e:representationSource x:paperA ; e:assertsContent x:volumeFell ; e:hasProvenance x:passageA .
+x:passageA a e:ProvenanceRecord ; e:sourceVersion x:paperA ; e:sourceLocator "Table 1, volume column" .
+x:b a e:AssertionRecord ; rdfs:label "demand" ;
+    e:representationSource x:paperB ; e:assertsContent x:expenditureRose ; e:hasProvenance x:passageB .
+x:passageB a e:ProvenanceRecord ; e:sourceVersion x:paperB ; e:sourceLocator "Section 2, expenditure series" .
+
+x:senseA a e:ScopedReferentInterpretationRecord ;
+    e:scopedReferentInterpretationRecordRepresentation x:a ;
+    e:scopedReferentInterpretationRecordProposition x:volumeFell ;
+    e:scopedReferentInterpretationRecordContext x:settingA ;
+    e:scopedReferentInterpretationRecordCandidateReferent x:quantityPurchased ;
+    g:operationalMeasure x:unitsSold .
+x:senseB a e:ScopedReferentInterpretationRecord ;
+    e:scopedReferentInterpretationRecordRepresentation x:b ;
+    e:scopedReferentInterpretationRecordProposition x:expenditureRose ;
+    e:scopedReferentInterpretationRecordContext x:settingB ;
+    e:scopedReferentInterpretationRecordCandidateReferent x:nominalExpenditure ;
+    g:operationalMeasure x:moneySpent .
+
+x:comparison a e:ScopedGeneralisationAssessment ;
+    e:scopedGeneralisationAssessmentSourceInterpretation x:senseA ;
+    e:scopedGeneralisationAssessmentTargetInterpretation x:senseB ;
+    e:scopedGeneralisationAssessmentCandidateConclusion x:papersDisagree ;
+    e:scopedGeneralisationAssessmentReviewContext x:reviewSetting ;
+    g:meaningOutcome "different" ;
+    g:meaningRationale "A measures units purchased and B measures expenditure. A higher price can reconcile fewer units with higher expenditure." .

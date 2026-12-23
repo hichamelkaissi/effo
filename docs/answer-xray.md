@@ -76,3 +76,31 @@ See the [hand-built graphs and expected decisions](../tests/test_evidence_review
 ### Proposed interpretations of unfamiliar text
 
 Pass `--proposals proposals.json` to inspect suggested mappings. Each object in the array supplies `start`, `end`, exact `text`, `use`, `proposition`, `scope`, `record`, `speaker`, `polarity`, `population` and `period`. The report shows the gate decision **if the mapping were correct**. The proposal contributes no evidence, and an unmatched span remains unassessed. An independent reviewer can register a verified paraphrase as another catalogue reading.
+
+### Comparing meanings across papers
+
+A paper may use *demand* for units purchased and another for money spent. Fewer units and higher expenditure can coexist. EFFO can report both passages individually while holding a headline that calls them contradictory. Different terminology can also support a comparison when a reviewer establishes equivalent meanings for the particular conclusion.
+
+Run the [hand-built demand example](../validation/examples/epistemology/demand_meaning_comparison.ttl) from the repository root:
+
+```bash
+python -m scripts.epistemic_gate validation/examples/epistemology/demand_meaning_comparison.ttl \
+  contradiction urn:demand:papersDisagree urn:demand:reviewSetting urn:demand:comparison --explain
+```
+
+Each side is an `e:ScopedReferentInterpretationRecord` identifying the considered proposition, interpretation context, candidate referent and source assertion. The assertion identifies its proposition and `e:representationSource`. Its provenance must point to that source version and supply an `e:sourceLocator`. An optional `rdfs:label` on the assertion gives the paper’s term. `g:operationalMeasure` on the interpretation records how the paper measures the concept.
+
+Use an `e:ScopedGeneralisationAssessment` to identify the **source and target interpretations, candidate conclusion and review context**. Record the rationale in `g:meaningRationale` and the judgement in `g:meaningOutcome`:
+
+| Reviewed outcome | Decision for this comparison |
+| --- | --- |
+| `equivalent` | Proceed to the evidential checks. |
+| `conditional` | Supply the condition or conversion in `g:meaningCondition`. Carry it into the reviewed wording under `limitation:<exact condition>`. |
+| `different` | Hold the joint inference and report the source-specific meanings. |
+| `unclear` or incomplete | Hold the joint inference for review. Each independently grounded attribution remains available. |
+
+For the documentary uses `agreement` and `contradiction`, pass the assessment itself as the gate record. The reviewer must **separately** record the relation between the findings in `g:findingRelation` (`agreement` or `contradiction`). Use a `use` phrase alongside the usual `scope` in the wording catalogue. An explicit X-ray inference from two attribution spans must cite the reviewed assertions. These uses describe what the papers report.
+
+For cross-paper corroboration, attach the assessments to the disposition with `g:meaningReview`. For transfer, attach them to the transfer assessment in source-to-target order. For a cross-paper inference between answer spans, attach them to the conclusion’s review record. The gate checks coverage of the actual source versions and propositions. An evidence item can use `e:referencesProposition` to identify the paper’s own claim when it differs from the nominated conclusion. When the source-local propositions differ, corroboration also requires a reviewed agreement on the finding. An independence review alone now leaves cross-paper corroboration unresolved.
+
+The X-ray includes source passages, candidate referents, measures, review outcomes and reasons. Register individual attributions in the wording catalogue to obtain separately releasable sentences when a joint claim is held. Interpretations and conditions come from the independently reviewed snapshot.

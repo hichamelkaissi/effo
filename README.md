@@ -37,7 +37,7 @@ python -m scripts.epistemic_gate reviewed.ttl attribution urn:claim:1 urn:source
 
 The gate distinguishes observations, associations, hypotheses, predictions and model conclusions. For causal claims it examines warrants, challenges and the sensitivity of reviewed diagnostics. Independent corroboration and transfer to another setting each require additional grounds.
 
-The [answer X-ray](docs/answer-xray.md) checks the final wording against those decisions. It identifies omitted qualifications and unsupported steps, and can show which weaker claims the evidence still supports.
+The [answer X-ray](docs/answer-xray.md) checks the final wording against those decisions. It checks whether papers use comparable meanings, identifies missing qualifications and shows which claims the evidence supports.
 
 ## Ontology at a glance
 

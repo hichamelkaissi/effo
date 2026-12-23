@@ -9,7 +9,8 @@ from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
 from rdflib.namespace import DCTERMS, XSD
 
 from scripts.epistemic_gate import USES, decide
-from scripts.evidence_review import G
+from scripts.evidence_review import G, Review
+from scripts.meaning_review import linked_meanings
 
 # A unit is a sentence or a line (including a Markdown heading). Unknown fragments
 # remain in the report. Offsets always refer to the original Unicode string.
@@ -98,12 +99,17 @@ def inspect_unit(graph, text, readings):
         }.get(use, "The conclusion omits its reviewed setting."))
     if any(key.startswith("premise:") for key in omitted):
         findings.append("The conclusion drops a premise required for this use.")
-    if any(key.startswith("limitation:") for key in omitted):
-        findings.append("The conclusion drops a limitation of the causal warrant.")
+    dropped_limits = {key.removeprefix("limitation:") for key in omitted if key.startswith("limitation:")}
+    meaning_conditions = {pair["condition"] for pair in review.get("meaning_reviews", [])}
+    if dropped_limits & meaning_conditions:
+        findings.append("The comparison drops the condition or conversion that aligns the two meanings.")
+    if dropped_limits - meaning_conditions:
+        findings.append("The conclusion drops a reviewed limitation.")
     if omitted and not findings:
         findings.append("The answer drops a reviewed qualification.")
     result = {"status": "hold" if findings else "supported", "gate": review,
-              "findings": findings, "omitted": {k: phrases[k] for k in omitted}}
+              "findings": findings, "omitted": {k: phrases[k] for k in omitted},
+              "expressed_qualifications": {k: v for k, v in phrases.items() if k not in omitted}}
     if reading.get("possible_alternatives"):
         result["possible_alternatives"] = reading["possible_alternatives"]
     if allowed and not absent and omitted:
@@ -112,11 +118,23 @@ def inspect_unit(graph, text, readings):
     return result
 
 
-def check_inference(unit, sources):
+def check_inference(graph, unit, sources):
     """Check nominated premises jointly against one matching rule or causal warrant."""
     target = unit.get("gate", {})
     if target.get("use") == "attribution" or not target.get("decision", "").startswith("allow-"):
         return "No reviewed inference licenses this conclusion from the cited spans."
+    if target["use"] in {"agreement", "contradiction"}:
+        witnesses = {(side["assertion"], side["source"], side["proposition"])
+                     for pair in target["meaning_reviews"] for side in (pair["left"], pair["right"])}
+        cited = set()
+        for source in sources:
+            premise = source.get("gate", {})
+            if source["status"] != "supported" or premise.get("use") != "attribution":
+                return "A cited span does not match either reviewed source attribution."
+            cited.add((premise["record"], premise["scope"], premise["proposition"]))
+        if cited != witnesses:
+            return "The comparison step must link both reviewed source attributions."
+        return None
     for source in sources:
         if source["status"] != "supported":
             return "A cited answer span is unresolved."
@@ -138,6 +156,16 @@ def check_inference(unit, sources):
     grounds = [target["premises"]] if target["use"] == "model" else target["warrants"].values()
     if not any(propositions.issubset(terms) for terms in grounds):
         return "No matching reviewed rule or warrant uses the cited propositions together as premises."
+    if target["use"] != "transfer":
+        error, review = linked_meanings(Review(graph), [source["gate"] for source in sources], target)
+        if review is not None:
+            unit["inference_meaning_reviews"] = review["meaning_reviews"]
+        if error:
+            return error
+        if review:
+            missing = [c for c in review["limitations"] if "limitation:" + c not in unit.get("expressed_qualifications", {})]
+            if missing:
+                return "The linked inference drops a required comparison condition: " + ", ".join(sorted(set(missing)))
     return None
 
 
@@ -210,7 +238,7 @@ def audit(graph, answer, readings, links=None, *, proposals=None):
             indices = sorted(dependencies[idx])
             if indices:
                 units[idx]["from_spans"] = indices
-                issue = check_inference(units[idx], [units[i] for i in indices])
+                issue = check_inference(graph, units[idx], [units[i] for i in indices])
                 if issue:
                     units[idx]["status"] = "hold"
                     units[idx]["findings"].append(issue)
@@ -225,8 +253,13 @@ def audit(graph, answer, readings, links=None, *, proposals=None):
         if unit["status"] != "hold" or not review:
             continue
         alternatives = set()
+        attributions = {(side["assertion"], side["source"], side["proposition"])
+                        for pair in review.get("meaning_reviews", []) for side in (pair["left"], pair["right"])
+                        if side}
         for reading in readings:
-            if (reading["proposition"] != review["proposition"] or reading["use"] == review["use"]
+            separate = (reading["use"] == "attribution" and
+                        (reading["record"], reading["scope"], reading["proposition"]) in attributions)
+            if not separate and (reading["proposition"] != review["proposition"] or reading["use"] == review["use"]
                     or reading["use"] not in {"observation", "association", "hypothesis", "attribution"}
                     or (reading["use"] != "attribution" and reading["scope"] != review["scope"])):
                 continue
@@ -277,6 +310,8 @@ def annotation_graph(answer, report):
             graph.add((node, DCTERMS.references, nodes[idx]))
         if "gate" in span:
             graph.add((node, DCTERMS.references, URIRef(span["gate"]["record"])))
+            for pair in span["gate"].get("meaning_reviews", []) + span.get("inference_meaning_reviews", []):
+                graph.add((node, G.meaningReview, URIRef(pair["review"])))
             for route in span["gate"].get("routes", []):
                 argument = BNode()
                 graph.add((node, G.reviewedArgument, argument))

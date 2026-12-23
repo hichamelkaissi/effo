@@ -1,5 +1,6 @@
 """Hand-built graphs, one change to the evidence or proposed wording per check."""
 import unittest
+from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, RDF
 
@@ -62,6 +63,27 @@ class GateReviewTests(unittest.TestCase):
           x:method a e:AssessmentMethod .
         """)
 
+    def comparable_sources(self):
+        # Use the two passage-backed interpretations in the documentary example.
+        doc = Namespace("urn:demand:")
+        self.graph.parse(Path(__file__).resolve().parents[1] / "validation/examples/epistemology/demand_meaning_comparison.ttl")
+        self.graph.set((doc.a, E.representationSource, X.version))
+        self.graph.set((doc.passageA, E.sourceVersion, X.version))
+        self.graph.set((doc.b, E.representationSource, X.version2))
+        self.graph.set((doc.passageB, E.sourceVersion, X.version2))
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentCandidateConclusion, X.claim))
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentReviewContext, X.ctx))
+        # Both papers report the same volume result in this alternative snapshot.
+        self.graph.set((doc.senseB, E.scopedReferentInterpretationRecordCandidateReferent, doc.quantityPurchased))
+        self.graph.set((doc.senseB, G.operationalMeasure, doc.unitsSold))
+        self.graph.set((doc.senseB, E.scopedReferentInterpretationRecordProposition, doc.volumeFell))
+        self.graph.set((doc.b, E.assertsContent, doc.volumeFell))
+        self.graph.set((doc.comparison, G.meaningOutcome, Literal("equivalent")))
+        self.graph.set((doc.comparison, G.meaningRationale, Literal("Both series count units purchased.")))
+        self.graph.add((X.r, G.meaningReview, doc.comparison))
+        for item in (X.item, X.item2):
+            self.graph.add((item, E.referencesProposition, doc.volumeFell))
+
     def objection(self):
         self.add("""
           x:o a a:ObjectionRecord ; e:guardianChallengeWarrant x:w ;
@@ -123,6 +145,8 @@ class GateReviewTests(unittest.TestCase):
         self.second_route()
         self.assertEqual(self.gate("corroboration")["decision"], "unresolved")
         self.independence()
+        self.assertEqual(self.gate("corroboration")["decision"], "unresolved")
+        self.comparable_sources()
         self.assertEqual(self.gate("corroboration")["decision"], "allow-as-corroborated")
         for field in (G.dataset, G.measurementProcedure, G.identifyingAssumption):
             self.graph.add((X.item, field, X.shared))
@@ -253,6 +277,7 @@ class GateReviewTests(unittest.TestCase):
     def test_xray_retracts_independent_wording_for_shared_measurement(self):
         self.second_route()
         self.independence()
+        self.comparable_sources()
         reading = dict(proposition=str(X.claim), scope=str(X.ctx), record=str(X.r), use="corroboration",
                        clause="the decline recurs.", qualifiers=[["scope", "in the sample,"],
                        ["use", "across independent analyses,"]])
@@ -279,3 +304,63 @@ class GateReviewTests(unittest.TestCase):
         self.assertEqual(result["spans"][0]["status"], "supported")
         self.assertEqual(result["spans"][1]["status"], "hold")
         self.assertIn("Missing diagnostic", result["spans"][1]["gate"]["reason"])
+
+    def test_independence_cannot_rescue_a_semantic_mismatch(self):
+        self.second_route()
+        self.independence()
+        self.comparable_sources()
+        doc = Namespace("urn:demand:")
+        self.graph.set((doc.comparison, G.meaningOutcome, Literal("different")))
+        self.assertIn("meanings are different", self.gate("corroboration")["reason"])
+        self.graph.set((doc.comparison, G.meaningOutcome, Literal("equivalent")))
+        self.graph.set((doc.comparison, G.findingRelation, Literal("contradiction")))
+        self.assertIn("agreement on the finding", self.gate("corroboration")["reason"])
+        self.graph.remove((doc.comparison, G.findingRelation, None))
+        self.graph.set((X.item, E.referencesProposition, X.unrelated))
+        self.assertEqual(self.gate("corroboration")["decision"], "unresolved")
+
+    def test_cross_paper_transfer_needs_meaning_review_in_source_to_target_direction(self):
+        self.transfer_record()
+        self.second_route()
+        self.comparable_sources()
+        self.graph.remove((X.r, E.guardianDispositionWarrant, X.w2))
+        self.graph.set((X.t, E.hasEvidence, X.item2))
+        self.graph.set((X.bridgeW, E.guardianWarrantEvidence, X.item2))
+        check = lambda: self.gate("transfer", X.t, X.target, X.new)
+        self.assertIn("meaning review", check()["reason"])
+        doc = Namespace("urn:demand:")
+        self.graph.add((X.t, G.meaningReview, doc.comparison))
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentCandidateConclusion, X.target))
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentReviewContext, X.new))
+        self.graph.set((doc.senseA, E.scopedReferentInterpretationRecordContext, X.ctx))
+        self.graph.set((doc.senseB, E.scopedReferentInterpretationRecordContext, X.new))
+        self.assertEqual(check()["decision"], "allow-as-transferred")
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentSourceInterpretation, doc.senseB))
+        self.graph.set((doc.comparison, E.scopedGeneralisationAssessmentTargetInterpretation, doc.senseA))
+        self.assertEqual(check()["decision"], "unresolved")
+
+    def test_cross_source_inference_checks_comparability_at_the_actual_step(self):
+        self.second_route()
+        self.graph.remove((X.r, E.guardianDispositionWarrant, X.w2))
+        self.weaker_records()
+        self.graph.set((X.obs, E.hasEvidence, X.item2))
+        self.graph.set((X.obs, E.roleContent, X.p))
+        self.comparable_sources()
+        doc = Namespace("urn:demand:")
+        self.graph.remove((X.item2, E.referencesProposition, None))
+        self.graph.set((doc.senseB, E.scopedReferentInterpretationRecordProposition, X.p))
+        self.graph.set((doc.b, E.assertsContent, X.p))
+        a = dict(use="observation", record=str(X.obs), scope=str(X.ctx), proposition=str(X.p),
+                 clause="units fell.", qualifiers=[["scope", "in B,"]])
+        b = dict(use="empirical-cause", record=str(X.r), scope=str(X.ctx), proposition=str(X.claim),
+                 clause="the cause was identified.", qualifiers=[["scope", "in A,"]])
+        text = "In B, units fell. Therefore, in A, the cause was identified."
+        self.assertEqual(audit(self.graph, text, [a, b])["decision"], "release")
+        self.graph.set((doc.comparison, G.meaningOutcome, Literal("conditional")))
+        self.graph.set((doc.comparison, G.meaningCondition, Literal("constant price")))
+        self.assertEqual(audit(self.graph, text, [a, b])["decision"], "hold")
+        b["qualifiers"].append(["limitation:constant price", "assuming a constant price,"])
+        qualified = text.replace("in A, ", "in A, assuming a constant price, ")
+        self.assertEqual(audit(self.graph, qualified, [a, b])["decision"], "release")
+        self.graph.remove((X.r, G.meaningReview, None))
+        self.assertEqual(audit(self.graph, qualified, [a, b])["decision"], "hold")
