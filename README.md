@@ -8,7 +8,7 @@
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml/badge.svg" alt="Foundation validation" /></a>
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml/badge.svg" alt="OWL profile validation" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0B315C.svg" alt="MIT licence" /></a>
-  <img src="https://img.shields.io/badge/Status-Alpha-247F83.svg" alt="Alpha development" />
+  <img src="https://img.shields.io/badge/Version-1.0.0-247F83.svg" alt="Version 1.0.0" />
 </p>
 
 **EFFO** is a modular **OWL 2 DL ontology for economics and finance**. Use it to build context-aware knowledge graphs and apply symbolic reasoning to established theories, new research and competing explanations.
@@ -85,4 +85,4 @@ CI uses Python 3.12. Foundation validation exercises the active migrations and S
 
 Use `python -m scripts.check_ontology_coherence --check --json` to inspect the active object property count and duplicate declarations.
 
-EFFO is in active alpha development and is released under the [MIT licence](LICENSE).
+EFFO version 1.0.0 is released under the [MIT licence](LICENSE).
