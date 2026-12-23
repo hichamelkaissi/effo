@@ -8,9 +8,9 @@ import re
 from rdflib import BNode, Graph, Literal, Namespace, RDF, URIRef
 from rdflib.namespace import DCTERMS, XSD
 
-from scripts.epistemic_gate import decide
+from scripts.epistemic_gate import USES, decide
+from scripts.evidence_review import G
 
-USES = {"attribution", "model", "empirical-cause"}
 # A unit is a sentence or a line (including a Markdown heading). Unknown fragments
 # remain in the report. Offsets always refer to the original Unicode string.
 UNITS = re.compile(r"[^\n]+?(?:[.!?](?=\s|$)|(?=\n|$))")
@@ -79,7 +79,7 @@ def inspect_unit(graph, text, readings):
         return {"status": "unassessed", "findings": [f"No gate rule for use '{use}'."]}
     review = decide(graph, use, *(URIRef(reading[k]) for k in ("proposition", "scope", "record")),
                     explain=True)
-    required = {"scope"}
+    required = {"scope", *review.get("qualifications", {})}
     required.update("premise:" + p for p in review["premises"])
     required.update("limitation:" + value for value in review["limitations"])
     phrases = dict(reading["qualifiers"])
@@ -95,9 +95,9 @@ def inspect_unit(graph, text, readings):
             "attribution": "The answer presents the proposition directly and omits the source attribution.",
             "model": "The conclusion has lost its model context.",
             "empirical-cause": "The conclusion extends beyond the scope of its causal review.",
-        }[use])
+        }.get(use, "The conclusion omits its reviewed setting."))
     if any(key.startswith("premise:") for key in omitted):
-        findings.append("The conclusion drops a premise required for this model application.")
+        findings.append("The conclusion drops a premise required for this use.")
     if any(key.startswith("limitation:") for key in omitted):
         findings.append("The conclusion drops a limitation of the causal warrant.")
     if omitted and not findings:
@@ -121,8 +121,15 @@ def check_inference(unit, sources):
         if source["status"] != "supported":
             return "A cited answer span is unresolved."
         premise = source["gate"]
+        if target["use"] == "transfer":
+            source_review = target.get("transfer", {}).get("source", {})
+            if all(premise.get(k) == source_review.get(k) for k in ("use", "proposition", "scope", "record")):
+                continue
         if premise["use"] == "attribution":
             return "Attribution establishes what was stated. Using its content as a premise needs a separate warrant."
+        if (premise["use"] in {"observation", "association"} and target["use"] in {"empirical-cause", "corroboration"}
+                and premise["scope"] == target["scope"]):
+            continue  # The proposition must still belong to an eligible warrant below.
         if (premise["use"], premise["scope"], premise["model"]) != (target["use"], target["scope"], target["model"]):
             return "The cited premise needs a warrant for transfer between uses, models or contexts."
     propositions = {source["gate"]["proposition"] for source in sources}
@@ -134,7 +141,27 @@ def check_inference(unit, sources):
     return None
 
 
-def audit(graph, answer, readings, links=None):
+def attach_proposals(graph, units, proposals):
+    """An untrusted interpretation can be assessed hypothetically, never grant release."""
+    indexed = {(unit["start"], unit["end"]): unit for unit in units}
+    if not isinstance(proposals, list):
+        raise ValueError("Span proposals must be a JSON array.")
+    for candidate in proposals:
+        fields = ("text", "use", "proposition", "scope", "record", "speaker", "polarity", "population", "period")
+        if (not isinstance(candidate, dict) or any(not isinstance(candidate.get(k), str)
+                or not candidate[k].strip() for k in fields)
+                or any(type(candidate.get(k)) is not int for k in ("start", "end"))):
+            raise ValueError("Supply exact offsets, text and all semantic fields for each proposed span.")
+        unit = indexed.get((candidate["start"], candidate["end"]))
+        if unit is None or unit["text"] != candidate["text"]:
+            raise ValueError("A proposal does not match a current answer span.")
+        use = candidate["use"]
+        hypothetical = decide(graph, use, *(URIRef(candidate[k]) for k in ("proposition", "scope", "record")),
+                              explain=True) if use in USES else None
+        unit.setdefault("proposed_readings", []).append(dict(mapping=candidate, hypothetical_gate=hypothetical))
+
+
+def audit(graph, answer, readings, links=None, *, proposals=None):
     """Return an independent JSON audit. Links are (premise, conclusion) span indices."""
     validate_readings(readings)
     units = []
@@ -191,6 +218,23 @@ def audit(graph, answer, readings, links=None):
     for idx in dependencies.keys() - visited:
         units[idx].update(status="hold", from_spans=sorted(dependencies[idx]))
         units[idx]["findings"].append("This inference depends on a cycle.")
+    if proposals is not None:
+        attach_proposals(graph, units, proposals)
+    for unit in units:
+        review = unit.get("gate")
+        if unit["status"] != "hold" or not review:
+            continue
+        alternatives = set()
+        for reading in readings:
+            if (reading["proposition"] != review["proposition"] or reading["use"] == review["use"]
+                    or reading["use"] not in {"observation", "association", "hypothesis", "attribution"}
+                    or (reading["use"] != "attribution" and reading["scope"] != review["scope"])):
+                continue
+            wording = sentence_case(" ".join([*(v for _, v in reading["qualifiers"]), reading["clause"]]))
+            if inspect_unit(graph, wording, readings)["status"] == "supported":
+                alternatives.add(wording)
+        if alternatives:
+            unit["independently_supported_wordings"] = sorted(alternatives)
     findings = []
     if not units:
         findings.append("The answer has no assessable spans.")
@@ -233,6 +277,18 @@ def annotation_graph(answer, report):
             graph.add((node, DCTERMS.references, nodes[idx]))
         if "gate" in span:
             graph.add((node, DCTERMS.references, URIRef(span["gate"]["record"])))
+            for route in span["gate"].get("routes", []):
+                argument = BNode()
+                graph.add((node, G.reviewedArgument, argument))
+                graph.add((argument, DCTERMS.references, URIRef(route["warrant"])))
+                for issue in route["issues"]:
+                    graph.add((argument, DCTERMS.description, Literal(issue)))
+                for item in route["evidence"]:
+                    graph.add((argument, G.reviewedEvidence, URIRef(item)))
+                for objection in route["objections"]:
+                    graph.add((argument, G.reviewedChallenge, URIRef(objection["record"])))
+                for diagnostic in route["diagnostics"]:
+                    graph.add((argument, G.reviewedDiagnostic, URIRef(diagnostic["review"])))
     return graph
 
 
@@ -242,6 +298,7 @@ def main():
     parser.add_argument("readings", type=Path, help="Independently reviewed wording catalogue (JSON)")
     parser.add_argument("answer", type=Path, help="Actual final answer as UTF-8 text")
     parser.add_argument("--links", type=Path, help="Additional implied premise/conclusion pairs (JSON)")
+    parser.add_argument("--proposals", type=Path, help="Untrusted proposed span interpretations (JSON)")
     parser.add_argument("--format", choices=("json", "turtle"), default="json")
     args = parser.parse_args()
 
@@ -253,7 +310,8 @@ def main():
                               publicID=args.snapshot.resolve().as_uri())
         answer = args.answer.read_bytes().decode("utf-8")
         result = audit(graph, answer, load_json(args.readings),
-                       load_json(args.links) if args.links else None)
+                       load_json(args.links) if args.links else None,
+                       proposals=load_json(args.proposals) if args.proposals else None)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     if args.format == "turtle":

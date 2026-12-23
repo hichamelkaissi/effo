@@ -35,9 +35,9 @@ A caller proposes a use, proposition, scope and record. The [gate](scripts/epist
 python -m scripts.epistemic_gate reviewed.ttl attribution urn:claim:1 urn:source:v1 urn:assertion:1
 ```
 
-Attribution checks the cited source version. Model use requires adopted premises in the specified context. Empirical causality requires a reviewed causal-identification warrant and traceable evidence. The JSON decision reports grounds and limitations. Human review establishes correspondence with the source passage.
+The gate distinguishes observations, associations, hypotheses, predictions and model conclusions. For causal claims it examines warrants, challenges and the sensitivity of reviewed diagnostics. Independent corroboration and transfer to another setting each require additional grounds.
 
-The [answer X-ray](docs/answer-xray.md) applies the gate to the final wording, including headlines. It identifies omitted assumptions, lost attribution and unsupported steps between claims. Unrecognised wording stays open for review.
+The [answer X-ray](docs/answer-xray.md) checks the final wording against those decisions. It identifies omitted qualifications and unsupported steps, and can show which weaker claims the evidence still supports.
 
 ## Ontology at a glance
 

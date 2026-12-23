@@ -4,6 +4,7 @@ import json
 
 from rdflib import Graph, Literal, RDF, URIRef
 
+from scripts.evidence_review import USES, evaluate
 from scripts.scoped_conditional_reasoning import E, _single_iri
 
 
@@ -18,6 +19,10 @@ def status(graph, record, predicate):
 
 def decide(graph, use, proposition, scope, record, *, explain=False):
     """scope is the cited source version for attribution, the review context otherwise."""
+    if use not in USES:
+        raise ValueError(f"Unknown proposed use: {use}")
+    if use not in {"model", "attribution"}:
+        return evaluate(graph, use, proposition, scope, record, explain, decide)
     grounds = {record}
     limitations = set()
 
@@ -82,61 +87,17 @@ def decide(graph, use, proposition, scope, record, *, explain=False):
             return result("unresolved", "The record lacks consistent adoption of all required premises.")
         return result("allow-conditionally", "All required premises are adopted within this application.")
 
-    if use != "empirical-cause":
-        raise ValueError(f"Unknown proposed use: {use}")
-    # A single, current review snapshot is supplied by the caller. A generic
-    # evidential warrant alone cannot license an empirical causal use.
-    if (not typed(record, E.GuardianEpistemicDisposition)
-            or one(record, E.guardianDispositionProposition) != proposition
-            or one(record, E.guardianDispositionContext) != scope
-            or status(graph, record, E.guardianDispositionStatus) != "supported"):
-        return result("unresolved", "No supported disposition for this proposition and context.")
-    reviews = {r for r in graph.subjects(E.guardianDispositionProposition, proposition)
-               if (r, E.guardianDispositionContext, scope) in graph}
-    if any(status(graph, r, E.guardianDispositionStatus) != "supported" for r in reviews):
-        grounds.update(reviews)
-        return result("unresolved", "The snapshot contains competing or incomplete dispositions.")
-    reviewed_warrants = set(graph.objects(record, E.guardianDispositionWarrant))
-    if not reviewed_warrants:
-        return result("unresolved", "No reviewed causal-identification warrant.")
-    for warrant in sorted(reviewed_warrants, key=str):
-        grounds.add(warrant)
-        limitations.update(map(str, graph.objects(warrant, E.guardianWarrantLimitation)))
-        warrant_premises = set(graph.objects(warrant, E.guardianWarrantPremise))
-        warrants[str(warrant)] = sorted(map(str, warrant_premises))
-        grounds.update(warrant_premises)
-        challenges.update(graph.subjects(E.guardianChallengeWarrant, warrant))
-        grounds.update(challenges)
-        items = set(graph.objects(warrant, E.guardianWarrantEvidence))
-        if explain:
-            for item in sorted(items, key=str):
-                source = one(item, E.evidenceSource)
-                if typed(item, E.EvidenceItem) and source is not None and typed(source, E.SourceVersion):
-                    evidence[str(item)] = str(source)
-        if (challenges or not typed(warrant, E.GuardianInferenceWarrant)
-                or not typed(warrant, E.CausalIdentificationArgument)
-                or one(warrant, E.guardianWarrantConclusion) != proposition
-                or one(warrant, E.guardianWarrantContext) != scope
-                or status(graph, warrant, E.guardianWarrantDisposition) != "supported"
-                or not warrant_premises or not items):
-            return result("unresolved", "A warrant lacks causal grounds or has a recorded challenge.")
-        for item in sorted(items, key=str):
-            source = one(item, E.evidenceSource)
-            if source is None or not typed(source, E.SourceVersion) or not typed(item, E.EvidenceItem):
-                return result("unresolved", "Warrant evidence lacks identifiable source-version provenance.")
-            grounds.update((item, source))
-    return result("allow-as-reviewed", "Report the causal assessment within its reviewed scope.")
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", help="Locally reviewed Turtle graph")
-    parser.add_argument("use", choices=("attribution", "model", "empirical-cause"))
+    parser.add_argument("use", choices=USES)
     for field in ("proposition", "scope", "record"):
         parser.add_argument(field, type=URIRef)
+    parser.add_argument("--explain", action="store_true", help="Include the reviewed arguments and their findings")
     args = parser.parse_args()
     graph = Graph().parse(args.snapshot, format="turtle")
-    print(json.dumps(decide(graph, args.use, args.proposition, args.scope, args.record), indent=2))
+    print(json.dumps(decide(graph, args.use, args.proposition, args.scope, args.record, explain=args.explain), indent=2))
 
 
 if __name__ == "__main__":
