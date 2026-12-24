@@ -1,4 +1,3 @@
-
 # EFFO — Economic & Financial Foundational Ontology
 
 <p align="center">
@@ -39,7 +38,7 @@ The evaluation includes OWL 2 DL reasoning, SHACL validation, controlled epistem
 
 ## Connected knowledge and reasoning
 
-![EFFO connects sources and specialist concepts to claims, models, evidence and cross-domain reasoning.](assets/effo-knowledge-diagram.svg)
+![EFFO connects sources and specialist concepts to claims, models, evidence and cross-domain reasoning, with Amānah at encoding and reporting.](assets/effo-knowledge-diagram.svg)
 
 EFFO connects specialist vocabularies across economics and finance. A graph can link an instrument, institution or transaction to observations and theories about it, while distinguishing the subject from a source's claims.
 
@@ -48,6 +47,14 @@ EFFO connects specialist vocabularies across economics and finance. A graph can 
 **Examine the grounds for a conclusion.** A rule application can link a model, its premises and their assessments to a proposed conclusion. An explicitly rejected premise and an unresolved premise remain distinct. This supports reasoning about where a result may apply, including in a new context.
 
 EFFO also provides a foundation for language-model agents that extract claims, build knowledge graphs and use symbolic reasoning. Controlled tests exercise the ontology. Measuring the effect on LLM extraction and reasoning is a separate evaluation.
+
+### Amānah — custodial faithfulness
+
+Knowledge entrusted to an agent should be represented, transformed, reasoned with and communicated without unwarranted addition, material omission or distortion. New interpretations and conclusions must remain distinguishable from inherited knowledge and retain their own inferential grounds.
+
+Encoding faithfulness concerns the source-to-graph transformation; reporting faithfulness concerns the preservation of reviewed conclusions and qualifications in an answer. Neither authentication nor warrantedness implies faithfulness. A contested claim can be faithfully represented, and a true conclusion can be misattributed. Faithfulness permits abstraction, paraphrase and novel reasoning when material commitments are preserved for the intended use.
+
+The [faithfulness extension](ontology/epistemology/faithfulness.ttl) provides a general assessment record and explicit reference and failure-mode relations. Its [review functions](scripts/faithfulness.py) consume independent assessments rather than automatically verifying arbitrary prose. Integration into the full gate and X-ray workflows requires repository-wide validation.
 
 ### Epistemic gate
 
@@ -65,14 +72,14 @@ The [answer X-ray](docs/answer-xray.md) checks the final wording against those d
 
 EFFO 1.1.0 comprises four foundational modules, eight economic core modules and 296 specialist modules spanning 39 subject areas. The complete modular import closure contains 372 modules.
 
-| Active authoring vocabulary | Count |
+| Active authoring vocabulary (1.1.0 baseline) | Count |
 | --- | ---: |
 | Named classes | 1,905 |
 | Object properties (relationships between entities) | 493 |
 | Datatype properties (attributes with literal values) | 251 |
 | **Total named vocabulary terms** | **2,649** |
 
-These counts cover the [complete ontology in one Turtle file](effo-complete.ttl).
+These counts cover the [complete ontology in one Turtle file](effo-complete.ttl) for the released baseline.
 
 ## Get started
 

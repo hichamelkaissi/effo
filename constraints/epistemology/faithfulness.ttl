@@ -1,0 +1,12 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix f: <urn:effo:faithfulness:> .
+f:Shape a sh:NodeShape ; sh:targetClass e:FaithfulnessAssessment ;
+ sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:assessmentReference ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:assessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( f:faithful f:unfaithful f:unresolved ) ] ;
+ sh:property [ sh:path e:assessmentFailureMode ; sh:in ( f:addition f:omission f:distortion ) ] ;
+ sh:or ( [ sh:property [ sh:path e:assessmentConclusion ; sh:in ( f:faithful f:unresolved ) ] ; sh:property [ sh:path e:assessmentFailureMode ; sh:maxCount 0 ] ] [ sh:property [ sh:path e:assessmentConclusion ; sh:hasValue f:unfaithful ] ; sh:property [ sh:path e:assessmentFailureMode ; sh:minCount 1 ] ] ) .
