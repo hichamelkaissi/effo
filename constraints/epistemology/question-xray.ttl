@@ -1,0 +1,11 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix q: <urn:effo:question-xray:> .
+q:QuestionShape a sh:NodeShape ; sh:targetClass e:QuestionRecord ;
+ sh:property [ sh:path e:questionText ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+q:AssessmentShape a sh:NodeShape ; sh:targetClass e:QuestionAssessment ;
+ sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuestionRecord ] ;
+ sh:property [ sh:path e:epistemicContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] ;
+ sh:property [ sh:path e:assessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
+ sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .

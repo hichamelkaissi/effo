@@ -1,4 +1,7 @@
 direction: down
+original: Original question
+question_xray: Question X-ray\nPresuppositions, scope and intent
+answer_xray: Answer X-ray
 sources: Sources and observations
 parents: Shared parent concepts
 domains: Specialist domain concepts
@@ -10,6 +13,8 @@ reasoning: Reasoning and cross-domain queries
 gate: Epistemic gate
 reporting: Amānah — reporting faithfulness
 questions: Conditional findings and open questions
+original -> question_xray
+question_xray -> reasoning: reviewed inquiry
 sources -> encoding
 encoding -> graph: preserve source commitments
 parents -> domains
@@ -19,8 +24,15 @@ graph -> models
 claims <-> models
 graph -> reasoning
 reasoning -> gate: proposed use
-gate -> reporting: scoped decision
+gate -> answer_xray: scoped decision
+answer_xray -> reporting
 reporting -> questions: preserve qualifications
+questions -> question_xray: reconsider if needed {
+  style.stroke-dash: 4
+}
+original.style.fill: "#e8f0fa"
+question_xray.style.fill: "#eee4fa"
+answer_xray.style.fill: "#eee4fa"
 sources.style.fill: "#e8f0fa"
 claims.style.fill: "#e8f0fa"
 models.style.fill: "#e8f0fa"

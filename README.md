@@ -20,7 +20,7 @@ EFFO treats knowledge as something that can be traced, questioned and interprete
 
 **The Economic & Financial Foundational Ontology: From Economic Claims to Warranted Conclusions**
 
-Hicham El Kaissi — University of Kent, December 2026.
+Hicham El Kaissi -, December 2026.
 
 [arXiv:2612.39004](https://arxiv.org/abs/2612.39004) | [Full paper (PDF)](https://arxiv.org/pdf/2612.39004)
 
@@ -47,6 +47,12 @@ EFFO connects specialist vocabularies across economics and finance. A graph can 
 **Examine the grounds for a conclusion.** A rule application can link a model, its premises and their assessments to a proposed conclusion. An explicitly rejected premise and an unresolved premise remain distinct. This supports reasoning about where a result may apply, including in a new context.
 
 EFFO also provides a foundation for language-model agents that extract claims, build knowledge graphs and use symbolic reasoning. Controlled tests exercise the ontology. Measuring the effect on LLM extraction and reasoning is a separate evaluation.
+
+### Question X-ray — intellectual autonomy of inquiry
+
+The [Question X-ray](scripts/question_xray.py) examines independently reviewed interpretations of an inquiry before committing to an answer. It preserves the original question verbatim, distinguishes presuppositions from adopted assumptions and hypothetical stipulations, and records multiple framing findings independently of answerability. A reformulation is a proposal, never a silent replacement of the original intent.
+
+The executable review checks nominated commitments against the reviewed graph and, where supplied, the epistemic gate. Open-ended interpretations and alternative framings require independent review; missing evidence alone does not establish underidentification. See [Question X-ray usage](docs/question-xray.md).
 
 ### Amānah — custodial faithfulness
 
