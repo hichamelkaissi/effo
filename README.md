@@ -1,3 +1,4 @@
+
 # EFFO — Economic & Financial Foundational Ontology
 
 <p align="center">
@@ -9,11 +10,32 @@
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml/badge.svg" alt="OWL profile validation" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0B315C.svg" alt="MIT licence" /></a>
   <a href="https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Version-1.1.0-247F83.svg" alt="EFFO 1.1.0 release" /></a>
+  <a href="https://arxiv.org/abs/2612.39004"><img src="https://img.shields.io/badge/arXiv-2612.39004-b31b1b.svg" alt="arXiv companion paper" /></a>
 </p>
 
 **EFFO** is a modular **OWL 2 DL ontology for economics and finance**. It connects economic and financial concepts with the models, claims, evidence and assumptions through which we understand them. Its purpose is to support knowledge graphs and reasoning across established theories, new research and unfamiliar questions.
 
 EFFO treats knowledge as something that can be traced, questioned and interpreted in context. A graph can preserve who made a claim, what it concerns, what supports or challenges it, and the conditions under which a conclusion is considered. Competing explanations and unresolved questions remain available for investigation.
+
+## Companion paper
+
+**The Economic & Financial Foundational Ontology: From Economic Claims to Warranted Conclusions**
+
+Hicham El Kaissi — University of Kent, December 2026.
+
+[arXiv:2612.39004](https://arxiv.org/abs/2612.39004) | [Full paper (PDF)](https://arxiv.org/pdf/2612.39004)
+
+The companion paper presents the theoretical and epistemological foundations of EFFO, its ontological architecture, executable reasoning mechanisms and formal evaluation. It examines how economic propositions can be connected to their models, measurements and evidential warrants, and how those connections determine what may legitimately be inferred from research.
+
+The paper makes five principal contributions:
+
+- A shared economic and financial vocabulary supporting cross-domain retrieval and reasoning.
+- Model-specific inference that preserves assumptions, applicability conditions and model lineage.
+- An executable epistemic gate that assesses proposed uses of findings, including causal inference, independent corroboration and transfer across contexts.
+- Passage-level comparison of economic meanings across sources.
+- An answer X-ray that traces claims, qualifications and inferential steps to their supporting grounds.
+
+The evaluation includes OWL 2 DL reasoning, SHACL validation, controlled epistemic contrasts and reproducible literature cases concerning aggregate markups, systemic risk and payment timing in interbank and supplier networks.
 
 ## Connected knowledge and reasoning
 
@@ -41,11 +63,14 @@ The [answer X-ray](docs/answer-xray.md) checks the final wording against those d
 
 ## Ontology at a glance
 
+EFFO 1.1.0 comprises four foundational modules, eight economic core modules and 296 specialist modules spanning 39 subject areas. The complete modular import closure contains 372 modules.
+
 | Active authoring vocabulary | Count |
 | --- | ---: |
 | Named classes | 1,905 |
 | Object properties (relationships between entities) | 493 |
 | Datatype properties (attributes with literal values) | 251 |
+| **Total named vocabulary terms** | **2,649** |
 
 These counts cover the [complete ontology in one Turtle file](effo-complete.ttl).
 
@@ -58,8 +83,6 @@ git clone https://github.com/hichamelkaissi/effo.git
 cd effo
 python -m pip install -r requirements-dev.txt
 ```
-
-
 
 | For | Start with |
 | --- | --- |
@@ -100,5 +123,53 @@ python -m pytest tests -q --strict-config --strict-markers -o xfail_strict=true
 Foundation validation checks migrations, SHACL and the original competency suite. The OWL profile workflow checks OWL 2 DL conformance, consistency and named-class satisfiability across both vocabularies.
 
 Check the property count and duplicate declarations with `python -m scripts.check_ontology_coherence --check --json`.
+
+## Research reproducibility
+
+The companion paper evaluates EFFO 1.1.0 and the associated epistemic reasoning implementation. The following versioned resources preserve the basis of the reported evaluation:
+
+| Research artefact | Reference |
+| --- | --- |
+| Companion paper | [arXiv:2612.39004v1](https://arxiv.org/abs/2612.39004v1) |
+| Ontology release | [EFFO 1.1.0](https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0) |
+| Epistemic gate, source-meaning review and answer X-ray | [Commit 11f655e626c7](https://github.com/hichamelkaissi/effo/tree/11f655e626c73945c25abb05e7f0d135ce195c77) |
+| Published markup case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/e4061604f4684dfed881c7f06c3bb8c73e119988) |
+| Graphon and dollar-risk literature case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/48de3d01bcaa1c4d59887c8233b3b91002272474) |
+
+The replication materials include source passage locators, knowledge graphs, executable checks and expected results. The accompanying arXiv source supplement also contains the synthetic payroll case and its executable evaluation.
+
+The companion paper reports:
+
+- All 136 tests passing for the released implementation.
+- All 144 tests passing following the addition of cross-paper meaning checks.
+- OWL 2 DL conformance and consistency under HermiT.
+- SHACL validation of the published literature cases.
+- Controlled evaluations of model applicability, evidential dependence, epistemic defeaters, cross-source comparability and sentence-level answer auditing.
+
+These results establish the behaviour of the ontology and reasoning mechanisms on the evaluated graphs. Large-scale evaluation of LLM-assisted knowledge extraction, knowledge graph construction and reasoning over unseen research remains a separate empirical investigation.
+
+## Citation
+
+If you use EFFO in your research, please cite the companion paper:
+
+El Kaissi, H. (2026). *The Economic & Financial Foundational Ontology: From Economic Claims to Warranted Conclusions*. arXiv:2612.39004. https://arxiv.org/abs/2612.39004
+
+```bibtex
+@misc{elkaissi2026effo,
+  author        = {El Kaissi, Hicham},
+  title         = {The Economic \& Financial Foundational Ontology:
+                   From Economic Claims to Warranted Conclusions},
+  year          = {2026},
+  month         = {dec},
+  eprint        = {2612.39004},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.39004}
+}
+```
+
+For reproducible research, please also specify the EFFO release or repository commit used in your implementation.
+
+## Licence
 
 EFFO version 1.1.0 is released under the [MIT licence](LICENSE).
