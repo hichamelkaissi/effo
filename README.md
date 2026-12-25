@@ -9,7 +9,7 @@
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/validation.yml/badge.svg" alt="Foundation validation" /></a>
   <a href="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml"><img src="https://github.com/hichamelkaissi/effo/actions/workflows/owl-profile-validation.yml/badge.svg" alt="OWL profile validation" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0B315C.svg" alt="MIT licence" /></a>
-  <a href="https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Release-1.1.0-247F83.svg" alt="EFFO 1.1.0 release" /></a>
+  <a href="https://github.com/hichamelkaissi/effo/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Release-1.2.0-247F83.svg" alt="EFFO 1.2.0 release" /></a>
   <a href="https://arxiv.org/abs/2612.39004"><img src="https://img.shields.io/badge/arXiv-2612.39004-b31b1b.svg" alt="arXiv companion paper" /></a>
 </p>
 
@@ -219,7 +219,7 @@ Amānah and intellectual autonomy are complementary. Intellectual autonomy permi
 
 The EFFO 1.1.0 release comprises four foundational modules, eight economic core modules and 296 specialist modules spanning 39 subject areas. Its complete modular import closure contains 372 modules.
 
-| Active authoring vocabulary (1.2.0 release candidate) | Count |
+| Active authoring vocabulary (1.2.0) | Count |
 | --- | ---: |
 | Named classes | 1,908 |
 | Object properties (relationships between entities) | 495 |
@@ -300,7 +300,8 @@ The companion paper evaluates EFFO 1.1.0 and the associated epistemic reasoning 
 | Research artefact | Reference |
 | --- | --- |
 | Companion paper | [arXiv:2612.39004v1](https://arxiv.org/abs/2612.39004v1) |
-| Ontology release | [EFFO 1.1.0](https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0) |
+| Original ontology release | [EFFO 1.1.0](https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0) |
+| Extended ontology release | [EFFO 1.2.0](https://github.com/hichamelkaissi/effo/releases/tag/v1.2.0) |
 | Epistemic gate, source-meaning review and Answer X-ray | [Commit 11f655e626c7](https://github.com/hichamelkaissi/effo/tree/11f655e626c73945c25abb05e7f0d135ce195c77) |
 | Published markup case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/e4061604f4684dfed881c7f06c3bb8c73e119988) |
 | Graphon and dollar-risk literature case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/48de3d01bcaa1c4d59887c8233b3b91002272474) |
