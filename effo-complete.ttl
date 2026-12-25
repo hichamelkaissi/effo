@@ -11825,8 +11825,8 @@ e:weaklyPreferredAlternative a owl:ObjectProperty ;
     rdfs:range e:DecisionAlternative .
 
 <urn:effo:general-consolidation:resolved:lean> a owl:Ontology ;
-    owl:versionIRI <https://raw.githubusercontent.com/hichamelkaissi/effo/v1.1.0/effo-complete.ttl> ;
-    owl:versionInfo "1.1.0" .
+    owl:versionIRI <urn:effo:general-consolidation:resolved:lean:1.2.0-dev> ;
+    owl:versionInfo "1.2.0-dev" .
 
 e:AccountingBalancingItem a owl:Class ;
     rdfs:label "AccountingBalancingItem"@en ;
@@ -14806,3 +14806,11 @@ e:InformationContent a owl:Class ;
 [] a owl:AllDifferent ;
     owl:distinctMembers ( e:RecordedActivityCompleted e:RecordedActivityFailed e:RecordedActivityOutcomeUnknown ) .
 
+
+e:FaithfulnessAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "Faithfulness assessment"@en ; rdfs:comment "Reviewed preservation of material commitments of a reference in a rendering for a specified use; inspired by Amanah. Neither truth nor warrantedness follows."@en .
+e:assessmentReference a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:range e:Entity ; rdfs:label "assessment reference"@en .
+e:assessmentFailureMode a owl:ObjectProperty ; rdfs:domain e:EvidenceAssessment ; rdfs:label "assessment failure mode"@en .
+
+e:QuestionRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "Question record"@en ; rdfs:comment "Identifiable original or proposed question, not a truth assertion."@en .
+e:QuestionAssessment a owl:Class ; rdfs:subClassOf e:EvidenceAssessment ; rdfs:label "Question assessment"@en ; rdfs:comment "Reviewed framing assessment for a specified inquiry; not proof of answerability."@en .
+e:questionText a owl:DatatypeProperty ; rdfs:domain e:QuestionRecord ; rdfs:range xsd:string ; rdfs:label "question text"@en .

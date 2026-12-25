@@ -33,8 +33,16 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
     changed = subprocess.check_output(
         ["git", "diff", "--name-only", BASE, "HEAD", "--", "ontology"], cwd=ROOT, text=True
     ).splitlines()
+    extensions = {
+        "ontology/epistemology/faithfulness.ttl": {EFFO.FaithfulnessAssessment},
+        "ontology/epistemology/question-xray.ttl": {EFFO.QuestionRecord, EFFO.QuestionAssessment},
+    }
     seen = set()
     for path in changed:
+        if path in extensions:
+            current = Graph().parse(ROOT / path, format="turtle")
+            assert set(current.subjects(RDF.type, OWL.Class)) == extensions[path]
+            continue
         old = Graph().parse(data=subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT),
                             format="turtle")
         current = Graph().parse(ROOT / path, format="turtle")
@@ -45,9 +53,11 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
                 seen.add(wrapper)
         if path == "ontology/effo-general-consolidation.ttl":
             root = URIRef("urn:effo:general-consolidation:complete")
-            old.add((root, OWL.versionInfo, Literal("1.1.0")))
+            old.add((root, OWL.versionInfo, Literal("1.2.0-dev")))
             old.add((root, OWL.versionIRI, URIRef(
-                "https://raw.githubusercontent.com/hichamelkaissi/effo/v1.1.0/ontology/effo-general-consolidation.ttl")))
+                "urn:effo:general-consolidation:complete:1.2.0-dev")))
+            for module in ("faithfulness", "question-xray"):
+                old.add((root, OWL.imports, URIRef("urn:effo:general-consolidation:epistemology/" + module)))
         if path == "ontology/alignments/growth-and-network-models.ttl":
             old.add((EFFO.FinancialNetworkStrategicBankParameters, RDFS.subClassOf, EFFO.ModelParameterSpecification))
             old.add((EFFO.FinancialNetworkStressTransmissionHypothesis, RDFS.subClassOf, EFFO.RiskTransmissionSpecification))
@@ -64,7 +74,7 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
     assert seen == set(TRANSFER_TYPES) and len(seen) == 5
     schema = read_schema([catalog()["entry_points"]["lean"]], "lean")
     assert not any(seen.intersection(t) for t in schema)
-    for kind, expected in [(OWL.Class, 1905), (OWL.ObjectProperty, 493), (OWL.DatatypeProperty, 251)]:
+    for kind, expected in [(OWL.Class, 1908), (OWL.ObjectProperty, 495), (OWL.DatatypeProperty, 252)]:
         assert len({s for s in schema.subjects(RDF.type, kind)
                     if isinstance(s, URIRef) and str(s).startswith(str(EFFO))}) == expected
 

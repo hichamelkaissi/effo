@@ -459,7 +459,7 @@ def main():
             schema.add((resolved, RDF.type, OWL.Ontology))
             if version is not None:
                 schema.add((resolved, OWL.versionInfo, version))
-                version_iri = URIRef(f"https://raw.githubusercontent.com/hichamelkaissi/effo/v{version}/effo-complete.ttl")
+                version_iri = URIRef(f"{resolved}:{version}" if str(version).endswith("-dev") else f"https://raw.githubusercontent.com/hichamelkaissi/effo/v{version}/effo-complete.ttl")
                 schema.add((resolved, OWL.versionIRI, version_iri))
             save_file(args.output, schema.serialize(format="turtle", encoding="utf-8"))
             return

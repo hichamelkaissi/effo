@@ -21,6 +21,6 @@ def test_complete_release_matches_offline_export(tmp_path):
     version, = modular.objects(entry, OWL.versionInfo)
     assert set(release.objects(resolved, OWL.versionInfo)) == {version}
     assert set(release.objects(resolved, OWL.versionIRI)) == {
-        URIRef(f"https://raw.githubusercontent.com/hichamelkaissi/effo/v{version}/effo-complete.ttl")}
+        URIRef(f"{resolved}:{version}" if str(version).endswith("-dev") else f"https://raw.githubusercontent.com/hichamelkaissi/effo/v{version}/effo-complete.ttl")}
     assert not any(release.triples((None, OWL.imports, None)))
     assert isomorphic(release, Graph().parse(output))

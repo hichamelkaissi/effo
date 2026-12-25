@@ -110,6 +110,8 @@ def inspect_unit(graph, text, readings):
     result = {"status": "hold" if findings else "supported", "gate": review,
               "findings": findings, "omitted": {k: phrases[k] for k in omitted},
               "expressed_qualifications": {k: v for k, v in phrases.items() if k not in omitted}}
+    from scripts.faithfulness import reporting
+    result["reporting_faithfulness"] = reporting(omitted, absent)
     if reading.get("possible_alternatives"):
         result["possible_alternatives"] = reading["possible_alternatives"]
     if allowed and not absent and omitted:
