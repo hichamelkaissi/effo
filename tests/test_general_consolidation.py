@@ -30,12 +30,12 @@ def verify_coverage():
     schema = read_schema([entries["lean"]], "lean")
     legacy = read_schema([entries["legacy"]], "legacy")
     object_properties = set(schema.subjects(RDF.type, OWL.ObjectProperty))
-    assert len(object_properties) == 493
-    assert len({str(p).casefold() for p in object_properties}) == 493
+    assert len(object_properties) == 495
+    assert len({str(p).casefold() for p in object_properties}) == 495
     assert set(legacy.subjects(RDF.type, OWL.ObjectProperty)) == registry.keys()
     assert all(p not in object_properties for p, r in registry.items() if r["status"] != "keep")
     assert all(URIRef(r["replacement"]) in object_properties for r in registry.values() if r["replacement"])
-    assert len(set(schema.subjects(RDF.type, OWL.DatatypeProperty))) == 251
+    assert len(set(schema.subjects(RDF.type, OWL.DatatypeProperty))) == 252
 
     # Every approved row aligns to a retained parent in a selected closure.
     old_parents = defaultdict(set)
@@ -162,7 +162,7 @@ def test_active_inventory_and_duplicate_merges():
     lean = read_schema([catalog()["entry_points"]["lean"]], "lean")
     active = set(lean.subjects(RDF.type, OWL.ObjectProperty))
     all_iris = [str(value).casefold() for value in active]
-    assert len(all_iris) == len(set(all_iris)) == 493
+    assert len(all_iris) == len(set(all_iris)) == 495
     merged = workbook_release()["registry"]["merges"]
     assert len(merged) == 5 and all(URIRef(alias) not in active for alias in merged)
     assert all(URIRef(target) in active for target in merged.values())
@@ -175,6 +175,7 @@ def test_active_inventory_and_duplicate_merges():
            if row["Origin"] == "Proposed"}
     assert len(new) == 19 and new <= declared.keys()
     assert declared.keys() == active
+    assert active - {EFFO.assessmentReference, EFFO.assessmentFailureMode} == ({p for p, r in mappings().items() if r['status'] == 'keep'} | new)
 
 
 def test_all_workbook_rows_round_trip_through_trig():
