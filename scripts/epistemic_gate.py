@@ -18,6 +18,16 @@ def status(graph, record, predicate):
 
 
 def decide(graph, use, proposition, scope, record, *, explain=False):
+    from scripts.faithfulness import review_gate
+    result = _decide(graph, use, proposition, scope, record, explain=explain)
+    # Attribution has a source-version scope; other routes require explicit
+    # reference/context mapping before an encoding review can be applied.
+    if use == "attribution":
+        return review_gate(graph, result, record, scope)
+    return result
+
+
+def _decide(graph, use, proposition, scope, record, *, explain=False):
     """scope is the cited source version for attribution, the review context otherwise."""
     if use not in USES:
         raise ValueError(f"Unknown proposed use: {use}")
