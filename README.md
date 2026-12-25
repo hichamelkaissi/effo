@@ -219,14 +219,14 @@ Amānah and intellectual autonomy are complementary. Intellectual autonomy permi
 
 The EFFO 1.1.0 release comprises four foundational modules, eight economic core modules and 296 specialist modules spanning 39 subject areas. Its complete modular import closure contains 372 modules.
 
-| Released authoring vocabulary (1.1.0) | Count |
+| Active authoring vocabulary (1.2.0 release candidate) | Count |
 | --- | ---: |
-| Named classes | 1,905 |
-| Object properties (relationships between entities) | 493 |
-| Datatype properties (attributes with literal values) | 251 |
-| **Total named vocabulary terms** | **2,649** |
+| Named classes | 1,908 |
+| Object properties (relationships between entities) | 495 |
+| Datatype properties (attributes with literal values) | 252 |
+| **Total named vocabulary terms** | **2,655** |
 
-These figures describe the version evaluated in the companion paper.
+The active vocabulary adds three classes, two object properties and one datatype property to the 1.1.0 release. The extended evaluation comprises 223 passing tests, including 31 focused cases. See the [evaluation protocol and results](replication/standalone-paper/epistemic-extension-evaluation.md).
 
 The current consolidated distribution is available in the [complete ontology in one Turtle file](effo-complete.ttl).
 
