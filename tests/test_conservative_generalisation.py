@@ -53,9 +53,9 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
                 seen.add(wrapper)
         if path == "ontology/effo-general-consolidation.ttl":
             root = URIRef("urn:effo:general-consolidation:complete")
-            old.add((root, OWL.versionInfo, Literal("1.2.0-dev")))
+            old.add((root, OWL.versionInfo, Literal("1.2.0")))
             old.add((root, OWL.versionIRI, URIRef(
-                "urn:effo:general-consolidation:complete:1.2.0-dev")))
+                "https://raw.githubusercontent.com/hichamelkaissi/effo/v1.2.0/ontology/effo-general-consolidation.ttl")))
             for module in ("faithfulness", "question-xray"):
                 old.add((root, OWL.imports, URIRef("urn:effo:general-consolidation:epistemology/" + module)))
         if path == "ontology/alignments/growth-and-network-models.ttl":
