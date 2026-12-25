@@ -147,3 +147,46 @@ jobs:
           NOTES
           gh release create "$tag" effo-complete.ttl --verify-tag --title "EFFO 1.1.0" \
             --notes-file "$RUNNER_TEMP/release-notes.md" --latest
+
+  publish-1-2-0:
+    name: Publish EFFO 1.2.0
+    needs: [python-shacl, owl]
+    if: >-
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.before == 'e8b00f956b9441417f4e6ef4020a2781d954b936' &&
+      github.event.head_commit.message == 'Validate EFFO 1.2.0 release annotations'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Tag the validated commit and publish the complete ontology
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v1.2.0
+          ref="refs/tags/$tag"
+          tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag")
+          existing=$(jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha' <<< "$tags")
+          if [[ -z "$existing" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="$ref" -f sha="$GITHUB_SHA" >/dev/null
+          elif [[ "$existing" != "$GITHUB_SHA" ]]; then
+            echo "The tag already points to another commit." >&2
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
+          EFFO 1.2.0 adds Amanah (custodial faithfulness) and Question X-ray.
+          The evaluated architecture distinguishes question framing, encoding fidelity,
+          warrantedness and reporting fidelity. The evaluation includes 31 focused
+          cases within the 223-test validation suite.
+
+          The import-free ontology contains 1,908 named classes, 495 object
+          properties and 252 datatype properties.
+          NOTES
+          gh release create "$tag" effo-complete.ttl --verify-tag --title "EFFO 1.2.0" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" --latest
