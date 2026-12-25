@@ -18,12 +18,31 @@ def status(graph, record, predicate):
 
 
 def decide(graph, use, proposition, scope, record, *, explain=False):
-    from scripts.faithfulness import review_gate
-    result = _decide(graph, use, proposition, scope, record, explain=explain)
-    # Attribution has a source-version scope; other routes require explicit
-    # reference/context mapping before an encoding review can be applied.
+    from scripts.faithfulness import review_gate, assess
     if use == "attribution":
-        return review_gate(graph, result, record, scope)
+        return review_gate(graph, _decide(graph, use, proposition, scope, record, explain=explain), record, scope)
+    # Inspect only explicitly reported evidence-to-source dependencies.
+    result = _decide(graph, use, proposition, scope, record, explain=True)
+    checks = {}
+    for item, source in result.get("evidence", {}).items():
+        if not isinstance(source, str):
+            continue
+        target, reference = URIRef(item), URIRef(source)
+        if (target, RDF.type, E.EvidenceItem) not in graph or (reference, RDF.type, E.SourceVersion) not in graph:
+            continue
+        if _single_iri(graph, target, E.evidenceSource) != reference:
+            continue
+        checks[item] = assess(graph, target, reference, scope)
+    if checks:
+        result["evidence_faithfulness"] = checks
+        defects = [r for c in checks.values() if c["status"] in {"unfaithful", "conflicting"} for r in c["reviews"]]
+        if defects and result["decision"].startswith("allow-"):
+            result["decision"] = "unresolved"
+            result["reason"] = "A reported evidence dependency has a material encoding faithfulness defect."
+            result["grounds"] = sorted(set(result["grounds"]) | {r["record"] for r in defects})
+    if not explain:
+        keys = {"decision", "reason", "use", "proposition", "scope", "grounds", "limitations", "evidence_faithfulness"}
+        return {k: v for k, v in result.items() if k in keys}
     return result
 
 
