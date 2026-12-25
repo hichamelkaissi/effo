@@ -46,7 +46,7 @@ def test_payroll_attribution_pipeline(encoding, qualified, expected):
             g.add((N.freview,p,o))
         if encoding == "unfaithful":
             g.add((N.freview,E.assessmentFailureMode,F.distortion))
-    reading = dict(clause="mean salary was 10% lower",use="attribution",
+    reading = dict(clause="mean salary was 10% lower.",use="attribution",
                    proposition=str(N.pay),scope=str(N.source),record=str(N.assertion),
                    qualifiers=[["scope","According to the study within recorded job titles"]])
     wording = ("According to the study within recorded job titles mean salary was 10% lower."
