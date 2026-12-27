@@ -1,0 +1,36 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix g: <urn:effo:gate:> .
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix x: <urn:ipm:oregon:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+x:article a e:SourceVersion ; rdfs:seeAlso <https://doi.org/10.1056/NEJMsa1212321> .
+x:bpAssertion a e:AssertionRecord ; e:representationSource x:article ;
+    e:assertsContent x:bpEstimate ; e:hasProvenance x:bpPassage .
+x:bpPassage a e:ProvenanceRecord ; e:sourceVersion x:article ;
+    e:sourceLocator "Table 2, systolic blood pressure, estimated effect of Medicaid coverage" .
+x:bpEstimate rdfs:label "Estimated effect -0.52 mm Hg, 95% confidence interval -2.97 to 1.93 mm Hg." .
+x:depressionAssertion a e:AssertionRecord ; e:representationSource x:article ;
+    e:assertsContent x:depressionEstimate ; e:hasProvenance x:depressionPassage .
+x:depressionPassage a e:ProvenanceRecord ; e:sourceVersion x:article ;
+    e:sourceLocator "Table 2, screened positive for depression, estimated effect of Medicaid coverage" .
+x:depressionEstimate rdfs:label "Estimated effect -9.15 percentage points, 95% confidence interval -16.70 to -1.60 percentage points." .
+
+# Deliberately overly favorable review of an exact-zero claim, plus a scoped objection.
+x:zeroReview a e:GuardianEpistemicDisposition ; e:guardianDispositionStatus "supported" ;
+    e:guardianDispositionProposition x:exactZero ; e:guardianDispositionContext x:lotteryFollowup ;
+    e:guardianDispositionWarrant x:zeroWarrant .
+x:zeroWarrant a e:GuardianInferenceWarrant, e:CausalIdentificationArgument ;
+    e:guardianWarrantContext x:lotteryFollowup ; e:guardianWarrantConclusion x:exactZero ;
+    e:guardianWarrantPremise x:bpEstimate ; e:guardianWarrantEvidence x:bpItem ;
+    e:guardianWarrantDisposition "supported" .
+x:bpItem a e:EvidenceItem ; e:evidenceSource x:article ;
+    e:referencesProposition x:bpEstimate ; e:hasProvenance x:bpPassage .
+x:intervalObjection a a:ObjectionRecord ; e:guardianChallengeWarrant x:zeroWarrant ;
+    e:guardianChallengeDefeater x:imprecision ; a:objectionStatus "open" ;
+    g:affectedGround x:bpItem ; g:threat "imprecision" ;
+    rdfs:label "The nonzero values compatible with the reported interval undercut the claim of exact zero." .
+x:imprecision e:candidateDefeaterChallengeKind "undercutting" ;
+    e:candidateDefeaterTargetProposition x:exactZero .
+x:lotteryFollowup rdfs:label "Oregon Medicaid lottery, about two years after the lottery" .
+x:exactZero rdfs:label "The population effect of Medicaid coverage on systolic blood pressure was exactly zero in that setting." .
