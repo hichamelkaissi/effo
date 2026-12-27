@@ -29,3 +29,19 @@ def test_autonomous_release_boundary(failure):
                               records["answer"],records["reporting"])
     assert result["decision"] == ("hold" if failure else "release")
     assert result["failed_checks"] == ([failure] if failure else [])
+
+
+@pytest.mark.parametrize("defect", ["invalid_graph", "wrong_binding", "wording", "links"])
+def test_bound_pipeline_rejects_unreviewed_inputs(monkeypatch, defect):
+    from scripts import validated_epistemic_pipeline as pipeline
+    monkeypatch.setattr(pipeline, "validate_snapshot",
+                        lambda graph: {"conforms": defect != "invalid_graph"})
+    def reviewer(binding, original, answer):
+        assert defect != "invalid_graph"
+        return {"binding": {} if defect == "wrong_binding" else binding,
+                "wording_reviewed": defect != "wording",
+                "links_reviewed": defect != "links"}
+    result = pipeline.assess_answer(Graph(), URIRef("urn:q"), URIRef("urn:c"),
+                                    "Question?", "Answer.", review_provider=reviewer)
+    assert result["decision"] == "hold"
+    assert "answer" not in result
