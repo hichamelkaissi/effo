@@ -36,6 +36,8 @@ jobs:
               raise SystemExit(f'No complete run: {len(cases)} cases, incomplete={incomplete}')
           print(f'{len(cases)} cases executed successfully')
           PY
+      - name: Record native published-study replay traces
+        run: python replication/standalone-paper/ipm_replay.py --output validation-results/ipm-native-replay.json
       - name: Verify historical architecture locks on the compatibility release
         run: |
           python -m scripts.general_consolidation_source "$RUNNER_TEMP/effo-legacy"
