@@ -24,7 +24,7 @@ def decide(graph, use, proposition, scope, record, *, explain=False):
     # Inspect only explicitly reported evidence-to-source dependencies.
     result = _decide(graph, use, proposition, scope, record, explain=True)
     checks = {}
-    for item, source in result.get("evidence", {}).items():
+    for item, source in {**result.get("evidence", {}), **result.get("bridge_evidence", {})}.items():
         if not isinstance(source, str):
             continue
         target, reference = URIRef(item), URIRef(source)
@@ -41,7 +41,7 @@ def decide(graph, use, proposition, scope, record, *, explain=False):
             result["reason"] = "A reported evidence dependency has a material encoding faithfulness defect."
             result["grounds"] = sorted(set(result["grounds"]) | {r["record"] for r in defects})
     if not explain:
-        keys = {"decision", "reason", "use", "proposition", "scope", "grounds", "limitations", "evidence_faithfulness"}
+        keys = {"decision", "reason", "use", "proposition", "scope", "grounds", "limitations", "evidence_faithfulness", "bridge_evidence"}
         return {k: v for k, v in result.items() if k in keys}
     return result
 
