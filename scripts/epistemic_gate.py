@@ -80,11 +80,14 @@ def _decide(graph, use, proposition, scope, record, *, explain=False):
     if use == "attribution":
         if not typed(record, E.AssertionRecord) or one(record, E.assertsContent) != proposition:
             return result("unresolved", "Missing exact assertion of this proposition.")
+        statuses = set(graph.objects(record, E.reviewStatus))
+        if statuses and statuses != {E.Approved}:
+            return result("unresolved", "Assertion review status does not permit reviewed attribution.")
         for provenance in graph.objects(record, E.hasProvenance):
             if (typed(provenance, E.ProvenanceRecord) and typed(scope, E.SourceVersion)
                     and one(provenance, E.sourceVersion) == scope):
                 grounds.update((provenance, scope))
-                return result("allow-as-attributed", "The reviewed assertion cites this source version.")
+                return result("allow-as-attributed", "The reviewed assertion cites this source version." if statuses == {E.Approved} else "The assertion cites this source version; explicit review status is absent.")
         return result("unresolved", "Missing matching source-version provenance.")
 
     if use == "model":
