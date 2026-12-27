@@ -140,6 +140,11 @@ class Review:
             issues.append("Missing applicable, supported warrant with non-circular premises.")
         if not items or len(sources) != len(items):
             issues.append("Warrant evidence lacks identifiable source-version provenance.")
+        from scripts.faithfulness import assess
+        for item, source in sources.items():
+            fidelity = assess(self.graph, item, source, scope)
+            if fidelity["status"] in {"unfaithful", "conflicting"}:
+                issues.append(f"Material encoding faithfulness defect in warrant evidence {item}.")
         diagnostics = [self.diagnostic(d, premises, scope) for d in sorted(self.terms(warrant, G.diagnostic), key=str)]
         required_tests = self.terms(warrant, G.requiresDiagnostic)
         reviewed_targets = {d["premise"] for d in diagnostics}
@@ -380,6 +385,10 @@ class Review:
                                       and self.sourced(self.terms(r, E.hasEvidence)) for r in reviews):
                 return f"Bridge premise {bridge} lacks consistent, sourced support in the target setting."
             out["grounds"].extend(strings(reviews))
+            for review in reviews:
+                bridge_sources = self.sources(self.terms(review, E.hasEvidence))
+                out["evidence"].update({str(k): str(v) for k, v in bridge_sources.items()})
+                out["grounds"].extend(strings(set(bridge_sources) | set(bridge_sources.values())))
         out["grounds"].extend([str(warrant), *source["grounds"], *route["evidence"], *route["evidence"].values()])
         out["warrants"][str(warrant)] = route["premises"]
         out["evidence"].update(route["evidence"])
