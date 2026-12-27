@@ -74,10 +74,53 @@ def assess_answer(graph, question, context, original, answer, *, review_provider
             continue
         record, scope = URIRef(gate["record"]), URIRef(gate["scope"])
         encoding.append(assess(snapshot, record, scope, scope))
-    e = {"status": "faithful" if encoding and all(x["status"] == "faithful" for x in encoding) else "unassessed",
-         "reviews": encoding}
-    r = {"status": "faithful" if a["spans"] and all(
-        s.get("reporting_faithfulness", {}).get("status") == "faithful" for s in a["spans"]) else "unassessed"}
+    e = aggregate_faithfulness(encoding)
+    r = aggregate_faithfulness([s.get("reporting_faithfulness", {"status": "unassessed"}) for s in a["spans"]])
     result.update(question=q, encoding=e, answer=a, reporting=r)
     result.update(release_decision(validation, q, e, a, r))
+    if q.get("conditions"):
+        # A trusted reviewer must explicitly bind each condition to exact answer wording.
+        coverage = review.get("condition_wording", [])
+        if not isinstance(coverage, list) or len(coverage) != len(q["conditions"]) or any(
+            not isinstance(item, dict) or item.get("condition") != condition
+            or not isinstance(item.get("wording"), str) or not item["wording"].strip()
+            or item["wording"] not in answer
+            for item, condition in zip(coverage, q["conditions"])):
+            result["decision"] = "hold"
+            result["failed_checks"].append("question_conditions")
+    result["revision_candidate"] = selective_candidate(a) if result["decision"] == "hold" else None
     return result
+
+
+def aggregate_faithfulness(reviews):
+    """Preserve all component states; choose the most restrictive summary."""
+    states = sorted({r.get("status", "unassessed") for r in reviews})
+    status = next((s for s in ("conflicting", "unfaithful", "unresolved", "unassessed")
+                   if s in states), "faithful" if states == ["faithful"] else "unassessed")
+    return {"status": status, "states": states, "reviews": reviews}
+
+
+def selective_candidate(audit):
+    """Propose only supported spans with retained dependencies; never release directly."""
+    spans = audit.get("spans", [])
+    if audit.get("findings"):
+        return None
+    keep = {s["index"] for s in spans if s["status"] == "supported"}
+    while True:
+        reduced = {s["index"] for s in spans if s["index"] in keep
+                   and set(s.get("from_spans", [])) <= keep}
+        if reduced == keep:
+            break
+        keep = reduced
+    if not keep or len(keep) == len(spans):
+        return None
+    return {"text": " ".join(s["text"] for s in spans if s["index"] in keep),
+            "retained": sorted(keep), "requires_fresh_review": True}
+
+
+def reassess_revision(graph, question, context, original, prior, *, review_provider):
+    candidate = prior.get("revision_candidate")
+    if not candidate:
+        return {"decision": "hold", "reason": "No selective revision available."}
+    return assess_answer(graph, question, context, original, candidate["text"],
+                         review_provider=review_provider)
