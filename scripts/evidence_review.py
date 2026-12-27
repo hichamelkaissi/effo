@@ -387,7 +387,7 @@ class Review:
             out["grounds"].extend(strings(reviews))
             for review in reviews:
                 bridge_sources = self.sources(self.terms(review, E.hasEvidence))
-                out["evidence"].update({str(k): str(v) for k, v in bridge_sources.items()})
+                out.setdefault("bridge_evidence", {}).update({str(k): str(v) for k, v in bridge_sources.items()})
                 out["grounds"].extend(strings(set(bridge_sources) | set(bridge_sources.values())))
         out["grounds"].extend([str(warrant), *source["grounds"], *route["evidence"], *route["evidence"].values()])
         out["warrants"][str(warrant)] = route["premises"]
