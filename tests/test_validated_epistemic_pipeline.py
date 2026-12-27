@@ -45,3 +45,23 @@ def test_bound_pipeline_rejects_unreviewed_inputs(monkeypatch, defect):
                                     "Question?", "Answer.", review_provider=reviewer)
     assert result["decision"] == "hold"
     assert "answer" not in result
+
+
+@pytest.mark.parametrize("state", ["faithful", "unfaithful", "conflicting", "unresolved", "unassessed"])
+def test_faithfulness_states_preserved(state):
+    from scripts.validated_epistemic_pipeline import aggregate_faithfulness
+    result = aggregate_faithfulness([{"status": "faithful"}, {"status": state}])
+    assert result["status"] == state
+    assert state in result["states"]
+
+
+def test_selective_revision_removes_transitive_dependants():
+    from scripts.validated_epistemic_pipeline import selective_candidate
+    audit = {"findings": [], "spans": [
+        {"index": 0, "status": "supported", "text": "Independent."},
+        {"index": 1, "status": "hold", "text": "Unsupported."},
+        {"index": 2, "status": "supported", "text": "Dependent.", "from_spans": [1]},
+        {"index": 3, "status": "supported", "text": "Indirect.", "from_spans": [2]},
+    ]}
+    assert selective_candidate(audit) == {"text": "Independent.", "retained": [0],
+                                          "requires_fresh_review": True}
