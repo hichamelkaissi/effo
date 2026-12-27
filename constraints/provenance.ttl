@@ -17,7 +17,11 @@ e:AssessmentShape a sh:NodeShape ; sh:targetClass e:EvidenceAssessment ; sh:targ
  sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:assessor ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:assessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
- sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ;
+ sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:or (
+   [ sh:class e:FaithfulnessAssessment ; sh:property [ sh:path e:assessmentConclusion ; sh:in ( <urn:effo:faithfulness:faithful> <urn:effo:faithfulness:unfaithful> <urn:effo:faithfulness:unresolved> ) ] ]
+   [ sh:not [ sh:class e:FaithfulnessAssessment ] ; sh:property [ sh:path e:assessmentConclusion ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ]
+ ) ;
  sh:property [ sh:path e:assessmentKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ExtractionConfidence e:SourceReliability e:StatisticalUncertainty e:ModelUncertainty e:EpistemicEvaluation) ] ;
  sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .
 
