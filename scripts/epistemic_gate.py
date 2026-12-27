@@ -106,7 +106,9 @@ def _decide(graph, use, proposition, scope, record, *, explain=False):
         for assessment in graph.objects(record, E.ruleApplicationPremiseAssessment):
             premise = one(assessment, E.assessedProposition)
             if (premise in required and typed(assessment, E.AssumptionAssessment)
-                    and one(assessment, E.modelAssumptionAssessment) == model):
+                    and one(assessment, E.modelAssumptionAssessment) == model
+                     and (not set(graph.objects(assessment, E.epistemicContext))
+                          or set(graph.objects(assessment, E.epistemicContext)) == {scope})):
                 grounds.update((assessment, premise))
                 states[premise].add(status(graph, assessment, E.assumptionDisposition))
         premises.update({str(term): sorted(value for value in states[term] if value is not None)
