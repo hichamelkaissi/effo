@@ -62,14 +62,15 @@ def verify_hashes(directory, files, label):
 
 
 @cache
-def verify_inputs():
+def verify_inputs(active=False):
     baseline = read_json("baseline.json")
     lock = read_json("input-lock.json")
     locked_files = {input_path(name).name: digest for name, digest in lock["sha256"].items()}
     verify_hashes(HERE, locked_files, "Locked evaluation input")
-    additional = sorted(set(frozen_paths(ROOT)) - baseline["files"].keys())
-    require(not additional, f"Additional files in frozen EFFO directories: {additional[:5]}")
-    verify_hashes(ROOT, baseline["files"], "Frozen EFFO file")
+    if not active:
+        additional = sorted(set(frozen_paths(ROOT)) - baseline["files"].keys())
+        require(not additional, f"Additional files in frozen EFFO directories: {additional[:5]}")
+        verify_hashes(ROOT, baseline["files"], "Frozen EFFO file")
     protocol = read_json("protocol.json")
     expected = read_json("expected.json")
     same(set(protocol["unseen"]), set(expected["unseen"]), "Case inventories")
@@ -153,11 +154,11 @@ def run_snapshot(graph, spec, expected, label):
     return result
 
 
-def run_demand():
+def run_demand(active=False):
     from rdflib import Graph, Literal, URIRef
     from scripts.meaning_review import G
 
-    _, protocol, expected = verify_inputs()
+    _, protocol, expected = verify_inputs(active)
     spec, stages = protocol["demand"], expected["demand"]
     old = URIRef(spec["requests"]["comparison"]["record"])
     new = URIRef(spec["correct_review"])
@@ -191,10 +192,10 @@ def run_demand():
             )}
 
 
-def run_unseen(case_id):
+def run_unseen(case_id, active=False):
     from rdflib import Graph, URIRef
 
-    _, protocol, expected = verify_inputs()
+    _, protocol, expected = verify_inputs(active)
     spec, target = protocol["unseen"][case_id], expected["unseen"][case_id]
     graph = Graph().parse(input_path(spec["fixture"]), format="turtle")
     vocabulary = check_fixture(graph)
