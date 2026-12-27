@@ -25,6 +25,9 @@ def run(output=None):
         for source in HERE.glob("ipm_replay*"):
             if source.is_file():
                 (replay_dir / source.name).write_bytes(source.read_bytes())
+        # Pin the original replay executable from the pre-repair main commit.
+        (replay_dir / "ipm_replay.py").write_bytes(subprocess.check_output(
+            ["git", "show", "6865f5fc6f48a8ca69cc5e7aa559615d9920198d:replication/standalone-paper/ipm_replay.py"], cwd=ROOT))
         cmd = [sys.executable, str(replay_dir / "ipm_replay.py")]
         if output is not None:
             cmd += ["--output", str(Path(output).resolve())]
