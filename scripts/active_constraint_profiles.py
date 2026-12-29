@@ -1,7 +1,7 @@
 """Edition-aware validation: never silently apply retired paths to active data."""
 from pathlib import Path
 import re
-from rdflib import Graph, Namespace, RDF, OWL, URIRef
+from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef, BNode, Literal
 from pyshacl import validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +20,9 @@ def retired_roles(shapes, schema):
         if p in {SH.select, SH.ask, SH.construct}:
             query = str(body)
             prefixes = dict(shapes.namespaces())
+            for bundle in shapes.objects(_, SH.prefixes):
+                for declaration in shapes.objects(bundle, SH.declare):
+                    prefixes[str(shapes.value(declaration, SH.prefix))] = str(shapes.value(declaration, SH.namespace))
             prefixes.update(re.findall(r"(?i)PREFIX\s+([\w-]*)\s*:\s*<([^>]+)>", query))
             for role in retired:
                 local = str(role).removeprefix(str(E))
@@ -51,6 +54,48 @@ def validate_native(graph, paths):
     ok, _, report = validate(graph, shacl_graph=shapes, ont_graph=schema,
                              inference="rdfs", advanced=True)
     return {"conforms": bool(ok), "report": str(report)}
+
+def exact_role_view(graph):
+    """Reconstruct only live, registry-backed exact roles; never replay stale ledgers."""
+    from scripts.effo_migrate import mappings
+    registry = mappings()
+    retired = {p for p, row in registry.items() if row["status"] != "keep"}
+    if set(graph.predicates()) & retired:
+        raise ValueError("Active graph contains retired direct predicates")
+    view = Graph() + graph
+    def one(node, predicate):
+        values = set(graph.objects(node, predicate))
+        if len(values) != 1:
+            raise ValueError(f"Expected one {predicate} on {node}")
+        return next(iter(values))
+    for record in graph.subjects(RDF.type, E.QualifiedRelationRecord):
+        subject = one(record, E.qualifiedRelationSubject)
+        obj = one(record, E.qualifiedRelationObject)
+        designator = one(record, E.qualifiedRelationDesignator)
+        role = URIRef(str(one(designator, E.predicateIRI)))
+        if role not in retired or not isinstance(subject, (URIRef, BNode)) or not isinstance(obj, (URIRef, BNode)):
+            raise ValueError(f"Invalid exact role record {record}")
+        if str(designator) != registry[role]["designator"]:
+            raise ValueError(f"Registry designator mismatch: {record}")
+        view.add((subject, role, obj))
+    return view
+
+
+def validate_compatibility(graph, paths):
+    """Validate an explicitly selected compatibility profile, not a native profile."""
+    schema = Graph().parse(ROOT / "effo-complete.ttl")
+    view = exact_role_view(graph)
+    shapes = Graph()
+    for path in paths:
+        part = Graph().parse(ROOT / path)
+        for prefix, namespace in part.namespaces():
+            shapes.bind(prefix, namespace)
+        shapes += part
+    ok, _, report = validate(view, shacl_graph=shapes, ont_graph=schema,
+                             inference="rdfs", advanced=True)
+    return {"conforms": bool(ok), "report": str(report),
+            "mode": "exact-role-compatibility", "projection_ledger_used": False}
+
 
 if __name__ == "__main__":
     import json
