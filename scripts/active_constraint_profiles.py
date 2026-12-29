@@ -14,7 +14,7 @@ def retired_roles(shapes, schema):
                and (p, RDF.type, OWL.ObjectProperty) not in schema
                and (p, RDF.type, OWL.DatatypeProperty) not in schema}
     positions = {SH.path, SH.inversePath, SH.targetSubjectsOf, SH.targetObjectsOf,
-                 SH.equals, SH.disjoint, SH.lessThan, SH.lessThanOrEquals, RDF.first}
+                 SH.equals, SH.disjoint, SH.lessThan, SH.lessThanOrEquals, SH.zeroOrMorePath, SH.oneOrMorePath, SH.zeroOrOnePath, RDF.first}
     found = {o for _, p, o in shapes if p in positions and o in retired}
     for _, p, body in shapes:
         if p in {SH.select, SH.ask, SH.construct}:
@@ -91,12 +91,75 @@ def validate_compatibility(graph, paths):
         for prefix, namespace in part.namespaces():
             shapes.bind(prefix, namespace)
         shapes += part
+    bind_query_prefixes(shapes)
+    focus = focus_nodes(shapes, view + schema)
+    if not any(focus.values()):
+        raise ValueError("No focus nodes selected for compatibility profile")
     ok, _, report = validate(view, shacl_graph=shapes, ont_graph=schema,
                              inference="rdfs", advanced=True)
-    return {"conforms": bool(ok), "report": str(report),
+    return {"conforms": bool(ok), "report": str(report), "focus_nodes": focus,
             "mode": "exact-role-compatibility", "projection_ledger_used": False}
+
+
+def query_prefixes(shapes, node):
+    names = {str(p): str(n) for p, n in shapes.namespaces()}
+    for bundle in shapes.objects(node, SH.prefixes):
+        for declaration in shapes.objects(bundle, SH.declare):
+            names[str(shapes.value(declaration, SH.prefix))] = str(shapes.value(declaration, SH.namespace))
+    return names
+
+
+def bind_query_prefixes(shapes):
+    for node, predicate, body in list(shapes):
+        if predicate not in {SH.select, SH.ask, SH.construct}:
+            continue
+        query = str(body)
+        explicit = set(re.findall(r"(?i)PREFIX\\s+([\\w-]*)\\s*:", query))
+        additions = [f"PREFIX {p}: <{n}>" for p, n in query_prefixes(shapes, node).items()
+                     if p not in explicit and re.search(r"(?<![\\w:/])" + re.escape(p) + r":[A-Za-z_]", query)]
+        if additions:
+            shapes.remove((node, predicate, body))
+            shapes.add((node, predicate, Literal("\n".join(sorted(additions) + [query]))))
+
+
+def focus_nodes(shapes, data):
+    from owlrl import DeductiveClosure, RDFS_Semantics
+    data = Graph() + data
+    DeductiveClosure(RDFS_Semantics).expand(data)
+    result = {}
+    for node in set(shapes.subjects(SH.target, None)):
+        for target in shapes.objects(node, SH.target):
+            query = shapes.value(target, SH.select, any=False)
+            if query is None or (target, RDF.type, SH.SPARQLTarget) not in shapes:
+                raise ValueError(f"Unsupported custom target: {target}")
+            rows = data.query(str(query), initNs=query_prefixes(shapes, target))
+            selected = []
+            for row in rows:
+                value = row.asdict().get("this")
+                if value is None:
+                    raise ValueError("Custom target must bind this")
+                selected.append(str(value))
+            result[str(node) + "/" + str(target)] = sorted(set(selected))
+    for predicate in (SH.targetClass, SH.targetNode, SH.targetSubjectsOf, SH.targetObjectsOf):
+        for node, value in shapes.subject_objects(predicate):
+            selected = ({value} if predicate == SH.targetNode else
+                        set(data.subjects(RDF.type, value)) if predicate == SH.targetClass else
+                        set(data.subjects(value, None)) if predicate == SH.targetSubjectsOf else
+                        set(data.objects(None, value)))
+            key = str(node)
+            result[key] = sorted(set(result.get(key, [])) | set(map(str, selected)))
+    return result
+
+
+def profile_manifest():
+    import hashlib
+    schema = ROOT / "effo-complete.ttl"
+    return {"schema": "effo-complete.ttl", "schema_sha256": hashlib.sha256(schema.read_bytes()).hexdigest(),
+            "historical_revision": "110ea9ee9dc358f4f16d9a161ce4d3112885b522",
+            "inference": "rdfs", "allow_warnings": False,
+            "profiles": list(inventory())}
 
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(list(inventory()), indent=2))
+    print(json.dumps(profile_manifest(), indent=2))
