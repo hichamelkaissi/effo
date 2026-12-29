@@ -41,3 +41,29 @@ def test_retired_path_and_query_detected(registry):
     g.remove((R, sh.path, OLD))
     g.add((R, sh.select, Literal("SELECT ?this WHERE { ?this e:retiredTestRole ?o }")))
     assert profiles.retired_roles(g, Graph()) == [str(OLD)]
+
+
+def test_repository_profile_inventory_covers_audited_roles():
+    entries = list(profiles.inventory())
+    assert len(entries) == 180
+    affected = [e for e in entries if e["retired_roles"]]
+    assert len(affected) == 140
+    assert len({r for e in affected for r in e["retired_roles"]}) == 1246
+    assert sum(e["advanced"] for e in entries) == 26
+
+
+def test_custom_target_positive_and_negative():
+    from pyshacl import validate
+    shapes = Graph().parse(data="""
+        @prefix sh: <http://www.w3.org/ns/shacl#> .
+        @prefix ex: <urn:focus:> .
+        ex:Shape a sh:NodeShape ;
+          sh:target [ a sh:SPARQLTarget ;
+                      sh:select "SELECT ?this WHERE { ?this a <urn:focus:Record> }" ] ;
+          sh:property [ sh:path ex:required ; sh:minCount 1 ] .
+    """, format="turtle")
+    graph = Graph().parse(data="<urn:focus:item> a <urn:focus:Record> .", format="turtle")
+    assert any("urn:focus:item" in nodes for nodes in profiles.focus_nodes(shapes, graph).values())
+    assert not validate(graph, shacl_graph=shapes, advanced=True)[0]
+    graph.add((URIRef("urn:focus:item"), URIRef("urn:focus:required"), Literal("present")))
+    assert validate(graph, shacl_graph=shapes, advanced=True)[0]
