@@ -116,9 +116,9 @@ def test_valid_record_and_single_semantic_mutation(name, repository_root):
     data += added
     conforms, report, text = validate(data, shacl_graph=shapes, inference="none", advanced=True)
     assert not conforms, text
-    results = set(report.subjects(RDF.type, SH.ValidationResult))
-    assert len(results) == 1, text
-    result = results.pop()
+    violations = set(report.subjects(RDF.type, SH.ValidationResult))
+    assert len(violations) == 1, text
+    result = violations.pop()
     assert (result, SH.focusNode, case.focus) in report, text
     assert (result, SH.sourceConstraintComponent, case.component) in report, text
     assert (result, SH.resultSeverity, SH.Violation) in report, text
