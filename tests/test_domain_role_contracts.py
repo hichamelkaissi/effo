@@ -14,9 +14,16 @@ E = p.E
 S = URIRef("urn:domain:subject")
 O = URIRef("urn:domain:object")
 
-@pytest.fixture(scope="module")
-def entries():
-    return [e for e in p.inventory() if e["retired_roles"]]
+ENTRIES = [e for e in p.inventory() if e["retired_roles"]]
+
+@pytest.fixture(params=ENTRIES, ids=[e["path"] for e in ENTRIES])
+def entries(request):
+    return [request.param]
+
+
+def test_domain_inventory_coverage():
+    assert len(ENTRIES) == 140
+    assert len({role for e in ENTRIES for role in e["retired_roles"]}) == 1246
 
 def test_all_domain_role_paths(entries):
     registry = m.mappings()
@@ -52,8 +59,7 @@ def test_all_domain_role_paths(entries):
                 assert validate(view,shacl_graph=isolated,advanced=True)[0], (entry["path"],role)
                 assert not validate(active,shacl_graph=isolated,advanced=True)[0], (entry["path"],role)
             covered.add((entry["path"],role))
-    assert len(entries) == 140
-    assert len({role for _,role in covered}) == 1246
+    assert covered == {(e["path"], URIRef(role)) for e in entries for role in e["retired_roles"]}
 
 
 def test_domain_endpoint_and_cardinality_contracts(entries):
@@ -98,4 +104,12 @@ def test_domain_endpoint_and_cardinality_contracts(entries):
                     assert validate(positive,shacl_graph=isolated,advanced=True)[0], (entry["path"],role,kind)
                     assert not validate(negative,shacl_graph=isolated,advanced=True)[0], (entry["path"],role,kind)
                     exercised[kind] += 1
-    assert all(exercised.values())
+    # Some files contain only SPARQL or non-cardinality contracts.
+    expected = {"class": 0, "maxCount": 0}
+    for entry in entries:
+        shapes = Graph().parse(p.ROOT / entry["path"])
+        for role in map(URIRef, entry["retired_roles"]):
+            for prop in shapes.subjects(SH.path, role):
+                for kind in expected:
+                    expected[kind] += bool(list(shapes.objects(prop, SH[kind])))
+    assert exercised == expected
