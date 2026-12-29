@@ -54,3 +54,48 @@ def test_all_domain_role_paths(entries):
             covered.add((entry["path"],role))
     assert len(entries) == 140
     assert len({role for _,role in covered}) == 1246
+
+
+def test_domain_endpoint_and_cardinality_contracts(entries):
+    registry = m.mappings()
+    exercised = {"class": 0, "maxCount": 0}
+    for entry in entries:
+        shapes = Graph().parse(p.ROOT / entry["path"])
+        for role in map(URIRef, entry["retired_roles"]):
+            for prop in shapes.subjects(SH.path, role):
+                for kind in ("class", "maxCount"):
+                    values = list(shapes.objects(prop, SH[kind]))
+                    if not values:
+                        continue
+                    isolated = Graph()
+                    node = URIRef("urn:domain:shape")
+                    for triple in [(node,RDF.type,SH.NodeShape),(node,SH.targetNode,S),
+                                   (node,SH.property,prop),(prop,SH.path,role)]:
+                        isolated.add(triple)
+                    for value in values:
+                        isolated.add((prop,SH[kind],value))
+                    designator = URIRef(registry[role]["designator"])
+                    def data(n, typed):
+                        active = Graph()
+                        for i in range(n):
+                            obj = URIRef(f"urn:domain:object:{i}")
+                            record = URIRef(f"urn:domain:record:{i}")
+                            for triple in [(record,RDF.type,E.QualifiedRelationRecord),
+                                           (record,E.qualifiedRelationSubject,S),
+                                           (record,E.qualifiedRelationObject,obj),
+                                           (record,E.qualifiedRelationDesignator,designator),
+                                           (designator,E.predicateIRI,Literal(str(role)))]:
+                                active.add(triple)
+                            if typed:
+                                for cls in values:
+                                    active.add((obj,RDF.type,cls))
+                        return p.exact_role_view(active)
+                    if kind == "class":
+                        positive, negative = data(1,True), data(1,False)
+                    else:
+                        maximum = min(map(int,values))
+                        positive, negative = data(maximum,False), data(maximum+1,False)
+                    assert validate(positive,shacl_graph=isolated,advanced=True)[0], (entry["path"],role,kind)
+                    assert not validate(negative,shacl_graph=isolated,advanced=True)[0], (entry["path"],role,kind)
+                    exercised[kind] += 1
+    assert all(exercised.values())
