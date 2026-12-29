@@ -1,8 +1,10 @@
 @prefix e: <https://w3id.org/effo/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <urn:effo:faithfulness:> .
 e:ApprovalProvenanceShape a sh:NodeShape ; sh:targetSubjectsOf e:reviewStatus ; sh:property [ sh:path e:reviewStatus ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:or (
  [ sh:property [ sh:path e:reviewStatus ; sh:hasValue e:Candidate ] ]
+ [ sh:property [ sh:path e:reviewStatus ; sh:hasValue e:Rejected ] ]
  [ sh:property [ sh:path e:reviewStatus ; sh:hasValue e:Approved ] ;
    sh:property [ sh:path e:sourceProfile ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:CorpusDerived e:Derived e:Direct) ] ;
    sh:property [ sh:path e:hasProvenance ; sh:minCount 1 ; sh:class e:ProvenanceRecord ] ;
@@ -17,7 +19,13 @@ e:AssessmentShape a sh:NodeShape ; sh:targetClass e:EvidenceAssessment ; sh:targ
  sh:property [ sh:path e:assessmentTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:assessor ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:assessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ] ;
- sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ;
+ sh:property [ sh:path e:assessmentConclusion ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:or (
+   [ sh:class e:FaithfulnessAssessment ;
+     sh:property [ sh:path e:assessmentConclusion ; sh:in (f:faithful f:unfaithful f:unresolved) ] ]
+   [ sh:not [ sh:class e:FaithfulnessAssessment ] ;
+     sh:property [ sh:path e:assessmentConclusion ; sh:in (e:Supports e:Challenges e:Inconclusive) ] ]
+ ) ;
  sh:property [ sh:path e:assessmentKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:ExtractionConfidence e:SourceReliability e:StatisticalUncertainty e:ModelUncertainty e:EpistemicEvaluation) ] ;
  sh:property [ sh:path e:hasEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ] .
 
@@ -29,7 +37,7 @@ e:ExplicitAssertionFieldsShape a sh:NodeShape ;
  sh:class e:AssertionRecord ; sh:nodeKind sh:IRI ;
  sh:property [ sh:path e:assertsContent ; sh:maxCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:stance ; sh:maxCount 1 ; sh:in (e:Affirmed e:Denied e:Reported e:Questioned) ] ;
- sh:property [ sh:path e:reviewStatus ; sh:maxCount 1 ; sh:in (e:Approved e:Candidate) ] ;
+ sh:property [ sh:path e:reviewStatus ; sh:maxCount 1 ; sh:in (e:Approved e:Candidate e:Rejected) ] ;
  sh:property [ sh:path e:sourceProfile ; sh:maxCount 1 ; sh:in (e:CorpusDerived e:Derived e:Direct) ] ;
  sh:property [ sh:path e:hasProvenance ; sh:class e:ProvenanceRecord ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path e:recordingTime ; sh:maxCount 1 ; sh:class e:TemporalContext ; sh:nodeKind sh:IRI ] .

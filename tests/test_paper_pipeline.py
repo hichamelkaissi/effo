@@ -30,6 +30,10 @@ def test_payroll_attribution_pipeline(encoding, qualified, expected):
         (N.provenance,RDF.type,E.ProvenanceRecord),(N.provenance,E.sourceVersion,N.source),
         (N.source,RDF.type,E.SourceVersion),
     ]
+    triples.extend([
+        (N.qreview, E.assessor, N.method), (N.qreview, E.assessmentKind, E.EpistemicEvaluation),
+        (N.qreview, E.assessmentConclusion, E.Supports), (N.assertion, E.reviewStatus, E.Approved),
+    ])
     for triple in triples:
         g.add(triple)
     review = dict(record=str(N.qreview),original=q,coverage="reviewed",commitments=[
@@ -42,7 +46,7 @@ def test_payroll_attribution_pipeline(encoding, qualified, expected):
         for p,o in [(RDF.type,E.FaithfulnessAssessment),(E.assessmentTarget,N.assertion),
                     (E.assessmentReference,N.source),(E.epistemicContext,N.source),
                     (E.assessmentConclusion,F[encoding]),(E.assessmentMethod,N.method),
-                    (E.hasEvidence,N.evidence)]:
+                    (E.hasEvidence,N.evidence),(E.assessor,N.method),(E.assessmentKind,E.EpistemicEvaluation)]:
             g.add((N.freview,p,o))
         if encoding == "unfaithful":
             g.add((N.freview,E.assessmentFailureMode,F.distortion))

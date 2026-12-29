@@ -37,7 +37,7 @@ def test_same_content_distinct_epistemic_roles(domain,claim):
     g = Graph()
     for t in [
         (n.p,RDF.type,E.Proposition),
-        (n.a,RDF.type,E.AssertionRecord),(n.a,E.assertsContent,n.p),
+        (n.a,RDF.type,E.AssertionRecord),(n.a,E.assertsContent,n.p),(n.a,E.reviewStatus,E.Approved),
         (n.a,E.hasProvenance,n.prov),(n.prov,RDF.type,E.ProvenanceRecord),
         (n.prov,E.sourceVersion,n.source),(n.source,RDF.type,E.SourceVersion),
         (n.role,RDF.type,E.ScientificRoleAssignment),(n.role,E.roleContent,n.p),
@@ -54,6 +54,8 @@ def test_same_content_distinct_epistemic_roles(domain,claim):
         (n.ha,RDF.type,E.AssumptionAssessment),(n.ha,E.assessedProposition,n.h),
         (n.ha,E.modelAssumptionAssessment,n.model),
         (n.ha,E.assumptionDisposition,Literal("adopted")),
+        (n.ha,E.hasScopeContext,n.ctx),
+        (n.app,E.premiseApplicabilityStatus,Literal("assumptions-satisfied")),
     ]: g.add(t)
     def d(use,record,scope=n.ctx):
         return decide(g,use,n.p,scope,record)["decision"]
@@ -71,6 +73,7 @@ def test_same_content_distinct_epistemic_roles(domain,claim):
     for t in [(n.conflict,RDF.type,E.AssumptionAssessment),
               (n.conflict,E.assessedProposition,n.h),
               (n.conflict,E.modelAssumptionAssessment,n.model),
+              (n.conflict,E.hasScopeContext,n.ctx),
               (n.conflict,E.assumptionDisposition,Literal("rejected"))]: g.add(t)
     assert d("model",n.app) == "blocked-for-application"
     assert d("observation",n.role) == "allow-as-observed"

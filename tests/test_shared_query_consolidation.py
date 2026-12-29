@@ -130,5 +130,5 @@ def test_canonical_authoring_preserves_scope_queries_and_record_types(repository
 
     shapes = Graph().parse(repository_root / "constraints/provenance.ttl", format="turtle")
     for graph in (before, after):
-        conforms, _, detail = validate(graph, shacl_graph=shapes, inference="none")
+        conforms, _, detail = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
         assert conforms, detail

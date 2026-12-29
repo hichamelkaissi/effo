@@ -8,9 +8,15 @@ permissions:
   contents: read
 
 jobs:
+  literature:
+    uses: ./.github/workflows/markup-case.yml
+
+  isolated-owl-profiles:
+    uses: ./.github/workflows/owl-profile-validation.yml
+
   python-shacl:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,9 +29,14 @@ jobs:
       - name: Install pinned validation dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: Run semantic contracts and SHACL tests
+        env:
+          PYTHONUNBUFFERED: '1'
+          EFFO_WARNING_REPORT: validation-results/pytest-warnings.json
         run: |
-          python -m pytest tests -q --strict-config --strict-markers -o xfail_strict=true \
-            --durations=10 --junitxml=validation-results/pytest.xml
+          set -o pipefail
+          mkdir -p validation-results
+          python -m pytest tests -vv -rA --strict-config --strict-markers -o xfail_strict=true \
+            --durations=0 --junitxml=validation-results/pytest.xml 2>&1 | tee validation-results/pytest.log
           python - <<'PY'
           from xml.etree.ElementTree import parse
 
@@ -36,8 +47,20 @@ jobs:
               raise SystemExit(f'No complete run: {len(cases)} cases, incomplete={incomplete}')
           print(f'{len(cases)} cases executed successfully')
           PY
-      - name: Record native published-study replay traces
-        run: python replication/standalone-paper/ipm_replay.py --output validation-results/ipm-native-replay.json
+      - name: Demonstrate reviewed and withheld answers using the active engines
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p validation-results
+          python -m scripts.demo_reviewed_release > validation-results/reviewed-release-demo.json
+      - name: Record historical and active published-study replay traces
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p validation-results
+          python -m scripts.replay_frozen_ipm --output validation-results/ipm-frozen-replay.json
+          python replication/standalone-paper/ipm_replay.py --output validation-results/ipm-active-replay.json
+      - name: Inventory legacy SHACL references and custom targets
+        if: ${{ !cancelled() }}
+        run: python -m scripts.shacl_profiles inventory > validation-results/shacl-inventory.json
       - name: Verify historical architecture locks on the compatibility release
         run: |
           python -m scripts.general_consolidation_source "$RUNNER_TEMP/effo-legacy"
@@ -46,6 +69,7 @@ jobs:
             python -m scripts.check_architecture_baseline --check --json
           ) > validation-results/architecture.json
       - name: Verify the active vocabulary and import coherence
+        if: ${{ !cancelled() }}
         run: python -m scripts.check_ontology_coherence --check --json > validation-results/ontology-coherence.json
       - name: Upload Python and SHACL evidence
         if: always()
@@ -109,7 +133,7 @@ jobs:
 
   publish-1-1-0:
     name: Publish EFFO 1.1.0
-    needs: [python-shacl, owl]
+    needs: [python-shacl, owl, isolated-owl-profiles, literature]
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.event.before == '55334a97413d483f70e30fbd806d9fd60a4f7b71' &&
@@ -128,6 +152,7 @@ jobs:
         run: |
           set -euo pipefail
           tag=v1.1.0
+          grep -Fq 'owl:versionInfo "1.1.0"' effo-complete.ttl
           ref="refs/tags/$tag"
           tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag")
           existing=$(jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha' <<< "$tags")
@@ -152,7 +177,7 @@ jobs:
 
   publish-1-2-0:
     name: Publish EFFO 1.2.0
-    needs: [python-shacl, owl]
+    needs: [python-shacl, owl, isolated-owl-profiles, literature]
     if: >-
       github.event_name == 'push' && github.ref == 'refs/heads/main' &&
       github.event.before == 'e8b00f956b9441417f4e6ef4020a2781d954b936' &&
@@ -171,6 +196,7 @@ jobs:
         run: |
           set -euo pipefail
           tag=v1.2.0
+          grep -Fq 'owl:versionInfo "1.2.0"' effo-complete.ttl
           ref="refs/tags/$tag"
           tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag")
           existing=$(jq -r --arg ref "$ref" '.[] | select(.ref == $ref) | .object.sha' <<< "$tags")

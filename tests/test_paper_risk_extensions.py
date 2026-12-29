@@ -20,11 +20,17 @@ def test_supplier_evidence_fidelity(verdict, expected):
                 (E.assessmentConclusion,F[verdict]),(E.assessmentMethod,N.method),
                 (E.hasEvidence,N.evidence)]:
         g.add((N.review,p,o))
+    for triple in [(N.method, RDF.type, E.AssessmentMethod), (N.evidence, RDF.type, E.EvidenceItem),
+                   (N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation)]:
+        g.add(triple)
     if verdict == "unfaithful":
         g.add((N.review,E.assessmentFailureMode,F.distortion))
     result = decide(g,"association",X.receivablesCashChange,X.jStudyContext,X.jAssociation,explain=True)
     assert result["decision"] == expected
     assert result["evidence_faithfulness"][str(X.jEvidence)]["status"] == verdict
+    assert decide(g,"model",X.leastRepaymentRange,X.gModelContext,X.gApplication)["decision"] == "unresolved"
+    for premise in (X.gA1, X.gA2):
+        g.add((premise, E.hasScopeContext, X.gModelContext))
     assert decide(g,"model",X.leastRepaymentRange,X.gModelContext,X.gApplication)["decision"] == "allow-conditionally"
     assert decide(g,"transfer",X.bankEmpiricalDeferral,X.bankTargetContext,X.crossTransfer)["decision"] == "unresolved"
 
@@ -41,6 +47,9 @@ def test_bank_transfer_question(role, expected):
               (N.method,RDF.type,E.AssessmentMethod),(N.review,E.hasEvidence,N.evidence),
               (N.evidence,RDF.type,E.EvidenceItem)]:
         g.add(t)
+    for triple in [(N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation),
+                   (N.review, E.assessmentConclusion, E.Supports)]:
+        g.add(triple)
     review = dict(record=str(N.review),original=q,coverage="reviewed",commitments=[
         dict(role=role,origin="inferred",proposition=str(X.bankEmpiricalDeferral),
              gate=dict(use="transfer",scope=str(X.bankTargetContext),record=str(X.crossTransfer)))])

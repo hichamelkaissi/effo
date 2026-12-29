@@ -138,9 +138,9 @@ def test_canonical_evidence_preserves_results_and_asserted_validation(
         for fact in legacy_facts:
             legacy.add(fact)
         for graph in (legacy, canonical):
-            conforms, _, detail = validate(graph, shacl_graph=shapes, inference="none")
+            conforms, _, detail = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
             assert conforms, detail
         canonical.remove((EXAMPLE["record/0"], EFFO.assessmentMethod, EXAMPLE.method))
-        conforms, report, detail = validate(canonical, shacl_graph=shapes, inference="none")
+        conforms, report, detail = validate(canonical, shacl_graph=shapes, inference="none", advanced=True)
         assert not conforms, detail
         assert (None, SH.resultPath, EFFO.assessmentMethod) in report

@@ -2,13 +2,14 @@
 from decimal import Decimal
 from collections import deque, defaultdict
 import re
-from rdflib import RDF, XSD, Literal
+from rdflib import RDF, XSD, Literal, Namespace
 if __package__:
     from .validate_temporal import E, _iri, read_extent
 else:
     from validate_temporal import E, _iri, read_extent
 
 class ProvenanceError(ValueError): pass
+F = Namespace("urn:effo:faithfulness:")
 
 def require(ok, message):
     if not ok: raise ProvenanceError(message)
@@ -82,7 +83,7 @@ def validate(g):
     for a in assertions:
         typed(g,a,E.AssertionRecord)
         status=one(g,a,E.reviewStatus,False); profile=one(g,a,E.sourceProfile,False)
-        if status is not None: require(status in (E.Approved,E.Candidate),'Invalid review status')
+        if status is not None: require(status in (E.Approved,E.Candidate,E.Rejected),'Invalid review status')
         if profile is not None: require(profile in (E.CorpusDerived,E.Derived,E.Direct),'Invalid source profile')
         approved=status==E.Approved
         # Missing fields are allowed on provisional records; malformed supplied fields are not.
@@ -140,12 +141,28 @@ def validate(g):
     assessments=records(E.EvidenceAssessment,E.assessmentTarget,E.assessmentKind,E.assessor,E.assessmentMethod,E.assessmentConclusion,E.hasEvidence,E.assessmentValue,E.assessmentScale)
     kinds={E.ExtractionConfidence:E.ExtractionActivity,E.SourceReliability:E.SourceVersion,E.StatisticalUncertainty:E.Proposition,E.ModelUncertainty:E.Proposition,E.EpistemicEvaluation:E.Proposition}
     for a in assessments:
-        typed(g,a,E.EvidenceAssessment); k=one(g,a,E.assessmentKind); require(k in kinds,'Unknown assessment kind')
+        faithfulness = (a, RDF.type, E.FaithfulnessAssessment) in g
+        question = (a, RDF.type, E.QuestionAssessment) in g
+        typed(g,a,E.FaithfulnessAssessment if faithfulness else E.QuestionAssessment if question else E.EvidenceAssessment)
+        k=one(g,a,E.assessmentKind); require(k in kinds,'Unknown assessment kind')
         target=one(g,a,E.assessmentTarget)
-        if k==E.EpistemicEvaluation and (target,RDF.type,E.AssertionRecord) in g: typed(g,target,E.AssertionRecord)
+        if faithfulness:
+            require(_iri(target) and _iri(one(g,a,E.assessmentReference)) and _iri(one(g,a,E.epistemicContext)),
+                    'Faithfulness assessment requires exact target, reference and scope')
+        elif question:
+            typed(g,target,E.QuestionRecord)
+            typed(g,one(g,a,E.epistemicContext),E.EpistemicEvaluationContext)
+        elif k==E.EpistemicEvaluation and (target,RDF.type,E.AssertionRecord) in g: typed(g,target,E.AssertionRecord)
         else: typed(g,target,kinds[k])
         require(_iri(one(g,a,E.assessor)),'Missing assessor IRI'); method(g,one(g,a,E.assessmentMethod))
-        require(one(g,a,E.assessmentConclusion) in (E.Supports,E.Challenges,E.Inconclusive),'Invalid assessment conclusion')
+        conclusion=one(g,a,E.assessmentConclusion)
+        if faithfulness:
+            require(conclusion in (F.faithful,F.unfaithful,F.unresolved),'Invalid faithfulness conclusion')
+            modes=set(g.objects(a,E.assessmentFailureMode))
+            require(modes <= {F.addition,F.omission,F.distortion} and bool(modes)==(conclusion==F.unfaithful),
+                    'Invalid faithfulness failure modes')
+        else:
+            require(conclusion in (E.Supports,E.Challenges,E.Inconclusive),'Invalid assessment conclusion')
         for ev in refs(a,E.hasEvidence,E.EvidenceItem,1): source(one(g,ev,E.evidenceSource))
         v=one(g,a,E.assessmentValue,False); scale=one(g,a,E.assessmentScale,False)
         require((v is None)==(scale is None),'Numeric value and scale must occur together')

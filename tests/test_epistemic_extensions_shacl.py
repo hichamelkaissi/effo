@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def test_faithfulness_shapes(verdict,mode,expected):
     g=Graph(); add_review(g,R,verdict,mode)
     shapes=Graph().parse(ROOT/'constraints/epistemology/faithfulness.ttl')
-    assert validate(g,shacl_graph=shapes)[0] == expected
+    assert validate(g,shacl_graph=shapes, advanced=True)[0] == expected
 
 @pytest.mark.parametrize('missing',[None,E.questionText,E.assessmentMethod,E.hasEvidence,E.epistemicContext])
 def test_question_shapes(missing):
@@ -19,4 +19,4 @@ def test_question_shapes(missing):
     for triple in [(Q,E.questionText,Literal('Does leverage affect risk?')),(R,E.assessmentTarget,Q),(R,E.epistemicContext,C),(R,E.assessmentMethod,M),(R,E.hasEvidence,V)]: g.add(triple)
     if missing: g.remove((None,missing,None))
     shapes=Graph().parse(ROOT/'constraints/epistemology/question-xray.ttl')
-    assert validate(g,shacl_graph=shapes)[0] == (missing is None)
+    assert validate(g,shacl_graph=shapes, advanced=True)[0] == (missing is None)

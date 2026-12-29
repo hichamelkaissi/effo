@@ -8,6 +8,9 @@ def fixture():
     g=Graph()
     for n,t in [(Q,E.QuestionRecord),(C,E.EpistemicEvaluationContext),(R,E.QuestionAssessment),(M,E.AssessmentMethod),(V,E.EvidenceItem),(P,E.Proposition)]:g.add((n,RDF.type,t))
     for triple in [(Q,E.questionText,Literal(TEXT)),(Q,E.representationProposition,P),(R,E.assessmentTarget,Q),(R,E.epistemicContext,C),(R,E.assessmentMethod,M),(R,E.hasEvidence,V)]:g.add(triple)
+    for predicate, value in [(E.assessor, M), (E.assessmentKind, E.EpistemicEvaluation),
+                             (E.assessmentConclusion, E.Supports)]:
+        g.add((R, predicate, value))
     return g,dict(record=str(R),original=TEXT,coverage='reviewed')
 
 def test_unreviewed():

@@ -14,6 +14,9 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "validation/examples/epistemolog
 class MeaningReviewTests(unittest.TestCase):
     def setUp(self):
         self.graph = Graph().parse(EXAMPLE)
+        # The synthetic modified comparisons exercise approved attributions.
+        for assertion in (X.a, X.b):
+            self.graph.add((assertion, E.reviewStatus, E.Approved))
         self.comparison = dict(use="contradiction", record=str(X.comparison), scope=str(X.reviewSetting),
                                proposition=str(X.papersDisagree), clause="the findings conflict.",
                                qualifiers=[["scope", "for this market,"], ["use", "comparing the two reports,"]])

@@ -7,6 +7,7 @@ from rdflib import Graph, Literal, Namespace, RDF
 from scripts.answer_xray import audit
 from scripts.epistemic_gate import decide
 from scripts.evidence_review import A, E, G, I, P
+from scripts.faithfulness import F
 
 X = Namespace("urn:example:")
 PREFIXES = """
@@ -134,6 +135,11 @@ class GateReviewTests(unittest.TestCase):
           x:after a p:EvidenceReview ; p:asOf "2025-02-02" ; p:reviewWarrant x:w ; p:reviewOutcome "ready-for-human-review" .
           x:reviewer a e:EconomicAgent .
         """)
+        proposed = self.gate()
+        self.assertEqual(proposed["decision"], "unresolved")
+        self.assertNotIn(str(X.old), proposed["superseded"])
+        self.graph.set((X.after, P.reviewOutcome, Literal("accepted")))
+        self.graph.set((X.revision, A.accountabilityStatus, Literal("accepted")))
         self.assertEqual(self.gate()["decision"], "allow-as-reviewed")
         self.assertEqual(self.gate()["routes"][0]["objections"][0]["resolution"], str(X.revision))
         self.assertIn(str(X.old), self.gate()["superseded"])
@@ -156,6 +162,66 @@ class GateReviewTests(unittest.TestCase):
         self.graph.set((X.item2, E.evidenceSource, X.version))
         self.assertEqual(self.gate("corroboration")["decision"], "unresolved")
         self.assertEqual(self.gate()["decision"], "allow-as-reviewed")
+
+    def test_defective_encoding_withdraws_only_dependent_routes(self):
+        self.second_route()
+        self.independence()
+        self.comparable_sources()
+        self.assertEqual(self.gate("corroboration")["decision"], "allow-as-corroborated")
+        for predicate, value in [
+            (RDF.type, E.FaithfulnessAssessment), (E.assessmentTarget, X.item),
+            (E.assessmentReference, X.version), (E.epistemicContext, X.ctx),
+            (E.assessmentMethod, X.method), (E.assessor, X.reviewer),
+            (E.assessmentKind, E.EpistemicEvaluation), (E.hasEvidence, X.item2),
+            (E.assessmentConclusion, F.unfaithful), (E.assessmentFailureMode, F.distortion),
+        ]:
+            self.graph.add((X.encoding, predicate, value))
+        outcome = self.gate()
+        self.assertEqual(outcome["decision"], "allow-as-reviewed")
+        self.assertEqual(outcome["warrants"], {str(X.w2): [str(X.p2)]})
+        self.assertEqual(self.gate("corroboration")["decision"], "unresolved")
+        self.graph.set((X.w2, E.guardianWarrantEvidence, X.item))
+        self.assertEqual(self.gate()["decision"], "unresolved")
+
+    def test_indirect_circular_route_has_no_authority(self):
+        self.add("""
+          x:wp a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion x:p ;
+              e:guardianWarrantContext x:ctx ; e:guardianWarrantPremise x:loop ;
+              e:guardianWarrantDisposition "supported" ; e:guardianWarrantEvidence x:item .
+          x:wloop a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion x:loop ;
+              e:guardianWarrantContext x:ctx ; e:guardianWarrantPremise x:claim ;
+              e:guardianWarrantDisposition "supported" ; e:guardianWarrantEvidence x:item .
+        """)
+        self.assertEqual(self.gate()["decision"], "unresolved")
+        self.assertIn("circular", self.gate()["reason"])
+        self.second_route()
+        self.assertEqual(self.gate()["warrants"], {str(X.w2): [str(X.p2)]})
+
+    def test_strict_warrant_review_keeps_an_independently_faithful_route(self):
+        self.second_route()
+        self.independence()
+        self.comparable_sources()
+        for index, (target, source) in enumerate((
+            (X.w, X.ctx), (X.w2, X.ctx), (X.p, X.ctx), (X.p2, X.ctx),
+            (X.item, X.version), (X.item2, X.version2),
+        )):
+            record = X[f"strict-{index}"]
+            for predicate, value in (
+                (RDF.type, E.FaithfulnessAssessment), (E.assessmentTarget, target),
+                (E.assessmentReference, source), (E.epistemicContext, X.ctx),
+                (E.assessmentConclusion, F.faithful), (E.assessmentKind, E.EpistemicEvaluation),
+                (E.assessor, X.reviewer), (E.assessmentMethod, X.method), (E.hasEvidence, X.item),
+            ):
+                self.graph.add((record, predicate, value))
+        def run(use):
+            return decide(self.graph, use, X.claim, X.ctx, X.r, explain=True, strict_fidelity=True)
+
+        self.assertEqual(run("corroboration")["decision"], "allow-as-corroborated")
+        self.graph.remove((X["strict-1"], None, None))
+        result = run("empirical-cause")
+        self.assertEqual(result["decision"], "allow-as-reviewed")
+        self.assertEqual(set(result["warrants"]), {str(X.w)})
+        self.assertEqual(run("corroboration")["decision"], "unresolved")
 
     def test_diagnostic_sensitivity_and_residual_qualification(self):
         self.add('x:w g:requiresDiagnostic x:p .')

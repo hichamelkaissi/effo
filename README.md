@@ -226,7 +226,7 @@ The EFFO 1.1.0 release comprises four foundational modules, eight economic core 
 | Datatype properties (attributes with literal values) | 252 |
 | **Total named vocabulary terms** | **2,655** |
 
-The active vocabulary adds three classes, two object properties and one datatype property to the 1.1.0 release. The extended evaluation comprises 223 passing tests, including 31 focused cases. See the [evaluation protocol and results](replication/standalone-paper/epistemic-extension-evaluation.md).
+EFFO 1.2.0 added three classes, two object properties and one datatype property to 1.1.0. Its reported evaluation comprised 223 passing tests, including 31 focused cases. The active development edition is 1.2.1-dev. [EFFO 1.2.0 evaluation protocol and results](replication/standalone-paper/epistemic-extension-evaluation.md)
 
 The current consolidated distribution is available in the [complete ontology in one Turtle file](effo-complete.ttl).
 
@@ -239,6 +239,8 @@ Clone the repository and install the dependencies with Python 3.12:
 ```bash
 git clone https://github.com/hichamelkaissi/effo.git
 cd effo
+python3.12 -m venv .venv
+. .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 ```
 
@@ -250,6 +252,10 @@ python -m pip install -r requirements-dev.txt
 | Question examination | [Question X-ray](scripts/question_xray.py) |
 | Epistemic assessment | [Epistemic gate](scripts/epistemic_gate.py) |
 | Answer auditing | [Answer X-ray](docs/answer-xray.md) |
+| Integrated release assessment | [Reviewed-answer assessment](docs/repository-audit.md#integrated-assessment) |
+| Independent release assessment | [Release readiness and execution evidence](docs/validation/final-independent-audit/RELEASE_READINESS.md) |
+| Offline import resolution | [Local XML catalogue](catalog-v001.xml) |
+| Native, exact-role and historical validation | [Validation profiles](docs/repository-audit.md#shacl-profiles) |
 | Pre-consolidation graphs | [Original ontology and validation contracts](https://github.com/hichamelkaissi/effo/tree/110ea9ee9dc358f4f16d9a161ce4d3112885b522) |
 
 Export a fresh copy of the complete ontology:
@@ -268,6 +274,8 @@ python -m scripts.effo_migrate restore authoring.trig restored.ttl
 
 Replace `LEGACY_ONTOLOGY_IRI` with a scope returned by the command. The migrator checks types, applies licensed relations and preserves roles. Use `--accept-proposed` for reviewed mappings. Keep the metadata graphs to restore original triples.
 
+The `legacy-view` command exports a separate exact-role validation dataset from qualified records present in the input. A broader relation carries no authority to recreate a specific role. Migration ledgers are used for explicit restoration only.
+
 ### Context-transfer migration
 
 Use `ContextTransferAssessment` with supported domain assessment types. Record source and target contexts and bridge premises where supplied. An assessment does not establish that a result transfers.
@@ -278,7 +286,8 @@ Run `python -m scripts.effo_migrate generalise input.trig output.trig` to migrat
 
 ```bash
 python -m scripts.inspect_ontology_modules
-python -m pytest tests -q --strict-config --strict-markers -o xfail_strict=true
+python -m pytest tests -vv --strict-config --strict-markers -o xfail_strict=true --durations=0
+python -m scripts.shacl_profiles inventory
 ```
 
 Foundation validation checks migrations, SHACL and the original competency suite. The OWL profile workflow checks OWL 2 DL conformance, consistency and named-class satisfiability across both vocabularies.
@@ -306,7 +315,7 @@ The companion paper evaluates EFFO 1.1.0 and the associated epistemic reasoning 
 | Published markup case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/e4061604f4684dfed881c7f06c3bb8c73e119988) |
 | Graphon and dollar-risk literature case | [Replication implementation](https://github.com/hichamelkaissi/effo/commit/48de3d01bcaa1c4d59887c8233b3b91002272474) |
 
-The replication materials include source passage locators, knowledge graphs, executable checks and expected results. The accompanying arXiv source supplement also contains the synthetic payroll case and its executable evaluation.
+The replication materials include source passage locators, knowledge graphs, executable checks and expected results. Run `python -m scripts.replay_frozen_ipm` for the checksum-pinned historical IPM replay. Run `python replication/standalone-paper/ipm_replay.py` for the active comparison. The standalone literature cases and pre-consolidation compatibility suite also require their pinned Git objects. [Replay and upload instructions](docs/repository-audit.md)
 
 The companion paper reports:
 

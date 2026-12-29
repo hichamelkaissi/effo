@@ -58,7 +58,7 @@ def supported_transfer():
 
 
 def validate_asserted(graph, shapes):
-    return validate(graph, shacl_graph=shapes, inference="none")
+    return validate(graph, shacl_graph=shapes, inference="none", advanced=True)
 
 
 def assert_witness_violation(graph, shapes):

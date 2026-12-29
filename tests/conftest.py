@@ -1,3 +1,6 @@
+from collections import Counter
+import json
+import os
 from pathlib import Path
 
 import pytest
@@ -6,6 +9,24 @@ from rdflib import Graph, OWL, RDF, RDFS, URIRef
 
 from scripts.general_consolidation_source import materialise
 from scripts.inspect_ontology_modules import plan
+
+WARNINGS = Counter()
+
+
+def pytest_warning_recorded(warning_message):
+    if os.environ.get("EFFO_WARNING_REPORT"):
+        key = (warning_message.category.__name__, warning_message.filename,
+               warning_message.lineno, str(warning_message.message))
+        WARNINGS[key] += 1
+
+
+def pytest_terminal_summary(terminalreporter):
+    destination = os.environ.get("EFFO_WARNING_REPORT")
+    if destination:
+        report = [{"category": category, "file": filename, "line": line, "message": message, "count": count}
+                  for (category, filename, line, message), count in WARNINGS.most_common()]
+        Path(destination).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        terminalreporter.write_line(f"EFFO warning inventory: {sum(WARNINGS.values())} occurrences at {len(report)} entries")
 
 
 @pytest.fixture(scope="session")

@@ -1,0 +1,30 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:faithfulness:> .
+@prefix x: <urn:effo:demo:> .
+
+# Synthetic teaching fixture. The source register contains one observation.
+x:question a e:QuestionRecord ;
+    e:questionText "What lending change does the example register report?" ;
+    e:representationProposition x:lendingFall .
+x:scope a e:EpistemicEvaluationContext .
+x:lendingFall a e:Proposition .
+x:register a e:SourceVersion .
+x:logTime a e:TemporalContext .
+x:provenance a e:ProvenanceRecord ;
+    e:sourceVersion x:register ; e:sourceLocator "Synthetic register, row 1" .
+x:statement a e:AssertionRecord ;
+    e:assertsContent x:lendingFall ; e:reviewStatus e:Approved ;
+    e:sourceProfile e:CorpusDerived ; e:recordingTime x:logTime ;
+    e:hasProvenance x:provenance ; e:representationSource x:register .
+x:passage a e:EvidenceItem ; e:evidenceSource x:register .
+x:method a e:AssessmentMethod .
+x:reader a e:EconomicAgent .
+x:questionReview a e:QuestionAssessment ;
+    e:assessmentTarget x:question ; e:epistemicContext x:scope ;
+    e:assessmentMethod x:method ; e:assessmentKind e:EpistemicEvaluation ;
+    e:assessor x:reader ; e:hasEvidence x:passage ; e:assessmentConclusion e:Supports .
+x:statementReview a e:FaithfulnessAssessment ;
+    e:assessmentTarget x:statement ; e:assessmentReference x:register ;
+    e:epistemicContext x:scope ; e:assessmentMethod x:method ;
+    e:assessmentKind e:EpistemicEvaluation ; e:assessor x:reader ;
+    e:hasEvidence x:passage ; e:assessmentConclusion f:faithful .

@@ -3,12 +3,55 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import pytest
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
 from scripts.effo_migrate import (
     DEFAULT, EFFO, FIELDS, META, METADATA_GRAPH, ROOT, catalog, graph_at, legacy_view,
     mappings, migrate, read_data, read_schema, restore, save_data, target_signatures,
 )
+
+
+def test_trig_keeps_empty_graphs_shared_blank_nodes_and_typed_lexical_space(tmp_path):
+    import rdflib
+
+    original_policy = rdflib.NORMALIZE_LITERALS
+    source = tmp_path / "archive.trig"
+    source.write_text(
+        '@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n'
+        '<urn:test:empty> {}\n'
+        '<urn:test:g1> { _:shared <urn:test:token> "  alpha  beta  "^^xsd:token . }\n'
+        '<urn:test:g2> { _:shared <urn:test:text> "gamma\\tdelta"^^xsd:normalizedString . }\n',
+        encoding="utf-8",
+    )
+    output = tmp_path / "roundtrip.trig"
+    dataset = read_data(source)
+    save_data(dataset, output)
+    reopened = read_data(output)
+    assert URIRef("urn:test:empty") in {graph.identifier for graph in reopened.graphs()}
+    quads = set(reopened.quads())
+    assert {str(obj) for _, _, obj, _ in quads} == {"  alpha  beta  ", "gamma\tdelta"}
+    assert {obj.datatype for _, _, obj, _ in quads} == {XSD.token, XSD.normalizedString}
+    subjects = {subject for subject, _, _, _ in quads}
+    assert len(subjects) == 1 and isinstance(subjects.pop(), BNode)
+    assert rdflib.NORMALIZE_LITERALS == original_policy
+
+
+def test_restore_refuses_contradictory_ledger_without_touching_assertions():
+    from scripts.effo_migrate import record_triple
+
+    dataset = Dataset()
+    g = URIRef("urn:test:retained")
+    triple = (CASE.subject, CASE.predicate, CASE.object)
+    graph_at(dataset, g).add(triple)
+    ledger = graph_at(dataset, METADATA_GRAPH)
+    ledger.add((META.manifest, META.version, Literal(1)))
+    record_triple(ledger, META.AddedTriple, g, triple)
+    record_triple(ledger, META.RemovedTriple, g, triple)
+    before = set(dataset.quads())
+    with pytest.raises(ValueError, match="Contradictory entries"):
+        restore(dataset)
+    assert set(dataset.quads()) == before
 
 CASE = Namespace("urn:effo:implementation-test:")
 
@@ -109,13 +152,19 @@ def scope_and_role_checks():
     result = migrate(dataset)
     assert result["broader_outside_scope"] == 1 and result["qualified_records"] == 1
     assert (s, URIRef(target), o) not in dataset.default_context
-    assert legacy_view(dataset) == 1 and (s, a, o) in dataset.default_context
+    assert (s, a, o) in legacy_view(dataset).default_context
+    assert (s, a, o) not in dataset.default_context
+    graph = dataset.default_context
+    for record in list(graph.subjects(RDF.type, EFFO.QualifiedRelationRecord)):
+        graph.remove((record, None, None))
+    assert (s, a, o) not in legacy_view(dataset).default_context
 
     reviewed = next(p for p, row in registry.items() if row["status"] == "reviewed")
     dataset = Dataset()
     dataset.default_context.add((s, reviewed, o))
     result = migrate(dataset)
-    assert result["projected"] == 1 and result["qualified_records"] == 0
+    assert result["projected"] == 1 and result["qualified_records"] == 1
+    assert (s, reviewed, o) in legacy_view(dataset).default_context
     assert (s, EFFO.hasEvidence, o) in dataset.default_context
     assert all((s, RDF.type, URIRef(c)) in dataset.default_context for c in registry[reviewed]["subject_types"])
 
@@ -148,10 +197,10 @@ def shape_checks():
     migrate(dataset)
     shapes = Graph().parse(ROOT / "constraints/general-consolidation/qualified-relations.ttl")
     graph = dataset.default_context
-    success, _, details = validate(graph, shacl_graph=shapes, inference="none")
+    success, _, details = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
     assert success, details
     graph.remove((None, FIELDS[1], None))
-    success, _, details = validate(graph, shacl_graph=shapes, inference="none")
+    success, _, details = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
     assert not success, details
 
 
@@ -218,4 +267,11 @@ def test_read_data_preserves_literal_lexical_form_when_normalisation_enabled(tmp
         dataset = read_data(path)
         values = [str(obj) for _, _, obj, _ in dataset.quads()]
         assert values == ["0002"], extension
+    for extension, body in (("ttl", '<urn:test:s> <urn:test:p> +0002, .0250, 02e1 .'),
+                            ("trig", '<urn:test:g> { <urn:test:s> <urn:test:p> +0002, .0250, 02e1 . }')):
+        path = tmp_path / ("numbers." + extension)
+        path.write_text(body, encoding="utf-8")
+        dataset = read_data(path)
+        assert {str(obj) for _, _, obj, _ in dataset.quads()} == {"+0002", ".0250", "02e1"}
+        assert rdflib.NORMALIZE_LITERALS is True
         assert rdflib.NORMALIZE_LITERALS is True
