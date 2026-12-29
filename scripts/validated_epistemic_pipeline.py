@@ -6,13 +6,27 @@ from pyshacl import validate
 ROOT = Path(__file__).resolve().parents[1]
 
 def validate_snapshot(graph):
+    from scripts.active_constraint_profiles import exact_role_view, inventory, bind_query_prefixes
     schema = Graph().parse(ROOT / "effo-complete.ttl")
-    shapes = Graph()
-    for path in sorted((ROOT / "constraints").rglob("*.ttl")):
-        shapes.parse(path)
-    ok, _, report = validate(graph, shacl_graph=shapes, ont_graph=schema,
-                             inference="rdfs", advanced=True)
-    return {"conforms": bool(ok), "report": str(report)}
+    try:
+        view = exact_role_view(graph)
+    except ValueError as exc:
+        return {"conforms": False, "report": str(exc)}
+    groups = {"native": Graph(), "legacy-view-required": Graph()}
+    for entry in inventory(schema):
+        part = Graph().parse(ROOT / entry["path"])
+        bind_query_prefixes(part)
+        groups[entry["mode"]] += part
+    reports = {}
+    for mode, shapes in groups.items():
+        data = graph if mode == "native" else view
+        ok, _, report = validate(data, shacl_graph=shapes, ont_graph=schema,
+                                 inference="rdfs", advanced=True)
+        reports[mode] = {"conforms": bool(ok), "report": str(report)}
+    return {"conforms": all(r["conforms"] for r in reports.values()),
+            "report": "\n".join(r["report"] for r in reports.values()),
+            "profiles": reports}
+
 
 def release_decision(validation, question, encoding, answer, reporting):
     """Fail closed without treating missing reviews as evidence of unfaithfulness."""
