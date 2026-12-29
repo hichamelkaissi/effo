@@ -148,7 +148,7 @@ def test_research_queries_share_roles_without_changing_types_or_claim_stance(
         reports = []
         for dataset in (before, after):
             dataset.set((CASE.recordedAssertion, EFFO.reviewStatus, status))
-            conforms, report, details = validate(dataset, shacl_graph=shapes, inference="none")
+            conforms, report, details = validate(dataset, shacl_graph=shapes, inference="none", advanced=True)
             assert conforms == expected, details
             results = set(report.subjects(RDF.type, SH.ValidationResult))
             assert {report.value(node, SH.focusNode) for node in results} == (

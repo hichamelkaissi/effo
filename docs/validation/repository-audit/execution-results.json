@@ -1,0 +1,218 @@
+{
+  "rdf-inventory": {
+    "command": [
+      "python3.12",
+      "../rdf_inventory.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.717,
+    "stdout": "Constraints 180 with retired predicates 140 retired IRIs 1246 Counter({'record': 576, 'proposed': 517, 'broader': 153})\nCustom target definitions 30 references 97 files 26 missing definitions []\nModules 374 unresolved imports 0 topological order 374 duplicate version identifiers []\nBoth specialist assessment subclass axioms are present\nmappings/optional-active-alignment.ttl retired IRIs []\nmappings/optional-model-vocabulary-alignment.ttl retired IRIs ['https://w3id.org/effo/resultClaim', 'https://w3id.org/effo/resultModel']\nmappings/optional-representation-alignment-a2.ttl retired IRIs ['https://w3id.org/effo/industrialEvidenceDisagreementClaim', 'https://w3id.org/effo/industrialTransferAssessmentCandidateClaim', 'https://w3id.org/effo/internationalMechanismDescriptionAssessmentSource']\n",
+    "stderr": ""
+  },
+  "modular-isomorphism": {
+    "command": [
+      "python3.12",
+      "../compare_rdf.py"
+    ],
+    "exit_code": 0,
+    "seconds": 0.651,
+    "stdout": "Independent RDF payload isomorphism: 374 modules, 12212 triples, 12063 ground triples, 26 blank-node components.\nDisplay labels: 747/747 object and datatype properties. Named classes: 1908.\n",
+    "stderr": ""
+  },
+  "frozen-ipm-hashes": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.replay_frozen_ipm",
+      "--verify-only"
+    ],
+    "exit_code": 0,
+    "seconds": 0.691,
+    "stdout": "{\n  \"baseline\": {\n    \"declared_ontology_version\": \"1.2.0\",\n    \"archive\": \"effo-main(1).zip\",\n    \"archive_git_snapshot\": \"9f7f14135551d11756ff6b2f44b3032179fe6e0c\",\n    \"archive_sha256\": \"7d584596af9de9a1ddcdfe584df40b4471c00b4a53d0cf12c24cd6d28711f7a4\",\n    \"official_tag_verified\": false\n  },\n  \"verified_baseline_files\": 729,\n  \"inputs_verified\": true\n}\n",
+    "stderr": ""
+  },
+  "active-ipm-input-hashes": {
+    "command": [
+      "python3.12",
+      "replication/standalone-paper/ipm_replay.py",
+      "--verify-only"
+    ],
+    "exit_code": 0,
+    "seconds": 0.227,
+    "stdout": "{\n  \"mode\": \"active\",\n  \"historical_reference\": {\n    \"declared_ontology_version\": \"1.2.0\",\n    \"archive\": \"effo-main(1).zip\",\n    \"archive_git_snapshot\": \"9f7f14135551d11756ff6b2f44b3032179fe6e0c\",\n    \"archive_sha256\": \"7d584596af9de9a1ddcdfe584df40b4471c00b4a53d0cf12c24cd6d28711f7a4\",\n    \"official_tag_verified\": false\n  },\n  \"inputs_verified\": true\n}\n",
+    "stderr": ""
+  },
+  "literature-hashes": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.replay_frozen_literature",
+      "--verify-only"
+    ],
+    "exit_code": 0,
+    "seconds": 0.174,
+    "stdout": "Verified the locked literature inputs and executable checks.\n",
+    "stderr": ""
+  },
+  "install-dependencies": {
+    "command": [
+      "../.venv/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--retries",
+      "0",
+      "--timeout",
+      "8",
+      "-r",
+      "requirements-dev.txt"
+    ],
+    "exit_code": 1,
+    "seconds": 1.942,
+    "stdout": "",
+    "stderr": "ERROR: Could not find a version that satisfies the requirement rdflib==7.5.0 (from versions: none)\nERROR: No matching distribution found for rdflib==7.5.0\n"
+  },
+  "pytest": {
+    "command": [
+      "python3.12",
+      "-m",
+      "pytest",
+      "tests",
+      "-vv",
+      "--strict-config",
+      "--strict-markers",
+      "-o",
+      "xfail_strict=true",
+      "--durations=0"
+    ],
+    "exit_code": 1,
+    "seconds": 0.041,
+    "stdout": "",
+    "stderr": "python3.12: No module named pytest\n"
+  },
+  "coherence": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.check_ontology_coherence",
+      "--check",
+      "--json"
+    ],
+    "exit_code": 1,
+    "seconds": 0.045,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<repository>/scripts/check_ontology_coherence.py\", line 17, in <module>\n    from rdflib import Graph, Namespace, URIRef, BNode\nModuleNotFoundError: No module named 'rdflib'\n"
+  },
+  "owl-toolchain": {
+    "command": [
+      "mvn",
+      "-version"
+    ],
+    "exit_code": null,
+    "seconds": 0.001,
+    "stderr": "[Errno 2] No such file or directory: 'mvn'"
+  },
+  "native-shacl": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.shacl_profiles",
+      "validate",
+      "native",
+      "validation/examples/core_value_positive.ttl",
+      "constraints/core/value-money.ttl"
+    ],
+    "exit_code": 1,
+    "seconds": 0.07,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<repository>/scripts/shacl_profiles.py\", line 8, in <module>\n    from pyshacl import validate\nModuleNotFoundError: No module named 'pyshacl'\n"
+  },
+  "compatibility-shacl": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.shacl_profiles",
+      "validate",
+      "exact-role",
+      "validation/examples/core_value_positive.ttl",
+      "constraints/core/value-money.ttl"
+    ],
+    "exit_code": 1,
+    "seconds": 0.044,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"<repository>/scripts/shacl_profiles.py\", line 8, in <module>\n    from pyshacl import validate\nModuleNotFoundError: No module named 'pyshacl'\n"
+  },
+  "historical-source": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.general_consolidation_source",
+      "../audit-historical-tree"
+    ],
+    "exit_code": 2,
+    "seconds": 0.067,
+    "stdout": "",
+    "stderr": "usage: general_consolidation_source.py [-h] destination\ngeneral_consolidation_source.py: error: Unable to read pinned EFFO history in <repository> using git archive. Set EFFO_HISTORY_REPO to a checkout containing the required commit.\n"
+  },
+  "frozen-ipm-replay": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.replay_frozen_ipm"
+    ],
+    "exit_code": 1,
+    "seconds": 0.552,
+    "stdout": "",
+    "stderr": "EFFO evaluation error: No package metadata was found for rdflib\n"
+  },
+  "active-ipm-replay": {
+    "command": [
+      "python3.12",
+      "replication/standalone-paper/ipm_replay.py"
+    ],
+    "exit_code": 1,
+    "seconds": 0.092,
+    "stdout": "",
+    "stderr": "EFFO evaluation error: No package metadata was found for rdflib\n"
+  },
+  "historical-literature": {
+    "command": [
+      "python3.12",
+      "-m",
+      "scripts.replay_frozen_literature"
+    ],
+    "exit_code": 1,
+    "seconds": 0.073,
+    "stdout": "Verified the locked literature inputs and executable checks.\n",
+    "stderr": "Cannot resolve the paper engine commit 11f655e626c73945c25abb05e7f0d135ce195c77. Unable to read pinned EFFO history in <repository> using git archive. Set EFFO_HISTORY_REPO to a checkout containing the required commit.\n"
+  },
+  "active-literature-markup": {
+    "command": [
+      "python3.12",
+      "replication/standalone-paper/paper_check.py",
+      ".",
+      "--active"
+    ],
+    "exit_code": 1,
+    "seconds": 0.038,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<repository>/replication/standalone-paper/paper_check.py\", line 8, in <module>\n    from rdflib import Graph, Namespace, RDF, URIRef\nModuleNotFoundError: No module named 'rdflib'\n"
+  },
+  "active-literature-risk": {
+    "command": [
+      "python3.12",
+      "replication/standalone-paper/risk_check.py",
+      ".",
+      "--active"
+    ],
+    "exit_code": 1,
+    "seconds": 0.037,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<repository>/replication/standalone-paper/risk_check.py\", line 8, in <module>\n    from rdflib import Graph, Literal, Namespace, RDF, URIRef\nModuleNotFoundError: No module named 'rdflib'\n"
+  },
+  "static-files": {
+    "compiled_python_sources": 165,
+    "parsed_workflows": 4,
+    "xml_catalogue_entries": 377
+  }
+}

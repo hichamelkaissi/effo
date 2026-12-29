@@ -24,7 +24,7 @@ class AnswerXrayTests(unittest.TestCase):
         self.graph.parse(data="""
             @prefix e: <https://w3id.org/effo/> .
             @prefix x: <urn:xray:> .
-            x:assertion a e:AssertionRecord ; e:assertsContent x:fall ; e:hasProvenance x:prov .
+            x:assertion a e:AssertionRecord ; e:assertsContent x:fall ; e:reviewStatus e:Approved ; e:hasProvenance x:prov .
             x:prov a e:ProvenanceRecord ; e:sourceVersion x:source .
             x:source a e:SourceVersion .
             x:review a e:GuardianEpistemicDisposition ; e:guardianDispositionProposition x:fall ;
@@ -57,6 +57,8 @@ class AnswerXrayTests(unittest.TestCase):
             (rule, E.rulePremise, condition), (record, E.ruleApplicationPremiseAssessment, assessment),
             (assessment, RDF.type, E.AssumptionAssessment), (assessment, E.assessedProposition, condition),
             (assessment, E.modelAssumptionAssessment, X.model),
+            (assessment, E.hasScopeContext, X.context),
+            (record, E.premiseApplicabilityStatus, Literal("assumptions-satisfied")),
             (assessment, E.assumptionDisposition, Literal("adopted")),
         ]:
             self.graph.add((s, p, o))

@@ -2,21 +2,24 @@
 import argparse
 import csv
 from collections import Counter, defaultdict
-from functools import cache
+from functools import cache, lru_cache
 import gzip
+import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
+import tarfile
 from tempfile import NamedTemporaryFile
 
-import rdflib
 from rdflib import BNode, Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef, XSD
 
 from scripts.general_consolidation_source import git_source, source_commit
 from scripts.inspect_ontology_modules import inventory, plan
+from scripts.validate_expressions import iri
 
-# Preserve the source lexical form of typed RDF literals.
-rdflib.NORMALIZE_LITERALS = False
 ROOT = Path(__file__).resolve().parents[1]
 EFFO = Namespace("https://w3id.org/effo/")
 META = Namespace("urn:effo:migration-metadata:")
@@ -64,34 +67,40 @@ def catalog():
 
 
 def graph_at(dataset, identifier):
-    if identifier == DEFAULT:
+    if identifier is None or identifier == DEFAULT:
         return dataset.default_context
     return dataset.graph(identifier)
+
+
+def quads(dataset, pattern=None):
+    for subject, predicate, value, graph_id in dataset.quads(pattern):
+        yield subject, predicate, value, graph_id if graph_id is not None else DEFAULT
 
 
 def read_data(path):
     extension = path.suffix.lower().removeprefix(".")
     if extension not in DATA_FORMATS:
         raise ValueError("Input must be Turtle (.ttl), TriG (.trig), N-Triples (.nt) or N-Quads (.nq)")
+    # RDFLib's Turtle and TriG parsers use a process-wide normalisation flag.
+    # Limit that setting to a fresh interpreter and return ordinary RDF terms.
+    result = subprocess.run(
+        [sys.executable, "-m", "scripts.migration_input", str(path.resolve()), DATA_FORMATS[extension]],
+        cwd=ROOT, capture_output=True, check=False,
+    )
+    if result.returncode:
+        raise ValueError(f"Cannot parse {path}: {result.stderr.decode(errors='replace').strip()}")
+    from scripts.migration_input import decode_term
     dataset = Dataset()
-    # Other RDF libraries can change this process-wide setting after import.
-    # Preserve lexical forms even when the caller has enabled normalisation.
-    previous_normalization = rdflib.NORMALIZE_LITERALS
-    rdflib.NORMALIZE_LITERALS = False
-    try:
-        if extension in {"ttl", "nt"}:
-            dataset.default_context.parse(path, format=DATA_FORMATS[extension])
-        else:
-            dataset.parse(path, format=DATA_FORMATS[extension])
-    finally:
-        rdflib.NORMALIZE_LITERALS = previous_normalization
+    for line in result.stdout.splitlines():
+        s, p, o, graph_id = map(decode_term, json.loads(line))
+        graph_at(dataset, graph_id).add((s, p, o))
     return dataset
 
 
 def save_data(dataset, output):
     if output.suffix.lower() not in {".trig", ".ttl"}:
         raise ValueError("Use a .trig or .ttl output path")
-    identifiers = {g for _, _, _, g in dataset.quads()}
+    identifiers = {g for _, _, _, g in quads(dataset)}
     if output.suffix.lower() == ".ttl":
         if identifiers - {DEFAULT}:
             raise ValueError("Use .trig to retain named graphs")
@@ -124,27 +133,43 @@ def save_file(output, data):
 def read_schema(roots, kind):
     catalogues = catalog()
     graph = Graph()
-    for member in plan(catalogues[kind], roots):
-        if kind == "lean":
+    members = plan(catalogues[kind], roots)
+    if kind == "lean":
+        for member in members:
             graph.parse(ROOT / member["path"])
-        elif member["iri"] == catalogues["entry_points"]["legacy"]:
-            root = URIRef(member["iri"])
-            graph.add((root, RDF.type, OWL.Ontology))
-            for imported in member["imports"]:
-                graph.add((root, OWL.imports, URIRef(imported)))
-        else:
-            path = member["path"].removeprefix("legacy/")
-            graph.parse(data=git_source("show", f"{source_commit()}:{path}"), format="turtle")
+    else:
+        with tarfile.open(fileobj=BytesIO(git_source("archive", "--format=tar", source_commit())), mode="r:") as tree:
+            for member in members:
+                if member["iri"] == catalogues["entry_points"]["legacy"]:
+                    root = URIRef(member["iri"])
+                    graph.add((root, RDF.type, OWL.Ontology))
+                    for imported in member["imports"]:
+                        graph.add((root, OWL.imports, URIRef(imported)))
+                else:
+                    path = member["path"].removeprefix("legacy/")
+                    content = tree.extractfile(path)
+                    if content is None:
+                        raise ValueError(f"Missing legacy schema asset {path}")
+                    with content:
+                        graph.parse(data=content.read(), format="turtle")
     return graph
+
+
+@lru_cache(maxsize=4)
+def projection_schema(roots):
+    """Reuse immutable-by-convention graphs from the pinned release."""
+    return read_schema(roots, "legacy")
 
 
 class Projection:
     def __init__(self, roots, accepted):
-        self.schema = read_schema(roots, "legacy") if roots else None
+        self.schema = projection_schema(tuple(sorted(set(roots)))) if roots else None
         self.accepted = accepted
+        self.parents = cache(self._parents)
+        self.superclasses = cache(self._superclasses)
+        self.types = cache(self._types)
 
-    @cache
-    def parents(self, predicate):
+    def _parents(self, predicate):
         if self.schema is None:
             return frozenset()
         return frozenset(self.schema.transitive_objects(predicate, RDFS.subPropertyOf))
@@ -159,11 +184,10 @@ class Projection:
             return URIRef(row["replacement"])
         return None
 
-    @cache
-    def superclasses(self, cls):
+    def _superclasses(self, cls):
         if self.schema is None:
-            return {cls}
-        return set(self.schema.transitive_objects(cls, RDFS.subClassOf))
+            return frozenset({cls})
+        return frozenset(self.schema.transitive_objects(cls, RDFS.subClassOf))
 
     def respects_signature(self, graph, subject, predicate, value, target):
         signature = target_signatures()[str(target)]
@@ -174,8 +198,7 @@ class Projection:
                 return False
         return True
 
-    @cache
-    def types(self, predicate, relation):
+    def _types(self, predicate, relation):
         if self.schema is None:
             return frozenset()
         return frozenset(
@@ -197,9 +220,9 @@ def migrate_workbook(dataset, roots=(), accepted=frozenset()):
     rules = mappings()
     scope = Projection(tuple(roots), accepted)
     metadata = graph_at(dataset, METADATA_GRAPH)
-    if metadata or any(g == METADATA_GRAPH for _, _, _, g in dataset.quads()):
+    if metadata or any(g == METADATA_GRAPH for _, _, _, g in quads(dataset)):
         raise ValueError("The dataset already uses the migration metadata graph")
-    source = list(dataset.quads())
+    source = list(quads(dataset))
     # Reject malformed object-property assertions before making any changes.
     for s, p, o, g in source:
         row = rules.get(p)
@@ -254,20 +277,21 @@ def migrate_workbook(dataset, roots=(), accepted=frozenset()):
         record_triple(metadata, META.RemovedTriple, g, (s, p, o))
         counts["replaced"] += 1
         collision = replacement is not None and len(roles_by_subject[(g, s, replacement)]) > 1
-        if replacement is None or collision:
-            record = BNode()
-            designator = URIRef(row["designator"])
-            for triple in (
-                (record, RDF.type, EFFO.QualifiedRelationRecord),
-                (record, FIELDS[0], s),
-                (record, FIELDS[1], o),
-                (record, FIELDS[2], designator),
-                (designator, RDF.type, EFFO.RelationDesignator),
-                (designator, EFFO.predicateIRI, Literal(str(p), datatype=XSD.anyURI)),
-            ):
-                add(g, triple)
-            counts["qualified_records"] += 1
-            counts["collisions"] += collision
+        # Any broader or reviewed projection may lose the original role.
+        # Always retain the current exact relation independently of the ledger.
+        record = BNode()
+        designator = URIRef(row["designator"])
+        for triple in (
+            (record, RDF.type, EFFO.QualifiedRelationRecord),
+            (record, FIELDS[0], s),
+            (record, FIELDS[1], o),
+            (record, FIELDS[2], designator),
+            (designator, RDF.type, EFFO.RelationDesignator),
+            (designator, EFFO.predicateIRI, Literal(str(p), datatype=XSD.anyURI)),
+        ):
+            add(g, triple)
+        counts["qualified_records"] += 1
+        counts["collisions"] += collision
         for node, relation in ((s, RDFS.domain), (o, RDFS.range)):
             for cls in scope.types(p, relation):
                 add(g, (node, RDF.type, cls))
@@ -329,7 +353,7 @@ def generalise(dataset):
             # PR 37 recorded every removed assertion and every addition it owned.
             undo(dataset, AUTHORING_LEDGER, undo_plan(dataset, AUTHORING_LEDGER))
 
-    removals = [(s, o, g) for s, _, o, g in dataset.quads((None, RDF.type, None, None))
+    removals = [(s, o, g) for s, _, o, g in quads(dataset, (None, RDF.type, None, None))
                 if g not in (AUTHORING_LEDGER, METADATA_GRAPH) and o in TRANSFER_TYPES]
     metadata.add((META.manifest, META.version, Literal(1)))
     metadata.add(marker)
@@ -352,6 +376,9 @@ def migrate(dataset, roots=(), accepted=frozenset()):
     if historic and (META.manifest, META.version, Literal(1)) not in historic:
         raise ValueError("The dataset already uses the migration metadata graph")
     if historic or graph_at(dataset, AUTHORING_LEDGER):
+        if any(p in retired_predicates() for _, p, _, g in quads(dataset)
+               if g not in {METADATA_GRAPH, AUTHORING_LEDGER}):
+            raise ValueError("A previously migrated dataset contains new retired predicates; migrate the new input separately")
         return generalise(dataset)
     counts = migrate_workbook(dataset, roots, accepted)
     try:
@@ -377,36 +404,80 @@ def retired_pr37_predicates():
     """Recognise qualified records written by the 528-class release."""
     path = ROOT / "registry/compatibility/pr37-predicates.tsv"
     with path.open(encoding="utf-8") as stream:
-        return {EFFO[row["predicate"]] for row in csv.DictReader(stream, delimiter="\t")}
+        return frozenset(EFFO[row["predicate"]] for row in csv.DictReader(stream, delimiter="\t"))
+
+
+@cache
+def retired_predicates():
+    return frozenset(p for p, row in mappings().items() if row["status"] != "keep")
+
+
+@cache
+def active_properties():
+    schema = Graph().parse(ROOT / "effo-complete.ttl", format="turtle")
+    return frozenset(schema.subjects(RDF.type, OWL.ObjectProperty))
+
+
+def require_active_data(dataset):
+    for _, predicate, _, graph_id in quads(dataset):
+        if graph_id not in {METADATA_GRAPH, AUTHORING_LEDGER} and predicate in retired_predicates():
+            raise ValueError(f"Active data contains retired predicate {predicate}")
+
+
+def exact_edges(dataset):
+    """Extract current, graph-local legacy roles without consulting restoration ledgers."""
+    additions = set()
+    meanings = {}
+    known = retired_predicates() | retired_pr37_predicates()
+    registered_ids = {URIRef(row["designator"]): p for p, row in mappings().items() if p in known and row.get("designator")}
+    records = {(s, g) for s, _, _, g in quads(dataset, (None, RDF.type, EFFO.QualifiedRelationRecord, None))}
+    for field in FIELDS:
+        records.update((s, g) for s, _, _, g in quads(dataset, (None, field, None, None)))
+    for record, g in sorted(records, key=lambda entry: (str(entry[1]), str(entry[0]))):
+        if g in {METADATA_GRAPH, AUTHORING_LEDGER}:
+            continue
+        graph = graph_at(dataset, g)
+        if (record, RDF.type, EFFO.QualifiedRelationRecord) not in graph:
+            raise ValueError(f"Missing QualifiedRelationRecord type for {record} in {g}")
+        subject, value, designator = (one(graph, record, field) for field in FIELDS)
+        if not isinstance(subject, (URIRef, BNode)) or not isinstance(value, (URIRef, BNode)):
+            raise ValueError(f"Invalid endpoints on {record}")
+        if (not isinstance(designator, URIRef) or not iri(designator)
+                or (designator, RDF.type, EFFO.RelationDesignator) not in graph):
+            raise ValueError(f"Invalid relation designator {designator} on {record}")
+        identities = set(graph.objects(designator, EFFO.predicateIRI))
+        registered = registered_ids.get(designator)
+        if not identities and not registered and any(
+            isinstance(label, Literal) and str(label).strip()
+            for label in graph.objects(designator, RDFS.label)
+        ):
+            identity = None  # A native role with no historical equivalent.
+        else:
+            identity = one(graph, designator, EFFO.predicateIRI)
+            if not isinstance(identity, Literal) or identity.datatype != XSD.anyURI or not iri(URIRef(str(identity))):
+                raise ValueError(f"Expected one absolute xsd:anyURI identity for {designator}")
+            identity = URIRef(str(identity))
+            if ((identity not in known and identity not in active_properties())
+                    or (registered is not None and registered != identity)):
+                raise ValueError(f"Unknown or conflicting retired predicate for {designator}: {identity}")
+        if designator in meanings and meanings[designator] != identity:
+            raise ValueError(f"Designator {designator} has conflicting identities across graphs")
+        meanings[designator] = identity
+        if identity in known:
+            additions.add((g, (subject, identity, value)))
+    return additions
 
 
 def legacy_view(dataset):
-    """Add legacy edges from qualified records, including newly authored ones."""
-    additions = []
-    rules = mappings()
-    previous_predicates = retired_pr37_predicates()
-    for record, _, _, g in list(dataset.quads((None, RDF.type, EFFO.QualifiedRelationRecord, None))):
-        graph = graph_at(dataset, g)
-        subject, value, designator = (one(graph, record, field) for field in FIELDS)
-        if not list(graph.objects(designator, EFFO.predicateIRI)) and (designator, EFFO.classificationTopic, None) in graph:
-            continue  # A newly authored role has no historical IRI to reconstruct.
-        legacy = URIRef(str(one(graph, designator, EFFO.predicateIRI)))
-        if legacy not in previous_predicates and (legacy not in rules or rules[legacy]["status"] == "keep"):
-            raise ValueError(f"No retired predicate in the registry for {designator}")
-        if not isinstance(subject, (URIRef, BNode)) or not isinstance(value, (URIRef, BNode)):
-            raise ValueError(f"Invalid endpoints on {record}")
-        additions.append((g, (subject, legacy, value)))
-    metadata = graph_at(dataset, METADATA_GRAPH)
-    for row in metadata.subjects(RDF.type, META.RemovedTriple):
-        graph_id = one(metadata, row, META.graph)
-        triple = tuple(one(metadata, row, p) for p in (RDF.subject, RDF.predicate, RDF.object))
-        additions.append((graph_id, triple))
-    if graph_at(dataset, AUTHORING_LEDGER):
-        additions.extend(undo_plan(dataset, AUTHORING_LEDGER)[META.RemovedTriple])
-    unique = set(additions)
-    for graph_id, triple in unique:
-        graph_at(dataset, graph_id).add(triple)
-    return len(unique)
+    """Build a separate historical RDF representation from current assertions."""
+    require_active_data(dataset)
+    result = Dataset()
+    for s, p, o, graph_id in quads(dataset):
+        if graph_id not in {METADATA_GRAPH, AUTHORING_LEDGER}:
+            graph_at(result, graph_id).add((s, p, o))
+    for graph_id, triple in exact_edges(dataset):
+        graph_at(result, graph_id).add(triple)
+    return result
 
 
 def main():
@@ -448,10 +519,12 @@ def main():
                 # Include each dependency once across all selected roots.
                 selected = [*selected, catalog()["entry_points"]["shared"]]
             schema = read_schema(selected, kind)
-            resolved = URIRef(f"urn:effo:general-consolidation:resolved:{kind}")
             entries = catalog()["entry_points"]
             # Only the complete authoring closure has the published download's identity.
             complete = kind == "lean" and set(selected) == {entries["lean"], entries["shared"]}
+            selected_id = hashlib.sha256("\n".join(sorted(set(selected))).encode()).hexdigest()
+            base = f"urn:effo:general-consolidation:resolved:{kind}"
+            resolved = URIRef(base if complete else f"{base}:scope:{selected_id}")
             version = schema.value(URIRef(entries["lean"]), OWL.versionInfo, any=False) if complete else None
             schema.remove((None, OWL.imports, None))
             for ontology in set(schema.subjects(RDF.type, OWL.Ontology)):
@@ -483,10 +556,11 @@ def main():
         elif args.command in {"restore", "restore-generalisation"}:
             result = {"restored": restore(dataset, authoring_only=args.command == "restore-generalisation")}
         else:
-            result = {"reconstructed": legacy_view(dataset)}
+            result = {"reconstructed": len(exact_edges(dataset))}
+            dataset = legacy_view(dataset)
         save_data(dataset, args.output)
         print(json.dumps(result, sort_keys=True))
-    except (ValueError, OSError, rdflib.exceptions.Error) as error:
+    except (ValueError, OSError) as error:
         parser.error(str(error))
 
 

@@ -20,6 +20,10 @@ def test_published_markup_encoding(verdict, expected):
                 (E.assessmentConclusion,F[verdict]),(E.assessmentMethod,N.method),
                 (E.hasEvidence,N.evidence)]:
         g.add((N.review,p,o))
+    for triple in [(N.method, RDF.type, E.AssessmentMethod), (N.evidence, RDF.type, E.EvidenceItem),
+                   (N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation)]:
+        g.add(triple)
+    g.add((X.levelA, E.reviewStatus, E.Approved))
     if verdict == "unfaithful":
         g.add((N.review,E.assessmentFailureMode,F.distortion))
     reading = dict(use="attribution",record=str(X.levelA),scope=str(SOURCE),
@@ -42,10 +46,15 @@ def test_published_markup_question(role,expected):
               (N.review,E.assessmentMethod,N.method),(N.method,RDF.type,E.AssessmentMethod),
               (N.review,E.hasEvidence,N.evidence),(N.evidence,RDF.type,E.EvidenceItem)]:
         g.add(t)
+    for triple in [(N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation),
+                   (N.review, E.assessmentConclusion, E.Supports)]:
+        g.add(triple)
+    g.add((X.review, RDF.type, E.EpistemicEvaluationContext))
+    g.set((N.review, E.epistemicContext, X.review))
     review = dict(record=str(N.review),original=q,coverage="reviewed",commitments=[
         dict(role=role,origin="inferred",proposition=str(X.levelsConflict),
              gate=dict(use="contradiction",scope=str(X.review),record=str(X.levelComparison)))])
-    result = audit(g,N.q,N.context,q,review,decide)
+    result = audit(g,N.q,X.review,q,review,decide)
     assert result["disposition"] == expected
     assert result["original"] == q
     if role == "presupposition":

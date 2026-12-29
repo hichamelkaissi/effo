@@ -122,10 +122,10 @@ def test_generic_framework_does_not_satisfy_the_authored_journal_path(repository
             e:accountingPostingAmount ex:amount .
         ex:account a e:AccountingLedgerAccount . ex:amount a e:QuantityValue .
     """, format="turtle")
-    assert validate(journal, shacl_graph=shapes, inference="none")[0]
+    assert validate(journal, shacl_graph=shapes, inference="none", advanced=True)[0]
     journal.remove((RECORD.journal, EFFO.accountingJournalEntryFramework, RECORD.framework))
     journal.add((RECORD.journal, EFFO.hasAccountingFramework, RECORD.framework))
-    conforms, report, description = validate(journal, shacl_graph=shapes, inference="none")
+    conforms, report, description = validate(journal, shacl_graph=shapes, inference="none", advanced=True)
     assert not conforms, description
     assert any(
         (result, SH.focusNode, RECORD.journal) in report
@@ -177,12 +177,12 @@ def test_shared_scope_does_not_replace_the_authored_resource_use_path(repository
     shared = (RECORD.resourceUse, EFFO.hasScopeContext, RECORD.scope)
     materialised = materialise_roles(schema, record)
     assert legacy in materialised and shared in materialised
-    assert validate(materialised, shacl_graph=shapes, inference="none")[0]
+    assert validate(materialised, shacl_graph=shapes, inference="none", advanced=True)[0]
 
     record.remove(legacy)
     record.add(shared)
     generic_only = materialise_roles(schema, record)
-    conforms, report, description = validate(generic_only, shacl_graph=shapes, inference="none")
+    conforms, report, description = validate(generic_only, shacl_graph=shapes, inference="none", advanced=True)
     assert not conforms, description
     assert set(report.objects(None, SH.focusNode)) == {RECORD.resourceUse}, description
     assert set(report.objects(None, SH.resultPath)) == {EFFO.resourceUseContext}, description

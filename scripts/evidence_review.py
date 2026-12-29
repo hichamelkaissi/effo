@@ -6,6 +6,7 @@ from itertools import combinations, product
 
 from rdflib import Literal, Namespace, RDF, URIRef
 
+from scripts.faithfulness import assess
 from scripts.meaning_review import G, cross_source_check, documentary_comparison
 from scripts.scoped_conditional_reasoning import E, _single_iri
 
@@ -73,7 +74,7 @@ class Review:
                     scale=str(scale) if scale else None, material=material, detectable=detectable,
                     outcome=outcome, adequate=bool(passed), limitations=strings(self.terms(node, E.assessmentCaveat)))
 
-    def revision(self, record, warrant):
+    def revision(self, record, warrant, *, accepted=True):
         """Return a dated, accountable edge between two dispositions in one scope."""
         prior = self.one(record, A.priorReview)
         later = self.one(record, A.resultingReview)
@@ -89,11 +90,12 @@ class Review:
                 or not all(self.typed(r, P.EvidenceReview) and self.one(r, P.reviewWarrant) == warrant
                            for r in (prior, later))
                 or not dates[0] <= dates[1] <= dates[2]
-                or self.literal(later, P.reviewOutcome) != "ready-for-human-review"
+                or self.literal(later, P.reviewOutcome) != ("accepted" if accepted else "ready-for-human-review")
                 or not self.typed(self.one(record, A.reviewer), E.EconomicAgent)
                 or not self.typed(self.one(record, A.reviewMethod), E.AssessmentMethod)
                 or not self.literal(record, A.reassessmentRationale)
-                or self.literal(record, A.accountabilityStatus) != "documented-for-human-review"
+                or self.literal(record, A.accountabilityStatus) != (
+                    "accepted" if accepted else "documented-for-human-review")
                 or not self.typed(edge, E.GuardianBeliefRevision)
                 or self.one(edge, E.guardianRevisionEarlier) != old or self.one(edge, E.guardianRevisionLater) != new):
             return None
@@ -125,7 +127,51 @@ class Review:
                 return str(record)
         return None
 
-    def warrant(self, warrant, prop, scope, *, causal):
+    def faithfulness(self, sources, scope):
+        return {str(item): assess(self.graph, item, source, scope) for item, source in sources.items()}
+
+    def observed_ground(self, proposition, scope):
+        for role in self.graph.subjects(E.roleContent, proposition):
+            evidence = self.terms(role, E.hasEvidence)
+            if (self.typed(role, E.ScientificRoleAssignment) and self.one(role, E.scientificRole) == E.ObservationRole
+                    and self.one(role, E.roleContext) == scope and self.sourced(evidence)
+                    and all(check["status"] not in {"unfaithful", "conflicting", "unresolved"}
+                            for check in self.faithfulness(self.sources(evidence), scope).values())):
+                return True
+        return False
+
+    def grounded(self, premises, scope, conclusion):
+        """Find grounded epistemic derivations without assuming the conclusion."""
+        grounded, unresolved = set(), {}
+        visited = {conclusion}
+        pending = set(premises) - visited
+        while pending:
+            prop = pending.pop()
+            visited.add(prop)
+            candidates = [w for w in self.graph.subjects(E.guardianWarrantConclusion, prop)
+                          if self.one(w, E.guardianWarrantContext) == scope
+                          and self.typed(w, E.GuardianInferenceWarrant)]
+            if not candidates or self.observed_ground(prop, scope):
+                grounded.add(prop)
+                continue
+            alternatives = []
+            for candidate in candidates:
+                route = self.warrant(candidate, prop, scope, causal=False, check_dependencies=False)
+                if not route["issues"]:
+                    requirements = set(map(URIRef, route["premises"]))
+                    alternatives.append(requirements)
+                    pending.update(requirements - visited)
+            unresolved[prop] = alternatives
+        while unresolved:
+            resolved = {prop for prop, routes in unresolved.items() if any(route <= grounded for route in routes)}
+            if not resolved:
+                break
+            grounded.update(resolved)
+            for prop in resolved:
+                del unresolved[prop]
+        return premises <= grounded
+
+    def warrant(self, warrant, prop, scope, *, causal, check_dependencies=True):
         issues = []
         premises = self.terms(warrant, E.guardianWarrantPremise)
         items = self.terms(warrant, E.guardianWarrantEvidence)
@@ -140,7 +186,11 @@ class Review:
             issues.append("Missing applicable, supported warrant with non-circular premises.")
         if not items or len(sources) != len(items):
             issues.append("Warrant evidence lacks identifiable source-version provenance.")
-        diagnostics = [self.diagnostic(d, premises, scope) for d in sorted(self.terms(warrant, G.diagnostic), key=str)]
+        if check_dependencies and not self.grounded(premises, scope, prop):
+            issues.append("An epistemic premise has circular or unsupported derived justification.")
+        diagnostic_nodes = self.terms(warrant, G.diagnostic)
+        supporting = {item for node in diagnostic_nodes for item in self.terms(node, E.hasEvidence)}
+        diagnostics = [self.diagnostic(d, premises, scope) for d in sorted(diagnostic_nodes, key=str)]
         required_tests = self.terms(warrant, G.requiresDiagnostic)
         reviewed_targets = {d["premise"] for d in diagnostics}
         for premise in sorted(required_tests, key=str):
@@ -156,6 +206,10 @@ class Review:
             assumptions = self.terms(review, I.assumption)
             conditions.update(assumptions)
             confounders = self.terms(review, I.confounderReview)
+            alternatives = self.terms(review, I.alternativeReview)
+            supporting.update(self.terms(review, I.assumptionEvidence))
+            supporting.update(e for c in confounders for e in self.terms(c, I.confounderEvidence))
+            supporting.update(e for a in alternatives for e in self.terms(a, I.alternativeEvidence))
             if (not self.typed(review, I.CausalIdentificationReview)
                     or self.literal(review, I.identificationStatus) != "conditionally-identified"
                     or self.literal(review, I.identificationStrategy) not in {"backdoor", "frontdoor", "instrumental-variable", "randomised-design"}
@@ -187,8 +241,16 @@ class Review:
                                    ground=str(affected) if affected else None, threat=self.literal(obj, G.threat), resolution=resolution))
             if not resolution:
                 issues.append(f"Open {kind} challenge {obj}.")
+            else:
+                supporting.update(self.terms(obj, A.responseEvidence))
+        supporting_sources = self.sources(supporting)
+        fidelity = self.faithfulness(sources | supporting_sources, scope)
+        if any(check["status"] in {"unfaithful", "conflicting", "unresolved"} for check in fidelity.values()):
+            issues.append("A material evidence dependency of this warrant has unresolved encoding faithfulness.")
         return dict(warrant=str(warrant), premises=strings(premises), limitations=strings(limits),
                     evidence={str(k): str(v) for k, v in sorted(sources.items())},
+                    supporting_evidence={str(k): str(v) for k, v in sorted(supporting_sources.items())},
+                    evidence_faithfulness=fidelity,
                     conditions=strings(conditions), diagnostics=diagnostics, objections=objections, issues=issues)
 
     def independence(self, left, right, prop, scope, threats):
@@ -233,6 +295,7 @@ class Review:
         records = {r for r in self.graph.subjects(E.guardianDispositionProposition, prop)
                    if scope in self.terms(r, E.guardianDispositionContext)}
         history = {}
+        pending = set()
         for old in sorted(records, key=str):
             for revision in self.graph.subjects(A.previousDisposition, old):
                 later = self.one(revision, A.resultingReview)
@@ -240,6 +303,10 @@ class Review:
                 edge = self.revision(revision, revised_warrant) if revised_warrant else None
                 if edge and edge[1] in records and revised_warrant in self.terms(edge[1], E.guardianDispositionWarrant):
                     history.setdefault(old, set()).add(edge[1])
+                elif revised_warrant:
+                    proposed = self.revision(revision, revised_warrant, accepted=False)
+                    if proposed and proposed[1] in records:
+                        pending.add(proposed[1])
         try:
             tuple(TopologicalSorter(history).static_order())
         except CycleError:
@@ -247,7 +314,11 @@ class Review:
         if any(len(successors) != 1 for successors in history.values()):
             return "Conflicting successor dispositions need a current review."
         out["superseded"] = {str(old): strings(new) for old, new in history.items()}
-        records -= history.keys()
+        confirmed = set().union(*history.values())
+        out["proposed_revisions"] = strings(pending - confirmed)
+        records -= history.keys() | (pending - confirmed)
+        if record in pending - confirmed:
+            return "The nominated disposition is a proposed revision awaiting acceptance."
         if record not in records:
             return "The nominated disposition has been superseded."
         if any(self.literal(r, E.guardianDispositionStatus) != "supported"
@@ -300,6 +371,7 @@ class Review:
         for r in eligible:
             out["warrants"][r["warrant"]] = r["premises"]
             out["evidence"].update(r["evidence"])
+            out["supporting_evidence"].update(r["supporting_evidence"])
             out["grounds"].extend([*r["premises"], *r["evidence"], *r["evidence"].values()])
             out["limitations"].extend(r["limitations"])
             for condition in r["conditions"]:
@@ -380,9 +452,15 @@ class Review:
                                       and self.sourced(self.terms(r, E.hasEvidence)) for r in reviews):
                 return f"Bridge premise {bridge} lacks consistent, sourced support in the target setting."
             out["grounds"].extend(strings(reviews))
-        out["grounds"].extend([str(warrant), *source["grounds"], *route["evidence"], *route["evidence"].values()])
+            for review in reviews:
+                out["bridge_evidence"].update({str(k): str(v) for k, v in self.sources(self.terms(review, E.hasEvidence)).items()})
+        out["grounds"].extend([str(warrant), *source["grounds"], *route["evidence"], *route["evidence"].values(),
+                               *out["bridge_evidence"], *out["bridge_evidence"].values()])
         out["warrants"][str(warrant)] = route["premises"]
-        out["evidence"].update(route["evidence"])
+        out["evidence"].update({item: version for item, version in route["evidence"].items() if URIRef(item) in items})
+        out["supporting_evidence"].update({item: version for item, version in route["evidence"].items()
+                                           if URIRef(item) not in items and item not in out["bridge_evidence"]})
+        out["supporting_evidence"].update(route["supporting_evidence"])
         out["limitations"].extend(source["limitations"] + route["limitations"])
         out["qualifications"]["origin"] = str(origin)
         out["qualifications"]["differences"] = difference
@@ -398,7 +476,7 @@ def evaluate(graph, use, prop, scope, record, explain, decide):
     review = Review(graph)
     out = dict(use=use, proposition=str(prop), scope=str(scope), record=str(record), grounds=[str(record)],
                model=None, premises={}, evidence={}, warrants={}, challenges=[], limitations=[],
-               qualifications={}, dependence=[], routes=[])
+               qualifications={}, dependence=[], routes=[], bridge_evidence={}, supporting_evidence={})
     if use in {"empirical-cause", "corroboration"}:
         error = review.causal(record, prop, scope, use, out)
     elif use in {"agreement", "contradiction"}:

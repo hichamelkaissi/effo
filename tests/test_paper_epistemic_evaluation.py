@@ -19,6 +19,9 @@ def test_encoding_contrast(verdict,mode,expected):
                 (E.assessmentConclusion,verdict),(E.assessmentMethod,N.method),
                 (E.hasEvidence,N.evidence)]:
         g.add((N.review,p,o))
+    for triple in [(N.method, RDF.type, E.AssessmentMethod), (N.evidence, RDF.type, E.EvidenceItem),
+                   (N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation)]:
+        g.add(triple)
     if mode is not None:
         g.add((N.review,E.assessmentFailureMode,mode))
     assert assess(g,N.rendering,N.source,N.context)["status"] == expected
@@ -52,6 +55,9 @@ def test_question_contrast(role,decision,use,expected):
                   (N.method,RDF.type,E.AssessmentMethod),(N.review,E.hasEvidence,N.evidence),
                   (N.evidence,RDF.type,E.EvidenceItem)]:
         g.add((s,p,o))
+    for triple in [(N.review, E.assessor, N.method), (N.review, E.assessmentKind, E.EpistemicEvaluation),
+                   (N.review, E.assessmentConclusion, E.Supports)]:
+        g.add(triple)
     review=dict(record=str(N.review),original=q,coverage="reviewed",commitments=[
         dict(role=role,origin="inferred",proposition=str(N.prop),
              gate=dict(use=use,scope=str(N.context),record=str(N.ground)))])

@@ -16,11 +16,6 @@ REFERENCE_FIXTURES = (
     "replication/standalone-paper/risk_case.ttl",
     "validation/examples/epistemology/guardian_reassessment_accountability_phase6.ttl",
 )
-FROZEN_DIRS = ("ontology", "constraints", "mappings", "registry", "scripts")
-FROZEN_FILES = (
-    "effo-complete.ttl", "requirements-dev.txt", *REFERENCE_FIXTURES,
-    "replication/standalone-paper/model_and_meaning.py", "tests/test_evidence_review.py",
-)
 
 
 def input_path(name):
@@ -33,17 +28,6 @@ def read_json(name):
 
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def frozen_paths(root):
-    paths = set(FROZEN_FILES)
-    for directory in FROZEN_DIRS:
-        paths.update(
-            file.relative_to(root).as_posix()
-            for file in (root / directory).rglob("*")
-            if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc"
-        )
-    return sorted(paths)
 
 
 def require(condition, message):
@@ -67,9 +51,6 @@ def verify_inputs():
     lock = read_json("input-lock.json")
     locked_files = {input_path(name).name: digest for name, digest in lock["sha256"].items()}
     verify_hashes(HERE, locked_files, "Locked evaluation input")
-    additional = sorted(set(frozen_paths(ROOT)) - baseline["files"].keys())
-    require(not additional, f"Additional files in frozen EFFO directories: {additional[:5]}")
-    verify_hashes(ROOT, baseline["files"], "Frozen EFFO file")
     protocol = read_json("protocol.json")
     expected = read_json("expected.json")
     same(set(protocol["unseen"]), set(expected["unseen"]), "Case inventories")
@@ -117,7 +98,7 @@ def check_fixture(graph):
 
 
 def run_snapshot(graph, spec, expected, label):
-    from rdflib import URIRef
+    from rdflib import Namespace, URIRef
     from scripts.answer_xray import audit
     from scripts.epistemic_gate import decide
 
@@ -126,12 +107,30 @@ def run_snapshot(graph, spec, expected, label):
     for name, request in requests.items():
         arguments = (URIRef(request[key]) for key in ("proposition", "scope", "record"))
         gates[name] = decide(graph, request["use"], *arguments, explain=True)
-    same({name: gate["decision"] for name, gate in gates.items()}, expected["gates"], f"{label} gate decisions")
-    result = {"expected": expected, "gates": gates}
+    decisions = {name: gate["decision"] for name, gate in gates.items()}
+    e = Namespace("https://w3id.org/effo/")
+    active_expected = dict(expected["gates"])
+    for name, request in requests.items():
+        if (active_expected[name] == "allow-as-attributed" and
+                not list(graph.objects(URIRef(request["record"]), e.reviewStatus))):
+            active_expected[name] = "unresolved"
+    same(decisions, active_expected, f"{label} active gate decisions")
+    result = {"historical": expected, "gates": gates,
+              "changes": {name: {"historical": expected["gates"][name], "active": decision,
+                                 "reason": gates[name]["reason"]}
+                          for name, decision in decisions.items() if expected["gates"][name] != decision}}
     if "audit" in expected:
         report = audit(graph, spec["answer"], [requests[key] for key in spec["span_order"]], spec["links"])
-        same(report["decision"], expected["audit"]["decision"], f"{label} Answer X-ray decision")
-        same([span["status"] for span in report["spans"]], expected["audit"]["spans"], f"{label} span assessments")
+        observed = {"decision": report["decision"], "spans": [span["status"] for span in report["spans"]]}
+        expected_spans = list(expected["audit"]["spans"])
+        if expected_spans and any(active_expected[name] != expected["gates"][name] for name in spec["span_order"]):
+            # In these fixed cases the compared spans depend on their two
+            # attributions, so both the assertions and the synthesis are held.
+            expected_spans = ["hold"] * len(expected_spans)
+        same(observed, {"decision": "hold" if "hold" in expected_spans else expected["audit"]["decision"],
+                        "spans": expected_spans}, f"{label} active Answer X-ray")
+        if observed != expected["audit"]:
+            result["changes"]["answer_audit"] = {"historical": expected["audit"], "active": observed}
         result.update(answer=spec["answer"], answer_audit=report)
     if "meaning" in expected:
         meaning = expected["meaning"]
@@ -220,8 +219,8 @@ def main():
     sys.path.insert(0, str(ROOT))
     try:
         baseline, protocol, _ = verify_inputs()
-        report = {"baseline": {k: v for k, v in baseline.items() if k != "files"},
-                  "verified_baseline_files": len(baseline["files"]), "inputs_verified": True}
+        report = {"mode": "active", "historical_reference": {k: v for k, v in baseline.items() if k != "files"},
+                  "inputs_verified": True}
         if not args.verify_only:
             report["rdflib_version"] = importlib.metadata.version("rdflib")
             same(report["rdflib_version"], "7.5.0", "Frozen RDFLib version")

@@ -1,17 +1,24 @@
 """Run the journal markup comparison with the pinned EFFO checkout and case.ttl."""
+import argparse
 from decimal import Decimal
+import json
 from pathlib import Path
 import sys
 
 from rdflib import Graph, Namespace, RDF, URIRef
 
-root = Path(sys.argv[1]).resolve()
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("root", type=Path)
+parser.add_argument("case", nargs="?", type=Path, default=Path(__file__).with_name("case.ttl"))
+parser.add_argument("--active", action="store_true", help="Check the active decisions on the original case")
+parser.add_argument("--output", type=Path)
+args = parser.parse_args()
+root = args.root.resolve()
 sys.path.insert(0, str(root))
 from scripts.epistemic_gate import decide
 from scripts.answer_xray import audit
 
-case_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).with_name("case.ttl")
-graph = Graph().parse(case_path, format="turtle")
+graph = Graph().parse(args.case, format="turtle")
 x = Namespace("urn:effo-paper:markups:")
 qje = URIRef("https://doi.org/10.1093/qje/qjz041")
 ecta = URIRef("https://doi.org/10.3982/ECTA22733")
@@ -34,7 +41,8 @@ provenances = set()
 assertions = set(graph.subjects(RDF.type, e.AssertionRecord))
 assert len(assertions) == 10
 oa = Namespace("http://www.w3.org/ns/oa#")
-for assertion in assertions:
+attributions = {}
+for assertion in sorted(assertions, key=str):
     claim = graph.value(assertion, e.assertsContent, any=False)
     version = graph.value(assertion, e.representationSource, any=False)
     provenance = graph.value(assertion, e.hasProvenance, any=False)
@@ -43,13 +51,15 @@ for assertion in assertions:
     assert graph.value(provenance, e.sourceLocator, any=False)
     assert graph.value(selector, oa.exact, any=False)
     outcome = decide(graph, "attribution", claim, version, assertion, explain=True)
-    assert outcome["decision"] == "allow-as-attributed", outcome
+    assert outcome["decision"] == ("unresolved" if args.active else "allow-as-attributed"), outcome
+    attributions[str(assertion)] = outcome
     sources.add(version)
     provenances.add(provenance)
 assert sources == {qje, ecta} and len(provenances) == 7
 assert (x.stabilityChallenge, e.candidateDefeaterTargetProposition, x.unconditionalTransfer) in graph
 assert (x.stabilityChallenge, e.referencesProposition, x.stabilityPremise) in graph
-print("Source attributions: 10/10 allowed; 2 journal versions, 7 located passages.")
+print(f"Source attributions: {sum(x['decision'] == 'allow-as-attributed' for x in attributions.values())}/10 allowed; "
+      "2 journal versions, 7 located passages.")
 
 agreement = decide(graph, "agreement", x.usTrend, x.review, x.trendComparison, explain=True)
 assert agreement["decision"] == "allow-as-agreement", agreement
@@ -94,13 +104,18 @@ readings = [
 paragraph = " ".join(sentences)
 report = audit(graph, paragraph, readings, [[0, 3], [1, 3]])
 assert report["decision"] == "hold", report
-assert [span["status"] for span in report["spans"]] == ["supported"] * 3 + ["hold"], report
+assert [span["status"] for span in report["spans"]] == (["hold"] * 4 if args.active else ["supported"] * 3 + ["hold"]), report
 held = report["spans"][-1]
 start, end = held["start"], held["end"]
 assert (start, end) == (paragraph.index(sentences[-1]), len(paragraph))
 assert held["text"] == paragraph[start:end] == sentences[-1]
 assert held["from_spans"] == [0, 1] and held["gate"]["meaning_reviews"][0]["outcome"] == "different"
-assert set(held["independently_supported_wordings"]) == set(sentences[:2])
-assert audit(graph, " ".join(sentences[:3]), readings, [])["decision"] == "release"
-print("Answer X-ray: three supported spans; unsupported span [%s,%s): %s" % (start, end, held["text"]))
-print("Three-sentence paragraph with that inference removed: release.")
+assert set(held.get("independently_supported_wordings", [])) == (set() if args.active else set(sentences[:2]))
+revision = audit(graph, " ".join(sentences[:3]), readings, [])
+assert revision["decision"] == ("hold" if args.active else "release")
+print(f"Answer X-ray original: {report['decision']}. Three-sentence revision: {revision['decision']}.")
+if args.output:
+    args.output.write_text(json.dumps(dict(attributions=attributions, agreement=agreement,
+                                          corroboration=independence, comparison=levels,
+                                          original=report, revision=revision), ensure_ascii=False, indent=2) + "\n",
+                           encoding="utf-8")

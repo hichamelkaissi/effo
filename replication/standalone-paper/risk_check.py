@@ -1,6 +1,7 @@
 """Review two liquidity-transmission papers against a pinned EFFO checkout."""
 import argparse
 from decimal import Decimal
+import json
 from pathlib import Path
 import sys
 
@@ -9,6 +10,8 @@ from rdflib import Graph, Literal, Namespace, RDF, URIRef
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("checkout", type=Path, help="EFFO checkout with the gate and answer X-ray")
 parser.add_argument("case", type=Path, nargs="?", default=Path(__file__).with_name("risk_case.ttl"))
+parser.add_argument("--active", action="store_true", help="Check the active decisions on the original case")
+parser.add_argument("--output", type=Path)
 args = parser.parse_args()
 sys.path.insert(0, str(args.checkout.resolve()))
 from scripts.answer_xray import audit
@@ -29,9 +32,13 @@ def one(subject, predicate):
     return value
 
 
+results = {}
+
+
 def check(use, proposition, scope, record, expected):
     result = decide(graph, use, proposition, scope, record, explain=True)
     assert result["decision"] == expected, result
+    results[str(record)] = result
     return result
 
 
@@ -40,7 +47,7 @@ def check(use, proposition, scope, record, expected):
 assertions = set(graph.subjects(RDF.type, e.AssertionRecord))
 assert {x.gDelay, x.gBounds, x.jBalances, x.jAdvance} <= assertions
 sources, passages = set(), set()
-for assertion in assertions:
+for assertion in sorted(assertions, key=str):
     claim = one(assertion, e.assertsContent)
     source = one(assertion, e.representationSource)
     located = set(graph.objects(assertion, e.hasProvenance))
@@ -49,7 +56,7 @@ for assertion in assertions:
         assert one(passage, e.sourceVersion) == source
         assert str(one(passage, e.sourceLocator)).strip()
         assert str(one(one(passage, oa.hasSelector), oa.exact)).strip()
-    check("attribution", claim, source, assertion, "allow-as-attributed")
+    check("attribution", claim, source, assertion, "unresolved" if args.active else "allow-as-attributed")
     sources.add(source)
     passages.update(located)
 assert sources == {graphon, jfe}
@@ -76,8 +83,10 @@ for result, predicate, number, unit in [
     assert one(quantity, e.quantityNumber).toPython() == Decimal(number)
     assert one(quantity, e.quantityUnit) == unit
 
-model = check("model", x.leastRepaymentRange, x.gModelContext, x.gApplication, "allow-conditionally")
-assert model["premises"] == {str(x.fixedMargins): ["adopted"], str(x.fourBankBestResponses): ["adopted"]}
+model = check("model", x.leastRepaymentRange, x.gModelContext, x.gApplication,
+              "unresolved" if args.active else "allow-conditionally")
+assert model["premises"] == {str(premise): [] if args.active else ["adopted"]
+                             for premise in (x.fixedMargins, x.fourBankBestResponses)}
 association = check("association", x.receivablesCashChange, x.jStudyContext, x.jAssociation, "allow-as-association")
 assert str(jfe) in association["evidence"].values()
 check("hypothesis", x.advanceInterpretation, x.jStudyContext, x.jRole, "allow-as-hypothesis")
@@ -122,7 +131,7 @@ for triple in [
 source_warrant = decide(control, "transfer", x.bankEmpiricalDeferral, x.bankTargetContext, x.crossTransfer, explain=True)
 assert source_warrant["decision"] == "unresolved", source_warrant
 assert source_warrant["reason"] == f"Bridge premise {x.roleTimingBridge} lacks consistent, sourced support in the target setting.", source_warrant
-print("Graphon model: allow-conditionally. Supplier estimates: allow-as-association.")
+print(f"Graphon model: {model['decision']}. Supplier estimates: {association['decision']}.")
 print("Cash-in-advance interpretation: allow-as-hypothesis. Empirical transfer to bank deferral: unresolved.")
 print("Status-only control: unresolved.", status_only["reason"])
 print("Source-warrant control: unresolved.", source_warrant["reason"])
@@ -157,13 +166,19 @@ paragraph = " ".join(sentences)
 links = [[0, 3], [1, 3], [2, 3]]
 report = audit(graph, paragraph, readings, links)
 assert report["decision"] == "hold", report
-assert [s["status"] for s in report["spans"]] == ["supported", "supported", "supported", "hold"], report
+assert [s["status"] for s in report["spans"]] == [
+    "hold" if args.active else "supported", "supported", "supported", "hold",
+], report
 held = report["spans"][-1]
 assert held["gate"]["decision"] == transfer["decision"] and held["gate"]["record"] == str(x.crossTransfer)
 assert held["from_spans"] == [0, 1, 2]
 start, end = held["start"], held["end"]
 assert start == len(" ".join(sentences[:3])) + 1 and end == len(paragraph)
 assert held["text"] == paragraph[start:end] == sentences[-1]
-assert audit(graph, " ".join(sentences[:3]), readings, [])["decision"] == "release"
-print(f"Answer X-ray: three supported spans; held span [{start},{end}): {held['text']}")
-print("Deleting the fourth sentence releases the remaining synthesis.")
+revision = audit(graph, " ".join(sentences[:3]), readings, [])
+assert revision["decision"] == ("hold" if args.active else "release")
+print(f"Answer X-ray original: {report['decision']}. Three-sentence revision: {revision['decision']}.")
+if args.output:
+    args.output.write_text(json.dumps(dict(gates=results, status_only=status_only,
+                                          source_warrant=source_warrant, original=report, revision=revision),
+                                     ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

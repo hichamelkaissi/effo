@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from rdflib import Graph, Literal, RDF, URIRef
+from rdflib import Graph, Literal, RDF, URIRef, XSD
 
 from scripts.evidence_review import USES, evaluate
 from scripts.scoped_conditional_reasoning import E, _single_iri
@@ -12,19 +12,22 @@ def status(graph, record, predicate):
     values = set(graph.objects(record, predicate))
     if len(values) == 1:
         value = values.pop()
-        if isinstance(value, Literal):
+        if isinstance(value, Literal) and not value.language and value.datatype in (None, XSD.string):
             return str(value)
     return None
 
 
-def decide(graph, use, proposition, scope, record, *, explain=False):
+def decide(graph, use, proposition, scope, record, *, explain=False, evaluation_context=None):
     from scripts.faithfulness import review_gate, assess
     if use == "attribution":
-        return review_gate(graph, _decide(graph, use, proposition, scope, record, explain=explain), record, scope)
+        return review_gate(graph, _decide(graph, use, proposition, scope, record, explain=explain),
+                           record, scope, evaluation_context)
     # Inspect only explicitly reported evidence-to-source dependencies.
     result = _decide(graph, use, proposition, scope, record, explain=True)
     checks = {}
-    for item, source in result.get("evidence", {}).items():
+    material = {**result.get("evidence", {}), **result.get("bridge_evidence", {}),
+                **result.get("supporting_evidence", {})}
+    for item, source in material.items():
         if not isinstance(source, str):
             continue
         target, reference = URIRef(item), URIRef(source)
@@ -35,7 +38,7 @@ def decide(graph, use, proposition, scope, record, *, explain=False):
         checks[item] = assess(graph, target, reference, scope)
     if checks:
         result["evidence_faithfulness"] = checks
-        defects = [r for c in checks.values() if c["status"] in {"unfaithful", "conflicting"} for r in c["reviews"]]
+        defects = [r for c in checks.values() if c["status"] in {"unfaithful", "conflicting", "unresolved"} for r in c["reviews"]]
         if defects and result["decision"].startswith("allow-"):
             result["decision"] = "unresolved"
             result["reason"] = "A reported evidence dependency has a material encoding faithfulness defect."
@@ -80,6 +83,13 @@ def _decide(graph, use, proposition, scope, record, *, explain=False):
     if use == "attribution":
         if not typed(record, E.AssertionRecord) or one(record, E.assertsContent) != proposition:
             return result("unresolved", "Missing exact assertion of this proposition.")
+        review = set(graph.objects(record, E.reviewStatus))
+        if review == {E.Candidate}:
+            return result("held-for-review", "The assertion is a candidate awaiting review.")
+        if review == {E.Rejected}:
+            return result("blocked-rejected", "The assertion was rejected.")
+        if review != {E.Approved}:
+            return result("unresolved", "The assertion has no unambiguous approval.")
         for provenance in graph.objects(record, E.hasProvenance):
             if (typed(provenance, E.ProvenanceRecord) and typed(scope, E.SourceVersion)
                     and one(provenance, E.sourceVersion) == scope):
@@ -103,16 +113,17 @@ def _decide(graph, use, proposition, scope, record, *, explain=False):
         for assessment in graph.objects(record, E.ruleApplicationPremiseAssessment):
             premise = one(assessment, E.assessedProposition)
             if (premise in required and typed(assessment, E.AssumptionAssessment)
-                    and one(assessment, E.modelAssumptionAssessment) == model):
+                    and one(assessment, E.modelAssumptionAssessment) == model
+                    and one(assessment, E.hasScopeContext) == scope):
                 grounds.update((assessment, premise))
                 states[premise].add(status(graph, assessment, E.assumptionDisposition))
         premises.update({str(term): sorted(value for value in states[term] if value is not None)
                          for term in sorted(required, key=str)})
         if any("rejected" in values for values in states.values()):
             return result("blocked-for-application", "A required premise has a recorded rejection.")
-        overall = set(map(str, graph.objects(record, E.premiseApplicabilityStatus)))
+        overall = status(graph, record, E.premiseApplicabilityStatus)
         if (not required or any(values != {"adopted"} for values in states.values())
-                or overall - {"assumptions-satisfied"}):
+                or overall != "assumptions-satisfied"):
             return result("unresolved", "The record lacks consistent adoption of all required premises.")
         return result("allow-conditionally", "All required premises are adopted within this application.")
 

@@ -29,6 +29,10 @@ def fixture():
         (N.passessment,RDF.type,E.AssumptionAssessment),
         (N.passessment,E.assessedProposition,N.premise),
         (N.passessment,E.modelAssumptionAssessment,N.model),
+        (N.passessment,E.hasScopeContext,N.context),
+        (N.application,E.premiseApplicabilityStatus,Literal("assumptions-satisfied")),
+        (N.review,E.assessor,N.method),(N.review,E.assessmentKind,E.EpistemicEvaluation),
+        (N.review,E.assessmentConclusion,E.Supports),
     ]:
         g.add(t)
     return g,q

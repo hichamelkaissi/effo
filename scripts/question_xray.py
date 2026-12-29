@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from rdflib import Graph, Namespace, RDF, URIRef, Literal
+from scripts.assessment_records import metadata
 
 E = Namespace('https://w3id.org/effo/')
 ADVISORY = {'normative-framing', 'alternative-framing', 'completeness'}
@@ -24,11 +25,11 @@ def audit(graph, question, context, original, review=None, decide=None):
         or set(graph.objects(node, E.epistemicContext)) != {context}
         or (context, RDF.type, E.EpistemicEvaluationContext) not in graph):
         return out
-    methods = set(graph.objects(node, E.assessmentMethod))
-    evidence = set(graph.objects(node, E.hasEvidence))
-    if len(methods) != 1 or not evidence or any((m,RDF.type,E.AssessmentMethod) not in graph for m in methods) or any((v,RDF.type,E.EvidenceItem) not in graph for v in evidence):
+    grounds = metadata(graph, node)
+    verdict = set(graph.objects(node, E.assessmentConclusion))
+    if not grounds or len(verdict) != 1 or not verdict <= {E.Supports, E.Challenges, E.Inconclusive}:
         return out
-    out['grounds'] = sorted(map(str, {node, *methods, *evidence}))
+    out['grounds'] = sorted(map(str, grounds))
     if review.get('original') != original or review.get('coverage') != 'reviewed':
         return out
     # The catalogue is independently reviewed input, not an agent proposal.
@@ -42,9 +43,11 @@ def audit(graph, question, context, original, review=None, decide=None):
             continue
         request = item.get('gate')
         result = None
-        if request and decide:
+        if request and request.get('scope') != str(context):
+            result = dict(decision='unresolved', reason='The presupposition warrant belongs to a different context.')
+        elif request and decide:
             result = decide(graph, request['use'], prop, URIRef(request['scope']), URIRef(request['record']), explain=True)
-        if not result or not result['decision'].startswith('allow-') or request['use'] in {'attribution','hypothesis','prediction'}:
+        if not result or result['decision'] not in {'allow-as-reviewed', 'allow-as-corroborated', 'allow-as-observed', 'allow-as-association'}:
             kind = 'presupposition-challenged' if result and result['decision'].startswith('blocked-') else 'presupposition-unresolved'
             out['findings'].append(dict(kind=kind, proposition=str(prop), origin=item['origin'], gate=result, blocking=True))
     for item in review.get('findings', []):
@@ -63,7 +66,8 @@ def audit(graph, question, context, original, review=None, decide=None):
         if not all(isinstance(alternative.get(k),str) and alternative[k].strip() for k in ('text','reason','intent')):
             raise ValueError('Reformulation requires text, reason and preserved intent')
         out['reformulation'] = dict(alternative, status='proposed')
-    out['disposition'] = 'hold' if any(f['blocking'] for f in out['findings']) else 'conditional' if out['conditions'] else 'well-posed'
+    out['disposition'] = ('hold' if verdict != {E.Supports} or any(f['blocking'] for f in out['findings'])
+                          else 'conditional' if out['conditions'] else 'well-posed')
     return out
 
 

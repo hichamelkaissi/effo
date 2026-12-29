@@ -1,5 +1,6 @@
 """Amanah: consume independent, scoped reviews; never infer fidelity from truth."""
 from rdflib import Namespace, RDF, URIRef
+from scripts.assessment_records import metadata
 E = Namespace('https://w3id.org/effo/')
 F = Namespace('urn:effo:faithfulness:')
 
@@ -9,26 +10,38 @@ def assess(graph, target, reference, context):
     for node in graph.subjects(E.assessmentTarget, target):
         if (node, RDF.type, E.FaithfulnessAssessment) not in graph:
             continue
-        if set(graph.objects(node, E.assessmentReference)) != {reference} or set(graph.objects(node, E.epistemicContext)) != {context}:
+        references = set(graph.objects(node, E.assessmentReference))
+        contexts = set(graph.objects(node, E.epistemicContext))
+        if reference not in references or context not in contexts:
             continue
         verdicts = set(graph.objects(node, E.assessmentConclusion))
         modes = set(graph.objects(node, E.assessmentFailureMode))
-        valid = (set(graph.objects(node, E.assessmentTarget)) == {target}
+        valid = (references == {reference} and contexts == {context}
+                 and all(isinstance(term, URIRef) for term in (node, target, reference, context))
+                 and set(graph.objects(node, E.assessmentTarget)) == {target}
                  and len(verdicts) == 1 and verdicts <= {F.faithful, F.unfaithful, F.unresolved}
-                 and len(set(graph.objects(node, E.assessmentMethod))) == 1
-                 and bool(set(graph.objects(node, E.hasEvidence)))
+                 and metadata(graph, node) is not None
                  and modes <= {F.addition, F.omission, F.distortion}
                  and bool(modes) == (verdicts == {F.unfaithful}))
-        reviews.append({'record': str(node), 'verdict': str(next(iter(verdicts))).split(':')[-1] if valid else 'unresolved', 'modes': sorted(map(str, modes))})
-    states = {r['verdict'] for r in reviews}
-    return {'status': next(iter(states)) if len(states) == 1 else 'conflicting' if states else 'unassessed', 'reviews': sorted(reviews, key=lambda r:r['record'])}
+        reviews.append({'record': str(node), 'verdict': str(next(iter(verdicts))).split(':')[-1] if valid else None,
+                        'valid': valid, 'modes': sorted(map(str, modes))})
+    states = {review['verdict'] for review in reviews if review['valid']}
+    if {'faithful', 'unfaithful'} <= states:
+        status = 'conflicting'
+    elif 'unfaithful' in states:
+        status = 'unfaithful'
+    elif reviews and (None in {review['verdict'] for review in reviews} or 'unresolved' in states):
+        status = 'unresolved'
+    else:
+        status = 'faithful' if states else 'unassessed'
+    return {'status': status, 'reviews': sorted(reviews, key=lambda review: review['record'])}
 
 
-def review_gate(graph, result, record, scope):
+def review_gate(graph, result, record, scope, context=None):
     # Exact target/reference/context only. Do not globally invalidate unrelated routes.
-    check = assess(graph, record, scope, scope)
+    check = assess(graph, record, scope, context if context is not None else scope)
     result['encoding_faithfulness'] = check
-    if check['status'] in {'unfaithful', 'conflicting'} and result['decision'].startswith('allow-'):
+    if check['status'] in {'unfaithful', 'conflicting', 'unresolved'} and result['decision'].startswith('allow-'):
         result['decision'] = 'unresolved'
         result['reason'] = 'Material encoding faithfulness review requires resolution.'
         result['grounds'] = sorted(set(result.get('grounds', [])) | {r['record'] for r in check['reviews']})

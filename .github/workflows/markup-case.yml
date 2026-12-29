@@ -1,19 +1,17 @@
 name: EFFO literature cases
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'replication/standalone-paper/**'
-      - '.github/workflows/markup-case.yml'
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -25,17 +23,28 @@ jobs:
           java-version: '17'
           cache: maven
           cache-dependency-path: tools/owl-validation/pom.xml
-      - name: Install the EFFO test dependencies
-        run: python -m pip install -r requirements-dev.txt
-      - name: Validate passage provenance, scope and datasets with SHACL
-        run: python replication/standalone-paper/check_shapes.py
-      - name: Run the gate and localise the overclaim in the answer
-        run: python replication/standalone-paper/paper_check.py .
-      - name: Check OWL 2 DL profile and HermiT consistency on the combined graph
-        run: python replication/standalone-paper/run_owl.py .
-      - name: Validate systemic-risk roles and provenance with SHACL
-        run: python replication/standalone-paper/risk_shapes.py
-      - name: Check systemic-risk decisions and the answer X-ray
-        run: python replication/standalone-paper/risk_check.py .
-      - name: Check the systemic-risk graph with the released ontology in OWL 2 DL and HermiT
-        run: python replication/standalone-paper/run_owl.py . replication/standalone-paper/risk_case.ttl
+      - name: Install pinned historical and active dependencies
+        run: |
+          mkdir -p validation-results
+          git show 11f655e626c73945c25abb05e7f0d135ce195c77:requirements-dev.txt > "$RUNNER_TEMP/paper-requirements.txt"
+          python -m venv "$RUNNER_TEMP/effo-paper-env"
+          "$RUNNER_TEMP/effo-paper-env/bin/python" -m pip install -r "$RUNNER_TEMP/paper-requirements.txt"
+          python -m pip install -r requirements-dev.txt
+      - name: Replay historical literature checks with the locked engine
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/effo-paper-env/bin/python" -m scripts.replay_frozen_literature \
+            2>&1 | tee validation-results/literature-historical.log
+      - name: Compare the original cases with the active gate
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p validation-results
+          python replication/standalone-paper/paper_check.py . --active --output validation-results/markup-active.json
+          python replication/standalone-paper/risk_check.py . --active --output validation-results/risk-active.json
+      - name: Upload literature execution evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: literature-replay-results
+          path: validation-results/
+          if-no-files-found: error

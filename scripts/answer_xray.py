@@ -63,23 +63,23 @@ def validate_readings(readings):
             raise ValueError("Qualification keys must be unique within a reading.")
 
 
-def inspect_unit(graph, text, readings):
+def inspect_unit(graph, text, readings, *, evaluation_context=None):
     matches = []
-    for reading in readings:
+    for index, reading in enumerate(readings):
         missing = match_reading(text, reading)
         if missing is not None:
-            matches.append((reading, missing))
+            matches.append((reading, missing, index))
     exact = [match for match in matches if not match[1]]
     candidates = exact or matches
     if len(candidates) != 1:
         reason = "Ambiguous reviewed wording." if candidates else "No reviewed wording matches this span."
         return {"status": "unassessed", "findings": [reason]}
-    reading, omitted = candidates[0]
+    reading, omitted, reading_index = candidates[0]
     use = reading["use"]
     if use not in USES:
         return {"status": "unassessed", "findings": [f"No gate rule for use '{use}'."]}
     review = decide(graph, use, *(URIRef(reading[k]) for k in ("proposition", "scope", "record")),
-                    explain=True)
+                    explain=True, evaluation_context=evaluation_context)
     required = {"scope", *review.get("qualifications", {})}
     required.update("premise:" + p for p in review["premises"])
     required.update("limitation:" + value for value in review["limitations"])
@@ -108,6 +108,7 @@ def inspect_unit(graph, text, readings):
     if omitted and not findings:
         findings.append("The answer drops a reviewed qualification.")
     result = {"status": "hold" if findings else "supported", "gate": review,
+              "reviewed_reading": reading_index,
               "findings": findings, "omitted": {k: phrases[k] for k in omitted},
               "expressed_qualifications": {k: v for k, v in phrases.items() if k not in omitted}}
     from scripts.faithfulness import reporting
@@ -191,7 +192,7 @@ def attach_proposals(graph, units, proposals):
         unit.setdefault("proposed_readings", []).append(dict(mapping=candidate, hypothetical_gate=hypothetical))
 
 
-def audit(graph, answer, readings, links=None, *, proposals=None):
+def audit(graph, answer, readings, links=None, *, proposals=None, evaluation_context=None):
     """Return an independent JSON audit. Links are (premise, conclusion) span indices."""
     validate_readings(readings)
     units = []
@@ -204,7 +205,8 @@ def audit(graph, answer, readings, links=None, *, proposals=None):
         body = re.sub(r"^#{1,6}\s+", "", raw)
         connector = CONNECTOR.match(body)
         idx = len(units)
-        unit = inspect_unit(graph, body[connector.end():] if connector else body, readings)
+        unit = inspect_unit(graph, body[connector.end():] if connector else body, readings,
+                            evaluation_context=evaluation_context)
         unit.update(index=idx, start=start, end=start + len(raw), text=raw)
         units.append(unit)
         dependencies[idx] = set()
@@ -266,7 +268,7 @@ def audit(graph, answer, readings, links=None, *, proposals=None):
                     or (reading["use"] != "attribution" and reading["scope"] != review["scope"])):
                 continue
             wording = sentence_case(" ".join([*(v for _, v in reading["qualifiers"]), reading["clause"]]))
-            if inspect_unit(graph, wording, readings)["status"] == "supported":
+            if inspect_unit(graph, wording, readings, evaluation_context=evaluation_context)["status"] == "supported":
                 alternatives.add(wording)
         if alternatives:
             unit["independently_supported_wordings"] = sorted(alternatives)

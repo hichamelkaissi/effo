@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from rdflib import Graph, RDF, OWL, URIRef
+from xml.etree import ElementTree as XML
 
 
 def inventory(root):
@@ -47,13 +48,52 @@ def plan(modules, roots):
     return [{'iri': iri, **modules[iri]} for iri in order]
 
 
+def write_catalogue(root, modules, output):
+    """Write a local XML catalogue relative to the repository root."""
+    root = root.resolve()
+    output = output.resolve()
+    if output.parent != root:
+        raise ValueError("The catalogue must be next to effo-complete.ttl")
+    paths = {iri: item["path"] for iri, item in modules.items()}
+    documents = list(paths.values())
+    if (root / "effo-complete.ttl").is_file():
+        documents.append("effo-complete.ttl")
+    versions = {}
+    for path in documents:
+        graph = Graph().parse(root / path)
+        for document in graph.subjects(RDF.type, OWL.Ontology):
+            if str(document) in paths and paths[str(document)] != path:
+                raise ValueError(f"Conflicting ontology identifier: {document}")
+            paths[str(document)] = path
+            for version in graph.objects(document, OWL.versionIRI):
+                if not isinstance(version, URIRef) or (str(version) in versions and versions[str(version)] != path):
+                    raise ValueError(f"Invalid or conflicting ontology version: {version}")
+                versions[str(version)] = path
+    namespace = "urn:oasis:names:tc:entity:xmlns:xml:catalog"
+    XML.register_namespace("", namespace)
+    catalogue = XML.Element(f"{{{namespace}}}catalog", {"prefer": "system"})
+    for identifier, path in sorted(paths.items()):
+        XML.SubElement(catalogue, f"{{{namespace}}}uri", {"name": identifier, "uri": path})
+    for version, path in sorted(versions.items()):
+        if version in paths:
+            if paths[version] != path:
+                raise ValueError(f"Ontology version shadows another module: {version}")
+        else:
+            XML.SubElement(catalogue, f"{{{namespace}}}uri", {"name": version, "uri": path})
+    XML.indent(catalogue)
+    XML.ElementTree(catalogue).write(output, encoding="UTF-8", xml_declaration=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument('--select', action='append', default=[], metavar='IRI')
+    parser.add_argument('--catalogue', type=Path, help='Write a local XML catalogue in the repository root')
     args = parser.parse_args()
     modules = inventory(args.repo)
     plan(modules, modules)  # audit all local imports, including disconnected cycles
+    if args.catalogue:
+        write_catalogue(args.repo, modules, args.catalogue)
     heads = sorted(set(modules) - {d for m in modules.values() for d in m['imports']})
     result = {'heads': heads, 'modules': modules} if not args.select else {
         'selected': sorted(set(args.select)), 'load_order': plan(modules, args.select)}

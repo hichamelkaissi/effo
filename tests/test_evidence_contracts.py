@@ -25,7 +25,7 @@ def profile(root, name):
 
 
 def issue(graph, shapes, focus, shape):
-    passed, report, message = validate(graph, shacl_graph=shapes, inference="none")
+    passed, report, message = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
     assert not passed, message
     assert {
         (report.value(node, SH.focusNode), report.value(node, SH.sourceShape))
@@ -39,7 +39,7 @@ def test_assumption_source_is_checked_before_domain_inference(repository_root, s
         x:review a e:RegulatoryApplicabilityAssessment ; e:hasDocumentarySource x:edition .
         x:edition a e:SourceVersion .
     """)
-    assert validate(asserted, shacl_graph=shapes, inference="none")[0]
+    assert validate(asserted, shacl_graph=shapes, inference="none", advanced=True)[0]
     asserted.remove((RECORD.review, EFFO.hasDocumentarySource, RECORD.edition))
     asserted.add((RECORD.review, EFFO.assessmentSource, RECORD.edition))
     issue(asserted, shapes, RECORD.review, EFFO.AssumptionAssessmentSourceRoleShape)
@@ -49,10 +49,10 @@ def test_assumption_source_is_checked_before_domain_inference(repository_root, s
     materialised += schema.triples((EFFO.assessmentSource, RDFS.domain, None))
     DeductiveClosure(RDFS_Semantics).expand(materialised)
     assert (RECORD.review, RDF.type, EFFO.AssumptionAssessment) in materialised
-    assert validate(materialised, shacl_graph=shapes, inference="none")[0]
+    assert validate(materialised, shacl_graph=shapes, inference="none", advanced=True)[0]
 
     asserted.add((RECORD.review, RDF.type, EFFO.AssumptionAssessment))
-    assert validate(asserted, shacl_graph=shapes, inference="none")[0]
+    assert validate(asserted, shacl_graph=shapes, inference="none", advanced=True)[0]
 
 
 @pytest.mark.parametrize("corruption", ["target-untyped", "edition-untyped", "circular", "conflicting-warrant"])
@@ -72,7 +72,7 @@ def test_supported_transfer_requires_qualified_non_circular_witnesses(corruption
     # RDFLib distinguishes a simple literal from explicit xsd:string in term joins.
     for node, predicate in ((RECORD.review, EFFO.empiricalTransferStatus), (RECORD.warrant, EFFO.guardianWarrantDisposition)):
         asserted.set((node, predicate, Literal("supported", datatype=XSD.string)))
-    assert validate(asserted, shacl_graph=shapes, inference="none")[0]
+    assert validate(asserted, shacl_graph=shapes, inference="none", advanced=True)[0]
     if corruption == "target-untyped":
         asserted.remove((RECORD.claim, RDF.type, EFFO.Proposition))
     elif corruption == "edition-untyped":
@@ -98,6 +98,6 @@ def test_new_support_can_share_a_source_but_not_challenged_evidence(repository_r
         x:oldObservation a e:EvidenceItem ; e:evidenceSource x:edition .
         x:newObservation a e:EvidenceItem ; e:evidenceSource x:edition .
     """)
-    assert validate(asserted, shacl_graph=shapes, inference="none")[0]
+    assert validate(asserted, shacl_graph=shapes, inference="none", advanced=True)[0]
     asserted.set((RECORD.newWarrant, EFFO.guardianWarrantEvidence, RECORD.oldObservation))
     issue(asserted, shapes, RECORD.review, GROUNDS.IndependentRecordedEvidenceShape)

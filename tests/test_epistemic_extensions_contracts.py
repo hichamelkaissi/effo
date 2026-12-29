@@ -14,6 +14,9 @@ def question():
         g.add((n,RDF.type,t))
     for triple in [(Q,E.questionText,Literal(TEXT)),(Q,E.representationProposition,P),(R,E.assessmentTarget,Q),(R,E.epistemicContext,C),(R,E.assessmentMethod,M),(R,E.hasEvidence,V)]:
         g.add(triple)
+    for predicate, value in [(E.assessor, M), (E.assessmentKind, E.EpistemicEvaluation),
+                             (E.assessmentConclusion, E.Supports)]:
+        g.add((R, predicate, value))
     return g, dict(record=str(R),original=TEXT,coverage='reviewed')
 
 def commitment(role, use='empirical-cause'):
@@ -65,6 +68,10 @@ def test_unreviewed_finding_rejected(question):
 
 def add_review(g,node,verdict,mode=None,reference=S,context=C):
     for p,o in [(RDF.type,E.FaithfulnessAssessment),(E.assessmentTarget,Q),(E.assessmentReference,reference),(E.epistemicContext,context),(E.assessmentMethod,M),(E.hasEvidence,V),(E.assessmentConclusion,verdict)]: g.add((node,p,o))
+    g.add((M, RDF.type, E.AssessmentMethod))
+    g.add((V, RDF.type, E.EvidenceItem))
+    g.add((node, E.assessor, M))
+    g.add((node, E.assessmentKind, E.EpistemicEvaluation))
     if mode: g.add((node,E.assessmentFailureMode,mode))
 
 @pytest.mark.parametrize('verdict,mode,expected',[(F.faithful,None,'faithful'),(F.unfaithful,F.addition,'unfaithful'),(F.unfaithful,F.omission,'unfaithful'),(F.unfaithful,F.distortion,'unfaithful'),(F.unfaithful,None,'unresolved'),(F.faithful,F.omission,'unresolved'),(F.unresolved,None,'unresolved')])

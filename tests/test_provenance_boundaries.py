@@ -47,7 +47,7 @@ def test_approved_direct_provenance_accepts_a_distinct_documentary_record_and_ac
     base, composed = provenance_profiles
     for shapes in (base, composed):
         conforms, report, text = validate(
-            direct_provenance, shacl_graph=shapes, inference="none",
+            direct_provenance, shacl_graph=shapes, inference="none", advanced=True,
         )
         assert conforms, text
         assert not set(report.subjects(RDF.type, SH.ValidationResult)), text
@@ -71,9 +71,9 @@ def test_opt_in_boundary_rejects_an_assertion_act_used_as_its_record(
         direct_provenance.add((EX.record, RDF.type, E.AssertionAct))
 
     # Establish the exact gap in the existing shapes without changing them.
-    assert validate(direct_provenance, shacl_graph=base, inference="none")[0]
+    assert validate(direct_provenance, shacl_graph=base, inference="none", advanced=True)[0]
     conforms, report, text = validate(
-        direct_provenance, shacl_graph=composed, inference="none",
+        direct_provenance, shacl_graph=composed, inference="none", advanced=True,
     )
     assert not conforms, text
     assert {

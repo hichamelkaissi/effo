@@ -109,13 +109,19 @@ def scope_and_role_checks():
     result = migrate(dataset)
     assert result["broader_outside_scope"] == 1 and result["qualified_records"] == 1
     assert (s, URIRef(target), o) not in dataset.default_context
-    assert legacy_view(dataset) == 1 and (s, a, o) in dataset.default_context
+    assert (s, a, o) in legacy_view(dataset).default_context
+    assert (s, a, o) not in dataset.default_context
+    graph = dataset.default_context
+    for record in list(graph.subjects(RDF.type, EFFO.QualifiedRelationRecord)):
+        graph.remove((record, None, None))
+    assert (s, a, o) not in legacy_view(dataset).default_context
 
     reviewed = next(p for p, row in registry.items() if row["status"] == "reviewed")
     dataset = Dataset()
     dataset.default_context.add((s, reviewed, o))
     result = migrate(dataset)
-    assert result["projected"] == 1 and result["qualified_records"] == 0
+    assert result["projected"] == 1 and result["qualified_records"] == 1
+    assert (s, reviewed, o) in legacy_view(dataset).default_context
     assert (s, EFFO.hasEvidence, o) in dataset.default_context
     assert all((s, RDF.type, URIRef(c)) in dataset.default_context for c in registry[reviewed]["subject_types"])
 
@@ -148,10 +154,10 @@ def shape_checks():
     migrate(dataset)
     shapes = Graph().parse(ROOT / "constraints/general-consolidation/qualified-relations.ttl")
     graph = dataset.default_context
-    success, _, details = validate(graph, shacl_graph=shapes, inference="none")
+    success, _, details = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
     assert success, details
     graph.remove((None, FIELDS[1], None))
-    success, _, details = validate(graph, shacl_graph=shapes, inference="none")
+    success, _, details = validate(graph, shacl_graph=shapes, inference="none", advanced=True)
     assert not success, details
 
 
@@ -218,4 +224,11 @@ def test_read_data_preserves_literal_lexical_form_when_normalisation_enabled(tmp
         dataset = read_data(path)
         values = [str(obj) for _, _, obj, _ in dataset.quads()]
         assert values == ["0002"], extension
+    for extension, body in (("ttl", '<urn:test:s> <urn:test:p> +0002, .0250, 02e1 .'),
+                            ("trig", '<urn:test:g> { <urn:test:s> <urn:test:p> +0002, .0250, 02e1 . }')):
+        path = tmp_path / ("numbers." + extension)
+        path.write_text(body, encoding="utf-8")
+        dataset = read_data(path)
+        assert {str(obj) for _, _, obj, _ in dataset.quads()} == {"+0002", ".0250", "02e1"}
+        assert rdflib.NORMALIZE_LITERALS is True
         assert rdflib.NORMALIZE_LITERALS is True

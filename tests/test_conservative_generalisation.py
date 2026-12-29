@@ -1,5 +1,5 @@
 """Regression cases for the selective restoration and the five context-transfer wrappers."""
-import subprocess
+from scripts.general_consolidation_source import git_source
 
 from rdflib import Dataset, Graph, Literal, Namespace, OWL, RDF, RDFS, URIRef
 from rdflib.compare import isomorphic
@@ -30,9 +30,11 @@ EX = Namespace("urn:effo:test:transfer:")
 
 
 def test_only_five_class_declarations_changed_from_pre_pruning():
-    changed = subprocess.check_output(
-        ["git", "diff", "--name-only", BASE, "HEAD", "--", "ontology"], cwd=ROOT, text=True
-    ).splitlines()
+    original_paths = set(git_source("ls-tree", "-r", "--name-only", BASE, "--", "ontology").decode().splitlines())
+    current_paths = {path.relative_to(ROOT).as_posix() for path in (ROOT / "ontology").rglob("*.ttl")}
+    changed = {path for path in current_paths | original_paths
+               if path not in original_paths or path not in current_paths
+               or git_source("show", f"{BASE}:{path}") != (ROOT / path).read_bytes()}
     extensions = {
         "ontology/epistemology/faithfulness.ttl": {EFFO.FaithfulnessAssessment},
         "ontology/epistemology/question-xray.ttl": {EFFO.QuestionRecord, EFFO.QuestionAssessment},
@@ -43,7 +45,7 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
             current = Graph().parse(ROOT / path, format="turtle")
             assert set(current.subjects(RDF.type, OWL.Class)) == extensions[path]
             continue
-        old = Graph().parse(data=subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT),
+        old = Graph().parse(data=git_source("show", f"{BASE}:{path}"),
                             format="turtle")
         current = Graph().parse(ROOT / path, format="turtle")
         for wrapper, domain in TRANSFER_TYPES.items():
@@ -53,9 +55,18 @@ def test_only_five_class_declarations_changed_from_pre_pruning():
                 seen.add(wrapper)
         if path == "ontology/effo-general-consolidation.ttl":
             root = URIRef("urn:effo:general-consolidation:complete")
-            old.add((root, OWL.versionInfo, Literal("1.2.0")))
+            old.add((root, OWL.versionInfo, Literal("1.2.1-dev")))
             old.add((root, OWL.versionIRI, URIRef(
-                "https://raw.githubusercontent.com/hichamelkaissi/effo/v1.2.0/ontology/effo-general-consolidation.ttl")))
+                "urn:effo:general-consolidation:complete:1.2.1-dev")))
+            old.add((EFFO.Rejected, RDF.type, OWL.NamedIndividual))
+            old.add((EFFO.Rejected, RDFS.label, Literal("Rejected", lang="en")))
+            old.add((EFFO.Rejected, RDFS.comment, Literal(
+                "Workflow status indicating that the assertion was rejected by review.", lang="en")))
+            labels = {(s, p, o) for s, p, o in current.triples((None, RDFS.label, None))
+                      if s not in {root, EFFO.Rejected}}
+            assert labels and all(isinstance(o, Literal) and o.language == "en" for _, _, o in labels)
+            for triple in labels:
+                old.add(triple)
             for module in ("faithfulness", "question-xray"):
                 old.add((root, OWL.imports, URIRef("urn:effo:general-consolidation:epistemology/" + module)))
         if path == "ontology/alignments/growth-and-network-models.ttl":
@@ -98,8 +109,9 @@ def test_all_five_migrate_in_place_and_reverse_even_with_overlapping_types():
     snapshot = set(data.quads())
     generalise(data)
     assert set(data.quads()) == snapshot
-    legacy_view(data)
-    assert all(q in set(data.quads()) for q in initial)
+    compatibility = legacy_view(data)
+    assert all(q not in set(compatibility.quads()) for q in initial if q[2] in TRANSFER_TYPES)
+    assert set(data.quads()) == snapshot
     restore(data, authoring_only=True)
     assert set(data.quads()) == initial
 

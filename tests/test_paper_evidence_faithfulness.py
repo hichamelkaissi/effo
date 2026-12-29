@@ -29,6 +29,10 @@ def test_observation_evidence_fidelity(verdict, context, expected):
         (N.review,E.assessmentConclusion,F[verdict]),
         (N.review,E.assessmentMethod,N.method),
         (N.review,E.hasEvidence,N.reviewEvidence),
+        (N.reviewEvidence,RDF.type,E.EvidenceItem),
+        (N.method,RDF.type,E.AssessmentMethod),
+        (N.review,E.assessor,N.method),
+        (N.review,E.assessmentKind,E.EpistemicEvaluation),
     ]:
         g.add(t)
     if verdict == "unfaithful":

@@ -3,6 +3,7 @@ import argparse
 from functools import cache
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import subprocess
 import tarfile
@@ -18,14 +19,16 @@ def source_commit():
 
 
 def git_source(*args):
+    repository = Path(os.environ.get("EFFO_HISTORY_REPO", ROOT)).resolve()
     try:
         return subprocess.run(
-            ["git", "-C", str(ROOT), *args],
+            ["git", "-C", str(repository), *args],
             check=True, capture_output=True,
         ).stdout
     except subprocess.CalledProcessError as error:
         raise ValueError(
-            f"Unable to read legacy EFFO commit {source_commit()}. Use a full Git checkout."
+            f"Unable to read pinned EFFO history in {repository} using git {args[0]}. "
+            "Set EFFO_HISTORY_REPO to a checkout containing the required commit."
         ) from error
 
 

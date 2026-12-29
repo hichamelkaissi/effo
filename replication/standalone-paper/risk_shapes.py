@@ -14,7 +14,7 @@ def main():
     x = Namespace("urn:effo-paper:risk:")
     g = Namespace("urn:effo:gate:")
 
-    conforms, _, text = validate(data, shacl_graph=shapes, inference="none")
+    conforms, _, text = validate(data, shacl_graph=shapes, inference="none", advanced=True)
     assert conforms, text
     print("Systemic-risk graph conforms to the passage, scope, role, cash-leg and dataset shapes.")
 
@@ -33,7 +33,7 @@ def main():
         control.remove((subject, path, original))
         if replacement is not None:
             control.add((subject, path, replacement))
-        conforms, report, text = validate(control, shacl_graph=shapes, inference="none")
+        conforms, report, text = validate(control, shacl_graph=shapes, inference="none", advanced=True)
         assert not conforms, text
         violations = report.subjects(RDF.type, SH.ValidationResult)
         assert any((entry, SH.focusNode, subject) in report and (entry, SH.resultPath, path) in report

@@ -14,7 +14,7 @@ def snapshot(triples):
 
 def test_attribution_does_not_license_causality():
     graph = snapshot([(X.a, RDF.type, E.AssertionRecord), (X.a, E.assertsContent, X.p),
-                      (X.a, E.hasProvenance, X.prov), (X.prov, RDF.type, E.ProvenanceRecord),
+                      (X.a, E.reviewStatus, E.Approved), (X.a, E.hasProvenance, X.prov), (X.prov, RDF.type, E.ProvenanceRecord),
                       (X.prov, E.sourceVersion, X.source), (X.source, RDF.type, E.SourceVersion)])
     assert decide(graph, "attribution", X.p, X.source, X.a)["decision"] == "allow-as-attributed"
     assert decide(graph, "empirical-cause", X.p, X.ctx, X.a)["decision"] == "unresolved"
@@ -31,7 +31,14 @@ def test_adoption_withdrawal_and_rejection():
                       (X.rule, E.ruleContext, X.ctx), (X.rule, E.rulePremise, X.h),
                       (X.rule, E.ruleConclusion, X.p), (X.a, E.ruleApplicationPremiseAssessment, X.ha),
                       (X.ha, RDF.type, E.AssumptionAssessment), (X.ha, E.assessedProposition, X.h),
-                      (X.ha, E.modelAssumptionAssessment, X.model)])
+                      (X.ha, E.modelAssumptionAssessment, X.model),
+                      (X.ha, E.hasScopeContext, X.ctx)])
+    graph.add((X.ha, E.assumptionDisposition, Literal("adopted")))
+    assert decide(graph, "model", X.p, X.ctx, X.a)["decision"] == "unresolved"
+    graph.add((X.a, E.premiseApplicabilityStatus, Literal("assumptions-satisfied")))
+    graph.set((X.ha, E.hasScopeContext, X.other))
+    assert decide(graph, "model", X.p, X.ctx, X.a)["decision"] == "unresolved"
+    graph.set((X.ha, E.hasScopeContext, X.ctx))
     def decision():
         return decide(graph, "model", X.p, X.ctx, X.a)["decision"]
     graph.add((X.ha, E.assumptionDisposition, Literal("adopted")))
