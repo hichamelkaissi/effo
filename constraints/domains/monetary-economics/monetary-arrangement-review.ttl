@@ -1,0 +1,28 @@
+# MEC1 SHACL is advisory: metadata omissions are not lawfulness failures or refutations.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec1-source-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review missing source-version provenance only. No mandatory constraint or automatic factual, monetary or legal inference."@en ;
+ sh:sparql [ sh:message "Consider documenting source-version provenance; advisory only." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/monetarySource> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec1-context-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review missing explicit applicability context only. No mandatory constraint or automatic factual, monetary or legal inference."@en ;
+ sh:sparql [ sh:message "Consider documenting explicit applicability context; advisory only." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/monetaryContext> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec1-function-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review missing attributed monetary-function description only. No mandatory constraint or automatic factual, monetary or legal inference."@en ;
+ sh:sparql [ sh:message "Consider documenting attributed monetary-function description; advisory only." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/monetaryFunction> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec1-evidence-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review missing independent evidence review only. No mandatory constraint or automatic factual, monetary or legal inference."@en ;
+ sh:sparql [ sh:message "Consider documenting independent evidence review; advisory only." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/monetaryEvidenceAssessment> ?v } }" ] .

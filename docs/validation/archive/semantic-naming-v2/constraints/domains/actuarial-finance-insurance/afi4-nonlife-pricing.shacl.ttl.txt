@@ -1,0 +1,15 @@
+# Advisory, opt-in shapes; absent properties are not errors. This does not encode legal compliance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:AFI4PricingModelShape a sh:NodeShape ;
+  sh:targetClass e:NonLifePricingModelAccount ;
+  sh:property [ sh:path e:afi4PricingModelContext ; sh:class e:Context ; sh:severity sh:Info ] ;
+  sh:property [ sh:path e:afi4PricingModelAssumptions ; sh:class e:ActuarialAssumptionSet ; sh:severity sh:Info ] .
+e:AFI4CredibilityShape a sh:NodeShape ;
+  sh:targetClass e:CredibilityAssessment ;
+  sh:property [ sh:path e:afi4CredibilityMethod ; sh:class e:CredibilityMethodSpecification ; sh:severity sh:Info ] .
+e:AFI4RegulatoryApplicabilityShape a sh:NodeShape ;
+  sh:targetClass e:PricingRegulatoryApplicabilityAssessment ;
+  sh:property [ sh:path e:afi4RegulatoryContext ; sh:class e:Context ; sh:severity sh:Info ] .

@@ -1,0 +1,22 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix a: <urn:effo:ml5:ambiguous:> .
+# Incomplete observations are unknown, never false. The shared source is intentional.
+a:task a e:LearningTaskSpecification .
+a:source a e:SourceVersion .
+a:training a e:StatisticalDataset ; e:statDatasetSource a:source .
+a:assessment a e:StatisticalDataset ; e:statDatasetSource a:source ;
+  e:statDatasetDerivedFrom a:training .
+a:plan a e:LearningValidationPlan ; e:validationTask a:task ;
+  e:validationTrainingData a:training ; e:validationAssessmentData a:assessment .
+a:model a e:ModelSpecification . a:otherModel a e:ModelSpecification .
+a:activity a e:MachineLearningActivity ; e:learningTask a:task ;
+ e:learningOutput a:model .
+a:claim a e:Proposition .
+a:report a e:AssertionRecord ; e:assertsContent a:claim ; e:hasProvenance a:prov .
+a:prov a e:ProvenanceRecord ; e:sourceVersion a:source .
+a:evaluation a e:StatisticalEvaluation ; e:assessmentTarget a:model ;
+ e:statEvaluationDataset a:assessment ; e:assessmentConclusion e:Supports ; e:hasEvidence a:evidence .
+a:evidence a e:EvidenceItem ; e:evidenceSource a:source .
+a:dependent a e:EvidenceDependenceRecord ; e:evidenceDependenceMember a:evidence ;
+ e:dependenceBasis a:source .
+a:comparison a e:ModelComparison ; e:comparisonBaseline a:model ; e:comparisonTarget a:otherModel .

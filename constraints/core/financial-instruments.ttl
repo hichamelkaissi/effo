@@ -1,0 +1,83 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+e:CoreFinancialInstrumentShape a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:targetSubjectsOf e:instrumentAgreement, e:instrumentTerms, e:instrumentMaturity ; sh:nodeKind sh:IRI ; sh:class e:FinancialInstrument ;
+ sh:property [ sh:path e:instrumentAgreement ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgreement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:instrumentTerms ; sh:nodeKind sh:IRI ; sh:class e:InstrumentTerms ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:instrumentMaturity ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 0 ; sh:maxCount 1 ] .
+e:CoreFinancialPositionShape a sh:NodeShape ; sh:targetClass e:FinancialPosition ; sh:targetSubjectsOf e:positionInstrument, e:positionBearer, e:positionContext, e:positionValidity ; sh:nodeKind sh:IRI ; sh:class e:FinancialPosition ;
+ sh:property [ sh:path e:positionInstrument ; sh:nodeKind sh:IRI ; sh:class e:FinancialInstrument ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:positionBearer ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:positionContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:positionValidity ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreFinancialAssetPositionShape a sh:NodeShape ; sh:targetClass e:FinancialAssetPosition ; sh:targetSubjectsOf e:positionClaim ; sh:nodeKind sh:IRI ; sh:class e:FinancialAssetPosition ;
+ sh:property [ sh:path e:positionClaim ; sh:nodeKind sh:IRI ; sh:class e:DirectedClaim ; sh:minCount 0 ] .
+e:CoreFinancialLiabilityPositionShape a sh:NodeShape ; sh:targetClass e:FinancialLiabilityPosition ; sh:targetSubjectsOf e:positionObligation ; sh:nodeKind sh:IRI ; sh:class e:FinancialLiabilityPosition ;
+ sh:property [ sh:path e:positionObligation ; sh:nodeKind sh:IRI ; sh:class e:EconomicObligation ; sh:minCount 0 ] .
+e:CoreContractualCashFlowShape a sh:NodeShape ; sh:targetClass e:ContractualCashFlow ; sh:targetSubjectsOf e:cashFlowTerms, e:cashFlowInstrument, e:cashFlowPayer, e:cashFlowPayee, e:cashFlowRelatedPayment ; sh:nodeKind sh:IRI ; sh:class e:ContractualCashFlow ;
+ sh:property [ sh:path e:cashFlowTerms ; sh:nodeKind sh:IRI ; sh:class e:InstrumentTerms ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:cashFlowInstrument ; sh:nodeKind sh:IRI ; sh:class e:FinancialInstrument ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:cashFlowPayer ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:cashFlowPayee ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:cashFlowRelatedPayment ; sh:nodeKind sh:IRI ; sh:class e:PaymentActivity ; sh:minCount 0 ] .
+e:CoreScheduledCashFlowShape a sh:NodeShape ; sh:targetClass e:ScheduledCashFlow ; sh:targetSubjectsOf e:cashFlowAmount, e:cashFlowDue ; sh:nodeKind sh:IRI ; sh:class e:ScheduledCashFlow ;
+ sh:property [ sh:path e:cashFlowAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:cashFlowDue ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreContingentCashFlowShape a sh:NodeShape ; sh:targetClass e:ContingentCashFlow ; sh:targetSubjectsOf e:cashFlowCondition ; sh:nodeKind sh:IRI ; sh:class e:ContingentCashFlow ;
+ sh:property [ sh:path e:cashFlowCondition ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreFinancialExposureRecordShape a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:targetSubjectsOf e:exposurePosition, e:exposureAmount, e:exposureTime, e:exposureContext ; sh:nodeKind sh:IRI ; sh:class e:FinancialExposureRecord ;
+ sh:property [ sh:path e:exposurePosition ; sh:nodeKind sh:IRI ; sh:class e:FinancialPosition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:exposureAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:exposureTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:exposureContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreVulnerabilityAssessmentShape a sh:NodeShape ; sh:targetClass e:VulnerabilityAssessment ; sh:targetSubjectsOf e:vulnerabilityTarget, e:vulnerabilityMethod, e:vulnerabilityConclusion ; sh:nodeKind sh:IRI ; sh:class e:VulnerabilityAssessment ;
+ sh:property [ sh:path e:vulnerabilityTarget ; sh:nodeKind sh:IRI ; sh:class e:FinancialPosition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:vulnerabilityMethod ; sh:nodeKind sh:IRI ; sh:class e:AssessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:vulnerabilityConclusion ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreFinancialLossEventShape a sh:NodeShape ; sh:targetClass e:FinancialLossEvent ; sh:targetSubjectsOf e:lossEventPosition, e:lossEventTime, e:lossEventContext ; sh:nodeKind sh:IRI ; sh:class e:FinancialLossEvent ;
+ sh:property [ sh:path e:lossEventPosition ; sh:nodeKind sh:IRI ; sh:class e:FinancialPosition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:lossEventTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:lossEventContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CorePotentialLossEstimateShape a sh:NodeShape ; sh:targetClass e:PotentialLossEstimate ; sh:targetSubjectsOf e:potentialLossExposure, e:potentialLossAmount, e:potentialLossMethod ; sh:nodeKind sh:IRI ; sh:class e:PotentialLossEstimate ;
+ sh:property [ sh:path e:potentialLossExposure ; sh:nodeKind sh:IRI ; sh:class e:FinancialExposureRecord ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:potentialLossAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:potentialLossMethod ; sh:nodeKind sh:IRI ; sh:class e:AssessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreFinancialRiskEstimateShape a sh:NodeShape ; sh:targetClass e:FinancialRiskEstimate ; sh:targetSubjectsOf e:riskExposure, e:riskProbability, e:riskMethod, e:riskOutcome, e:riskHorizon ; sh:nodeKind sh:IRI ; sh:class e:FinancialRiskEstimate ;
+ sh:property [ sh:path e:riskExposure ; sh:nodeKind sh:IRI ; sh:class e:FinancialExposureRecord ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:riskProbability ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:riskMethod ; sh:nodeKind sh:IRI ; sh:class e:AssessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:riskOutcome ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:riskHorizon ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreRealisedLossRecordShape a sh:NodeShape ; sh:targetClass e:RealisedLossRecord ; sh:targetSubjectsOf e:realisedLossEvent, e:realisedLossAmount ; sh:nodeKind sh:IRI ; sh:class e:RealisedLossRecord ;
+ sh:property [ sh:path e:realisedLossEvent ; sh:nodeKind sh:IRI ; sh:class e:FinancialLossEvent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:realisedLossAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreInstrumentBoundary0 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:EconomicAgreement ] .
+e:CoreInstrumentBoundary1 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:InstrumentTerms ] .
+e:CoreInstrumentBoundary2 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:FinancialPosition ] .
+e:CoreInstrumentBoundary3 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:ContractualCashFlow ] .
+e:CoreInstrumentBoundary4 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:EconomicValueRecord ] .
+e:CoreInstrumentBoundary5 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:PaymentActivity ] .
+e:CoreInstrumentBoundary6 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:EconomicRight ] .
+e:CoreInstrumentBoundary7 a sh:NodeShape ; sh:targetClass e:FinancialInstrument ; sh:not [ sh:class e:EconomicObligation ] .
+e:CoreInstrumentBoundary8 a sh:NodeShape ; sh:targetClass e:FinancialPosition ; sh:not [ sh:class e:InstrumentTerms ] .
+e:CoreInstrumentBoundary9 a sh:NodeShape ; sh:targetClass e:FinancialPosition ; sh:not [ sh:class e:ContractualCashFlow ] .
+e:CoreInstrumentBoundary10 a sh:NodeShape ; sh:targetClass e:FinancialPosition ; sh:not [ sh:class e:EconomicValueRecord ] .
+e:CoreInstrumentBoundary11 a sh:NodeShape ; sh:targetClass e:FinancialPosition ; sh:not [ sh:class e:PaymentActivity ] .
+e:CoreInstrumentBoundary12 a sh:NodeShape ; sh:targetClass e:ContractualCashFlow ; sh:not [ sh:class e:PaymentActivity ] .
+e:CoreInstrumentBoundary13 a sh:NodeShape ; sh:targetClass e:InstrumentTerms ; sh:not [ sh:class e:ContractualCashFlow ] .
+e:CoreInstrumentBoundary14 a sh:NodeShape ; sh:targetClass e:FinancialLossEvent ; sh:not [ sh:class e:PotentialLossEstimate ] .
+e:CoreInstrumentBoundary15 a sh:NodeShape ; sh:targetClass e:FinancialLossEvent ; sh:not [ sh:class e:RealisedLossRecord ] .
+e:CoreInstrumentBoundary16 a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:not [ sh:class e:VulnerabilityAssessment ] .
+e:CoreInstrumentBoundary17 a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:not [ sh:class e:PotentialLossEstimate ] .
+e:CoreInstrumentBoundary18 a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:not [ sh:class e:FinancialRiskEstimate ] .
+e:CoreInstrumentBoundary19 a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:not [ sh:class e:RealisedLossRecord ] .
+e:CoreInstrumentBoundary20 a sh:NodeShape ; sh:targetClass e:FinancialExposureRecord ; sh:not [ sh:class e:UncertaintyDescription ] .
+e:CoreInstrumentBoundary21 a sh:NodeShape ; sh:targetClass e:VulnerabilityAssessment ; sh:not [ sh:class e:PotentialLossEstimate ] .
+e:CoreInstrumentBoundary22 a sh:NodeShape ; sh:targetClass e:VulnerabilityAssessment ; sh:not [ sh:class e:FinancialRiskEstimate ] .
+e:CoreInstrumentBoundary23 a sh:NodeShape ; sh:targetClass e:VulnerabilityAssessment ; sh:not [ sh:class e:RealisedLossRecord ] .
+e:CoreInstrumentBoundary24 a sh:NodeShape ; sh:targetClass e:VulnerabilityAssessment ; sh:not [ sh:class e:UncertaintyDescription ] .
+e:CoreInstrumentBoundary25 a sh:NodeShape ; sh:targetClass e:PotentialLossEstimate ; sh:not [ sh:class e:FinancialRiskEstimate ] .
+e:CoreInstrumentBoundary26 a sh:NodeShape ; sh:targetClass e:PotentialLossEstimate ; sh:not [ sh:class e:RealisedLossRecord ] .
+e:CoreInstrumentBoundary27 a sh:NodeShape ; sh:targetClass e:PotentialLossEstimate ; sh:not [ sh:class e:UncertaintyDescription ] .
+e:CoreInstrumentBoundary28 a sh:NodeShape ; sh:targetClass e:FinancialRiskEstimate ; sh:not [ sh:class e:RealisedLossRecord ] .
+e:CoreInstrumentBoundary29 a sh:NodeShape ; sh:targetClass e:FinancialRiskEstimate ; sh:not [ sh:class e:UncertaintyDescription ] .
+e:CoreInstrumentBoundary30 a sh:NodeShape ; sh:targetClass e:RealisedLossRecord ; sh:not [ sh:class e:UncertaintyDescription ] .

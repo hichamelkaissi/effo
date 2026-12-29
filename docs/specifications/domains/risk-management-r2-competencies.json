@@ -1,0 +1,207 @@
+{
+  "phase": "R2",
+  "title": "Contextual risk measurement and evidence-qualified estimates",
+  "baseline": "R1 risk-situations.ttl as committed on main (2fdfd12f8577)",
+  "design": "One open-world measurement specification class; do not reify every metric, algorithm or evidence status. No canonical instance data.",
+  "added_vocabulary": {
+    "classes": [
+      "RiskMeasurementSpecification"
+    ],
+    "object_properties": [
+      "riskMeasurementSituation",
+      "riskMeasurementTarget",
+      "riskMeasurementCriterion",
+      "riskMeasurementMethod",
+      "riskMeasurementModel",
+      "riskMeasurementHorizon",
+      "riskMeasurementCondition",
+      "riskMeasurementInput",
+      "riskMeasurementEstimate",
+      "riskMeasurementEvaluation",
+      "riskMeasurementUncertainty",
+      "riskMeasurementSource"
+    ],
+    "datatype_properties": [],
+    "named_individuals": []
+  },
+  "source_map": [
+    {
+      "authors": "Alexander J. McNeil, Ruediger Frey and Paul Embrechts",
+      "work": "Quantitative Risk Management: Concepts, Techniques and Tools, revised edition",
+      "sections_examined": "Chapters 1-2 and 8-9",
+      "relevance": "Risk versus randomness, risk measures, aggregation, backtesting and the limits of models.",
+      "does_not_justify": "Does not support defining every risk as VaR or requiring normally distributed loss data."
+    },
+    {
+      "authors": "Hans Foellmer and Alexander Schied",
+      "work": "Stochastic Finance: An Introduction in Discrete Time",
+      "sections_examined": "Chapters 4 and 11",
+      "relevance": "Monetary, convex and dynamic risk measures; acceptance sets and explicitly qualified probabilistic frameworks.",
+      "does_not_justify": "Does not make a single monetary risk functional universal outside its model setting."
+    },
+    {
+      "authors": "Philippe Jorion",
+      "work": "Value at Risk: The New Benchmark for Managing Financial Risk, third edition",
+      "sections_examined": "Chapters 4-6",
+      "relevance": "Risk metrics, computation and backtesting; recognise the difference between a risk estimate and its verification.",
+      "does_not_justify": "Does not justify identifying a VaR estimate with realised losses or a universal capital rule."
+    },
+    {
+      "authors": "John C. Hull",
+      "work": "Risk Management and Financial Institutions, 2023 edition",
+      "sections_examined": "Chapters 11-12 and 22",
+      "relevance": "VaR, Expected Shortfall, simulation, extreme values and model risk; context and validation matter.",
+      "does_not_justify": "Does not justify automatically treating all estimates as calibrated or all portfolios as comparable."
+    },
+    {
+      "authors": "Michel Crouhy, Dan Galai and Robert Mark",
+      "work": "The Essentials of Risk Management",
+      "sections_examined": "Chapters 1 and 7",
+      "relevance": "Identification and management versus measurement, VaR and ES among several risk metrics.",
+      "does_not_justify": "Does not support requiring one method for non-financial or non-quantifiable risk."
+    },
+    {
+      "authors": "Jennifer Nagel",
+      "work": "Knowledge: A Very Short Introduction",
+      "sections_examined": "Chapters 4-7",
+      "relevance": "Claims, knowledge, testimony, epistemic justification and contextual standards.",
+      "does_not_justify": "An attributed estimate is not by itself warranted knowledge."
+    },
+    {
+      "authors": "Peter Godfrey-Smith",
+      "work": "Theory and Reality: An Introduction to the Philosophy of Science",
+      "sections_examined": "Chapters on evidence, induction, explanation and scientific models",
+      "relevance": "Model-relative inference, underdetermination and empirical challenge.",
+      "does_not_justify": "A mathematically well-defined quantity is not proof that a model fits reality."
+    }
+  ],
+  "competency_questions": [
+    {
+      "id": "R2-CQ01",
+      "question": "Can a risk measurement specification be described without requiring a named method?",
+      "test": "test_unseen_partial_permitted"
+    },
+    {
+      "id": "R2-CQ02",
+      "question": "Can measurement refer to a prior risk situation without creating a loss event?",
+      "test": "test_model_non_entailment"
+    },
+    {
+      "id": "R2-CQ03",
+      "question": "Can a measurement distinguish its target from the situation subject?",
+      "test": "test_cross_domain_measurement_join"
+    },
+    {
+      "id": "R2-CQ04",
+      "question": "Can competing criteria be attached to the same risk situation?",
+      "test": "test_competing_criteria_preserved"
+    },
+    {
+      "id": "R2-CQ05",
+      "question": "Can VaR and ES be represented as local criterion descriptions, not ontology subclasses?",
+      "test": "test_competing_criteria_preserved"
+    },
+    {
+      "id": "R2-CQ06",
+      "question": "Can a risk estimate be attached without claiming it is an observed loss?",
+      "test": "test_model_non_entailment"
+    },
+    {
+      "id": "R2-CQ07",
+      "question": "Can a measurement associate an explicit method or new method?",
+      "test": "test_property_contracts"
+    },
+    {
+      "id": "R2-CQ08",
+      "question": "Can a model version qualify a reported result?",
+      "test": "test_scoped_comparison"
+    },
+    {
+      "id": "R2-CQ09",
+      "question": "Can a horizon qualify a risk estimate?",
+      "test": "test_scoped_comparison"
+    },
+    {
+      "id": "R2-CQ10",
+      "question": "Does a mismatched horizon block a comparison requiring identical context?",
+      "test": "test_scoped_comparison"
+    },
+    {
+      "id": "R2-CQ11",
+      "question": "Does a mismatched model block the same comparison?",
+      "test": "test_scoped_comparison"
+    },
+    {
+      "id": "R2-CQ12",
+      "question": "Can measurement assumptions remain unverified propositions?",
+      "test": "test_model_non_entailment"
+    },
+    {
+      "id": "R2-CQ13",
+      "question": "Can quantitative datasets and non-dataset observations both serve as inputs?",
+      "test": "test_cross_domain_measurement_join"
+    },
+    {
+      "id": "R2-CQ14",
+      "question": "Can evidence assessments remain distinct from estimates?",
+      "test": "test_model_non_entailment"
+    },
+    {
+      "id": "R2-CQ15",
+      "question": "Can uncertainty be described without assigning a probability?",
+      "test": "test_unseen_partial_permitted"
+    },
+    {
+      "id": "R2-CQ16",
+      "question": "Can an unknown new domain use the same terms?",
+      "test": "test_unseen_reasoning"
+    },
+    {
+      "id": "R2-CQ17",
+      "question": "Can an untyped measurement be inferred via domain?",
+      "test": "test_unseen_reasoning"
+    },
+    {
+      "id": "R2-CQ18",
+      "question": "Can an untyped situation be inferred via property range?",
+      "test": "test_unseen_reasoning"
+    },
+    {
+      "id": "R2-CQ19",
+      "question": "Can a source be attributed without certifying its reliability?",
+      "test": "test_model_non_entailment"
+    },
+    {
+      "id": "R2-CQ20",
+      "question": "Can documentary review flag estimates lacking a criterion?",
+      "test": "test_warning_queries"
+    },
+    {
+      "id": "R2-CQ21",
+      "question": "Can documentary review flag missing provenance or evaluation?",
+      "test": "test_warning_queries"
+    },
+    {
+      "id": "R2-CQ22",
+      "question": "Can the ontology remain free of required probability and risk categories?",
+      "test": "test_no_closed_taxonomy"
+    },
+    {
+      "id": "R2-CQ23",
+      "question": "Can multiple risk measurement descriptions refer to one risk situation?",
+      "test": "test_competing_criteria_preserved"
+    },
+    {
+      "id": "R2-CQ24",
+      "question": "Can relevant results be exported as an RDF knowledge graph?",
+      "test": "test_kg_round_trip"
+    }
+  ],
+  "acceptance_limitations": [
+    "Local bounded RDFS entails types but does not establish OWL 2 DL classification or consistency.",
+    "SPARQL comparisons are explicit joins, not probabilistic proofs or inference of risk dominance.",
+    "Optional SHACL warnings are documentary prompts, not closed-world validity conditions.",
+    "Full-repository module planner, pySHACL, OWL/HermiT and GitHub Actions must pass after upload.",
+    "Synthetic examples demonstrate representability and scoped queries; they do not prove reliable risk prediction for unseen real research."
+  ]
+}

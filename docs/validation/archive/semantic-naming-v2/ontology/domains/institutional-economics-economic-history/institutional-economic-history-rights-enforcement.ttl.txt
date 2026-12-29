@@ -1,0 +1,341 @@
+# EFFO XIII IEH2: Institutional rules, entitlements and enforcement.
+# No rule mention implies legal applicability; no enforcement account implies compliance.
+# Candidate institutional mechanisms remain qualified accounts, not empirical facts.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-rights-enforcement> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-rights-enforcement/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/institutional-economics-economic-history-foundations>,
+              <https://w3id.org/effo/ontology/core/rights-obligations> ;
+  rdfs:label "EFFO institutional economics and economic history: rules, rights and enforcement (IEH2)"@en ;
+  rdfs:comment "Theory-neutral accounts of rules, economic rights, enforcement, observance, perceived legitimacy and contested claims across historical and novel institutions. Rights and agreements are reused from the EFFO core. Reporting a right does not establish its existence, enforceability, priority or third-party effectiveness; describing a rule does not entail legal applicability, compliance or breach; comparison does not imply causation, institutional efficiency or moral endorsement. Regulatory instruments are versioned, jurisdiction- and adoption-dependent references, not default global law."@en ;
+  rdfs:seeAlso <https://search.worldcat.org/isbn/9780521394161>,
+               <https://search.worldcat.org/isbn/9780521480444>,
+               <https://search.worldcat.org/isbn/9780521855266>,
+               <https://uncitral.un.org/en/texts/securityinterests>,
+               <https://uncitral.un.org/en/texts/securityinterests/legislativeguides/secured_transactions>,
+               <https://www.unidroit.org/contracts/> .
+
+e:InstitutionalRuleInterpretationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalRuleInterpretationAccount"@en ;
+  rdfs:comment "Source- and context-qualified interpretation of the scope, meaning, standing, or contested application of a formal or informal rule; not a determination of legal validity."@en .
+
+e:InstitutionalRightsArrangementAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalRightsArrangementAccount"@en ;
+  rdfs:comment "Account of a potentially unfamiliar allocation or contestation of entitlements, duties, ownership or access; an account is not itself a right, a title or an effective entitlement."@en .
+
+e:InstitutionalEntitlementAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "InstitutionalEntitlementAssessment"@en ;
+  rdfs:comment "Evidence-qualified assessment of claims to rights, effective control, transfer or security, whose legal basis and applicable jurisdiction may be disputed."@en .
+
+e:InstitutionalEnforcementArrangementAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalEnforcementArrangementAccount"@en ;
+  rdfs:comment "Context-qualified account of coercive, private-order, reputational, community or novel methods proposed or used to motivate or secure rule observance; existence does not imply efficacy."@en .
+
+e:InstitutionalComplianceAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "InstitutionalComplianceAssessment"@en ;
+  rdfs:comment "Qualified assessment of reported conduct in relation to a rule or agreement; no presumption of applicability, compliance, breach, liability or culpability."@en .
+
+e:InstitutionalLegitimacyAssessment a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment ;
+  rdfs:label "InstitutionalLegitimacyAssessment"@en ;
+  rdfs:comment "Contextual and attributed assessment of perceived or contested legitimacy, acceptance or authority, distinct from lawfulness, coercive capacity and moral endorsement."@en .
+
+e:InstitutionalRightsDisputeAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalRightsDisputeAccount"@en ;
+  rdfs:comment "Account of competing claims to an institutional rule, economic right or obligation across periods or jurisdictions; does not adjudicate the dispute."@en .
+
+e:InstitutionalRuleMechanismComparison a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InstitutionalRuleMechanismComparison"@en ;
+  rdfs:comment "Comparison of candidate interpretations, rights configurations, compliance or enforcement mechanisms with evidence and scope; comparison does not establish efficiency or causation."@en .
+
+e:ieh2RuleAccountConfiguration a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:InstitutionalConfigurationAccount ;
+  rdfs:label "ieh2RuleAccountConfiguration"@en ;
+  rdfs:comment "Institutional setting referenced in an interpretation; not an observed legal fact."@en .
+
+e:ieh2RuleAccountRule a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "ieh2RuleAccountRule"@en ;
+  rdfs:comment "Existing formal or informal institutional rule interpreted in context."@en .
+
+e:ieh2RuleAccountApplicability a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:InstitutionalApplicability ;
+  rdfs:label "ieh2RuleAccountApplicability"@en ;
+  rdfs:comment "Referenced interpretation of institutional applicability, not a universal applicability assertion."@en .
+
+e:ieh2RuleAccountClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2RuleAccountClaim"@en ;
+  rdfs:comment "Attributed claim about the rule, potentially disputed."@en .
+
+e:ieh2RuleAccountContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2RuleAccountContext"@en ;
+  rdfs:comment "Time, social setting or jurisdictional context of rule interpretation."@en .
+
+e:ieh2RuleAccountSource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleInterpretationAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh2RuleAccountSource"@en ;
+  rdfs:comment "Versioned evidence source of an interpretation."@en .
+
+e:ieh2RightsArrangementRight a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:EconomicRight ;
+  rdfs:label "ieh2RightsArrangementRight"@en ;
+  rdfs:comment "Referenced right, without asserting its validity or satisfaction."@en .
+
+e:ieh2RightsArrangementObligation a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:EconomicObligation ;
+  rdfs:label "ieh2RightsArrangementObligation"@en ;
+  rdfs:comment "Referenced obligation, without creating a duty for an actual party."@en .
+
+e:ieh2RightsArrangementAgreement a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:EconomicAgreement ;
+  rdfs:label "ieh2RightsArrangementAgreement"@en ;
+  rdfs:comment "Relevant agreement, not automatically valid or enforceable."@en .
+
+e:ieh2RightsArrangementActor a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "ieh2RightsArrangementActor"@en ;
+  rdfs:comment "Actor mentioned in the rights account, not automatically a legal holder."@en .
+
+e:ieh2RightsArrangementRule a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "ieh2RightsArrangementRule"@en ;
+  rdfs:comment "Institutional rule cited in the arrangement."@en .
+
+e:ieh2RightsArrangementClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2RightsArrangementClaim"@en ;
+  rdfs:comment "Claim about access, title, allocation or a proposed entitlement."@en .
+
+e:ieh2RightsArrangementContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsArrangementAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2RightsArrangementContext"@en ;
+  rdfs:comment "Context including historical and jurisdictional uncertainty."@en .
+
+e:ieh2EntitlementArrangement a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:InstitutionalRightsArrangementAccount ;
+  rdfs:label "ieh2EntitlementArrangement"@en ;
+  rdfs:comment "Arrangement assessed for entitlement, without certifying it."@en .
+
+e:ieh2EntitlementRight a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:EconomicRight ;
+  rdfs:label "ieh2EntitlementRight"@en ;
+  rdfs:comment "Right being assessed, including novel forms of property or access."@en .
+
+e:ieh2EntitlementLegalApplicability a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:LegalApplicabilityRecord ;
+  rdfs:label "ieh2EntitlementLegalApplicability"@en ;
+  rdfs:comment "Optional existing legal applicability record, not a legal conclusion."@en .
+
+e:ieh2EntitlementEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh2EntitlementEvidence"@en ;
+  rdfs:comment "Evidence item relevant to an entitlement claim."@en .
+
+e:ieh2EntitlementClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2EntitlementClaim"@en ;
+  rdfs:comment "Contested or conditional proposition about rights."@en .
+
+e:ieh2EntitlementContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEntitlementAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2EntitlementContext"@en ;
+  rdfs:comment "Jurisdiction, temporal scope and legal regime of the assessment."@en .
+
+e:ieh2EnforcementRuleAccount a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:InstitutionalRuleInterpretationAccount ;
+  rdfs:label "ieh2EnforcementRuleAccount"@en ;
+  rdfs:comment "Rule account linked to a proposed or reported enforcement mechanism."@en .
+
+e:ieh2EnforcementActor a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "ieh2EnforcementActor"@en ;
+  rdfs:comment "Possible enforcer or community actor, not proof of action."@en .
+
+e:ieh2EnforcementMechanism a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:EconomicMechanismRecord ;
+  rdfs:label "ieh2EnforcementMechanism"@en ;
+  rdfs:comment "Proposed or reported enforcement mechanism, not a fact of efficacy."@en .
+
+e:ieh2EnforcementAgreement a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:EconomicAgreement ;
+  rdfs:label "ieh2EnforcementAgreement"@en ;
+  rdfs:comment "Agreement potentially supported by an enforcement arrangement."@en .
+
+e:ieh2EnforcementClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2EnforcementClaim"@en ;
+  rdfs:comment "Claim regarding sanctions, reputation, incentives or enforcement."@en .
+
+e:ieh2EnforcementSource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh2EnforcementSource"@en ;
+  rdfs:comment "Provenance for an enforcement description."@en .
+
+e:ieh2EnforcementContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2EnforcementContext"@en ;
+  rdfs:comment "Scope of an enforcement method or its absence."@en .
+
+e:ieh2ComplianceRule a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:InstitutionalRule ;
+  rdfs:label "ieh2ComplianceRule"@en ;
+  rdfs:comment "Rule cited when assessing compliance, not proof of validity."@en .
+
+e:ieh2ComplianceActor a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "ieh2ComplianceActor"@en ;
+  rdfs:comment "Actor whose reported conduct is assessed."@en .
+
+e:ieh2ComplianceArrangement a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:label "ieh2ComplianceArrangement"@en ;
+  rdfs:comment "Relevant enforcement arrangement account, not automatic observed enforcement."@en .
+
+e:ieh2ComplianceEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh2ComplianceEvidence"@en ;
+  rdfs:comment "Source item about claimed observance or non-observance."@en .
+
+e:ieh2ComplianceClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2ComplianceClaim"@en ;
+  rdfs:comment "Qualified compliance or noncompliance claim."@en .
+
+e:ieh2ComplianceContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalComplianceAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2ComplianceContext"@en ;
+  rdfs:comment "Temporal and normative scope of an appraisal."@en .
+
+e:ieh2LegitimacyArrangement a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalLegitimacyAssessment ;
+  rdfs:range e:InstitutionalRightsArrangementAccount ;
+  rdfs:label "ieh2LegitimacyArrangement"@en ;
+  rdfs:comment "Rights arrangement whose acceptance is being evaluated."@en .
+
+e:ieh2LegitimacyActor a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalLegitimacyAssessment ;
+  rdfs:range e:EconomicAgent ;
+  rdfs:label "ieh2LegitimacyActor"@en ;
+  rdfs:comment "Actor or group whose reported perceptions are relevant."@en .
+
+e:ieh2LegitimacyEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalLegitimacyAssessment ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh2LegitimacyEvidence"@en ;
+  rdfs:comment "Evidence supporting or challenging perceived legitimacy."@en .
+
+e:ieh2LegitimacyClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalLegitimacyAssessment ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2LegitimacyClaim"@en ;
+  rdfs:comment "Claim concerning legitimacy or acceptance rather than legal validity."@en .
+
+e:ieh2LegitimacyContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalLegitimacyAssessment ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2LegitimacyContext"@en ;
+  rdfs:comment "Normative frame and social or historical context."@en .
+
+e:ieh2DisputeRight a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsDisputeAccount ;
+  rdfs:range e:EconomicRight ;
+  rdfs:label "ieh2DisputeRight"@en ;
+  rdfs:comment "Referenced contested economic right."@en .
+
+e:ieh2DisputeInterpretation a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsDisputeAccount ;
+  rdfs:range e:InstitutionalRuleInterpretationAccount ;
+  rdfs:label "ieh2DisputeInterpretation"@en ;
+  rdfs:comment "Competing interpretation, nonexclusive."@en .
+
+e:ieh2DisputeClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsDisputeAccount ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2DisputeClaim"@en ;
+  rdfs:comment "Claim advanced in a dispute without settlement presumption."@en .
+
+e:ieh2DisputeSource a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsDisputeAccount ;
+  rdfs:range e:SourceVersion ;
+  rdfs:label "ieh2DisputeSource"@en ;
+  rdfs:comment "Versioned case, legal or historical source."@en .
+
+e:ieh2DisputeContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRightsDisputeAccount ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2DisputeContext"@en ;
+  rdfs:comment "Temporal, jurisdictional or methodological context of a dispute."@en .
+
+e:ieh2ComparisonAccount a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleMechanismComparison ;
+  rdfs:range e:InstitutionalRightsArrangementAccount ;
+  rdfs:label "ieh2ComparisonAccount"@en ;
+  rdfs:comment "Rights arrangement compared with others."@en .
+
+e:ieh2ComparisonMechanism a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleMechanismComparison ;
+  rdfs:range e:InstitutionalEnforcementArrangementAccount ;
+  rdfs:label "ieh2ComparisonMechanism"@en ;
+  rdfs:comment "Proposed enforcement method compared in context."@en .
+
+e:ieh2ComparisonClaim a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleMechanismComparison ;
+  rdfs:range e:Proposition ;
+  rdfs:label "ieh2ComparisonClaim"@en ;
+  rdfs:comment "Competing explanatory claim, not a verdict."@en .
+
+e:ieh2ComparisonEvidence a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleMechanismComparison ;
+  rdfs:range e:EvidenceItem ;
+  rdfs:label "ieh2ComparisonEvidence"@en ;
+  rdfs:comment "Item informing relative assessments of mechanisms."@en .
+
+e:ieh2ComparisonContext a owl:ObjectProperty ;
+  rdfs:domain e:InstitutionalRuleMechanismComparison ;
+  rdfs:range e:Context ;
+  rdfs:label "ieh2ComparisonContext"@en ;
+  rdfs:comment "External-validity or other relevant comparison context."@en .

@@ -1,0 +1,46 @@
+# Optional documentary review. It is not imported by OWL and does not validate
+# real-world rates, credit outcomes, pricing-model correctness or arbitrage.
+# Only records deliberately marked r:ReadyForTermStructureReview are targeted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:fic3:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+r:TermStructureReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForTermStructureReview ;
+    sh:property [ sh:path r:curve ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:point ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:origin ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:target ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:representation ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "The selected point must belong to the selected curve." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic3:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForTermStructureReview ; r:curve ?curve ; r:point ?point .
+    FILTER NOT EXISTS { ?curve e:termStructurePoint ?point . }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The selected point must have the selected temporal arguments and representation." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic3:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForTermStructureReview ; r:point ?point ;
+          r:origin ?origin ; r:target ?target ; r:representation ?representation .
+    FILTER NOT EXISTS {
+        ?point e:intertemporalOrigin ?origin ; e:intertemporalTarget ?target ;
+               e:intertemporalRepresentation ?representation .
+    }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The selected documentary source must be stated at the point, independently of the curve source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic3:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForTermStructureReview ; r:point ?point ; r:source ?source .
+    FILTER NOT EXISTS { ?point e:intertemporalInformationBasis ?source . }
+}"""
+    ] .

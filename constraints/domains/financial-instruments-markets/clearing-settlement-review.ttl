@@ -1,0 +1,57 @@
+# Voluntary SHACL checks of SELECTED documentary correspondences, never universal data rules.
+# A failed record-matching query is neither a legal-finality judgment nor empirical falsification.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:fim4:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+r:ClearingReviewShape a sh:NodeShape ;
+  sh:targetClass r:ReadyForClearingReview ;
+  sh:property [ sh:path r:record ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path r:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path r:context ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path r:subject ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:sparql [
+    sh:message "The selected clearing record must explicitly match its reviewed source and context." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim4:review:>
+SELECT $this WHERE {
+  $this r:record ?record ; r:source ?source ; r:context ?context .
+  FILTER NOT EXISTS { ?record e:clearingSource ?source ; e:clearingContext ?context . }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "The selected clearing record must explicitly match its reviewed subject and trading account when selected." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim4:review:>
+SELECT $this WHERE {
+  { $this r:record ?record ; r:subject ?subject .
+    FILTER NOT EXISTS { ?record e:clearingSubject ?subject . } }
+  UNION
+  { $this r:record ?record ; r:trading ?trading .
+    FILTER NOT EXISTS { ?record e:clearingTradingAccount ?trading . } }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "The selected independently identified transaction must match its clearing record." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim4:review:>
+SELECT $this WHERE {
+  $this r:record ?record ; r:transaction ?transaction .
+  FILTER NOT EXISTS { ?record e:clearingTransaction ?transaction . }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Any selected instruction, payment or settlement must be explicitly linked to the clearing record." ;
+    sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim4:review:>
+SELECT $this WHERE {
+  { $this r:record ?record ; r:instruction ?item .
+    FILTER NOT EXISTS { ?record e:clearingInstruction ?item . } }
+  UNION
+  { $this r:record ?record ; r:payment ?item .
+    FILTER NOT EXISTS { ?record e:clearingPayment ?item . } }
+  UNION
+  { $this r:record ?record ; r:settlement ?item .
+    FILTER NOT EXISTS { ?record e:clearingSettlementActivity ?item . } }
+}"""
+  ] .

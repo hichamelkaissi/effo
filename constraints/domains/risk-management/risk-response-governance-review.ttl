@@ -1,0 +1,24 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix rv: <urn:effo:r6:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Opt-in documentary warnings, NOT OWL constraints or default reasoning.
+# An incomplete record is permitted by OWL open-world semantics.
+rv:ResponseGovernanceReview a sh:NodeShape ;
+ sh:targetClass e:RiskResponseSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review explicitly differing model or source versions for related governance and response records. Difference is not proof of error, breach, ineffectiveness, or falsehood."@en ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Response and related governance explicitly use different models: review scope."@en ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT DISTINCT $this WHERE {
+ $this e:responseSituation ?ds ; e:responseModel ?rm .
+ ?o a e:InstitutionalOversightSpecification ; e:oversightDecision ?ds ; e:oversightModel ?om .
+ FILTER(?rm != ?om)
+}""" ] ;
+ sh:sparql [ a sh:SPARQLConstraint ; sh:message "Response and related governance cite differing source versions: review provenance."@en ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT DISTINCT $this WHERE {
+ $this e:responseSituation ?ds ; e:responseSource ?rs .
+ ?o a e:InstitutionalOversightSpecification ; e:oversightDecision ?ds ; e:oversightSource ?os .
+ FILTER(?rs != ?os)
+}""" ] .

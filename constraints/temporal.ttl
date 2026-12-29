@@ -1,0 +1,27 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Structural slice. Ordering, lexical precision and snapshot rules are procedural.
+e:TemporalContextShape a sh:NodeShape ; sh:targetClass e:TemporalContext ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:qualificationState ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Specified e:Unknown e:NotApplicable) ] ;
+ sh:xone (
+ [ sh:property [ sh:path e:qualificationState ; sh:hasValue e:Specified ] ;
+   sh:property [ sh:path e:temporalDomain ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:CivilDate e:OffsetInstant) ] ;
+   sh:property [ sh:path e:temporalKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Instant e:Interval) ] ;
+   sh:property [ sh:path e:startEndpoint ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalEndpoint ; sh:nodeKind sh:IRI ] ;
+   sh:or ( [ sh:property [ sh:path e:temporalKind ; sh:hasValue e:Instant ] ; sh:property [ sh:path e:endEndpoint ; sh:maxCount 0 ] ]
+           [ sh:property [ sh:path e:temporalKind ; sh:hasValue e:Interval ] ; sh:property [ sh:path e:endEndpoint ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalEndpoint ; sh:nodeKind sh:IRI ] ] ) ]
+ [ sh:property [ sh:path e:qualificationState ; sh:in (e:Unknown e:NotApplicable) ] ;
+   sh:property [ sh:path e:temporalDomain ; sh:maxCount 0 ] ; sh:property [ sh:path e:temporalKind ; sh:maxCount 0 ] ;
+   sh:property [ sh:path e:startEndpoint ; sh:maxCount 0 ] ; sh:property [ sh:path e:endEndpoint ; sh:maxCount 0 ] ] ) .
+e:TemporalEndpointShape a sh:NodeShape ; sh:targetClass e:TemporalEndpoint ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:endpointMode ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:Exact e:Imprecise e:Unknown e:Unbounded) ] ;
+ sh:property [ sh:path e:temporalGranularity ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:xone (
+ [ sh:property [ sh:path e:endpointMode ; sh:hasValue e:Exact ] ; sh:property [ sh:path e:endpointValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ; sh:property [ sh:path e:earliestValue ; sh:maxCount 0 ] ; sh:property [ sh:path e:latestValue ; sh:maxCount 0 ] ]
+ [ sh:property [ sh:path e:endpointMode ; sh:hasValue e:Imprecise ] ; sh:property [ sh:path e:endpointValue ; sh:maxCount 0 ] ; sh:property [ sh:path e:earliestValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ; sh:property [ sh:path e:latestValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ; sh:property [ sh:path e:temporalGranularity ; sh:minCount 1 ] ]
+ [ sh:property [ sh:path e:endpointMode ; sh:in (e:Unknown e:Unbounded) ] ; sh:property [ sh:path e:endpointValue ; sh:maxCount 0 ] ; sh:property [ sh:path e:earliestValue ; sh:maxCount 0 ] ; sh:property [ sh:path e:latestValue ; sh:maxCount 0 ] ; sh:property [ sh:path e:temporalGranularity ; sh:maxCount 0 ] ] ) .
+e:AvailabilityRecordShape a sh:NodeShape ; sh:targetClass e:AvailabilityRecord ; sh:nodeKind sh:IRI ;
+ sh:property [ sh:path e:audience ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:availabilityTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path e:availabilityEvidence ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .

@@ -1,0 +1,89 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/core/measurement> ;
+    rdfs:label "EFFO contextual position composition and funding-liquidity scenarios"@en ;
+    rdfs:comment "Optional banking-motivated but domain-reusable semantics. This module does not import accounting, impose a bank ontology, prescribe an accounting standard or liquidity ratio, or assume that particular assets mechanically finance particular liabilities. It describes source- and context-qualified information, not actual cash availability, bank solvency, legal compliance or verified scientific conclusions."@en .
+
+e:PositionCompositionSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Position composition specification"@en ;
+    rdfs:comment "A source- and context-qualified, possibly incomplete or modelled view that groups financial positions and measurements for a subject. Can represent a balance-sheet-oriented view without asserting full accounting recognition, a complete balance sheet, mutually exclusive categories, balancing totals or actual resource availability. An unfamiliar financial arrangement can use the same structure."@en .
+
+e:FundingLiquidityScenarioSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Funding and liquidity scenario specification"@en ;
+    rdfs:comment "A possibly hypothetical, disputed or incomplete scenario concerning funding conditions, liquid resources or prospective commitments. No withdrawal, run, shortfall, settlement, insolvency or causally established effect follows just from recording a scenario. Liquidity, solvency and capital adequacy remain distinct contextual assessments."@en .
+
+e:positionCompositionSubject a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Composition subject"@en ;
+    rdfs:comment "Subject whose positions are jointly described; may be an institution, a non-bank actor or a model representation, without inferring bank status or licensing."@en .
+
+e:positionCompositionPosition a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:FinancialPosition ;
+    rdfs:label "Included financial position"@en ;
+    rdfs:comment "Identified position included in this view, not necessarily exhaustive or uniquely categorised, and not equal to the instrument, underlying claim, cash or a monetary amount."@en .
+
+e:positionCompositionMeasurement a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:EconomicMeasurementRecord ;
+    rdfs:label "Associated measurement"@en ;
+    rdfs:comment "A source-specific or method-qualified measurement used with the view; amounts, stock-flow basis, recognition and consolidation are not inferred from the link."@en .
+
+e:positionCompositionContext a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:Context ;
+    rdfs:label "Composition context"@en ;
+    rdfs:comment "Temporal, institutional, reporting, hypothetical or other interpretation context of this composition."@en .
+
+e:positionCompositionSource a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Composition source version"@en ;
+    rdfs:comment "Attributed source version for this view; an attributed statement is not automatically reliable or true."@en .
+
+e:positionCompositionModel a owl:ObjectProperty ;
+    rdfs:domain e:PositionCompositionSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Composition model"@en ;
+    rdfs:comment "Optional model that constructs or interprets the composition; no particular accounting or banking theory is compulsory."@en .
+
+e:liquidityScenarioSubject a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Liquidity scenario subject"@en ;
+    rdfs:comment "The institution, arrangement, resource or hypothetical subject considered in a liquidity-related scenario."@en .
+
+e:liquidityScenarioComposition a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:PositionCompositionSpecification ;
+    rdfs:label "Associated position composition"@en ;
+    rdfs:comment "Optional view used by a liquidity scenario. This association does not imply that the view is complete or that its recorded assets can cover a future obligation."@en .
+
+e:liquidityScenarioCondition a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Liquidity scenario condition"@en ;
+    rdfs:comment "Potential shock, behavioural assumption, contingency, limitation or other relevant proposition; it is not asserted as occurring or empirically established, and no conjunction of conditions is imposed."@en .
+
+e:liquidityScenarioFlow a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:ContractualCashFlow ;
+    rdfs:label "Considered contractual flow"@en ;
+    rdfs:comment "Prospective, contingent or scheduled contractual cash flow considered, not an observed payment, settlement or discharge."@en .
+
+e:liquidityScenarioAssessment a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Associated assessment"@en ;
+    rdfs:comment "Optional risk, loss, evidence, regulatory, interpretive or other assessment. Its conclusion, kind, model and support remain independently qualified; this link does not certify it."@en .
+
+e:liquidityScenarioContext a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:Context ;
+    rdfs:label "Liquidity scenario context"@en ;
+    rdfs:comment "Setting in which this scenario is formulated, not necessarily the setting where any derived conclusion is applicable."@en .
+
+e:liquidityScenarioSource a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Liquidity scenario source version"@en ;
+    rdfs:comment "Versioned source for this scenario, preserving attribution without assuming scientific truth, financial accuracy or observational completeness."@en .
+
+e:liquidityScenarioModel a owl:ObjectProperty ;
+    rdfs:domain e:FundingLiquidityScenarioSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Liquidity scenario model"@en ;
+    rdfs:comment "Optional theoretical or numerical representation; liquidity results are conditional on its assumptions and not automatically real-world facts."@en .

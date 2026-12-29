@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:ramsey-case/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+r:romer a e:SourceVersion ; e:sourceIdentifier "Romer 2019, Advanced Macroeconomics, fifth edition, Chapter 2, sections 2.1-2.4, equations 2.1-2.3 and 2.21"^^xsd:string .
+r:family a e:MacroeconomicModelFamily .
+r:context a e:EpistemicEvaluationContext .
+r:model a e:RamseyCassKoopmansModel ; e:mmSource r:romer ; e:mmFamily r:family ; e:mmModelIdentifier "rck-infinite-horizon-no-depreciation"^^xsd:string ; e:mmAssumption r:competitive ; e:ramseyHousehold r:household ; e:ramseyFirm r:firm ; e:ramseyEuler r:euler ; e:ramseyEquation r:resource ; e:ramseyBoundary r:tvc ; e:ramseyFeasibility r:feasible ; e:ramseyParameter r:discount ; e:ramseyParameter r:curvature .
+r:competitive a e:MacroStructuralAssumption ; e:mmAssumptionModel r:model .
+r:household a e:RamseyHouseholdProblem ; e:ramseyModelOfHousehold r:model ; e:ramseyPreference r:preferences ; e:ramseyHouseholdObjective "Maximise discounted infinite-horizon household utility subject to lifetime budget and feasibility constraints."^^xsd:string .
+r:preferences a e:RamseyPreferenceSpecification ; e:ramseyPreferenceText "CRRA instantaneous utility; theta>0, rho-n-(1-theta)g>0; theta=1 logarithmic limiting case."^^xsd:string .
+r:firm a e:RamseyFirmProblem ; e:ramseyModelOfFirm r:model ; e:ramseyFirmObjective "Maximise profits with competitive factor prices and aggregate F(K,AL); no depreciation in this Romer benchmark."^^xsd:string .
+r:euler a e:RamseyEulerCondition ; e:ramseyModelOfEuler r:model ; e:ramseyEulerText "(dc/dt)/c = (r - rho - theta*g)/theta, where c=C/A (eq. 2.21)."^^xsd:string .
+r:resource a e:RamseyDynamicEquation ; e:ramseyModelOfEquation r:model ; e:ramseyEquationText "(dk/dt)=f(k)-c-(n+g)k; no depreciation, model-specific."^^xsd:string .
+r:tvc a e:RamseyTransversalityCondition ; e:ramseyModelOfBoundary r:model ; e:ramseyBoundaryText "An appropriate no-Ponzi/transversality condition must be verified; symbolic form depends on variables and normalisation."^^xsd:string .
+r:feasible a e:RamseyFeasibilityConstraint ; e:ramseyModelOfFeasibility r:model ; e:ramseyFeasibilityText "Nonnegative capital stock, feasible consumption and dynamic resource accounting."^^xsd:string .
+r:discount a e:RamseyParameter ; e:ramseyModelOfParameter r:model ; e:ramseyParameterName "discount_rate"^^xsd:string .
+r:curvature a e:RamseyParameter ; e:ramseyModelOfParameter r:model ; e:ramseyParameterName "crra_curvature"^^xsd:string .
+r:candidate a e:RamseyBalancedGrowthCandidate ; e:mmCandidateModel r:model ; e:ramseyCandidateModel r:model ; e:ramseyCandidateStatus "candidate"^^xsd:string .
+r:optimality a e:RamseyOptimalityAssessment ; e:ramseyOptimalityModel r:model ; e:ramseyOptimalityEuler r:euler ; e:ramseyOptimalityBoundary r:tvc ; e:ramseyOptimalityFeasibility r:feasible ; e:ramseyOptimalityStatus "unresolved"^^xsd:string ; e:ramseyOptimalityLimitations "Necessary conditions are recorded, but neither global sufficiency nor the transversality condition has been independently checked."^^xsd:string .
+r:claim a e:RamseyComparativeStaticClaim ; e:mmClaimModel r:model ; e:mmClaimSource r:romer ; e:mmClaimPremise r:competitive ; e:mmClaimKind "comparative-static"^^xsd:string ; e:ramseyClaimScope "Conditional intertemporal choice result under specified preferences, competition and technology; not an empirical universal law."^^xsd:string ; e:ramseyClaimCandidate r:candidate .
+r:empiricalClaim a e:Proposition .
+r:warrant a e:GuardianInferenceWarrant ; e:guardianWarrantPremise r:claim ; e:guardianWarrantConclusion r:empiricalClaim ; e:guardianWarrantContext r:context ; e:guardianWarrantDisposition "unresolved"^^xsd:string ; e:guardianWarrantLimitation "No evidence yet justifies mapping the stylised household-optimality result to observed behaviour."^^xsd:string .
+r:transfer a e:RamseyEmpiricalTransferAssessment ; e:ramseyTransferClaim r:claim ; e:ramseyTransferContext r:context ; e:ramseyTransferStatus "unresolved"^^xsd:string ; e:ramseyTransferLimitations "No observational evidence or identification assumptions supplied."^^xsd:string ; e:ramseyTransferWarrant r:warrant .

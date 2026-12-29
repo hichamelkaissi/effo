@@ -1,0 +1,58 @@
+# Hypothetical institutional credit-evidence review at a fixed date.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix x: <urn:effo:guardian-review-phase5-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:policyClaim a e:Proposition .
+x:ratingClaim a e:Proposition .
+x:systemResilienceClaim a e:Proposition .
+x:reviewContext a e:EpistemicEvaluationContext .
+x:bankDisclosure a e:SourceVersion .
+x:ratingPublication a e:SourceVersion .
+x:independentAudit a e:SourceVersion .
+x:independentStressTest a e:SourceVersion .
+
+x:bankEvidence a e:EvidenceItem ;
+    e:evidenceSource x:bankDisclosure ;
+    p:validUntil "2026-12-01"^^xsd:date ;
+    p:withdrawnAt "2026-12-09"^^xsd:date ;
+    p:conflictsWith x:ratingEvidence .
+x:ratingEvidence a e:EvidenceItem ;
+    e:evidenceSource x:ratingPublication ;
+    p:validUntil "2027-06-01"^^xsd:date .
+x:auditedEvidence a e:EvidenceItem ;
+    e:evidenceSource x:independentAudit ;
+    p:validUntil "2027-06-01"^^xsd:date .
+x:stressEvidence a e:EvidenceItem ;
+    e:evidenceSource x:independentStressTest ;
+    p:validUntil "2027-06-01"^^xsd:date .
+
+x:sharedRatingInputs a e:EvidenceDependenceRecord ;
+    e:evidenceDependenceMember x:bankEvidence, x:ratingEvidence ;
+    e:dependenceBasis x:bankDisclosure ;
+    e:dependenceComment "The loan disclosure and rating rely on shared inputs."^^xsd:string .
+
+x:inference a e:GuardianInferenceWarrant ;
+    e:guardianWarrantConclusion x:systemResilienceClaim ;
+    e:guardianWarrantPremise x:policyClaim, x:ratingClaim ;
+    e:guardianWarrantContext x:reviewContext ;
+    e:guardianWarrantEvidence x:bankEvidence ;
+    e:guardianWarrantDisposition "unresolved"^^xsd:string ;
+    e:guardianWarrantLimitation "Neither recorded ratings nor source authenticity prove systemic safety."^^xsd:string .
+
+# Every hazard is permitted to coexist in a HOLD case. SHACL never upgrades it.
+x:holdReview a p:EvidenceReview ;
+    p:reviewWarrant x:inference ;
+    p:asOf "2026-12-10"^^xsd:date ;
+    p:reviewEvidence x:bankEvidence, x:ratingEvidence ;
+    p:reviewOutcome "hold"^^xsd:string ;
+    p:reviewRationale "Expired, withdrawn, conflicting and correlated evidence is flagged for reassessment."^^xsd:string .
+
+# 'Ready' is only a workflow status: these records require human assessment.
+x:readyReview a p:EvidenceReview ;
+    p:reviewWarrant x:inference ;
+    p:asOf "2026-12-10"^^xsd:date ;
+    p:reviewEvidence x:auditedEvidence, x:stressEvidence ;
+    p:reviewOutcome "ready-for-human-review"^^xsd:string ;
+    p:reviewRationale "Two independently attributed records await assessment; adequacy is not proven."^^xsd:string .

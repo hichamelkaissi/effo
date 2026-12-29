@@ -1,0 +1,88 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml4:finance:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Synthetic ABox ONLY. A reported decision is not an actual order or payment.
+f:task a e:LearningTaskSpecification ;
+  e:taskApproach f:adaptiveControl, f:onlineLearning ;
+  e:taskTarget f:hedgingObjective ; e:taskAssumption f:stableExecutionCosts ;
+  e:taskFeedback f:recordedMarginSignal .
+f:adaptiveControl a e:InformationContent .
+f:onlineLearning a e:InformationContent .
+f:hedgingObjective a e:InformationContent .
+f:stableExecutionCosts a e:Proposition .
+f:recordedMarginSignal a e:InformationContent .
+
+f:policyV1 a e:ModelSpecification .
+f:policyV2 a e:ModelSpecification ; e:policyRevisionOf f:policyV1 .
+f:alternativeHold a e:DecisionAlternative .
+f:alternativeReduce a e:DecisionAlternative .
+f:observation1 a e:InformationContent .
+f:observation2 a e:InformationContent .
+f:feedback1 a e:StatisticalDatum ; e:statDatumSource f:source1 .
+f:feedback2 a e:StatisticalDatum ; e:statDatumSource f:source2 .
+f:context a e:Context .
+f:source1 a e:SourceVersion .
+f:source2 a e:SourceVersion .
+f:period1 a e:TemporalContext ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:instant1 .
+f:period2 a e:TemporalContext ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:instant2 .
+f:instant1 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-02-10T09:00:00Z"^^xsd:dateTime .
+f:instant2 a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-02-10T09:01:00Z"^^xsd:dateTime .
+
+f:choice1 a e:ObservedChoiceRecord ; e:selectedAlternative f:alternativeReduce .
+f:step1 a e:LearningInteractionRecord ;
+  e:interactionTask f:task ; e:interactionInformation f:observation1 ;
+  e:interactionProposedAlternative f:alternativeHold ;
+  e:interactionRecordedChoice f:choice1 ;
+  e:interactionFeedback f:feedback1 ;
+  e:interactionBehaviourPolicy f:policyV1 ; e:interactionTargetPolicy f:policyV2 ;
+  e:interactionNext f:step2 ; e:interactionContext f:context ;
+  e:interactionTime f:period1 ; e:interactionSource f:source1 ;
+  e:interactionAssumption f:stableExecutionCosts .
+f:step2 a e:LearningInteractionRecord ;
+  e:interactionTask f:task ; e:interactionInformation f:observation2 ;
+  e:interactionProposedAlternative f:alternativeReduce ;
+  e:interactionFeedback f:feedback2 ;
+  e:interactionBehaviourPolicy f:policyV2 ; e:interactionTargetPolicy f:policyV2 ;
+  e:interactionContext f:context ; e:interactionTime f:period2 ; e:interactionSource f:source2 .
+
+f:learningUpdate a e:MachineLearningActivity ;
+  e:learningTask f:task ; e:learningInput f:step1 ;
+  e:learningOutput f:policyV2 ; e:learningCondition f:stableExecutionCosts ;
+  e:learningEvaluation f:evaluation .
+f:evaluation a e:StatisticalEvaluation ;
+  e:assessmentTarget f:policyV2 ; e:assessmentConclusion e:Inconclusive ;
+  e:statEvaluationDataset f:validationDataset ; e:hasEvidence f:evidence1 .
+f:validationDataset a e:StatisticalDataset ; e:statDatasetSource f:source2 .
+f:evidence1 a e:EvidenceItem ; e:evidenceSource f:source1 .
+
+# Explicitly attributed hypothesis; not a world-level profitable strategy.
+f:performanceClaim a e:Proposition .
+f:reportedClaim a e:AssertionRecord ; e:assertsContent f:performanceClaim ; e:stance e:Questioned ; e:hasProvenance f:provenance .
+f:provenance a e:ProvenanceRecord ; e:sourceVersion f:source1 .
+
+# Optional model-scoped symbolic reasoning uses existing EFFO conditional rules.
+# These are adopted hypotheses within an application, not observations or proofs.
+f:feedbackInterpretable a e:Proposition .
+f:accessFeasible a e:Proposition .
+f:proposedActionFeasible a e:Proposition .
+f:conditionalHedgeImprovement a e:Proposition .
+f:ruleEvidence a e:ScopedInferenceRule ;
+  e:rulePremise f:feedbackInterpretable, f:accessFeasible ;
+  e:ruleConclusion f:proposedActionFeasible ;
+  e:ruleSpecification f:policyV2 ; e:ruleContext f:context .
+f:ruleDecision a e:ScopedInferenceRule ;
+  e:rulePremise f:proposedActionFeasible ;
+  e:ruleConclusion f:conditionalHedgeImprovement ;
+  e:ruleSpecification f:policyV2 ; e:ruleContext f:context .
+f:modelApplication a e:ModelApplication ;
+  e:usesSpecification f:policyV2 ; e:applicationContext f:context ;
+  e:applicationPremise f:feedbackInterpretable, f:accessFeasible ;
+  e:applicationRule f:ruleEvidence, f:ruleDecision .
+f:otherApplication a e:ModelApplication ;
+  e:usesSpecification f:policyV1 ; e:applicationContext f:context ;
+  e:applicationPremise f:feedbackInterpretable, f:accessFeasible ;
+  e:applicationRule f:ruleEvidence, f:ruleDecision .
+f:assumptionReview a e:EvidenceAssessment ; e:assessmentTarget f:accessFeasible ;
+  e:assessmentConclusion e:Inconclusive ; e:hasEvidence f:evidence1 .

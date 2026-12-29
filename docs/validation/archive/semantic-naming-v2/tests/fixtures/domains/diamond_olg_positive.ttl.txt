@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix d: <urn:effo:diamond-demo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+d:source a e:SourceVersion ; e:sourceIdentifier "Romer 2019, Advanced Macroeconomics 5th ed., Chapter 2 Part B sections 2.8-2.11"^^xsd:string .
+d:family a e:MacroeconomicModelFamily .
+d:model a e:DiamondOverlappingGenerationsModel ; e:mmFamily d:family ; e:mmSource d:source ; e:mmModelIdentifier "diamond-two-period-benchmark"^^xsd:string ; e:mmAssumption d:turnover ; e:diaCohort d:young ; e:diaHousehold d:household ; e:diaProduction d:production ; e:diaBudget d:budget ; e:diaEuler d:euler ; e:diaCapital d:capital .
+d:turnover a e:MacroStructuralAssumption ; e:mmAssumptionModel d:model .
+d:young a e:DiamondCohortSpecification ; e:diaCohortModel d:model ; e:diaCohortTiming "Two-period lives: labour income as young, retirement consumption as old; discrete time."^^xsd:string .
+d:household a e:DiamondHouseholdProblem ; e:diaHouseholdModel d:model ; e:diaHouseholdObjective "Maximise discounted two-period CRRA utility subject to cohort-indexed lifetime budget."^^xsd:string .
+d:production a e:DiamondProductionSpecification ; e:diaProductionText "Competitive Y_t=F(K_t,A_t L_t), no depreciation for this benchmark."^^xsd:string .
+d:budget a e:DiamondBudgetConstraint ; e:diaBudgetModel d:model ; e:diaBudgetText "C_1,t + C_2,t+1/(1+r_t+1) = A_t*w_t; eq. 2.46."^^xsd:string .
+d:euler a e:DiamondEulerCondition ; e:diaEulerModel d:model ; e:diaEulerText "C_2,t+1/C_1,t = ((1+r_t+1)/(1+rho))^(1/theta); eq. 2.49. Necessary under CRRA assumptions."^^xsd:string .
+d:capital a e:DiamondCapitalLaw ; e:diaCapitalModel d:model ; e:diaCapitalText "K_t+1 = (w_t*A_t-C_1,t)*L_t; eq. 2.44. Depends on cohort timing and complete saving investment."^^xsd:string .
+d:steady a e:DiamondSteadyStateCandidate ; e:mmCandidateModel d:model ; e:diaCandidateModel d:model ; e:diaCandidateStatus "unresolved"^^xsd:string .
+d:efficiency a e:DiamondEfficiencyAssessment ; e:diaEfficiencyModel d:model ; e:diaEfficiencyCandidate d:steady ; e:diaEfficiencyCriterion "Golden-rule capital comparison and Pareto criterion; model-dependent."^^xsd:string ; e:diaEfficiencyStatus "unresolved"^^xsd:string .
+d:multiplicity a e:DiamondMultiplicityAssessment ; e:diaMultiplicityModel d:model ; e:diaMultiplicityStatus "unresolved"^^xsd:string .
+d:claim a e:DiamondConditionalClaim ; e:mmClaimModel d:model ; e:diaClaimModel d:model ; e:mmClaimSource d:source ; e:mmClaimPremise d:turnover ; e:diaClaimAssumption d:turnover ; e:mmClaimKind "model-prediction"^^xsd:string ; e:diaClaimScope "Dynamic inefficiency may arise under some specifications, not a universal result for all OLG economies."^^xsd:string .
+d:transfer a e:DiamondEmpiricalTransfer ; e:diaTransferClaim d:claim ; e:diaTransferStatus "unresolved"^^xsd:string ; e:diaTransferLimitations "No external observations establishing dynamic inefficiency in a particular economy."^^xsd:string .
+# A novel, independent model and a three-family hybrid: no inherited textbook-specific requirements.
+d:novelSource a e:SourceVersion ; e:sourceIdentifier "Synthetic future theoretical manuscript, no empirical verification."^^xsd:string .
+d:familyOne a e:MacroeconomicModelFamily .
+d:familyTwo a e:MacroeconomicModelFamily .
+d:familyThree a e:MacroeconomicModelFamily .
+d:novelModel a e:MacroeconomicModelCase ; e:mmSource d:novelSource ; e:mmModelIdentifier "example-new-theory"^^xsd:string ; e:mmFamily d:familyOne,d:familyTwo,d:familyThree .
+d:novelRegistration a e:EconomicNovelModelRegistration ; e:emrNovelModel d:novelModel ; e:emrNovelSource d:novelSource ; e:emrNovelIdentifier "new-theory-v1"^^xsd:string .
+d:changedAssumption a e:EconomicAssumptionChange ; e:emrChangeOperation "relax"^^xsd:string ; e:emrChangeRationale "Replace two-period lifespan with heterogeneous lifespan in a new variant."^^xsd:string ; e:emrAssumptionBefore d:oldLife ; e:emrAssumptionAfter d:newLife .
+d:oldLife a e:InformationContent . d:newLife a e:InformationContent .
+d:impact a e:EconomicModelChangeImpact ; e:emrImpactClaim d:claim ; e:emrImpactStatus "unresolved"^^xsd:string ; e:emrImpactLimitations "Original theorem does not automatically survive relaxing lifetime assumptions."^^xsd:string .
+d:revision a e:EconomicModelRevision ; e:emrChildModel d:novelModel ; e:emrParentModel d:model ; e:emrSource d:novelSource ; e:emrRevisionKind "extension"^^xsd:string ; e:emrAssumptionChange d:changedAssumption ; e:emrChangeImpact d:impact .
+
+# A theory that belongs to no existing macroeconomic model family at all.
+d:unclassifiedModel a e:ModelSpecification .
+d:unclassifiedRegistration a e:EconomicNovelModelRegistration ; e:emrNovelModel d:unclassifiedModel ; e:emrNovelSource d:novelSource ; e:emrNovelIdentifier "unclassified-novel-model"^^xsd:string .

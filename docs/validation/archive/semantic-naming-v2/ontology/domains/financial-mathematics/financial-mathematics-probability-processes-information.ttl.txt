@@ -1,0 +1,469 @@
+# FM3: optional uncertainty, stochastic-process and information descriptions. No universal stochastic law.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-mathematics-probability-processes-information/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-mathematics-interest-cash-flows> ;
+ rdfs:label "EFFO Financial Mathematics FM3: probability, stochastic processes and information"@en ;
+ rdfs:comment "Opt-in and model-conditional uncertainty, probabilistic interpretation, stochastic process, information, dependence and simulation semantics. No assumed independence, filtration, countable additivity, Brownian motion, Markov property, measurability, risk-neutral measure, realised event, accurate model or regulatory compliance. Ontology classifications are not the truth of a modelled proposition."@en ;
+ rdfs:seeAlso <https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm>,
+  <https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm>,
+  <https://www.w3.org/TR/owl2-syntax/> .
+
+e:FinancialUncertaintyModelAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalModelAccount ;
+ rdfs:label "FinancialUncertaintyModelAccount"@en ;
+ rdfs:comment "Proposed account of uncertainty associated with a mathematical or economic question; may be probabilistic, imprecise, ambiguity-based, robust, interval-valued or presently unclassified. No universal probability measure is required."@en .
+
+e:FinancialProbabilityFrameworkAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialProbabilityFrameworkAccount"@en ;
+ rdfs:comment "Model-local specification of an outcome, event, measure, capacity or other uncertainty formalism. A conventional probability triple is optional and applicability remains explicit."@en .
+
+e:FinancialOutcomeSpaceAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialOutcomeSpaceAccount"@en ;
+ rdfs:comment "Description of modelled possible outcomes or paths; not an exhaustive list of realised or possible world states."@en .
+
+e:FinancialEventSpecification a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialEventSpecification"@en ;
+ rdfs:comment "Description of an event or set of modelled outcomes; not an occurrence in the actual world."@en .
+
+e:FinancialRandomQuantityAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialQuantitySpecification ;
+ rdfs:label "FinancialRandomQuantityAccount"@en ;
+ rdfs:comment "Specified mapping or uncertain quantity under a nominated model, with optional range and time indices. Neither measurability under any unspecified sigma-algebra nor an observed value is entailed."@en .
+
+e:FinancialDistributionAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialDistributionAccount"@en ;
+ rdfs:comment "Attributed distribution, law, family, belief, bound or other description for a candidate random quantity under a stated framework. Does not assume parametric normality or a complete probability law."@en .
+
+e:FinancialDependenceAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialDependenceAccount"@en ;
+ rdfs:comment "Scoped account of statistical or structural dependence, association, conditional independence or other relationships; no independence, causal mechanism or symmetry follows."@en .
+
+e:FinancialStochasticProcessAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialStochasticProcessAccount"@en ;
+ rdfs:comment "Candidate time- or index-dependent family of uncertain quantities or process descriptions; may be discrete, continuous, irregular, jump-driven, path-dependent or non-Markovian."@en .
+
+e:FinancialProcessStateAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialProcessStateAccount"@en ;
+ rdfs:comment "Model-local state or state representation of a process, not necessarily observable, finite, Markovian or realised."@en .
+
+e:FinancialInformationStructureAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalStructureAccount ;
+ rdfs:label "FinancialInformationStructureAccount"@en ;
+ rdfs:comment "Specified structure of available information, conditioning knowledge, observation windows or an optional filtration. Does not entail perfect observation, nested sigma-algebras or agent knowledge."@en .
+
+e:FinancialConditionalAssessment a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalResultAccount ;
+ rdfs:label "FinancialConditionalAssessment"@en ;
+ rdfs:comment "Model-conditional quantity, probability, expectation or other statement relative to an explicitly described information structure. Not a world-level fact."@en .
+
+e:FinancialMeasureInterpretationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialMeasureInterpretationAccount"@en ;
+ rdfs:comment "Contextual interpretation of a measure or uncertainty representation, including physical, pricing, subjective or alternative meanings. No risk-neutrality, equivalence or existence is inferred."@en .
+
+e:FinancialMeasureTransformationAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialModelApplicationAccount ;
+ rdfs:label "FinancialMeasureTransformationAccount"@en ;
+ rdfs:comment "Proposed mapping or change between uncertainty representations under stated hypotheses; no Radon-Nikodym derivative, absolute continuity or arbitrage relation is required."@en .
+
+e:FinancialPathObservationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialPathObservationAccount"@en ;
+ rdfs:comment "Attributed record of an observed or reconstructed trajectory or sample, distinguished from candidate paths and simulated outputs."@en .
+
+e:FinancialProcessSimulationAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialModelApplicationAccount ;
+ rdfs:label "FinancialProcessSimulationAccount"@en ;
+ rdfs:comment "Representation of a simulation, sampling or computational scenario, possibly with incomplete convergence and implementation evidence; simulated paths are not actual outcomes."@en .
+
+e:FinancialStoppingRuleAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "FinancialStoppingRuleAccount"@en ;
+ rdfs:comment "Candidate decision, exit or stopping rule relative to a proposed information structure; neither admissibility nor execution is automatically established."@en .
+
+e:FinancialStochasticModelAssessment a owl:Class ;
+ rdfs:subClassOf e:EvidenceAssessment ;
+ rdfs:label "FinancialStochasticModelAssessment"@en ;
+ rdfs:comment "Assessment of adequacy, stability, calibration, misspecification, information assumptions or out-of-sample performance for uncertainty models."@en .
+
+e:FinancialUncertaintyComparisonAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialMathematicalMethodComparison ;
+ rdfs:label "FinancialUncertaintyComparisonAccount"@en ;
+ rdfs:comment "Comparison of rival or unfamiliar uncertainty representations under shared or differing information and economic contexts; not universal ranking."@en .
+
+e:fm3UncertaintySubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:Entity ;
+ rdfs:label "fm3UncertaintySubject"@en ;
+ rdfs:comment "Subject whose uncertainty is modelled."@en .
+
+e:fm3UncertaintyFramework a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3UncertaintyFramework"@en ;
+ rdfs:comment "Optional proposed uncertainty formalism, not a required unique measure."@en .
+
+e:fm3UncertaintyProcess a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
+ rdfs:label "fm3UncertaintyProcess"@en ;
+ rdfs:comment "Candidate uncertain process described by a model."@en .
+
+e:fm3UncertaintyAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm3UncertaintyAssumption"@en ;
+ rdfs:comment "Explicit and possibly contested modelling condition."@en .
+
+e:fm3UncertaintyContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3UncertaintyContext"@en ;
+ rdfs:comment "Economic or analytical interpretation context."@en .
+
+e:fm3UncertaintySource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyModelAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm3UncertaintySource"@en ;
+ rdfs:comment "Provenance of the candidate account."@en .
+
+e:fm3FrameworkOutcomes a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProbabilityFrameworkAccount ; rdfs:range e:FinancialOutcomeSpaceAccount ;
+ rdfs:label "fm3FrameworkOutcomes"@en ;
+ rdfs:comment "Proposed outcome specification, not proof of completeness."@en .
+
+e:fm3FrameworkEvent a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProbabilityFrameworkAccount ; rdfs:range e:FinancialEventSpecification ;
+ rdfs:label "fm3FrameworkEvent"@en ;
+ rdfs:comment "Model event interpreted within the framework."@en .
+
+e:fm3FrameworkMeasure a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProbabilityFrameworkAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3FrameworkMeasure"@en ;
+ rdfs:comment "Measure, capacity, belief functional or other uncertainty representation."@en .
+
+e:fm3FrameworkAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProbabilityFrameworkAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm3FrameworkAssumption"@en ;
+ rdfs:comment "Formal assumption such as countable additivity when actually adopted."@en .
+
+e:fm3FrameworkContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProbabilityFrameworkAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3FrameworkContext"@en ;
+ rdfs:comment "Scope governing the framework."@en .
+
+e:fm3OutcomeElement a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOutcomeSpaceAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3OutcomeElement"@en ;
+ rdfs:comment "Optional outcome or path representative."@en .
+
+e:fm3OutcomeContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialOutcomeSpaceAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3OutcomeContext"@en ;
+ rdfs:comment "Context in which outcomes are described."@en .
+
+e:fm3EventOutcomes a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEventSpecification ; rdfs:range e:FinancialOutcomeSpaceAccount ;
+ rdfs:label "fm3EventOutcomes"@en ;
+ rdfs:comment "Outcome space relevant to a candidate event."@en .
+
+e:fm3EventCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEventSpecification ; rdfs:range e:Proposition ;
+ rdfs:label "fm3EventCondition"@en ;
+ rdfs:comment "Condition defining a modelled event, not necessarily satisfied."@en .
+
+e:fm3EventContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialEventSpecification ; rdfs:range e:Context ;
+ rdfs:label "fm3EventContext"@en ;
+ rdfs:comment "Scope of an event specification."@en .
+
+e:fm3RandomFramework a owl:ObjectProperty ;
+ rdfs:domain e:FinancialRandomQuantityAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3RandomFramework"@en ;
+ rdfs:comment "Framework under which a quantity is defined."@en .
+
+e:fm3RandomRepresentation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialRandomQuantityAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3RandomRepresentation"@en ;
+ rdfs:comment "Formula, mapping, interval or numerical representation."@en .
+
+e:fm3RandomDistribution a owl:ObjectProperty ;
+ rdfs:domain e:FinancialRandomQuantityAccount ; rdfs:range e:FinancialDistributionAccount ;
+ rdfs:label "fm3RandomDistribution"@en ;
+ rdfs:comment "Candidate law or uncertainty description."@en .
+
+e:fm3RandomIndex a owl:ObjectProperty ;
+ rdfs:domain e:FinancialRandomQuantityAccount ; rdfs:range e:TemporalContext ;
+ rdfs:label "fm3RandomIndex"@en ;
+ rdfs:comment "Optional time or indexing context."@en .
+
+e:fm3RandomSubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialRandomQuantityAccount ; rdfs:range e:Entity ;
+ rdfs:label "fm3RandomSubject"@en ;
+ rdfs:comment "Economic or non-economic quantity subject."@en .
+
+e:fm3DistributionQuantity a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDistributionAccount ; rdfs:range e:FinancialRandomQuantityAccount ;
+ rdfs:label "fm3DistributionQuantity"@en ;
+ rdfs:comment "Quantity to which a distributional account refers."@en .
+
+e:fm3DistributionFramework a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDistributionAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3DistributionFramework"@en ;
+ rdfs:comment "Uncertainty convention of the candidate distribution."@en .
+
+e:fm3DistributionRepresentation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDistributionAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3DistributionRepresentation"@en ;
+ rdfs:comment "Law, density, mass, bound, set of distributions or novel representation."@en .
+
+e:fm3DistributionSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDistributionAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm3DistributionSource"@en ;
+ rdfs:comment "Source making the distributional claim."@en .
+
+e:fm3DependenceMember a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDependenceAccount ; rdfs:range e:FinancialRandomQuantityAccount ;
+ rdfs:label "fm3DependenceMember"@en ;
+ rdfs:comment "One quantity in a proposed dependence relationship; no pairwise independence inferred."@en .
+
+e:fm3DependenceCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDependenceAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm3DependenceCondition"@en ;
+ rdfs:comment "Conditioning information for a relationship."@en .
+
+e:fm3DependenceClaim a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDependenceAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm3DependenceClaim"@en ;
+ rdfs:comment "Explicit and potentially disputed dependence claim."@en .
+
+e:fm3DependenceEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDependenceAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm3DependenceEvidence"@en ;
+ rdfs:comment "Evidence relevant to the dependence description."@en .
+
+e:fm3DependenceContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialDependenceAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3DependenceContext"@en ;
+ rdfs:comment "Scope of the relationship; no causation entailed."@en .
+
+e:fm3ProcessComponent a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:FinancialRandomQuantityAccount ;
+ rdfs:label "fm3ProcessComponent"@en ;
+ rdfs:comment "Member or indexed quantity in a process; no fixed index set required."@en .
+
+e:fm3ProcessState a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:FinancialProcessStateAccount ;
+ rdfs:label "fm3ProcessState"@en ;
+ rdfs:comment "Possible state representation, not a realised transition."@en .
+
+e:fm3ProcessIndex a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3ProcessIndex"@en ;
+ rdfs:comment "Time or other indexing scheme, possibly non-linear or unfamiliar."@en .
+
+e:fm3ProcessInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm3ProcessInformation"@en ;
+ rdfs:comment "Information available within a model, not observed world knowledge."@en .
+
+e:fm3ProcessDependence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:FinancialDependenceAccount ;
+ rdfs:label "fm3ProcessDependence"@en ;
+ rdfs:comment "Candidate dependence or non-Markovian feature."@en .
+
+e:fm3ProcessAssumption a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm3ProcessAssumption"@en ;
+ rdfs:comment "Optional conditions on paths or dynamics."@en .
+
+e:fm3ProcessSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticProcessAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm3ProcessSource"@en ;
+ rdfs:comment "Provenance of candidate dynamics."@en .
+
+e:fm3StateCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessStateAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm3StateCondition"@en ;
+ rdfs:comment "Description or constraint defining a model state."@en .
+
+e:fm3StateContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessStateAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3StateContext"@en ;
+ rdfs:comment "Model-local interpretation of a possible state."@en .
+
+e:fm3InformationRepresentation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialInformationStructureAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3InformationRepresentation"@en ;
+ rdfs:comment "Information sigma-algebra, dataset, observation protocol or another representation."@en .
+
+e:fm3InformationIndex a owl:ObjectProperty ;
+ rdfs:domain e:FinancialInformationStructureAccount ; rdfs:range e:TemporalContext ;
+ rdfs:label "fm3InformationIndex"@en ;
+ rdfs:comment "Temporal or other conditioning scope."@en .
+
+e:fm3InformationSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialInformationStructureAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm3InformationSource"@en ;
+ rdfs:comment "Source identifying available or asserted information."@en .
+
+e:fm3InformationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialInformationStructureAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3InformationContext"@en ;
+ rdfs:comment "Perspective or application context for information."@en .
+
+e:fm3ConditionalQuantity a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConditionalAssessment ; rdfs:range e:FinancialRandomQuantityAccount ;
+ rdfs:label "fm3ConditionalQuantity"@en ;
+ rdfs:comment "Quantity being conditionally evaluated."@en .
+
+e:fm3ConditionalInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConditionalAssessment ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm3ConditionalInformation"@en ;
+ rdfs:comment "Conditioning information, not proof of measurability or true knowledge."@en .
+
+e:fm3ConditionalFramework a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConditionalAssessment ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3ConditionalFramework"@en ;
+ rdfs:comment "Framework under which conditional interpretation is made."@en .
+
+e:fm3ConditionalResult a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConditionalAssessment ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3ConditionalResult"@en ;
+ rdfs:comment "Proposed conditional value or representation, not empirical outcome."@en .
+
+e:fm3ConditionalContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialConditionalAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm3ConditionalContext"@en ;
+ rdfs:comment "Scope and point of view of conditional assessment."@en .
+
+e:fm3MeasureInterpretationFramework a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureInterpretationAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3MeasureInterpretationFramework"@en ;
+ rdfs:comment "Framework whose measure is interpreted."@en .
+
+e:fm3MeasureInterpretationClaim a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureInterpretationAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm3MeasureInterpretationClaim"@en ;
+ rdfs:comment "Claim about economic or mathematical meaning of measure."@en .
+
+e:fm3MeasureInterpretationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureInterpretationAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3MeasureInterpretationContext"@en ;
+ rdfs:comment "Model, decision or market context, not universal ontology of probability."@en .
+
+e:fm3MeasureTransformSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureTransformationAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3MeasureTransformSource"@en ;
+ rdfs:comment "Starting framework under a candidate transformation."@en .
+
+e:fm3MeasureTransformTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureTransformationAccount ; rdfs:range e:FinancialProbabilityFrameworkAccount ;
+ rdfs:label "fm3MeasureTransformTarget"@en ;
+ rdfs:comment "Proposed target framework, not automatically equivalent."@en .
+
+e:fm3MeasureTransformCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureTransformationAccount ; rdfs:range e:FinancialModelAssumptionAccount ;
+ rdfs:label "fm3MeasureTransformCondition"@en ;
+ rdfs:comment "Conditions needed for a proposed measure relation."@en .
+
+e:fm3MeasureTransformRepresentation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialMeasureTransformationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3MeasureTransformRepresentation"@en ;
+ rdfs:comment "Proposed transformation, mapping or density if appropriate."@en .
+
+e:fm3PathObservationSubject a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathObservationAccount ; rdfs:range e:Entity ;
+ rdfs:label "fm3PathObservationSubject"@en ;
+ rdfs:comment "Subject whose trajectory is attributed to data."@en .
+
+e:fm3PathObservationSource a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathObservationAccount ; rdfs:range e:SourceVersion ;
+ rdfs:label "fm3PathObservationSource"@en ;
+ rdfs:comment "Provenance of reported or reconstructed path."@en .
+
+e:fm3PathObservationContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathObservationAccount ; rdfs:range e:Context ;
+ rdfs:label "fm3PathObservationContext"@en ;
+ rdfs:comment "Observation and measurement context."@en .
+
+e:fm3PathObservationRepresentation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialPathObservationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3PathObservationRepresentation"@en ;
+ rdfs:comment "Observed, reported or reconstructed trajectory representation."@en .
+
+e:fm3SimulationProcess a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessSimulationAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
+ rdfs:label "fm3SimulationProcess"@en ;
+ rdfs:comment "Candidate process under simulation."@en .
+
+e:fm3SimulationMethod a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessSimulationAccount ; rdfs:range e:InformationContent ;
+ rdfs:label "fm3SimulationMethod"@en ;
+ rdfs:comment "Computational or sampling method, including novel methods."@en .
+
+e:fm3SimulationResult a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessSimulationAccount ; rdfs:range e:FinancialMathematicalResultAccount ;
+ rdfs:label "fm3SimulationResult"@en ;
+ rdfs:comment "Simulation output, never automatically an actual path."@en .
+
+e:fm3SimulationEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialProcessSimulationAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm3SimulationEvidence"@en ;
+ rdfs:comment "Evidence concerning simulation validity or implementation."@en .
+
+e:fm3StoppingProcess a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStoppingRuleAccount ; rdfs:range e:FinancialStochasticProcessAccount ;
+ rdfs:label "fm3StoppingProcess"@en ;
+ rdfs:comment "Process to which a proposed rule relates."@en .
+
+e:fm3StoppingInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStoppingRuleAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm3StoppingInformation"@en ;
+ rdfs:comment "Information assumed accessible at decision time."@en .
+
+e:fm3StoppingCondition a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStoppingRuleAccount ; rdfs:range e:Proposition ;
+ rdfs:label "fm3StoppingCondition"@en ;
+ rdfs:comment "Trigger condition, not an actual stopping event."@en .
+
+e:fm3StochasticAssessmentTarget a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticModelAssessment ; rdfs:range e:FinancialUncertaintyModelAccount ;
+ rdfs:label "fm3StochasticAssessmentTarget"@en ;
+ rdfs:comment "Uncertainty model being assessed."@en .
+
+e:fm3StochasticAssessmentEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticModelAssessment ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm3StochasticAssessmentEvidence"@en ;
+ rdfs:comment "Evidence that bears on adequacy, not automatic endorsement."@en .
+
+e:fm3StochasticAssessmentChallenge a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticModelAssessment ; rdfs:range e:Proposition ;
+ rdfs:label "fm3StochasticAssessmentChallenge"@en ;
+ rdfs:comment "Known or proposed limitation, defeater or competing explanation."@en .
+
+e:fm3StochasticAssessmentContext a owl:ObjectProperty ;
+ rdfs:domain e:FinancialStochasticModelAssessment ; rdfs:range e:Context ;
+ rdfs:label "fm3StochasticAssessmentContext"@en ;
+ rdfs:comment "Local review criteria and scope."@en .
+
+e:fm3UncertaintyComparisonCandidate a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyComparisonAccount ; rdfs:range e:FinancialUncertaintyModelAccount ;
+ rdfs:label "fm3UncertaintyComparisonCandidate"@en ;
+ rdfs:comment "Candidate uncertainty model included in comparison."@en .
+
+e:fm3UncertaintyComparisonInformation a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyComparisonAccount ; rdfs:range e:FinancialInformationStructureAccount ;
+ rdfs:label "fm3UncertaintyComparisonInformation"@en ;
+ rdfs:comment "Compared information availability and filtration assumptions."@en .
+
+e:fm3UncertaintyComparisonEvidence a owl:ObjectProperty ;
+ rdfs:domain e:FinancialUncertaintyComparisonAccount ; rdfs:range e:EvidenceItem ;
+ rdfs:label "fm3UncertaintyComparisonEvidence"@en ;
+ rdfs:comment "Evidence regarding performance or relative applicability."@en .
+

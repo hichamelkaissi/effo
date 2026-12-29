@@ -1,0 +1,51 @@
+# Optional recorded-ground checks. Load alongside contextual-applicability-review.ttl.
+# A distinct evidence item is a necessary check for this profile. Different
+# recorded evidence items, even when they name the same source version, leave
+# the question of actual evidential independence for separate review.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix grounds: <urn:effo:contextual-review-recorded-grounds:> .
+@prefix review: <urn:effo:contextual-applicability-review:> .
+
+grounds:IndependentWarrantPremiseShape a sh:NodeShape ;
+  sh:targetClass review:ContextApplicationReview ;
+  sh:sparql [
+    sh:message "The target warrant for independently supported status must exclude its own conclusion from its premises." ;
+    sh:select """
+      PREFIX e: <https://w3id.org/effo/>
+      PREFIX review: <urn:effo:contextual-applicability-review:>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT DISTINCT $this WHERE {
+        $this review:reviewOutcome "ready-for-human-review"^^xsd:string ;
+              review:independentDisposition "supported"^^xsd:string ;
+              review:targetWarrant ?warrant .
+        ?warrant e:guardianWarrantConclusion ?conclusion ;
+                 e:guardianWarrantPremise ?conclusion .
+      }
+    """ ] .
+
+# Necessary graph-level test for this narrower policy, not proof of independence.
+grounds:IndependentRecordedEvidenceShape a sh:NodeShape ;
+  sh:targetClass review:ContextApplicationReview ;
+  sh:sparql [
+    sh:message "Independently supported status alongside a challenged transfer needs at least one sourced evidence item not recorded on the challenged warrant chain." ;
+    sh:select """
+      PREFIX e: <https://w3id.org/effo/>
+      PREFIX review: <urn:effo:contextual-applicability-review:>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT DISTINCT $this WHERE {
+        $this review:reviewOutcome "ready-for-human-review"^^xsd:string ;
+              review:independentDisposition "supported"^^xsd:string ;
+              review:transferDisposition "challenged"^^xsd:string ;
+              review:targetWarrant ?targetWarrant ;
+              review:transferWarrant ?transferWarrant .
+        FILTER NOT EXISTS {
+          ?targetWarrant review:premiseWarrant*/e:guardianWarrantEvidence ?item .
+          ?item a e:EvidenceItem ; e:evidenceSource ?source .
+          FILTER(isIRI(?source))
+          FILTER NOT EXISTS {
+            ?transferWarrant review:premiseWarrant*/e:guardianWarrantEvidence ?item .
+          }
+        }
+      }
+    """ ] .

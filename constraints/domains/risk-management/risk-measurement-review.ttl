@@ -1,0 +1,16 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix r: <urn:effo:r2:review:> .
+
+r:RiskMeasurementDocumentReview a sh:NodeShape ;
+  sh:targetClass e:RiskMeasurementSpecification ;
+  sh:severity sh:Warning ;
+  sh:message "R2 documentary review only: missing interpretation or scope does not imply inaccurate or invalid measurement."@en ;
+  sh:property [ sh:path e:riskMeasurementSituation ; sh:class e:RiskSituationSpecification ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path e:riskMeasurementEvaluation ; sh:class e:EvidenceAssessment ; sh:severity sh:Warning ] ;
+  sh:sparql [ sh:severity sh:Warning ; sh:message "An estimate is reported but no criterion identifies what was measured; clarify its meaning." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskMeasurementEstimate ?estimate . FILTER NOT EXISTS { $this e:riskMeasurementCriterion ?criterion } }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ; sh:message "Multiple estimates with explicit differing horizons are not automatically comparable." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskMeasurementEstimate ?estimate ; e:riskMeasurementHorizon ?h1, ?h2 . FILTER (?h1 != ?h2) }""" ] ;
+  sh:sparql [ sh:severity sh:Warning ; sh:message "Reported estimate has no linked source or evaluation: consider whether provenance is sufficient." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:riskMeasurementEstimate ?estimate . FILTER NOT EXISTS { $this e:riskMeasurementSource ?s } FILTER NOT EXISTS { $this e:riskMeasurementEvaluation ?a } }""" ] .

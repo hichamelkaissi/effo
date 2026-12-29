@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Optional structural validation only: no completeness or sampling claims.
+
+e:StatisticalSampleE2Shape a sh:NodeShape ; sh:targetClass e:StatisticalSample ;
+  sh:property [ sh:path e:statSamplePopulation ; sh:class e:StatisticalPopulation ] ;
+  sh:property [ sh:path e:statSampleDesign ; sh:class e:SamplingDesign ] .
+
+e:StatisticalDatasetE2Shape a sh:NodeShape ; sh:targetClass e:StatisticalDataset ;
+  sh:property [ sh:path e:statDatasetSample ; sh:class e:StatisticalSample ] ;
+  sh:property [ sh:path e:statDatasetPopulation ; sh:class e:StatisticalPopulation ] ;
+  sh:property [ sh:path e:statDatasetDatum ; sh:class e:StatisticalDatum ] ;
+  sh:property [ sh:path e:statDatasetSource ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:statDatasetDerivedFrom ; sh:class e:StatisticalDataset ] .
+
+e:StatisticalDatumE2Shape a sh:NodeShape ; sh:targetClass e:StatisticalDatum ;
+  sh:property [ sh:path e:statDatumVariable ; sh:class e:StatisticalVariable ] ;
+  sh:property [ sh:path e:statDatumUnit ; sh:class e:Entity ] ;
+  sh:property [ sh:path e:statDatumValue ; sh:class e:Entity ] ;
+  sh:property [ sh:path e:statDatumContext ; sh:class e:Context ] ;
+  sh:property [ sh:path e:statDatumTime ; sh:class e:TemporalContext ] ;
+  sh:property [ sh:path e:statDatumGeneration ; sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:statDatumSource ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:statDatumLiteral ; sh:nodeKind sh:Literal ] .

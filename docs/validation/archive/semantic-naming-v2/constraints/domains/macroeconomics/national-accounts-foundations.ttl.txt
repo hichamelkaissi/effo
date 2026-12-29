@@ -1,0 +1,95 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+e:NationalAccountingFrameworkPhase41Shape a sh:NodeShape ; sh:targetClass e:NationalAccountingFramework ;
+ sh:property [ sh:path e:naFrameworkEdition ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:naFrameworkJurisdiction ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:InstitutionalAccountingSectorPhase41Shape a sh:NodeShape ; sh:targetClass e:InstitutionalAccountingSector ;
+ sh:property [ sh:path e:naSectorFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naSectorTerritory ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalTerritory ] ;
+ sh:property [ sh:path e:naSectorCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:InstitutionalAccountingUnitPhase41Shape a sh:NodeShape ; sh:targetClass e:InstitutionalAccountingUnit ;
+ sh:property [ sh:path e:naUnitFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naUnitSector ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:InstitutionalAccountingSector ] .
+
+e:NationalAccountPhase41Shape a sh:NodeShape ; sh:targetClass e:NationalAccount ;
+ sh:property [ sh:path e:naFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naSector ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:InstitutionalAccountingSector ] ;
+ sh:property [ sh:path e:naPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalReferencePeriod ] .
+
+e:SectorBalanceSheetPhase41Shape a sh:NodeShape ; sh:targetClass e:SectorBalanceSheet ;
+ sh:property [ sh:path e:naBalanceInstant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalReferenceInstant ] .
+
+e:MacroeconomicAggregatePhase41Shape a sh:NodeShape ; sh:targetClass e:MacroeconomicAggregate ;
+ sh:property [ sh:path e:naAggregateFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naAggregatePeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalReferencePeriod ] ;
+ sh:property [ sh:path e:naAggregateTerritory ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalTerritory ] .
+
+e:StatisticalMeasurePhase41Shape a sh:NodeShape ; sh:targetClass e:StatisticalMeasure ;
+ sh:property [ sh:path e:naMeasureFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naMeasureValue ; sh:minCount 0 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path e:naMeasureUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:naMeasurementStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:NationalAccountingFlowPhase41Shape a sh:NodeShape ; sh:targetClass e:NationalAccountingFlow ;
+ sh:property [ sh:path e:naFlowFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naFlowPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalReferencePeriod ] .
+
+e:NationalAccountingStockPhase41Shape a sh:NodeShape ; sh:targetClass e:NationalAccountingStock ;
+ sh:property [ sh:path e:naStockFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naStockInstant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalReferenceInstant ] ;
+ sh:property [ sh:path e:naStockHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:InstitutionalAccountingSector ] ;
+ sh:property [ sh:path e:naStockMeasure ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:StatisticalMeasure ] .
+
+e:AccountingIdentitySpecificationPhase41Shape a sh:NodeShape ; sh:targetClass e:AccountingIdentitySpecification ;
+ sh:property [ sh:path e:naIdentityFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naIdentityClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:naIdentitySource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:AccountingIdentityAssessmentPhase41Shape a sh:NodeShape ; sh:targetClass e:AccountingIdentityAssessment ;
+ sh:property [ sh:path e:naAssessmentIdentity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingIdentitySpecification ] ;
+ sh:property [ sh:path e:naAssessmentFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naAssessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+e:AccountingStandardCorrespondencePhase41Shape a sh:NodeShape ; sh:targetClass e:AccountingStandardCorrespondence ;
+ sh:property [ sh:path e:naCorrespondenceSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naCorrespondenceTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naCorrespondenceClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:ProductionBoundarySpecificationPhase41Shape a sh:NodeShape ; sh:targetClass e:ProductionBoundarySpecification ;
+ sh:property [ sh:path e:naBoundaryFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naBoundaryClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:StatisticalCompilationMethodPhase41Shape a sh:NodeShape ; sh:targetClass e:StatisticalCompilationMethod ;
+ sh:property [ sh:path e:naMethodFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] .
+
+e:StatisticalRevisionPhase41Shape a sh:NodeShape ; sh:targetClass e:StatisticalRevision ;
+ sh:property [ sh:path e:naRevisionFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:NationalAccountingFramework ] ;
+ sh:property [ sh:path e:naRevisionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:NA41MeasureStatusShape a sh:NodeShape ; sh:targetClass e:StatisticalMeasure ;
+ sh:property [ sh:path e:naMeasurementStatus ; sh:in ("observed"^^xsd:string "estimated"^^xsd:string "imputed"^^xsd:string "synthetic"^^xsd:string "unresolved"^^xsd:string) ] .
+e:NA41AssessmentStatusShape a sh:NodeShape ; sh:targetClass e:AccountingIdentityAssessment ;
+ sh:property [ sh:path e:naAssessmentStatus ; sh:in ("proposed"^^xsd:string "checked-arithmetically"^^xsd:string "discrepancy-present"^^xsd:string "unresolved"^^xsd:string) ] .
+e:NA41MeasureTimeBasisShape a sh:NodeShape ; sh:targetClass e:StatisticalMeasure ; sh:xone (
+ [ sh:property [ sh:path e:naMeasurePeriod ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path e:naMeasureInstant ; sh:maxCount 0 ] ]
+ [ sh:property [ sh:path e:naMeasureInstant ; sh:minCount 1 ; sh:maxCount 1 ] ; sh:property [ sh:path e:naMeasurePeriod ; sh:maxCount 0 ] ] ) .
+e:NA41AccountFrameworkShape a sh:NodeShape ; sh:targetClass e:NationalAccount ; sh:sparql [
+ sh:message "National account and its sector must use the same accounting framework edition." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:naFramework ?f ; e:naSector ?s . FILTER NOT EXISTS { ?s e:naSectorFramework ?f } }""" ] .
+e:NA41UnitFrameworkShape a sh:NodeShape ; sh:targetClass e:InstitutionalAccountingUnit ; sh:sparql [
+ sh:message "Institutional unit classification must use the same framework as its sector." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:naUnitFramework ?f ; e:naUnitSector ?s . FILTER NOT EXISTS { ?s e:naSectorFramework ?f } }""" ] .
+e:NA41StockFrameworkShape a sh:NodeShape ; sh:targetClass e:NationalAccountingStock ; sh:sparql [
+ sh:message "Stock must share its framework with holder and measured position, and use an instant rather than a period." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:naStockFramework ?f ; e:naStockHolder ?s ; e:naStockMeasure ?m ; e:naStockInstant ?t . FILTER NOT EXISTS { ?s e:naSectorFramework ?f . ?m e:naMeasureFramework ?f ; e:naMeasureInstant ?t } }""" ] .
+e:NA41IdentityFrameworkShape a sh:NodeShape ; sh:targetClass e:AccountingIdentityAssessment ; sh:sparql [
+ sh:message "An identity assessment must use the same accounting framework edition as its identity." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:naAssessmentFramework ?f ; e:naAssessmentIdentity ?i . FILTER NOT EXISTS { ?i e:naIdentityFramework ?f } }""" ] .
+e:NA41NoSelfCorrespondenceShape a sh:NodeShape ; sh:targetClass e:AccountingStandardCorrespondence ; sh:sparql [
+ sh:message "A cross-standard correspondence must name two distinct framework resources." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:naCorrespondenceSource ?f ; e:naCorrespondenceTarget ?f }""" ] .

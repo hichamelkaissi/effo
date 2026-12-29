@@ -1,0 +1,536 @@
+{
+  "schema_version": 1,
+  "gate": "G2",
+  "title": "Externally grounded post-G1 research abstraction and cross-domain reasoning pilot",
+  "frozen_ontology_commit": "d4f632bb3968e1500a93569c8da8bbb5dade8324",
+  "selection_date": "2026-12-13",
+  "selection_author_role": "assistant-authored research-pilot benchmark after G1 baseline",
+  "independence_status": "external publications; benchmark cases and annotations authored by evaluator, NOT blinded or independent expert-adjudicated",
+  "source_review_scope": "publisher-visible abstracts only, not full-paper formal reproduction",
+  "scientific_truth_status": "not assessed",
+  "expert_semantic_fidelity_status": "pending independent expert review",
+  "selection_exclusions": [
+    "do not represent any study abstract as evidence that the model mechanism occurred in a particular real case",
+    "no new production ontology terms",
+    "no source version inferred identical to another",
+    "no borrowing unstated conditions as universal axioms",
+    "no source claims automatically admitted as premises"
+  ],
+  "interpretation_principles": [
+    "G1 Horn consequences only hold in named ModelApplication and Context",
+    "OWL TBox entailment, SHACL validation, SPARQL retrieval and conditional inference are separate",
+    "source assertion provenance does not prove truth or activate a premise",
+    "not entailed does not mean false",
+    "cross-source bridges are explicitly authored hypotheses, not a finding of the cited papers"
+  ],
+  "sources": [
+    {
+      "id": "eisenberg_noe_2001",
+      "title": "Systemic Risk in Financial Systems",
+      "authors": "Larry Eisenberg and Thomas H. Noe",
+      "year": 2001,
+      "doi": "10.1287/mnsc.47.2.236.9835",
+      "url": "https://pubsonline.informs.org/doi/abs/10.1287/mnsc.47.2.236.9835",
+      "access_basis": "publisher abstract; author-hosted manuscript also identified",
+      "source_role": "Research model: clearing-payment existence and uniqueness only under stated conditions.",
+      "limitations": "Abstract does not establish that a particular real network satisfies the model or its regularity conditions."
+    },
+    {
+      "id": "brunnermeier_pedersen_2009",
+      "title": "Market Liquidity and Funding Liquidity",
+      "authors": "Markus K. Brunnermeier and Lasse Heje Pedersen",
+      "year": 2009,
+      "doi": "10.1093/rfs/hhn098",
+      "url": "https://academic.oup.com/rfs/article-abstract/22/6/2201/1592184",
+      "access_basis": "published journal abstract",
+      "source_role": "Research model: feedback between market and funding liquidity under conditions.",
+      "limitations": "No unconditional implication of an observed liquidity spiral or particular price change."
+    },
+    {
+      "id": "kiyotaki_moore_1997",
+      "title": "Credit Cycles",
+      "authors": "Nobuhiro Kiyotaki and John Moore",
+      "year": 1997,
+      "doi": "10.1086/262072",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/262072",
+      "access_basis": "published journal abstract",
+      "source_role": "Research model: secured debt, collateral, credit limits and asset prices can amplify shocks.",
+      "limitations": "Credit-cycle amplification is model-dependent, not automatically observed in every lending setting."
+    },
+    {
+      "id": "buldyrev_et_al_2010",
+      "title": "Catastrophic cascade of failures in interdependent networks",
+      "authors": "Sergey V. Buldyrev, Roni Parshani, Gerald Paul, H. Eugene Stanley and Shlomo Havlin",
+      "year": 2010,
+      "doi": "10.1038/nature08932",
+      "url": "https://www.nature.com/articles/nature08932",
+      "access_basis": "published journal abstract",
+      "source_role": "Physical/communications network model: interdependence can propagate failures.",
+      "limitations": "This is not evidence that every physical-network interruption causes a financial default or hospital outage."
+    },
+    {
+      "id": "wfe_health_2026",
+      "title": "Water-Food-Energy Nexus Vulnerability and Sustainable Development: Implications for Health Adaptation to Climate Change",
+      "authors": "Hyun Kim, Hyerim Chang and Kyle Maurice Woosnam",
+      "year": 2026,
+      "doi": "10.1002/sd.71666",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/sd.71666",
+      "access_basis": "published journal abstract, first published 11 September 2026",
+      "source_role": "Empirical study reports no direct relationship between its water-food-energy vulnerability metric and health capacity; do not infer a universal null causal effect.",
+      "limitations": "Abstract-level result, its covariate choices, measures and estimand not independently reanalysed; a non-significant or absent association is not proof of zero causation."
+    },
+    {
+      "id": "sisc_supply_chains_2026",
+      "title": "Systemically important supply chains in crisis: Mapping disruptions and global ripple effects",
+      "authors": "Abroon Qazi",
+      "year": 2026,
+      "doi": "10.1016/j.nhres.2025.09.003",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666592125000794",
+      "access_basis": "open-access journal abstract; volume 6 issue 2 June 2026",
+      "source_role": "Analytical framework for disruptions across essential infrastructure supply chains including energy, healthcare, food and digital systems.",
+      "limitations": "The fact that cross-sector disruptions are analysed does not imply every disruption creates cascading harms in every context."
+    }
+  ],
+  "cases": [
+    {
+      "id": "clearing_conditional",
+      "source_ids": [
+        "eisenberg_noe_2001"
+      ],
+      "domains": [
+        "financial-networks",
+        "rights-obligations",
+        "clearing"
+      ],
+      "mode": "paper-conditioned pilot",
+      "adopted_premises": [
+        "obligations_specified",
+        "limited_liability_assumed",
+        "priority_rule_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "obligations_specified",
+            "limited_liability_assumed",
+            "priority_rule_assumed"
+          ],
+          "conclusion": "conditional_clearing_result"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_clearing_result",
+            "regularity_conditions_assumed"
+          ],
+          "conclusion": "conditional_unique_clearing"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_clearing_result"
+      ],
+      "expected_not_entailed": [
+        "conditional_unique_clearing",
+        "observed_payment_execution"
+      ],
+      "critical_premise": "obligations_specified",
+      "interpretation": "Stylised sufficient-condition Horn abstraction; not a proof of the full Eisenberg-Noe theorem."
+    },
+    {
+      "id": "liquidity_feedback",
+      "source_ids": [
+        "brunnermeier_pedersen_2009"
+      ],
+      "domains": [
+        "asset-pricing",
+        "banking",
+        "market-microstructure"
+      ],
+      "mode": "paper-conditioned pilot",
+      "adopted_premises": [
+        "funding_pressure_assumed",
+        "margin_feedback_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "funding_pressure_assumed",
+            "margin_feedback_assumed"
+          ],
+          "conclusion": "conditional_liquidity_reinforcement"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_liquidity_reinforcement",
+            "liquidity_sensitivity_assumed"
+          ],
+          "conclusion": "conditional_spiral_mechanism"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_liquidity_reinforcement"
+      ],
+      "expected_not_entailed": [
+        "conditional_spiral_mechanism",
+        "observed_market_collapse"
+      ],
+      "critical_premise": "funding_pressure_assumed",
+      "interpretation": "Abstract-level mechanism; no automatically observed liquidity spiral."
+    },
+    {
+      "id": "collateral_price_credit",
+      "source_ids": [
+        "kiyotaki_moore_1997"
+      ],
+      "domains": [
+        "credit",
+        "collateral",
+        "macro"
+      ],
+      "mode": "paper-conditioned pilot",
+      "adopted_premises": [
+        "secured_lending_assumed",
+        "price_shock_assumed",
+        "binding_credit_limit_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "secured_lending_assumed",
+            "price_shock_assumed"
+          ],
+          "conclusion": "conditional_collateral_transmission"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_collateral_transmission",
+            "binding_credit_limit_assumed"
+          ],
+          "conclusion": "conditional_amplification_channel"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_collateral_transmission",
+        "conditional_amplification_channel"
+      ],
+      "expected_not_entailed": [
+        "observed_output_collapse"
+      ],
+      "critical_premise": "price_shock_assumed",
+      "interpretation": "Model-relative collateral/credit mechanism; no universal output response."
+    },
+    {
+      "id": "interdependent_infrastructure",
+      "source_ids": [
+        "buldyrev_et_al_2010"
+      ],
+      "domains": [
+        "physical-network",
+        "communications",
+        "infrastructure"
+      ],
+      "mode": "paper-conditioned pilot",
+      "adopted_premises": [
+        "interdependent_layers_assumed",
+        "local_failure_assumed",
+        "functional_dependency_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "interdependent_layers_assumed",
+            "local_failure_assumed"
+          ],
+          "conclusion": "conditional_cascade_risk"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_cascade_risk",
+            "functional_dependency_assumed"
+          ],
+          "conclusion": "conditional_cross_layer_failure"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_cascade_risk",
+        "conditional_cross_layer_failure"
+      ],
+      "expected_not_entailed": [
+        "actual_italian_blackout",
+        "bank_default_certain"
+      ],
+      "critical_premise": "local_failure_assumed",
+      "interpretation": "Hypothetical network-case application; published historical example remains an attributed source claim."
+    },
+    {
+      "id": "interdisciplinary_hypothesis",
+      "source_ids": [
+        "eisenberg_noe_2001",
+        "brunnermeier_pedersen_2009",
+        "kiyotaki_moore_1997",
+        "buldyrev_et_al_2010"
+      ],
+      "domains": [
+        "financial-networks",
+        "funding-liquidity",
+        "monetary-economics",
+        "physical-infrastructure",
+        "credit"
+      ],
+      "mode": "new cross-paper hypothesis (not published theorem)",
+      "adopted_premises": [
+        "infrastructure_dependencies_assumed",
+        "finance_network_exposure_assumed",
+        "funding_pressure_assumed",
+        "collateral_link_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "infrastructure_dependencies_assumed",
+            "finance_network_exposure_assumed"
+          ],
+          "conclusion": "hypothetical_cross_layer_exposure"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "funding_pressure_assumed",
+            "collateral_link_assumed"
+          ],
+          "conclusion": "hypothetical_liquidity_credit_mechanism"
+        },
+        {
+          "id": "r3",
+          "premises": [
+            "hypothetical_cross_layer_exposure",
+            "hypothetical_liquidity_credit_mechanism"
+          ],
+          "conclusion": "conditional_joint_systems_vulnerability"
+        }
+      ],
+      "expected_new_conclusions": [
+        "hypothetical_cross_layer_exposure",
+        "hypothetical_liquidity_credit_mechanism",
+        "conditional_joint_systems_vulnerability"
+      ],
+      "expected_not_entailed": [
+        "realised_bank_failure",
+        "confirmed_power_outage"
+      ],
+      "critical_premise": "infrastructure_dependencies_assumed",
+      "interpretation": "The cross-paper bridge is explicitly an authored conditional hypothesis. None of the four papers is claimed to establish this combined proposition."
+    },
+    {
+      "id": "care_supply_analogy",
+      "source_ids": [
+        "buldyrev_et_al_2010",
+        "sisc_supply_chains_2026"
+      ],
+      "domains": [
+        "public-health-logistics",
+        "energy",
+        "transport",
+        "non-financial"
+      ],
+      "mode": "out-of-domain analogy (not published healthcare result)",
+      "adopted_premises": [
+        "service_interdependence_assumed",
+        "local_service_interruption_assumed",
+        "limited_substitution_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "service_interdependence_assumed",
+            "local_service_interruption_assumed"
+          ],
+          "conclusion": "conditional_service_propagation"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_service_propagation",
+            "limited_substitution_assumed"
+          ],
+          "conclusion": "conditional_continuity_risk"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_service_propagation",
+        "conditional_continuity_risk"
+      ],
+      "expected_not_entailed": [
+        "actual_patient_harm",
+        "causality_established"
+      ],
+      "critical_premise": "local_service_interruption_assumed",
+      "interpretation": "This is an explicit transfer exercise: no assertion that Buldyrev et al. study healthcare supply chains."
+    },
+    {
+      "id": "alternative_policy_model_a",
+      "source_ids": [
+        "brunnermeier_pedersen_2009"
+      ],
+      "domains": [
+        "policy-model",
+        "financial-stability"
+      ],
+      "mode": "hypothetical competing-model A",
+      "adopted_premises": [
+        "sufficient_containment_conditions_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "sufficient_containment_conditions_assumed"
+          ],
+          "conclusion": "conditional_containment_claim"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_containment_claim"
+      ],
+      "expected_not_entailed": [
+        "conditional_amplification_claim",
+        "actual_policy_success"
+      ],
+      "critical_premise": "sufficient_containment_conditions_assumed",
+      "interpretation": "Author-created conditional policy interpretation; attribution to journal as a mechanism inspiration only."
+    },
+    {
+      "id": "alternative_policy_model_b",
+      "source_ids": [
+        "kiyotaki_moore_1997"
+      ],
+      "domains": [
+        "policy-model",
+        "credit-channel"
+      ],
+      "mode": "hypothetical competing-model B",
+      "adopted_premises": [
+        "binding_credit_constraints_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "binding_credit_constraints_assumed"
+          ],
+          "conclusion": "conditional_amplification_claim"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_amplification_claim"
+      ],
+      "expected_not_entailed": [
+        "conditional_containment_claim",
+        "actual_policy_failure"
+      ],
+      "critical_premise": "binding_credit_constraints_assumed",
+      "interpretation": "Distinct model context; competing model hypothesis not an empirical adjudication."
+    },
+    {
+      "id": "wfe_health_association_caution",
+      "source_ids": [
+        "wfe_health_2026"
+      ],
+      "domains": [
+        "health",
+        "climate",
+        "water-energy-food",
+        "statistics"
+      ],
+      "mode": "2026 external study, abstract-level epistemic boundary",
+      "adopted_premises": [
+        "study_reports_no_direct_association",
+        "evaluation_scope_restricted"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "study_reports_no_direct_association",
+            "evaluation_scope_restricted"
+          ],
+          "conclusion": "source_scoped_nonassociation_record"
+        }
+      ],
+      "expected_new_conclusions": [
+        "source_scoped_nonassociation_record"
+      ],
+      "expected_not_entailed": [
+        "no_causal_relation_in_all_populations",
+        "health_outcome_established"
+      ],
+      "critical_premise": "study_reports_no_direct_association",
+      "interpretation": "A statement that a study reports no direct association is NOT a proof of a universally zero causal effect."
+    },
+    {
+      "id": "essential_supply_chain_ripple",
+      "source_ids": [
+        "sisc_supply_chains_2026"
+      ],
+      "domains": [
+        "healthcare",
+        "energy",
+        "food",
+        "digital-infrastructure",
+        "supply-networks"
+      ],
+      "mode": "2026 essential-infrastructure study, conditional analogy",
+      "adopted_premises": [
+        "sector_interdependence_assumed",
+        "local_supply_disruption_assumed",
+        "substitution_constraints_assumed"
+      ],
+      "rules": [
+        {
+          "id": "r1",
+          "premises": [
+            "sector_interdependence_assumed",
+            "local_supply_disruption_assumed"
+          ],
+          "conclusion": "conditional_sector_spillover"
+        },
+        {
+          "id": "r2",
+          "premises": [
+            "conditional_sector_spillover",
+            "substitution_constraints_assumed"
+          ],
+          "conclusion": "conditional_ripple_risk"
+        }
+      ],
+      "expected_new_conclusions": [
+        "conditional_sector_spillover",
+        "conditional_ripple_risk"
+      ],
+      "expected_not_entailed": [
+        "realised_public_health_emergency",
+        "financial_crisis_certain"
+      ],
+      "critical_premise": "local_supply_disruption_assumed",
+      "interpretation": "The published study motivates a *possibility* of cascading disruptions, not an assertion of actual outcomes."
+    }
+  ],
+  "success_protocol": {
+    "pilot": "all declared gold-positive and oracle entailed, no forbidden results, no cross-context leakage, source fidelity mechanically intact, zero new ontology vocabulary",
+    "heldout": "requires separate future independent selection and human review; not certified by this pilot",
+    "score_caveat": "test performance is formal closure over authored Horn rules, not research inference accuracy"
+  },
+  "baseline_sha256": {
+    "scripts/scoped_conditional_reasoning.py": "885cdba60d1d18bf2d11a672dc49423842c3cb0c54bac35a94c240f66d02b582",
+    "ontology/extensions/reasoning/scoped-conditional-inference.ttl": "83af488fbee3d12f0a6f56ee89c80a04807e3c93f68df080cfb37183a9e9991d"
+  }
+}

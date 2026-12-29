@@ -1,0 +1,64 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/banking-risk-transmission> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/banking-risk-transmission/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/banking-balance-sheet-liquidity> ;
+    rdfs:label "EFFO contextual risk-transmission descriptions"@en ;
+    rdfs:comment "Optional, domain-reusable representation of proposed risk, funding or other stress-transmission relationships. Reuses B3 liquidity scenarios and the pre-existing core exposure, vulnerability and epistemic concepts. Financial-network hypotheses may be linked without importing their specialised module. No contagion, causality, payment, default, loss, insolvency, risk ranking, regulatory breach or empirical validity is entailed by a description."@en .
+
+e:RiskTransmissionSpecification a owl:Class ;
+    rdfs:subClassOf e:InformationContent ;
+    rdfs:label "Risk transmission specification"@en ;
+    rdfs:comment "Attributed, contextual, possibly hypothetical or contested description of a candidate pathway through which a change affecting one subject could matter to another. Can cover institutions, model agents or unfamiliar non-financial cases; direction and mechanism are claims about the model, not observed causal arrows. Partial descriptions and competing models are permitted."@en .
+
+e:riskTransmissionFrom a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described transmission origin"@en ;
+    rdfs:comment "Subject considered as a possible origin of a proposed transmission pathway. Not necessarily a financial intermediary, bank, economic agent, debtor or empirically proven cause."@en .
+
+e:riskTransmissionTo a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Described transmission recipient"@en ;
+    rdfs:comment "Potential recipient or affected subject in a proposed pathway; this link does not assert a realised impact, creditor relation or confirmed causal effect."@en .
+
+e:riskTransmissionScenario a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Associated scenario description"@en ;
+    rdfs:comment "Optional scenario, including B3 liquidity scenarios or an unfamiliar discipline's description. No assumed scenario completeness, observation or identity of source and target contexts."@en .
+
+e:riskTransmissionHypothesis a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:InformationContent ;
+    rdfs:label "Associated transmission hypothesis"@en ;
+    rdfs:comment "Optional separately represented hypothesis, such as a financial-network stress hypothesis. No network ontology, fixed mechanism or proof of the hypothesis is compulsory."@en .
+
+e:riskTransmissionExposure a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:FinancialExposureRecord ;
+    rdfs:label "Considered financial exposure"@en ;
+    rdfs:comment "Optional existing financial exposure relevant to the description, distinct from a loss estimate, realised loss or the cause of transmission. Non-financial cases need not use it."@en .
+
+e:riskTransmissionAssessment a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:Entity ;
+    rdfs:label "Associated assessment"@en ;
+    rdfs:comment "Optional vulnerability, statistical, evidential, model or other assessment. Method, support, conclusion and defeaters are evaluated separately; the link does not endorse the assessment."@en .
+
+e:riskTransmissionCondition a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:Proposition ;
+    rdfs:label "Proposed transmission condition"@en ;
+    rdfs:comment "A possible triggering condition, assumption, relevant boundary or contested proposition. Recording it does not establish that it holds or that multiple conditions are jointly sufficient."@en .
+
+e:riskTransmissionContext a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:Context ;
+    rdfs:label "Transmission context"@en ;
+    rdfs:comment "Model, time, institutional or application context in which the pathway is considered. Applicability to another context requires a separately justified bridge or independent evidence."@en .
+
+e:riskTransmissionSource a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:SourceVersion ;
+    rdfs:label "Transmission source version"@en ;
+    rdfs:comment "Versioned source attributing the pathway. Attribution alone does not establish reliability, observational status, epistemic justification or truth."@en .
+
+e:riskTransmissionModel a owl:ObjectProperty ;
+    rdfs:domain e:RiskTransmissionSpecification ; rdfs:range e:ModelSpecification ;
+    rdfs:label "Transmission model specification"@en ;
+    rdfs:comment "Optional theory or model specifying a proposed mechanism; no fixed stochastic, causal, equilibrium or risk-management method is imposed."@en .

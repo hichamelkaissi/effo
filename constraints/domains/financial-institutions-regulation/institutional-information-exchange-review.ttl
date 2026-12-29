@@ -1,0 +1,22 @@
+# FIR6 optional documentary quality warnings, not legal compliance tests.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/exchange-source-review> a sh:NodeShape ;
+ sh:targetClass e:InstitutionalInformationExchangeSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory source and interpretation completeness only; missing fields do not establish falsehood, failed transmission or non-compliance."@en ;
+ sh:sparql [ sh:message "No source version identified for the exchange account." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/exchangeSource> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/exchange-context-review> a sh:NodeShape ;
+ sh:targetClass e:InstitutionalInformationExchangeSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory source and interpretation completeness only; missing fields do not establish falsehood, failed transmission or non-compliance."@en ;
+ sh:sparql [ sh:message "No interpretive context identified for this exchange account." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/exchangeContext> ?value } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/exchange-content-review> a sh:NodeShape ;
+ sh:targetClass e:InstitutionalInformationExchangeSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory source and interpretation completeness only; missing fields do not establish falsehood, failed transmission or non-compliance."@en ;
+ sh:sparql [ sh:message "No content identified for this exchange account." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/exchangeContent> ?value } }" ] .

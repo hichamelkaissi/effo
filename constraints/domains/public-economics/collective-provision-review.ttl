@@ -1,0 +1,22 @@
+# Advisory documentary review, not a closed-world requirement and never an economic or legal verdict.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet2-source-review> a sh:NodeShape ;
+ sh:targetClass e:CollectiveProvisionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "A missing source version may merit examination; missing information is not proof of falsehood or illegality."@en ;
+ sh:sparql [ sh:message "Collective provision account lacks a cited versioned source (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/provisionSource> ?s } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet2-context-review> a sh:NodeShape ;
+ sh:targetClass e:CollectiveProvisionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Technological and territorial scopes can remain open in novel contexts; warning is not a statement of global applicability."@en ;
+ sh:sparql [ sh:message "Collective provision account lacks a stated interpretive context (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/provisionContext> ?c } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet2-claim-review> a sh:NodeShape ;
+ sh:targetClass e:CollectiveProvisionAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Without an attributed claim, the account may be an incomplete description. Warning is not a finding of economic inefficiency."@en ;
+ sh:sparql [ sh:message "Collective provision account lacks any attributed proposition (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/provisionClaim> ?p } }" ] .

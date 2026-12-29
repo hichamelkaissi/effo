@@ -1,0 +1,66 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml5:finance:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Entirely synthetic ABox, not economic assertions about real institutions.
+f:bankA a e:EconomicAgent . f:bankB a e:EconomicAgent .
+f:sourceReport a e:SourceVersion . f:sourceModel a e:SourceVersion .
+f:network a e:FinancialNetworkSnapshot ; e:fnSnapshotSource f:sourceReport ; e:fnSnapshotModel f:networkModel ;
+  e:fnSnapshotEntry f:liability ; e:fnSnapshotMember f:bankA, f:bankB .
+f:liability a e:FinancialNetworkLiabilityEntry ; e:fnEntryDebtor f:bankA ; e:fnEntryCreditor f:bankB ;
+  e:fnEntrySource f:sourceReport ; e:fnEntryNominalAmount "15"^^xsd:decimal .
+f:networkModel a e:ModelSpecification .
+f:stress a e:FinancialNetworkStressTransmissionHypothesis ; e:fnStressEntry f:liability ;
+  e:fnStressFrom f:bankB ; e:fnStressTo f:bankA ; e:fnStressModel f:networkModel ;
+  e:fnStressSource f:sourceModel .
+f:stressAssessment a e:FinancialNetworkExposureAssessment ; e:fnAssessmentEntry f:liability ;
+  e:fnAssessmentSource f:sourceModel .
+f:liquidityContext a e:Context . f:collateralPressure a e:Proposition .
+f:scenario a e:FundingLiquidityScenarioSpecification ; e:liquidityScenarioSubject f:bankA ;
+  e:liquidityScenarioModel f:networkModel ; e:liquidityScenarioCondition f:collateralPressure ;
+  e:liquidityScenarioContext f:liquidityContext ; e:liquidityScenarioSource f:sourceModel .
+f:derivative a e:ForwardArrangement ; e:commitmentReference f:hedgeReference .
+f:hedgeReference a e:InformationContent .
+f:valuationContext a e:Context . f:payoff a e:PayoffSpecification ; e:payoffSubject f:derivative .
+f:valuationModel a e:ModelSpecification .
+f:valuation a e:ValuationRecord ; e:valueSubject f:derivative ;
+  e:valuationSpecification f:valuationModel ; e:valuationPayoff f:payoff ; e:valueContext f:valuationContext .
+f:valuationAlternative a e:ValuationRecord ; e:valueSubject f:derivative ;
+  e:valuationSpecification f:alternativeModel ; e:valuationPayoff f:payoff ; e:valueContext f:valuationContext .
+f:alternativeModel a e:ModelSpecification .
+f:comparison a e:ModelComparison ; e:comparisonBaseline f:valuationModel ;
+  e:comparisonTarget f:alternativeModel ; e:comparisonCondition f:comparisonCondition .
+f:comparisonCondition a e:Proposition .
+f:project a e:EconomicResource .
+f:projectScenario a e:ValuationScenarioSpecification ; e:scenarioSubject f:project ;
+  e:scenarioCondition f:collateralPressure ; e:scenarioValuation f:valuation ; e:scenarioSource f:sourceModel .
+f:task a e:LearningTaskSpecification ; e:taskInformation f:network, f:scenario, f:stress, f:projectScenario, f:payoff ;
+  e:taskTarget f:defaultQuestion ; e:taskAssumption f:modelAssumption .
+f:defaultQuestion a e:InformationContent . f:modelAssumption a e:Proposition .
+f:training a e:StatisticalDataset ; e:statDatasetSource f:sourceReport .
+f:assessmentData a e:StatisticalDataset ; e:statDatasetSource f:sourceModel .
+f:plan a e:LearningValidationPlan ; e:validationTask f:task ;
+  e:validationTrainingData f:training ; e:validationAssessmentData f:assessmentData ;
+  e:validationAssumption f:modelAssumption ; e:validationEvaluation f:evaluation .
+f:model a e:ModelSpecification .
+f:learner a e:MachineLearningActivity ; e:learningTask f:task ; e:learningInput f:training ;
+  e:learningOutput f:model ; e:learningCondition f:modelAssumption ; e:learningEvaluation f:evaluation .
+f:evaluation a e:StatisticalEvaluation ; e:assessmentTarget f:model ;
+  e:assessmentConclusion e:Inconclusive ; e:statEvaluationDataset f:assessmentData ;
+  e:hasEvidence f:evidenceOne ; e:statEvaluationCondition f:modelAssumption ;
+  e:statEvaluationConclusionRecord f:evaluationReport .
+f:evidenceOne a e:EvidenceItem ; e:evidenceSource f:sourceModel .
+f:predictionClaim a e:Proposition .
+f:evaluationReport a e:AssertionRecord ; e:assertsContent f:predictionClaim ;
+  e:hasProvenance f:predictionProvenance .
+f:predictionProvenance a e:ProvenanceRecord ; e:sourceVersion f:sourceModel .
+f:conditionalStressClaim a e:Proposition . f:conditionalLiquidityClaim a e:Proposition .
+f:liquidityPremise a e:Proposition . f:networkPremise a e:Proposition .
+f:rule1 a e:ScopedInferenceRule ; e:rulePremise f:liquidityPremise, f:networkPremise ;
+  e:ruleConclusion f:conditionalStressClaim ; e:ruleSpecification f:model ; e:ruleContext f:liquidityContext .
+f:rule2 a e:ScopedInferenceRule ; e:rulePremise f:conditionalStressClaim ;
+  e:ruleConclusion f:conditionalLiquidityClaim ; e:ruleSpecification f:model ; e:ruleContext f:liquidityContext .
+f:application a e:ModelApplication ; e:usesSpecification f:model ; e:applicationContext f:liquidityContext ;
+  e:applicationPremise f:liquidityPremise, f:networkPremise ; e:applicationRule f:rule1, f:rule2 .
+f:wrongApplication a e:ModelApplication ; e:usesSpecification f:alternativeModel ;
+  e:applicationContext f:liquidityContext ; e:applicationPremise f:liquidityPremise, f:networkPremise ;
+  e:applicationRule f:rule1, f:rule2 .

@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix d2: <urn:effo:derivatives:d2:review:> .
+
+# Optional review records, not universal constraints on the open-world ontology.
+d2:CommitmentReview a rdfs:Class ; rdfs:label "D2 commitment review record" .
+d2:reviewArrangement a rdf:Property .
+d2:reviewObligation a rdf:Property .
+d2:reviewReference a rdf:Property .
+
+d2:CommitmentReviewShape a sh:NodeShape ;
+    sh:targetClass d2:CommitmentReview ;
+    sh:property [ sh:path d2:reviewArrangement ; sh:minCount 1 ; sh:class e:DeferredExchangeCommitment ] ;
+    sh:property [ sh:path d2:reviewObligation ; sh:minCount 1 ; sh:class e:EconomicObligation ] ;
+    sh:sparql [
+        sh:message "The reviewed obligation must be linked to the reviewed arrangement." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX d2: <urn:effo:derivatives:d2:review:>
+SELECT $this WHERE {
+ $this d2:reviewArrangement ?a ; d2:reviewObligation ?o .
+ FILTER NOT EXISTS { ?a e:commitmentPerformanceObligation ?o }
+}"""
+    ] .

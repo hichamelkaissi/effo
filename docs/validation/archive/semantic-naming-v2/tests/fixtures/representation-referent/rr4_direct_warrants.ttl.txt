@@ -1,0 +1,43 @@
+# Additional synthetic direct mechanism compositions; no RR3 analogy required
+# for standalone conditional rules, but every rule needs a Guardian warrant.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:rr4:example:> .
+
+# The RR3 and directly warranted routes can be combined in one composition.
+r:hybridQuestion a e:ScopedMechanismComposition ;
+ e:rr4CompositionContext r:studyContext ; e:rr4CompositionSource r:sourceBundleHybrid ;
+ e:rr4CompositionGoal r:hybridConclusion ;
+ e:rr4CompositionStep r:hybridRR3, r:hybridDirect .
+r:hybridRR3 a e:ConditionalCompositionStep ;
+ e:rr4StepRR3Assessment r:financeBiologyReview ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:sourceVersionA ; e:rr4StepConclusion r:conditionalBio .
+r:hybridDirect a e:ConditionalCompositionStep ;
+ e:rr4StepWarrant r:hybridWarrant ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:directSourceV1 ; e:rr4StepConclusion r:hybridConclusion ;
+ e:rr4StepPremise r:conditionalBio ; e:rr4StepDependsOn r:hybridRR3 .
+r:hybridWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:hybridConclusion ; e:guardianWarrantContext r:studyContext ;
+ e:guardianWarrantPremise r:conditionalBio ; e:guardianWarrantEvidence r:independentEvidence ;
+ e:guardianWarrantDisposition "supported" .
+
+# A wholly direct, domain-neutral conditional mechanism with an explicit seed.
+r:directQuestion a e:ScopedMechanismComposition ;
+ e:rr4CompositionContext r:directContext ; e:rr4CompositionSource r:directSourceBundle ;
+ e:rr4SeedPremise r:assumedCondition ; e:rr4CompositionGoal r:directFinalClaim ;
+ e:rr4CompositionStep r:directRoot, r:directChild .
+r:directRoot a e:ConditionalCompositionStep ;
+ e:rr4StepWarrant r:rootWarrant ; e:rr4StepContext r:directContext ;
+ e:rr4StepSource r:sourceDirectA ; e:rr4StepPremise r:assumedCondition ;
+ e:rr4StepConclusion r:intermediateClaim .
+r:rootWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:intermediateClaim ; e:guardianWarrantContext r:directContext ;
+ e:guardianWarrantPremise r:assumedCondition ; e:guardianWarrantEvidence r:directEvidenceA ;
+ e:guardianWarrantDisposition "supported" .
+r:directChild a e:ConditionalCompositionStep ;
+ e:rr4StepWarrant r:childWarrant ; e:rr4StepContext r:directContext ;
+ e:rr4StepSource r:sourceDirectB ; e:rr4StepPremise r:intermediateClaim ;
+ e:rr4StepConclusion r:directFinalClaim ; e:rr4StepDependsOn r:directRoot .
+r:childWarrant a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:directFinalClaim ; e:guardianWarrantContext r:directContext ;
+ e:guardianWarrantPremise r:intermediateClaim ; e:guardianWarrantEvidence r:directEvidenceB ;
+ e:guardianWarrantDisposition "supported" .

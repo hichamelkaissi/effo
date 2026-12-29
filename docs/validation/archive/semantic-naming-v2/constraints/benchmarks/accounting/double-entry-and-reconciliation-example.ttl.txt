@@ -1,0 +1,70 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# This benchmark is NOT included in the default SHACL graph. It assumes
+# conventional debit/credit postings, a single monetary unit, and nonnegative
+# numeric amounts. It is not an IFRS compliance or fraud-detection engine.
+e:ConventionalDoubleEntryExampleShape a sh:NodeShape ;
+ sh:targetClass e:AccountingJournalEntry ;
+ sh:sparql [ sh:message "Conventional entry requires at least two postings, valid debit/credit directions, positive numeric quantities and one monetary unit." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+   { SELECT $this (COUNT(DISTINCT ?p) AS ?n)
+     WHERE { $this e:accEntryPosting ?p . }
+     GROUP BY $this }
+   FILTER (?n < 2)
+ }""" ] ;
+ sh:sparql [ sh:message "Conventional posting has no usable positive amount, unique unit or debit/credit direction." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accEntryPosting ?p .
+  FILTER NOT EXISTS {
+    ?p e:accPostingDirection ?direction ; e:accPostingAmount ?q .
+    ?q e:quantityNumber ?amount ; e:quantityUnit ?unit ; e:quantityKind e:MonetaryAmount .
+    FILTER(LCASE(STR(?direction)) IN ("debit", "credit") &&
+           DATATYPE(?amount) IN (xsd:decimal,xsd:integer,xsd:int,xsd:double,xsd:float) &&
+           ?amount > 0)
+  }
+ }""" ] ;
+ sh:sparql [ sh:message "Conventional entry has inconsistent units between postings." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accEntryPosting ?p1, ?p2 .
+  ?p1 e:accPostingAmount/e:quantityUnit ?u1 .
+  ?p2 e:accPostingAmount/e:quantityUnit ?u2 .
+  FILTER (?u1 != ?u2)
+ }""" ] .
+
+# Exact single-currency balancing, applied only to the conventional entry profile.
+# Invalid/missing values are separately rejected by the guards above.
+e:ConventionalDoubleEntryExampleShape sh:sparql [
+ sh:message "Conventional entry debit total and credit total must match exactly." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accEntryPosting ?posting .
+  ?posting e:accPostingDirection ?direction ; e:accPostingAmount/e:quantityNumber ?amount .
+ }
+ GROUP BY $this
+ HAVING (SUM(IF(LCASE(STR(?direction)) = "debit", ?amount, 0)) !=
+         SUM(IF(LCASE(STR(?direction)) = "credit", ?amount, 0)))
+ """ ] .
+
+# A separate, opt-in comparison of an explicitly recorded calculated and reported quantity.
+e:NumericAccountingReconciliationExampleShape a sh:NodeShape ;
+ sh:targetClass e:AccountingReconciliationAssessment ;
+ sh:sparql [ sh:message "Reconciliation quantities must have comparable units and numerically equal values under this optional exact-equality convention." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+ SELECT $this WHERE {
+  $this e:accReconciliationReported ?r ; e:accReconciliationCalculated ?c .
+  FILTER NOT EXISTS {
+   ?r e:quantityNumber ?rv ; e:quantityUnit ?ru ; e:quantityKind e:MonetaryAmount .
+   ?c e:quantityNumber ?cv ; e:quantityUnit ?cu ; e:quantityKind e:MonetaryAmount .
+   FILTER(?ru = ?cu && ?rv = ?cv &&
+          DATATYPE(?rv) IN (xsd:decimal,xsd:integer,xsd:int) &&
+          DATATYPE(?cv) IN (xsd:decimal,xsd:integer,xsd:int))
+  }
+ }""" ] .

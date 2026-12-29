@@ -1,0 +1,49 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:EcologicalSystem a owl:Class ;
+    rdfs:label "Ecological system"@en ;
+    rdfs:comment "Identifiable system of interacting organisms and their physical surroundings, at a chosen scale; not necessarily an economic asset or owned resource."@en ;
+    rdfs:subClassOf e:PersistentEntity .
+
+e:EnvironmentalCondition a owl:Class ;
+    rdfs:label "Environmental condition"@en ;
+    rdfs:comment "Identifiable biophysical configuration of a bearer, distinct from an indicator or appraisal of its condition."@en ;
+    rdfs:subClassOf e:State .
+
+e:EnvironmentalDependencyAccount a owl:Class ;
+    rdfs:label "Environmental dependency account"@en ;
+    rdfs:comment "Account of a reported or hypothesised dependence of a human or economic referent on an environmental condition, resource or contribution; no causal validity follows."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount .
+
+e:EnvironmentalPressureAccount a owl:Class ;
+    rdfs:label "Environmental pressure account"@en ;
+    rdfs:comment "Account of a reported or hypothesised influence of human or economic activity on a biophysical referent; neither damage nor causation is presumed."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount .
+
+<urn:effo:general-consolidation:domains/environmental-climate-economics-foundations> a owl:Ontology ;
+    rdfs:label "EFFO environmental and climate economics foundations (EC1)"@en ;
+    rdfs:comment "Opt-in foundations separating biophysical referents, contributions, scoped accounts and economic measurements. No assertion of ownership, monetary value, causal validity or sustainability follows from classification."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2024/3024/oj>,
+        <https://search.worldcat.org/isbn/9780300189773>,
+        <https://seea.un.org/en/methodology/ecosystem-accounting> ;
+    owl:imports <urn:effo:general-consolidation:core/decisions> .
+
+e:EcosystemContribution a owl:Class ;
+    rdfs:label "Ecosystem contribution"@en ;
+    rdfs:comment "Actual contribution arising from an ecological system to human activity or benefit, distinct from its valuation, description or ownership. A reported contribution alone does not establish occurrence."@en ;
+    rdfs:subClassOf e:Occurrence .
+
+e:EnvironmentalChange a owl:Class ;
+    rdfs:label "Environmental change"@en ;
+    rdfs:comment "Actual change in a biophysical system or condition, regardless of whether its drivers or consequences are known."@en ;
+    rdfs:subClassOf e:Occurrence .
+
+e:EnvironmentEconomyInteractionAccount a owl:Class ;
+    rdfs:label "Environment-economy interaction account"@en ;
+    rdfs:comment "Scoped representation of an interaction between a biophysical referent and an economic or human referent, including candidate dependencies and pressures; not the interaction itself."@en ;
+    rdfs:subClassOf e:InformationContent ;
+    owl:disjointWith e:EcosystemContribution,
+        e:EnvironmentalChange .
+

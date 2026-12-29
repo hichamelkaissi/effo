@@ -1,0 +1,12 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:ap4:shape:> .
+
+# Optional validation of supplied links, not proof or applicability.
+s:PricingMechanismRecord a sh:NodeShape ; sh:targetClass e:PricingMechanismRecord ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:pricingRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:pricingMarket ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Market ] ;
+  sh:property [ sh:path e:pricingResult ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ScientificResult ] ;
+  sh:property [ sh:path e:pricingAssessment ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:EvidenceAssessment ] ;
+  sh:property [ sh:path e:pricingEquilibriumCandidate ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelEquilibriumSolution ] .

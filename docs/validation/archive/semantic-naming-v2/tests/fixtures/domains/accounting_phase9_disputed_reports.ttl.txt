@@ -1,0 +1,18 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:accounting-phase9-synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Two independent accounting statements about the same reporting period.
+# Their existence and provenance do not adjudicate which (if either) is true.
+x:framework a e:AccountingFramework .
+x:period a e:TemporalContext .
+x:sourceA a e:SourceVersion .
+x:sourceB a e:SourceVersion .
+x:lineA a e:AccountingStatementLine ; e:accLineCaption "Assets as reported A"^^xsd:string .
+x:lineB a e:AccountingStatementLine ; e:accLineCaption "Assets as reported B"^^xsd:string .
+x:statementA a e:AccountingFinancialStatement ; e:accStatementFramework x:framework ; e:accStatementPeriod x:period ; e:accStatementSource x:sourceA ; e:accStatementLine x:lineA .
+x:statementB a e:AccountingFinancialStatement ; e:accStatementFramework x:framework ; e:accStatementPeriod x:period ; e:accStatementSource x:sourceB ; e:accStatementLine x:lineB .
+x:amountA a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityNumber "100.00"^^xsd:decimal ; e:quantityUnit e:GBP .
+x:amountB a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityNumber "120.00"^^xsd:decimal ; e:quantityUnit e:GBP .
+x:reportedA a e:AccountingReconciliationAssessment ; e:accReconciliationFramework x:framework ; e:accReconciliationPeriod x:period ; e:accReconciliationSource x:sourceA ; e:accReconciliationStatement x:statementA ; e:accReconciliationReported x:amountA ; e:accReconciliationCalculated x:amountA .
+x:reportedB a e:AccountingReconciliationAssessment ; e:accReconciliationFramework x:framework ; e:accReconciliationPeriod x:period ; e:accReconciliationSource x:sourceB ; e:accReconciliationStatement x:statementB ; e:accReconciliationReported x:amountB ; e:accReconciliationCalculated x:amountB .

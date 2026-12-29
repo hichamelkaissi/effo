@@ -1,0 +1,217 @@
+{
+  "stage": "FIM5",
+  "workstream": "financial-instruments-markets",
+  "baseline_commit": "0759b54cc80a",
+  "title": "Market mechanisms, information and price formation: reuse-first semantic bridge",
+  "policy": "reuse before minting; theory-neutral; open-world; cross-domain; symbolic RDFS inference; context/source qualified; no mechanistic or empirical overclaim",
+  "module": "ontology/domains/financial-instruments-markets/market-information-price-formation.ttl",
+  "owl_imports": [
+    "https://w3id.org/effo/ontology/domains/asset-pricing-mechanisms",
+    "https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading",
+    "https://w3id.org/effo/ontology/core/measurement"
+  ],
+  "optional_review": "constraints/domains/financial-instruments-markets/market-information-price-formation-review.ttl",
+  "replaces_existing_files": false,
+  "new_vocabulary": {
+    "classes": [],
+    "properties": [
+      "pricingSubject",
+      "pricingTradingAccount",
+      "pricingInformation",
+      "pricingMeasurement",
+      "pricingTransaction",
+      "pricingSource"
+    ]
+  },
+  "reused_classes": [
+    "PricingMechanismRecord",
+    "EconomicMechanismRecord",
+    "MarketTradingSpecification",
+    "MarketTransaction",
+    "EconomicMeasurementRecord",
+    "InformationContent",
+    "ModelSpecification",
+    "Proposition",
+    "EvidenceAssessment",
+    "SourceVersion",
+    "Market"
+  ],
+  "reused_relationships": [
+    "pricingMarket",
+    "pricingRepresentation",
+    "pricingResult",
+    "pricingAssessment",
+    "pricingEquilibriumCandidate",
+    "mechanismContext",
+    "mechanismClaim",
+    "mechanismSpecification",
+    "mechanismEvidence",
+    "mechanismAssumption",
+    "competingMechanism",
+    "tradingQuotation",
+    "tradingTransaction",
+    "measurementContext",
+    "measurementBasis",
+    "assessmentTarget",
+    "evidenceSource"
+  ],
+  "fixtures": [
+    "tests/fixtures/domains/financial-instruments-markets/fim5_price_formation.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim5_unseen_price_formation.ttl"
+  ],
+  "reused_fixtures": [
+    "tests/fixtures/domains/financial-instruments-markets/fim1_instruments_and_markets.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim1_unseen_markets.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim2_issuance_ownership.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim2_unseen_issuance.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim3_trading_markets.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim3_unseen_trading.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim4_clearing_settlement.ttl",
+    "tests/fixtures/domains/financial-instruments-markets/fim4_unseen_settlement.ttl"
+  ],
+  "reused_ontology": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/measurement.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-mechanisms.ttl",
+    "ontology/domains/financial-instruments-markets/instrument-issuance.ttl",
+    "ontology/domains/financial-instruments-markets/market-trading.ttl",
+    "ontology/domains/financial-instruments-markets/clearing-settlement.ttl"
+  ],
+  "reasoning_scope": "Bounded RDFS subclass/domain/range entailments over asserted RDF; SPARQL joins require explicit correspondences; not a full OWL 2 DL/temporal/causal reasoner.",
+  "optional_review_scope": "Only nodes marked urn:effo:fim5:review:ReadyForPriceFormationReview. No mandatory market model, quote, order, trade, measurement, settlement, efficiency or legal conclusion for unrelated records.",
+  "references": [
+    {
+      "title": "Trading and Exchanges: Market Microstructure for Practitioners",
+      "author": "Larry Harris",
+      "use": "Chapter 1 price adjustments and information; Chapter 4 orders are instructions, not executions. We encode no universal trading mechanism."
+    },
+    {
+      "title": "Foundations of Financial Markets and Institutions",
+      "authors": "Fabozzi, Modigliani and Jones",
+      "use": "Distinctions among markets, instruments and institutional mechanisms; the book is not an OWL axiom source."
+    },
+    {
+      "title": "Knowledge: A Very Short Introduction",
+      "author": "Jennifer Nagel",
+      "use": "Separate testimony, justified belief, evaluation and knowledge; source attribution alone is not truth."
+    },
+    {
+      "title": "Theory and Reality: An Introduction to the Philosophy of Science, Second Edition",
+      "author": "Peter Godfrey-Smith",
+      "use": "Keep theoretical mechanisms, competing models, evidence and world-state observations distinct."
+    }
+  ],
+  "not_established": [
+    "a quotation is a transaction",
+    "a model implies a market price",
+    "market efficiency",
+    "no-arbitrage as reality",
+    "an observed price is free of measurement bias",
+    "causal identification",
+    "legal title",
+    "payment execution",
+    "settlement finality",
+    "empirical truth",
+    "autonomous understanding of arbitrary unseen papers"
+  ],
+  "competencies": [
+    {
+      "id": "FIM5-01",
+      "question": "Can an attributed pricing account reuse the existing PricingMechanismRecord and EconomicMechanismRecord hierarchy without minting a duplicate class?",
+      "boundary": "Existing classes carry the mechanism distinction; no new class or universal price functional."
+    },
+    {
+      "id": "FIM5-02",
+      "question": "Can an attributed pricing account describe a market and unfamiliar subject without declaring a bond, stock or financial asset type?",
+      "boundary": "Domain-neutral subject and market links without financial typing."
+    },
+    {
+      "id": "FIM5-03",
+      "question": "Can one account connect a trading description and an actual transaction only when both are explicitly linked?",
+      "boundary": "The price account alone is not an occurrence; transactions are independently identified."
+    },
+    {
+      "id": "FIM5-04",
+      "question": "Can an unexecuted order and model-only quote remain disconnected from actual market transactions?",
+      "boundary": "Model proposal and order do not entail execution."
+    },
+    {
+      "id": "FIM5-05",
+      "question": "Can quotation information and a measurement be distinguished by their own provenance, basis and context?",
+      "boundary": "Price-related measurement is a reported record, not automatically a realised price."
+    },
+    {
+      "id": "FIM5-06",
+      "question": "Can an observed or reported price record and a model-based candidate coexist for the same subject and market?",
+      "boundary": "Competing mechanisms, proposals and recorded assessments are not collapsed into fact."
+    },
+    {
+      "id": "FIM5-07",
+      "question": "Can source versions be matched independently to assertions and evidence for a specific price claim?",
+      "boundary": "Source alignment is a documentary SPARQL join, not proof of truth."
+    },
+    {
+      "id": "FIM5-08",
+      "question": "Can contextual fit prevent a price measurement from being joined to a different trading period?",
+      "boundary": "Context changes alter graph retrieval, not logical truth of a theory."
+    },
+    {
+      "id": "FIM5-09",
+      "question": "Can pricing explanations reuse existing model assumptions and competing-mechanism relations?",
+      "boundary": "The price record retains its theory, assumptions, hypotheses and objections."
+    },
+    {
+      "id": "FIM5-10",
+      "question": "Can an actual recorded transaction be differentiated from its model price and downstream clearing record?",
+      "boundary": "An independently identified market transaction does not entail payment, settlement or legal finality."
+    },
+    {
+      "id": "FIM5-11",
+      "question": "Can an unfamiliar cooperative certificate be priced using the same schema without new instrument subtypes?",
+      "boundary": "Novel finance-adjacent resource contracts do not force taxonomy expansion."
+    },
+    {
+      "id": "FIM5-12",
+      "question": "Can the model describe non-financial allocation mechanisms and informational claims?",
+      "boundary": "Same mechanism and epistemic abstractions work outside finance."
+    },
+    {
+      "id": "FIM5-13",
+      "question": "Can a novel source and resource yield bounded RDFS types without fabricating transaction or payment occurrences?",
+      "boundary": "Domain/range/subclass inference is formal; absence of entailment is not falsity."
+    },
+    {
+      "id": "FIM5-14",
+      "question": "Can context, source, measurement and quote mismatches be exposed by metamorphic KG tests?",
+      "boundary": "Independent adversarial checks guard against accidental overjoins."
+    },
+    {
+      "id": "FIM5-15",
+      "question": "Can incomplete or disputed records remain valid RDF even when an optional review fails?",
+      "boundary": "SHACL opt-in flags are quality checks, not universal validity constraints."
+    },
+    {
+      "id": "FIM5-16",
+      "question": "Can FIM1-FIM4 and asset pricing be composed without changing previously accepted vocabulary?",
+      "boundary": "New module is additive; OWL imports resolve core/domain classes without copying a populated KG."
+    },
+    {
+      "id": "FIM5-17",
+      "question": "Does RDFS type closure actually infer PricingMechanismRecord, MarketTradingSpecification, MarketTransaction and measurement types where warranted?",
+      "boundary": "RDFS fragment only; does not prove all OWL 2 DL consequences."
+    },
+    {
+      "id": "FIM5-18",
+      "question": "Can source-qualified alternative theories and information sources be preserved rather than reconciled into one definitive mechanism?",
+      "boundary": "Evidence assessment, provenance and competing claims remain separate from truth."
+    }
+  ]
+}

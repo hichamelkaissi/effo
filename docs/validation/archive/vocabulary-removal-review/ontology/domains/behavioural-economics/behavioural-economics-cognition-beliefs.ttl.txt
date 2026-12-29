@@ -1,0 +1,187 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/behavioural-economics-cognition-beliefs> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/behavioural-economics-cognition-beliefs/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/behavioural-economics-choice> ;
+  rdfs:label "EFFO behavioural economics: bounded rationality, cognition and beliefs (BE3)"@en ;
+  rdfs:comment "Optional, theory-pluralistic accounts of cognitive resources, accessible information, attention, reasoning procedures and belief dynamics. Explanation, observation and epistemic assessment remain distinct; absence of data never proves ignorance, incapacity, bias, compliance breach or causation."@en ;
+  rdfs:seeAlso <https://www.fca.org.uk/publications/finalised-guidance/guidance-firms-fair-treatment-vulnerable-customers>,
+    <https://handbook.fca.org.uk/handbook/PRIN/2A/5.html>,
+    <https://www.fca.org.uk/publication/finalised-guidance/fg22-5.pdf> .
+
+# BE1 and BE2 supply decision, choice-environment and model accounts.
+# BE3 does not classify actual people by cognitive traits, endorse belief content,
+# declare any information complete, or make a heuristic a defeasible rule by fiat.
+# Sources: Simon (1997), Dhami (2016), Cartwright (2018), Nagel,
+# Godfrey-Smith; FCA FG21/1 and Consumer Duty (scope-specific guidance).
+
+
+e:CognitiveResourceSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "CognitiveResourceSpecification"@en ;
+  rdfs:comment "Model-relative statement about relevant cognitive capacity, time, memory or computational resources; no capacity shortfall or deficiency is inferred."@en .
+
+e:InformationAccessSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "InformationAccessSpecification"@en ;
+  rdfs:comment "Scoped account of information presented, accessible or potentially available, with distinctions between access, attention, comprehension and endorsement."@en .
+
+e:AttentionAllocationRecord a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "AttentionAllocationRecord"@en ;
+  rdfs:comment "Attributed account of what an agent or model attends to in a particular decision context; not a clinical judgement or general cognitive trait."@en .
+
+e:ReasoningProcedureSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ReasoningProcedureSpecification"@en ;
+  rdfs:comment "Description of a candidate decision or inference procedure, independent of its optimality, accuracy or actual use."@en .
+
+e:HeuristicProcedureSpecification a owl:Class ;
+  rdfs:subClassOf e:ReasoningProcedureSpecification ;
+  rdfs:label "HeuristicProcedureSpecification"@en ;
+  rdfs:comment "Procedure represented as a heuristic in an identified explanatory account; no universal error, bias or irrationality follows."@en .
+
+e:BeliefFormationAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "BeliefFormationAccount"@en ;
+  rdfs:comment "Attributed model-local account proposing how a belief was formed; the belief content remains unendorsed."@en .
+
+e:BeliefRevisionAccount a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "BeliefRevisionAccount"@en ;
+  rdfs:comment "Attributed description of a possible change between belief records, under a specified information and interpretative context; neither Bayesian updating nor its violation is presumed."@en .
+
+e:CognitiveConstraintAssessment a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "CognitiveConstraintAssessment"@en ;
+  rdfs:comment "Scoped, contestable assessment of a proposed cognitive or informational constraint; no factual incapacity or welfare verdict is entailed."@en .
+
+e:resourceInModel a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveResourceSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "resourceInModel"@en ;
+  rdfs:comment "Model defining the interpretation and scope of a resource description."@en .
+
+e:resourceConstraintClaim a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveResourceSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "resourceConstraintClaim"@en ;
+  rdfs:comment "Proposition stating a hypothetical or assessed resource constraint; not established by this link."@en .
+
+e:informationSituation a owl:ObjectProperty ;
+  rdfs:domain e:InformationAccessSpecification ; rdfs:range e:DecisionSituation ;
+  rdfs:label "informationSituation"@en ;
+  rdfs:comment "Situation in which the account of available information is relevant."@en .
+
+e:informationContentClaim a owl:ObjectProperty ;
+  rdfs:domain e:InformationAccessSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "informationContentClaim"@en ;
+  rdfs:comment "Attributed description of information, access or communications; not proof of exposure or understanding."@en .
+
+e:informationEnvironment a owl:ObjectProperty ;
+  rdfs:domain e:InformationAccessSpecification ; rdfs:range e:ChoiceEnvironmentSpecification ;
+  rdfs:label "informationEnvironment"@en ;
+  rdfs:comment "Optional connection to an existing choice environment."@en .
+
+e:attentionSituation a owl:ObjectProperty ;
+  rdfs:domain e:AttentionAllocationRecord ; rdfs:range e:DecisionSituation ;
+  rdfs:label "attentionSituation"@en ;
+  rdfs:comment "Decision situation under which attention is being described."@en .
+
+e:attentionInformation a owl:ObjectProperty ;
+  rdfs:domain e:AttentionAllocationRecord ; rdfs:range e:InformationAccessSpecification ;
+  rdfs:label "attentionInformation"@en ;
+  rdfs:comment "Information-access specification related to a particular attention allocation account."@en .
+
+e:attentionClaim a owl:ObjectProperty ;
+  rdfs:domain e:AttentionAllocationRecord ; rdfs:range e:Proposition ;
+  rdfs:label "attentionClaim"@en ;
+  rdfs:comment "Attributed claim about attention; no observed attention or bias automatically follows."@en .
+
+e:procedureModel a owl:ObjectProperty ;
+  rdfs:domain e:ReasoningProcedureSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "procedureModel"@en ;
+  rdfs:comment "Model describing or employing a procedure; does not assert an agent used it."@en .
+
+e:procedurePremise a owl:ObjectProperty ;
+  rdfs:domain e:ReasoningProcedureSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "procedurePremise"@en ;
+  rdfs:comment "Explicit premise or assumption of a reasoning procedure."@en .
+
+e:procedureUsedIn a owl:ObjectProperty ;
+  rdfs:domain e:ReasoningProcedureSpecification ; rdfs:range e:DecisionSituation ;
+  rdfs:label "procedureUsedIn"@en ;
+  rdfs:comment "Contextual claim that a procedure is relevant to the situation; not verification of actual cognitive processing."@en .
+
+e:heuristicUsedIn a owl:ObjectProperty ;
+  rdfs:domain e:HeuristicProcedureSpecification ; rdfs:range e:DecisionSituation ;
+  rdfs:subPropertyOf e:procedureUsedIn ;
+  rdfs:label "heuristicUsedIn"@en ;
+  rdfs:comment "Specialised procedure link whose sole entailed generalisation is procedureUsedIn."@en .
+
+e:formationBelief a owl:ObjectProperty ;
+  rdfs:domain e:BeliefFormationAccount ; rdfs:range e:BeliefRecord ;
+  rdfs:label "formationBelief"@en ;
+  rdfs:comment "Attributed belief whose formation is being explained; not a claim of truth."@en .
+
+e:formationProcedure a owl:ObjectProperty ;
+  rdfs:domain e:BeliefFormationAccount ; rdfs:range e:ReasoningProcedureSpecification ;
+  rdfs:label "formationProcedure"@en ;
+  rdfs:comment "Candidate procedure said to explain belief formation; no causal confirmation."@en .
+
+e:formationInformation a owl:ObjectProperty ;
+  rdfs:domain e:BeliefFormationAccount ; rdfs:range e:InformationAccessSpecification ;
+  rdfs:label "formationInformation"@en ;
+  rdfs:comment "Information access relevant to the proposed belief formation."@en .
+
+e:formationModel a owl:ObjectProperty ;
+  rdfs:domain e:BeliefFormationAccount ; rdfs:range e:ModelSpecification ;
+  rdfs:label "formationModel"@en ;
+  rdfs:comment "Theoretical model hosting the belief-formation account."@en .
+
+e:revisionPriorBelief a owl:ObjectProperty ;
+  rdfs:domain e:BeliefRevisionAccount ; rdfs:range e:BeliefRecord ;
+  rdfs:label "revisionPriorBelief"@en ;
+  rdfs:comment "Prior belief record within a proposed belief-change account."@en .
+
+e:revisionPosteriorBelief a owl:ObjectProperty ;
+  rdfs:domain e:BeliefRevisionAccount ; rdfs:range e:BeliefRecord ;
+  rdfs:label "revisionPosteriorBelief"@en ;
+  rdfs:comment "Subsequent belief record in the given account, not necessarily true or consistent."@en .
+
+e:revisionInformation a owl:ObjectProperty ;
+  rdfs:domain e:BeliefRevisionAccount ; rdfs:range e:InformationAccessSpecification ;
+  rdfs:label "revisionInformation"@en ;
+  rdfs:comment "Information possibly bearing on a proposed belief revision."@en .
+
+e:revisionClaim a owl:ObjectProperty ;
+  rdfs:domain e:BeliefRevisionAccount ; rdfs:range e:Proposition ;
+  rdfs:label "revisionClaim"@en ;
+  rdfs:comment "Proposition evaluating or describing the revision; does not confirm the revision occurred."@en .
+
+e:constraintResource a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveConstraintAssessment ; rdfs:range e:CognitiveResourceSpecification ;
+  rdfs:label "constraintResource"@en ;
+  rdfs:comment "Candidate resource restriction under assessment."@en .
+
+e:constraintSituation a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveConstraintAssessment ; rdfs:range e:DecisionSituation ;
+  rdfs:label "constraintSituation"@en ;
+  rdfs:comment "Context to which an assessment purports to apply."@en .
+
+e:constraintClaim a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveConstraintAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "constraintClaim"@en ;
+  rdfs:comment "Attributed, contestable conclusion about constraint or sufficiency."@en .
+
+e:constraintModel a owl:ObjectProperty ;
+  rdfs:domain e:CognitiveConstraintAssessment ; rdfs:range e:ModelSpecification ;
+  rdfs:label "constraintModel"@en ;
+  rdfs:comment "Model underlying assessment standards, assumptions and comparisons."@en .
+
+# This is a deliberately limited, logically safe inference:
+# a heuristic linked to a decision situation is also a reasoning procedure
+# linked to that situation. This does NOT establish the procedure's efficacy,
+# accuracy, irrationality, or causal role.
+# No functional, inverse-functional, cardinality, disjointness or closed-world
+# axioms are imposed on beliefs, resources, agents or their explanations.

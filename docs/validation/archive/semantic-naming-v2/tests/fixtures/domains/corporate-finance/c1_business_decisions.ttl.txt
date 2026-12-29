@@ -1,0 +1,87 @@
+# C1 synthetic competency data only. These instances are NOT ontology axioms.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:cf1:business:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+x:firm a e:Firm .
+x:owner a e:EconomicAgent .
+x:lender a e:EconomicAgent .
+x:decisionContext a e:Context .
+x:futurePeriod a e:TemporalContext .
+x:sourceDate a e:TemporalContext .
+x:boardMinutes a e:SourceVersion .
+x:forecastReport a e:SourceVersion .
+x:project a e:EconomicResource .
+
+# A decision situation, its feasible alternatives and a documented choice
+# are distinct from an executed financing transaction.
+x:fundingDecision a e:DecisionSituation ;
+  e:decisionMaker x:firm ; e:decisionScope x:decisionContext ;
+  e:feasibleAlternative x:debtAlternative, x:equityAlternative, x:hybridAlternative .
+x:debtAlternative a e:DecisionAlternative .
+x:equityAlternative a e:DecisionAlternative .
+x:hybridAlternative a e:DecisionAlternative .
+x:boardChoice a e:ObservedChoiceRecord ;
+  e:choiceSituation x:fundingDecision ;
+  e:selectedAlternative x:hybridAlternative ;
+  e:choiceSource x:boardMinutes .
+
+# Proposal is information; a previous executed investment is an occurrence.
+x:projectPlan a e:ActivityPlan .
+# Cash retention and payout alternatives are not automatically payments.
+x:payoutDecision a e:DecisionSituation ; e:decisionMaker x:firm ;
+  e:feasibleAlternative x:payoutAlternative, x:retentionAlternative .
+x:payoutAlternative a e:DecisionAlternative .
+x:retentionAlternative a e:DecisionAlternative .
+x:payoutPlan a e:ActivityPlan .
+x:previousPlan a e:ActivityPlan .
+x:previousInvestment a e:InvestmentActivity ;
+  e:realisesActivityPlan x:previousPlan ; e:activityParticipant x:firm .
+
+# Financing instrument, bearer-relative position and promised flow are
+# different entities; none is an actual payment.
+x:bond a e:BondInstrument .
+x:share a e:EquityInstrument .
+x:borrowingPosition a e:FinancialLiabilityPosition ;
+  e:positionBearer x:firm ; e:positionInstrument x:bond ;
+  e:positionContext x:decisionContext .
+x:promisedFlow a e:ScheduledCashFlow ;
+  e:cashFlowInstrument x:bond ; e:cashFlowPayer x:firm ;
+  e:cashFlowPayee x:lender .
+x:ownerInterest a e:BeneficialInterest ;
+  e:rightHolder x:owner ; e:rightContext x:decisionContext .
+x:exposure a e:FinancialExposureRecord ;
+  e:exposurePosition x:borrowingPosition ; e:exposureContext x:decisionContext .
+
+# Same project can support different, attributed valuations. A quotation
+# is not a valuation, and neither implies a realised transaction.
+x:valuationBasisA a e:ValueBasis .
+x:valuationBasisB a e:ValueBasis .
+x:valuationMethodA a e:AssessmentMethod .
+x:valuationMethodB a e:AssessmentMethod .
+x:valuationA a e:ValuationRecord ; e:valueSubject x:project ;
+  e:valueContext x:decisionContext ; e:valueBasis x:valuationBasisA ;
+  e:valuationMethod x:valuationMethodA .
+x:valuationB a e:ValuationRecord ; e:valueSubject x:project ;
+  e:valueContext x:decisionContext ; e:valueBasis x:valuationBasisB ;
+  e:valuationMethod x:valuationMethodB .
+x:quote a e:QuotedPriceRecord ;
+  e:valueSubject x:project ; e:valueContext x:decisionContext .
+
+# An authorised projection is not a realised cash flow or investment outcome.
+x:forecast a e:EconomicForecastRecord ;
+  e:expectationSubject x:project ; e:expectationPeriod x:futurePeriod ;
+  e:expectationIssued x:sourceDate ; e:expectationSource x:forecastReport .
+
+# Cross-domain accounting evidence is a reported measurement, not the
+# financial position itself or a proof of the recorded measurement's accuracy.
+x:accountsSource a e:SourceVersion .
+x:reportingFramework a e:AccountingFramework .
+x:reportedPosition a e:StockMeasurement ;
+  e:measurementSubject x:borrowingPosition ; e:measurementContext x:decisionContext .
+x:statementLine a e:AccountingStatementLine ; e:accLineMeasurement x:reportedPosition .
+x:financialStatement a e:AccountingFinancialStatement ;
+  e:accStatementFramework x:reportingFramework ;
+  e:accStatementPeriod x:futurePeriod ;
+  e:accStatementSource x:accountsSource ;
+  e:accStatementLine x:statementLine .

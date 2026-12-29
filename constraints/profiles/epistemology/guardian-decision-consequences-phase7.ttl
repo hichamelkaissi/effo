@@ -1,0 +1,177 @@
+# EFFO Phase 7: opt-in, non-generative decision/consequence attribution policy.
+# This profile tests descriptions of reliance and subsequent observations.
+# SHACL success does not certify any causal claim or real-world economic fact.
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+c:DecisionConsequenceReviewShape a sh:NodeShape ;
+  sh:targetClass c:DecisionConsequenceReview ;
+  sh:property [ sh:path c:relianceRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianRelianceRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:observedChoice ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ObservedChoiceRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:observedOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:RealisedOutcomeRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:accountabilityRecord ; sh:minCount 1 ; sh:maxCount 1 ; sh:class a:ReassessmentRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:reviewedProposition ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:reviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AssessmentMethod ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:decisionRecordedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path c:outcomeRecordedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path c:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path c:reviewRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path c:assessmentStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "not-assessed"^^xsd:string "reported-association"^^xsd:string "causal-hypothesis-under-review"^^xsd:string ) ] ;
+  sh:property [ sh:path c:associationRecord ; sh:maxCount 1 ; sh:class e:AssociationMechanismRecord ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:causalHypothesis ; sh:maxCount 1 ; sh:class e:CausalMechanismHypothesis ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  sh:property [ sh:path c:competingHypothesis ; sh:class e:CausalMechanismHypothesis ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+  # Require links to the attributed claim and its actual provenance, not merely
+  # a node whose name resembles a published credit-rating assertion.
+  sh:sparql [
+    sh:message "Reliance must cite a typed agent, proposition and attributed assertion with source-version provenance." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this c:relianceRecord ?reliance .
+  FILTER NOT EXISTS {
+    ?reliance a e:GuardianRelianceRecord ; e:guardianReliantAgent ?agent ;
+              e:guardianReliedProposition ?claim ; e:guardianReliedAssertion ?assertion .
+    ?agent a e:EconomicAgent . ?claim a e:Proposition .
+    ?assertion a e:AssertionRecord ; e:assertsContent ?claim ; e:hasProvenance ?provenance .
+    ?provenance a e:ProvenanceRecord ; e:sourceVersion ?src . ?src a e:SourceVersion .
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "The observed decision must identify the same economic agent who relied on the claim and cite its own source." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this c:relianceRecord ?reliance ; c:observedChoice ?choice .
+  FILTER NOT EXISTS {
+    ?reliance e:guardianReliantAgent ?agent .
+    ?choice a e:ObservedChoiceRecord ; e:choiceSituation ?situation ;
+            e:selectedAlternative ?alternative ; e:choiceSource ?source .
+    ?situation a e:DecisionSituation ; e:decisionMaker ?agent .
+    ?alternative a e:DecisionAlternative . ?source a e:SourceVersion .
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "The recorded outcome must have independently identifiable observation provenance, not only a predicted loss or rating assertion." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this c:observedOutcome ?outcome .
+  FILTER NOT EXISTS {
+    ?outcome a e:RealisedOutcomeRecord ; e:outcomeSource ?source ; e:outcomeSubject ?subject .
+    ?source a e:SourceVersion . ?subject a e:Entity .
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Recorded decision, outcome and review dates must be chronologically ordered within this record." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:decisionRecordedOn ?decision ; c:outcomeRecordedOn ?outcome ; c:asOf ?review .
+  FILTER(datatype(?decision) = xsd:date && datatype(?outcome) = xsd:date &&
+         datatype(?review) = xsd:date && (?decision > ?outcome || ?outcome > ?review))
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "The consequence review must not predate the linked human reassessment." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:accountabilityRecord ?reassessment ; c:asOf ?asof .
+  ?reassessment a:reviewedAt ?reviewedAt .
+  FILTER(datatype(?asof) = xsd:date && datatype(?reviewedAt) = xsd:date && ?asof < ?reviewedAt)
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "An explicitly revised disposition must concern the same proposition as this consequence review." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this c:accountabilityRecord ?review ; c:reviewedProposition ?claim .
+  ?review a:revisedDisposition ?disposition .
+  ?disposition e:guardianDispositionProposition ?other .
+  FILTER(?claim != ?other)
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "A reported association requires an attributed association record and identifiable supporting evidence." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:assessmentStatus "reported-association"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this c:associationRecord ?association .
+    ?association a e:AssociationMechanismRecord ; e:mechanismClaim ?claim ;
+                 e:mechanismAttribution ?source ; e:mechanismEvidence ?evidence .
+    ?claim a e:Proposition . ?source a e:SourceVersion .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?provenance .
+    ?provenance a e:SourceVersion .
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "A causal-hypothesis review requires a completed documented reassessment and a sourced model-local hypothesis, not a claim of established causation." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:assessmentStatus "causal-hypothesis-under-review"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this c:accountabilityRecord ?reassessment ; c:causalHypothesis ?hypothesis .
+    ?reassessment a:accountabilityStatus "documented-for-human-review"^^xsd:string .
+    ?hypothesis a e:CausalMechanismHypothesis ; e:mechanismClaim ?claim ;
+                e:mechanismAttribution ?source ; e:mechanismEvidence ?evidence .
+    ?claim a e:Proposition . ?source a e:SourceVersion .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?provenance .
+    ?provenance a e:SourceVersion .
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "A competing causal hypothesis must have its own identified attribution and evidence; it cannot be the identical hypothesis." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+  $this c:competingHypothesis ?competitor .
+  FILTER NOT EXISTS {
+    ?competitor a e:CausalMechanismHypothesis ; e:mechanismClaim ?claim ;
+                e:mechanismAttribution ?source ; e:mechanismEvidence ?evidence .
+    ?claim a e:Proposition . ?source a e:SourceVersion .
+    ?evidence a e:EvidenceItem ; e:evidenceSource ?provenance .
+    ?provenance a e:SourceVersion .
+    FILTER NOT EXISTS { $this c:causalHypothesis ?competitor }
+  }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Not-assessed status cannot silently carry an association or causal explanation as if it were reviewed." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:assessmentStatus "not-assessed"^^xsd:string .
+  { $this c:associationRecord ?association }
+  UNION { $this c:causalHypothesis ?hypothesis }
+  UNION { $this c:competingHypothesis ?competitor }
+}"""
+  ] ;
+  sh:sparql [
+    sh:message "Reported-association status cannot silently include a causal hypothesis or competing causal theory." ;
+    sh:select """PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this c:assessmentStatus "reported-association"^^xsd:string .
+  { $this c:causalHypothesis ?hypothesis }
+  UNION { $this c:competingHypothesis ?competitor }
+}"""
+  ] .

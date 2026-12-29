@@ -1,0 +1,160 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/signalling-screening> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/signalling-screening/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/game-information-structures> ;
+ rdfs:label "EFFO Phase 3.8c signalling and screening"@en ;
+ rdfs:comment "Model-dependent signalling, screening, hidden characteristics, incentive constraints and conditional results without converting model predictions into empirical truths."@en .
+
+e:SignallingGame a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingGame"@en ; rdfs:comment "An asymmetric-information strategic environment in which the sender chooses a potentially informative signal or action."@en .
+
+e:ScreeningGame a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScreeningGame"@en ; rdfs:comment "An asymmetric-information strategic environment in which an informed party selects from contracts or alternatives offered by another participant."@en .
+
+e:PrivateTypeSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PrivateTypeSpecification"@en ; rdfs:comment "A type attributed to a participant in a specified model; not an observed characteristic of a real person or firm."@en .
+
+e:SenderRoleAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SenderRoleAttribution"@en ; rdfs:comment "A model-specific attribution of the signalling sender role."@en .
+
+e:ReceiverRoleAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ReceiverRoleAttribution"@en ; rdfs:comment "A model-specific attribution of the signalling receiver role."@en .
+
+e:SignalChoice a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignalChoice"@en ; rdfs:comment "A candidate signal or signalling action available under model-specific costs."@en .
+
+e:SignalCostSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignalCostSpecification"@en ; rdfs:comment "Model-specific description of a signal cost conditioned on an attributed type."@en .
+
+e:SenderTypeContingentStrategy a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SenderTypeContingentStrategy"@en ; rdfs:comment "A model strategy mapping sender types to signalling choices."@en .
+
+e:ReceiverResponseRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ReceiverResponseRule"@en ; rdfs:comment "A model strategy mapping information or signals to receiver responses."@en .
+
+e:ScreeningContract a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScreeningContract"@en ; rdfs:comment "An abstract contract or allocation in a screening mechanism."@en .
+
+e:ScreeningMenu a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ScreeningMenu"@en ; rdfs:comment "A menu of possible contracts offered under a specified screening model."@en .
+
+e:SeparationClassification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SeparationClassification"@en ; rdfs:comment "A claim that different specified types choose distinct signals or contracts under a model."@en .
+
+e:PoolingClassification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "PoolingClassification"@en ; rdfs:comment "A claim that multiple specified types choose the same signal or contract under a model."@en .
+
+e:IncentiveCompatibilityCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "IncentiveCompatibilityCondition"@en ; rdfs:comment "A model-relative constraint concerning profitable misreporting or deviation by a specified type."@en .
+
+e:ParticipationCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ParticipationCondition"@en ; rdfs:comment "A model-relative participation or individual-rationality condition."@en .
+
+e:OffPathBeliefSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "OffPathBeliefSpecification"@en ; rdfs:comment "An attributed receiver belief after a signal not observed along a specified candidate path."@en .
+
+e:AdverseSelectionMechanism a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AdverseSelectionMechanism"@en ; rdfs:comment "A modelled selection mechanism driven by asymmetric information about hidden characteristics."@en .
+
+e:MoralHazardMechanism a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "MoralHazardMechanism"@en ; rdfs:comment "A modelled incentive mechanism driven by hidden action or imperfectly observable effort."@en .
+
+e:SignallingCandidateOutcome a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingCandidateOutcome"@en ; rdfs:comment "A proposed sender-receiver strategy and belief configuration, not automatically an equilibrium."@en .
+
+e:SignallingConditionalRule a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingConditionalRule"@en ; rdfs:comment "A sourced conditional result for signalling, screening or incentive compatibility."@en .
+
+e:SignallingConditionalApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SignallingConditionalApplication"@en ; rdfs:comment "A model-contextual assessment of whether all premises of a signalling result are adopted."@en .
+
+e:ssGameModel a owl:ObjectProperty ; rdfs:domain e:SignallingGame ; rdfs:range e:ModelSpecification ; rdfs:label "ssGameModel"@en ; rdfs:comment "Model specifying a signalling game."@en .
+
+e:ssScreeningModel a owl:ObjectProperty ; rdfs:domain e:ScreeningGame ; rdfs:range e:ModelSpecification ; rdfs:label "ssScreeningModel"@en ; rdfs:comment "Model specifying a screening game."@en .
+
+e:ssTypeModel a owl:ObjectProperty ; rdfs:domain e:PrivateTypeSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "ssTypeModel"@en ; rdfs:comment "Model attributing the type."@en .
+
+e:ssTypeHolder a owl:ObjectProperty ; rdfs:domain e:PrivateTypeSpecification ; rdfs:range e:GameParticipantAttribution ; rdfs:label "ssTypeHolder"@en ; rdfs:comment "Model participant to which a type is attributed."@en .
+
+e:ssTypeContent a owl:ObjectProperty ; rdfs:domain e:PrivateTypeSpecification ; rdfs:range e:Proposition ; rdfs:label "ssTypeContent"@en ; rdfs:comment "Proposition specifying type properties."@en .
+
+e:ssSenderModel a owl:ObjectProperty ; rdfs:domain e:SenderRoleAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "ssSenderModel"@en ; rdfs:comment "Model in which sender role is attributed."@en .
+
+e:ssSenderParticipant a owl:ObjectProperty ; rdfs:domain e:SenderRoleAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "ssSenderParticipant"@en ; rdfs:comment "Participant occupying sender role."@en .
+
+e:ssReceiverModel a owl:ObjectProperty ; rdfs:domain e:ReceiverRoleAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "ssReceiverModel"@en ; rdfs:comment "Model in which receiver role is attributed."@en .
+
+e:ssReceiverParticipant a owl:ObjectProperty ; rdfs:domain e:ReceiverRoleAttribution ; rdfs:range e:GameParticipantAttribution ; rdfs:label "ssReceiverParticipant"@en ; rdfs:comment "Participant occupying receiver role."@en .
+
+e:ssSignalModel a owl:ObjectProperty ; rdfs:domain e:SignalChoice ; rdfs:range e:ModelSpecification ; rdfs:label "ssSignalModel"@en ; rdfs:comment "Model in which signal is available."@en .
+
+e:ssSignalContent a owl:ObjectProperty ; rdfs:domain e:SignalChoice ; rdfs:range e:Proposition ; rdfs:label "ssSignalContent"@en ; rdfs:comment "Proposition specifying signal or its interpretation."@en .
+
+e:ssCostModel a owl:ObjectProperty ; rdfs:domain e:SignalCostSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "ssCostModel"@en ; rdfs:comment "Model indexing the signal cost."@en .
+
+e:ssCostType a owl:ObjectProperty ; rdfs:domain e:SignalCostSpecification ; rdfs:range e:PrivateTypeSpecification ; rdfs:label "ssCostType"@en ; rdfs:comment "Type for which signal cost is specified."@en .
+
+e:ssCostSignal a owl:ObjectProperty ; rdfs:domain e:SignalCostSpecification ; rdfs:range e:SignalChoice ; rdfs:label "ssCostSignal"@en ; rdfs:comment "Signal to which cost is attributed."@en .
+
+e:ssCostClaim a owl:ObjectProperty ; rdfs:domain e:SignalCostSpecification ; rdfs:range e:Proposition ; rdfs:label "ssCostClaim"@en ; rdfs:comment "Claim specifying cost functional or numerical value."@en .
+
+e:ssStrategyModel a owl:ObjectProperty ; rdfs:domain e:SenderTypeContingentStrategy ; rdfs:range e:ModelSpecification ; rdfs:label "ssStrategyModel"@en ; rdfs:comment "Model indexing type-contingent strategy."@en .
+
+e:ssStrategySender a owl:ObjectProperty ; rdfs:domain e:SenderTypeContingentStrategy ; rdfs:range e:SenderRoleAttribution ; rdfs:label "ssStrategySender"@en ; rdfs:comment "Sender attribution using this strategy."@en .
+
+e:ssStrategyType a owl:ObjectProperty ; rdfs:domain e:SenderTypeContingentStrategy ; rdfs:range e:PrivateTypeSpecification ; rdfs:label "ssStrategyType"@en ; rdfs:comment "Type to which strategy applies."@en .
+
+e:ssStrategySignal a owl:ObjectProperty ; rdfs:domain e:SenderTypeContingentStrategy ; rdfs:range e:SignalChoice ; rdfs:label "ssStrategySignal"@en ; rdfs:comment "Signal selected by strategy."@en .
+
+e:ssResponseModel a owl:ObjectProperty ; rdfs:domain e:ReceiverResponseRule ; rdfs:range e:ModelSpecification ; rdfs:label "ssResponseModel"@en ; rdfs:comment "Model indexing receiver response."@en .
+
+e:ssResponseReceiver a owl:ObjectProperty ; rdfs:domain e:ReceiverResponseRule ; rdfs:range e:ReceiverRoleAttribution ; rdfs:label "ssResponseReceiver"@en ; rdfs:comment "Receiver following response rule."@en .
+
+e:ssResponseSignal a owl:ObjectProperty ; rdfs:domain e:ReceiverResponseRule ; rdfs:range e:SignalChoice ; rdfs:label "ssResponseSignal"@en ; rdfs:comment "Signal conditioning receiver response."@en .
+
+e:ssResponseClaim a owl:ObjectProperty ; rdfs:domain e:ReceiverResponseRule ; rdfs:range e:Proposition ; rdfs:label "ssResponseClaim"@en ; rdfs:comment "Claim describing the induced receiver action."@en .
+
+e:ssContractModel a owl:ObjectProperty ; rdfs:domain e:ScreeningContract ; rdfs:range e:ModelSpecification ; rdfs:label "ssContractModel"@en ; rdfs:comment "Model defining contract."@en .
+
+e:ssContractClaim a owl:ObjectProperty ; rdfs:domain e:ScreeningContract ; rdfs:range e:Proposition ; rdfs:label "ssContractClaim"@en ; rdfs:comment "Claim specifying contractual terms."@en .
+
+e:ssMenuModel a owl:ObjectProperty ; rdfs:domain e:ScreeningMenu ; rdfs:range e:ModelSpecification ; rdfs:label "ssMenuModel"@en ; rdfs:comment "Model defining menu."@en .
+
+e:ssMenuContract a owl:ObjectProperty ; rdfs:domain e:ScreeningMenu ; rdfs:range e:ScreeningContract ; rdfs:label "ssMenuContract"@en ; rdfs:comment "Contract in the offered menu."@en .
+
+e:ssClassificationModel a owl:ObjectProperty ; rdfs:domain e:SeparationClassification ; rdfs:range e:ModelSpecification ; rdfs:label "ssClassificationModel"@en ; rdfs:comment "Model in which separation is claimed."@en .
+
+e:ssClassificationClaim a owl:ObjectProperty ; rdfs:domain e:SeparationClassification ; rdfs:range e:Proposition ; rdfs:label "ssClassificationClaim"@en ; rdfs:comment "Claim defining separation and relevant type set."@en .
+
+e:ssPoolingModel a owl:ObjectProperty ; rdfs:domain e:PoolingClassification ; rdfs:range e:ModelSpecification ; rdfs:label "ssPoolingModel"@en ; rdfs:comment "Model in which pooling is claimed."@en .
+
+e:ssPoolingClaim a owl:ObjectProperty ; rdfs:domain e:PoolingClassification ; rdfs:range e:Proposition ; rdfs:label "ssPoolingClaim"@en ; rdfs:comment "Claim defining pooling for a specified type set."@en .
+
+e:ssICModel a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityCondition ; rdfs:range e:ModelSpecification ; rdfs:label "ssICModel"@en ; rdfs:comment "Model of incentive-compatibility condition."@en .
+
+e:ssICType a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityCondition ; rdfs:range e:PrivateTypeSpecification ; rdfs:label "ssICType"@en ; rdfs:comment "Type whose incentive constraint is assessed."@en .
+
+e:ssICClaim a owl:ObjectProperty ; rdfs:domain e:IncentiveCompatibilityCondition ; rdfs:range e:Proposition ; rdfs:label "ssICClaim"@en ; rdfs:comment "Explicit incentive-compatibility inequality or condition."@en .
+
+e:ssParticipationModel a owl:ObjectProperty ; rdfs:domain e:ParticipationCondition ; rdfs:range e:ModelSpecification ; rdfs:label "ssParticipationModel"@en ; rdfs:comment "Model of participation constraint."@en .
+
+e:ssParticipationType a owl:ObjectProperty ; rdfs:domain e:ParticipationCondition ; rdfs:range e:PrivateTypeSpecification ; rdfs:label "ssParticipationType"@en ; rdfs:comment "Type whose participation is evaluated."@en .
+
+e:ssParticipationClaim a owl:ObjectProperty ; rdfs:domain e:ParticipationCondition ; rdfs:range e:Proposition ; rdfs:label "ssParticipationClaim"@en ; rdfs:comment "Participation claim and outside option."@en .
+
+e:ssOffPathModel a owl:ObjectProperty ; rdfs:domain e:OffPathBeliefSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "ssOffPathModel"@en ; rdfs:comment "Model of off-path belief."@en .
+
+e:ssOffPathReceiver a owl:ObjectProperty ; rdfs:domain e:OffPathBeliefSpecification ; rdfs:range e:ReceiverRoleAttribution ; rdfs:label "ssOffPathReceiver"@en ; rdfs:comment "Receiver assigned the off-path belief."@en .
+
+e:ssOffPathSignal a owl:ObjectProperty ; rdfs:domain e:OffPathBeliefSpecification ; rdfs:range e:SignalChoice ; rdfs:label "ssOffPathSignal"@en ; rdfs:comment "Off-path signal conditioning the belief."@en .
+
+e:ssOffPathBelief a owl:ObjectProperty ; rdfs:domain e:OffPathBeliefSpecification ; rdfs:range e:GamePosteriorBelief ; rdfs:label "ssOffPathBelief"@en ; rdfs:comment "Explicit belief attributed off the proposed equilibrium path."@en .
+
+e:ssOutcomeModel a owl:ObjectProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range e:ModelSpecification ; rdfs:label "ssOutcomeModel"@en ; rdfs:comment "Model to which candidate belongs."@en .
+
+e:ssOutcomeSenderStrategy a owl:ObjectProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range e:SenderTypeContingentStrategy ; rdfs:label "ssOutcomeSenderStrategy"@en ; rdfs:comment "Sender strategy used by candidate."@en .
+
+e:ssOutcomeReceiverResponse a owl:ObjectProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range e:ReceiverResponseRule ; rdfs:label "ssOutcomeReceiverResponse"@en ; rdfs:comment "Receiver response used by candidate."@en .
+
+e:ssOutcomeBelief a owl:ObjectProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range e:GamePosteriorBelief ; rdfs:label "ssOutcomeBelief"@en ; rdfs:comment "Receiver belief associated with candidate."@en .
+
+e:ssRulePremise a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:Proposition ; rdfs:label "ssRulePremise"@en ; rdfs:comment "Registered premise of conditional result."@en .
+
+e:ssRuleConclusion a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:Proposition ; rdfs:label "ssRuleConclusion"@en ; rdfs:comment "Conclusion conditional on adopted premises."@en .
+
+e:ssRuleSource a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalRule ; rdfs:range e:SourceVersion ; rdfs:label "ssRuleSource"@en ; rdfs:comment "Versioned source for conditional result."@en .
+
+e:ssApplicationModel a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:ModelSpecification ; rdfs:label "ssApplicationModel"@en ; rdfs:comment "Model in which rule is assessed."@en .
+
+e:ssApplicationRule a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:SignallingConditionalRule ; rdfs:label "ssApplicationRule"@en ; rdfs:comment "Rule being assessed."@en .
+
+e:ssApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "ssApplicationAssessment"@en ; rdfs:comment "Assessment of a registered premise."@en .
+
+e:ssApplicationContext a owl:ObjectProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "ssApplicationContext"@en ; rdfs:comment "Epistemic context for assessment."@en .
+
+e:ssOutcomeStatus a owl:DatatypeProperty ; rdfs:domain e:SignallingCandidateOutcome ; rdfs:range xsd:string ; rdfs:label "ssOutcomeStatus"@en ; rdfs:comment "Status of candidate: proposed, checked-in-model or unresolved. Not a claim of real-world equilibrium."@en .
+
+e:ssApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:SignallingConditionalApplication ; rdfs:range xsd:string ; rdfs:label "ssApplicationStatus"@en ; rdfs:comment "Premise status: assumptions-satisfied, assumptions-violated, unresolved."@en .

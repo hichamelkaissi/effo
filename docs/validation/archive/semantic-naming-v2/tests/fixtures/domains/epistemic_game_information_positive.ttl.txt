@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/game-theory/> .
+@prefix t: <https://w3id.org/effo/fixture/domains/epistemic-information/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic examples. Reuse the game-theory fixture's explicitly typed model and agents.
+t:knowledgeClaim a e:Proposition .
+t:beliefClaim a e:Proposition .
+t:priorClaim a e:Proposition .
+t:conditionalPremise a e:Proposition .
+t:conditionalConclusion a e:Proposition .
+t:informationClaim a e:Proposition .
+t:posteriorClaim a e:Proposition .
+t:likelihoodClaim a e:Proposition .
+t:disclosureClaim a e:Proposition .
+t:secondPremise a e:Proposition .
+
+t:space a e:EpistemicStateSpace ; e:egtStateSpaceModel f:model .
+t:accessibility a e:EpistemicAccessibilityRelation ; e:egtAccessibilityModel f:model ; e:egtAccessibilityHolder f:modelParticipant .
+t:knowledge a e:AgentKnowledgeAttribution ; e:egtEpistemicModel f:model ; e:egtEpistemicHolder f:modelParticipant ; e:egtEpistemicContent t:knowledgeClaim ; e:egtEpistemicAccessibility t:accessibility .
+t:belief a e:AgentBeliefOperatorAttribution ; e:egtBeliefModel f:model ; e:egtBeliefHolder f:modelParticipant ; e:egtBeliefContent t:beliefClaim .
+t:nested a e:NestedEpistemicAttribution ; e:egtNestedModel f:model ; e:egtNestedHolder f:modelParticipant ; e:egtNestedAbout t:belief ; e:egtNestingDepth "2"^^xsd:positiveInteger .
+t:everyone a e:EveryoneKnowsAttribution ; e:egtGroupModel f:model ; e:egtGroupContent t:knowledgeClaim ; e:egtGroupParticipant f:modelParticipant .
+t:common a e:CommonKnowledgeAttribution ; e:egtCommonModel f:model ; e:egtCommonContent t:knowledgeClaim ; e:egtCommonParticipant f:modelParticipant .
+t:prior a e:CommonPriorHypothesis ; e:egtPriorModel f:model ; e:egtPriorClaim t:priorClaim ; e:egtPriorParticipant f:modelParticipant .
+t:epistemicVerification a e:EpistemicVerificationAssessment ; e:egtVerificationModel f:model ; e:egtVerificationClaim t:knowledgeClaim ; e:egtVerificationContext f:context ; e:egtVerificationStatus "unresolved"^^xsd:string .
+t:epistemicRule a e:EpistemicConditionalRule ; e:egtRulePremise t:conditionalPremise ; e:egtRuleConclusion t:conditionalConclusion ; e:egtRuleSource f:source .
+t:epistemicAssessment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition t:conditionalPremise ; e:assumptionDisposition "adopted"^^xsd:string .
+t:epistemicApplication a e:EpistemicConditionalApplication ; e:egtApplicationModel f:model ; e:egtApplicationRule t:epistemicRule ; e:egtApplicationAssessment t:epistemicAssessment ; e:egtApplicationContext f:context ; e:egtApplicationStatus "assumptions-satisfied"^^xsd:string .
+
+t:partition a e:GameInformationPartition ; e:gisPartitionModel f:model ; e:gisPartitionAgent f:modelParticipant ; e:gisPartitionSpace t:space .
+t:privateSignal a e:GamePrivateSignal, e:GameSignalSpecification ; e:gisSignalModel f:model ; e:gisSignalClaim t:informationClaim ; e:gisSignalAudience f:modelParticipant .
+t:publicSignal a e:GamePublicSignal, e:GameSignalSpecification ; e:gisSignalModel f:model ; e:gisSignalClaim t:informationClaim ; e:gisSignalAudience f:modelParticipant .
+t:distribution a e:GameSignalDistribution ; e:gisDistributionModel f:model ; e:gisDistributionSignal t:privateSignal ; e:gisDistributionClaim t:likelihoodClaim .
+t:observation a e:GameInformationObservation ; e:gisObservationModel f:model ; e:gisObservationParticipant f:modelParticipant ; e:gisObservationSignal t:privateSignal .
+t:posterior a e:GamePosteriorBelief ; e:gisPosteriorModel f:model ; e:gisPosteriorHolder f:modelParticipant ; e:gisPosteriorClaim t:posteriorClaim .
+t:informationRule a e:GameInformationConditionalRule ; e:gisRulePremise t:conditionalPremise ; e:gisRuleConclusion t:posteriorClaim ; e:gisRuleSource f:source .
+t:update a e:GameBayesianUpdate ; e:gisUpdateModel f:model ; e:gisUpdatePrior f:belief ; e:gisUpdateObservation t:observation ; e:gisUpdatePosterior t:posterior ; e:gisUpdateRule t:informationRule ; e:gisUpdateStatus "proposed"^^xsd:string .
+t:disclosure a e:GameDisclosurePolicy ; e:gisDisclosureModel f:model ; e:gisDisclosureSignal t:publicSignal ; e:gisDisclosureClaim t:disclosureClaim .
+t:informationAssessment a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition t:conditionalPremise ; e:assumptionDisposition "adopted"^^xsd:string .
+t:informationApplication a e:GameInformationConditionalApplication ; e:gisApplicationModel f:model ; e:gisApplicationRule t:informationRule ; e:gisApplicationAssessment t:informationAssessment ; e:gisApplicationContext f:context ; e:gisApplicationStatus "assumptions-satisfied"^^xsd:string .

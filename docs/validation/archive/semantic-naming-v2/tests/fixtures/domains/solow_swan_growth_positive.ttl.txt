@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix s: <urn:effo:solow-case/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+s:romer a e:SourceVersion ; e:sourceIdentifier "Romer 2019, Advanced Macroeconomics, fifth edition, Ch. 1, sections 1.2-1.4"^^xsd:string .
+s:family a e:MacroeconomicModelFamily .
+s:context a e:EpistemicEvaluationContext .
+s:method a e:AssessmentMethod .
+s:model a e:SolowSwanModel ; e:mmFamily s:family ; e:mmSource s:romer ; e:mmModelIdentifier "solow-continuous-time-exogenous-saving"^^xsd:string ; e:mmAssumption s:exogenousSaving ; e:solowProduction s:production ; e:solowDynamics s:dynamics ; e:solowParameter s:savingRate ; e:solowParameter s:labourRate ; e:solowParameter s:technologyRate ; e:solowParameter s:depreciationRate ; e:solowCandidate s:steady .
+s:exogenousSaving a e:MacroStructuralAssumption ; e:mmAssumptionModel s:model .
+s:production a e:SolowProductionFunction ; e:solowModelOfFunction s:model ; e:solowProductionExpression "Y(t)=F(K(t),A(t)L(t))"^^xsd:string ; e:solowAssumptionDescription "Constant returns in capital and effective labour, positive diminishing marginal product of capital, with specified Inada regularity where used."^^xsd:string .
+s:dynamics a e:SolowDynamicLaw ; e:solowModelOfDynamics s:model ; e:solowEquation "dk/dt = s*f(k) - (n+g+delta)*k"^^xsd:string .
+s:savingRate a e:SolowGrowthParameter ; e:solowModelOfParameter s:model ; e:solowParameterName "saving_rate"^^xsd:string ; e:solowParameterValue "0.2"^^xsd:decimal .
+s:labourRate a e:SolowGrowthParameter ; e:solowModelOfParameter s:model ; e:solowParameterName "labour_growth"^^xsd:string .
+s:technologyRate a e:SolowGrowthParameter ; e:solowModelOfParameter s:model ; e:solowParameterName "technology_growth"^^xsd:string .
+s:depreciationRate a e:SolowGrowthParameter ; e:solowModelOfParameter s:model ; e:solowParameterName "depreciation_rate"^^xsd:string .
+s:capitalPerEffectiveLabour a e:SolowVariableSpecification ; e:solowModelOfVariable s:model ; e:solowVariableSymbol "k"^^xsd:string ; e:solowVariableMeaning "K/(AL): capital per unit of effective labour, not capital per worker"^^xsd:string .
+s:steady a e:SolowBalancedGrowthCandidate ; e:mmCandidateModel s:model ; e:solowModelOfCandidate s:model ; e:solowCandidateStatus "candidate"^^xsd:string .
+s:conditionalClaim a e:SolowComparativeStaticClaim ; e:mmClaimModel s:model ; e:mmClaimSource s:romer ; e:mmClaimPremise s:exogenousSaving ; e:mmClaimKind "comparative-static"^^xsd:string ; e:solowClaimScope "A higher exogenous saving rate increases steady-state capital per effective worker under stated baseline conditions, not the long-run technology growth rate and not a universal cross-country convergence claim."^^xsd:string ; e:solowClaimCandidate s:steady .
+s:empiricalConclusion a e:Proposition .
+s:transfer a e:SolowEmpiricalTransferAssessment ; e:solowTransferClaim s:conditionalClaim ; e:solowTransferContext s:context ; e:solowTransferStatus "unresolved"^^xsd:string ; e:solowTransferLimitations "No independent evidence yet warrants using the model theorem to conclude that actual countries converge."^^xsd:string ; e:solowTransferWarrant s:transferWarrant .
+s:transferWarrant a e:GuardianInferenceWarrant ; e:guardianWarrantPremise s:conditionalClaim ; e:guardianWarrantConclusion s:empiricalConclusion ; e:guardianWarrantContext s:context ; e:guardianWarrantDisposition "unresolved"^^xsd:string ; e:guardianWarrantLimitation "Empirical application is unresolved; population heterogeneity, human capital, institutions and technology may differ."^^xsd:string .
+s:calibration a e:SolowCalibration ; e:solowCalibrationModel s:model ; e:solowCalibrationSource s:romer ; e:solowCalibrationMethod "Illustrative synthetic saving rate; no empirical calibration performed."^^xsd:string .
+s:sensitivity a e:SolowSensitivityAssessment ; e:solowSensitivityClaim s:conditionalClaim ; e:solowSensitivityAssumption s:exogenousSaving ; e:solowSensitivityResult "Sensitivity outcome unverified."^^xsd:string .

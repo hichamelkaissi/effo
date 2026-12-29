@@ -1,0 +1,19 @@
+# Authored examples; not evidence from actual institutions or external studies.
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:ief6:fixture:> .
+
+h:finance a e:InterdisciplinaryScenarioDescription ; e:ief6ScenarioContext h:financeContext ; e:ief6ScenarioModel h:financeModel ; e:ief6ScenarioSource h:illustrativeSource ; e:ief6ScenarioView h:financeView ; e:ief6ScenarioDisturbance h:fundingShock ; e:ief6ScenarioMechanism h:crisis ; e:ief6ScenarioIntervention h:facility .
+h:financeView a e:ScopedNetworkViewDescription, e:InternationalFinancialNetworkView ; e:ief5ViewContext h:financeContext ; e:ief5ViewLink h:fin1, h:fin2 .
+h:fin1 a e:ScopedNetworkLinkDescription, e:CrossBorderNetworkLinkDescription ; e:ief5LinkFrom h:bank ; e:ief5LinkTo h:borrower ; e:ief5LinkContext h:financeContext ; e:ief5LinkSource h:illustrativeSource .
+h:fin2 a e:ScopedNetworkLinkDescription, e:CrossBorderNetworkLinkDescription ; e:ief5LinkFrom h:borrower ; e:ief5LinkTo h:fund ; e:ief5LinkContext h:financeContext ; e:ief5LinkSource h:illustrativeSource .
+h:fundingShock a e:DisturbanceDescription ; e:ief6DisturbanceSubject h:borrower .
+h:crisis a e:InternationalCrisisAssessment ; e:externalMechanismPremise h:fundingConstraintPremise ; e:externalMechanismConclusion h:possibleAdjustment ; e:ief6AssessmentExposure h:reportedExposure .
+h:reportedExposure a e:InternationalExposureDescription .
+h:facility a e:PolicyInterventionDescription ; e:ief6InterventionContext h:financeContext ; e:ief6InterventionTarget h:borrower .
+h:policyEffect a e:PolicyEffectAssessment ; e:ief6HypothesisContext h:financeContext ; e:ief6HypothesisModel h:financeModel ; e:ief6EffectIntervention h:facility ; e:ief6HypothesisPremise h:eligibility ; e:ief6HypothesisConclusion h:possibleRelief .
+
+h:care a e:InterdisciplinaryScenarioDescription ; e:ief6ScenarioContext h:careContext ; e:ief6ScenarioModel h:careModel ; e:ief6ScenarioView h:careView ; e:ief6ScenarioDisturbance h:supplyShock .
+h:careView a e:ScopedNetworkViewDescription ; e:ief5ViewContext h:careContext ; e:ief5ViewLink h:care1, h:care2 .
+h:care1 a e:ScopedNetworkLinkDescription ; e:ief5LinkFrom h:hospital ; e:ief5LinkTo h:pharmacy ; e:ief5LinkContext h:careContext .
+h:care2 a e:ScopedNetworkLinkDescription ; e:ief5LinkFrom h:pharmacy ; e:ief5LinkTo h:supplier ; e:ief5LinkContext h:careContext .
+h:supplyShock a e:DisturbanceDescription ; e:ief6DisturbanceSubject h:pharmacy .

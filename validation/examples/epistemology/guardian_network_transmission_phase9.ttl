@@ -1,0 +1,78 @@
+# Wholly synthetic network record. Parse with Phase 5-8 fixture predecessors.
+# Exposure links describe recorded or hypothesised financial interdependence,
+# not established obligations, losses, defaults, or actual contagion.
+@prefix t: <urn:effo:guardian-transmission:phase9:> .
+@prefix i: <urn:effo:guardian-identification:phase8:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:guardian-review-phase5-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:intermediaryBank a e:EconomicAgent .
+x:fundingBank a e:EconomicAgent .
+x:counterpartyStatement a e:SourceVersion .
+x:interbankContractExcerpt a e:EvidenceItem ; e:evidenceSource x:counterpartyStatement .
+x:crossFundingDisclosure a e:EvidenceItem ; e:evidenceSource x:bankDisclosure .
+x:bankIntermediaryExposure a e:FinancialExposureRecord .
+x:intermediaryFundingExposure a e:FinancialExposureRecord .
+
+# Direction denotes a *proposed channel of loss or funding stress*,
+# not necessarily the direction of a legal liability or contractual payment.
+x:bankToIntermediary a t:NetworkExposureLink ;
+  t:fromInstitution x:lendingBank ; t:toInstitution x:intermediaryBank ;
+  t:exposureRecord x:bankIntermediaryExposure ;
+  t:linkEvidence x:interbankContractExcerpt ; t:linkSource x:counterpartyStatement ;
+  t:linkChannel "credit"^^xsd:string ; t:linkStatus "reported"^^xsd:string .
+x:intermediaryToFunding a t:NetworkExposureLink ;
+  t:fromInstitution x:intermediaryBank ; t:toInstitution x:fundingBank ;
+  t:exposureRecord x:intermediaryFundingExposure ;
+  t:linkEvidence x:crossFundingDisclosure ; t:linkSource x:bankDisclosure ;
+  t:linkChannel "funding"^^xsd:string ; t:linkStatus "disputed"^^xsd:string .
+
+x:networkShockModel a e:ModelSpecification .
+x:networkShockPremise a e:Proposition .
+x:networkShockEvidence a e:EvidenceItem ; e:evidenceSource x:independentStressTest .
+x:networkMechanismClaim a e:Proposition .
+x:networkMechanism a e:CausalMechanismHypothesis ;
+  e:mechanismClaim x:networkMechanismClaim ;
+  e:mechanismAttribution x:independentStressTest ;
+  e:mechanismEvidence x:networkShockEvidence .
+
+x:conditionalNetworkShock a t:NetworkShockScenario ;
+  t:scenarioSeed x:lendingBank ; t:scenarioTarget x:fundingBank ;
+  t:scenarioModel x:networkShockModel ;
+  t:scenarioSource x:independentStressTest ;
+  t:scenarioAssumption x:networkShockPremise ;
+  t:scenarioEvidence x:networkShockEvidence ;
+  t:scenarioStatus "model-only"^^xsd:string ;
+  t:scenarioLimitations "A stylised two-link funding and credit stress experiment; no empirical default cascade, propagation probability or causal effect is established."^^xsd:string .
+
+x:networkOnly a t:NetworkTransmissionReview ;
+  t:identificationReview x:unidentifiedReview ; t:consequenceReview x:unassessedCase ;
+  t:seedInstitution x:lendingBank ; t:affectedInstitution x:fundingBank ;
+  t:link x:bankToIntermediary, x:intermediaryToFunding ;
+  t:reviewSource x:counterpartyStatement ; t:reviewMethod x:reviewProcedure ;
+  t:asOf "2026-12-10"^^xsd:date ;
+  t:assessmentStatus "network-description-only"^^xsd:string ;
+  t:limitations "A documented possible path is not proof that a shock could or did propagate along it."^^xsd:string .
+
+x:networkHypothesis a t:NetworkTransmissionReview ;
+  t:identificationReview x:conditionalIdentification ; t:consequenceReview x:causalCase ;
+  t:seedInstitution x:lendingBank ; t:affectedInstitution x:fundingBank ;
+  t:link x:bankToIntermediary, x:intermediaryToFunding ;
+  t:reviewSource x:independentStressTest ; t:reviewMethod x:reviewProcedure ;
+  t:asOf "2026-12-10"^^xsd:date ;
+  t:assessmentStatus "hypothesised-path-under-review"^^xsd:string ;
+  t:mechanism x:networkMechanism ;
+  t:limitations "A stress propagation mechanism is proposed without verifying independence of counterparties, a loss-given-default model, or actual contagion."^^xsd:string .
+
+x:networkSimulation a t:NetworkTransmissionReview ;
+  t:identificationReview x:conditionalIdentification ; t:consequenceReview x:causalCase ;
+  t:seedInstitution x:lendingBank ; t:affectedInstitution x:fundingBank ;
+  t:link x:bankToIntermediary, x:intermediaryToFunding ;
+  t:reviewSource x:independentStressTest ; t:reviewMethod x:reviewProcedure ;
+  t:asOf "2026-12-10"^^xsd:date ;
+  t:assessmentStatus "simulation-conditional"^^xsd:string ;
+  t:mechanism x:networkMechanism ;
+  t:shockScenario x:conditionalNetworkShock ;
+  t:disputedLinkTreatment "The intermediary-funding link is disputed and included only as an explicit scenario assumption; outputs cannot be treated as observed contagion."^^xsd:string ;
+  t:limitations "Any model output is conditional on exposure interpretation, liquidity buffers and the assumed propagation mechanism; no world-level facts are certified."^^xsd:string .

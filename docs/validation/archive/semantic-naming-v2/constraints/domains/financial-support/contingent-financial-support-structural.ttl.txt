@@ -1,0 +1,21 @@
+# Phase 6 optional, open-world-compatible SHACL structural checking.
+# No mandatory property counts, provider types, contract design or positivity assumptions.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:financial-support:phase6:> .
+
+s:SpecificationShape a sh:NodeShape ; sh:targetClass e:ContingentFinancialSupportSpecification ;
+ sh:property [ sh:path e:cfSupportSource ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:cfSupportProvider ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:cfSupportBeneficiary ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:cfSupportCondition ; sh:class e:InformationContent ] ;
+ sh:property [ sh:path e:cfSupportRelatedInstrument ; sh:class e:FinancialInstrument ] ;
+ sh:property [ sh:path e:cfSupportRelatedAgreement ; sh:class e:EconomicAgreement ] ;
+ sh:property [ sh:path e:cfSupportNominalValueRecord ; sh:class e:MonetaryValueRecord ] ;
+ sh:property [ sh:path [ sh:inversePath e:cfSupportAssessmentOf ] ; sh:class e:FinancialSupportAvailabilityAssessment ] .
+
+s:AssessmentShape a sh:NodeShape ; sh:targetClass e:FinancialSupportAvailabilityAssessment ;
+ sh:property [ sh:path e:cfSupportAssessmentOf ; sh:class e:ContingentFinancialSupportSpecification ] ;
+ sh:property [ sh:path e:cfSupportAssessmentSource ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:cfSupportAssessmentModel ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:cfSupportAssessedAmount ; sh:class e:MonetaryValueRecord ] .

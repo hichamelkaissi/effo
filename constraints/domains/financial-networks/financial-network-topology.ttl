@@ -1,0 +1,68 @@
+# Opt-in, non-generative SHACL validation for attributed Phase 3 network interpretations.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix s: <urn:effo:financial-network:phase3:> .
+
+s:LayerShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLayer ;
+ sh:property [ sh:path e:financialNetworkLayerSnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ] ;
+ sh:property [ sh:path e:financialNetworkLayerSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:financialNetworkLayerChannel ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkLayerAsOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+ sh:sparql [ sh:message "Layer entry must belong to its declared snapshot." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:financialNetworkLayerSnapshot ?snapshot ; e:financialNetworkLayerEntry ?entry .
+ FILTER NOT EXISTS { ?snapshot e:financialNetworkSnapshotEntry ?entry } }""" ] ;
+ sh:sparql [ sh:message "Layer date must match its declared snapshot as-of date." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:financialNetworkLayerSnapshot ?snapshot ; e:financialNetworkLayerAsOf ?date .
+ ?snapshot e:financialNetworkSnapshotAsOf ?snapshotDate . FILTER (?date != ?snapshotDate) }""" ] .
+
+s:EstimateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkExposureEstimate ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateLayer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLayer ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateDebtor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateCreditor ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("observed-reported" "model-assumed" "reconstructed" "disputed") ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateLowerBound ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkExposureEstimateUpperBound ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:sparql [ sh:message "Exposure estimate must not have identical debtor and creditor." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:financialNetworkExposureEstimateDebtor ?debtor ; e:financialNetworkExposureEstimateCreditor ?debtor . }""" ] ;
+ sh:sparql [ sh:message "Exposure estimate bounds must contain the estimated value when provided." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:financialNetworkExposureEstimateAmount ?v .
+ OPTIONAL { $this e:financialNetworkExposureEstimateLowerBound ?lo . }
+ OPTIONAL { $this e:financialNetworkExposureEstimateUpperBound ?hi . }
+ FILTER ((BOUND(?lo) && ?v < ?lo) ||
+         (BOUND(?hi) && ?v > ?hi) ||
+         (BOUND(?lo) && BOUND(?hi) && ?lo > ?hi))
+}""" ] ;
+ sh:sparql [ sh:message "Estimated endpoints must be members of the same declared snapshot." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:financialNetworkExposureEstimateLayer ?layer ; e:financialNetworkExposureEstimateDebtor ?debtor ; e:financialNetworkExposureEstimateCreditor ?creditor .
+ ?layer e:financialNetworkLayerSnapshot ?snapshot .
+ FILTER NOT EXISTS { ?snapshot e:financialNetworkSnapshotMember ?debtor, ?creditor } }""" ] .
+
+s:TopologyMeasureShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkTopologyMeasure ;
+ sh:property [ sh:path e:financialNetworkTopologyMeasureLayer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLayer ] ;
+ sh:property [ sh:path e:financialNetworkTopologyMeasureModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:financialNetworkTopologyMeasureMetric ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkTopologyMeasureValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+ sh:property [ sh:path e:financialNetworkTopologyMeasureConvention ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+s:NettingShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkNettingAssessment ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentLayer ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:FinancialNetworkLayer ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentSetIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentGrossAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentNetAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentUnit ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:financialNetworkNettingAssessmentAssumptions ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:sparql [ sh:message "Netting calculation cannot exceed its stated gross amount under this nonnegative convention." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE { $this e:financialNetworkNettingAssessmentGrossAmount ?gross ; e:financialNetworkNettingAssessmentNetAmount ?net . FILTER (?net > ?gross) }""" ] .

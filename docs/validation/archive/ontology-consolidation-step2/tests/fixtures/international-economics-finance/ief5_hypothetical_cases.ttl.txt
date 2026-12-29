@@ -1,0 +1,17 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix h: <urn:effo:ief5:fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Synthetic, not empirical. Distinct world and model descriptions deliberately co-exist.
+h:funding a e:InternationalFundingArrangementDescription ; e:ief5FundingProvider h:bankA ; e:ief5FundingRecipient h:firmB ; e:ief5FundingFlow h:flow ; e:ief5FundingSource h:source .
+h:flow a e:InternationalFinancialFlowDescription ; e:iefContext h:ctx .
+h:marketAccount a e:InternationalFinancialMarketParticipationDescription ; e:ief5MarketParticipant h:bankA ; e:ief5Market h:market ; e:ief5ParticipationCondition h:accessRules .
+h:exposure a e:InternationalExposureDescription ; e:ief5ExposureBearer h:bankA ; e:ief5ExposureCounterparty h:firmB ; e:ief5ExposureBasis h:fxBasis ; e:ief5ExposureHorizon h:future .
+h:mismatch a e:CurrencyMismatchAssessmentDescription ; e:ief5AssessmentExposure h:exposure ; e:ief5AssessmentPremise h:premise ; e:ief5AssessmentResult h:claimedResult ; e:ief4AssessmentContext h:ctx .
+h:mobility a e:CapitalMobilityAssessmentDescription ; e:ief5AssessmentPremise h:policyPremise .
+h:view a e:InternationalFinancialNetworkView ; e:ief5ViewContext h:ctx ; e:ief5ViewSource h:source ; e:ief5ViewLink h:l1,h:l2 .
+h:l1 a e:CrossBorderNetworkLinkDescription ; e:ief5LinkFrom h:bankA ; e:ief5LinkTo h:firmB ; e:ief5LinkContext h:ctx ; e:ief5LinkSource h:source ; e:ief5LinkExposure h:exposure .
+h:l2 a e:CrossBorderNetworkLinkDescription ; e:ief5LinkFrom h:firmB ; e:ief5LinkTo h:fundC ; e:ief5LinkContext h:ctx ; e:ief5LinkSource h:source .
+# Non-financial comparative application, NOT auto-classified as a financial market or trade.
+h:careView a e:ScopedNetworkViewDescription ; e:ief5ViewContext h:careCtx ; e:ief5ViewLink h:cl1,h:cl2 .
+h:cl1 a e:ScopedNetworkLinkDescription ; e:ief5LinkFrom h:hospital ; e:ief5LinkTo h:pharmacy ; e:ief5LinkContext h:careCtx .
+h:cl2 a e:ScopedNetworkLinkDescription ; e:ief5LinkFrom h:pharmacy ; e:ief5LinkTo h:supplier ; e:ief5LinkContext h:careCtx .

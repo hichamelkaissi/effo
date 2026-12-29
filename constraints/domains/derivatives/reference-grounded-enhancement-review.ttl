@@ -1,0 +1,64 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:reference-enhancement:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# OPTIONAL, named review scopes only. Absence of a fact from an unreviewed graph
+# does not mean it is false. These checks are not globally imported by OWL.
+r:ReviewedInferenceApplicationShape a sh:NodeShape ;
+    sh:targetClass r:ReviewedRuleApplication ;
+    sh:property [ sh:path e:usesSpecification ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path e:applicationContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path e:applicationPremise ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path e:applicationRule ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [ sh:message "Every nominated rule must share this application's model and context and declare a conclusion and at least one premise." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:usesSpecification ?model ; e:applicationContext ?context ;
+       e:applicationRule ?rule .
+ FILTER NOT EXISTS {
+   ?rule a e:ScopedInferenceRule ; e:ruleSpecification ?model ;
+         e:ruleContext ?context ; e:ruleConclusion ?claim ; e:rulePremise ?premise .
+ }
+}""" ] .
+
+r:ProbabilityMeasureReviewShape a sh:NodeShape ;
+    sh:targetClass r:ProbabilityMeasureReview ;
+    sh:property [ sh:path r:pricingModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:empiricalModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:pricingSpace ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:empiricalSpace ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:pricingValuation ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [ sh:message "The nominated model-specific valuation and pricing measure must share a specification." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:reference-enhancement:review:>
+SELECT $this WHERE {
+ $this r:pricingModel ?m ; r:pricingSpace ?space ; r:pricingValuation ?v .
+ FILTER NOT EXISTS { ?m e:modelProbabilitySpace ?space . ?v e:valuationSpecification ?m . }
+}""" ] ;
+    sh:sparql [ sh:message "The nominated empirical probability space must belong to its separately identified empirical specification." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:reference-enhancement:review:>
+SELECT $this WHERE {
+ $this r:empiricalModel ?m ; r:empiricalSpace ?space .
+ FILTER NOT EXISTS { ?m e:modelProbabilitySpace ?space . }
+}""" ] .
+
+r:EvidenceDependenceReviewShape a sh:NodeShape ;
+    sh:targetClass r:EvidenceDependenceReview ;
+    sh:property [ sh:path r:reviewAssessment ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewDependence ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEvidenceA ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEvidenceB ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewCommonSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [ sh:message "The nominated assessment and dependence record must reference both nominated evidence items and the stated common source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:reference-enhancement:review:>
+SELECT $this WHERE {
+ $this r:reviewAssessment ?a ; r:reviewDependence ?d ;
+       r:reviewEvidenceA ?x ; r:reviewEvidenceB ?y ; r:reviewCommonSource ?s .
+ FILTER NOT EXISTS {
+   ?a e:hasEvidence ?x, ?y .
+   ?d a e:EvidenceDependenceRecord ; e:evidenceDependenceMember ?x, ?y ;
+      e:dependenceBasis ?s .
+ }
+}""" ] .

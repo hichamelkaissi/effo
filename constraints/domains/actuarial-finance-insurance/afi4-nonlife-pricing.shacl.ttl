@@ -1,0 +1,18 @@
+# Advisory, opt-in shapes; absent properties are not errors. This does not encode legal compliance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:AFI4PricingModelShape a sh:NodeShape ;
+  sh:targetClass e:NonLifePricingModelAccount ;
+  sh:property [ sh:path e:nonLifePricingModelAccountContext ; sh:class e:Context ; sh:severity sh:Info ] ;
+  sh:property [ sh:path e:nonLifePricingModelAccountAssumptions ; sh:class e:ActuarialAssumptionSet ; sh:severity sh:Info ] .
+e:AFI4CredibilityShape a sh:NodeShape ;
+  sh:targetClass e:CredibilityAssessment ;
+  sh:property [ sh:path e:credibilityAssessmentMethod ; sh:class e:CredibilityMethodSpecification ; sh:severity sh:Info ] .
+e:AFI4RegulatoryApplicabilityShape a sh:NodeShape ;
+  sh:target <urn:effo:shacl:focus:AFI4RegulatoryApplicabilityShape> ;
+  sh:property [ sh:path e:regulatoryAssessmentContext ; sh:class e:Context ; sh:severity sh:Info ] .
+
+<urn:effo:shacl:focus:AFI4RegulatoryApplicabilityShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/AFI4RegulatoryApplicabilityShape>)) }""" .

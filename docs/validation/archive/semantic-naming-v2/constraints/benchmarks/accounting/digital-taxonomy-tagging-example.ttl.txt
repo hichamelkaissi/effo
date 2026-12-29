@@ -1,0 +1,26 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Opt-in synthetic checks for selected digital reporting conventions, not full XBRL validation.
+e:DigitalTaxonomyIdentifierExampleShape a sh:NodeShape ; sh:targetClass e:AccountingTaxonomyRelease ;
+ sh:property [ sh:path e:accTaxonomyIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:accTaxonomyVersion ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+ sh:property [ sh:path e:accTaxonomyEntryPointURI ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+e:DigitalConceptIdentifierExampleShape a sh:NodeShape ; sh:targetClass e:AccountingTaxonomyConcept ;
+ sh:property [ sh:path e:accExternalConceptURI ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+# This example requires each mapped numeric reported fact to have its stated monetary amount.
+# Not a global rule: narrative and non-monetary XBRL facts are valid in general.
+e:MonetaryTaggedFactExampleShape a sh:NodeShape ; sh:targetClass e:AccountingTaggedFact ;
+ sh:property [ sh:path e:accTaggedAmount ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:sparql [ sh:message "A tagged monetary fact needs a monetary quantity with a unit and a numeric value." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  FILTER NOT EXISTS {
+   $this e:accTaggedAmount ?q .
+   ?q e:quantityKind e:MonetaryAmount ; e:quantityNumber ?n ; e:quantityUnit ?u .
+   FILTER(isNumeric(?n))
+  }
+ }""" ] .

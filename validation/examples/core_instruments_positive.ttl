@@ -1,0 +1,82 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/core/instruments/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://w3id.org/effo/validation/core/instruments> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/financial-instruments> .
+f:bank a e:Organisation . f:borrower a e:Firm . f:context a e:Context .
+f:time a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:point .
+f:point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+f:due a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:end .
+f:end a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2027-01-01T00:00:00+00:00"^^xsd:dateTime .
+f:horizon a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Interval ; e:startEndpoint f:point ; e:endEndpoint f:end .
+f:instrument a e:LoanInstrument ; e:instrumentAgreement f:agreement ; e:instrumentTerms f:terms ; e:instrumentMaturity f:due .
+f:terms a e:InstrumentTerms .
+f:agreement a e:EconomicAgreement ; e:agreementParty f:bank, f:borrower ; e:agreementTerms f:terms ; e:agreementClaim f:claim ; e:agreementObligation f:duty .
+f:claim a e:DirectedClaim ; e:rightHolder f:bank ; e:rightContext f:context ; e:rightValidity f:horizon ; e:claimCounterparty f:borrower ; e:correspondingObligation f:duty ; e:rightTerms f:terms .
+f:duty a e:FinancialDebtObligation ; e:obligor f:borrower ; e:obligationContext f:context ; e:obligationValidity f:horizon ; e:obligationTerms f:terms .
+f:asset a e:FinancialAssetPosition ; e:positionInstrument f:instrument ; e:positionBearer f:bank ; e:positionContext f:context ; e:positionValidity f:horizon ; e:positionClaim f:claim .
+f:liability a e:FinancialLiabilityPosition ; e:positionInstrument f:instrument ; e:positionBearer f:borrower ; e:positionContext f:context ; e:positionValidity f:horizon ; e:positionObligation f:duty .
+f:scheduled a e:ScheduledCashFlow ; e:cashFlowInstrument f:instrument ; e:cashFlowTerms f:terms ; e:cashFlowPayer f:borrower ; e:cashFlowPayee f:bank ; e:cashFlowAmount f:q100 ; e:cashFlowDue f:due ; e:cashFlowRelatedPayment f:payment .
+f:unlinkedSchedule a e:ScheduledCashFlow ; e:cashFlowInstrument f:instrument ; e:cashFlowTerms f:terms ; e:cashFlowPayer f:borrower ; e:cashFlowPayee f:bank ; e:cashFlowAmount f:q10 ; e:cashFlowDue f:due .
+f:contingent a e:ContingentCashFlow ; e:cashFlowInstrument f:instrument ; e:cashFlowTerms f:terms ; e:cashFlowPayer f:borrower ; e:cashFlowPayee f:bank ; e:cashFlowCondition f:adverse .
+f:payment a e:PaymentActivity ; e:activityParticipant f:borrower, f:bank ; e:activityContext f:context ; e:activityTime f:time ; e:paymentFrom f:borrower ; e:paymentTo f:bank ; e:paymentAmount f:q40 ; e:paymentRelatedObligation f:duty ; e:activityAgreement f:agreement .
+f:valuation a e:ValuationRecord ; e:valueSubject f:asset ; e:valueContext f:context ; e:valueTime f:time ; e:valueBasis f:basis ; e:monetaryValue f:q95 ; e:valuationMethod f:method .
+f:basis a e:ValueBasis . f:method a e:AssessmentMethod ; e:methodVersion "1"^^xsd:string .
+f:exposure a e:FinancialExposureRecord ; e:exposurePosition f:asset ; e:exposureContext f:context ; e:exposureTime f:time ; e:exposureAmount f:q100 .
+f:vulnerability a e:VulnerabilityAssessment ; e:vulnerabilityTarget f:asset ; e:vulnerabilityMethod f:method ; e:vulnerabilityConclusion f:adverse .
+f:event a e:FinancialLossEvent ; e:lossEventPosition f:asset ; e:lossEventTime f:time ; e:lossEventContext f:context .
+f:loss a e:RealisedLossRecord ; e:realisedLossEvent f:event ; e:realisedLossAmount f:q10 .
+f:potential a e:PotentialLossEstimate ; e:potentialLossExposure f:exposure ; e:potentialLossAmount f:q60 ; e:potentialLossMethod f:method .
+f:risk a e:FinancialRiskEstimate ; e:riskExposure f:exposure ; e:riskProbability f:prob ; e:riskMethod f:method ; e:riskOutcome f:adverse ; e:riskHorizon f:horizon .
+f:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget f:risk ; e:uncertaintyKind e:ParameterUncertainty ; e:uncertaintyMethod f:method .
+f:adverse a e:Proposition ; e:hasExpression f:atom ; e:hasValidity f:horizon ; e:hasApplicability f:scope .
+f:atom a e:AtomicContent ; e:subjectResource f:asset ; e:predicateDesignator f:adverseCondition ; e:objectResource f:condition .
+f:adverseCondition a owl:NamedIndividual . f:condition a e:InformationContent .
+f:scope a e:ApplicabilityContext ; e:qualificationState e:Unknown .
+f:q100 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.0"^^xsd:decimal .
+f:q10 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "10.0"^^xsd:decimal .
+f:q40 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "40.0"^^xsd:decimal .
+f:q95 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "95.0"^^xsd:decimal .
+f:q60 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "60.0"^^xsd:decimal .
+f:prob a e:QuantityValue ; e:quantityKind e:Probability ; e:quantityUnit e:PureRatio ; e:quantityNumber "0.2"^^xsd:decimal .
+[] a owl:AllDifferent ; owl:distinctMembers (f:instrument f:agreement f:terms f:asset f:liability f:claim f:duty f:scheduled f:unlinkedSchedule f:contingent f:payment f:valuation f:exposure f:vulnerability f:event f:loss f:potential f:risk f:uncertainty f:q100 f:q10 f:q40 f:q95 f:q60 f:prob f:bank f:borrower) .
+<https://w3id.org/effo/fixture/core/instruments/adverse> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/adverseCondition> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/agreement> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/asset> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/atom> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/bank> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/basis> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/borrower> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/claim> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/condition> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/context> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/contingent> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/due> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/duty> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/end> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/event> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/exposure> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/horizon> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/instrument> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/liability> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/loss> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/method> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/payment> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/point> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/potential> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/prob> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/q10> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/q100> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/q40> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/q60> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/q95> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/risk> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/scheduled> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/scope> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/terms> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/time> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/uncertainty> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/unlinkedSchedule> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/valuation> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/instruments/vulnerability> a owl:NamedIndividual .

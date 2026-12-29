@@ -1,0 +1,43 @@
+# Optional asserted-data profile for supported empirical transfer. Load alongside
+# constraints/extensions/epistemology/epistemic-evaluation.ttl. Include the named
+# subclass hierarchy when needed, but run this profile before domain/range
+# materialisation so missing declarations remain visible. The witness checks
+# neither verify the source's claims nor license an empirical conclusion.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix support: <urn:effo:supported-transfer-asserted-evidence:> .
+
+support:SupportedAdoptionTypedWitnessShape a sh:NodeShape ;
+  sh:targetSubjectsOf e:empiricalTransferStatus ;
+  sh:sparql [
+    sh:message "A supported transfer needs explicitly typed target, context, warrant, premises and evidence source, and the warrant must exclude its own conclusion from its premises." ;
+    sh:select """
+PREFIX e: <https://w3id.org/effo/>
+PREFIX adopt: <urn:effo:empirical-adoption:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT $this WHERE {
+  $this e:empiricalTransferStatus "supported"^^xsd:string .
+  FILTER NOT EXISTS {
+    $this adopt:targetProposition ?target ; e:epistemicContext ?context ;
+          e:empiricalTransferPremise ?premise ; e:empiricalTransferWarrant ?warrant ;
+          e:hasEvidence ?item .
+    ?warrant rdf:type/rdfs:subClassOf* e:GuardianInferenceWarrant ;
+             e:guardianWarrantConclusion ?target ; e:guardianWarrantContext ?context ;
+             e:guardianWarrantPremise ?premise ; e:guardianWarrantEvidence ?item ;
+             e:guardianWarrantDisposition "supported"^^xsd:string .
+    ?target rdf:type/rdfs:subClassOf* e:Proposition .
+    ?context rdf:type/rdfs:subClassOf* e:EpistemicEvaluationContext .
+    ?item rdf:type/rdfs:subClassOf* e:EvidenceItem ; e:evidenceSource ?source .
+    ?source rdf:type/rdfs:subClassOf* e:SourceVersion .
+    FILTER NOT EXISTS {
+      $this (e:empiricalTransferPremise|e:transferBridgePremise) ?required .
+      FILTER NOT EXISTS { ?required rdf:type/rdfs:subClassOf* e:Proposition . ?warrant e:guardianWarrantPremise ?required }
+    }
+    FILTER NOT EXISTS { ?warrant e:guardianWarrantPremise ?target }
+    FILTER NOT EXISTS { ?warrant e:guardianWarrantDisposition ?other . FILTER (?other != "supported"^^xsd:string) }
+    FILTER NOT EXISTS { ?warrant e:guardianWarrantConclusion ?other . FILTER (?other != ?target) }
+    FILTER NOT EXISTS { ?warrant e:guardianWarrantContext ?other . FILTER (?other != ?context) }
+  }
+}""" ] .

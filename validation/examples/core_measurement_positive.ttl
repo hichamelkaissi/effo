@@ -1,0 +1,76 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <https://w3id.org/effo/fixture/core/measurement/> .
+<https://w3id.org/effo/validation/core/measurement> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/measurement> .
+f:scope a e:Context . f:basis a e:MeasurementBasis . f:method a e:AssessmentMethod ; e:methodVersion "1"^^xsd:string .
+f:a a e:Entity .
+f:b a e:Entity .
+f:group a e:Entity .
+f:resource a e:Entity .
+f:start a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+f:end a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-05-01T00:00:00+00:00"^^xsd:dateTime .
+f:t0 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:start .
+f:t1 a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:end .
+f:period a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Interval ; e:startEndpoint f:start ; e:endEndpoint f:end .
+f:q100 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.0"^^xsd:decimal .
+f:q50 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "50.0"^^xsd:decimal .
+f:q20 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "20.0"^^xsd:decimal .
+f:q130 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "130.0"^^xsd:decimal .
+f:q115 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "115.0"^^xsd:decimal .
+f:qminus5 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "-5.0"^^xsd:decimal .
+f:stock a e:StockMeasurement ; e:measurementSubject f:a ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:measurementAmount f:q100 .
+f:stockB a e:StockMeasurement ; e:measurementSubject f:b ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:measurementAmount f:q50 .
+f:total a e:StockMeasurement ; e:measurementSubject f:group ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:measurementAmount f:q130 .
+f:flow a e:FlowMeasurement ; e:measurementSubject f:a ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:period ; e:measurementAmount f:q20 .
+f:adjustment a e:StockFlowAdjustment ; e:measurementSubject f:a ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:period ; e:measurementAmount f:qminus5 .
+f:closing a e:StockMeasurement ; e:measurementSubject f:a ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t1 ; e:measurementAmount f:q115 .
+f:rate a e:RateMeasurement ; e:measurementSubject f:a ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:period ; e:rateFlow f:flow ; e:rateCalendarMonths "4"^^xsd:positiveInteger ; e:rateMagnitude "5.0"^^xsd:decimal .
+f:ratioDen a e:StockMeasurement ; e:measurementSubject f:resource ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:measurementAmount f:q100 .
+f:ratioNum a e:StockMeasurement ; e:measurementSubject f:resource ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:measurementAmount f:q20 .
+f:ratio a e:RatioMeasurement ; e:measurementSubject f:resource ; e:measurementContext f:scope ; e:measurementBasis f:basis ; e:measurementTime f:t0 ; e:ratioNumerator f:ratioNum ; e:ratioDenominator f:ratioDen ; e:ratioMagnitude "0.2"^^xsd:decimal .
+f:consolidation a e:ConsolidationRecord ; e:aggregationComponent f:stock, f:stockB ; e:aggregationResult f:total ; e:aggregationScope f:scope ; e:aggregationMethod f:method ; e:consolidationElimination f:elimination .
+f:elimination a e:ConsolidationElimination ; e:eliminationAmount f:q20 ; e:eliminationComponent f:stock .
+f:reconciliation a e:StockFlowReconciliation ; e:reconciliationOpening f:stock ; e:reconciliationClosing f:closing ; e:reconciliationFlow f:flow ; e:reconciliationAdjustment f:adjustment .
+f:frameworkA a e:AccountingFramework . f:frameworkB a e:AccountingFramework . f:conclusionA a e:InformationContent . f:conclusionB a e:InformationContent .
+f:recognitionA a e:AccountingRecognitionRecord ; e:recognitionSubject f:resource ; e:recognitionFramework f:frameworkA ; e:recognitionContext f:scope ; e:recognitionTime f:t0 ; e:recognitionConclusion f:conclusionA .
+f:recognitionB a e:AccountingRecognitionRecord ; e:recognitionSubject f:resource ; e:recognitionFramework f:frameworkB ; e:recognitionContext f:scope ; e:recognitionTime f:t0 ; e:recognitionConclusion f:conclusionB .
+[] a owl:AllDifferent ; owl:distinctMembers (<https://w3id.org/effo/fixture/core/measurement/a> <https://w3id.org/effo/fixture/core/measurement/adjustment> <https://w3id.org/effo/fixture/core/measurement/b> <https://w3id.org/effo/fixture/core/measurement/basis> <https://w3id.org/effo/fixture/core/measurement/closing> <https://w3id.org/effo/fixture/core/measurement/conclusionA> <https://w3id.org/effo/fixture/core/measurement/conclusionB> <https://w3id.org/effo/fixture/core/measurement/consolidation> <https://w3id.org/effo/fixture/core/measurement/elimination> <https://w3id.org/effo/fixture/core/measurement/end> <https://w3id.org/effo/fixture/core/measurement/flow> <https://w3id.org/effo/fixture/core/measurement/frameworkA> <https://w3id.org/effo/fixture/core/measurement/frameworkB> <https://w3id.org/effo/fixture/core/measurement/group> <https://w3id.org/effo/fixture/core/measurement/method> <https://w3id.org/effo/fixture/core/measurement/period> <https://w3id.org/effo/fixture/core/measurement/q100> <https://w3id.org/effo/fixture/core/measurement/q115> <https://w3id.org/effo/fixture/core/measurement/q130> <https://w3id.org/effo/fixture/core/measurement/q20> <https://w3id.org/effo/fixture/core/measurement/q50> <https://w3id.org/effo/fixture/core/measurement/qminus5> <https://w3id.org/effo/fixture/core/measurement/rate> <https://w3id.org/effo/fixture/core/measurement/ratio> <https://w3id.org/effo/fixture/core/measurement/ratioDen> <https://w3id.org/effo/fixture/core/measurement/ratioNum> <https://w3id.org/effo/fixture/core/measurement/recognitionA> <https://w3id.org/effo/fixture/core/measurement/recognitionB> <https://w3id.org/effo/fixture/core/measurement/reconciliation> <https://w3id.org/effo/fixture/core/measurement/resource> <https://w3id.org/effo/fixture/core/measurement/scope> <https://w3id.org/effo/fixture/core/measurement/start> <https://w3id.org/effo/fixture/core/measurement/stock> <https://w3id.org/effo/fixture/core/measurement/stockB> <https://w3id.org/effo/fixture/core/measurement/t0> <https://w3id.org/effo/fixture/core/measurement/t1> <https://w3id.org/effo/fixture/core/measurement/total>) .
+<https://w3id.org/effo/fixture/core/measurement/a> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/adjustment> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/b> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/basis> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/closing> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/conclusionA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/conclusionB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/consolidation> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/elimination> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/end> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/flow> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/frameworkA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/frameworkB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/group> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/method> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/period> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/q100> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/q115> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/q130> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/q20> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/q50> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/qminus5> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/rate> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/ratio> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/ratioDen> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/ratioNum> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/recognitionA> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/recognitionB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/reconciliation> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/resource> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/scope> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/start> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/stock> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/stockB> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/t0> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/t1> a owl:NamedIndividual .
+<https://w3id.org/effo/fixture/core/measurement/total> a owl:NamedIndividual .

@@ -1,0 +1,7 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+e:ContentKindShape a sh:NodeShape ; sh:targetSubjectsOf e:contentKind, e:conditionalObjective ; sh:nodeKind sh:IRI ; sh:class e:Proposition ;
+ sh:property [ sh:path e:contentKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (e:DescriptiveContent e:PositiveTheoreticalContent e:NormativeContent e:MethodologicalContent) ] ;
+ sh:property [ sh:path e:conditionalObjective ; sh:class e:Proposition ; sh:nodeKind sh:IRI ] ;
+ sh:sparql [ sh:message "Conditional objective requires normative content and a distinct objective." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:conditionalObjective ?o . FILTER(?o = $this || NOT EXISTS { $this e:contentKind e:NormativeContent }) }""" ] ;
+ sh:sparql [ sh:message "A recommendation itself is not an empirical observation." ; sh:select """PREFIX e: <https://w3id.org/effo/> SELECT $this WHERE { $this e:contentKind e:NormativeContent . ?r e:roleContent $this ; e:scientificRole e:ObservationRole . }""" ] .

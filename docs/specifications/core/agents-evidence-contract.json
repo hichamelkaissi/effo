@@ -1,0 +1,157 @@
+{
+  "module": "agents",
+  "module_version": "0.1.0-alpha.1",
+  "foundation_version": "0.1.0-alpha.11",
+  "release_ready": false,
+  "contracts": [
+    {
+      "id": "ECQ-001",
+      "requirement": "CORE-01",
+      "commitment": "EOC-01",
+      "owner": "agents",
+      "scenario": "Retrieve actual household H and representative household R as distinct resources, with R in model M and no identity inference.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Retrieve actual household H and representative household R as distinct resources, with R in model M and no identity inference.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq001_actual_and_model"
+      ],
+      "owl_controls": [
+        "CORE agents ECQ-001 positive representation and actual agent"
+      ],
+      "bounded_scope": "Exact actual/model resource retrieval; identity non-entailment subject to formal execution.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-002",
+      "requirement": "CORE-01",
+      "commitment": "EOC-01",
+      "owner": "agents",
+      "scenario": "Model membership must not classify R as an observed household.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Model membership must not classify R as an observed household.",
+      "python_cases": [
+        "tests.test_core_agents::test_agents_reject_category_collision[https://w3id.org/effo/fixture/core/agents/representative-https://w3id.org/effo/Household]"
+      ],
+      "owl_controls": [
+        "CORE agents ECQ-002 model not actual household or same individual"
+      ],
+      "bounded_scope": "Explicit invalid category collision rejected; model membership non-entailment requires CI.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-003",
+      "requirement": "CORE-02",
+      "commitment": "EOC-02",
+      "owner": "agents",
+      "scenario": "Retrieve agent A with an explicitly recorded intransitive choice pattern and model B with a rationality assumption.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Retrieve agent A with an explicitly recorded intransitive choice pattern and model B with a rationality assumption.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq003_choice_and_assumption"
+      ],
+      "owl_controls": [],
+      "bounded_scope": "Three recorded cyclic choices and a separate model assumption. No claim of revealed preference theorem or actual preferences.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-004",
+      "requirement": "CORE-02",
+      "commitment": "EOC-02",
+      "owner": "agents",
+      "scenario": "Do not infer completeness or transitivity for A from economic participation.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Do not infer completeness or transitivity for A from economic participation.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq003_choice_and_assumption"
+      ],
+      "owl_controls": [
+        "CORE agents ECQ-004 quoted rationality not projected"
+      ],
+      "bounded_scope": "Bounded quoted rationality check; full formal preference completeness/transitivity vocabulary belongs to the decisions module.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-005",
+      "requirement": "CORE-03",
+      "commitment": "EOC-03",
+      "owner": "agents",
+      "scenario": "Retrieve A as borrower in arrangement X during 2025 and lender in Y during 2026 using separate role assignments.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Retrieve A as borrower in arrangement X during 2025 and lender in Y during 2026 using separate role assignments.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq005_006_role_context[https://w3id.org/effo/fixture/core/agents/arrangementX-2025-12-31-expected0]",
+        "tests.test_core_agents::test_ecq005_006_role_context[https://w3id.org/effo/fixture/core/agents/arrangementY-2026-01-01-expected1]"
+      ],
+      "owl_controls": [],
+      "bounded_scope": "Independent role contexts and half-open validity intervals.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-006",
+      "requirement": "CORE-03",
+      "commitment": "EOC-03",
+      "owner": "agents",
+      "scenario": "A role from X must not appear as a role in Y.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "A role from X must not appear as a role in Y.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq005_006_role_context[https://w3id.org/effo/fixture/core/agents/arrangementX-2026-01-01-expected2]",
+        "tests.test_core_agents::test_ecq005_006_role_context[https://w3id.org/effo/fixture/core/agents/arrangementY-2025-12-31-expected3]",
+        "tests.test_core_agents::test_ecq005_006_role_context[https://w3id.org/effo/fixture/core/agents/arrangementX-2027-01-01-expected4]"
+      ],
+      "owl_controls": [
+        "CORE agents ECQ-006 no cross-context role entailment"
+      ],
+      "bounded_scope": "No cross-context result and formal link non-entailment check.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-007",
+      "requirement": "CORE-04",
+      "commitment": "EOC-04",
+      "owner": "agents",
+      "scenario": "Retrieve organisation O, rule R and applicable interval; changing R does not replace O.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Retrieve organisation O, rule R and applicable interval; changing R does not replace O.",
+      "python_cases": [
+        "tests.test_core_agents::test_ecq007_rule_change"
+      ],
+      "owl_controls": [],
+      "bounded_scope": "One organisation with independently dated rule applicability records; unknown interval remains indeterminate.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-008",
+      "requirement": "CORE-04",
+      "commitment": "EOC-04",
+      "owner": "agents",
+      "scenario": "Do not infer that a bank is a rule or that every rule is law.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "implemented_bounded_controls_pending_full_acceptance",
+      "expected_outcome": "Do not infer that a bank is a rule or that every rule is law.",
+      "python_cases": [
+        "tests.test_core_agents::test_agents_reject_category_collision[https://w3id.org/effo/fixture/core/agents/bank-https://w3id.org/effo/InstitutionalRule]"
+      ],
+      "owl_controls": [
+        "CORE agents ECQ-008 organisation not rule and rule not necessarily law"
+      ],
+      "bounded_scope": "Explicit collision rejected; non-entailment of legal rule requires CI.",
+      "release_certified": false
+    }
+  ]
+}

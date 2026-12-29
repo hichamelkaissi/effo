@@ -1,0 +1,49 @@
+# Voluntary documentary review only, not an OWL import or universal constraint.
+# Review is activated by a local ReadyForDebtFlowReview marker; it checks selected
+# graph links, not legal validity, empirical performance or epistemic truth.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:fic2:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+r:DebtFlowReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForDebtFlowReview ;
+    sh:property [ sh:path r:flow ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:obligation ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:instrument ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:agreement ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:terms ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "The selected flow must explicitly refer to the selected obligation." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic2:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForDebtFlowReview ; r:flow ?flow ; r:obligation ?obligation .
+    FILTER NOT EXISTS { ?flow e:cashFlowObligation ?obligation . }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The selected obligation must be explicitly linked via the instrument's agreement." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic2:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForDebtFlowReview ; r:instrument ?instrument ;
+          r:agreement ?agreement ; r:obligation ?obligation .
+    FILTER NOT EXISTS {
+        ?instrument e:instrumentAgreement ?agreement .
+        ?agreement e:agreementObligation ?obligation .
+    }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The selected instrument and contractual flow must explicitly share the selected terms." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fic2:review:>
+SELECT $this WHERE {
+    $this a r:ReadyForDebtFlowReview ; r:instrument ?instrument ;
+          r:terms ?terms ; r:flow ?flow .
+    FILTER NOT EXISTS {
+        ?instrument e:instrumentTerms ?terms .
+        ?flow e:cashFlowTerms ?terms ; e:cashFlowInstrument ?instrument .
+    }
+}"""
+    ] .

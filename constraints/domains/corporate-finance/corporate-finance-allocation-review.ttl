@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:cf2:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Only opt-in review records of type p:ReadyForDecisionReview are targets.
+# This policy checks explicit source/use/alternative traceability, not economic merit.
+p:ReadyForDecisionReviewShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForDecisionReview ;
+    sh:property [ sh:path p:reviewAllocation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:ResourceAllocationSpecification ] ;
+    sh:property [ sh:path p:reviewDecision ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:DecisionSituation ] ;
+    sh:property [ sh:path p:reviewAlternative ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:DecisionAlternative ] ;
+    sh:sparql [
+        sh:message "An opt-in decision review needs an allocation with an identified source, use and context; its specific alternative must be explicitly feasible in the specified decision." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf2:review:>
+SELECT $this WHERE {
+  $this p:reviewAllocation ?allocation ;
+        p:reviewDecision ?decision ;
+        p:reviewAlternative ?alternative .
+  FILTER NOT EXISTS {
+    ?allocation e:allocationDecision ?decision ;
+                e:allocationAlternative ?alternative ;
+                e:allocationSource ?source ;
+                e:allocationUse ?use ;
+                e:allocationContext ?context .
+    ?decision e:feasibleAlternative ?alternative .
+    FILTER(!isLiteral(?source) && !isLiteral(?use) && !isLiteral(?context))
+  }
+}"""
+    ] .

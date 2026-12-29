@@ -1,0 +1,23 @@
+# FIR1 optional advisory quality review; never imported as OWL axioms.
+# Warnings flag sparse source/context records, not non-compliance or closed-world falsehoods.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/function-source-review>
+ a sh:NodeShape ; sh:targetClass e:InstitutionalFunctionSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory: function descriptions without a versioned source are hard to assess. Missing source is not evidence of falsehood."@en ;
+ sh:sparql [ sh:message "Institutional function description has no stated source version (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/functionSource> ?source } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/function-context-review>
+ a sh:NodeShape ; sh:targetClass e:InstitutionalFunctionSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory: functions may require explicit scope for interpretation; incomplete metadata are not illicit by default."@en ;
+ sh:sparql [ sh:message "Institutional function description lacks an explicit context (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/functionContext> ?context } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/oversight-source-review>
+ a sh:NodeShape ; sh:targetClass e:InstitutionalOversightSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Advisory: reports of applicable oversight with no named source are difficult to evaluate; this is not a legal-validity judgement."@en ;
+ sh:sparql [ sh:message "Oversight account has no source version (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/oversightSource> ?source } }" ] .

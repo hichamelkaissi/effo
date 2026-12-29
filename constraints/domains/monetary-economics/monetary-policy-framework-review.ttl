@@ -1,0 +1,24 @@
+# Optional warnings only; no legal compliance or substantive truth determination.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec5-policyFrameworkContext-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryPolicyFrameworkAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review the scope or institutional context; absence is not universal applicability."@en ;
+ sh:sparql [ sh:message "Review the scope or institutional context; absence is not universal applicability." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/policyFrameworkContext> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec5-policyFrameworkSource-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryPolicyFrameworkAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review the versioned source; attribution alone is not validation."@en ;
+ sh:sparql [ sh:message "Review the versioned source; attribution alone is not validation." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/policyFrameworkSource> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec5-policyFrameworkEvidenceAssessment-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryPolicyFrameworkAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review independent evidence appraisal; an unassessed policy claim is not false."@en ;
+ sh:sparql [ sh:message "Review independent evidence appraisal; an unassessed policy claim is not false." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/policyFrameworkEvidenceAssessment> ?v } }" ] .
+
+<https://w3id.org/effo/constraints/domains/monetary-economics/mec5-policyFrameworkMandate-review> a sh:NodeShape ;
+ sh:targetClass e:MonetaryPolicyFrameworkAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review the reported mandate or authority; omission does not make an arrangement illegal."@en ;
+ sh:sparql [ sh:message "Review the reported mandate or authority; omission does not make an arrangement illegal." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/policyFrameworkMandate> ?v } }" ] .

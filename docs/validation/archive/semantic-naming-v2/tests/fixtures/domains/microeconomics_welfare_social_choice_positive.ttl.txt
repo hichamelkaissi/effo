@@ -1,0 +1,132 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <https://w3id.org/effo/fixture/domains/micro/welfare/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic models and normative assumptions, not observed welfare or proof.
+f:model a e:ModelSpecification .
+f:countermodel a e:ModelSpecification .
+f:actualPerson a e:EconomicAgent .
+f:representative a e:ModelAgentRepresentation ; e:representedInSpecification f:model .
+f:source a e:SourceVersion .
+f:mapping a e:MathematicalFunction .
+f:context a e:EpistemicEvaluationContext ; e:evaluationModel f:model ; e:evaluationQuestion "Are the stipulated social choice premises adopted?"^^xsd:string .
+f:alternativeClaim a e:Proposition .
+f:preferenceClaim a e:Proposition .
+f:orderingClaim a e:Proposition .
+f:choiceClaim a e:Proposition .
+f:aggregationClaim a e:Proposition .
+f:actualPreference a e:Proposition .
+f:representativePreference a e:Proposition .
+f:normativeClaim a e:Proposition .
+f:justiceClaim a e:Proposition .
+f:comparisonClaim a e:Proposition .
+f:rightsClaim a e:Proposition .
+f:axiomClaim a e:Proposition .
+f:impossibilityClaim a e:Proposition .
+f:ruleConclusion a e:Proposition .
+f:premiseUnrestrictedDomain a e:Proposition .
+f:premisePareto a e:Proposition .
+f:premiseIndependence a e:Proposition .
+f:evidenceClaim a e:Proposition .
+
+f:alternative a e:SocialAlternativeSpecification ;
+ e:wfAlternativeModel f:model ;
+ e:wfAlternativeClaim f:alternativeClaim .
+
+f:principle a e:NormativePrincipleSpecification ;
+ e:wfNormativeModel f:model ;
+ e:wfNormativeClaim f:normativeClaim .
+
+f:evaluation a e:WelfareEvaluationSpecification ;
+ e:wfEvaluationModel f:model ;
+ e:wfEvaluationAlternative f:alternative ;
+ e:wfEvaluationCriterion f:principle ;
+ e:wfEvaluationClaim f:normativeClaim .
+
+f:actualAgentAttribution a e:SocialChoiceAgentAttribution ;
+ e:wfAgentModel f:model ;
+ e:wfActualAgent f:actualPerson ;
+ e:wfAgentPreferenceClaim f:actualPreference .
+
+f:modelAgentAttribution a e:SocialChoiceAgentAttribution ;
+ e:wfAgentModel f:model ;
+ e:wfModelAgent f:representative ;
+ e:wfAgentPreferenceClaim f:representativePreference .
+
+f:problem a e:SocialChoiceProblemSpecification ;
+ e:wfProblemModel f:model ;
+ e:wfProblemAlternative f:alternative ;
+ e:wfProblemParticipant f:actualAgentAttribution, f:modelAgentAttribution .
+
+f:profile a e:SocialPreferenceProfileSpecification ;
+ e:wfProfileModel f:model ;
+ e:wfProfileProblem f:problem ;
+ e:wfProfileClaim f:preferenceClaim .
+
+f:ordering a e:SocialWelfareOrderingSpecification ;
+ e:wfOrderingModel f:model ;
+ e:wfOrderingProfile f:profile ;
+ e:wfOrderingClaim f:orderingClaim .
+
+f:aggregation a e:SocialAggregationRuleSpecification ;
+ e:wfAggregationModel f:model ;
+ e:wfAggregationClaim f:aggregationClaim .
+
+f:choice a e:SocialChoiceCorrespondenceSpecification ;
+ e:wfChoiceModel f:model ;
+ e:wfChoiceProblem f:problem ;
+ e:wfChoiceRule f:aggregation ;
+ e:wfChoiceClaim f:choiceClaim .
+
+f:functional a e:SocialWelfareFunctionalSpecification ;
+ e:wfFunctionalModel f:model ;
+ e:wfFunctionalMapping f:mapping ;
+ e:wfFunctionalNormativePrinciple f:principle .
+
+f:justice a e:DistributiveJusticeAssessment ;
+ e:wfJusticeModel f:model ;
+ e:wfJusticeAlternative f:alternative ;
+ e:wfJusticePrinciple f:principle ;
+ e:wfJusticeClaim f:justiceClaim .
+
+f:comparison a e:InterpersonalComparisonSpecification ;
+ e:wfComparisonModel f:model ;
+ e:wfComparisonClaim f:comparisonClaim .
+
+f:rights a e:RightsConstraintSpecification ;
+ e:wfRightsModel f:model ;
+ e:wfRightsClaim f:rightsClaim .
+
+f:axiom a e:SocialChoiceAxiomSpecification ;
+ e:wfAxiomModel f:model ;
+ e:wfAxiomClaim f:axiomClaim ;
+ e:wfAxiomSource f:source .
+
+f:impossibility a e:SocialChoiceImpossibilityClaim ;
+ e:wfImpossibilityModel f:model ;
+ e:wfImpossibilityClaim f:impossibilityClaim ;
+ e:wfImpossibilityAxiom f:axiom .
+
+f:rule a e:WelfareRuleSpecification ;
+ e:wfRulePremise f:premiseUnrestrictedDomain, f:premisePareto, f:premiseIndependence ;
+ e:wfRuleConclusion f:ruleConclusion ;
+ e:wfRuleSource f:source .
+
+f:application a e:WelfareRuleApplication ;
+ e:wfApplicationModel f:model ;
+ e:wfApplicationRule f:rule ;
+ e:wfApplicationAssessment f:assessDomain, f:assessPareto, f:assessIndependence ;
+ e:wfApplicationConclusion f:ruleConclusion ;
+ e:wfApplicationContext f:context ;
+ e:wfApplicationStatus "assumptions-satisfied"^^xsd:string .
+
+f:evidence a e:SocialChoiceEvidenceAssessment ;
+ e:wfEvidenceModel f:model ;
+ e:wfEvidenceClaim f:evidenceClaim ;
+ e:wfEvidenceSource f:source .
+
+f:assessDomain a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseUnrestrictedDomain ; e:assumptionDisposition "adopted"^^xsd:string .
+
+f:assessPareto a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premisePareto ; e:assumptionDisposition "adopted"^^xsd:string .
+
+f:assessIndependence a e:AssumptionAssessment ; e:modelAssumptionAssessment f:model ; e:assessedProposition f:premiseIndependence ; e:assumptionDisposition "adopted"^^xsd:string .

@@ -1,0 +1,91 @@
+# EFFO Phase 5: optional, non-generative evidence-use policy.
+# Only data explicitly typed as p:EvidenceReview is targeted. These shapes
+# NEVER assert a financial fact, a truth value, or a Guardian disposition.
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p:EvidenceReviewShape a sh:NodeShape ;
+    sh:targetClass p:EvidenceReview ;
+    sh:property [ sh:path p:reviewWarrant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GuardianInferenceWarrant ] ;
+    sh:property [ sh:path p:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path p:reviewEvidence ; sh:minCount 1 ; sh:class e:EvidenceItem ; sh:nodeKind sh:BlankNodeOrIRI ;
+                  sh:node [
+                    sh:property [ sh:path p:validUntil ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+                    sh:property [ sh:path p:withdrawnAt ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+                    sh:property [ sh:path e:evidenceSource ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ]
+                  ] ] ;
+    sh:property [ sh:path p:reviewOutcome ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:in ( "hold"^^xsd:string "ready-for-human-review"^^xsd:string ) ] ;
+    sh:property [ sh:path p:reviewRationale ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:sparql [
+        sh:message "Ready-for-human-review requires an explicit typed validity date for each evidence item." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:reviewEvidence ?ev .
+  FILTER NOT EXISTS { ?ev p:validUntil ?until . FILTER(datatype(?until) = xsd:date) }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Evidence that is expired at the review date cannot be marked ready for human review." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:asOf ?asof ; p:reviewEvidence ?ev .
+  ?ev p:validUntil ?until .
+  FILTER(datatype(?asof) = xsd:date && datatype(?until) = xsd:date && ?until < ?asof)
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Evidence withdrawn on or before the review date cannot be marked ready for human review." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:asOf ?asof ; p:reviewEvidence ?ev .
+  ?ev p:withdrawnAt ?withdrawn .
+  FILTER(datatype(?asof) = xsd:date && datatype(?withdrawn) = xsd:date && ?withdrawn <= ?asof)
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Explicitly conflicting evidence requires a hold, not readiness for human review." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:reviewEvidence ?left, ?right .
+  ?left p:conflictsWith ?right .
+  FILTER(?left != ?right)
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Correlated evidence declared in an EvidenceDependenceRecord requires a hold." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:reviewEvidence ?left, ?right .
+  ?dependence a e:EvidenceDependenceRecord ; e:evidenceDependenceMember ?left, ?right .
+  FILTER(?left != ?right)
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Ready-for-human-review requires attributable evidence from a typed SourceVersion." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:reviewEvidence ?ev .
+  FILTER NOT EXISTS { ?ev e:evidenceSource ?src . ?src a e:SourceVersion . }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A withdrawn inferential warrant cannot be labelled ready-for-human-review." ;
+        sh:select """PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+  $this p:reviewOutcome "ready-for-human-review"^^xsd:string ; p:reviewWarrant ?w .
+  ?w e:guardianWarrantDisposition "withdrawn"^^xsd:string .
+}"""
+    ] .

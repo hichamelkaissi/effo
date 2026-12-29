@@ -1,0 +1,45 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/machine-learning-activities> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/machine-learning-activities/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/statistical-estimation>,
+              <https://w3id.org/effo/ontology/domains/statistical-evaluation> ;
+  rdfs:label "EFFO learning activity semantics"@en ;
+  rdfs:comment "Minimal optional, domain-neutral ML semantics. Reuses EFFO scientific model, statistical data, estimation, evaluation, and epistemic vocabulary. No algorithm taxonomy, training mandate, correctness or empirical truth is implied."@en .
+
+e:MachineLearningActivity a owl:Class ;
+  rdfs:subClassOf e:Occurrence ;
+  rdfs:label "Machine learning activity"@en ;
+  rdfs:comment "Identified occurrence of learning, adaptation or parameter/policy/representation construction using an identified procedure; distinct from its specification and output. May be supervised, self-supervised, unsupervised, reinforcement-based, online, batch, or novel, with incomplete description permitted. Neither training nor success or deployment is entailed by a model specification alone."@en .
+
+e:learningProcedure a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:InformationContent ;
+  rdfs:label "learning procedure"@en ;
+  rdfs:comment "Identified method, algorithm specification or other procedure content used in the occurrence; no assumption about how it works or its validity."@en .
+
+e:learningInput a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:Entity ;
+  rdfs:label "learning input"@en ;
+  rdfs:comment "Identified source data, dataset, interaction, environment, observation, simulation or other input. An input need not be a dataset or independent of any evaluation material."@en .
+
+e:learningOutput a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:InformationContent ;
+  rdfs:label "learning output"@en ;
+  rdfs:comment "Recorded learned model specification, representation, policy, parameter estimate or other informational output. Not an observed fact, validated result or deployment event."@en .
+
+e:learningObjective a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:InformationContent ;
+  rdfs:label "learning objective"@en ;
+  rdfs:comment "Locally described training objective, predictive target, loss, utility, reward or other goal; no universal optimisation objective is assumed."@en .
+
+e:learningCondition a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:Proposition ;
+  rdfs:label "learning condition"@en ;
+  rdfs:comment "Explicit assumption or condition of a learning occurrence. Linking a proposition does not assert its truth or that it is satisfied."@en .
+
+e:learningEvaluation a owl:ObjectProperty ;
+  rdfs:domain e:MachineLearningActivity ; rdfs:range e:StatisticalEvaluation ;
+  rdfs:label "learning evaluation"@en ;
+  rdfs:comment "Attributed evaluation of learning activity or output. A reported evaluation is neither proof of effectiveness nor certification of independence, robustness, or generalisation."@en .

@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:rr4:example:> .
+
+# Proposed AND-join: two independent conditional candidates -> join -> final.
+# Neither the premises nor the target conclusion is asserted as a world fact.
+r:integratedQuestion a e:ScopedMechanismComposition ;
+ e:rr4CompositionContext r:studyContext ; e:rr4CompositionSource r:compositionSourceV1 ;
+ e:rr4CompositionGoal r:conditionalFinal ;
+ e:rr4CompositionStep r:stepBio, r:stepCare, r:stepJoint, r:stepFinal .
+
+r:stepBio a e:ConditionalCompositionStep ;
+ e:rr4StepRR3Assessment r:financeBiologyReview ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:sourceVersionA ; e:rr4StepConclusion r:conditionalBio .
+r:stepCare a e:ConditionalCompositionStep ;
+ e:rr4StepRR3Assessment r:financeCareReview ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:sourceVersionB ; e:rr4StepConclusion r:conditionalCare .
+r:stepJoint a e:ConditionalCompositionStep ;
+ e:rr4StepRR3Assessment r:combinedReview ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:sourceVersionC ; e:rr4StepConclusion r:conditionalJoint ;
+ e:rr4StepPremise r:conditionalBio, r:conditionalCare ;
+ e:rr4StepDependsOn r:stepBio, r:stepCare .
+r:stepFinal a e:ConditionalCompositionStep ;
+ e:rr4StepRR3Assessment r:finalReview ; e:rr4StepContext r:studyContext ;
+ e:rr4StepSource r:sourceVersionD ; e:rr4StepConclusion r:conditionalFinal ;
+ e:rr4StepPremise r:conditionalJoint ; e:rr4StepDependsOn r:stepJoint .

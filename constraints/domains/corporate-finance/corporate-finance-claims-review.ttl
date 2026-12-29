@@ -1,0 +1,36 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:cf3:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Opt-in attribution/completeness policy only. No default closed-world shape
+# targets ordinary EFFO claims, model specifications, novel instruments or KGs.
+# Conformance means a review record is structurally traceable, NOT valid law,
+# resolved ranking, verified empirical support or an economically sound decision.
+p:DocumentedRelationReviewShape a sh:NodeShape ;
+    sh:targetClass p:DocumentedRelationReview ;
+    sh:property [ sh:path p:reviewRelation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ClaimRelationSpecification ] ;
+    sh:property [ sh:path p:reviewContent ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Proposition ] ;
+    sh:property [ sh:path p:reviewContext ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Context ] ;
+    sh:property [ sh:path p:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] ;
+    sh:sparql [
+        sh:message "The selected relation must explicitly cover its two identified subjects and the SAME proposition, scope and source as the opt-in review." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:cf3:review:>
+SELECT $this WHERE {
+  $this p:reviewRelation ?relation ; p:reviewContent ?claim ;
+        p:reviewContext ?context ; p:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?relation e:claimRelationContent ?claim ;
+              e:claimRelationContext ?context ;
+              e:claimRelationSource ?source ;
+              e:claimRelationFirst ?first ;
+              e:claimRelationSecond ?second .
+    FILTER((isIRI(?first) || isBlank(?first)) &&
+           (isIRI(?second) || isBlank(?second)))
+  }
+}"""
+    ] .

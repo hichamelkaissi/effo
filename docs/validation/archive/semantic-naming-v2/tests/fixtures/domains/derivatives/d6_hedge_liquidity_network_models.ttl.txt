@@ -1,0 +1,138 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d6:finance:> .
+@prefix r: <urn:effo:derivatives:d6:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# A fully fictional scenario, NOT a report about an actual institution.
+# The banking network, expected payments, strategic response and prices are
+# sourced MODELLED information, not events or financial recommendations.
+x:bankA a e:EconomicAgent .
+x:bankB a e:EconomicAgent .
+x:hedge a e:DerivativeInstrument ; e:instrumentAgreement x:swapAgreement ;
+    e:instrumentTerms x:terms .
+x:terms a e:InstrumentTerms .
+x:swapAgreement a e:SwapArrangement ; e:agreementTerms x:terms ;
+    e:arrangementPerformancePlan x:fixedPlan, x:floatingPlan ;
+    e:agreementObligation x:payDuty .
+x:payDuty a e:EconomicObligation ; e:obligor x:bankA ; e:obligationTerms x:terms .
+x:fixedPlan a e:MultiPeriodPerformancePlan ; e:performancePlanComponent x:dueFlow, x:laterFlow ;
+    e:performancePlanContext x:planContext .
+x:floatingPlan a e:MultiPeriodPerformancePlan ; e:performancePlanComponent x:floatFlow ;
+    e:performancePlanContext x:planContext .
+x:planContext a e:Context .
+x:dueFlow a e:ScheduledCashFlow ; e:cashFlowInstrument x:hedge ;
+    e:cashFlowTerms x:terms ; e:cashFlowPayer x:bankA ; e:cashFlowPayee x:bankB ;
+    e:cashFlowObligation x:payDuty ; e:cashFlowDue x:dueDate ; e:cashFlowAmount x:amountDue .
+x:laterFlow a e:ScheduledCashFlow ; e:cashFlowInstrument x:hedge ;
+    e:cashFlowPayer x:bankA ; e:cashFlowPayee x:bankB ; e:cashFlowDue x:laterDate .
+x:floatFlow a e:ContingentCashFlow ; e:cashFlowInstrument x:hedge ;
+    e:cashFlowPayer x:bankB ; e:cashFlowPayee x:bankA ;
+    e:cashFlowCondition x:referenceRateCondition .
+x:referenceRateCondition a e:Proposition .
+x:dueDate a e:TemporalContext .
+x:laterDate a e:TemporalContext .
+x:amountDue a e:QuantityValue ; e:quantityNumber "50.00"^^xsd:decimal .
+
+# Network liability and stress direction are different relationships.
+x:networkView a e:FinancialNetworkSnapshot ; e:fnSnapshotEntry x:networkEntry ;
+    e:fnSnapshotMember x:bankA, x:bankB ; e:fnSnapshotSource x:networkMemo .
+x:networkEntry a e:FinancialNetworkLiabilityEntry ;
+    e:fnEntryDebtor x:bankA ; e:fnEntryCreditor x:bankB ;
+    e:fnEntryObligation x:payDuty ; e:fnEntryScheduledFlow x:dueFlow ;
+    e:fnEntrySource x:networkMemo ; e:fnEntryStatus "model-assumed" .
+x:exposure a e:FinancialExposureRecord ; e:exposurePosition x:hedgePosition ;
+    e:exposureContext x:valuationContext .
+x:hedgePosition a e:FinancialPosition ; e:positionInstrument x:hedge ;
+    e:positionBearer x:bankB .
+x:networkAssessment a e:FinancialNetworkExposureAssessment ;
+    e:fnAssessmentEntry x:networkEntry ; e:fnAssessmentExposure x:exposure ;
+    e:fnAssessmentSource x:networkMemo .
+x:liquidityCase a e:FundingLiquidityScenarioSpecification ;
+    e:liquidityScenarioSubject x:bankB ; e:liquidityScenarioFlow x:dueFlow ;
+    e:liquidityScenarioAssessment x:networkAssessment ;
+    e:liquidityScenarioModel x:stressModel ; e:liquidityScenarioSource x:networkMemo ;
+    e:liquidityScenarioContext x:valuationContext .
+x:stressIdea a e:FinancialNetworkStressTransmissionHypothesis ;
+    e:fnStressEntry x:networkEntry ; e:fnStressModel x:stressModel ;
+    e:fnStressSource x:networkMemo ;
+    e:fnStressFrom x:bankB ; e:fnStressTo x:bankA ;
+    e:fnStressChannel "funding feedback" .
+x:networkMemo a e:SourceVersion .
+
+# Forecasts are possible payoffs under explicit alternative specifications.
+x:rateEvent a e:Proposition .
+x:hedgePayoff a e:PayoffSpecification ; e:payoffSubject x:hedge ;
+    e:payoffContractualFlow x:dueFlow ; e:payoffCondition x:rateEvent .
+x:baseModel a e:ModelSpecification ; e:specificationComponent x:baseAssumption .
+x:stressModel a e:ModelSpecification ; e:specificationComponent x:stressAssumption .
+x:baseAssumption a e:Proposition .
+x:stressAssumption a e:Proposition .
+x:baseRole a e:ScientificRoleAssignment ; e:roleContent x:baseAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:baseModel .
+x:stressRole a e:ScientificRoleAssignment ; e:roleContent x:stressAssumption ;
+    e:scientificRole e:AssumptionRole ; e:roleContext x:stressModel .
+x:valuationContext a e:Context .
+x:valuationTime a e:TemporalContext .
+x:valuationBasis a e:ValueBasis .
+x:valuationMethod a e:AssessmentMethod .
+x:moneyUnit a e:QuantityUnit .
+x:moneyKind a e:QuantityKind .
+x:amountBase a e:QuantityValue ; e:quantityNumber "102.00"^^xsd:decimal ;
+    e:quantityUnit x:moneyUnit ; e:quantityKind x:moneyKind .
+x:amountStress a e:QuantityValue ; e:quantityNumber "91.00"^^xsd:decimal ;
+    e:quantityUnit x:moneyUnit ; e:quantityKind x:moneyKind .
+x:valueBase a e:ValuationRecord ; e:valueSubject x:hedge ;
+    e:valuationPayoff x:hedgePayoff ; e:valuationSpecification x:baseModel ;
+    e:valueContext x:valuationContext ; e:valueTime x:valuationTime ;
+    e:valueBasis x:valuationBasis ; e:valuationMethod x:valuationMethod ;
+    e:monetaryValue x:amountBase .
+x:valueStress a e:ValuationRecord ; e:valueSubject x:hedge ;
+    e:valuationPayoff x:hedgePayoff ; e:valuationSpecification x:stressModel ;
+    e:valueContext x:valuationContext ; e:valueTime x:valuationTime ;
+    e:valueBasis x:valuationBasis ; e:valuationMethod x:valuationMethod ;
+    e:monetaryValue x:amountStress .
+x:comparison a e:ModelComparison ; e:comparisonBaseline x:baseModel ;
+    e:comparisonTarget x:stressModel ; e:comparisonCondition x:rateEvent ;
+    e:comparisonAssertion x:comparisonAssertion .
+x:comparisonClaim a e:Proposition ; e:contentKind e:PositiveTheoreticalContent .
+x:comparisonAssertion a e:AssertionRecord ; e:assertsContent x:comparisonClaim ;
+    e:hasProvenance x:comparisonProvenance .
+x:comparisonProvenance a e:ProvenanceRecord ; e:sourceVersion x:modelMemo .
+x:modelMemo a e:SourceVersion .
+x:independentStudy a e:SourceVersion .
+x:evidence a e:EvidenceItem ; e:evidenceSource x:independentStudy .
+x:conclusion a e:Proposition .
+x:assessment a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentConclusion x:conclusion ; e:hasEvidence x:evidence .
+x:challenge a e:DefeaterAssessment ; e:defeaterTargetAssessment x:assessment .
+x:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget x:valueStress ;
+    e:uncertaintyMethod x:valuationMethod ; e:statUncertaintySource x:modelMemo .
+x:corporateScenario a e:ValuationScenarioSpecification ;
+    e:scenarioSubject x:hedge ; e:scenarioValuation x:valueStress ;
+    e:scenarioPayoff x:hedgePayoff ; e:scenarioContext x:valuationContext ;
+    e:scenarioSource x:modelMemo ; e:scenarioCondition x:rateEvent .
+
+# Strategic expectations from a paper do not establish any bank's real beliefs.
+x:beliefClaim a e:Proposition .
+x:beliefAttribution a e:GameBeliefAttribution ;
+    e:gtBeliefModel x:stressModel ; e:gtBeliefClaim x:beliefClaim ;
+    e:gtBeliefSource x:networkMemo .
+
+# A quote is neither a valuation nor an executed transaction price.
+x:quote a e:QuotedPriceRecord ; e:valueSubject x:hedge ;
+    e:valueContext x:valuationContext .
+
+# Deliberately separate unrelated subject, used for adversarial tests.
+x:unrelatedInstrument a e:DerivativeInstrument .
+x:unrelatedFlow a e:ScheduledCashFlow ; e:cashFlowInstrument x:unrelatedInstrument .
+x:unrelatedSource a e:SourceVersion .
+
+x:reviewNetwork a r:InstrumentNetworkReview ; r:reviewInstrument x:hedge ;
+    r:reviewFlow x:dueFlow ; r:reviewScenario x:liquidityCase ;
+    r:reviewEntry x:networkEntry ; r:reviewExposure x:exposure ;
+    r:reviewStress x:stressIdea ; r:reviewSource x:networkMemo .
+x:reviewModels a r:CrossModelReview ; r:reviewSubject x:hedge ;
+    r:reviewPayoff x:hedgePayoff ; r:reviewComparison x:comparison ;
+    r:reviewFirst x:valueBase ; r:reviewSecond x:valueStress ;
+    r:reviewContext x:valuationContext ; r:reviewAssessment x:assessment ;
+    r:reviewSource x:modelMemo .

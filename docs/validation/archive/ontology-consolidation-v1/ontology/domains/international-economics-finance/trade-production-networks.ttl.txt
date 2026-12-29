@@ -1,0 +1,70 @@
+# IEF2: cross-context production and exchange structure, not model-specific trade laws.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/international-economics-finance/trade-production-networks>
+ a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/international-economics-finance/trade-production-networks/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/international-economics-finance/international-relations-foundations> ;
+ rdfs:label "EFFO IEF2: production, trade structure and conditional comparisons"@en ;
+ rdfs:comment "Opt-in, general reusable descriptions of production dependencies, tasks, cross-area sourcing, comparative relations and possible mechanisms. These are epistemically qualified information records, not universal Ricardian, Heckscher-Ohlin, gravity or value-chain laws. No production stage is automatically an actual activity; no cross-area flow, causal outcome or welfare improvement follows merely from a network path."@en .
+
+e:ProductionStructureDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Production structure description"@en ;
+ rdfs:comment "Recorded, modelled or hypothetical configuration of activities, inputs and outputs, reusable for technical, social and non-financial production settings. This description is not an actual production process."@en .
+e:ProductionStageDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Production stage description"@en ;
+ rdfs:comment "A functionally identifiable task or stage within a specified structure, not necessarily a firm, country, industry or realised operation."@en .
+e:ProductionDependencyDescription a owl:Class ; rdfs:subClassOf e:InformationContent ;
+ rdfs:label "Production dependency description"@en ;
+ rdfs:comment "Directed, scope-qualified assertion or hypothesis that one stage, task or resource depends on another; this does not establish causality, uniqueness, material flow, disruption or eventual output."@en .
+e:SourcingArrangementDescription a owl:Class ; rdfs:subClassOf e:ProductionStructureDescription ;
+ rdfs:label "Sourcing arrangement description"@en ;
+ rdfs:comment "Described organisation of internal or external inputs, tasks, intermediate services or production, without assuming outsourcing, offshoring, trade execution or legal ownership."@en .
+e:TradeProductionComparison a owl:Class ; rdfs:subClassOf e:InternationalRelativeComparisonDescription ;
+ rdfs:label "Trade production comparison"@en ;
+ rdfs:comment "Model- or evidence-qualified relative comparison of capabilities, opportunity costs, productivity, factor intensity or costs. Comparative advantage is not inferred from absolute productivity alone."@en .
+e:TradeMechanismAssessment a owl:Class ; rdfs:subClassOf e:InternationalMechanismDescription ;
+ rdfs:label "Trade mechanism assessment"@en ;
+ rdfs:comment "A stated conditional interpretation of specialisation, sourcing, substitution, trade costs, scale, input linkages or distributional effects; no empirical effect or normative welfare conclusion follows unconditionally."@en .
+e:TradeNetworkSnapshotDescription a owl:Class ; rdfs:subClassOf e:ProductionStructureDescription ;
+ rdfs:label "Trade network snapshot description"@en ;
+ rdfs:comment "Version- and time-qualified partial account of an input, task or production network, including unknown and disputed links. No transitive causal dependency or actual production network is implied."@en .
+
+e:iefStructureStage a owl:ObjectProperty ; rdfs:domain e:ProductionStructureDescription ; rdfs:range e:ProductionStageDescription ;
+ rdfs:label "iefStructureStage"@en ; rdfs:comment "Stage represented in a specified production description, not a realised activity."@en .
+e:iefDependencyUpstream a owl:ObjectProperty ; rdfs:domain e:ProductionDependencyDescription ; rdfs:range e:Entity ;
+ rdfs:label "iefDependencyUpstream"@en ; rdfs:comment "Upstream source, stage or resource in a described dependency; not a claim of material delivery or actual causation."@en .
+e:iefDependencyDownstream a owl:ObjectProperty ; rdfs:domain e:ProductionDependencyDescription ; rdfs:range e:Entity ;
+ rdfs:label "iefDependencyDownstream"@en ; rdfs:comment "Downstream user, stage or operation in a described dependency; not an established propagation path."@en .
+e:iefStructureDependency a owl:ObjectProperty ; rdfs:domain e:ProductionStructureDescription ; rdfs:range e:ProductionDependencyDescription ;
+ rdfs:label "iefStructureDependency"@en ; rdfs:comment "A named dependency included in this description. Does not imply all possible links are recorded."@en .
+e:iefStageInput a owl:ObjectProperty ; rdfs:domain e:ProductionStageDescription ; rdfs:range e:Entity ;
+ rdfs:label "iefStageInput"@en ; rdfs:comment "An input role described for a stage; may be a good, task, service or abstract resource."@en .
+e:iefStageOutput a owl:ObjectProperty ; rdfs:domain e:ProductionStageDescription ; rdfs:range e:Entity ;
+ rdfs:label "iefStageOutput"@en ; rdfs:comment "Output role described for a stage without proof of delivery or positive realised production."@en .
+e:iefStageLocation a owl:ObjectProperty ; rdfs:domain e:ProductionStageDescription ; rdfs:range e:Entity ;
+ rdfs:label "iefStageLocation"@en ; rdfs:comment "Location or organisational scope attributed to a stage under a declared convention; different location IRIs do not establish an international border."@en .
+e:iefSourcingStage a owl:ObjectProperty ; rdfs:domain e:SourcingArrangementDescription ; rdfs:range e:ProductionStageDescription ;
+ rdfs:label "iefSourcingStage"@en ; rdfs:comment "Stage involved in a sourcing account; no offshoring decision inferred."@en .
+e:iefSourcingRelation a owl:ObjectProperty ; rdfs:domain e:SourcingArrangementDescription ; rdfs:range e:InternationalEconomicRelationDescription ;
+ rdfs:label "iefSourcingRelation"@en ; rdfs:comment "Relevant IEF1 relation description. Its international status, if any, requires separate boundary classification."@en .
+e:iefProductionComparisonItem a owl:ObjectProperty ; rdfs:subPropertyOf e:iefComparisonItem ;
+ rdfs:label "iefProductionComparisonItem"@en ; rdfs:comment "Comparison input or case; no ordering of its attributes follows."@en .
+e:iefProductionComparisonBasis a owl:ObjectProperty ; rdfs:domain e:TradeProductionComparison ; rdfs:range e:InformationContent ;
+ rdfs:label "iefProductionComparisonBasis"@en ; rdfs:comment "Explicit choice of relative metric, sector, product, assumptions, benchmark and units; needed to interpret comparisons."@en .
+e:iefTradeAssessmentStructure a owl:ObjectProperty ; rdfs:domain e:TradeMechanismAssessment ; rdfs:range e:ProductionStructureDescription ;
+ rdfs:label "iefTradeAssessmentStructure"@en ; rdfs:comment "Described structure analysed by a trade mechanism, without automatically endorsing it."@en .
+e:iefTradeAssessmentComparison a owl:ObjectProperty ; rdfs:domain e:TradeMechanismAssessment ; rdfs:range e:TradeProductionComparison ;
+ rdfs:label "iefTradeAssessmentComparison"@en ; rdfs:comment "Explicit comparison used in one mechanism assessment; not automatic inferential support."@en .
+e:iefDependencyContext a owl:ObjectProperty ; rdfs:domain e:ProductionDependencyDescription ; rdfs:range e:Context ;
+ rdfs:label "iefDependencyContext"@en ; rdfs:comment "Context qualifying a dependency; absent context is unknown, not universal."@en .
+e:iefDependencySource a owl:ObjectProperty ; rdfs:domain e:ProductionDependencyDescription ; rdfs:range e:SourceVersion ;
+ rdfs:label "iefDependencySource"@en ; rdfs:comment "Attribution for a dependency record; citation does not prove the relation."@en .
+e:iefStructureContext a owl:ObjectProperty ; rdfs:domain e:ProductionStructureDescription ; rdfs:range e:Context ;
+ rdfs:label "iefStructureContext"@en ; rdfs:comment "Model, territory, institutional, technical or temporal context for the structure."@en .
+e:iefStructureSource a owl:ObjectProperty ; rdfs:domain e:ProductionStructureDescription ; rdfs:range e:SourceVersion ;
+ rdfs:label "iefStructureSource"@en ; rdfs:comment "Versioned attribution for the production structure, distinct from empirical verification."@en .
+e:iefSnapshotReferenceTime a owl:ObjectProperty ; rdfs:domain e:TradeNetworkSnapshotDescription ; rdfs:range e:TemporalContext ;
+ rdfs:label "iefSnapshotReferenceTime"@en ; rdfs:comment "Reference time of the snapshot; not evidence that all nodes and links existed at that time."@en .

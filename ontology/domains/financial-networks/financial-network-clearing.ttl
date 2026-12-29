@@ -1,0 +1,92 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:FinancialNetworkENAssumption a owl:Class ;
+    rdfs:label "FinancialNetworkENAssumption"@en ;
+    rdfs:comment "Explicit contextual assumption of an EN model; its presence is not empirical corroboration."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:financialNetworkENCandidateStatus a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENCandidate ;
+    rdfs:range xsd:string .
+
+e:financialNetworkENComputationReviewStatus a owl:DatatypeProperty ;
+    rdfs:domain e:NumericalComputationReview ;
+    rdfs:range xsd:string .
+
+e:financialNetworkENComputationReviewTolerance a owl:DatatypeProperty ;
+    rdfs:label "clearing computation review tolerance"@en ;
+    rdfs:comment "Recorded non-negative numerical tolerance for reviewing a candidate in the clearing model. Its interpretation is scoped to the method, quantities and scale specified for the review."@en ;
+    rdfs:domain e:NumericalComputationReview ;
+    rdfs:range xsd:decimal .
+
+e:financialNetworkENNodePaymentPositionIncomingComputed a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:range xsd:decimal .
+
+e:financialNetworkENNodePaymentPositionOutgoingTotal a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:range xsd:decimal .
+
+e:financialNetworkENNodePaymentPositionOutsideCash a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:range xsd:decimal .
+
+e:financialNetworkENNodePaymentPositionProposedPayment a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:range xsd:decimal .
+
+e:financialNetworkENRelativeWeightValue a owl:DatatypeProperty ;
+    rdfs:domain e:FinancialNetworkENRelativeWeight ;
+    rdfs:range xsd:decimal .
+
+<urn:effo:general-consolidation:domains/financial-network-clearing> a owl:Ontology ;
+    rdfs:label "EFFO mechanical financial-network clearing theory (conditional)"@en ;
+    rdfs:comment "Eisenberg-Noe proportional clearing is one model with explicit assumptions; fixed-point candidates and calculation reviews do not entail actual payments, equilibria or default events."@en ;
+    owl:imports <urn:effo:general-consolidation:domains/financial-network-topology> .
+
+e:FinancialNetworkENRelativeWeight a owl:Class ;
+    rdfs:label "FinancialNetworkENRelativeWeight"@en ;
+    rdfs:comment "Scoped relative liability Pi_ij=L_ij/pbar_i with debtor-to-creditor direction; a mathematical parameter, not an observed transaction."@en ;
+    rdfs:subClassOf e:InformationContent .
+
+e:financialNetworkENCandidateModel a owl:ObjectProperty ;
+    rdfs:domain e:FinancialNetworkENCandidate ;
+    rdfs:range e:FinancialNetworkENModel .
+
+e:financialNetworkENModelSnapshot a owl:ObjectProperty ;
+    rdfs:domain e:FinancialNetworkENModel ;
+    rdfs:range e:FinancialNetworkSnapshot .
+
+e:financialNetworkENNodePaymentPositionCandidate a owl:ObjectProperty ;
+    rdfs:domain e:FinancialNetworkENNodePayment ;
+    rdfs:range e:FinancialNetworkENCandidate .
+
+e:FinancialNetworkENModel a owl:Class ;
+    rdfs:label "FinancialNetworkENModel"@en ;
+    rdfs:comment "Specified proportional, simultaneous, limited-liability Eisenberg-Noe payment-clearing theory on a declared liability snapshot; assumptions are not global truths."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty e:financialNetworkENModelSnapshot ;
+            owl:someValuesFrom e:FinancialNetworkSnapshot ],
+        e:ModelSpecification .
+
+e:FinancialNetworkENCandidate a owl:Class ;
+    rdfs:label "FinancialNetworkENCandidate"@en ;
+    rdfs:comment "Proposed payment vector, not an actual payment, a certified fixed point or a Nash equilibrium."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty e:financialNetworkENCandidateModel ;
+            owl:someValuesFrom e:FinancialNetworkENModel ],
+        e:InformationContent ;
+    owl:disjointWith e:PaymentActivity .
+
+e:FinancialNetworkENNodePayment a owl:Class ;
+    rdfs:label "FinancialNetworkENNodePayment"@en ;
+    rdfs:comment "One model bank's candidate payment and attributed resources in a named vector, not a payment occurrence or discharge."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty e:financialNetworkENNodePaymentPositionCandidate ;
+            owl:someValuesFrom e:FinancialNetworkENCandidate ],
+        e:InformationContent ;
+    owl:disjointWith e:PaymentActivity .
+

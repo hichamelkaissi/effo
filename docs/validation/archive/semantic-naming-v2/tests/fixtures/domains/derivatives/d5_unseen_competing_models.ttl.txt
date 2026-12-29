@@ -1,0 +1,54 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:derivatives:d5:unseen:> .
+@prefix r: <urn:effo:derivatives:d5:review:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Synthetic ecosystem restoration budgeting, deliberately not a financial instrument.
+x:restorationProgramme a e:Entity .
+x:scenario a e:Proposition .
+x:restorationPayoff a e:PayoffSpecification ;
+    e:payoffSubject x:restorationProgramme ; e:payoffCondition x:scenario .
+x:context a e:Context .
+x:time a e:TemporalContext .
+x:basis a e:ValueBasis .
+x:unit a e:QuantityUnit .
+x:amountKind a e:QuantityKind .
+x:amountA a e:QuantityValue ; e:quantityUnit x:unit ;
+    e:quantityKind x:amountKind ; e:quantityNumber "300.00"^^xsd:decimal .
+x:amountB a e:QuantityValue ; e:quantityUnit x:unit ;
+    e:quantityKind x:amountKind ; e:quantityNumber "410.00"^^xsd:decimal .
+x:baselineModel a e:ModelSpecification ; e:specificationComponent x:rainfallAssumption .
+x:revisedModel a e:ModelSpecification ; e:specificationComponent x:habitatAssumption .
+x:rainfallAssumption a e:Proposition .
+x:habitatAssumption a e:Proposition .
+x:valuationMethodA a e:AssessmentMethod .
+x:valuationMethodB a e:AssessmentMethod .
+x:baselineCost a e:ValuationRecord ; e:valueSubject x:restorationProgramme ;
+    e:valuationPayoff x:restorationPayoff ; e:valuationSpecification x:baselineModel ;
+    e:valueContext x:context ; e:valueTime x:time ; e:valueBasis x:basis ;
+    e:valuationMethod x:valuationMethodA ; e:monetaryValue x:amountA .
+x:revisedCost a e:ValuationRecord ; e:valueSubject x:restorationProgramme ;
+    e:valuationPayoff x:restorationPayoff ; e:valuationSpecification x:revisedModel ;
+    e:valueContext x:context ; e:valueTime x:time ; e:valueBasis x:basis ;
+    e:valuationMethod x:valuationMethodB ; e:monetaryValue x:amountB .
+x:comparison a e:ModelComparison ; e:comparisonBaseline x:baselineModel ;
+    e:comparisonTarget x:revisedModel ; e:comparisonAssertion x:comparisonStatement .
+x:comparisonStatement a e:AssertionRecord ; e:assertsContent x:comparisonClaim ;
+    e:hasProvenance x:provenance .
+x:comparisonClaim a e:Proposition .
+x:provenance a e:ProvenanceRecord ; e:sourceVersion x:researchMemo .
+x:researchMemo a e:SourceVersion .
+x:fieldNote a e:SourceVersion .
+x:fieldEvidence a e:EvidenceItem ; e:evidenceSource x:fieldNote .
+x:review a e:EvidenceAssessment ; e:assessmentTarget x:comparison ;
+    e:assessmentConclusion x:reviewClaim ; e:hasEvidence x:fieldEvidence .
+x:reviewClaim a e:Proposition .
+x:uncertainty a e:UncertaintyDescription ; e:uncertaintyTarget x:revisedCost ;
+    e:uncertaintyKind x:hydrologyUncertainty ; e:uncertaintyMethod x:valuationMethodB ;
+    e:statUncertaintySource x:fieldNote .
+x:reviewSubmission a r:ModelValuationReview ;
+    r:reviewComparison x:comparison ; r:reviewBaselineValuation x:baselineCost ;
+    r:reviewTargetValuation x:revisedCost ; r:reviewSubject x:restorationProgramme ;
+    r:reviewPayoff x:restorationPayoff ; r:reviewContext x:context ;
+    r:reviewBasis x:basis ; r:reviewTime x:time ;
+    r:reviewSource x:researchMemo ; r:reviewAssessment x:review .

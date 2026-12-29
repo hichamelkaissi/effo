@@ -1,0 +1,64 @@
+# Authored synthetic review cases, NOT an instance KG to ship as ontology.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:rr2:example:> .
+@prefix r: <urn:effo:rr3:example:> .
+
+r:financeToBiology a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:bioInterpretation ;
+ e:rr3SourceContext x:financeContext ; e:rr3TargetContext x:bioContext ;
+ e:rr3ReviewContext r:contextBio ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:targetClaimBio ; e:rr3ProposedPremise r:conditionA ;
+ e:rr3ReviewWarrant r:warrantBio ; e:rr3ReviewModel r:generalModelA .
+
+r:warrantBio a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:targetClaimBio ; e:guardianWarrantContext r:contextBio ;
+ e:guardianWarrantPremise x:financeHypothesis, r:conditionA ;
+ e:guardianWarrantEvidence r:evidenceA ; e:guardianWarrantDisposition "supported" .
+
+r:financeToHealthcare a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:careInterpretation ;
+ e:rr3SourceContext x:financeContext ; e:rr3TargetContext x:careContext ;
+ e:rr3ReviewContext r:contextCare ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:targetClaimCare .
+
+r:competingModels a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:firstInterpretation ;
+ e:rr3SourceContext x:financeContext ; e:rr3TargetContext x:disputedContext ;
+ e:rr3ReviewContext r:contextDisputed ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:disputedTargetClaim ;
+ e:rr3AlternativeExplanation r:otherMechanism .
+
+r:sourceContextMismatch a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:careInterpretation ;
+ e:rr3SourceContext x:careContext ; e:rr3TargetContext x:careContext ;
+ e:rr3ReviewContext r:wrongContext ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:mismatchedClaim .
+
+r:incompleteInterpretation a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:missingSourceInterpretation ;
+ e:rr3SourceContext x:financeContext ; e:rr3TargetContext x:orphanContext ;
+ e:rr3ReviewContext r:contextOrphan ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:orphanCandidateClaim .
+
+r:challengedWarrant a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:loanInterpretation ; e:rr3TargetInterpretation x:bioInterpretation ;
+ e:rr3SourceContext x:financeContext ; e:rr3TargetContext x:bioContext ;
+ e:rr3ReviewContext r:contextChallenged ; e:rr3ReviewSource r:reviewSourceA ;
+ e:rr3CandidateConclusion r:challengedClaim ; e:rr3ReviewWarrant r:warrantChallenged .
+
+r:warrantChallenged a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:challengedClaim ; e:guardianWarrantContext r:contextChallenged ;
+ e:guardianWarrantPremise x:financeHypothesis ;
+ e:guardianWarrantEvidence r:evidenceB ; e:guardianWarrantDisposition "supported" .
+r:challenge a e:GuardianInferenceChallenge ;
+ e:guardianChallengeWarrant r:warrantChallenged ; e:guardianChallengeEvidence r:evidenceC .
+
+r:careToFinance a e:ScopedGeneralisationAssessment ;
+ e:rr3SourceInterpretation x:careInterpretation ; e:rr3TargetInterpretation x:loanInterpretation ;
+ e:rr3SourceContext x:careContext ; e:rr3TargetContext x:financeContext ;
+ e:rr3ReviewContext r:contextFinance ; e:rr3ReviewSource r:reviewSourceB ;
+ e:rr3CandidateConclusion r:targetClaimFinance ; e:rr3ReviewWarrant r:warrantFinance .
+r:warrantFinance a e:GuardianInferenceWarrant ;
+ e:guardianWarrantConclusion r:targetClaimFinance ; e:guardianWarrantContext r:contextFinance ;
+ e:guardianWarrantPremise x:careClaim ;
+ e:guardianWarrantEvidence r:evidenceD ; e:guardianWarrantDisposition "supported" .

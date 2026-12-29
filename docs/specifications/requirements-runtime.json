@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "requirements": [
+    {
+      "id": "SEM-01",
+      "requirement": "EFFO MUST define fundamental categories, their identity and dependency criteria, and justified category boundaries; disjointness MUST be explicitly justified.",
+      "acceptance": "Reviewed category signature and counterexamples covering roles, carriers, model versions and event/process overlap."
+    },
+    {
+      "id": "SEM-02",
+      "requirement": "EFFO MUST distinguish classes, individuals, roles, relation occurrences, information content, physical or digital carriers, assertion acts and assertion records.",
+      "acceptance": "Fixtures distinguish an institution from its role, a proposition from two carriers, and an assertion act from its recorded representation."
+    },
+    {
+      "id": "SEM-03",
+      "requirement": "Canonical terms MUST have stable IRIs, definitions and human-readable labels. Synonymy MUST NOT imply identity without justification.",
+      "acceptance": "Identifier uniqueness and annotation tests; ambiguous-term fixtures."
+    },
+    {
+      "id": "SEM-04",
+      "requirement": "Relationships MUST have explicit meanings, permitted arguments and applicable logical characteristics.",
+      "acceptance": "Property documentation and positive/negative inference tests."
+    },
+    {
+      "id": "SEM-05",
+      "requirement": "Missing information MUST NOT be silently interpreted as false, zero or inapplicable.",
+      "acceptance": "Open-world and incomplete-data tests."
+    },
+    {
+      "id": "SEM-06",
+      "requirement": "Multi-party relationships, roles and events MUST be representable without losing participants or their distinct roles.",
+      "acceptance": "Loan fixture with lender, borrower, obligation and currency."
+    },
+    {
+      "id": "SEM-07",
+      "requirement": "EFFO MUST distinguish a relation occurrence with participant roles from a proposition describing that occurrence.",
+      "acceptance": "Multi-party loan occurrence and separately attributed claim about that loan retain different identities."
+    },
+    {
+      "id": "TMP-01",
+      "requirement": "Time MUST be first-class for time-dependent relationships, events and observations, with support for instants and intervals.",
+      "acceptance": "Historical rating and event fixtures."
+    },
+    {
+      "id": "TMP-02",
+      "requirement": "EFFO MUST distinguish valid time, observation event time, reference period, publication time, audience-specific availability time and knowledge-base recording time.",
+      "acceptance": "Historical queries distinguish each axis and exclude information not available to the selected audience at the cutoff."
+    },
+    {
+      "id": "TMP-03",
+      "requirement": "EFFO MUST retain superseded records and distinguish correction from real-world change, effective supersession from recording of supersession.",
+      "acceptance": "A revision recorded after a cutoff does not alter the answer to a query about the knowledge base at that cutoff."
+    },
+    {
+      "id": "TMP-04",
+      "requirement": "EFFO MUST distinguish unknown, ongoing, explicitly unbounded, finite and imprecise endpoints; comparisons MUST report indeterminacy rather than invent dates.",
+      "acceptance": "Boundary, timezone, partial-date and unknown-end fixtures against a documented comparison policy."
+    },
+    {
+      "id": "TMP-05",
+      "requirement": "Atemporal mathematical propositions MUST NOT be assigned economic validity dates merely because their sources have publication dates.",
+      "acceptance": "Theorem and publication fixture."
+    },
+    {
+      "id": "SCI-01",
+      "requirement": "Theories, models, model families, particular specifications and model applications MUST be distinguishable and independently identifiable.",
+      "acceptance": "Two specifications of one model and an application of one specification."
+    },
+    {
+      "id": "SCI-02",
+      "requirement": "EFFO MUST link assumptions, conditions, variables, parameters, equations, definitions, propositions, proofs and methods to their relevant model specifications or results; assumption and hypothesis roles MUST be context-relative.",
+      "acceptance": "One proposition used as assumption in model A and hypothesis in study B retains both roles without duplicating content or entailing truth."
+    },
+    {
+      "id": "SCI-03",
+      "requirement": "EFFO MUST represent supported extensions, generalisations, specialisations, conditional equivalences, alternative formulations and relaxations between identifiable model specifications.",
+      "acceptance": "Comparison records identify baseline, revised specification, conditions, evidence and applicable parameter mappings; omission alone does not establish relaxation."
+    },
+    {
+      "id": "SCI-04",
+      "requirement": "Intended uses, demonstrated applications, applicability conditions and limitations MUST be distinguishable.",
+      "acceptance": "Query separates a proposed application from an empirically evaluated one."
+    },
+    {
+      "id": "SCI-05",
+      "requirement": "EFFO MUST link theoretical results to the relevant derivation, assumptions and mathematical framework, distinguishing necessary, sufficient and jointly sufficient conditions relative to the result.",
+      "acceptance": "Counterexample distinguishes sufficiency from necessity; no inference of the result outside its stated scope."
+    },
+    {
+      "id": "SCI-06",
+      "requirement": "Scientific claims MUST distinguish descriptive, positive, normative and methodological content when relevant.",
+      "acceptance": "Fixtures distinguish an observed outcome from a welfare recommendation."
+    },
+    {
+      "id": "SCI-07",
+      "requirement": "Publication, model, authorship, citation and intellectual contribution MUST be represented separately; citation alone MUST NOT establish endorsement, derivation or priority.",
+      "acceptance": "Authorship and citation fixtures with distinct contribution relationships."
+    },
+    {
+      "id": "SCI-08",
+      "requirement": "Empirical results MUST support links to research questions, methods, datasets, estimates, uncertainty and identification conditions where applicable.",
+      "acceptance": "Query retrieves an estimate with its methodological context."
+    },
+    {
+      "id": "MAT-01",
+      "requirement": "EFFO MUST represent expressions with identifiable operators, locally scoped symbols, domains and applicable assumptions.",
+      "acceptance": "Expression fixtures preserve binding and distinguish identical glyphs in different contexts."
+    },
+    {
+      "id": "MAT-02",
+      "requirement": "Identical notation MUST NOT imply identical meaning, nor differing notation imply different meaning.",
+      "acceptance": "Symbol disambiguation across two models."
+    },
+    {
+      "id": "MAT-03",
+      "requirement": "Quantities MUST distinguish dimensions, units, currencies and relevant measurement conventions.",
+      "acceptance": "Incompatible-quantity validation fixture."
+    },
+    {
+      "id": "MAT-04",
+      "requirement": "Identities, definitions, model equations, inequalities, optimisation problems and stochastic relationships MUST be distinguishable.",
+      "acceptance": "Classification tests for representative expressions."
+    },
+    {
+      "id": "MAT-05",
+      "requirement": "Mathematical constraints MUST be explicitly scoped; constraints beyond the selected logical language SHOULD be linked to external executable validation specifications.",
+      "acceptance": "Numerical and dimensional tests with documented scope."
+    },
+    {
+      "id": "MAT-06",
+      "requirement": "EFFO SHOULD support a documented machine-interpretable expression profile with typed operators, binding and source notation preservation.",
+      "acceptance": "Round-trip and capture-avoiding alpha-renaming tests for the supported subset; unsupported expressions are explicitly marked."
+    },
+    {
+      "id": "MAT-07",
+      "requirement": "For any claimed executable mathematical profile, EFFO MUST document types, binding, operator semantics, scope, units, tolerances where applicable and external computation interfaces.",
+      "acceptance": "Typed expressions, dimensional mismatch, scoped proof and numerical tolerance fixtures for the declared subset."
+    },
+    {
+      "id": "PRV-01",
+      "requirement": "Approved corpus-derived claims MUST be traceable to identifiable source versions and precise available locations; unknown mandatory source anchors MUST prevent approval.",
+      "acceptance": "Approval fixture rejects missing mandatory provenance; candidate records remain representable."
+    },
+    {
+      "id": "PRV-02",
+      "requirement": "Sources MUST support author/contributor roles, publication dates, versions and identifiers where available.",
+      "acceptance": "Multiple authors and publication versions fixture."
+    },
+    {
+      "id": "PRV-03",
+      "requirement": "Multiple supporting or challenging sources MUST be representable without duplicating the underlying proposition unnecessarily or erasing disagreements.",
+      "acceptance": "Two sources with conflicting assessments of the same proposition."
+    },
+    {
+      "id": "PRV-04",
+      "requirement": "EFFO MUST distinguish original assertion acts, assertion records, extraction activities and derived claims; derived claims MUST link to inputs and derivation methods.",
+      "acceptance": "Independent extractions preserve the original attribution and separate activity identities."
+    },
+    {
+      "id": "PRV-05",
+      "requirement": "EFFO MUST represent evidence assessments separately from assertion records and source-level metadata.",
+      "acceptance": "Two assessments of one assertion retain different assessors, methods and conclusions."
+    },
+    {
+      "id": "EPI-01",
+      "requirement": "EFFO MUST distinguish structural content types, contextual scientific roles and assertion stance, including observation, definition, assumption, hypothesis, theoretical result, forecast, regulatory statement and counterfactual uses where applicable.",
+      "acceptance": "Same proposition may carry different roles; role or publication does not entail truth."
+    },
+    {
+      "id": "EPI-02",
+      "requirement": "EFFO MUST distinguish extraction confidence, source reliability, statistical uncertainty and epistemic status; quantitative assessments MUST identify target, assessor, method and scale.",
+      "acceptance": "Separate assessments with distinct targets and scales; no automatic aggregation across incomparable scales."
+    },
+    {
+      "id": "EPI-03",
+      "requirement": "Competing or disputed claims MUST be preservable without asserting their conjunction as established truth.",
+      "acceptance": "Consistent graph containing conflicting attributed claims."
+    },
+    {
+      "id": "EPI-04",
+      "requirement": "Causal, associational, definitional and mathematical dependencies MUST be distinguishable; graph paths MUST NOT automatically imply causation.",
+      "acceptance": "Non-entailment tests for causal chains."
+    },
+    {
+      "id": "CTX-01",
+      "requirement": "EFFO MUST expose the seven-component contextual interface for atomic assertions and preserve the logical structure of compound content without forcing an atomic flattening.",
+      "acceptance": "Atomic record recovers all applicable components; compound export preserves structure or explicitly reports unsupported conversion."
+    },
+    {
+      "id": "CTX-02",
+      "requirement": "EFFO MUST distinguish atomic content, truth-qualified propositions and independently identifiable assertion records. Multiple assertions may reference the same qualified proposition; distinct truth-relevant scopes MUST NOT be merged merely because the atom matches.",
+      "acceptance": "Same atom with two scopes yields distinct qualified propositions; two sources of one qualified proposition retain distinct assertion records."
+    },
+    {
+      "id": "CTX-03",
+      "requirement": "EFFO MUST NOT automatically project quoted, hypothetical, attributed, disputed or context-qualified content into unconditional base facts. Automatic fact projection is disabled for the initial foundational profile.",
+      "acceptance": "Affirmed and denied claims coexist; neither base fact nor its negation follows solely from recording those claims."
+    },
+    {
+      "id": "CTX-04",
+      "requirement": "Context MUST distinguish unknown, not applicable and explicitly specified values where meaningful. Not every slot is mandatory for every statement type.",
+      "acceptance": "Validation shapes for atemporal and temporal statement types."
+    },
+    {
+      "id": "CTX-05",
+      "requirement": "EFFO MUST define a typed content grammar supporting atomic content, explicit negation, conjunction, disjunction and implication in the foundational profile.",
+      "acceptance": "Reject invalid arity and cycles; preserve the distinction between NOT(P AND Q) and (NOT P) AND Q."
+    },
+    {
+      "id": "CTX-06",
+      "requirement": "EFFO MUST distinguish explicit negation of content, denial of positive content, non-entailment and absent query results.",
+      "acceptance": "Four distinct fixtures; no inference of negative facts from denial or absence."
+    },
+    {
+      "id": "CTX-07",
+      "requirement": "EFFO MUST define a contextual recovery profile specifying required linked graph closure, cardinalities, role labels and identity-preserving deduplication.",
+      "acceptance": "Recovery of complete applicable context including independent assessments and literal lexical form."
+    },
+    {
+      "id": "RDF-01",
+      "requirement": "The canonical representation MUST be expressible in standard RDF triples, without requiring a modified RDF data model.",
+      "acceptance": "Parse and serialisation round-trip tests using a standard RDF implementation."
+    },
+    {
+      "id": "RDF-02",
+      "requirement": "Formal reasoning and explicit record validation MUST be separated and documented.",
+      "acceptance": "Independent reasoner and constraint-validator results."
+    },
+    {
+      "id": "RDF-03",
+      "requirement": "EFFO MUST retain canonical RDF as authoritative independently of downstream projections; supported projection profiles MUST preserve identifiers, literal identity, scope and provenance.",
+      "acceptance": "Round-trip tests for supported projection subset; unsupported cases reported explicitly."
+    },
+    {
+      "id": "RDF-04",
+      "requirement": "EFFO MUST maintain a versioned predicate-designator registry mapping each supported designation to its intended relation IRI, mode, argument types and direction, without asserting its denotation from quotation.",
+      "acceptance": "Reject unknown designation, relative IRI and argument-mode mismatch; quoted subject does not acquire a type from the denoted property."
+    },
+    {
+      "id": "FIN-01",
+      "requirement": "EFFO MUST support agents, institutions, ownership, economic resources, claims, obligations, contracts, transactions and markets.",
+      "acceptance": "Representative fixtures spanning multiple domains."
+    },
+    {
+      "id": "FIN-02",
+      "requirement": "Economic quantities MUST support appropriate entity, period, unit, valuation basis and consolidation scope qualifiers.",
+      "acceptance": "Financial statement and stock/flow fixtures."
+    },
+    {
+      "id": "FIN-03",
+      "requirement": "Risk, exposure, vulnerability, loss and uncertainty MUST be distinguishable.",
+      "acceptance": "Credit and liquidity risk fixtures."
+    },
+    {
+      "id": "FIN-04",
+      "requirement": "Economic mechanisms MUST support conditions, assumptions, direction and evidence without assuming universal causal validity.",
+      "acceptance": "Conditional monetary transmission example."
+    },
+    {
+      "id": "FIN-05",
+      "requirement": "Regulatory requirements MUST support authority, jurisdiction, effective period, scope and exceptions.",
+      "acceptance": "Historical jurisdiction-specific rule query."
+    },
+    {
+      "id": "MOD-01",
+      "requirement": "Domain modules MUST reuse common foundational and economic core concepts where meanings coincide.",
+      "acceptance": "Shared canonical IRI across two modules."
+    },
+    {
+      "id": "MOD-02",
+      "requirement": "Module dependencies and cross-domain bridge axioms MUST be explicit, versioned and testable.",
+      "acceptance": "Import/dependency graph and integration tests."
+    },
+    {
+      "id": "MOD-03",
+      "requirement": "Equivalence mappings MUST require semantic justification; related but non-equivalent concepts MUST remain distinct.",
+      "acceptance": "Mapping tests and counterexamples."
+    },
+    {
+      "id": "MOD-04",
+      "requirement": "EFFO MUST support domain extension with documented dependencies and bounded regression tests over the existing vocabulary.",
+      "acceptance": "Compare baseline and extended entailments over a declared signature; report expected changes and detect unintended changes."
+    },
+    {
+      "id": "MOD-05",
+      "requirement": "Corpus-derived candidate terms and relationships MUST be distinguishable from approved ontology terms before promotion.",
+      "acceptance": "Candidate lifecycle and review fixture."
+    },
+    {
+      "id": "MOD-06",
+      "requirement": "The ontology SHOULD reuse suitable external standards following semantic, technical and licensing review.",
+      "acceptance": "Recorded reuse decisions, pinned versions and compatibility tests."
+    },
+    {
+      "id": "QA-01",
+      "requirement": "The selected formal ontology profile MUST be documented and checked.",
+      "acceptance": "Profile check and reproducible tool configuration."
+    },
+    {
+      "id": "QA-02",
+      "requirement": "Each release MUST pass logical consistency checks, including absence of unintended unsatisfiable named classes.",
+      "acceptance": "Reasoner report."
+    },
+    {
+      "id": "QA-03",
+      "requirement": "Required graph shapes and constraints MUST pass positive and negative tests.",
+      "acceptance": "Validation reports, including deliberate violations."
+    },
+    {
+      "id": "QA-04",
+      "requirement": "EFFO MUST map competency questions to requirements, release scope and executable test contracts specifying fixture, entailment regime, expected results and result multiplicity where relevant.",
+      "acceptance": "Machine-readable manifest with no unclassified applicable IDs and positive and negative test outcomes."
+    },
+    {
+      "id": "QA-05",
+      "requirement": "Each released term MUST have a definition, label and stable identifier; important modelling choices MUST be documented.",
+      "acceptance": "Annotation and documentation checks."
+    },
+    {
+      "id": "QA-06",
+      "requirement": "Changes MUST be versioned, with deprecation and migration guidance for breaking semantic changes.",
+      "acceptance": "Changelog, version identifiers and regression tests."
+    },
+    {
+      "id": "QA-07",
+      "requirement": "EFFO MUST document exact versions, artefact hashes, licences, mapping decisions and import resolution for external dependencies. MIT licensing applies to original EFFO material, not automatically to imported content.",
+      "acceptance": "Pinned dependency and licence inventory; offline import closure reproduces the reviewed artefacts."
+    },
+    {
+      "id": "QA-08",
+      "requirement": "Testing MUST be reproducible and distinguish entailment, non-entailment, data validation and external computation.",
+      "acceptance": "Repeatable test suite and environment record."
+    },
+    {
+      "id": "QA-09",
+      "requirement": "EFFO MUST classify every requirement and competency question against each release profile, with explicit deferral rationale and applicable acceptance evidence.",
+      "acceptance": "Manifest coverage check; every in-scope mandatory requirement has passing evidence before release."
+    },
+    {
+      "id": "QA-10",
+      "requirement": "EFFO MUST validate complete assertion records and mandatory linked structures, including resource and literal objects, using positive and negative fixtures.",
+      "acceptance": "Malformed registry entries, missing mandatory contexts and invalid targets produce expected violations."
+    },
+    {
+      "id": "QA-11",
+      "requirement": "EFFO MUST declare the entailment regime and consistency preconditions for logical tests and distinguish graph absence from logical non-entailment.",
+      "acceptance": "Consistent reasoner fixtures demonstrate both entailment and non-entailment; query multiplicity checks detect duplicate rows."
+    }
+  ]
+}

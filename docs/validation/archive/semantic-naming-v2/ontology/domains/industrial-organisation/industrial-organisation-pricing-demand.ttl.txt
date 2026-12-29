@@ -1,0 +1,221 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-pricing-demand/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-market-structure> ;
+  rdfs:seeAlso <https://www.gov.uk/government/publications/merger-assessment-guidelines/merger-assessment-guidelines-html-version>,
+    <https://eur-lex.europa.eu/eli/C/2024/1645/oj/eng>,
+    <https://www.justice.gov/atr/2023-merger-guidelines> ;
+  rdfs:label "EFFO X: industrial organisation pricing, product differentiation and demand"@en ;
+  rdfs:comment "An opt-in, model-relative description of pricing strategies, offerings, substitution and candidate demand mechanisms. Does not equate price differences with discrimination, switching with an established substitution effect, or pricing strategy with market power, welfare harm or infringement."@en .
+
+# Positive evidence, negative evidence and rival candidate mechanisms remain distinct.
+# No rigid catalogue of price regimes, fixed substitutability, mandatory equilibrium,
+# universal welfare ordering, price monotonicity or legal verdict is asserted.
+
+e:ProductOfferingSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "product offering specification"@en ;
+  rdfs:comment "Model- and scope-relative description of an offering or bundle of attributes, not a claim that it is actually supplied."@en .
+
+e:ProductDifferentiationSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "product differentiation specification"@en ;
+  rdfs:comment "Candidate differentiation account involving quality, location, information, characteristics, compatibility or other attributes; does not establish substitutability."@en .
+
+e:PricingStrategySpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "pricing strategy specification"@en ;
+  rdfs:comment "Model-relative pricing rule or strategy, potentially contingent on time, quantity, identity, information or other factors; neither observed price nor unlawful price discrimination follows."@en .
+
+e:PriceTermsSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "price terms specification"@en ;
+  rdfs:comment "Description of a price schedule, tariff, non-monetary term, or conditional offer; existence does not imply payment, execution or welfare effect."@en .
+
+e:SubstitutionAssessment a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "substitution assessment"@en ;
+  rdfs:comment "Attributed claim about possible demand-side or supply-side substitution within a candidate scope and context; symmetry, transitivity and effective constraint are not presumed."@en .
+
+e:DemandResponseAccount a owl:Class ;
+  rdfs:subClassOf e:EconomicMechanismRecord ;
+  rdfs:label "demand response account"@en ;
+  rdfs:comment "Candidate explanation or projection of demand responses under stated information, alternatives and assumptions; not a measured causal elasticity."@en .
+
+e:ConsumerSearchFrictionAccount a owl:Class ;
+  rdfs:subClassOf e:EconomicMechanismRecord ;
+  rdfs:label "consumer search friction account"@en ;
+  rdfs:comment "Candidate account of consumer search, comparison, switching or information frictions; not a finding of irrationality, harm or exploitation."@en .
+
+e:PricingConductAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "pricing conduct account"@en ;
+  rdfs:comment "Candidate explanation of pricing conduct within a market model; may accommodate rival mechanisms and is not itself observed conduct."@en .
+
+e:PricingScenarioComparison a owl:Class ;
+  rdfs:subClassOf e:CompetitionScenarioComparison ;
+  rdfs:label "pricing scenario comparison"@en ;
+  rdfs:comment "Comparison of candidate pricing-demand scenarios or counterfactuals without asserting a preferred model or validated prediction."@en .
+
+e:ioOfferingScope a owl:ObjectProperty ;
+  rdfs:domain e:ProductOfferingSpecification ; rdfs:range e:MarketScopeAssessment ;
+  rdfs:label "ioOfferingScope"@en ;
+  rdfs:comment "Candidate market scope relevant to the described offering."@en .
+
+e:ioOfferingClaim a owl:ObjectProperty ;
+  rdfs:domain e:ProductOfferingSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "ioOfferingClaim"@en ;
+  rdfs:comment "Proposition describing attributes or availability of the offering."@en .
+
+e:ioOfferingModel a owl:ObjectProperty ;
+  rdfs:domain e:ProductOfferingSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "ioOfferingModel"@en ;
+  rdfs:comment "Model-relative interpretation of the offering."@en .
+
+e:ioDifferentiationOffering a owl:ObjectProperty ;
+  rdfs:domain e:ProductDifferentiationSpecification ; rdfs:range e:ProductOfferingSpecification ;
+  rdfs:label "ioDifferentiationOffering"@en ;
+  rdfs:comment "Offering whose attributes are compared or differentiated; not necessarily unique."@en .
+
+e:ioDifferentiationModel a owl:ObjectProperty ;
+  rdfs:domain e:ProductDifferentiationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "ioDifferentiationModel"@en ;
+  rdfs:comment "Model under which candidate differentiation is analysed."@en .
+
+e:ioDifferentiationClaim a owl:ObjectProperty ;
+  rdfs:domain e:ProductDifferentiationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "ioDifferentiationClaim"@en ;
+  rdfs:comment "Claim about dimension or consequences of differentiation."@en .
+
+e:ioPricingStrategyModel a owl:ObjectProperty ;
+  rdfs:domain e:PricingStrategySpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "ioPricingStrategyModel"@en ;
+  rdfs:comment "Model used to interpret a candidate pricing strategy."@en .
+
+e:ioPricingStrategyAgent a owl:ObjectProperty ;
+  rdfs:domain e:PricingStrategySpecification ; rdfs:range e:EconomicAgent ;
+  rdfs:label "ioPricingStrategyAgent"@en ;
+  rdfs:comment "Agent attributed with a proposed or observed pricing strategy, as qualified by source."@en .
+
+e:ioPricingStrategyGame a owl:ObjectProperty ;
+  rdfs:domain e:PricingStrategySpecification ; rdfs:range e:GameSpecification ;
+  rdfs:label "ioPricingStrategyGame"@en ;
+  rdfs:comment "Optional strategic-interaction model; no equilibrium inference."@en .
+
+e:ioPricingStrategyTerms a owl:ObjectProperty ;
+  rdfs:domain e:PricingStrategySpecification ; rdfs:range e:PriceTermsSpecification ;
+  rdfs:label "ioPricingStrategyTerms"@en ;
+  rdfs:comment "Terms associated with a pricing strategy; does not establish a transaction."@en .
+
+e:ioPricingStrategyClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingStrategySpecification ; rdfs:range e:Proposition ;
+  rdfs:label "ioPricingStrategyClaim"@en ;
+  rdfs:comment "Proposition about the candidate pricing strategy."@en .
+
+e:ioPriceTermsOffering a owl:ObjectProperty ;
+  rdfs:domain e:PriceTermsSpecification ; rdfs:range e:ProductOfferingSpecification ;
+  rdfs:label "ioPriceTermsOffering"@en ;
+  rdfs:comment "Offering to which price or non-price terms may apply."@en .
+
+e:ioPriceTermsClaim a owl:ObjectProperty ;
+  rdfs:domain e:PriceTermsSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "ioPriceTermsClaim"@en ;
+  rdfs:comment "Attributed pricing or tariff proposition; not an accepted market price."@en .
+
+e:ioPriceTermsContext a owl:ObjectProperty ;
+  rdfs:domain e:PriceTermsSpecification ; rdfs:range e:Context ;
+  rdfs:label "ioPriceTermsContext"@en ;
+  rdfs:comment "Temporal, geographic, customer or contractual context for terms."@en .
+
+e:ioSubstitutionScope a owl:ObjectProperty ;
+  rdfs:domain e:SubstitutionAssessment ; rdfs:range e:MarketScopeAssessment ;
+  rdfs:label "ioSubstitutionScope"@en ;
+  rdfs:comment "Proposed market scope for a substitution assessment."@en .
+
+e:ioSubstitutionFrom a owl:ObjectProperty ;
+  rdfs:domain e:SubstitutionAssessment ; rdfs:range e:ProductOfferingSpecification ;
+  rdfs:label "ioSubstitutionFrom"@en ;
+  rdfs:comment "Origin offering in a directed substitution assessment."@en .
+
+e:ioSubstitutionTo a owl:ObjectProperty ;
+  rdfs:domain e:SubstitutionAssessment ; rdfs:range e:ProductOfferingSpecification ;
+  rdfs:label "ioSubstitutionTo"@en ;
+  rdfs:comment "Destination offering in a directed substitution assessment; reverse substitution is not entailed."@en .
+
+e:ioSubstitutionClaim a owl:ObjectProperty ;
+  rdfs:domain e:SubstitutionAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "ioSubstitutionClaim"@en ;
+  rdfs:comment "Qualified substitution or diversion claim."@en .
+
+e:ioSubstitutionEvidence a owl:ObjectProperty ;
+  rdfs:domain e:SubstitutionAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "ioSubstitutionEvidence"@en ;
+  rdfs:comment "Evidence item considered for substitution, without automatically validating it."@en .
+
+e:ioDemandModel a owl:ObjectProperty ;
+  rdfs:domain e:DemandResponseAccount ; rdfs:range e:ModelSpecification ;
+  rdfs:label "ioDemandModel"@en ;
+  rdfs:comment "Model framing proposed or observed demand responses."@en .
+
+e:ioDemandReference a owl:ObjectProperty ;
+  rdfs:domain e:DemandResponseAccount ; rdfs:range e:MarshallianDemandSpecification ;
+  rdfs:label "ioDemandReference"@en ;
+  rdfs:comment "Optional existing demand correspondence; does not assert regularity or uniqueness."@en .
+
+e:ioDemandSubstitution a owl:ObjectProperty ;
+  rdfs:domain e:DemandResponseAccount ; rdfs:range e:SubstitutionAssessment ;
+  rdfs:label "ioDemandSubstitution"@en ;
+  rdfs:comment "Candidate substitution analysis used in a demand account."@en .
+
+e:ioDemandClaim a owl:ObjectProperty ;
+  rdfs:domain e:DemandResponseAccount ; rdfs:range e:Proposition ;
+  rdfs:label "ioDemandClaim"@en ;
+  rdfs:comment "Model-relative assertion or prediction of demand response."@en .
+
+e:ioSearchSituation a owl:ObjectProperty ;
+  rdfs:domain e:ConsumerSearchFrictionAccount ; rdfs:range e:DecisionSituation ;
+  rdfs:label "ioSearchSituation"@en ;
+  rdfs:comment "Decision situation described by a search or switching account."@en .
+
+e:ioSearchContext a owl:ObjectProperty ;
+  rdfs:domain e:ConsumerSearchFrictionAccount ; rdfs:range e:Context ;
+  rdfs:label "ioSearchContext"@en ;
+  rdfs:comment "Context of a candidate information or search friction."@en .
+
+e:ioSearchClaim a owl:ObjectProperty ;
+  rdfs:domain e:ConsumerSearchFrictionAccount ; rdfs:range e:Proposition ;
+  rdfs:label "ioSearchClaim"@en ;
+  rdfs:comment "Proposition concerning search, switching or comparison frictions."@en .
+
+e:ioPricingConductStrategy a owl:ObjectProperty ;
+  rdfs:domain e:PricingConductAccount ; rdfs:range e:PricingStrategySpecification ;
+  rdfs:label "ioPricingConductStrategy"@en ;
+  rdfs:comment "Pricing strategy considered in an attributed explanatory account."@en .
+
+e:ioPricingConductDemand a owl:ObjectProperty ;
+  rdfs:domain e:PricingConductAccount ; rdfs:range e:DemandResponseAccount ;
+  rdfs:label "ioPricingConductDemand"@en ;
+  rdfs:comment "Demand-side explanation considered for the pricing account."@en .
+
+e:ioPricingConductClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingConductAccount ; rdfs:range e:Proposition ;
+  rdfs:label "ioPricingConductClaim"@en ;
+  rdfs:comment "Candidate explanation of pricing conduct."@en .
+
+e:ioPricingScenarioStrategy a owl:ObjectProperty ;
+  rdfs:domain e:PricingScenarioComparison ; rdfs:range e:PricingStrategySpecification ;
+  rdfs:label "ioPricingScenarioStrategy"@en ;
+  rdfs:comment "One pricing strategy included in the comparison."@en .
+
+e:ioPricingScenarioDemand a owl:ObjectProperty ;
+  rdfs:domain e:PricingScenarioComparison ; rdfs:range e:DemandResponseAccount ;
+  rdfs:label "ioPricingScenarioDemand"@en ;
+  rdfs:comment "One demand account included in the comparison."@en .
+
+e:ioPricingScenarioClaim a owl:ObjectProperty ;
+  rdfs:domain e:PricingScenarioComparison ; rdfs:range e:Proposition ;
+  rdfs:label "ioPricingScenarioClaim"@en ;
+  rdfs:comment "Conditional comparison proposition, not a welfare or illegality conclusion."@en .

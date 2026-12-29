@@ -1,0 +1,22 @@
+# Optional documentary checks only: SHACL warnings do not establish violations of law or truth.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir2-intermediation-source>
+ a sh:NodeShape ; sh:targetSubjectsOf e:functionIntermediationAccount ; sh:severity sh:Warning ;
+ rdfs:comment "A bridge may need source provenance. Missing metadata does not imply invalidity, non-compliance or factual falsity."@en ;
+ sh:sparql [ sh:message "Function-to-intermediation bridge lacks a named function source (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/functionSource> ?s } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir2-intermediation-context>
+ a sh:NodeShape ; sh:targetSubjectsOf e:functionIntermediationAccount ; sh:severity sh:Warning ;
+ rdfs:comment "The function and intermediation descriptions may differ in context; avoid automatic context equality or inference."@en ;
+ sh:sparql [ sh:message "Function-to-intermediation bridge lacks an explicit function context (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/functionContext> ?c } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir2-model-source>
+ a sh:NodeShape ; sh:targetSubjectsOf e:functionMechanismModel ; sh:severity sh:Warning ;
+ rdfs:comment "Model attribution alone is not scientific corroboration; missing provenance triggers only an optional warning."@en ;
+ sh:sparql [ sh:message "Function mechanism description lacks a source version (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/functionSource> ?s } }" ] .

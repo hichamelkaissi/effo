@@ -1,0 +1,112 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:derivatives:d6:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+# Voluntary integrity checks for a NOMINATED cross-domain reconstruction.
+# The r: terms are test/review vocabulary, never published canonical EFFO terms.
+# Missing data outside an explicit review is not interpreted as false.
+r:InstrumentNetworkReviewShape a sh:NodeShape ;
+    sh:targetClass r:InstrumentNetworkReview ;
+    sh:property [ sh:path r:reviewInstrument ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewFlow ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewScenario ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewEntry ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewExposure ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewStress ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:message "Reviewed cash flow must belong to the instrument, its agreement plan, and the nominated liquidity scenario." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d6:review:>
+SELECT $this WHERE {
+  $this r:reviewInstrument ?instrument ; r:reviewFlow ?flow ; r:reviewScenario ?scenario .
+  FILTER NOT EXISTS {
+    ?instrument e:instrumentAgreement ?agreement .
+    ?agreement e:arrangementPerformancePlan ?plan .
+    ?plan e:performancePlanComponent ?flow .
+    ?flow e:cashFlowInstrument ?instrument .
+    ?scenario e:liquidityScenarioFlow ?flow .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Network entry, its obligation and exposure assessment must match the nominated contractual flow and source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d6:review:>
+SELECT $this WHERE {
+  $this r:reviewInstrument ?instrument ; r:reviewFlow ?flow ;
+        r:reviewScenario ?scenario ; r:reviewEntry ?entry ;
+        r:reviewExposure ?exposure ; r:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?instrument e:instrumentAgreement ?agreement .
+    ?agreement e:agreementObligation ?obligation .
+    ?flow e:cashFlowObligation ?obligation .
+    ?entry e:fnEntryScheduledFlow ?flow ; e:fnEntryObligation ?obligation ;
+           e:fnEntrySource ?source .
+    ?networkAssessment e:fnAssessmentEntry ?entry ;
+                       e:fnAssessmentExposure ?exposure ;
+                       e:fnAssessmentSource ?source .
+    ?scenario e:liquidityScenarioAssessment ?networkAssessment ;
+              e:liquidityScenarioSource ?source .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The nominated stress hypothesis must be model- and source-aligned with this liquidity scenario, not assumed realised." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d6:review:>
+SELECT $this WHERE {
+  $this r:reviewScenario ?scenario ; r:reviewEntry ?entry ;
+        r:reviewStress ?stress ; r:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?scenario e:liquidityScenarioModel ?model .
+    ?stress e:fnStressEntry ?entry ; e:fnStressModel ?model ;
+            e:fnStressSource ?source .
+  }
+}"""
+    ] .
+
+# This review also applies to non-financial scientific/research contexts.
+r:CrossModelReviewShape a sh:NodeShape ;
+    sh:targetClass r:CrossModelReview ;
+    sh:property [ sh:path r:reviewSubject ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewPayoff ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewComparison ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewFirst ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSecond ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewContext ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewAssessment ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path r:reviewSource ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:sparql [
+        sh:message "Reviewed valuations must concern the same subject, payoff and context and correspond to the two distinct compared specifications." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d6:review:>
+SELECT $this WHERE {
+  $this r:reviewSubject ?subject ; r:reviewPayoff ?payoff ;
+        r:reviewComparison ?comparison ; r:reviewFirst ?first ;
+        r:reviewSecond ?second ; r:reviewContext ?context .
+  FILTER NOT EXISTS {
+    ?comparison e:comparisonBaseline ?modelA ; e:comparisonTarget ?modelB .
+    ?first e:valueSubject ?subject ; e:valuationPayoff ?payoff ;
+           e:valueContext ?context ; e:valuationSpecification ?modelA .
+    ?second e:valueSubject ?subject ; e:valuationPayoff ?payoff ;
+            e:valueContext ?context ; e:valuationSpecification ?modelB .
+    FILTER(?first != ?second && ?modelA != ?modelB)
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "The comparison's assertion must match the recorded source and its assessment must cite an identified evidence source." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:derivatives:d6:review:>
+SELECT $this WHERE {
+  $this r:reviewComparison ?comparison ; r:reviewAssessment ?assessment ;
+        r:reviewSource ?source .
+  FILTER NOT EXISTS {
+    ?comparison e:comparisonAssertion ?assertion .
+    ?assertion e:hasProvenance/e:sourceVersion ?source .
+    ?assessment e:assessmentTarget ?comparison ; e:hasEvidence ?evidence .
+    ?evidence e:evidenceSource ?evidenceSource .
+  }
+}"""
+    ] .

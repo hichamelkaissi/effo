@@ -1,0 +1,136 @@
+{
+  "release_ready": false,
+  "contracts": [
+    {
+      "id": "ECQ-011",
+      "requirement": "CORE-06",
+      "commitment": "EOC-06",
+      "owner": "rights-obligations",
+      "scenario": "Retrieve owner A, custodian B, controller C and beneficiary D of resource X in the same interval.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve owner A, custodian B, controller C and beneficiary D of resource X in the same interval.",
+      "bounded_scope": "Named resource, holder records and interval retrieval; unknown possession retained.",
+      "python_cases": [
+        "tests.test_core_rights::test_ecq011",
+        "tests.test_core_rights::test_same_interval_and_unknown_possession"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-011 distinct recorded relationships"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-012",
+      "requirement": "CORE-06",
+      "commitment": "EOC-06",
+      "owner": "rights-obligations",
+      "scenario": "Custody must not entail legal title or beneficial ownership.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "Custody must not entail legal title or beneficial ownership.",
+      "bounded_scope": "Canonical entitlement class expressions; no inference from custody, control, possession or use.",
+      "python_cases": [
+        "tests.test_core_rights::test_resource_use_not_ownership_records",
+        "tests.test_core_rights::test_reject[right_document]"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-012 custody and control not ownership",
+        "CORE rights ECQ-010 resource use and possession not canonical ownership"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-013",
+      "requirement": "CORE-07",
+      "commitment": "EOC-07",
+      "owner": "rights-obligations",
+      "scenario": "Retrieve agreement, creditor entitlement, debtor duty and document independently; record their explicitly declared linkage.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve agreement, creditor entitlement, debtor duty and document independently; record their explicitly declared linkage.",
+      "bounded_scope": "Explicit agreement, directed claim, obligation and document links, including multiple parties.",
+      "python_cases": [
+        "tests.test_core_rights::test_ecq013",
+        "tests.test_core_rights::test_agreement_multiple_parties_and_claim_links",
+        "tests.test_core_rights::test_no_mandatory_claim_obligation_correspondence"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-013 agreement claim duty and document"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-014",
+      "requirement": "CORE-07",
+      "commitment": "EOC-07",
+      "owner": "rights-obligations",
+      "scenario": "A claim must not be merged with its document, or every duty classified as financial debt.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "A claim must not be merged with its document, or every duty classified as financial debt.",
+      "bounded_scope": "Claim and document disjointness; generic duty not automatically financial debt.",
+      "python_cases": [
+        "tests.test_core_rights::test_reject[right_document]",
+        "tests.test_core_rights::test_reject[claim_duty]",
+        "tests.test_core_rights::test_missing_obligation_terms"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-014 claim document and debt boundary"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-039",
+      "requirement": "CORE-20",
+      "commitment": "EOC-20",
+      "owner": "rights-obligations",
+      "scenario": "Retrieve rule applicability for jurisdiction J, date T and explicit exception status; preserve distinct legal text and rule.",
+      "kind": "positive",
+      "verification": "explicit_graph_retrieval_and_record_validation",
+      "status": "planned_not_executable",
+      "expected_outcome": "Retrieve rule applicability for jurisdiction J, date T and explicit exception status; preserve distinct legal text and rule.",
+      "bounded_scope": "Explicit jurisdiction, period, exception designation and separate legal text.",
+      "python_cases": [
+        "tests.test_core_rights::test_ecq039",
+        "tests.test_core_rights::test_legal_scope_and_exception_status",
+        "tests.test_core_rights::test_missing_legal_field[legalExceptionStatus]"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-039 scoped legal applicability and text"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    },
+    {
+      "id": "ECQ-040",
+      "requirement": "CORE-20",
+      "commitment": "EOC-20",
+      "owner": "rights-obligations",
+      "scenario": "Do not infer enforceability in another jurisdiction, or from the mere existence of a signed document.",
+      "kind": "negative",
+      "verification": "non_entailment_or_invalid_record_rejection_as_applicable",
+      "status": "planned_not_executable",
+      "expected_outcome": "Do not infer enforceability in another jurisdiction, or from the mere existence of a signed document.",
+      "bounded_scope": "Explicit enforceability assessment only; no cross-jurisdiction or signature-based inference.",
+      "python_cases": [
+        "tests.test_core_rights::test_enforceability_not_projected",
+        "tests.test_core_rights::test_invalid_enforceability_record[status]"
+      ],
+      "owl_controls": [
+        "CORE rights ECQ-040 no cross-jurisdiction projection",
+        "CORE rights ECQ-040 signed document not enforceability assessment"
+      ],
+      "remaining": "Formal CI, semantic review, and primary legal materials before jurisdiction-specific legal rules.",
+      "release_certified": false
+    }
+  ]
+}

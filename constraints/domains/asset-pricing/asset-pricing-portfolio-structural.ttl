@@ -1,0 +1,25 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:ap3:shape:> .
+
+# Optional validation of supplied links, not completeness or economic feasibility.
+s:PortfolioSpecification a sh:NodeShape ; sh:targetClass e:PortfolioSpecification ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:portfolioComponent ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:PortfolioComponentSpecification ] .
+
+s:PortfolioComponentSpecification a sh:NodeShape ; sh:targetClass e:PortfolioComponentSpecification ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:allocationSubject ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Entity ] ;
+  sh:property [ sh:path e:allocationMagnitude ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] .
+
+s:ReturnSpecification a sh:NodeShape ; sh:targetClass e:ReturnSpecification ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:returnSubject ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Entity ] ;
+  sh:property [ sh:path e:returnRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:returnBasis ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] .
+
+s:EconomicForecastRecord a sh:NodeShape ; sh:targetClass e:EconomicForecastRecord ;
+  sh:property [ sh:path e:forecastReturnSpecification ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ReturnSpecification ] .
+
+s:RealisedOutcomeRecord a sh:NodeShape ; sh:targetClass e:RealisedOutcomeRecord ;
+  sh:property [ sh:path e:outcomeReturnSpecification ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ReturnSpecification ] .

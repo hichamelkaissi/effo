@@ -1,0 +1,92 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/accounting-advanced-assessments> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/accounting-advanced-assessments/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/accounting-identities-cashflows> ;
+ rdfs:label "Accounting advanced assessments: consolidation, leases, provisions, taxation and impairment"@en ;
+ rdfs:comment "General attributed assessments independent of standard-specific arithmetic, legal truth and economic validation."@en .
+
+e:AccountingConsolidationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingConsolidationAssessment"@en ; rdfs:comment "A source- and framework-qualified assertion about an accounting consolidation perimeter and reported combination; not proof of economic control or IFRS compliance."@en .
+
+e:AccountingConsolidationElimination a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingConsolidationElimination"@en ; rdfs:comment "A recorded elimination or adjustment within a consolidation assessment; not an actual transfer or proof of an intercompany balance."@en .
+
+e:AccountingLeaseAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingLeaseAssessment"@en ; rdfs:comment "An attributed accounting treatment of an identified lease arrangement, its recognised asset and obligation amounts; does not prove an enforceable lease or prescribe measurement."@en .
+
+e:AccountingProvisionAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingProvisionAssessment"@en ; rdfs:comment "A source-qualified assessment of a reported provision or contingent obligation with uncertain timing or amount; no automatic assertion of actual obligation or probable cash outflow."@en .
+
+e:AccountingTaxAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingTaxAssessment"@en ; rdfs:comment "A versioned assessment of current or deferred tax positions, temporary differences and applicable tax assumptions; not a determination of legal liability."@en .
+
+e:AccountingImpairmentAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "AccountingImpairmentAssessment"@en ; rdfs:comment "A reported asset impairment evaluation using stated carrying and valuation quantities; not a warranted market value or cash-flow forecast."@en .
+
+e:accAdvancedFramework a owl:ObjectProperty ; rdfs:range e:AccountingFramework ; rdfs:label "accAdvancedFramework"@en ; rdfs:comment "Framework under which the assessment is evaluated."@en .
+
+e:accAdvancedPeriod a owl:ObjectProperty ; rdfs:range e:TemporalContext ; rdfs:label "accAdvancedPeriod"@en ; rdfs:comment "Reporting period and applicability context for the assessment."@en .
+
+e:accAdvancedSource a owl:ObjectProperty ; rdfs:range e:SourceVersion ; rdfs:label "accAdvancedSource"@en ; rdfs:comment "Versioned evidence of the accounting assertion; not independent substantiation."@en .
+
+e:accAdvancedStatement a owl:ObjectProperty ; rdfs:range e:AccountingFinancialStatement ; rdfs:label "accAdvancedStatement"@en ; rdfs:comment "Optional financial statement to which the assessment pertains."@en .
+
+e:accConsolidationParent a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:Entity ; rdfs:label "accConsolidationParent"@en ; rdfs:comment "Reported parent or group head; does not infer control."@en .
+
+e:accConsolidationMember a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:Entity ; rdfs:label "accConsolidationMember"@en ; rdfs:comment "Entity reported in a proposed consolidation perimeter."@en .
+
+e:accConsolidationElimination a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:AccountingConsolidationElimination ; rdfs:label "accConsolidationElimination"@en ; rdfs:comment "An attributed consolidation elimination record."@en .
+
+e:accConsolidationParentAmount a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accConsolidationParentAmount"@en ; rdfs:comment "Example standalone amount reported for parent."@en .
+
+e:accConsolidationMemberAmount a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accConsolidationMemberAmount"@en ; rdfs:comment "Example standalone amount for member."@en .
+
+e:accConsolidationReported a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accConsolidationReported"@en ; rdfs:comment "Reported combined value for a selected line."@en .
+
+e:accEliminationAmount a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationElimination ; rdfs:range e:QuantityValue ; rdfs:label "accEliminationAmount"@en ; rdfs:comment "Signed adjustment amount in reported consolidation."@en .
+
+e:accEliminationSource a owl:ObjectProperty ; rdfs:domain e:AccountingConsolidationElimination ; rdfs:range e:SourceVersion ; rdfs:label "accEliminationSource"@en ; rdfs:comment "Source for the reported consolidation adjustment."@en .
+
+e:accLeaseContractRecord a owl:ObjectProperty ; rdfs:domain e:AccountingLeaseAssessment ; rdfs:range e:InformationContent ; rdfs:label "accLeaseContractRecord"@en ; rdfs:comment "Record of a purported lease contract; existence or enforceability not inferred."@en .
+
+e:accLeaseRightOfUseReported a owl:ObjectProperty ; rdfs:domain e:AccountingLeaseAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accLeaseRightOfUseReported"@en ; rdfs:comment "Reported right-of-use asset measurement."@en .
+
+e:accLeaseLiabilityReported a owl:ObjectProperty ; rdfs:domain e:AccountingLeaseAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accLeaseLiabilityReported"@en ; rdfs:comment "Reported lease obligation measurement; need not equal asset value."@en .
+
+e:accLeasePaymentScheduleRecord a owl:ObjectProperty ; rdfs:domain e:AccountingLeaseAssessment ; rdfs:range e:InformationContent ; rdfs:label "accLeasePaymentScheduleRecord"@en ; rdfs:comment "Recorded payment schedule, not evidence of paid cash flows."@en .
+
+e:accProvisionUnderlyingRecord a owl:ObjectProperty ; rdfs:domain e:AccountingProvisionAssessment ; rdfs:range e:InformationContent ; rdfs:label "accProvisionUnderlyingRecord"@en ; rdfs:comment "Reported source record concerning a possible or present obligation."@en .
+
+e:accProvisionEstimate a owl:ObjectProperty ; rdfs:domain e:AccountingProvisionAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accProvisionEstimate"@en ; rdfs:comment "Reported provision estimate, which may be uncertain or disputed."@en .
+
+e:accProvisionDisclosure a owl:ObjectProperty ; rdfs:domain e:AccountingProvisionAssessment ; rdfs:range e:AccountingDisclosureRecord ; rdfs:label "accProvisionDisclosure"@en ; rdfs:comment "Related disclosure including non-recognised contingencies."@en .
+
+e:accTaxCarryingAmount a owl:ObjectProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accTaxCarryingAmount"@en ; rdfs:comment "Reported carrying amount used to assess temporary difference."@en .
+
+e:accTaxBaseAmount a owl:ObjectProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accTaxBaseAmount"@en ; rdfs:comment "Attributed tax base of the reported item."@en .
+
+e:accTaxDifferenceAmount a owl:ObjectProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accTaxDifferenceAmount"@en ; rdfs:comment "Reported temporary difference, not necessarily a taxable difference."@en .
+
+e:accTaxRateAssumption a owl:ObjectProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accTaxRateAssumption"@en ; rdfs:comment "Context-specific tax-rate assumption; applicability must be independently assessed."@en .
+
+e:accTaxReportedDeferred a owl:ObjectProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accTaxReportedDeferred"@en ; rdfs:comment "Reported deferred tax amount; not universally a liability."@en .
+
+e:accImpairmentCarrying a owl:ObjectProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accImpairmentCarrying"@en ; rdfs:comment "Recorded carrying amount for assessed asset or cash-generating unit."@en .
+
+e:accImpairmentValueInUse a owl:ObjectProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accImpairmentValueInUse"@en ; rdfs:comment "Estimated value in use, not verified economic value."@en .
+
+e:accImpairmentFairValueNetCosts a owl:ObjectProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accImpairmentFairValueNetCosts"@en ; rdfs:comment "Estimated fair value less disposal costs."@en .
+
+e:accImpairmentRecoverable a owl:ObjectProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accImpairmentRecoverable"@en ; rdfs:comment "Assessed recoverable amount under selected approach."@en .
+
+e:accImpairmentReportedLoss a owl:ObjectProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range e:QuantityValue ; rdfs:label "accImpairmentReportedLoss"@en ; rdfs:comment "Reported loss for the selected period and accounting approach."@en .
+
+e:accAdvancedAssessmentKind a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "accAdvancedAssessmentKind"@en ; rdfs:comment "Open-ended classification of an advanced accounting assessment."@en .
+
+e:accConsolidationBasis a owl:DatatypeProperty ; rdfs:domain e:AccountingConsolidationAssessment ; rdfs:range xsd:string ; rdfs:label "accConsolidationBasis"@en ; rdfs:comment "Reported reasoning for the selected consolidation perimeter, not a determination of control."@en .
+
+e:accProvisionDisposition a owl:DatatypeProperty ; rdfs:domain e:AccountingProvisionAssessment ; rdfs:range xsd:string ; rdfs:label "accProvisionDisposition"@en ; rdfs:comment "Recorded treatment, e.g. provision, disclosure or unrecognised; not a global enumeration."@en .
+
+e:accLeaseTreatment a owl:DatatypeProperty ; rdfs:domain e:AccountingLeaseAssessment ; rdfs:range xsd:string ; rdfs:label "accLeaseTreatment"@en ; rdfs:comment "Recorded lease treatment, which can depend on role, policy and effective framework."@en .
+
+e:accTaxTreatment a owl:DatatypeProperty ; rdfs:domain e:AccountingTaxAssessment ; rdfs:range xsd:string ; rdfs:label "accTaxTreatment"@en ; rdfs:comment "Reported tax treatment and exception rationale."@en .
+
+e:accImpairmentUnitKind a owl:DatatypeProperty ; rdfs:domain e:AccountingImpairmentAssessment ; rdfs:range xsd:string ; rdfs:label "accImpairmentUnitKind"@en ; rdfs:comment "Description of individual asset or cash-generating unit scope."@en .

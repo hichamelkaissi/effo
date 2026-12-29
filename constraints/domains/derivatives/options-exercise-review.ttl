@@ -1,0 +1,30 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix d3: <urn:effo:derivatives:d3:review:> .
+
+# Opt-in quality control on explicitly supplied review records only.
+# This is NOT an OWL import and is NOT a completeness requirement on ABoxes.
+d3:OptionRightReview a rdfs:Class .
+d3:reviewArrangement a rdf:Property .
+d3:reviewRight a rdf:Property .
+d3:reviewObligation a rdf:Property .
+
+d3:OptionRightReviewShape a sh:NodeShape ;
+    sh:targetClass d3:OptionRightReview ;
+    sh:property [ sh:path d3:reviewArrangement ; sh:minCount 1 ; sh:class e:OptionArrangement ] ;
+    sh:property [ sh:path d3:reviewRight ; sh:minCount 1 ; sh:class e:ElectiveContractualRight ] ;
+    sh:property [ sh:path d3:reviewObligation ; sh:minCount 1 ; sh:class e:EconomicObligation ] ;
+    sh:sparql [
+        sh:message "Reviewed right and obligation must belong to this arrangement and correspond to each other." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX d3: <urn:effo:derivatives:d3:review:>
+SELECT $this WHERE {
+  $this d3:reviewArrangement ?a ; d3:reviewRight ?r ; d3:reviewObligation ?o .
+  FILTER NOT EXISTS {
+    ?a e:agreementClaim ?r ; e:agreementObligation ?o .
+    ?r e:correspondingObligation ?o .
+  }
+}"""
+    ] .

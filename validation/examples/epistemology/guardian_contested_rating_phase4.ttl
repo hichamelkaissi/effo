@@ -1,0 +1,32 @@
+# Independent source assertions about an economically disputed situation.
+# Words in labels are attributed assertions, not OWL facts.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:guardian-contested-phase4:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+x:optimisticClaim a e:Proposition ; rdfs:label "The pool is financially resilient"@en .
+x:pessimisticClaim a e:Proposition ; rdfs:label "The pool may fail under correlated defaults"@en .
+x:ratingAgencyVersion a e:SourceVersion .
+x:stressResearchVersion a e:SourceVersion .
+x:authenticationMethod a e:AssessmentMethod .
+x:optimisticProvenance a e:ProvenanceRecord ; e:sourceVersion x:ratingAgencyVersion .
+x:pessimisticProvenance a e:ProvenanceRecord ; e:sourceVersion x:stressResearchVersion .
+x:optimisticAssertion a e:AssertionRecord ; e:assertsContent x:optimisticClaim ; e:hasProvenance x:optimisticProvenance .
+x:pessimisticAssertion a e:AssertionRecord ; e:assertsContent x:pessimisticClaim ; e:hasProvenance x:pessimisticProvenance .
+x:optimisticScope a e:GuardianAuthorityScope ;
+ e:guardianScopeSource x:ratingAgencyVersion ;
+ e:guardianScopeProposition x:optimisticClaim ;
+ e:guardianScopeDescription "Authenticates the agency statement only."^^xsd:string .
+x:pessimisticScope a e:GuardianAuthorityScope ;
+ e:guardianScopeSource x:stressResearchVersion ;
+ e:guardianScopeProposition x:pessimisticClaim ;
+ e:guardianScopeDescription "Authenticates the stress-research statement only."^^xsd:string .
+x:optimisticAuthentication a e:GuardianRecordAuthentication ;
+ e:guardianAuthAssertion x:optimisticAssertion ; e:guardianAuthSource x:ratingAgencyVersion ;
+ e:guardianAuthScope x:optimisticScope ; e:guardianAuthMethod x:authenticationMethod ;
+ e:guardianAuthStatus "verified"^^xsd:string .
+x:pessimisticAuthentication a e:GuardianRecordAuthentication ;
+ e:guardianAuthAssertion x:pessimisticAssertion ; e:guardianAuthSource x:stressResearchVersion ;
+ e:guardianAuthScope x:pessimisticScope ; e:guardianAuthMethod x:authenticationMethod ;
+ e:guardianAuthStatus "verified"^^xsd:string .

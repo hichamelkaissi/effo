@@ -1,0 +1,122 @@
+# Fully synthetic, model-local examples. No real bank or transaction is described.
+# Two independent theoretical papers supply the illustration; source authenticity
+# does not establish the existence of an institutional obligation, payment or loss.
+@prefix n: <urn:effo:financial-network-competency:phase1:> .
+@prefix x: <urn:effo:financial-network-phase1-fixture:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:strategicPaper a e:SourceVersion .
+x:liquidityPaper a e:SourceVersion .
+x:bankA a e:EconomicAgent .
+x:bankB a e:EconomicAgent .
+x:bankC a e:EconomicAgent .
+x:loanAB a e:LoanInstrument .
+x:obligationAB a e:FinancialDebtObligation ; e:obligor x:bankA .
+x:claimAB a e:DirectedClaim ; e:rightHolder x:bankB ;
+  e:claimCounterparty x:bankA ; e:correspondingObligation x:obligationAB .
+x:promisedAtoB a e:ScheduledCashFlow ; e:cashFlowPayer x:bankA ;
+  e:cashFlowPayee x:bankB ; e:cashFlowInstrument x:loanAB .
+x:loanBC a e:LoanInstrument .
+x:obligationBC a e:FinancialDebtObligation ; e:obligor x:bankB .
+x:claimBC a e:DirectedClaim ; e:rightHolder x:bankC ;
+  e:claimCounterparty x:bankB ; e:correspondingObligation x:obligationBC .
+x:promisedBtoC a e:ScheduledCashFlow ; e:cashFlowPayer x:bankB ;
+  e:cashFlowPayee x:bankC ; e:cashFlowInstrument x:loanBC .
+x:exposureBC a e:FinancialExposureRecord .
+
+x:mechanicalSettlementModel a e:ModelSpecification .
+x:mechanicalBenchmark a e:GameClearingBenchmark ; e:gtBenchmarkModel x:mechanicalSettlementModel .
+x:coordinationOutcome a e:GameFinancialCoordinationOutcome ;
+  e:gtOutcomeModel x:mechanicalSettlementModel .
+x:illustrativeAccountingEntry a e:AccountingJournalEntry ;
+  e:accEntrySource x:strategicPaper .
+x:scenarioClaim a e:Proposition .
+x:paperEvidence a e:EvidenceItem ; e:evidenceSource x:strategicPaper .
+x:unresolvedNetworkWarrant a e:GuardianInferenceWarrant ;
+  e:guardianWarrantConclusion x:scenarioClaim ;
+  e:guardianWarrantEvidence x:paperEvidence ;
+  e:guardianWarrantDisposition "unresolved"^^xsd:string .
+
+x:caseBC a n:FinancialNetworkCase ;
+  n:debtor x:bankB ; n:creditor x:bankC ; n:upstreamDebtor x:bankA ;
+  n:incomingObligation x:obligationAB ; n:incomingClaim x:claimAB ;
+  n:incomingScheduledFlow x:promisedAtoB ;
+  n:obligation x:obligationBC ; n:claim x:claimBC ;
+  n:scheduledFlow x:promisedBtoC ; n:exposure x:exposureBC ;
+  n:source x:strategicPaper ; n:model x:mechanicalSettlementModel ;
+  n:gameBenchmark x:mechanicalBenchmark ; n:gameOutcome x:coordinationOutcome ;
+  n:accountingEntry x:illustrativeAccountingEntry ; n:warrant x:unresolvedNetworkWarrant ;
+  n:caseStatus "model-only"^^xsd:string ;
+  n:limitations "Synthetic illustration of mathematical primitives: neither ledger entry nor model prediction is evidence of a real bank payment."^^xsd:string .
+
+# El Kaissi (Strategic Repayment), Section II.A: outgoings 100, outside cash 20,
+# incoming claim 80, hence full-receipt capacity 100 and 60-receipt capacity 80.
+# Amounts in GBP millions. The names and actual network objects are fictional.
+x:fullReceiptMechanical a n:SettlementScenario ;
+  n:case x:caseBC ; n:caseSource x:strategicPaper ;
+  n:incomingContractual "80"^^xsd:decimal ; n:incomingAssumed "80"^^xsd:decimal ;
+  n:outsideCash "20"^^xsd:decimal ; n:outgoingDue "100"^^xsd:decimal ;
+  n:maxFeasibleEarlyPayment "100"^^xsd:decimal ; n:chosenEarlyPayment "100"^^xsd:decimal ;
+  n:choiceKind "mechanical-benchmark"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ; n:unit "GBP-millions"^^xsd:string ;
+  n:limitations "Mechanical capacity is not a prediction that Bank B chooses full early settlement."^^xsd:string .
+
+x:missedReceiptMechanical a n:SettlementScenario ;
+  n:case x:caseBC ; n:caseSource x:strategicPaper ;
+  n:incomingContractual "80"^^xsd:decimal ; n:incomingAssumed "60"^^xsd:decimal ;
+  n:outsideCash "20"^^xsd:decimal ; n:outgoingDue "100"^^xsd:decimal ;
+  n:maxFeasibleEarlyPayment "80"^^xsd:decimal ; n:chosenEarlyPayment "80"^^xsd:decimal ;
+  n:choiceKind "mechanical-benchmark"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ; n:unit "GBP-millions"^^xsd:string ;
+  n:limitations "Receipt shortfall limits contemporaneous cash, without asserting contractual default."^^xsd:string .
+
+# Hypothetical strategic decision only: not a verified best response or equilibrium.
+x:strategicHypothesis a n:SettlementScenario ;
+  n:case x:caseBC ; n:caseSource x:strategicPaper ;
+  n:incomingContractual "80"^^xsd:decimal ; n:incomingAssumed "80"^^xsd:decimal ;
+  n:outsideCash "20"^^xsd:decimal ; n:outgoingDue "100"^^xsd:decimal ;
+  n:maxFeasibleEarlyPayment "100"^^xsd:decimal ; n:chosenEarlyPayment "0"^^xsd:decimal ;
+  n:choiceKind "hypothetical-strategic-choice"^^xsd:string ;
+  n:choiceExplanation "Zero early payment is a hypothetical feasible action; equilibrium optimality needs separate payoff and belief analysis."^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ; n:unit "GBP-millions"^^xsd:string ;
+  n:limitations "Strategic withholding is distinct from insufficient resources and from terminal default."^^xsd:string .
+
+# El Kaissi (Strategic Repayment), Section IV four-bank illustration, Table 1:
+# 255 due; 22 early after freeze, 233 delayed; all principal finally settles.
+x:fourBankModel a e:ModelSpecification .
+x:fourBankFull a n:SettlementProfile ;
+  n:source x:strategicPaper ; n:networkModel x:fourBankModel ;
+  n:totalDue "255"^^xsd:decimal ; n:paidEarly "255"^^xsd:decimal ;
+  n:deferredAtCutoff "0"^^xsd:decimal ; n:terminalPrincipalSettled "255"^^xsd:decimal ;
+  n:terminalPrincipalDefault "0"^^xsd:decimal ;
+  n:profileKind "full-early-settlement"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ; n:unit "GBP-millions"^^xsd:string .
+x:fourBankFreeze a n:SettlementProfile ;
+  n:source x:strategicPaper ; n:networkModel x:fourBankModel ;
+  n:totalDue "255"^^xsd:decimal ; n:paidEarly "22"^^xsd:decimal ;
+  n:deferredAtCutoff "233"^^xsd:decimal ; n:terminalPrincipalSettled "255"^^xsd:decimal ;
+  n:terminalPrincipalDefault "0"^^xsd:decimal ;
+  n:profileKind "early-freeze-with-final-settlement"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ; n:unit "GBP-millions"^^xsd:string .
+
+# El Kaissi (Liquidity Commitments), Section 5.3: same 17m cap, 0.4bp charge;
+# canonical schedule uniquely implements full payment, affine admits partial equilibrium.
+x:provider a e:EconomicAgent .
+x:facilityModel a e:ModelSpecification .
+x:canonicalFacility a n:LiquidityCommitmentScenario ;
+  n:source x:liquidityPaper ; n:contractModel x:facilityModel ;
+  n:committedCapacity "17"^^xsd:decimal ; n:drawnAtFullPayment "0"^^xsd:decimal ;
+  n:usagePriceBps "0.4"^^xsd:decimal ;
+  n:contractClass "canonical"^^xsd:string ;
+  n:resultStatus "full-payment-unique-in-model"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ;
+  n:limitations "An unused committed facility is not a settled payment; unique implementation is a conditional model result."^^xsd:string .
+x:affineFacility a n:LiquidityCommitmentScenario ;
+  n:source x:liquidityPaper ; n:contractModel x:facilityModel ;
+  n:committedCapacity "17"^^xsd:decimal ; n:drawnAtFullPayment "0"^^xsd:decimal ;
+  n:usagePriceBps "0.4"^^xsd:decimal ;
+  n:contractClass "affine"^^xsd:string ;
+  n:resultStatus "partial-payment-equilibrium-in-model"^^xsd:string ;
+  n:scenarioStatus "model-only"^^xsd:string ;
+  n:limitations "The best affine comparison admits a partial-payment equilibrium; this is not a real-world settlement record."^^xsd:string .

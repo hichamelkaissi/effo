@@ -1,0 +1,32 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# General presentation and disclosure checks apply to provided assertions, not
+# the completeness of any particular reporting standard or financial statement.
+e:AccountingDisclosureRecordShape a sh:NodeShape ; sh:targetClass e:AccountingDisclosureRecord ;
+ sh:property [ sh:path e:accountingDisclosureRecordStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accountingDisclosureRecordLine ; sh:class e:AccountingStatementLine ] ;
+ sh:property [ sh:path e:accountingDisclosureRecordTopic ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accountingDisclosureRecordText ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "A referenced disclosure line must occur within the named statement." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+  SELECT $this WHERE {
+   $this e:accountingDisclosureRecordStatement ?statement ; e:accountingDisclosureRecordLine ?line .
+   FILTER NOT EXISTS { ?statement e:accountingFinancialStatementLine ?line . }
+  }""" ] .
+
+e:AccountingPresentationAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingPresentationAssessment ;
+ sh:property [ sh:path e:accountingPresentationAssessmentStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accountingPresentationAssessmentFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accountingPresentationAssessmentPeriod ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accountingMeasurementAssessmentRationale ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path e:accountingPresentationAssessmentConvention ; sh:datatype xsd:string ] ;
+ sh:sparql [ sh:message "Presentation assessment framework must match its identified statement framework." ;
+  sh:select """PREFIX e: <https://w3id.org/effo/>
+  SELECT $this WHERE {
+   $this e:accountingPresentationAssessmentFramework ?framework ; e:accountingPresentationAssessmentStatement ?statement .
+   ?statement e:accountingFinancialStatementFramework ?other . FILTER (?other != ?framework)
+  }""" ] .

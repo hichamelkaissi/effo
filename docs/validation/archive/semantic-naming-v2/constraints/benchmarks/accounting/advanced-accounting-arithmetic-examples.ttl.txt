@@ -1,0 +1,62 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Illustrative, explicitly selected, single-currency checks. No general or full IFRS conformance asserted.
+
+e:SimpleConsolidationArithmeticExampleShape a sh:NodeShape ; sh:targetClass e:AccountingConsolidationAssessment ;
+ sh:sparql [ sh:message "Selected simplified consolidation combination fails reported sum of parent, member and signed elimination." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:accConsolidationParentAmount ?p ; e:accConsolidationMemberAmount ?s ;
+       e:accConsolidationReported ?r ; e:accConsolidationElimination ?el .
+ ?el e:accEliminationAmount ?adj .
+ FILTER NOT EXISTS {
+  ?p e:quantityNumber ?pv ; e:quantityUnit ?u .
+  ?s e:quantityNumber ?sv ; e:quantityUnit ?u .
+  ?r e:quantityNumber ?rv ; e:quantityUnit ?u .
+  ?adj e:quantityNumber ?av ; e:quantityUnit ?u .
+  FILTER (?rv = (?pv + ?sv + ?av))
+ }
+}""" ] .
+
+e:SimpleTaxTemporaryDifferenceExampleShape a sh:NodeShape ; sh:targetClass e:AccountingTaxAssessment ;
+ sh:sparql [ sh:message "Selected tax difference does not equal carrying amount minus tax base." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:accTaxCarryingAmount ?ca ; e:accTaxBaseAmount ?tb ;
+       e:accTaxDifferenceAmount ?df .
+ FILTER NOT EXISTS {
+  ?ca e:quantityNumber ?c ; e:quantityUnit ?u .
+  ?tb e:quantityNumber ?t ; e:quantityUnit ?u .
+  ?df e:quantityNumber ?d ; e:quantityUnit ?u .
+  FILTER (?d = (?c - ?t))
+ }
+}""" ] .
+
+e:SimpleImpairmentRecoverableExampleShape a sh:NodeShape ; sh:targetClass e:AccountingImpairmentAssessment ;
+ sh:sparql [ sh:message "Selected impairment assessment fails recoverable amount or loss calculation." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:accImpairmentCarrying ?ca ; e:accImpairmentValueInUse ?vi ;
+       e:accImpairmentFairValueNetCosts ?fv ; e:accImpairmentRecoverable ?ra ;
+       e:accImpairmentReportedLoss ?lo .
+ FILTER NOT EXISTS {
+  ?ca e:quantityNumber ?c ; e:quantityUnit ?u .
+  ?vi e:quantityNumber ?v ; e:quantityUnit ?u .
+  ?fv e:quantityNumber ?f ; e:quantityUnit ?u .
+  ?ra e:quantityNumber ?r ; e:quantityUnit ?u .
+  ?lo e:quantityNumber ?l ; e:quantityUnit ?u .
+  FILTER (?r = IF(?v >= ?f, ?v, ?f) && ?l = IF(?c > ?r, ?c - ?r, 0))
+ }
+}""" ] .
+
+e:SimpleLeaseNonnegativeExampleShape a sh:NodeShape ; sh:targetClass e:AccountingLeaseAssessment ;
+ sh:sparql [ sh:message "Selected conventional lease liability must not be negative." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:accLeaseLiabilityReported ?q .
+ FILTER NOT EXISTS { ?q e:quantityNumber ?n . FILTER(?n >= 0) }
+}""" ] .
+
+e:SimpleProvisionNonnegativeExampleShape a sh:NodeShape ; sh:targetClass e:AccountingProvisionAssessment ;
+ sh:sparql [ sh:message "Selected provision estimate must not be negative." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this e:accProvisionEstimate ?q .
+ FILTER NOT EXISTS { ?q e:quantityNumber ?n . FILTER(?n >= 0) }
+}""" ] .

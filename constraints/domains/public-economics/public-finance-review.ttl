@@ -1,0 +1,20 @@
+# PET1 optional SHACL documentary review only: warnings are not findings of legal breach or falsehood.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet1-source-review>
+ a sh:NodeShape ; sh:targetClass e:PublicFinanceArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Missing source metadata may warrant investigation; it is neither a compliance failure nor a refutation."@en ;
+ sh:sparql [ sh:message "Public-finance account has no versioned source (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/publicFinanceSource> ?v } }" ] .
+<https://w3id.org/effo/constraints/domains/public-economics/pet1-context-review>
+ a sh:NodeShape ; sh:targetClass e:PublicFinanceArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Context may be omitted in partial or new scientific reports; absence is not global legal applicability."@en ;
+ sh:sparql [ sh:message "Public-finance account lacks context (advisory)." ;
+  sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/publicFinanceContext> ?v } }" ] .
+<https://w3id.org/effo/constraints/domains/public-economics/pet1-evidence-review>
+ a sh:NodeShape ; sh:targetClass e:PublicFinanceArrangementSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "An attributed policy claim without an explicit assessment is unreviewed, not assumed true or false."@en ;
+ sh:sparql [ sh:message "Public-finance claim has no identified evidence assessment (advisory)." ;
+  sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/publicFinanceProposition> ?p . FILTER NOT EXISTS { $this <https://w3id.org/effo/publicFinanceEvidenceAssessment> ?e } }" ] .

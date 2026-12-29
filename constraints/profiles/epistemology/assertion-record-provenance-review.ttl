@@ -1,0 +1,11 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix review: <urn:effo:assertion-record-provenance-review:> .
+
+# Optional data boundary to load alongside constraints/provenance.ttl.
+# An assertion record documents a separate act of assertion.
+# Include the asserted named class hierarchy to recognise specialised types.
+review:AssertionRecordActBoundaryShape a sh:NodeShape ;
+    sh:targetClass e:AssertionRecord ;
+    sh:not [ sh:class e:AssertionAct ] ;
+    sh:message "Use separate resources for an assertion record and the act of making the assertion."@en .

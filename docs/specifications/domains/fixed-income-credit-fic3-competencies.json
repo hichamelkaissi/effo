@@ -1,0 +1,267 @@
+{
+  "stage": "FIC3",
+  "workstream": "fixed-income-credit",
+  "baseline_commit": "aec9cf6e84fb",
+  "name": "Interest rates, discounting and term structures — general contextual composition",
+  "policy": "reuse-before-minting; open-world; theory-neutral; source-qualified; cross-domain",
+  "phase_character": "one-reusable-collection-class; five-optional-links; no rate-type or pricing-theory taxonomy",
+  "architecture": "TermStructureSpecification groups existing IntertemporalRelationSpecification records; each point retains its temporal arguments and its InformationContent representation, which may be an EFFO QuantityValue or an expression. Model, context and source remain optional. This is an ontology, not an asserted financial-data KG.",
+  "module": "ontology/domains/fixed-income-credit/interest-rate-term-structures.ttl",
+  "optional_review": "constraints/domains/fixed-income-credit/interest-rate-term-structures-review.ttl",
+  "fixtures": [
+    "tests/fixtures/domains/fixed-income-credit/fic3_term_structure_research.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic3_unseen_temporal_structures.ttl"
+  ],
+  "reused_ontology": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/resources.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/value-money.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/measurement.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-intertemporal.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-payoffs.ttl",
+    "ontology/domains/fixed-income-credit/debt-cash-flow-obligations.ttl"
+  ],
+  "reused_fixtures": [
+    "tests/fixtures/domains/fixed-income-credit/fic1_bond_credit_research.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic2_debt_cash_flow_obligations.ttl"
+  ],
+  "new_vocabulary": {
+    "classes": [
+      "TermStructureSpecification"
+    ],
+    "properties": [
+      "termStructureSubject",
+      "termStructurePoint",
+      "termStructureContext",
+      "termStructureSource",
+      "termStructureModel"
+    ]
+  },
+  "justification": "Before FIC3, EFFO could represent an individual time-to-time relation but not identify it as a component of an attributed, possibly incomplete term-structure account. A single grouping class and optional association links enable exact source/model/context/maturity queries while reusing AP5 intertemporal relations and foundational quantity kinds. RateMeasurement means monetary flow per calendar month and is not reused for interest yields.",
+  "imports": [
+    "https://w3id.org/effo/ontology/domains/asset-pricing-intertemporal",
+    "https://w3id.org/effo/ontology/domains/fixed-income-credit/debt-cash-flow-obligations"
+  ],
+  "reference_basis": [
+    {
+      "work": "Bruce Tuckman and Angel Serrat, Fixed Income Securities: Tools for Today’s Markets (4th ed., 2022)",
+      "sections": "Chapters 1–3: prices, discount factors, arbitrage, swap/spot/forward rates, yields and spreads",
+      "role": "Financial examples and explicit market convention assumptions; not universally binding axioms."
+    },
+    {
+      "work": "Frank J. Fabozzi (ed.), The Handbook of Fixed Income Securities (9th ed., 2021)",
+      "sections": "Chapters 3–5, 31–34: interest-rate structures, pricing/yields, duration, forward-rate analysis and term-structure modelling",
+      "role": "Heterogeneous market/data/model distinctions; not an exhaustive instrument list."
+    },
+    {
+      "work": "Damiano Brigo and Fabio Mercurio, Interest Rate Models: Theory and Practice (2nd ed., 2006)",
+      "sections": "Preface, Parts I–III: rate-curve construction, choice of short/forward/swap rates, calibration, models and assumptions",
+      "role": "Separates model postulates and calibrated constructs from observations."
+    },
+    {
+      "work": "Sidney Homer and Martin L. Leibowitz, Inside the Yield Book (3rd ed., 2013)",
+      "sections": "Part I: duration targeting, horizon returns and path-dependent portfolio assumptions",
+      "role": "Do not equate a curve forecast with a realised return."
+    },
+    {
+      "work": "Doug Huggins and Christian Schaller, Fixed Income Relative Value Analysis (supplied EPUB)",
+      "sections": "Relative value, curves, modelling and market comparison",
+      "role": "Alternative valuations remain model- and context-qualified."
+    },
+    {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "sections": "Cross-cutting epistemological guidance",
+      "role": "Attributed claims, testimony and calculations require warranted assessment."
+    },
+    {
+      "work": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science",
+      "sections": "Cross-cutting theory/observation and scientific-model guidance",
+      "role": "No model or empirical theory is encoded as unconditional reality."
+    }
+  ],
+  "not_established": [
+    "risk_neutral_measure",
+    "universal_no_arbitrage",
+    "market_completeness",
+    "single_curve_market",
+    "curve_continuity_or_monotonicity",
+    "curve_point_completeness",
+    "discount_factor_uniqueness",
+    "automatic_rate_to_factor_conversion",
+    "automatic_spot_to_forward_conversion",
+    "valuation_is_observed_price",
+    "rate_quote_is_trade",
+    "cash_flow_is_payment",
+    "model_prediction_is_outcome",
+    "model_assumptions_are_true",
+    "source_report_is_truth",
+    "nonfinancial_structure_is_financial_instrument",
+    "RDFS_is_full_OWL_DL"
+  ],
+  "competencies": [
+    {
+      "id": "FIC3-CQ01",
+      "question": "Which term-structure accounts concern a particular subject?",
+      "boundary": "A subject link is attribution, not classification as debt, bond or market."
+    },
+    {
+      "id": "FIC3-CQ02",
+      "question": "Which individual intertemporal records belong to a specified account?",
+      "boundary": "No completeness, fixed grid or order is inferred."
+    },
+    {
+      "id": "FIC3-CQ03",
+      "question": "For each point, what origin and target temporal arguments are explicitly stated?",
+      "boundary": "Temporal arguments need not be chronological instants or genuine events."
+    },
+    {
+      "id": "FIC3-CQ04",
+      "question": "Which mathematical or numeric representation is associated with each point?",
+      "boundary": "A representation is not automatically a market observation."
+    },
+    {
+      "id": "FIC3-CQ05",
+      "question": "Which numeric kinds and units qualify the reported quantities?",
+      "boundary": "Rate and factor conventions must remain distinct and explicitly identified."
+    },
+    {
+      "id": "FIC3-CQ06",
+      "question": "Which sources are attributed to the grouped curve and which to individual points?",
+      "boundary": "A curve source does not automatically prove every point or its provenance."
+    },
+    {
+      "id": "FIC3-CQ07",
+      "question": "Which curve uses a particular explicitly named model specification?",
+      "boundary": "Model existence does not imply correct calibration or empirical validity."
+    },
+    {
+      "id": "FIC3-CQ08",
+      "question": "Which context applies to a given curve?",
+      "boundary": "Context cannot be silently extrapolated to other markets or periods."
+    },
+    {
+      "id": "FIC3-CQ09",
+      "question": "Can two distinct models report alternative factors for the same target?",
+      "boundary": "Competing model outputs need not be equal or mutually exclusive."
+    },
+    {
+      "id": "FIC3-CQ10",
+      "question": "Can two distinct source versions report divergent rate accounts?",
+      "boundary": "Source attribution is not epistemic endorsement."
+    },
+    {
+      "id": "FIC3-CQ11",
+      "question": "Can a reported interest rate be represented without misusing RateMeasurement?",
+      "boundary": "RateMeasurement retains its monetary-flow-per-month meaning."
+    },
+    {
+      "id": "FIC3-CQ12",
+      "question": "Can a model-implied discount factor be kept distinct from quoted security prices?",
+      "boundary": "Model factor is not transaction price."
+    },
+    {
+      "id": "FIC3-CQ13",
+      "question": "Can a rate-curve account be connected to a bond without requiring any observed trades?",
+      "boundary": "A rate description never establishes execution."
+    },
+    {
+      "id": "FIC3-CQ14",
+      "question": "Can an independent valuation refer to a model used by a term structure?",
+      "boundary": "Shared model does not equate curve and valuation or establish fair value."
+    },
+    {
+      "id": "FIC3-CQ15",
+      "question": "Can contractual bond coupons be kept separate from model-implied discount amounts?",
+      "boundary": "A scheduled flow is not a realised payment."
+    },
+    {
+      "id": "FIC3-CQ16",
+      "question": "Can conditional model assumptions be represented independently of market reports?",
+      "boundary": "A model premise cannot become a factual claim by group membership."
+    },
+    {
+      "id": "FIC3-CQ17",
+      "question": "Can unknown future points be added without revising a fixed cardinality schema?",
+      "boundary": "Open-world incompleteness must remain admissible."
+    },
+    {
+      "id": "FIC3-CQ18",
+      "question": "Can the same subject support both reported and calculated term structures?",
+      "boundary": "Multiple interpretations must remain representable."
+    },
+    {
+      "id": "FIC3-CQ19",
+      "question": "Can a missing or changed source break a source-qualified join?",
+      "boundary": "Evidence provenance may not silently propagate."
+    },
+    {
+      "id": "FIC3-CQ20",
+      "question": "Can removing one point break its exact curve-membership join without changing others?",
+      "boundary": "Avoid unintended point membership inference."
+    },
+    {
+      "id": "FIC3-CQ21",
+      "question": "Can changing the target time break an exact maturity-sensitive query?",
+      "boundary": "A query must not cross-join unrelated horizons."
+    },
+    {
+      "id": "FIC3-CQ22",
+      "question": "Can changing the value kind break a rate-versus-factor retrieval?",
+      "boundary": "Do not force conversion from ratios without model-convention evidence."
+    },
+    {
+      "id": "FIC3-CQ23",
+      "question": "Can a curve refer to a non-financial ecological resource?",
+      "boundary": "Term structure must not force financial instrument classification."
+    },
+    {
+      "id": "FIC3-CQ24",
+      "question": "Can a cooperative repayment factor be represented without a bond issuance?",
+      "boundary": "Product taxonomies must not be compulsory."
+    },
+    {
+      "id": "FIC3-CQ25",
+      "question": "Can an ecological trajectory be represented without asserting a monetary payment?",
+      "boundary": "Non-financial applications must not force payment or trading."
+    },
+    {
+      "id": "FIC3-CQ26",
+      "question": "Can RDF domain/range and subclass axioms infer information-content classification?",
+      "boundary": "Bounded RDFS typing is not an OWL 2 DL closure proof."
+    },
+    {
+      "id": "FIC3-CQ27",
+      "question": "Can an opt-in documentary review detect a mismatched point-source pair?",
+      "boundary": "A flagged review is not a semantic impossibility or universal constraint."
+    },
+    {
+      "id": "FIC3-CQ28",
+      "question": "Can an opt-in review detect an incorrectly selected curve component?",
+      "boundary": "Unflagged partial descriptions remain permissible."
+    },
+    {
+      "id": "FIC3-CQ29",
+      "question": "Can the proposed FIC3 semantics coexist with FIC1 and FIC2?",
+      "boundary": "No replacement of prior vocabulary, tests or architecture locks."
+    },
+    {
+      "id": "FIC3-CQ30",
+      "question": "Can term structures represent new theories and unknown domains without new OWL classes?",
+      "boundary": "No-arbitrage, risk-neutrality and monotonicity must not become global axioms."
+    }
+  ],
+  "acceptance": {
+    "local": "parse RDF, check OWL vocabulary, bounded RDFS typing, SPARQL competency and adversarial mutations, direct review-query execution, optional real pySHACL",
+    "repository": "Foundation OWL/HermiT, full Python/SHACL and modular workflows must pass on committed GitHub version",
+    "novelty": "Reuse-first, no mandatory instrument or rate kinds, no inferred execution, truth or financial scope."
+  },
+  "replaces_existing_files": false
+}

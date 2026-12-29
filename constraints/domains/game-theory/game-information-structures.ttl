@@ -1,0 +1,157 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:GameInformationPartitionShape38 a sh:NodeShape ; sh:targetClass e:GameInformationPartition ;
+ sh:property [ sh:path e:gameInformationPartitionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameInformationPartitionAgent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gameInformationPartitionSpace ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicStateSpace ] .
+
+e:GamePrivateSignalShape38 a sh:NodeShape ; sh:targetClass e:GamePrivateSignal ;
+ sh:property [ sh:path e:gameSignalSpecificationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameSignalSpecificationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gameSignalSpecificationAudience ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:GamePublicSignalShape38 a sh:NodeShape ; sh:targetClass e:GamePublicSignal ;
+ sh:property [ sh:path e:gameSignalSpecificationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameSignalSpecificationClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gameSignalSpecificationAudience ; sh:minCount 1 ; sh:class e:GameParticipantAttribution ] .
+
+e:GameSignalDistributionShape38 a sh:NodeShape ; sh:targetClass e:GameSignalDistribution ;
+ sh:property [ sh:path e:gameSignalDistributionModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameSignalDistributionSignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameSignalSpecification ] ;
+ sh:property [ sh:path e:gameSignalDistributionClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GameInformationObservationShape38 a sh:NodeShape ; sh:targetClass e:GameInformationObservation ;
+ sh:property [ sh:path e:gameInformationObservationModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameInformationObservationParticipant ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gameInformationObservationSignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameSignalSpecification ] .
+
+e:GamePosteriorBeliefShape38 a sh:NodeShape ; sh:targetClass e:GamePosteriorBelief ;
+ sh:property [ sh:path e:gamePosteriorBeliefModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gamePosteriorBeliefHolder ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameParticipantAttribution ] ;
+ sh:property [ sh:path e:gamePosteriorBeliefClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GameBayesianUpdateShape38 a sh:NodeShape ; sh:targetClass e:GameBayesianUpdate ;
+ sh:property [ sh:path e:gameBayesianUpdateModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameBayesianUpdatePrior ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameBeliefAttribution ] ;
+ sh:property [ sh:path e:gameBayesianUpdateObservation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameInformationObservation ] ;
+ sh:property [ sh:path e:gameBayesianUpdatePosterior ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GamePosteriorBelief ] ;
+ sh:property [ sh:path e:gameBayesianUpdateRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameInformationConditionalRule ] .
+
+e:GameDisclosurePolicyShape38 a sh:NodeShape ; sh:targetClass e:GameDisclosurePolicy ;
+ sh:property [ sh:path e:gameDisclosurePolicyModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:gameDisclosurePolicySignal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameSignalSpecification ] ;
+ sh:property [ sh:path e:gameDisclosurePolicyClaim ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] .
+
+e:GameInformationConditionalRuleShape38 a sh:NodeShape ; sh:targetClass e:GameInformationConditionalRule ;
+ sh:property [ sh:path e:gameInformationConditionalRulePremise ; sh:minCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gameInformationConditionalRuleConclusion ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:Proposition ] ;
+ sh:property [ sh:path e:gameInformationConditionalRuleSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+e:GameInformationConditionalApplicationShape38 a sh:NodeShape ; sh:target <urn:effo:shacl:focus:Phase39GISConditionalStatus> ;
+ sh:property [ sh:path e:ruleApplicationAssessmentModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:ModelSpecification ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentRule ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:GameInformationConditionalRule ] ;
+ sh:property [ sh:path e:ruleApplicationPremiseAssessment ; sh:minCount 1 ; sh:class e:AssumptionAssessment ] ;
+ sh:property [ sh:path e:ruleApplicationAssessmentContext ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:EpistemicEvaluationContext ] .
+
+e:GISUpdateStatusShape a sh:NodeShape ; sh:targetClass e:GameBayesianUpdate ;
+ sh:property [ sh:path e:gameBayesianUpdateStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("proposed"^^xsd:string "checked-in-model"^^xsd:string "unresolved"^^xsd:string) ] .
+
+e:AlignmentGameinformationstructures0 a sh:NodeShape ; sh:targetClass e:GameInformationPartition ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameInformationPartitionModel ?m ; e:gameInformationPartitionAgent ?target . FILTER NOT EXISTS { ?target e:gameParticipantAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures1 a sh:NodeShape ; sh:targetClass e:GameInformationPartition ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameInformationPartitionModel ?m ; e:gameInformationPartitionSpace ?target . FILTER NOT EXISTS { ?target e:epistemicStateSpaceModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures2 a sh:NodeShape ; sh:targetClass e:GamePrivateSignal ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameSignalSpecificationModel ?m ; e:gameSignalSpecificationAudience ?target . FILTER NOT EXISTS { ?target e:gameParticipantAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures3 a sh:NodeShape ; sh:targetClass e:GamePublicSignal ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameSignalSpecificationModel ?m ; e:gameSignalSpecificationAudience ?target . FILTER NOT EXISTS { ?target e:gameParticipantAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures4 a sh:NodeShape ; sh:targetClass e:GameInformationObservation ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameInformationObservationModel ?m ; e:gameInformationObservationParticipant ?target . FILTER NOT EXISTS { ?target e:gameParticipantAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures5 a sh:NodeShape ; sh:targetClass e:GameInformationObservation ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameInformationObservationModel ?m ; e:gameInformationObservationSignal ?target . FILTER NOT EXISTS { ?target e:gameSignalSpecificationModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures6 a sh:NodeShape ; sh:targetClass e:GamePosteriorBelief ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gamePosteriorBeliefModel ?m ; e:gamePosteriorBeliefHolder ?target . FILTER NOT EXISTS { ?target e:gameParticipantAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures7 a sh:NodeShape ; sh:targetClass e:GameBayesianUpdate ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameBayesianUpdateModel ?m ; e:gameBayesianUpdateObservation ?target . FILTER NOT EXISTS { ?target e:gameInformationObservationModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures8 a sh:NodeShape ; sh:targetClass e:GameBayesianUpdate ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameBayesianUpdateModel ?m ; e:gameBayesianUpdatePosterior ?target . FILTER NOT EXISTS { ?target e:gamePosteriorBeliefModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures9 a sh:NodeShape ; sh:targetClass e:GameBayesianUpdate ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:gameBayesianUpdateModel ?m ; e:gameBayesianUpdatePrior ?target . FILTER NOT EXISTS { ?target e:gameBeliefAttributionModel ?m } }""" ] .
+
+e:AlignmentGameinformationstructures10 a sh:NodeShape ; sh:target <urn:effo:shacl:focus:Phase39GISConditionalStatus> ; sh:sparql [
+ sh:message "Cross-model epistemic or information attribution is prohibited." ;
+ sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationAssessmentContext ?target . FILTER NOT EXISTS { ?target e:evaluationModel ?m } }""" ] .
+
+e:ApplicationStatusGameinformationstructures a sh:NodeShape ; sh:target <urn:effo:shacl:focus:Phase39GISConditionalStatus> ;
+ sh:property [ sh:path e:premiseApplicabilityStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ("assumptions-satisfied"^^xsd:string "assumptions-violated"^^xsd:string "unresolved"^^xsd:string) ] ;
+ sh:sparql [ sh:message "No unregistered premise assessments or cross-model assessments." ; sh:select """SELECT $this WHERE {
+ $this e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a .
+ FILTER NOT EXISTS { ?a a e:AssumptionAssessment ; e:modelAssumptionAssessment ?m ; e:assessedProposition ?p . ?r e:gameInformationConditionalRulePremise ?p }
+ }""" ] ;
+ sh:sparql [ sh:message "Satisfied status requires all and only assessed, adopted premises." ; sh:select """SELECT $this WHERE {
+ $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?r ; e:ruleApplicationAssessmentModel ?m . FILTER(STR(?status) = 'assumptions-satisfied')
+ { ?r e:gameInformationConditionalRulePremise ?p . FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d . FILTER(STR(?d) = 'adopted') } }
+ UNION { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assumptionDisposition ?d . FILTER(STR(?d) != 'adopted') }
+ }""" ] ;
+ sh:sparql [ sh:message "Violated status requires a rejected registered premise." ; sh:select """SELECT $this WHERE {
+ $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?r . FILTER(STR(?status) = 'assumptions-violated')
+ FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a . ?a e:assessedProposition ?p ; e:assumptionDisposition ?d . ?r e:gameInformationConditionalRulePremise ?p . FILTER(STR(?d) = 'rejected') }
+ }""" ] .
+
+# Phase 3.9: coherent premise-status classification, independent of theorem truth.
+e:Phase39GISConditionalStatus a sh:NodeShape ;
+ sh:target <urn:effo:shacl:focus:Phase39GISConditionalStatus> ;
+ sh:sparql [ sh:message "A conditional rule application must have at least one registered premise." ;
+  sh:select """SELECT $this WHERE { $this e:ruleApplicationAssessmentRule ?rule . FILTER NOT EXISTS { ?rule e:gameInformationConditionalRulePremise ?premise } }""" ] ;
+ sh:sparql [ sh:message "A registered premise cannot simultaneously have different dispositions in the same application." ;
+  sh:select """SELECT $this WHERE {
+   $this e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m ; e:ruleApplicationPremiseAssessment ?a, ?b .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d1 .
+   ?b e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition ?d2 .
+   ?rule e:gameInformationConditionalRulePremise ?p . FILTER(?d1 != ?d2)
+  }""" ] ;
+ sh:sparql [ sh:message "Assumptions-violated requires an explicitly rejected registered premise in the same model." ;
+  sh:select """SELECT $this WHERE {
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   FILTER(STR(?status) = 'assumptions-violated')
+   FILTER NOT EXISTS { ?rule e:gameInformationConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
+     ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string . }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status is impossible when every registered premise is adopted." ;
+  sh:select """SELECT $this WHERE {
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   FILTER NOT EXISTS { ?rule e:gameInformationConditionalRulePremise ?p .
+     FILTER NOT EXISTS { $this e:ruleApplicationPremiseAssessment ?a .
+       ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'adopted'^^xsd:string . } }
+  }""" ] ;
+ sh:sparql [ sh:message "Unresolved status cannot coexist with a rejected registered premise." ;
+  sh:select """SELECT $this WHERE {
+   $this e:premiseApplicabilityStatus ?status ; e:ruleApplicationAssessmentRule ?rule ; e:ruleApplicationAssessmentModel ?m .
+   FILTER(STR(?status) = 'unresolved')
+   ?rule e:gameInformationConditionalRulePremise ?p . $this e:ruleApplicationPremiseAssessment ?a .
+   ?a e:modelAssumptionAssessment ?m ; e:assessedProposition ?p ; e:assumptionDisposition 'rejected'^^xsd:string .
+  }""" ] .
+
+<urn:effo:shacl:focus:Phase39GISConditionalStatus> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<https://w3id.org/effo/Phase39GISConditionalStatus>)) }""" .

@@ -1,0 +1,53 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <https://w3id.org/effo/fixture/core/activities/> .
+<https://w3id.org/effo/validation/core/activities> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/activities> .
+f:firm a e:Firm . f:buyer a e:Person . f:good a e:ProducedGood . f:context a e:Context .
+f:time a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Instant ; e:startEndpoint f:point .
+f:point a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00Z"^^xsd:dateTime .
+f:production a e:ProductionActivity ; e:activityParticipant f:firm ; e:activityContext f:context ; e:activityTime f:time ; e:productionOutput f:good .
+f:obs a e:OutputObservation ; e:outputActivity f:production ; e:outputMagnitude f:q100 .
+f:revision a e:OutputObservation ; e:outputActivity f:production ; e:outputMagnitude f:q95 ; e:revisesOutputObservation f:obs .
+f:q100 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "100.0"^^xsd:decimal .
+f:q95 a e:QuantityValue ; e:quantityKind e:MonetaryAmount ; e:quantityUnit e:GBP ; e:quantityNumber "95.0"^^xsd:decimal .
+f:market a e:Market .
+f:trade a e:MarketTransaction, e:EconomicExchange ; e:activityParticipant f:firm, f:buyer ; e:activityContext f:context ; e:activityTime f:time ; e:transactionMarket f:market .
+f:spec a e:ModelSpecification ; e:specifiesModel f:model . f:model a e:ScientificModel .
+f:solution a e:ModelEquilibriumSolution ; e:equilibriumSpecification f:spec .
+f:plan a e:ActivityPlan .
+f:payment a e:PaymentActivity ; e:activityParticipant f:firm, f:buyer ; e:activityContext f:context ; e:activityTime f:time ; e:paymentFrom f:buyer ; e:paymentTo f:firm ; e:paymentAmount f:q95 ; e:realisesActivityPlan f:plan .
+f:outcome a e:ActivityOutcomeRecord ; e:outcomeActivity f:payment ; e:activityOutcomeKind e:RecordedActivityCompleted .
+[] a owl:AllDifferent ; owl:distinctMembers (f:production f:obs f:revision f:q100 f:q95 f:trade f:solution f:market f:plan f:payment f:outcome f:firm f:buyer) .
+
+f:duty a e:FinancialDebtObligation ; e:obligor f:buyer ; e:obligationContext f:context ; e:obligationValidity f:time ; e:obligationTerms f:terms .
+f:terms a e:InformationContent .
+f:agreement a e:EconomicAgreement ; e:agreementParty f:buyer, f:firm ; e:agreementObligation f:duty .
+f:payment e:paymentRelatedObligation f:duty ; e:activityAgreement f:agreement .
+f:transfer a e:ResourceTransfer ; e:activityParticipant f:firm, f:buyer ; e:activityTime f:time ; e:activityContext f:context ; e:transferFrom f:firm ; e:transferTo f:buyer ; e:transferResource f:good .
+f:settlement a e:SettlementActivity ; e:activityParticipant f:firm, f:buyer ; e:activityTime f:time ; e:activityContext f:context ; e:settlementPayment f:payment .
+[] a owl:AllDifferent ; owl:distinctMembers (f:payment f:transfer f:settlement f:agreement f:duty) .
+f:agreement a owl:NamedIndividual .
+f:buyer a owl:NamedIndividual .
+f:context a owl:NamedIndividual .
+f:duty a owl:NamedIndividual .
+f:firm a owl:NamedIndividual .
+f:good a owl:NamedIndividual .
+f:market a owl:NamedIndividual .
+f:model a owl:NamedIndividual .
+f:obs a owl:NamedIndividual .
+f:outcome a owl:NamedIndividual .
+f:payment a owl:NamedIndividual .
+f:plan a owl:NamedIndividual .
+f:point a owl:NamedIndividual .
+f:production a owl:NamedIndividual .
+f:q100 a owl:NamedIndividual .
+f:q95 a owl:NamedIndividual .
+f:revision a owl:NamedIndividual .
+f:settlement a owl:NamedIndividual .
+f:solution a owl:NamedIndividual .
+f:spec a owl:NamedIndividual .
+f:terms a owl:NamedIndividual .
+f:time a owl:NamedIndividual .
+f:trade a owl:NamedIndividual .
+f:transfer a owl:NamedIndividual .

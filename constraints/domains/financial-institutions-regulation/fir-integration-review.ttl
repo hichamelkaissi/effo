@@ -1,0 +1,28 @@
+# FIR7 quality-review overlay, not imported into OWL, not a legal or epistemic truth validator.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir7-exchange-report-context> a sh:NodeShape ;
+ sh:targetClass e:InstitutionalInformationExchangeSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Documentary quality review. Never a legal non-compliance test, truth assessment or closed-world assumption."@en ;
+ sh:sparql [ sh:message "An information exchange account has content but no explicit scope: advisory only." ;
+  sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/exchangeContent> ?record . FILTER NOT EXISTS { $this <https://w3id.org/effo/exchangeContext> ?scope } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir7-prudential-risk-source> a sh:NodeShape ;
+ sh:targetClass e:PrudentialAssessmentSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Documentary quality review. Never a legal non-compliance test, truth assessment or closed-world assumption."@en ;
+ sh:sparql [ sh:message "An assessment discussing risk lacks a source version: advisory only." ;
+  sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/prudentialRiskAccount> ?record . FILTER NOT EXISTS { $this <https://w3id.org/effo/prudentialSource> ?scope } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir7-supervisory-proposition-source> a sh:NodeShape ;
+ sh:targetClass e:SupervisoryReviewSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Documentary quality review. Never a legal non-compliance test, truth assessment or closed-world assumption."@en ;
+ sh:sparql [ sh:message "A supervisory judgement lacks a source version: advisory only." ;
+  sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/supervisionProposition> ?record . FILTER NOT EXISTS { $this <https://w3id.org/effo/supervisionSource> ?scope } }" ] .
+
+<https://w3id.org/effo/constraints/domains/financial-institutions-regulation/fir7-perimeter-function-context> a sh:NodeShape ;
+ sh:targetClass e:RegulatoryPerimeterAssessment ; sh:severity sh:Warning ;
+ rdfs:comment "Documentary quality review. Never a legal non-compliance test, truth assessment or closed-world assumption."@en ;
+ sh:sparql [ sh:message "A regulatory perimeter account mentions a function but no context: advisory only." ;
+  sh:select "SELECT $this WHERE { $this <https://w3id.org/effo/perimeterFunctionAccount> ?record . FILTER NOT EXISTS { $this <https://w3id.org/effo/perimeterContext> ?scope } }" ] .

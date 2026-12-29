@@ -1,0 +1,457 @@
+{
+  "phase": "MM5",
+  "title": "Strategic trading, market making and adverse selection — reuse-first cross-domain reasoning",
+  "version": "0.1.0-alpha.1",
+  "status": "implemented-local-regression-pending-repository-CI",
+  "new_owl_vocabulary": 0,
+  "design_principles": [
+    "The canonical ontology (TBox) is not a KG; all examples are test-local fictional ABox.",
+    "Use game-theory, game information, signalling, market-interest, price explanation and epistemic models already present.",
+    "A strategic model or strategy attribution does not certify an actual trader motive, payoff, executed order, price movement, manipulation or equilibrium.",
+    "An information asymmetry is not evidence of wrongdoing; causal attributions require separately examined evidence.",
+    "Different theories, models, evidence assessments and source versions remain co-present and contextual.",
+    "Positive RDFS and query examples are bounded; no closed-world or unproven OWL 2 DL entailment claims.",
+    "Optional SHACL warnings are pragmatic prompts, not ontology-level negations.",
+    "Familiar financial and unfamiliar ecological examples use the same semantic relations."
+  ],
+  "sources": {
+    "HARRIS2003": {
+      "work": "Harris, Trading and Exchanges (2003)",
+      "location": "Chapters on dealers, information and market making; trading rules and heterogeneous trader motives",
+      "supports": "Market participant incentives and institutions vary; informed activity is not automatically observable."
+    },
+    "OHARA1995": {
+      "work": "O Hara, Market Microstructure Theory (1995)",
+      "location": "Scanned partial PDF inspected only; theoretical market-making and information-asymmetry material within available portion",
+      "supports": "Models provide conditional frameworks, not guaranteed empirical truth."
+    },
+    "HASBROUCK2007": {
+      "work": "Hasbrouck, Empirical Market Microstructure (2007)",
+      "location": "Chs 5–7 sequential trade, informed trading and strategic trading; Ch 11 dealer inventories",
+      "supports": "Information and inventory mechanisms have distinctive, testable implications but are not interchangeable."
+    },
+    "FOUCAULT2013": {
+      "work": "Foucault, Pagano and Roell, Market Liquidity (2013)",
+      "location": "Chs 1–5 on market structure, information, liquidity and models",
+      "supports": "Market-maker activity and adverse selection are dependent on institutions and information."
+    },
+    "LYONS2001": {
+      "work": "Lyons, The Microstructure Approach to Exchange Rates (2001)",
+      "location": "Chs 2–4 on order-flow information, dealers and theoretical models",
+      "supports": "FX trading can exhibit informational effects; equity-market microstructure models are not universally transferable."
+    },
+    "CARTEA2015": {
+      "work": "Cartea, Jaimungal and Penalva, Algorithmic and High-Frequency Trading (2015)",
+      "location": "Chs 1–2 on market making, trading on informational advantage and electronic trading",
+      "supports": "Strategies and modelled payoffs must be scoped to the mechanism and data."
+    },
+    "LEHALLE2013": {
+      "work": "Lehalle and Laruelle, Market Microstructure in Practice (2013)",
+      "location": "Fragmentation, market design, trading practice and price formation sections",
+      "supports": "Practical market structure complicates simple homogeneous-market models."
+    },
+    "DACOROGNA2001": {
+      "work": "Dacorogna et al., An Introduction to High-Frequency Finance (2001)",
+      "location": "Scanned partial PDF; accessible introductory data-frequency material only",
+      "supports": "High-frequency measurement context matters; do not assert unavailable chapter-specific contents."
+    },
+    "NAGEL": {
+      "work": "Nagel, Knowledge: A Very Short Introduction",
+      "location": "Chapters on justification, testimony and context",
+      "supports": "A modelled belief or reported strategy is not justified knowledge of actual trader intent."
+    },
+    "GODFREY": {
+      "work": "Godfrey-Smith, Theory and Reality",
+      "location": "Ch 3 evidence and induction; treatment of explanation and scientific modelling",
+      "supports": "Adverse selection and market impact are theories requiring independent empirical checks, not ontology truths."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "MM5-01",
+      "question": "Can the MM5 integration verify financial data parse while respecting its stated reasoning scope?",
+      "test": "test_mm5_financial_data_parse",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-02",
+      "question": "Can the MM5 integration verify unseen data parse while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_data_parse",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-03",
+      "question": "Can the MM5 integration verify strategy is model scoped while respecting its stated reasoning scope?",
+      "test": "test_mm5_strategy_is_model_scoped",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-04",
+      "question": "Can the MM5 integration verify competing strategy models while respecting its stated reasoning scope?",
+      "test": "test_mm5_competing_strategy_models",
+      "source_ids": [
+        "OHARA1995",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM5-05",
+      "question": "Can the MM5 integration verify trading roles are attributions while respecting its stated reasoning scope?",
+      "test": "test_mm5_trading_roles_are_attributions",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-06",
+      "question": "Can the MM5 integration verify game information context while respecting its stated reasoning scope?",
+      "test": "test_mm5_game_information_context",
+      "source_ids": [
+        "OHARA1995",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM5-07",
+      "question": "Can the MM5 integration verify private signal is modelled while respecting its stated reasoning scope?",
+      "test": "test_mm5_private_signal_is_modelled",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-08",
+      "question": "Can the MM5 integration verify market maker quote is information while respecting its stated reasoning scope?",
+      "test": "test_mm5_market_maker_quote_is_information",
+      "source_ids": [
+        "HASBROUCK2007",
+        "FOUCAULT2013"
+      ]
+    },
+    {
+      "id": "MM5-09",
+      "question": "Can the MM5 integration verify quote does not assert execution while respecting its stated reasoning scope?",
+      "test": "test_mm5_quote_does_not_assert_execution",
+      "source_ids": [
+        "HASBROUCK2007",
+        "FOUCAULT2013"
+      ]
+    },
+    {
+      "id": "MM5-10",
+      "question": "Can the MM5 integration verify quotes do not imply settlement while respecting its stated reasoning scope?",
+      "test": "test_mm5_quotes_do_not_imply_settlement",
+      "source_ids": [
+        "HASBROUCK2007",
+        "FOUCAULT2013"
+      ]
+    },
+    {
+      "id": "MM5-11",
+      "question": "Can the MM5 integration verify information and inventory accounts compete while respecting its stated reasoning scope?",
+      "test": "test_mm5_information_and_inventory_accounts_compete",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-12",
+      "question": "Can the MM5 integration verify source versions remain separate while respecting its stated reasoning scope?",
+      "test": "test_mm5_source_versions_remain_separate",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-13",
+      "question": "Can the MM5 integration verify adverse selection is only a model description while respecting its stated reasoning scope?",
+      "test": "test_mm5_adverse_selection_is_only_a_model_description",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-14",
+      "question": "Can the MM5 integration verify candidate is not verification while respecting its stated reasoning scope?",
+      "test": "test_mm5_candidate_is_not_verification",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-15",
+      "question": "Can the MM5 integration verify association distinct from causal hypothesis while respecting its stated reasoning scope?",
+      "test": "test_mm5_association_distinct_from_causal_hypothesis",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-16",
+      "question": "Can the MM5 integration verify model join connects game and price while respecting its stated reasoning scope?",
+      "test": "test_mm5_model_join_connects_game_and_price",
+      "source_ids": [
+        "OHARA1995",
+        "CARTEA2015"
+      ]
+    },
+    {
+      "id": "MM5-17",
+      "question": "Can the MM5 integration verify model mismatch blocks inventory join while respecting its stated reasoning scope?",
+      "test": "test_mm5_model_mismatch_blocks_inventory_join",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-18",
+      "question": "Can the MM5 integration verify adversarial model reassignment changes join while respecting its stated reasoning scope?",
+      "test": "test_mm5_adversarial_model_reassignment_changes_join",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-19",
+      "question": "Can the MM5 integration verify financial price model to quote while respecting its stated reasoning scope?",
+      "test": "test_mm5_financial_price_model_to_quote",
+      "source_ids": [
+        "HASBROUCK2007",
+        "FOUCAULT2013"
+      ]
+    },
+    {
+      "id": "MM5-20",
+      "question": "Can the MM5 integration verify info model links to liquidity while respecting its stated reasoning scope?",
+      "test": "test_mm5_info_model_links_to_liquidity",
+      "source_ids": [
+        "HASBROUCK2007",
+        "FOUCAULT2013"
+      ]
+    },
+    {
+      "id": "MM5-21",
+      "question": "Can the MM5 integration verify other market cannot join while respecting its stated reasoning scope?",
+      "test": "test_mm5_other_market_cannot_join",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-22",
+      "question": "Can the MM5 integration verify no implicit informed actual trader while respecting its stated reasoning scope?",
+      "test": "test_mm5_no_implicit_informed_actual_trader",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-23",
+      "question": "Can the MM5 integration verify no market efficiency assertion while respecting its stated reasoning scope?",
+      "test": "test_mm5_no_market_efficiency_assertion",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-24",
+      "question": "Can the MM5 integration verify unseen has game and strategy while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_has_game_and_strategy",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-25",
+      "question": "Can the MM5 integration verify unseen fictional allocation while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_fictional_allocation",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-26",
+      "question": "Can the MM5 integration verify unseen competing explanations while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_competing_explanations",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-27",
+      "question": "Can the MM5 integration verify unseen model mismatch while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_model_mismatch",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-28",
+      "question": "Can the MM5 integration verify unseen neither exchange nor verified efficiency while respecting its stated reasoning scope?",
+      "test": "test_mm5_unseen_neither_exchange_nor_verified_efficiency",
+      "source_ids": [
+        "HARRIS2003",
+        "LYONS2001",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-29",
+      "question": "Can the MM5 integration verify roundtrip while respecting its stated reasoning scope?",
+      "test": "test_mm5_roundtrip",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-30",
+      "question": "Can the MM5 integration verify optional warning shapes only while respecting its stated reasoning scope?",
+      "test": "test_mm5_optional_warning_shapes_only",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-31",
+      "question": "Can the MM5 integration verify optional warnings are targeted while respecting its stated reasoning scope?",
+      "test": "test_mm5_optional_warnings_are_targeted",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-32",
+      "question": "Can the MM5 integration verify competencies mapped to real tests while respecting its stated reasoning scope?",
+      "test": "test_mm5_competencies_mapped_to_real_tests",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-33",
+      "question": "Can the MM5 integration verify no new canonical module while respecting its stated reasoning scope?",
+      "test": "test_mm5_no_new_canonical_module",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-34",
+      "question": "Can the MM5 integration verify no nested ontology dirs while respecting its stated reasoning scope?",
+      "test": "test_mm5_no_nested_ontology_dirs",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-35",
+      "question": "Can the MM5 integration verify bounded positive inference if schema available while respecting its stated reasoning scope?",
+      "test": "test_mm5_bounded_positive_inference_if_schema_available",
+      "source_ids": [
+        "GODFREY",
+        "NAGEL",
+        "HARRIS2003"
+      ]
+    },
+    {
+      "id": "MM5-36",
+      "question": "Can the MM5 integration verify full repository import planner while respecting its stated reasoning scope?",
+      "test": "test_mm5_full_repository_import_planner",
+      "source_ids": [
+        "GODFREY",
+        "NAGEL",
+        "HARRIS2003"
+      ]
+    },
+    {
+      "id": "MM5-37",
+      "question": "Can the MM5 integration verify pyshacl optional warning if available while respecting its stated reasoning scope?",
+      "test": "test_mm5_pyshacl_optional_warning_if_available",
+      "source_ids": [
+        "HASBROUCK2007",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "MM5-38",
+      "question": "Can the MM5 integration verify model scoped deduction while respecting its stated reasoning scope?",
+      "test": "test_mm5_model_scoped_deduction",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-39",
+      "question": "Can the MM5 integration verify missing premise blocks deduction while respecting its stated reasoning scope?",
+      "test": "test_mm5_missing_premise_blocks_deduction",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-40",
+      "question": "Can the MM5 integration verify model mismatch blocks deduction while respecting its stated reasoning scope?",
+      "test": "test_mm5_model_mismatch_blocks_deduction",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-41",
+      "question": "Can the MM5 integration verify context mismatch blocks deduction while respecting its stated reasoning scope?",
+      "test": "test_mm5_context_mismatch_blocks_deduction",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    },
+    {
+      "id": "MM5-42",
+      "question": "Can the MM5 integration verify reasoning does not mutate input while respecting its stated reasoning scope?",
+      "test": "test_mm5_reasoning_does_not_mutate_input",
+      "source_ids": [
+        "OHARA1995",
+        "GODFREY"
+      ]
+    }
+  ]
+}

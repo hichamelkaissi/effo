@@ -1,0 +1,33 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+<https://w3id.org/effo/ontology/core/value-money> a owl:Ontology ; owl:versionIRI <https://w3id.org/effo/ontology/core/value-money/0.1.0-alpha.1> ; owl:imports <https://w3id.org/effo/ontology/core/agents>, <https://w3id.org/effo/ontology/core/resources> .
+e:EconomicValueRecord a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "EconomicValueRecord"@en ; rdfs:comment "Contextual record of an economic magnitude or evaluative result; not the underlying subject."@en .
+e:MonetaryValueRecord a owl:Class ; rdfs:subClassOf e:EconomicValueRecord ; rdfs:label "MonetaryValueRecord"@en ; rdfs:comment "Record expressing a monetary amount in a named currency unit."@en .
+e:PriceRecord a owl:Class ; rdfs:subClassOf e:MonetaryValueRecord ; rdfs:label "PriceRecord"@en ; rdfs:comment "Monetary price for a specified lot or exchange basis."@en .
+e:QuotedPriceRecord a owl:Class ; rdfs:subClassOf e:PriceRecord ; rdfs:label "QuotedPriceRecord"@en ; rdfs:comment "Reported offer or quotation, not evidence of execution."@en .
+e:TransactionPriceRecord a owl:Class ; rdfs:subClassOf e:PriceRecord ; rdfs:label "TransactionPriceRecord"@en ; rdfs:comment "Recorded consideration price of an identified exchange occurrence."@en .
+e:CostRecord a owl:Class ; rdfs:subClassOf e:MonetaryValueRecord ; rdfs:label "CostRecord"@en ; rdfs:comment "Monetary cost under an identified basis."@en .
+e:IncurredCostRecord a owl:Class ; rdfs:subClassOf e:CostRecord ; rdfs:label "IncurredCostRecord"@en ; rdfs:comment "Cost recorded as incurred, not necessarily paid."@en .
+e:OpportunityCostRecord a owl:Class ; rdfs:subClassOf e:CostRecord ; rdfs:label "OpportunityCostRecord"@en ; rdfs:comment "Monetary estimate of a forgone alternative under a stated basis."@en .
+e:ValuationRecord a owl:Class ; rdfs:subClassOf e:MonetaryValueRecord ; rdfs:label "ValuationRecord"@en ; rdfs:comment "Method-specific monetary assessment of an identified subject."@en .
+e:ModelUtilityRecord a owl:Class ; rdfs:subClassOf e:EconomicValueRecord ; rdfs:label "ModelUtilityRecord"@en ; rdfs:comment "Numerical utility score within a specified model, not a monetary magnitude."@en .
+e:ValueBasis a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "ValueBasis"@en ; rdfs:comment "Identified basis defining the subject scope, lot or assumptions of a value record."@en .
+e:valueSubject a owl:ObjectProperty ; rdfs:domain e:EconomicValueRecord ; rdfs:range e:Entity ; rdfs:label "valueSubject"@en ; rdfs:comment "Explicit valueSubject link in the bounded economic value record profile."@en .
+e:valueContext a owl:ObjectProperty ; rdfs:domain e:EconomicValueRecord ; rdfs:range e:Context ; rdfs:label "valueContext"@en ; rdfs:comment "Explicit valueContext link in the bounded economic value record profile."@en .
+e:valueTime a owl:ObjectProperty ; rdfs:domain e:EconomicValueRecord ; rdfs:range e:TemporalContext ; rdfs:label "valueTime"@en ; rdfs:comment "Explicit valueTime link in the bounded economic value record profile."@en .
+e:valueBasis a owl:ObjectProperty ; rdfs:domain e:EconomicValueRecord ; rdfs:range e:ValueBasis ; rdfs:label "valueBasis"@en ; rdfs:comment "Explicit valueBasis link in the bounded economic value record profile."@en .
+e:monetaryValue a owl:ObjectProperty ; rdfs:domain e:MonetaryValueRecord ; rdfs:range e:QuantityValue ; rdfs:label "monetaryValue"@en ; rdfs:comment "Explicit monetaryValue link in the bounded economic value record profile."@en .
+e:valuationMethod a owl:ObjectProperty ; rdfs:domain e:ValuationRecord ; rdfs:range e:AssessmentMethod ; rdfs:label "valuationMethod"@en ; rdfs:comment "Explicit valuationMethod link in the bounded economic value record profile."@en .
+e:priceExchangeOccurrence a owl:ObjectProperty ; rdfs:domain e:TransactionPriceRecord ; rdfs:range e:Occurrence ; rdfs:label "priceExchangeOccurrence"@en ; rdfs:comment "Explicit priceExchangeOccurrence link in the bounded economic value record profile."@en .
+e:forgoneAlternative a owl:ObjectProperty ; rdfs:domain e:OpportunityCostRecord ; rdfs:range e:InformationContent ; rdfs:label "forgoneAlternative"@en ; rdfs:comment "Explicit forgoneAlternative link in the bounded economic value record profile."@en .
+e:utilitySpecification a owl:ObjectProperty ; rdfs:domain e:ModelUtilityRecord ; rdfs:range e:ModelSpecification ; rdfs:label "utilitySpecification"@en ; rdfs:comment "Explicit utilitySpecification link in the bounded economic value record profile."@en .
+e:utilityScore a owl:DatatypeProperty ; rdfs:domain e:ModelUtilityRecord ; rdfs:range xsd:decimal ; rdfs:label "utilityScore"@en ; rdfs:comment "Exact finite decimal score on the scale defined by the linked model specification."@en .
+e:MonetaryValueRecord owl:disjointWith e:ModelUtilityRecord .
+e:PriceRecord owl:disjointWith e:CostRecord .
+e:PriceRecord owl:disjointWith e:ValuationRecord .
+e:CostRecord owl:disjointWith e:ValuationRecord .
+e:QuotedPriceRecord owl:disjointWith e:TransactionPriceRecord .
+e:IncurredCostRecord owl:disjointWith e:OpportunityCostRecord .
+e:EconomicValueRecord owl:disjointWith e:QuantityValue .

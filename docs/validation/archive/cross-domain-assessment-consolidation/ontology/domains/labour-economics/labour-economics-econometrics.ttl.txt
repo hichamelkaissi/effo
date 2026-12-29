@@ -1,0 +1,60 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/labour-economics-econometrics> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/labour-economics-econometrics/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/labour-economics-le4> ;
+  rdfs:label "EFFO LE5 labour econometrics"@en ;
+  rdfs:comment "Observational estimands, estimators, identification warrants, uncertainties and evidence are not conflated with causal truth."@en .
+
+e:LabourResearchDesign a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Research Design"@en ; rdfs:comment "Versioned design of an observational, experimental or quasi-experimental labour research study."@en .
+e:LabourCausalEstimandSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Causal Estimand Specification"@en ; rdfs:comment "Declared target population, treatment or exposure contrast, outcome and causal quantity of interest."@en .
+e:LabourIdentificationAssumption a owl:Class ; rdfs:subClassOf e:Proposition ;
+  rdfs:label "Labour Identification Assumption"@en ; rdfs:comment "A study-scoped required premise for an identification argument; representation does not establish satisfaction."@en .
+e:LabourIdentificationAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Identification Assessment"@en ; rdfs:comment "Evidence-qualified evaluation of identification assumptions, alternatives and possible defeaters."@en .
+e:LabourEstimatorSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Estimator Specification"@en ; rdfs:comment "Statistical method specification including parametric, nonparametric, structural and design-based estimators."@en .
+e:LabourEstimateRecord a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Estimate Record"@en ; rdfs:comment "Reported estimate with population, uncertainty, data provenance, study scope and version."@en .
+e:LabourRobustnessAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour Robustness Assessment"@en ; rdfs:comment "Sensitivity, placebo or alternative specification assessment; does not automatically validate causality."@en .
+e:LabourExternalValidityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "Labour External Validity Assessment"@en ; rdfs:comment "Evaluation of transportability across populations, periods, institutions or regimes."@en .
+e:labourDesignEstimand a owl:ObjectProperty ; rdfs:domain e:LabourResearchDesign ; rdfs:range e:LabourCausalEstimandSpecification ;
+  rdfs:label "labourDesignEstimand"@en ; rdfs:comment "Target estimand, not an observed value."@en .
+e:labourDesignClaim a owl:ObjectProperty ; rdfs:domain e:LabourResearchDesign ; rdfs:range e:Proposition ;
+  rdfs:label "labourDesignClaim"@en ; rdfs:comment "Study design and sampling claim, separately attributable."@en .
+e:labourEstimandClaim a owl:ObjectProperty ; rdfs:domain e:LabourCausalEstimandSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "labourEstimandClaim"@en ; rdfs:comment "Defined causal contrast including target population and relevant intervention."@en .
+e:labourIdentificationPremise a owl:ObjectProperty ; rdfs:domain e:LabourIdentificationAssessment ; rdfs:range e:LabourIdentificationAssumption ;
+  rdfs:label "labourIdentificationPremise"@en ; rdfs:comment "Premise assessed, not an assertion of its truth."@en .
+e:labourIdentificationEvidence a owl:ObjectProperty ; rdfs:domain e:LabourIdentificationAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "labourIdentificationEvidence"@en ; rdfs:comment "Documented evidence or limitation bearing on identification."@en .
+e:labourIdentificationClaim a owl:ObjectProperty ; rdfs:domain e:LabourIdentificationAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "labourIdentificationClaim"@en ; rdfs:comment "Qualified identification judgment that can be contested or unresolved."@en .
+e:labourEstimatorDesign a owl:ObjectProperty ; rdfs:domain e:LabourEstimatorSpecification ; rdfs:range e:LabourResearchDesign ;
+  rdfs:label "labourEstimatorDesign"@en ; rdfs:comment "Research design under which an estimator is proposed."@en .
+e:labourEstimatorClaim a owl:ObjectProperty ; rdfs:domain e:LabourEstimatorSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "labourEstimatorClaim"@en ; rdfs:comment "Methodological statement about estimation properties."@en .
+e:labourEstimateEstimand a owl:ObjectProperty ; rdfs:domain e:LabourEstimateRecord ; rdfs:range e:LabourCausalEstimandSpecification ;
+  rdfs:label "labourEstimateEstimand"@en ; rdfs:comment "Estimand an estimate is intended to address; does not prove identification."@en .
+e:labourEstimateMethod a owl:ObjectProperty ; rdfs:domain e:LabourEstimateRecord ; rdfs:range e:LabourEstimatorSpecification ;
+  rdfs:label "labourEstimateMethod"@en ; rdfs:comment "Estimator used to produce a reported result."@en .
+e:labourEstimateEvidence a owl:ObjectProperty ; rdfs:domain e:LabourEstimateRecord ; rdfs:range e:EvidenceItem ;
+  rdfs:label "labourEstimateEvidence"@en ; rdfs:comment "Data or evidence item linked to the estimate."@en .
+e:labourEstimateClaim a owl:ObjectProperty ; rdfs:domain e:LabourEstimateRecord ; rdfs:range e:Proposition ;
+  rdfs:label "labourEstimateClaim"@en ; rdfs:comment "Reported estimate and uncertainty; not unconditional causal fact."@en .
+e:labourRobustnessClaim a owl:ObjectProperty ; rdfs:domain e:LabourRobustnessAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "labourRobustnessClaim"@en ; rdfs:comment "Robustness result, supporting or contesting other claims."@en .
+e:labourExternalValidityClaim a owl:ObjectProperty ; rdfs:domain e:LabourExternalValidityAssessment ; rdfs:range e:Proposition ;
+  rdfs:label "labourExternalValidityClaim"@en ; rdfs:comment "Transportability claim, context and limits."@en .
+e:labourExternalValidityEvidence a owl:ObjectProperty ; rdfs:domain e:LabourExternalValidityAssessment ; rdfs:range e:EvidenceItem ;
+  rdfs:label "labourExternalValidityEvidence"@en ; rdfs:comment "Evidence for or against generalisation to new settings."@en .
+
+e:LabourEstimateRecord owl:disjointWith e:LabourWorkActivity .
+e:LabourCausalEstimandSpecification owl:disjointWith e:LabourEstimateRecord .
+

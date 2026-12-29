@@ -1,0 +1,100 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/diamond-overlapping-generations-growth> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/diamond-overlapping-generations-growth/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/macroeconomic-model-evolution> ;
+ rdfs:label "diamond overlapping generations growth"@en ;
+ rdfs:comment "Model-scoped descriptive ontology: model genealogy and epistemic evaluations are not automatic empirical truths."@en .
+
+e:DiamondOverlappingGenerationsModel a owl:Class ; rdfs:subClassOf e:MacroeconomicModelCase ; rdfs:label "DiamondOverlappingGenerationsModel"@en ; rdfs:comment "Specific overlapping-generation competitive growth specification; the canonical two-period structure is a particular benchmark, not the definition of all OLG models."@en .
+
+e:DiamondCohortSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondCohortSpecification"@en ; rdfs:comment "Model-scoped generation or cohort, with life periods, timing and demographic conventions."@en .
+
+e:DiamondHouseholdProblem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondHouseholdProblem"@en ; rdfs:comment "Cohort-indexed lifetime consumption and saving choice problem."@en .
+
+e:DiamondProductionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondProductionSpecification"@en ; rdfs:comment "Production and factor remuneration specification, including depreciation and technology conventions."@en .
+
+e:DiamondBudgetConstraint a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondBudgetConstraint"@en ; rdfs:comment "Specified two-period lifetime resource constraint for a cohort; not an observed household budget."@en .
+
+e:DiamondEulerCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondEulerCondition"@en ; rdfs:comment "Model-specific intertemporal first-order condition, necessary under stated regularity assumptions."@en .
+
+e:DiamondCapitalLaw a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondCapitalLaw"@en ; rdfs:comment "Model-indexed discrete-time capital dynamics from cohorts saving, with population and technology adjustments."@en .
+
+e:DiamondSteadyStateCandidate a owl:Class ; rdfs:subClassOf e:MacroEquilibriumCandidate ; rdfs:label "DiamondSteadyStateCandidate"@en ; rdfs:comment "Candidate capital per effective labour stationary point, not automatically unique, stable or efficient."@en .
+
+e:DiamondEfficiencyAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondEfficiencyAssessment"@en ; rdfs:comment "Assessment of dynamic inefficiency or a golden-rule comparison under a particular model and relevant conditions."@en .
+
+e:DiamondMultiplicityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondMultiplicityAssessment"@en ; rdfs:comment "Assessment of multiple stationary equilibria or indeterminate transition dynamics under a model."@en .
+
+e:DiamondConditionalClaim a owl:Class ; rdfs:subClassOf e:MacroTheoreticalClaim ; rdfs:label "DiamondConditionalClaim"@en ; rdfs:comment "A precise model-scoped proposition about growth, welfare or equilibrium, conditioned on explicit premises."@en .
+
+e:DiamondEmpiricalTransfer a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DiamondEmpiricalTransfer"@en ; rdfs:comment "Guardian-aware assessment of the transfer from a theoretical OLG prediction to observed economies."@en .
+
+e:diaCohort a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondCohortSpecification ; rdfs:label "diaCohort"@en ; rdfs:comment "Cohort within the stated OLG specification."@en .
+
+e:diaHousehold a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondHouseholdProblem ; rdfs:label "diaHousehold"@en ; rdfs:comment "Optimisation problem for a cohort in the specified model."@en .
+
+e:diaProduction a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondProductionSpecification ; rdfs:label "diaProduction"@en ; rdfs:comment "Production and competition assumptions of the model."@en .
+
+e:diaBudget a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondBudgetConstraint ; rdfs:label "diaBudget"@en ; rdfs:comment "Specified cohort lifetime budget constraint."@en .
+
+e:diaEuler a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondEulerCondition ; rdfs:label "diaEuler"@en ; rdfs:comment "Specified first-order household consumption condition."@en .
+
+e:diaCapital a owl:ObjectProperty ; rdfs:domain e:DiamondOverlappingGenerationsModel ; rdfs:range e:DiamondCapitalLaw ; rdfs:label "diaCapital"@en ; rdfs:comment "Intergenerational law of capital accumulation."@en .
+
+e:diaCohortModel a owl:ObjectProperty ; rdfs:domain e:DiamondCohortSpecification ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaCohortModel"@en ; rdfs:comment "Owning OLG specification for a cohort."@en .
+
+e:diaHouseholdModel a owl:ObjectProperty ; rdfs:domain e:DiamondHouseholdProblem ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaHouseholdModel"@en ; rdfs:comment "Owning OLG specification for household problem."@en .
+
+e:diaBudgetModel a owl:ObjectProperty ; rdfs:domain e:DiamondBudgetConstraint ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaBudgetModel"@en ; rdfs:comment "Owning OLG specification for budget constraint."@en .
+
+e:diaEulerModel a owl:ObjectProperty ; rdfs:domain e:DiamondEulerCondition ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaEulerModel"@en ; rdfs:comment "Owning OLG specification for Euler condition."@en .
+
+e:diaCapitalModel a owl:ObjectProperty ; rdfs:domain e:DiamondCapitalLaw ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaCapitalModel"@en ; rdfs:comment "Owning OLG specification for capital dynamics."@en .
+
+e:diaCandidateModel a owl:ObjectProperty ; rdfs:domain e:DiamondSteadyStateCandidate ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaCandidateModel"@en ; rdfs:comment "Owning model of an equilibrium candidate."@en .
+
+e:diaEfficiencyModel a owl:ObjectProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaEfficiencyModel"@en ; rdfs:comment "Exact model whose dynamic efficiency is assessed."@en .
+
+e:diaEfficiencyCandidate a owl:ObjectProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range e:DiamondSteadyStateCandidate ; rdfs:label "diaEfficiencyCandidate"@en ; rdfs:comment "Stationary equilibrium examined in an efficiency assessment."@en .
+
+e:diaMultiplicityModel a owl:ObjectProperty ; rdfs:domain e:DiamondMultiplicityAssessment ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaMultiplicityModel"@en ; rdfs:comment "Exact model under which uniqueness or indeterminacy is analysed."@en .
+
+e:diaClaimModel a owl:ObjectProperty ; rdfs:domain e:DiamondConditionalClaim ; rdfs:range e:DiamondOverlappingGenerationsModel ; rdfs:label "diaClaimModel"@en ; rdfs:comment "Model to which a conditional proposition belongs."@en .
+
+e:diaClaimAssumption a owl:ObjectProperty ; rdfs:domain e:DiamondConditionalClaim ; rdfs:range e:MacroStructuralAssumption ; rdfs:label "diaClaimAssumption"@en ; rdfs:comment "Explicit premise for the theoretical claim."@en .
+
+e:diaTransferClaim a owl:ObjectProperty ; rdfs:domain e:DiamondEmpiricalTransfer ; rdfs:range e:DiamondConditionalClaim ; rdfs:label "diaTransferClaim"@en ; rdfs:comment "Theoretical claim proposed for empirical transfer."@en .
+
+e:diaTransferWarrant a owl:ObjectProperty ; rdfs:domain e:DiamondEmpiricalTransfer ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "diaTransferWarrant"@en ; rdfs:comment "Guardian inference warrant for a particular empirical claim."@en .
+
+e:diaTransferEvidence a owl:ObjectProperty ; rdfs:domain e:DiamondEmpiricalTransfer ; rdfs:range e:EvidenceItem ; rdfs:label "diaTransferEvidence"@en ; rdfs:comment "Relevant empirical item, if available."@en .
+
+e:diaCohortTiming a owl:DatatypeProperty ; rdfs:domain e:DiamondCohortSpecification ; rdfs:range xsd:string ; rdfs:label "diaCohortTiming"@en ; rdfs:comment "Cohort entry period, lifetime and lifecycle role in this particular model."@en .
+
+e:diaHouseholdObjective a owl:DatatypeProperty ; rdfs:domain e:DiamondHouseholdProblem ; rdfs:range xsd:string ; rdfs:label "diaHouseholdObjective"@en ; rdfs:comment "Cohort lifetime utility and savings objective with timing."@en .
+
+e:diaProductionText a owl:DatatypeProperty ; rdfs:domain e:DiamondProductionSpecification ; rdfs:range xsd:string ; rdfs:label "diaProductionText"@en ; rdfs:comment "Model technology and factor price conventions."@en .
+
+e:diaBudgetText a owl:DatatypeProperty ; rdfs:domain e:DiamondBudgetConstraint ; rdfs:range xsd:string ; rdfs:label "diaBudgetText"@en ; rdfs:comment "Lifetime household budget expression and unit conventions."@en .
+
+e:diaEulerText a owl:DatatypeProperty ; rdfs:domain e:DiamondEulerCondition ; rdfs:range xsd:string ; rdfs:label "diaEulerText"@en ; rdfs:comment "Euler equation and regularity assumptions; not a sufficient proof of the path."@en .
+
+e:diaCapitalText a owl:DatatypeProperty ; rdfs:domain e:DiamondCapitalLaw ; rdfs:range xsd:string ; rdfs:label "diaCapitalText"@en ; rdfs:comment "Discrete-time capital transition, demographics, timing and depreciation."@en .
+
+e:diaCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondSteadyStateCandidate ; rdfs:range xsd:string ; rdfs:label "diaCandidateStatus"@en ; rdfs:comment "candidate, derived, or unresolved; not a factual assertion about economies."@en .
+
+e:diaEfficiencyStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range xsd:string ; rdfs:label "diaEfficiencyStatus"@en ; rdfs:comment "unresolved, supported or challenged; no automatic efficiency claim."@en .
+
+e:diaEfficiencyCriterion a owl:DatatypeProperty ; rdfs:domain e:DiamondEfficiencyAssessment ; rdfs:range xsd:string ; rdfs:label "diaEfficiencyCriterion"@en ; rdfs:comment "Specified efficiency criterion such as Pareto efficiency or golden-rule comparison."@en .
+
+e:diaMultiplicityStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondMultiplicityAssessment ; rdfs:range xsd:string ; rdfs:label "diaMultiplicityStatus"@en ; rdfs:comment "unresolved, supported or challenged; uniqueness not automatic."@en .
+
+e:diaClaimScope a owl:DatatypeProperty ; rdfs:domain e:DiamondConditionalClaim ; rdfs:range xsd:string ; rdfs:label "diaClaimScope"@en ; rdfs:comment "Explicit scope and necessary assumptions for this proposition."@en .
+
+e:diaTransferStatus a owl:DatatypeProperty ; rdfs:domain e:DiamondEmpiricalTransfer ; rdfs:range xsd:string ; rdfs:label "diaTransferStatus"@en ; rdfs:comment "unresolved, supported, challenged or withdrawn, not automatic truth."@en .
+
+e:diaTransferLimitations a owl:DatatypeProperty ; rdfs:domain e:DiamondEmpiricalTransfer ; rdfs:range xsd:string ; rdfs:label "diaTransferLimitations"@en ; rdfs:comment "Limitations of empirical extrapolation."@en .

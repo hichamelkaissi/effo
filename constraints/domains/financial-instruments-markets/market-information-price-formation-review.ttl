@@ -1,0 +1,78 @@
+# OPTIONAL FIM5 documentary-quality review. SHACL failure is not a market outcome,
+# legal conclusion, falsification of a theory, or failed empirical replication.
+# Nodes not marked ReadyForPriceFormationReview are never targeted.
+@prefix e: <https://w3id.org/effo/> .
+@prefix r: <urn:effo:fim5:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+r:PriceFormationReviewShape a sh:NodeShape ;
+    sh:targetClass r:ReadyForPriceFormationReview ;
+    sh:property [ sh:path r:record ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:source ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path r:context ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "Selected pricing account does not match its reviewed source and context." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim5:review:>
+SELECT $this WHERE {
+  $this r:record ?record ; r:source ?source ; r:context ?context .
+  FILTER NOT EXISTS {
+    ?record e:pricingSource ?source ; e:mechanismContext ?context .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Selected subject, market or trading account is not linked to the pricing account." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim5:review:>
+SELECT $this WHERE {
+  { $this r:record ?record ; r:subject ?subject .
+    FILTER NOT EXISTS { ?record e:pricingSubject ?subject . } }
+  UNION
+  { $this r:record ?record ; r:market ?market .
+    FILTER NOT EXISTS { ?record e:pricingMarket ?market . } }
+  UNION
+  { $this r:record ?record ; r:trading ?trading .
+    FILTER NOT EXISTS { ?record e:pricingTradingAccount ?trading . } }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Selected quotation, measurement or independently identified transaction is inconsistent with its account." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim5:review:>
+SELECT $this WHERE {
+  { $this r:record ?record ; r:trading ?trading ; r:quotation ?quote .
+    FILTER NOT EXISTS {
+      ?record e:pricingTradingAccount ?trading ; e:pricingRepresentation ?quote .
+      ?trading e:tradingQuotation ?quote .
+    } }
+  UNION
+  { $this r:record ?record ; r:measurement ?measurement ;
+          r:subject ?subject ; r:context ?context .
+    FILTER NOT EXISTS {
+      ?record e:pricingMeasurement ?measurement .
+      ?measurement e:measurementSubject ?subject ; e:measurementContext ?context .
+    } }
+  UNION
+  { $this r:record ?record ; r:transaction ?transaction ; r:trading ?trading .
+    FILTER NOT EXISTS {
+      ?record e:pricingTransaction ?transaction ; e:pricingTradingAccount ?trading .
+      ?trading e:tradingTransaction ?transaction .
+    } }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Selected claim lacks explicit matching source-qualified assertion and evidence assessment." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX r: <urn:effo:fim5:review:>
+SELECT $this WHERE {
+  $this r:record ?record ; r:claim ?claim ; r:source ?source .
+  FILTER NOT EXISTS {
+    ?record e:mechanismClaim ?claim ; e:pricingSource ?source .
+    ?assertion a e:AssertionRecord ; e:assertsContent ?claim ; e:hasProvenance ?trail .
+    ?trail e:sourceVersion ?source .
+    ?review a e:EvidenceAssessment ; e:assessmentTarget ?claim ; e:hasEvidence ?evidence .
+    ?evidence e:evidenceSource ?source .
+  }
+}"""
+    ] .

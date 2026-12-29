@@ -1,0 +1,37 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+e:AccountingStatementIdentityAssessmentShape a sh:NodeShape ;
+ sh:targetClass e:AccountingStatementIdentityAssessment ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentPeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentReportedTotal ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accountingStatementIdentityAssessmentTerm ; sh:minCount 1 ; sh:class e:AccountingIdentityTerm ] ;
+ sh:sparql [ sh:message "Identity framework and period must match the reporting statement." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accountingStatementIdentityAssessmentStatement ?statement ; e:accountingStatementIdentityAssessmentFramework ?framework ; e:accountingStatementIdentityAssessmentPeriod ?period .
+  FILTER NOT EXISTS { ?statement e:accountingFinancialStatementFramework ?framework ; e:accountingFinancialStatementPeriod ?period . }
+ }""" ] .
+
+e:AccountingIdentityTermShape a sh:NodeShape ; sh:targetClass e:AccountingIdentityTerm ;
+ sh:property [ sh:path e:accountingIdentityTermQuantity ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] .
+
+e:AccountingStockFlowBridgeShape a sh:NodeShape ;
+ sh:targetClass e:AccountingStockFlowBridge ;
+ sh:property [ sh:path e:accountingStockFlowBridgeStatement ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFinancialStatement ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgeFramework ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:AccountingFramework ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgePeriod ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:TemporalContext ] ;
+ sh:property [ sh:path e:representationSource ; sh:minCount 1 ; sh:class e:SourceVersion ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgeOpening ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgeClosing ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgeNetFlow ; sh:minCount 1 ; sh:maxCount 1 ; sh:class e:QuantityValue ] ;
+ sh:property [ sh:path e:accountingStockFlowBridgeAdjustment ; sh:class e:QuantityValue ] ;
+ sh:sparql [ sh:message "Bridge framework and period must match the associated reported statement." ;
+ sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accountingStockFlowBridgeStatement ?statement ; e:accountingStockFlowBridgeFramework ?framework ; e:accountingStockFlowBridgePeriod ?period .
+  FILTER NOT EXISTS { ?statement e:accountingFinancialStatementFramework ?framework ; e:accountingFinancialStatementPeriod ?period . }
+ }""" ] .

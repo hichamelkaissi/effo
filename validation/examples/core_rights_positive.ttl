@@ -1,0 +1,62 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix f: <https://w3id.org/effo/fixture/core/rights/> .
+<https://w3id.org/effo/validation/core/rights> a owl:Ontology ; owl:imports <https://w3id.org/effo/ontology/core/rights-obligations> .
+f:owner a e:Firm . f:custodian a e:Firm . f:controller a e:Firm . f:beneficiary a e:Person .
+f:machine a e:ProducedGood . f:context a e:Context . f:time a e:TemporalContext ; e:qualificationState e:Specified ; e:temporalDomain e:OffsetInstant ; e:temporalKind e:Interval ; e:startEndpoint f:start ; e:endEndpoint f:end .
+f:start a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2025-01-01T00:00:00Z"^^xsd:dateTime .
+f:end a e:TemporalEndpoint ; e:endpointMode e:Exact ; e:endpointValue "2026-01-01T00:00:00Z"^^xsd:dateTime .
+f:unknownTime a e:TemporalContext ; e:qualificationState e:Unknown .
+f:title a e:OwnershipRight ; e:entitlementResource f:machine ; e:rightHolder f:owner ; e:rightContext f:context ; e:rightValidity f:time .
+f:benefit a e:BeneficialInterest ; e:entitlementResource f:machine ; e:rightHolder f:beneficiary ; e:rightContext f:context ; e:rightValidity f:time .
+f:custody a e:ResourceHoldingRecord ; e:holdingAgent f:custodian ; e:holdingResource f:machine ; e:holdingKind e:CustodyHolding ; e:holdingContext f:context ; e:holdingValidity f:time .
+f:control a e:ResourceHoldingRecord ; e:holdingAgent f:controller ; e:holdingResource f:machine ; e:holdingKind e:ControlHolding ; e:holdingContext f:context ; e:holdingValidity f:time .
+f:claim a e:DirectedClaim ; e:rightHolder f:owner ; e:claimCounterparty f:custodian ; e:correspondingObligation f:duty ; e:rightContext f:context ; e:rightValidity f:time .
+f:duty a e:EconomicObligation ; e:obligor f:custodian ; e:obligationTerms f:dutyTerms ; e:obligationContext f:context ; e:obligationValidity f:time .
+f:agreement a e:EconomicAgreement ; e:agreementParty f:owner,f:custodian ; e:agreementClaim f:claim ; e:agreementObligation f:duty ; e:agreementDocument f:document .
+f:document a e:SignedAgreementDocument .
+f:dutyTerms a e:InformationContent .
+f:rule a e:LegalRule ; e:legalRuleText f:text . f:text a e:LegalRuleText . f:jurisdiction a e:Jurisdiction . f:otherJurisdiction a e:Jurisdiction .
+f:applicability a e:LegalApplicabilityRecord ; e:applicableLegalRule f:rule ; e:applicableJurisdiction f:jurisdiction ; e:legalApplicabilityValidity f:time ; e:legalExceptionStatus e:ExceptionUnknown .
+f:assessment a e:LegalEnforceabilityAssessment ; e:assessedAgreement f:agreement ; e:assessmentJurisdiction f:jurisdiction ; e:enforceabilityValidity f:time ; e:enforceabilityStatus e:RecordedEnforceable .
+f:anotherAgreement a e:EconomicAgreement ; e:agreementParty f:owner,f:custodian ; e:agreementDocument f:anotherDocument .
+f:anotherDocument a e:SignedAgreementDocument .
+f:user a e:Firm . f:service a e:ServiceProvision .
+f:use a e:ResourceUseRecord ; e:usedResource f:machine ; e:resourceUseOccurrence f:service ; e:resourceUseKind e:ProductiveCapitalUse ; e:resourceUseContext f:context ; e:resourceUseValidity f:time .
+f:producer a e:RoleAssignment, e:EconomicRoleAssignment ; e:roleBearer f:user ; e:roleType e:ProducerRole ; e:assignmentContext f:service ; e:economicRoleValidity f:time .
+f:possession a e:ResourceHoldingRecord ; e:holdingAgent f:user ; e:holdingResource f:machine ; e:holdingKind e:PossessionHolding ; e:holdingContext f:context ; e:holdingValidity f:unknownTime .
+[] a owl:AllDifferent ; owl:distinctMembers (f:owner f:custodian f:controller f:beneficiary f:user) .
+[] a owl:AllDifferent ; owl:distinctMembers (f:jurisdiction f:otherJurisdiction) .
+f:agreement a owl:NamedIndividual .
+f:anotherAgreement a owl:NamedIndividual .
+f:anotherDocument a owl:NamedIndividual .
+f:applicability a owl:NamedIndividual .
+f:assessment a owl:NamedIndividual .
+f:beneficiary a owl:NamedIndividual .
+f:benefit a owl:NamedIndividual .
+f:claim a owl:NamedIndividual .
+f:context a owl:NamedIndividual .
+f:control a owl:NamedIndividual .
+f:controller a owl:NamedIndividual .
+f:custodian a owl:NamedIndividual .
+f:custody a owl:NamedIndividual .
+f:document a owl:NamedIndividual .
+f:duty a owl:NamedIndividual .
+f:dutyTerms a owl:NamedIndividual .
+f:end a owl:NamedIndividual .
+f:jurisdiction a owl:NamedIndividual .
+f:machine a owl:NamedIndividual .
+f:otherJurisdiction a owl:NamedIndividual .
+f:owner a owl:NamedIndividual .
+f:possession a owl:NamedIndividual .
+f:producer a owl:NamedIndividual .
+f:rule a owl:NamedIndividual .
+f:service a owl:NamedIndividual .
+f:start a owl:NamedIndividual .
+f:text a owl:NamedIndividual .
+f:time a owl:NamedIndividual .
+f:title a owl:NamedIndividual .
+f:unknownTime a owl:NamedIndividual .
+f:use a owl:NamedIndividual .
+f:user a owl:NamedIndividual .

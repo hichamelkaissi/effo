@@ -1,0 +1,246 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/industrial-organisation-vertical-platforms> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/industrial-organisation-vertical-platforms/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/industrial-organisation-dynamics> ;
+  rdfs:seeAlso <https://www.gov.uk/government/publications/vabeo-guidance>,
+    <https://competition-policy.ec.europa.eu/antitrust-and-cartels/legislation/vertical-block-exemptions_en>,
+    <https://www.justice.gov/atr/2023-merger-guidelines> ;
+  rdfs:label "EFFO X: vertical relationships, contracting and platforms"@en ;
+  rdfs:comment "Opt-in, model-relative bridge for vertical arrangements, bargaining, multi-sided platforms and network effects. Candidate mechanisms, actual agreements, observed outcomes, welfare assessments and jurisdiction-specific legal evaluations remain separate. No per se foreclosure, legal violation, equilibrium or efficiency conclusion is asserted."@en .
+
+# Theory-neutral representation: categories and regulatory thresholds are not closed.
+# No existential or cardinality axioms; new market designs can be expressed compositionally.
+
+e:VerticalRelationshipSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "vertical relationship specification"@en ;
+  rdfs:comment "Model-qualified relation among firms, platforms or other agents at distinct functional stages; does not establish ownership, agreement or exclusion."@en .
+
+e:VerticalContractAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "vertical contract account"@en ;
+  rdfs:comment "Candidate economic explanation of contractual vertical terms; distinct from a signed or legally enforceable agreement."@en .
+
+e:BargainingInteractionAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "bargaining interaction account"@en ;
+  rdfs:comment "Attributed account of bargaining or negotiation, without assuming a particular solution, distribution of surplus or bargaining power."@en .
+
+e:VerticalForeclosureAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "vertical foreclosure account"@en ;
+  rdfs:comment "Hypothesis of restricted access or raising rivals costs; existence, ability, incentive and competitive effects require separate assessment."@en .
+
+e:SuccessiveMarkupsAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "successive markups account"@en ;
+  rdfs:comment "Candidate account of sequential margins and possible double marginalisation; not an unconditional equilibrium result."@en .
+
+e:PlatformIntermediationSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "platform intermediation specification"@en ;
+  rdfs:comment "Model-qualified intermediation connecting multiple categories of participants, including unanticipated platform configurations."@en .
+
+e:PlatformSideSpecification a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "platform side specification"@en ;
+  rdfs:comment "Context-dependent description of one participation role or side of an intermediary; sides need not be disjoint or exhaustive."@en .
+
+e:CrossSideEffectAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "cross side effect account"@en ;
+  rdfs:comment "Candidate dependence of one sides outcomes on participation, behaviour or quality of another; sign and magnitude are not presumed."@en .
+
+e:NetworkCompatibilityAccount a owl:Class ;
+  rdfs:subClassOf e:IndustrialConductAccount ;
+  rdfs:label "network compatibility account"@en ;
+  rdfs:comment "Candidate account of compatibility, interoperability, switching and multihoming effects; no default benefit or harm."@en .
+
+e:VerticalPlatformScenarioComparison a owl:Class ;
+  rdfs:subClassOf e:InformationContent ;
+  rdfs:label "vertical platform scenario comparison"@en ;
+  rdfs:comment "Explicit comparison of rival structural, contractual or platform scenarios and their conditional consequences; no realised counterfactual inferred."@en .
+
+e:ioVerticalModel a owl:ObjectProperty ;
+  rdfs:domain e:VerticalRelationshipSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "io vertical model"@en ;
+  rdfs:comment "Model supporting the proposed vertical relationship."@en .
+
+e:ioVerticalScope a owl:ObjectProperty ;
+  rdfs:domain e:VerticalRelationshipSpecification ; rdfs:range e:MarketScopeAssessment ;
+  rdfs:label "io vertical scope"@en ;
+  rdfs:comment "Candidate market scope in which the relationship is interpreted."@en .
+
+e:ioVerticalUpstream a owl:ObjectProperty ;
+  rdfs:domain e:VerticalRelationshipSpecification ; rdfs:range e:EconomicAgent ;
+  rdfs:label "io vertical upstream"@en ;
+  rdfs:comment "Attributed upstream participant; not a globally fixed firm role."@en .
+
+e:ioVerticalDownstream a owl:ObjectProperty ;
+  rdfs:domain e:VerticalRelationshipSpecification ; rdfs:range e:EconomicAgent ;
+  rdfs:label "io vertical downstream"@en ;
+  rdfs:comment "Attributed downstream participant; stages may overlap across contexts."@en .
+
+e:ioVerticalClaim a owl:ObjectProperty ;
+  rdfs:domain e:VerticalRelationshipSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "io vertical claim"@en ;
+  rdfs:comment "Claim about the relationship and its stage-specific assumptions."@en .
+
+e:ioContractRelationship a owl:ObjectProperty ;
+  rdfs:domain e:VerticalContractAccount ; rdfs:range e:VerticalRelationshipSpecification ;
+  rdfs:label "io contract relationship"@en ;
+  rdfs:comment "Proposed vertical relation addressed by the account."@en .
+
+e:ioContractAgreement a owl:ObjectProperty ;
+  rdfs:domain e:VerticalContractAccount ; rdfs:range e:EconomicAgreement ;
+  rdfs:label "io contract agreement"@en ;
+  rdfs:comment "Existing agreement associated with the account where independently identified."@en .
+
+e:ioContractClaim a owl:ObjectProperty ;
+  rdfs:domain e:VerticalContractAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io contract claim"@en ;
+  rdfs:comment "Attributed economic claim about contractual conditions, without legal determination."@en .
+
+e:ioContractEvidence a owl:ObjectProperty ;
+  rdfs:domain e:VerticalContractAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "io contract evidence"@en ;
+  rdfs:comment "Evidence offered for or against the contractual interpretation."@en .
+
+e:ioBargainGame a owl:ObjectProperty ;
+  rdfs:domain e:BargainingInteractionAccount ; rdfs:range e:GameSpecification ;
+  rdfs:label "io bargain game"@en ;
+  rdfs:comment "Optional game characterising bargaining."@en .
+
+e:ioBargainClaim a owl:ObjectProperty ;
+  rdfs:domain e:BargainingInteractionAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io bargain claim"@en ;
+  rdfs:comment "Candidate bargaining mechanism or predicted allocation."@en .
+
+e:ioBargainAgreement a owl:ObjectProperty ;
+  rdfs:domain e:BargainingInteractionAccount ; rdfs:range e:EconomicAgreement ;
+  rdfs:label "io bargain agreement"@en ;
+  rdfs:comment "Agreement investigated; does not imply bargaining equilibrium."@en .
+
+e:ioForeclosureRelation a owl:ObjectProperty ;
+  rdfs:domain e:VerticalForeclosureAccount ; rdfs:range e:VerticalRelationshipSpecification ;
+  rdfs:label "io foreclosure relation"@en ;
+  rdfs:comment "Candidate vertical structure implicated in a foreclosure theory."@en .
+
+e:ioForeclosureConstraint a owl:ObjectProperty ;
+  rdfs:domain e:VerticalForeclosureAccount ; rdfs:range e:CompetitiveConstraintAssessment ;
+  rdfs:label "io foreclosure constraint"@en ;
+  rdfs:comment "Potentially affected constraint rather than an established harm."@en .
+
+e:ioForeclosureClaim a owl:ObjectProperty ;
+  rdfs:domain e:VerticalForeclosureAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io foreclosure claim"@en ;
+  rdfs:comment "Testable foreclosure mechanism or competitive-effects claim."@en .
+
+e:ioForeclosureEvidence a owl:ObjectProperty ;
+  rdfs:domain e:VerticalForeclosureAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "io foreclosure evidence"@en ;
+  rdfs:comment "Evidence relevant to the foreclosure hypothesis."@en .
+
+e:ioMarkupRelation a owl:ObjectProperty ;
+  rdfs:domain e:SuccessiveMarkupsAccount ; rdfs:range e:VerticalRelationshipSpecification ;
+  rdfs:label "io markup relation"@en ;
+  rdfs:comment "Vertical structure to which successive-markup reasoning applies."@en .
+
+e:ioMarkupModel a owl:ObjectProperty ;
+  rdfs:domain e:SuccessiveMarkupsAccount ; rdfs:range e:ModelSpecification ;
+  rdfs:label "io markup model"@en ;
+  rdfs:comment "Model with local pricing assumptions."@en .
+
+e:ioMarkupClaim a owl:ObjectProperty ;
+  rdfs:domain e:SuccessiveMarkupsAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io markup claim"@en ;
+  rdfs:comment "Conditional claim about markups or internalisation."@en .
+
+e:ioPlatformModel a owl:ObjectProperty ;
+  rdfs:domain e:PlatformIntermediationSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "io platform model"@en ;
+  rdfs:comment "Model of platform operation or participation."@en .
+
+e:ioPlatformScope a owl:ObjectProperty ;
+  rdfs:domain e:PlatformIntermediationSpecification ; rdfs:range e:MarketScopeAssessment ;
+  rdfs:label "io platform scope"@en ;
+  rdfs:comment "Candidate boundaries of platform-related competition."@en .
+
+e:ioPlatformSide a owl:ObjectProperty ;
+  rdfs:domain e:PlatformIntermediationSpecification ; rdfs:range e:PlatformSideSpecification ;
+  rdfs:label "io platform side"@en ;
+  rdfs:comment "Side represented within this platform description."@en .
+
+e:ioPlatformClaim a owl:ObjectProperty ;
+  rdfs:domain e:PlatformIntermediationSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "io platform claim"@en ;
+  rdfs:comment "Candidate claim about intermediation rules or interactions."@en .
+
+e:ioSideParticipant a owl:ObjectProperty ;
+  rdfs:domain e:PlatformSideSpecification ; rdfs:range e:EconomicAgent ;
+  rdfs:label "io side participant"@en ;
+  rdfs:comment "An actor participating on the described side in the applicable context."@en .
+
+e:ioSideContext a owl:ObjectProperty ;
+  rdfs:domain e:PlatformSideSpecification ; rdfs:range e:Context ;
+  rdfs:label "io side context"@en ;
+  rdfs:comment "Context identifying the participation role."@en .
+
+e:ioCrossSidePlatform a owl:ObjectProperty ;
+  rdfs:domain e:CrossSideEffectAccount ; rdfs:range e:PlatformIntermediationSpecification ;
+  rdfs:label "io cross side platform"@en ;
+  rdfs:comment "Platform on which a cross-side effect is being evaluated."@en .
+
+e:ioCrossSideSource a owl:ObjectProperty ;
+  rdfs:domain e:CrossSideEffectAccount ; rdfs:range e:PlatformSideSpecification ;
+  rdfs:label "io cross side source"@en ;
+  rdfs:comment "Source side for the candidate effect; direction is not reciprocal by default."@en .
+
+e:ioCrossSideTarget a owl:ObjectProperty ;
+  rdfs:domain e:CrossSideEffectAccount ; rdfs:range e:PlatformSideSpecification ;
+  rdfs:label "io cross side target"@en ;
+  rdfs:comment "Target side for the candidate effect."@en .
+
+e:ioCrossSideClaim a owl:ObjectProperty ;
+  rdfs:domain e:CrossSideEffectAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io cross side claim"@en ;
+  rdfs:comment "Hypothesised direction, magnitude or character of cross-side effect."@en .
+
+e:ioCrossSideEvidence a owl:ObjectProperty ;
+  rdfs:domain e:CrossSideEffectAccount ; rdfs:range e:EvidenceItem ;
+  rdfs:label "io cross side evidence"@en ;
+  rdfs:comment "Evidence considered in evaluating the hypothesised effect."@en .
+
+e:ioCompatibilityPlatform a owl:ObjectProperty ;
+  rdfs:domain e:NetworkCompatibilityAccount ; rdfs:range e:PlatformIntermediationSpecification ;
+  rdfs:label "io compatibility platform"@en ;
+  rdfs:comment "Platform or intermediation scheme in a compatibility hypothesis."@en .
+
+e:ioCompatibilityClaim a owl:ObjectProperty ;
+  rdfs:domain e:NetworkCompatibilityAccount ; rdfs:range e:Proposition ;
+  rdfs:label "io compatibility claim"@en ;
+  rdfs:comment "Attributed interoperability, multihoming or switching-related claim."@en .
+
+e:ioScenarioModel a owl:ObjectProperty ;
+  rdfs:domain e:VerticalPlatformScenarioComparison ; rdfs:range e:ModelSpecification ;
+  rdfs:label "io scenario model"@en ;
+  rdfs:comment "Model within which scenarios are compared."@en .
+
+e:ioScenarioCandidate a owl:ObjectProperty ;
+  rdfs:domain e:VerticalPlatformScenarioComparison ; rdfs:range e:IndustrialConductAccount ;
+  rdfs:label "io scenario candidate"@en ;
+  rdfs:comment "One candidate explanation or scenario account; not endorsed."@en .
+
+e:ioScenarioClaim a owl:ObjectProperty ;
+  rdfs:domain e:VerticalPlatformScenarioComparison ; rdfs:range e:Proposition ;
+  rdfs:label "io scenario claim"@en ;
+  rdfs:comment "Conditional comparative or counterfactual proposition."@en .
+
+e:ioScenarioEvidence a owl:ObjectProperty ;
+  rdfs:domain e:VerticalPlatformScenarioComparison ; rdfs:range e:EvidenceItem ;
+  rdfs:label "io scenario evidence"@en ;
+  rdfs:comment "Evidence relevant to comparing candidate mechanisms."@en .
+

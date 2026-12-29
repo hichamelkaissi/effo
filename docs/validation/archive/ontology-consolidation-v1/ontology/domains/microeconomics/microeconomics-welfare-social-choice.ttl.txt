@@ -1,0 +1,158 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-welfare-social-choice/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-general-equilibrium> ;
+ rdfs:label "EFFO Phase 3.6 welfare economics and social choice"@en ;
+ rdfs:comment "Model-scoped social welfare, aggregation and conditional impossibility claims; normative assumptions and empirical confirmation are never inferred from mathematical feasibility or Pareto efficiency."@en .
+
+e:WelfareEvaluationSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareEvaluationSpecification"@en ; rdfs:comment "Model-relative welfare judgement; neither Pareto efficiency nor empirical confirmation alone establishes moral desirability."@en .
+
+e:SocialAlternativeSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialAlternativeSpecification"@en ; rdfs:comment "An alternative in a model-indexed social choice domain, not necessarily an observed policy."@en .
+
+e:SocialChoiceProblemSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceProblemSpecification"@en ; rdfs:comment "A model-relative set of alternatives, eligible participants, and aggregation setting."@en .
+
+e:SocialPreferenceProfileSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialPreferenceProfileSpecification"@en ; rdfs:comment "A profile of attributed preferences across specified participants; no universal rationality assertion."@en .
+
+e:SocialWelfareOrderingSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialWelfareOrderingSpecification"@en ; rdfs:comment "A collective ranking produced under an explicit aggregation procedure and preference domain."@en .
+
+e:SocialChoiceCorrespondenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceCorrespondenceSpecification"@en ; rdfs:comment "A set-valued collective selection from feasible social alternatives in a stated domain."@en .
+
+e:SocialWelfareFunctionalSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialWelfareFunctionalSpecification"@en ; rdfs:comment "A mathematical social evaluation functional whose ethical interpretation needs normative assumptions."@en .
+
+e:SocialAggregationRuleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialAggregationRuleSpecification"@en ; rdfs:comment "A declared aggregation rule, which need not be a voting rule or satisfy Arrow-style axioms."@en .
+
+e:SocialChoiceAgentAttribution a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceAgentAttribution"@en ; rdfs:comment "Identification of either an actual economic agent or a model agent, without conflating their preferences."@en .
+
+e:NormativePrincipleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "NormativePrincipleSpecification"@en ; rdfs:comment "An explicit evaluative commitment such as egalitarianism, prioritarianism, rights or efficiency; not an empirical fact."@en .
+
+e:DistributiveJusticeAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "DistributiveJusticeAssessment"@en ; rdfs:comment "A model-contextual assessment using an explicitly identified distributive criterion."@en .
+
+e:InterpersonalComparisonSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "InterpersonalComparisonSpecification"@en ; rdfs:comment "An explicitly justified or stipulated comparability rule, not presumed from individual utility rankings."@en .
+
+e:RightsConstraintSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RightsConstraintSpecification"@en ; rdfs:comment "A rights-related evaluative restriction, including modelled entitlements and permitted choices."@en .
+
+e:SocialChoiceAxiomSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceAxiomSpecification"@en ; rdfs:comment "A premise specifying a formal property of an aggregation rule on a stated domain."@en .
+
+e:SocialChoiceImpossibilityClaim a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceImpossibilityClaim"@en ; rdfs:comment "A conditional incompatibility claim such as an Arrow-style result, distinguished from a proved theorem."@en .
+
+e:WelfareRuleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareRuleSpecification"@en ; rdfs:comment "A registered normative or social choice conditional rule with explicit premises and source."@en .
+
+e:WelfareRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "WelfareRuleApplication"@en ; rdfs:comment "A model-specific evaluation of whether all registered premises are adopted, rejected or unresolved."@en .
+
+e:SocialChoiceEvidenceAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "SocialChoiceEvidenceAssessment"@en ; rdfs:comment "An epistemic assessment of support for claims about real collective decisions, not a mathematical derivation."@en .
+
+e:wfEvaluationModel a owl:ObjectProperty ; rdfs:domain e:WelfareEvaluationSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfEvaluationModel"@en ; rdfs:comment "Model being evaluated."@en .
+
+e:wfEvaluationAlternative a owl:ObjectProperty ; rdfs:domain e:WelfareEvaluationSpecification ; rdfs:range e:SocialAlternativeSpecification ; rdfs:label "wfEvaluationAlternative"@en ; rdfs:comment "Social alternative being evaluated."@en .
+
+e:wfEvaluationCriterion a owl:ObjectProperty ; rdfs:domain e:WelfareEvaluationSpecification ; rdfs:range e:NormativePrincipleSpecification ; rdfs:label "wfEvaluationCriterion"@en ; rdfs:comment "Normative principle used in the evaluation."@en .
+
+e:wfEvaluationClaim a owl:ObjectProperty ; rdfs:domain e:WelfareEvaluationSpecification ; rdfs:range e:Proposition ; rdfs:label "wfEvaluationClaim"@en ; rdfs:comment "Conditional evaluative proposition."@en .
+
+e:wfAlternativeModel a owl:ObjectProperty ; rdfs:domain e:SocialAlternativeSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfAlternativeModel"@en ; rdfs:comment "Model indexing the alternative."@en .
+
+e:wfAlternativeClaim a owl:ObjectProperty ; rdfs:domain e:SocialAlternativeSpecification ; rdfs:range e:Proposition ; rdfs:label "wfAlternativeClaim"@en ; rdfs:comment "Proposition describing the alternative."@en .
+
+e:wfProblemModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceProblemSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfProblemModel"@en ; rdfs:comment "Model specifying the social choice problem."@en .
+
+e:wfProblemAlternative a owl:ObjectProperty ; rdfs:domain e:SocialChoiceProblemSpecification ; rdfs:range e:SocialAlternativeSpecification ; rdfs:label "wfProblemAlternative"@en ; rdfs:comment "Feasible alternatives in the declared choice domain."@en .
+
+e:wfProblemParticipant a owl:ObjectProperty ; rdfs:domain e:SocialChoiceProblemSpecification ; rdfs:range e:SocialChoiceAgentAttribution ; rdfs:label "wfProblemParticipant"@en ; rdfs:comment "Attributions for participants under the problem."@en .
+
+e:wfProfileModel a owl:ObjectProperty ; rdfs:domain e:SocialPreferenceProfileSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfProfileModel"@en ; rdfs:comment "Model indexing the preference profile."@en .
+
+e:wfProfileProblem a owl:ObjectProperty ; rdfs:domain e:SocialPreferenceProfileSpecification ; rdfs:range e:SocialChoiceProblemSpecification ; rdfs:label "wfProfileProblem"@en ; rdfs:comment "Social choice problem with this preference profile."@en .
+
+e:wfProfileClaim a owl:ObjectProperty ; rdfs:domain e:SocialPreferenceProfileSpecification ; rdfs:range e:Proposition ; rdfs:label "wfProfileClaim"@en ; rdfs:comment "Claim specifying individual preference relations."@en .
+
+e:wfOrderingModel a owl:ObjectProperty ; rdfs:domain e:SocialWelfareOrderingSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfOrderingModel"@en ; rdfs:comment "Model indexing collective ranking."@en .
+
+e:wfOrderingProfile a owl:ObjectProperty ; rdfs:domain e:SocialWelfareOrderingSpecification ; rdfs:range e:SocialPreferenceProfileSpecification ; rdfs:label "wfOrderingProfile"@en ; rdfs:comment "Preference profile aggregated by this ranking."@en .
+
+e:wfOrderingClaim a owl:ObjectProperty ; rdfs:domain e:SocialWelfareOrderingSpecification ; rdfs:range e:Proposition ; rdfs:label "wfOrderingClaim"@en ; rdfs:comment "Collective ranking proposition."@en .
+
+e:wfChoiceModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceCorrespondenceSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfChoiceModel"@en ; rdfs:comment "Model indexing the choice correspondence."@en .
+
+e:wfChoiceProblem a owl:ObjectProperty ; rdfs:domain e:SocialChoiceCorrespondenceSpecification ; rdfs:range e:SocialChoiceProblemSpecification ; rdfs:label "wfChoiceProblem"@en ; rdfs:comment "Problem whose alternatives are collectively selected."@en .
+
+e:wfChoiceRule a owl:ObjectProperty ; rdfs:domain e:SocialChoiceCorrespondenceSpecification ; rdfs:range e:SocialAggregationRuleSpecification ; rdfs:label "wfChoiceRule"@en ; rdfs:comment "Rule used for collective choice."@en .
+
+e:wfChoiceClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceCorrespondenceSpecification ; rdfs:range e:Proposition ; rdfs:label "wfChoiceClaim"@en ; rdfs:comment "Claim describing the selected set."@en .
+
+e:wfFunctionalModel a owl:ObjectProperty ; rdfs:domain e:SocialWelfareFunctionalSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfFunctionalModel"@en ; rdfs:comment "Model indexing welfare functional."@en .
+
+e:wfFunctionalMapping a owl:ObjectProperty ; rdfs:domain e:SocialWelfareFunctionalSpecification ; rdfs:range e:MathematicalFunction ; rdfs:label "wfFunctionalMapping"@en ; rdfs:comment "Mathematical social welfare mapping."@en .
+
+e:wfFunctionalNormativePrinciple a owl:ObjectProperty ; rdfs:domain e:SocialWelfareFunctionalSpecification ; rdfs:range e:NormativePrincipleSpecification ; rdfs:label "wfFunctionalNormativePrinciple"@en ; rdfs:comment "Ethical assumption or criterion attached to functional."@en .
+
+e:wfAggregationModel a owl:ObjectProperty ; rdfs:domain e:SocialAggregationRuleSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfAggregationModel"@en ; rdfs:comment "Model specifying social aggregation."@en .
+
+e:wfAggregationClaim a owl:ObjectProperty ; rdfs:domain e:SocialAggregationRuleSpecification ; rdfs:range e:Proposition ; rdfs:label "wfAggregationClaim"@en ; rdfs:comment "Claim specifying aggregation procedure."@en .
+
+e:wfAgentModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAgentAttribution ; rdfs:range e:ModelSpecification ; rdfs:label "wfAgentModel"@en ; rdfs:comment "Model indexing an agent attribution."@en .
+
+e:wfActualAgent a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAgentAttribution ; rdfs:range e:EconomicAgent ; rdfs:label "wfActualAgent"@en ; rdfs:comment "Actual agent as distinct from theoretical representation."@en .
+
+e:wfModelAgent a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAgentAttribution ; rdfs:range e:ModelAgentRepresentation ; rdfs:label "wfModelAgent"@en ; rdfs:comment "Agent representation inside a model."@en .
+
+e:wfAgentPreferenceClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAgentAttribution ; rdfs:range e:Proposition ; rdfs:label "wfAgentPreferenceClaim"@en ; rdfs:comment "Attributed preferences whose truth for actual people is not assumed."@en .
+
+e:wfNormativeModel a owl:ObjectProperty ; rdfs:domain e:NormativePrincipleSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfNormativeModel"@en ; rdfs:comment "Model to which normative premise is applied."@en .
+
+e:wfNormativeClaim a owl:ObjectProperty ; rdfs:domain e:NormativePrincipleSpecification ; rdfs:range e:Proposition ; rdfs:label "wfNormativeClaim"@en ; rdfs:comment "Normative premise; not automatically empirically true."@en .
+
+e:wfJusticeModel a owl:ObjectProperty ; rdfs:domain e:DistributiveJusticeAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "wfJusticeModel"@en ; rdfs:comment "Model indexing justice assessment."@en .
+
+e:wfJusticeAlternative a owl:ObjectProperty ; rdfs:domain e:DistributiveJusticeAssessment ; rdfs:range e:SocialAlternativeSpecification ; rdfs:label "wfJusticeAlternative"@en ; rdfs:comment "Alternative assessed under distributional criterion."@en .
+
+e:wfJusticePrinciple a owl:ObjectProperty ; rdfs:domain e:DistributiveJusticeAssessment ; rdfs:range e:NormativePrincipleSpecification ; rdfs:label "wfJusticePrinciple"@en ; rdfs:comment "Principle used to evaluate distributional justice."@en .
+
+e:wfJusticeClaim a owl:ObjectProperty ; rdfs:domain e:DistributiveJusticeAssessment ; rdfs:range e:Proposition ; rdfs:label "wfJusticeClaim"@en ; rdfs:comment "Model-relative distributional evaluation claim."@en .
+
+e:wfComparisonModel a owl:ObjectProperty ; rdfs:domain e:InterpersonalComparisonSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfComparisonModel"@en ; rdfs:comment "Model indexing interpersonal comparison."@en .
+
+e:wfComparisonClaim a owl:ObjectProperty ; rdfs:domain e:InterpersonalComparisonSpecification ; rdfs:range e:Proposition ; rdfs:label "wfComparisonClaim"@en ; rdfs:comment "Proposition stipulating or supporting comparison."@en .
+
+e:wfRightsModel a owl:ObjectProperty ; rdfs:domain e:RightsConstraintSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfRightsModel"@en ; rdfs:comment "Model indexing rights constraints."@en .
+
+e:wfRightsClaim a owl:ObjectProperty ; rdfs:domain e:RightsConstraintSpecification ; rdfs:range e:Proposition ; rdfs:label "wfRightsClaim"@en ; rdfs:comment "Normative rights proposition."@en .
+
+e:wfAxiomModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAxiomSpecification ; rdfs:range e:ModelSpecification ; rdfs:label "wfAxiomModel"@en ; rdfs:comment "Model specifying scope of axiom."@en .
+
+e:wfAxiomClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAxiomSpecification ; rdfs:range e:Proposition ; rdfs:label "wfAxiomClaim"@en ; rdfs:comment "Formal property required for a rule in a specified domain."@en .
+
+e:wfAxiomSource a owl:ObjectProperty ; rdfs:domain e:SocialChoiceAxiomSpecification ; rdfs:range e:SourceVersion ; rdfs:label "wfAxiomSource"@en ; rdfs:comment "Source of the axiom specification."@en .
+
+e:wfImpossibilityModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:ModelSpecification ; rdfs:label "wfImpossibilityModel"@en ; rdfs:comment "Model and admissible domains for impossibility claim."@en .
+
+e:wfImpossibilityClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:Proposition ; rdfs:label "wfImpossibilityClaim"@en ; rdfs:comment "Formal incompatibility proposition, not a certified proof."@en .
+
+e:wfImpossibilityAxiom a owl:ObjectProperty ; rdfs:domain e:SocialChoiceImpossibilityClaim ; rdfs:range e:SocialChoiceAxiomSpecification ; rdfs:label "wfImpossibilityAxiom"@en ; rdfs:comment "Assumptions entering the impossibility claim."@en .
+
+e:wfRulePremise a owl:ObjectProperty ; rdfs:domain e:WelfareRuleSpecification ; rdfs:range e:Proposition ; rdfs:label "wfRulePremise"@en ; rdfs:comment "Explicitly registered conditional premise."@en .
+
+e:wfRuleConclusion a owl:ObjectProperty ; rdfs:domain e:WelfareRuleSpecification ; rdfs:range e:Proposition ; rdfs:label "wfRuleConclusion"@en ; rdfs:comment "Conclusion of conditional rule."@en .
+
+e:wfRuleSource a owl:ObjectProperty ; rdfs:domain e:WelfareRuleSpecification ; rdfs:range e:SourceVersion ; rdfs:label "wfRuleSource"@en ; rdfs:comment "Versioned scholarly or formal source."@en .
+
+e:wfApplicationModel a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:ModelSpecification ; rdfs:label "wfApplicationModel"@en ; rdfs:comment "Model indexing rule application."@en .
+
+e:wfApplicationRule a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:WelfareRuleSpecification ; rdfs:label "wfApplicationRule"@en ; rdfs:comment "Applied formal or normative rule."@en .
+
+e:wfApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:AssumptionAssessment ; rdfs:label "wfApplicationAssessment"@en ; rdfs:comment "Premise assessment in the same model."@en .
+
+e:wfApplicationConclusion a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:Proposition ; rdfs:label "wfApplicationConclusion"@en ; rdfs:comment "Registered conclusion under assessment."@en .
+
+e:wfApplicationContext a owl:ObjectProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "wfApplicationContext"@en ; rdfs:comment "Epistemic context for conditional applicability."@en .
+
+e:wfEvidenceModel a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:ModelSpecification ; rdfs:label "wfEvidenceModel"@en ; rdfs:comment "Model used to interpret the evidence."@en .
+
+e:wfEvidenceClaim a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:Proposition ; rdfs:label "wfEvidenceClaim"@en ; rdfs:comment "Empirically directed claim whose evidential status is assessed."@en .
+
+e:wfEvidenceSource a owl:ObjectProperty ; rdfs:domain e:SocialChoiceEvidenceAssessment ; rdfs:range e:SourceVersion ; rdfs:label "wfEvidenceSource"@en ; rdfs:comment "Source for the asserted evidence."@en .
+
+e:wfApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:WelfareRuleApplication ; rdfs:range <http://www.w3.org/2001/XMLSchema#string> ; rdfs:label "wfApplicationStatus"@en ; rdfs:comment "Applicability status of all recorded premises; this is not a proof or evidence of truth."@en .

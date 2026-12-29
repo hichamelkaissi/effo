@@ -1,0 +1,49 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+e:CoreEconomicMeasurementRecordShape a sh:NodeShape ; sh:targetClass e:EconomicMeasurementRecord ; sh:targetSubjectsOf e:measurementSubject, e:measurementContext, e:measurementBasis, e:measurementTime ; sh:nodeKind sh:IRI ; sh:class e:EconomicMeasurementRecord ;
+ sh:property [ sh:path e:measurementSubject ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:measurementContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:measurementBasis ; sh:nodeKind sh:IRI ; sh:class e:MeasurementBasis ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:measurementTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreMonetaryMeasurementShape a sh:NodeShape ; sh:targetClass e:MonetaryMeasurement ; sh:targetSubjectsOf e:measurementAmount ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ;
+ sh:property [ sh:path e:measurementAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreRateMeasurementShape a sh:NodeShape ; sh:targetClass e:RateMeasurement ; sh:targetSubjectsOf e:rateFlow, e:rateCalendarMonths, e:rateMagnitude ; sh:nodeKind sh:IRI ; sh:class e:RateMeasurement ;
+ sh:property [ sh:path e:rateFlow ; sh:nodeKind sh:IRI ; sh:class e:FlowMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:rateCalendarMonths ; sh:datatype xsd:positiveInteger ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:rateMagnitude ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreRatioMeasurementShape a sh:NodeShape ; sh:targetClass e:RatioMeasurement ; sh:targetSubjectsOf e:ratioNumerator, e:ratioDenominator, e:ratioMagnitude ; sh:nodeKind sh:IRI ; sh:class e:RatioMeasurement ;
+ sh:property [ sh:path e:ratioNumerator ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:ratioDenominator ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:ratioMagnitude ; sh:datatype xsd:decimal ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreAggregationRecordShape a sh:NodeShape ; sh:targetClass e:AggregationRecord ; sh:targetSubjectsOf e:aggregationComponent, e:aggregationResult, e:aggregationScope, e:aggregationMethod ; sh:nodeKind sh:IRI ; sh:class e:AggregationRecord ;
+ sh:property [ sh:path e:aggregationComponent ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ; sh:minCount 2 ] ;
+ sh:property [ sh:path e:aggregationResult ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:aggregationScope ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:aggregationMethod ; sh:nodeKind sh:IRI ; sh:class e:AssessmentMethod ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreConsolidationRecordShape a sh:NodeShape ; sh:targetClass e:ConsolidationRecord ; sh:targetSubjectsOf e:consolidationElimination ; sh:nodeKind sh:IRI ; sh:class e:ConsolidationRecord ;
+ sh:property [ sh:path e:consolidationElimination ; sh:nodeKind sh:IRI ; sh:class e:ConsolidationElimination ; sh:minCount 1 ] .
+e:CoreConsolidationEliminationShape a sh:NodeShape ; sh:targetClass e:ConsolidationElimination ; sh:targetSubjectsOf e:eliminationAmount, e:eliminationComponent ; sh:nodeKind sh:IRI ; sh:class e:ConsolidationElimination ;
+ sh:property [ sh:path e:eliminationAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:eliminationComponent ; sh:nodeKind sh:IRI ; sh:class e:MonetaryMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreStockFlowReconciliationShape a sh:NodeShape ; sh:targetClass e:StockFlowReconciliation ; sh:targetSubjectsOf e:reconciliationOpening, e:reconciliationClosing, e:reconciliationFlow, e:reconciliationAdjustment ; sh:nodeKind sh:IRI ; sh:class e:StockFlowReconciliation ;
+ sh:property [ sh:path e:reconciliationOpening ; sh:nodeKind sh:IRI ; sh:class e:StockMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:reconciliationClosing ; sh:nodeKind sh:IRI ; sh:class e:StockMeasurement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:reconciliationFlow ; sh:nodeKind sh:IRI ; sh:class e:FlowMeasurement ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:reconciliationAdjustment ; sh:nodeKind sh:IRI ; sh:class e:StockFlowAdjustment ; sh:minCount 0 ] .
+e:CoreAccountingRecognitionRecordShape a sh:NodeShape ; sh:targetClass e:AccountingRecognitionRecord ; sh:targetSubjectsOf e:recognitionSubject, e:recognitionFramework, e:recognitionContext, e:recognitionTime, e:recognitionConclusion ; sh:nodeKind sh:IRI ; sh:class e:AccountingRecognitionRecord ;
+ sh:property [ sh:path e:recognitionSubject ; sh:nodeKind sh:IRI ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:recognitionFramework ; sh:nodeKind sh:IRI ; sh:class e:AccountingFramework ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:recognitionContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:recognitionTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:recognitionConclusion ; sh:nodeKind sh:IRI ; sh:class e:InformationContent ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreRealMeasurementShape a sh:NodeShape ; sh:targetClass e:RealMeasurement ; sh:targetSubjectsOf e:realPriceReference ; sh:nodeKind sh:IRI ; sh:class e:RealMeasurement ;
+ sh:property [ sh:path e:realPriceReference ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreStockMeasurementFlowMeasurementBoundary a sh:NodeShape ; sh:targetClass e:StockMeasurement ; sh:not [ sh:class e:FlowMeasurement ] .
+e:CoreMonetaryMeasurementRateMeasurementBoundary a sh:NodeShape ; sh:targetClass e:MonetaryMeasurement ; sh:not [ sh:class e:RateMeasurement ] .
+e:CoreMonetaryMeasurementRatioMeasurementBoundary a sh:NodeShape ; sh:targetClass e:MonetaryMeasurement ; sh:not [ sh:class e:RatioMeasurement ] .
+e:CoreRateMeasurementRatioMeasurementBoundary a sh:NodeShape ; sh:targetClass e:RateMeasurement ; sh:not [ sh:class e:RatioMeasurement ] .
+e:CoreNominalMeasurementRealMeasurementBoundary a sh:NodeShape ; sh:targetClass e:NominalMeasurement ; sh:not [ sh:class e:RealMeasurement ] .
+e:CoreAccountingRecognitionRecordOwnershipRightBoundary a sh:NodeShape ; sh:targetClass e:AccountingRecognitionRecord ; sh:not [ sh:class e:OwnershipRight ] .

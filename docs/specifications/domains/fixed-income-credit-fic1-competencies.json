@@ -1,0 +1,238 @@
+{
+  "stage": "FIC1",
+  "workstream": "fixed-income-credit",
+  "baseline_commit": "0d4789f3d8eb7d354a7dbbf05cd9c5e600af4ab1",
+  "title": "Fixed income and credit — foundational reuse and epistemic competency audit",
+  "policy": "reuse-before-minting; open-world; theory-neutral; cross-domain; source-qualified; no unwarranted truth inference",
+  "phase_character": "reuse-and-acceptance-tests; not canonical ontology expansion",
+  "canonical_ontology_changes": false,
+  "new_vocabulary": {
+    "classes": [],
+    "properties": []
+  },
+  "ontology_modules_reused": [
+    "ontology/foundations/entity.ttl",
+    "ontology/foundations/relation.ttl",
+    "ontology/foundations/epistemology.ttl",
+    "ontology/foundations/context.ttl",
+    "ontology/core/agents.ttl",
+    "ontology/core/resources.ttl",
+    "ontology/core/rights-obligations.ttl",
+    "ontology/core/value-money.ttl",
+    "ontology/core/activities.ttl",
+    "ontology/core/financial-instruments.ttl",
+    "ontology/core/measurement.ttl",
+    "ontology/core/decisions.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-payoffs.ttl",
+    "ontology/domains/asset-pricing/asset-pricing-mechanisms.ttl",
+    "ontology/domains/financial-instruments-markets/market-information-price-formation.ttl"
+  ],
+  "instance_graphs": [
+    "tests/fixtures/domains/fixed-income-credit/fic1_bond_credit_research.ttl",
+    "tests/fixtures/domains/fixed-income-credit/fic1_unseen_credit_relations.ttl"
+  ],
+  "local_extension_namespace": "urn:effo:fic1:local:",
+  "reference_basis": [
+    {
+      "id": "tuckman-serrat-2022",
+      "source": "Bruce Tuckman and Angel Serrat, Fixed Income Securities: Tools for Today’s Markets, 4th ed. (2022)",
+      "basis": "Chs 1–4 (prices, discount factors, rates, spreads, duration), 7–9 (models), 14 (corporate debt and CDS)",
+      "role": "Concepts, methods and financial examples; not a legal standard."
+    },
+    {
+      "id": "fabozzi-2021",
+      "source": "Frank J. Fabozzi (ed.), The Handbook of Fixed Income Securities, 9th ed. (2021)",
+      "basis": "Chs 1–5 (instruments, risks, term structure, bond pricing), 10, 14, 31, 40, 42 (credit and modelling)",
+      "role": "Instrument and methodological diversity; not an exhaustive ontology taxonomy."
+    },
+    {
+      "id": "brigo-mercurio-2006",
+      "source": "Damiano Brigo and Fabio Mercurio, Interest Rate Models: Theory and Practice, 2nd ed. (2006; corrected printing 2007)",
+      "basis": "Preface, Parts I–III and VII; theory/practice gap, calibration, modelling assumptions and default",
+      "role": "Model plurality, calibration and model-dependent inference."
+    },
+    {
+      "id": "homer-leibowitz-2013",
+      "source": "Sidney Homer and Martin L. Leibowitz with Anthony Bova and Stanley Kogelman, Inside the Yield Book, 3rd ed. (2013)",
+      "basis": "2013 preface and Part I, Chapters 1–2: bond portfolios, duration targeting and volatility",
+      "role": "Portfolio-level examples, assumptions and horizon effects."
+    },
+    {
+      "id": "huggins-schaller-2013",
+      "source": "Doug Huggins and Christian Schaller, Fixed Income Relative Value Analysis (2013; supplied EPUB)",
+      "basis": "Ch 1 relative-value propositions, Ch 11 fitted curves and Ch 15 credit default swaps",
+      "role": "Relative-value theory and market-model assumptions; not universal pricing axioms."
+    },
+    {
+      "id": "nagel-knowledge",
+      "source": "Jennifer Nagel, Knowledge: A Very Short Introduction",
+      "basis": "Project epistemic principles supplied by the maintainer",
+      "role": "Do not equate a recorded statement or evidence item with knowledge."
+    },
+    {
+      "id": "godfrey-smith-theory-reality",
+      "source": "Peter Godfrey-Smith, Theory and Reality: An Introduction to the Philosophy of Science",
+      "basis": "Project philosophy-of-science principles supplied by the maintainer",
+      "role": "Distinguish formal theory, applicability, evidence and actual phenomena."
+    }
+  ],
+  "source_scope": "The supplied sources are explanatory finance and mathematical-finance references. They are not evidence that a hypothetical case actually happened, nor proof of current law or universal market practice.",
+  "candidate_gaps_for_future_review": [
+    "Whether a generic contractual rate/tenor/convention record improves cross-domain joins beyond current QuantityValue, ValueBasis, ModelSpecification and InstrumentTerms.",
+    "Whether contractual performance and events such as default/recovery need reusable identity links beyond EconomicObligation, FinancialLossEvent and related payments.",
+    "Whether multiple rate curves and tenor- and currency-qualified observations call for a small reusable curve representation rather than ad hoc instance-level terms.",
+    "Whether credit ratings, spreads and recovery assessments require common source/time/method qualifiers beyond existing epistemic and valuation records.",
+    "Whether FIC specialist modules can reuse Asset Pricing, Banking, FIM and Financial Networks vocabulary without adding duplicated taxonomies."
+  ],
+  "not_established": [
+    "empirical_truth",
+    "knowledge_from_assertion",
+    "market_efficiency",
+    "no_arbitrage_in_reality",
+    "universal_term_structure_model",
+    "risk_free_curve",
+    "single_correct_discount_rate",
+    "payment_from_scheduled_cash_flow",
+    "default_from_risk_estimate",
+    "recovery_from_model",
+    "loss_from_exposure",
+    "transaction_from_quote",
+    "legal_enforceability_from_contract",
+    "credit_rating_implies_truth",
+    "equivalence_between_contractual_cash_flow_and_economic_event",
+    "OWL_2_DL_completeness_from_RDFS",
+    "universal_generalisation_from_finite_tests"
+  ],
+  "competencies": [
+    {
+      "id": "FIC1-01",
+      "question": "Distinguish a bond instrument from its agreement, contractual terms, creditor claim, debtor obligation and positions.",
+      "boundary": "BondInstrument and position/rights classes retain independent identities; a holder of a position is not automatically the legal owner."
+    },
+    {
+      "id": "FIC1-02",
+      "question": "Recognise that debt instruments and loans reuse the DebtInstrument hierarchy while an unknown arrangement may remain only FinancialInstrument.",
+      "boundary": "No exhaustive instrument taxonomy or forced classification of an unfamiliar instrument."
+    },
+    {
+      "id": "FIC1-03",
+      "question": "Follow an explicitly linked claim to its named counterparty and corresponding obligation.",
+      "boundary": "A claim-to-obligation link does not establish legal enforceability or performance."
+    },
+    {
+      "id": "FIC1-04",
+      "question": "Represent the same instrument with distinct agent-relative asset and liability positions.",
+      "boundary": "No inferred equality, ownership, enforceability, valuation or netting of the two positions."
+    },
+    {
+      "id": "FIC1-05",
+      "question": "Identify a scheduled coupon, its payer, payee, amount and due context independently of a payment.",
+      "boundary": "A scheduled obligation is not an observed payment."
+    },
+    {
+      "id": "FIC1-06",
+      "question": "Distinguish one explicitly matched completed payment from an unmatched future scheduled cash flow.",
+      "boundary": "No property chain invents payments for other coupons."
+    },
+    {
+      "id": "FIC1-07",
+      "question": "Represent a contingent redemption separately from scheduled payments, with a conditional proposition.",
+      "boundary": "Conditional cash flow is not an exercised option or realised redemption."
+    },
+    {
+      "id": "FIC1-08",
+      "question": "Represent a bond payoff model using separately identified contractual flows.",
+      "boundary": "A payoff specification is information, not an event or cash-flow execution."
+    },
+    {
+      "id": "FIC1-09",
+      "question": "Identify a quoted bond price without a trade or transaction-price record.",
+      "boundary": "A dealer quotation does not establish a realised price."
+    },
+    {
+      "id": "FIC1-10",
+      "question": "Identify a model value using its model, valuation basis, assumptions and calculation method.",
+      "boundary": "Model price is neither unique market value nor observed transaction price."
+    },
+    {
+      "id": "FIC1-11",
+      "question": "Join value reports only when subject, basis, context and date are stated explicitly.",
+      "boundary": "A common security identifier alone does not make all valuations comparable."
+    },
+    {
+      "id": "FIC1-12",
+      "question": "Represent an interest rate as a unit-aware quantitative datum without equating it to a monthly monetary-flow rate.",
+      "boundary": "Core RateMeasurement means monetary flow per calendar month; it is not a generic interest-rate class."
+    },
+    {
+      "id": "FIC1-13",
+      "question": "Represent a curve/tenor/rate account in instance-level data without committing EFFO to a universal yield-curve model.",
+      "boundary": "Specific curve interpolation, risk-free assumptions and tenor conventions are theoretical or contractual choices."
+    },
+    {
+      "id": "FIC1-14",
+      "question": "Link a stated exposure to a position and an assessment context without asserting a loss.",
+      "boundary": "Exposure is not a realised loss or default."
+    },
+    {
+      "id": "FIC1-15",
+      "question": "Join a model-qualified risk estimate to an explicit exposure, risk outcome, method and horizon.",
+      "boundary": "Estimated probability is not an empirical frequency or observed event."
+    },
+    {
+      "id": "FIC1-16",
+      "question": "Represent a default or recovery hypothesis without asserting a FinancialLossEvent or RealisedLossRecord.",
+      "boundary": "A model of default and recovery does not establish a default or loss."
+    },
+    {
+      "id": "FIC1-17",
+      "question": "Represent competing market and academic reports with separate provenance paths.",
+      "boundary": "Two accounts can differ without one being automatically false."
+    },
+    {
+      "id": "FIC1-18",
+      "question": "Join an assertion with its assessment only when the evidence source matches the assertion source.",
+      "boundary": "Source compatibility is not epistemic warrant or scientific truth."
+    },
+    {
+      "id": "FIC1-19",
+      "question": "Show that changing source lineage breaks only a documentary join, not other content.",
+      "boundary": "Failed documentary join does not falsify the proposition."
+    },
+    {
+      "id": "FIC1-20",
+      "question": "Show that changing instrument or agent identity breaks the affected cash-flow or position join.",
+      "boundary": "No equality of similarly described instruments or agents."
+    },
+    {
+      "id": "FIC1-21",
+      "question": "Infer an implicit scheduled flow / financial risk estimate using existing domain and subclass semantics.",
+      "boundary": "Bounded RDFS entailment is not OWL 2 DL proof, empirical fact or causal inference."
+    },
+    {
+      "id": "FIC1-22",
+      "question": "Keep explicit signed cash-flow descriptions and valuation units separate from risk-probability quantities.",
+      "boundary": "Money and dimensionless probability have different quantity dimensions and no implicit conversions."
+    },
+    {
+      "id": "FIC1-23",
+      "question": "Represent cooperative finance and ecological obligations without imposing a bond taxonomy.",
+      "boundary": "Open-world absence of a subtype is not a proof of non-membership."
+    },
+    {
+      "id": "FIC1-24",
+      "question": "Represent a non-financial resource-delivery obligation and scientific claim with existing general classes.",
+      "boundary": "Do not equate ecological resource delivery with a financial debt or a cash flow."
+    },
+    {
+      "id": "FIC1-25",
+      "question": "Keep forecasts and plans separate from actual transfers and events in unseen arrangements.",
+      "boundary": "No execution inferred from a plan, promise or risk estimate."
+    },
+    {
+      "id": "FIC1-26",
+      "question": "Preserve semantics under re-identification of novel resources and addition of irrelevant scientific triples.",
+      "boundary": "Finite mutation tests do not guarantee universal generalisation to all papers or domains."
+    }
+  ]
+}

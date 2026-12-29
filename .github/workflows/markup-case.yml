@@ -1,0 +1,50 @@
+name: EFFO literature cases
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: tools/owl-validation/pom.xml
+      - name: Install pinned historical and active dependencies
+        run: |
+          mkdir -p validation-results
+          git show 11f655e626c73945c25abb05e7f0d135ce195c77:requirements-dev.txt > "$RUNNER_TEMP/paper-requirements.txt"
+          python -m venv "$RUNNER_TEMP/effo-paper-env"
+          "$RUNNER_TEMP/effo-paper-env/bin/python" -m pip install -r "$RUNNER_TEMP/paper-requirements.txt"
+          python -m pip install -r requirements-dev.txt
+      - name: Replay historical literature checks with the locked engine
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/effo-paper-env/bin/python" -m scripts.replay_frozen_literature \
+            2>&1 | tee validation-results/literature-historical.log
+      - name: Compare the original cases with the active gate
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p validation-results
+          python replication/standalone-paper/paper_check.py . --active --output validation-results/markup-active.json
+          python replication/standalone-paper/risk_check.py . --active --output validation-results/risk-active.json
+      - name: Upload literature execution evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: literature-replay-results
+          path: validation-results/
+          if-no-files-found: error

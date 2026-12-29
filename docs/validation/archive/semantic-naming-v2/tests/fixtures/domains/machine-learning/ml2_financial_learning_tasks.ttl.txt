@@ -1,0 +1,134 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix f: <urn:effo:ml2:finance:> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Fictitious examples: terms denoting algorithms or paradigms are LOCAL fixture
+# resources, never named individuals in EFFO's canonical ontology.
+f:supervisedApproach a e:InformationContent .
+f:unsupervisedApproach a e:InformationContent .
+f:probabilisticApproach a e:InformationContent .
+f:selfSupervisedApproach a e:InformationContent .
+f:representationApproach a e:InformationContent .
+f:reinforcementApproach a e:InformationContent .
+f:selectionBiasAssumption a e:Proposition .
+f:stationarityAssumption a e:Proposition .
+f:labelReliabilityAssumption a e:Proposition .
+
+f:creditTask a e:LearningTaskSpecification ;
+  e:taskInformation f:creditFeatures ; e:taskTarget f:defaultVariable ;
+  e:taskFeedback f:creditLabels ; e:taskApproach f:supervisedApproach ;
+  e:taskAssumption f:labelReliabilityAssumption .
+f:creditRun a e:MachineLearningActivity ;
+  e:learningTask f:creditTask ;
+  e:learningInput f:creditFeatures, f:creditLabels ;
+  e:learningOutput f:creditSpec ;
+  e:learningProcedure f:creditEstimator ;
+  e:learningEvaluation f:creditEvaluation .
+f:creditFeatures a e:StatisticalDataset ; e:statDatasetSource f:featuresSource .
+f:creditLabels a e:StatisticalDataset ; e:statDatasetSource f:labelsSource .
+f:featuresSource a e:SourceVersion .
+f:labelsSource a e:SourceVersion .
+f:defaultVariable a e:StatisticalVariable .
+f:creditEstimator a e:StatisticalEstimator .
+f:creditSpec a e:StatisticalModelSpecification .
+f:creditEvaluation a e:StatisticalEvaluation ;
+  e:assessmentTarget f:creditSpec ;
+  e:statEvaluationCriterion f:precisionCriterion ;
+  e:statEvaluationDataset f:creditHoldout ;
+  e:statEvaluationCondition f:selectionBiasAssumption ;
+  e:statEvaluationConclusionRecord f:creditClaimRecord .
+f:precisionCriterion a e:InformationContent .
+f:creditHoldout a e:StatisticalDataset ; e:statDatasetSource f:holdoutSource .
+f:holdoutSource a e:SourceVersion .
+f:creditClaimRecord a e:AssertionRecord ;
+  e:assertsContent f:creditImprovementClaim ; e:hasProvenance f:creditProvenance .
+f:creditImprovementClaim a e:Proposition .
+f:creditProvenance a e:ProvenanceRecord ; e:sourceVersion f:studySource .
+f:studySource a e:SourceVersion .
+
+# No class label or prediction target is imposed on this clustering task.
+f:flowTask a e:LearningTaskSpecification ;
+  e:taskInformation f:orderFlowObservations ;
+  e:taskApproach f:unsupervisedApproach .
+f:flowRun a e:MachineLearningActivity ;
+  e:learningTask f:flowTask ;
+  e:learningInput f:orderFlowObservations ;
+  e:learningOutput f:clusterRepresentation .
+f:orderFlowObservations a e:StatisticalDataset .
+f:clusterRepresentation a e:ModelSpecification .
+
+# Bayesian/probabilistic learning is model-scoped, not a warrant to assert truth.
+f:probabilisticTask a e:LearningTaskSpecification ;
+  e:taskInformation f:historicalLosses ;
+  e:taskTarget f:lossDistributionDescription ;
+  e:taskFeedback f:observedLossUpdates ;
+  e:taskApproach f:probabilisticApproach ;
+  e:taskAssumption f:stationarityAssumption .
+f:probabilisticRun a e:MachineLearningActivity ;
+  e:learningTask f:probabilisticTask ;
+  e:learningInput f:historicalLosses, f:observedLossUpdates ;
+  e:learningOutput f:posteriorModel .
+f:historicalLosses a e:StatisticalDataset .
+f:observedLossUpdates a e:StatisticalDataset .
+f:lossDistributionDescription a e:InformationContent .
+f:priorDescription a e:InformationContent .
+f:posteriorModel a e:StatisticalModelSpecification ;
+  e:specificationComponent f:priorDescription .
+f:alternativeModel a e:ModelSpecification .
+f:modelComparison a e:ModelComparison ;
+  e:comparisonBaseline f:alternativeModel ;
+  e:comparisonTarget f:posteriorModel ;
+  e:comparisonCondition f:stationarityAssumption .
+
+# Self-supervised feedback can be an intentional transformation of the input.
+f:selfSupTask a e:LearningTaskSpecification ;
+  e:taskInformation f:transactionSequences ;
+  e:taskTarget f:embeddingObjective ;
+  e:taskFeedback f:derivedTokens ;
+  e:taskApproach f:selfSupervisedApproach, f:representationApproach .
+f:selfSupRun a e:MachineLearningActivity ;
+  e:learningTask f:selfSupTask ; e:learningInput f:transactionSequences ;
+  e:learningOutput f:representationModel ; e:learningEvaluation f:selfSupEvaluation .
+f:transactionSequences a e:StatisticalDataset .
+f:derivedTokens a e:StatisticalDataset ; e:statDatasetDerivedFrom f:transactionSequences .
+f:embeddingObjective a e:InformationContent .
+f:representationModel a e:ModelSpecification .
+f:selfSupEvaluation a e:StatisticalEvaluation ;
+  e:statEvaluationDataset f:derivedTokens ;
+  e:statEvaluationCriterion f:reconstructionCriterion .
+f:reconstructionCriterion a e:InformationContent .
+
+# Hybrid approach descriptions are not exclusive and no closed enumeration exists.
+f:hybridTask a e:LearningTaskSpecification ;
+  e:taskInformation f:creditFeatures ;
+  e:taskTarget f:defaultVariable ;
+  e:taskFeedback f:creditLabels ;
+  e:taskApproach f:supervisedApproach, f:representationApproach, f:probabilisticApproach .
+f:hybridRun a e:MachineLearningActivity ;
+  e:learningTask f:hybridTask ; e:learningOutput f:hybridModel .
+f:hybridModel a e:ModelSpecification .
+
+# RL is represented as a task with feedback and a policy output, not as executed trading.
+f:policyTask a e:LearningTaskSpecification ;
+  e:taskInformation f:marketStateObservations ;
+  e:taskTarget f:policyObjective ;
+  e:taskFeedback f:rewardObservations ;
+  e:taskApproach f:reinforcementApproach .
+f:policyRun a e:MachineLearningActivity ;
+  e:learningTask f:policyTask ;
+  e:learningInput f:marketStateObservations, f:rewardObservations ;
+  e:learningOutput f:learnedPolicy .
+f:marketStateObservations a e:StatisticalDataset .
+f:rewardObservations a e:InformationContent .
+f:policyObjective a e:InformationContent .
+f:learnedPolicy a e:ModelSpecification .
+
+# A local approach not anticipated by the ontology can be added in data, not TBox.
+f:UnanticipatedApproach a owl:Class ; rdfs:subClassOf e:InformationContent .
+f:newApproach a f:UnanticipatedApproach .
+f:novelTask a e:LearningTaskSpecification ;
+  e:taskInformation f:creditFeatures ; e:taskApproach f:newApproach .
+f:novelRun a e:MachineLearningActivity ;
+  e:learningTask f:novelTask ; e:learningOutput f:novelOutput .
+f:novelOutput a e:InformationContent .

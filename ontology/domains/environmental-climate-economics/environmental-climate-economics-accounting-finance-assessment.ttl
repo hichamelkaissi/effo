@@ -1,0 +1,36 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+e:EnvironmentalAccountingAccount a owl:Class ;
+    rdfs:label "Environmental accounting account"@en ;
+    rdfs:comment "Scoped compilation or proposed compilation of environmental stocks, flows, conditions, services or related economic quantities under an identified or incomplete accounting boundary. Not an asset, valuation, transaction or certification of completeness. Physical and monetary entries need not coexist."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
+
+e:EnvironmentalFinanceAllocationAccount a owl:Class ;
+    rdfs:label "Environmental finance allocation account"@en ;
+    rdfs:comment "Reported or contemplated allocation of finance in an environmental context, including mitigation, adaptation or other purposes. Reuses allocation sources, uses, conditions and decisions. Does not establish transfer, eligibility, additionality, environmental benefit or compliance."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount,
+        e:ResourceAllocationSpecification ;
+    owl:disjointWith e:Occurrence .
+
+e:IntegratedEnvironmentEconomyAssessment a owl:Class ;
+    rdfs:label "Integrated environment-economy assessment"@en ;
+    rdfs:comment "Scoped assessment bringing environmental and economic representations together, possibly with multiple competing models, pathways or evidence sources. No particular mathematical structure, optimal policy, forecast accuracy or causal validity follows."@en ;
+    rdfs:subClassOf e:EnvironmentEconomyInteractionAccount ;
+    owl:disjointWith e:Occurrence .
+
+<urn:effo:general-consolidation:domains/environmental-climate-economics-accounting-finance-assessment> a owl:Ontology ;
+    rdfs:label "EFFO environmental accounting, climate finance and integrated assessment (EC8)"@en ;
+    rdfs:comment "Optional bridge for accounting boundaries, qualified resource allocation and coupled assessment. Physical and monetary magnitudes, accounting recognition, welfare, funding and conditional model outputs remain distinct. No prescribed accounting, finance or climate model, certification, legal applicability or observed outcome."@en ;
+    rdfs:seeAlso <http://data.europa.eu/eli/reg/2024/3024/oj>,
+        <https://search.worldcat.org/isbn/9780300189773>,
+        <https://seea.un.org/en/Introduction-to-Ecosystem-Accounting>,
+        <https://unfccc.int/sites/default/files/resource/parisagreement_publication.pdf> ;
+    owl:imports <urn:effo:general-consolidation:domains/corporate-finance-allocation>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-resource-dynamics>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-transition>,
+        <urn:effo:general-consolidation:domains/environmental-climate-economics-valuation-welfare>,
+        <urn:effo:general-consolidation:domains/risk-management/stress-analysis> .
+

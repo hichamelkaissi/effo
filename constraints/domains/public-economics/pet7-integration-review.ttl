@@ -1,0 +1,23 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet7-account-context-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalGovernanceEvaluationSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review absent context; warning only, not failure or lawfulness determination."@en ;
+ sh:sparql [ sh:message "Consider an explicit policy-review context." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalGovernanceContext> ?ctx } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet7-position-link-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalGovernanceEvaluationSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Review missing cross-domain linkage without imposing it on all governance descriptions."@en ;
+ sh:sparql [ sh:message "Consider relating an explicit fiscal position account." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalGovernancePositionAccount> ?pos } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet7-provenance-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalGovernanceEvaluationSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "A documentary source is not proof of correctness, applicability or completion."@en ;
+ sh:sparql [ sh:message "Consider recording the versioned documentary source." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalGovernanceSource> ?src } }" ] .
+
+<https://w3id.org/effo/constraints/domains/public-economics/pet7-assessment-review> a sh:NodeShape ;
+ sh:targetClass e:FiscalGovernanceEvaluationSpecification ; sh:severity sh:Warning ;
+ rdfs:comment "Evidence appraisal is distinct from truth, policy action and legal compliance."@en ;
+ sh:sparql [ sh:message "Consider an independent evidence assessment for claims of effects." ; sh:select "SELECT $this WHERE { FILTER NOT EXISTS { $this <https://w3id.org/effo/fiscalGovernanceEvidenceAssessment> ?evidence } }" ] .

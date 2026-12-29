@@ -1,0 +1,57 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml7:unseen:> .
+
+# Fictional research on microbial responses to ocean temperature gradients.
+# No new canonical class is required to describe the unfamiliar study.
+u:studyWork a e:SourceWork .
+u:paperOne a e:SourceVersion ; e:sourceWork u:studyWork .
+u:paperTwo a e:SourceVersion ; e:sourceWork u:studyWork .
+u:independentWork a e:SourceWork .
+u:independentPaper a e:SourceVersion ; e:sourceWork u:independentWork .
+u:observation a e:InformationContent .
+u:temperatureClaim a e:Proposition .
+u:stableSensorAssumption a e:Proposition .
+u:studyClaim a e:Proposition .
+u:revision a e:AssertionRecord ; e:assertsContent u:studyClaim ;
+ e:supersedes u:original ; e:hasProvenance u:provTwo .
+u:original a e:AssertionRecord ; e:assertsContent u:studyClaim ; e:hasProvenance u:provOne .
+u:alternativeReport a e:AssertionRecord ; e:assertsContent u:temperatureClaim ; e:hasProvenance u:provExternal .
+u:provOne a e:ProvenanceRecord ; e:sourceVersion u:paperOne .
+u:provTwo a e:ProvenanceRecord ; e:sourceVersion u:paperTwo .
+u:provExternal a e:ProvenanceRecord ; e:sourceVersion u:independentPaper .
+u:modelInitial a e:ModelSpecification . u:modelRival a e:ModelSpecification .
+u:task a e:LearningTaskSpecification ; e:taskInformation u:observation ;
+ e:taskTarget u:temperatureEffect ; e:taskAssumption u:stableSensorAssumption .
+u:temperatureEffect a e:InformationContent .
+u:dataset a e:StatisticalDataset ; e:statDatasetSource u:paperOne .
+u:simulation a e:StatisticalDataset ; e:statDatasetSource u:independentPaper .
+u:experiment a e:MachineLearningActivity ; e:learningTask u:task ;
+ e:learningInput u:dataset ; e:learningOutput u:modelInitial .
+u:plan a e:LearningValidationPlan ; e:validationTask u:task ;
+ e:validationTrainingData u:dataset ; e:validationAssessmentData u:simulation ;
+ e:validationEvaluation u:evaluation .
+u:evidence a e:EvidenceItem ; e:evidenceSource u:independentPaper .
+u:evaluation a e:StatisticalEvaluation ; e:assessmentTarget u:modelInitial ;
+ e:hasEvidence u:evidence ; e:statEvaluationDataset u:simulation ;
+ e:assessmentConclusion e:Inconclusive .
+u:defeater a e:DefeaterAssessment ; e:assessmentTarget u:stableSensorAssumption ;
+ e:defeaterTargetAssessment u:evaluation ; e:hasEvidence u:evidence .
+u:comparison a e:ModelComparison ; e:comparisonBaseline u:modelInitial ;
+ e:comparisonTarget u:modelRival ; e:comparisonCondition u:stableSensorAssumption .
+
+u:premiseA a e:Proposition . u:premiseB a e:Proposition .
+u:conditionalResponse a e:Proposition . u:conditionalPolicy a e:Proposition .
+u:scope a e:Context . u:rivalScope a e:Context .
+u:ruleA a e:ScopedInferenceRule ; e:rulePremise u:premiseA, u:premiseB ;
+ e:ruleConclusion u:conditionalResponse ; e:ruleSpecification u:modelInitial ; e:ruleContext u:scope .
+u:ruleB a e:ScopedInferenceRule ; e:rulePremise u:conditionalResponse ;
+ e:ruleConclusion u:conditionalPolicy ; e:ruleSpecification u:modelInitial ; e:ruleContext u:scope .
+u:application a e:ModelApplication ; e:usesSpecification u:modelInitial ;
+ e:applicationContext u:scope ; e:applicationPremise u:premiseA, u:premiseB ;
+ e:applicationRule u:ruleA, u:ruleB .
+
+# ML4 reuse, no implication that the recommended intervention was performed.
+u:choice a e:DecisionAlternative .
+u:decisionSituation a e:DecisionSituation .
+u:interaction a e:LearningInteractionRecord ; e:interactionInformation u:decisionSituation ;
+ e:interactionProposedAlternative u:choice .

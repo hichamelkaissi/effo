@@ -1,0 +1,43 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+e:AccountingTaxonomyReleaseShape a sh:NodeShape ; sh:targetClass e:AccountingTaxonomyRelease ;
+ sh:property [ sh:path e:accountingTaxonomyReleasePublisher ; sh:class e:SourceVersion ; sh:minCount 1 ]  .
+
+e:AccountingTaxonomyConceptShape a sh:NodeShape ; sh:targetClass e:AccountingTaxonomyConcept ;
+ sh:property [ sh:path e:accountingTaxonomyConceptRelease ; sh:class e:AccountingTaxonomyRelease ; sh:minCount 1 ; sh:maxCount 1 ]  .
+
+e:AccountingTaxonomyMappingShape a sh:NodeShape ; sh:targetClass e:AccountingTaxonomyMapping ;
+ sh:property [ sh:path e:accountingTaxonomyMappingLine ; sh:class e:AccountingStatementLine ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaxonomyMappingConcept ; sh:class e:AccountingTaxonomyConcept ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaxonomyMappingFramework ; sh:class e:AccountingFramework ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaxonomyMappingPeriod ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaxonomyMappingSource ; sh:class e:SourceVersion ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:accountingTaxonomyMappingStatement ; sh:class e:AccountingFinancialStatement ; sh:maxCount 1 ]  .
+
+e:AccountingTaggedFactShape a sh:NodeShape ; sh:targetClass e:AccountingTaggedFact ;
+ sh:property [ sh:path e:accountingTaggedFactMapping ; sh:class e:AccountingTaxonomyMapping ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaggedFactStatement ; sh:class e:AccountingFinancialStatement ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaggedFactReportedEntity ; sh:class e:Entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaggedFactPeriod ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingTaggedFactSource ; sh:class e:SourceVersion ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:accountingTaggedFactAmount ; sh:class e:QuantityValue ; sh:maxCount 1 ]  .
+
+e:AccountingFrameworkApplicabilityAssessmentShape a sh:NodeShape ; sh:targetClass e:AccountingFrameworkApplicabilityAssessment ;
+ sh:property [ sh:path e:accountingFrameworkApplicabilityAssessmentFramework ; sh:class e:AccountingFramework ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingFrameworkApplicabilityAssessmentTaxonomy ; sh:class e:AccountingTaxonomyRelease ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingFrameworkApplicabilityAssessmentPeriod ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:accountingFrameworkApplicabilityAssessmentSource ; sh:class e:SourceVersion ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:accountingFrameworkApplicabilityAssessmentEntity ; sh:class e:Entity ; sh:maxCount 1 ]  .
+
+e:AccountingTaxonomyMappingShape sh:sparql [ sh:message "Mapped statement, line, framework and reporting period must agree." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accountingTaxonomyMappingStatement ?statement ; e:accountingTaxonomyMappingLine ?line ; e:accountingTaxonomyMappingPeriod ?period ; e:accountingTaxonomyMappingFramework ?framework .
+  FILTER NOT EXISTS { ?statement e:accountingFinancialStatementLine ?line ; e:accountingFinancialStatementPeriod ?period ; e:accountingFinancialStatementFramework ?framework . }
+ }""" ] .
+e:AccountingTaggedFactShape sh:sparql [ sh:message "Tagged fact must agree with the mapping statement and period." ; sh:select """PREFIX e: <https://w3id.org/effo/>
+ SELECT $this WHERE {
+  $this e:accountingTaggedFactStatement ?statement ; e:accountingTaggedFactMapping ?mapping ; e:accountingTaggedFactPeriod ?period .
+  FILTER NOT EXISTS { ?mapping e:accountingTaxonomyMappingStatement ?statement ; e:accountingTaxonomyMappingPeriod ?period . }
+ }""" ] .

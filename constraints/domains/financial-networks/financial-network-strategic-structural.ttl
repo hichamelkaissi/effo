@@ -1,0 +1,50 @@
+# EFFO strategic repayment: OPTIONAL representation / structural checking.
+# Incompleteness is not falsity, and alternate shock laws are not errors.
+# For a COMPLETE conditional equilibrium audit, explicitly load the separate
+# financial-network-strategic-repayment.ttl constraint profile instead.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix s: <urn:effo:financial-network:strategic:structural:> .
+
+s:ModelShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicRepaymentModel ;
+  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSnapshot ; sh:maxCount 1 ; sh:class e:FinancialNetworkSnapshot ] ;
+  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelWindow ; sh:maxCount 1 ; sh:class e:FinancialNetworkSettlementWindow ] ;
+  sh:property [ sh:path e:financialNetworkStrategicRepaymentModelSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:financialNetworkModelUnit ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:financialNetworkModelMechanism ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:AssumptionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicAssumption ;
+  sh:property [ sh:path e:financialNetworkStrategicAssumptionSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:financialNetworkAssumptionKind ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:ParameterShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicBankParameters ;
+  sh:property [ sh:path e:financialNetworkStrategicBankParametersAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+  sh:property [ sh:path e:financialNetworkStrategicBankParametersSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:financialNetworkStrategicBankParametersOutsideCash ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path e:financialNetworkStrategicBankParametersShockLaw ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path e:financialNetworkStrategicBankParametersBaselineReserve ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+s:CandidateShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicCandidate ;
+  sh:not [ sh:class e:PaymentActivity ] ;
+  sh:property [ sh:path e:financialNetworkStrategicCandidateModel ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ] ;
+  sh:property [ sh:path e:financialNetworkStrategicCandidateSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path e:financialNetworkStrategicCandidateStatus ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+s:DecisionShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkStrategicNodeDecision ;
+  sh:not [ sh:class e:PaymentActivity ] ;
+  sh:property [ sh:path e:financialNetworkStrategicNodeDecisionAgent ; sh:maxCount 1 ; sh:class e:EconomicAgent ] ;
+  sh:property [ sh:path e:financialNetworkStrategicNodeDecisionFraction ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+  sh:property [ sh:path e:financialNetworkStrategicNodeDecisionEarlyPayment ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+s:ReviewShape a sh:NodeShape ; sh:target <urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> ;
+  sh:property [ sh:path e:financialNetworkStrategicComputationReviewCandidate ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicCandidate ] ;
+  sh:property [ sh:path e:numericalReviewSource ; sh:maxCount 1 ; sh:class e:SourceVersion ] .
+
+s:FragilityShape a sh:NodeShape ; sh:targetClass e:FinancialNetworkLatentFragilityAssessment ;
+  sh:not [ sh:class e:FinancialLossEvent ] ;
+  sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityModel ; sh:maxCount 1 ; sh:class e:FinancialNetworkStrategicRepaymentModel ] ;
+  sh:property [ sh:path e:financialNetworkLatentFragilityAssessmentFragilityGammaZero ; sh:maxCount 1 ; sh:datatype xsd:decimal ] .
+
+<urn:effo:shacl:focus:urn:effo:financial-networks:phase5:StrategicReviewShape> a sh:SPARQLTarget ;
+  sh:select """SELECT DISTINCT ?this WHERE { ?this <http://purl.org/dc/terms/requires> ?profile . FILTER (?profile IN (<urn:effo:financial-networks:phase5:StrategicReviewShape>)) }""" .

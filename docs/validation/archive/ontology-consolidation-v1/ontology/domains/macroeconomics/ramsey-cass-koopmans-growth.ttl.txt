@@ -1,0 +1,124 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/ramsey-cass-koopmans-growth/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/solow-swan-growth> ;
+ rdfs:label "EFFO Phase 4.3b: Ramsey-Cass-Koopmans growth theory"@en ;
+ rdfs:comment "Model-indexed infinite-horizon growth theory: necessary Euler and boundary conditions, feasibility and empirical inference are separate; no source is accorded automatic truth."@en .
+
+e:RamseyCassKoopmansModel a owl:Class ; rdfs:subClassOf e:MacroeconomicModelCase ; rdfs:label "RamseyCassKoopmansModel"@en ; rdfs:comment "A particular infinite-horizon competitive-economy growth model with optimising households, not a claim about observed economies."@en .
+
+e:RamseyHouseholdProblem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyHouseholdProblem"@en ; rdfs:comment "An intertemporal household consumption and saving problem with specified preferences, discounting and feasibility."@en .
+
+e:RamseyPreferenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyPreferenceSpecification"@en ; rdfs:comment "The utility and discounting specification, including CRRA parameters and admissibility conditions."@en .
+
+e:RamseyFirmProblem a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyFirmProblem"@en ; rdfs:comment "The competitive firm profit-maximisation problem under a specified technology."@en .
+
+e:RamseyDynamicEquation a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyDynamicEquation"@en ; rdfs:comment "A model-indexed equation specifying resource or optimal-control dynamics; its text is not a proof."@en .
+
+e:RamseyEulerCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyEulerCondition"@en ; rdfs:comment "A first-order intertemporal optimality condition; necessary but not by itself sufficient for an optimum."@en .
+
+e:RamseyTransversalityCondition a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyTransversalityCondition"@en ; rdfs:comment "An explicitly specified infinite-horizon boundary condition needed to assess optimality."@en .
+
+e:RamseyFeasibilityConstraint a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyFeasibilityConstraint"@en ; rdfs:comment "An economy-specific nonnegative-capital and resource feasibility restriction."@en .
+
+e:RamseyBalancedGrowthCandidate a owl:Class ; rdfs:subClassOf e:MacroEquilibriumCandidate ; rdfs:label "RamseyBalancedGrowthCandidate"@en ; rdfs:comment "A proposed balanced-growth solution which requires separate derivation, stability and optimality assessment."@en .
+
+e:RamseyOptimalityAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyOptimalityAssessment"@en ; rdfs:comment "A recorded check of necessary conditions, feasibility and transversality; does not assert a mechanically verified theorem."@en .
+
+e:RamseyComparativeStaticClaim a owl:Class ; rdfs:subClassOf e:MacroTheoreticalClaim ; rdfs:label "RamseyComparativeStaticClaim"@en ; rdfs:comment "A source-qualified, assumption-dependent in-model comparative-static proposition."@en .
+
+e:RamseyEmpiricalTransferAssessment a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyEmpiricalTransferAssessment"@en ; rdfs:comment "An assessment of whether a Ramsey theoretical result can be applied to specific empirical evidence."@en .
+
+e:RamseySolowComparison a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseySolowComparison"@en ; rdfs:comment "A comparison of model specifications, particularly exogenous saving versus optimised consumption, not an equivalence statement."@en .
+
+e:RamseyParameter a owl:Class ; rdfs:subClassOf e:InformationContent ; rdfs:label "RamseyParameter"@en ; rdfs:comment "A model-scoped parameter such as discount rate, CRRA curvature or growth rate."@en .
+
+e:ramseyHousehold a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyHouseholdProblem ; rdfs:label "ramseyHousehold"@en ; rdfs:comment "Household optimisation specification for a particular model."@en .
+
+e:ramseyFirm a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyFirmProblem ; rdfs:label "ramseyFirm"@en ; rdfs:comment "Firm optimisation specification for a particular model."@en .
+
+e:ramseyPreference a owl:ObjectProperty ; rdfs:domain e:RamseyHouseholdProblem ; rdfs:range e:RamseyPreferenceSpecification ; rdfs:label "ramseyPreference"@en ; rdfs:comment "Preference assumptions used by the household problem."@en .
+
+e:ramseyEquation a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyDynamicEquation ; rdfs:label "ramseyEquation"@en ; rdfs:comment "Resource, capital accumulation or other model dynamics."@en .
+
+e:ramseyEuler a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyEulerCondition ; rdfs:label "ramseyEuler"@en ; rdfs:comment "Explicit Euler first-order condition within the model."@en .
+
+e:ramseyBoundary a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyTransversalityCondition ; rdfs:label "ramseyBoundary"@en ; rdfs:comment "Transversality or appropriate terminal condition within the model."@en .
+
+e:ramseyFeasibility a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyFeasibilityConstraint ; rdfs:label "ramseyFeasibility"@en ; rdfs:comment "Model-level feasibility condition."@en .
+
+e:ramseyParameter a owl:ObjectProperty ; rdfs:domain e:RamseyCassKoopmansModel ; rdfs:range e:RamseyParameter ; rdfs:label "ramseyParameter"@en ; rdfs:comment "Parameter adopted within the specified model."@en .
+
+e:ramseyModelOfHousehold a owl:ObjectProperty ; rdfs:domain e:RamseyHouseholdProblem ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfHousehold"@en ; rdfs:comment "Model owning the household optimisation problem."@en .
+
+e:ramseyModelOfFirm a owl:ObjectProperty ; rdfs:domain e:RamseyFirmProblem ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfFirm"@en ; rdfs:comment "Model owning the firm optimisation problem."@en .
+
+e:ramseyModelOfEquation a owl:ObjectProperty ; rdfs:domain e:RamseyDynamicEquation ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfEquation"@en ; rdfs:comment "Model to which the dynamic equation belongs."@en .
+
+e:ramseyModelOfEuler a owl:ObjectProperty ; rdfs:domain e:RamseyEulerCondition ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfEuler"@en ; rdfs:comment "Model to which the Euler condition belongs."@en .
+
+e:ramseyModelOfBoundary a owl:ObjectProperty ; rdfs:domain e:RamseyTransversalityCondition ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfBoundary"@en ; rdfs:comment "Model to which the boundary condition belongs."@en .
+
+e:ramseyModelOfFeasibility a owl:ObjectProperty ; rdfs:domain e:RamseyFeasibilityConstraint ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfFeasibility"@en ; rdfs:comment "Model to which the feasibility constraint belongs."@en .
+
+e:ramseyModelOfParameter a owl:ObjectProperty ; rdfs:domain e:RamseyParameter ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyModelOfParameter"@en ; rdfs:comment "Model to which the parameter belongs."@en .
+
+e:ramseyOptimalityModel a owl:ObjectProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyOptimalityModel"@en ; rdfs:comment "Model whose proposed path is assessed."@en .
+
+e:ramseyOptimalityEuler a owl:ObjectProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range e:RamseyEulerCondition ; rdfs:label "ramseyOptimalityEuler"@en ; rdfs:comment "Euler condition examined by this assessment."@en .
+
+e:ramseyOptimalityBoundary a owl:ObjectProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range e:RamseyTransversalityCondition ; rdfs:label "ramseyOptimalityBoundary"@en ; rdfs:comment "Boundary condition examined by this assessment."@en .
+
+e:ramseyOptimalityFeasibility a owl:ObjectProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range e:RamseyFeasibilityConstraint ; rdfs:label "ramseyOptimalityFeasibility"@en ; rdfs:comment "Feasibility condition examined by this assessment."@en .
+
+e:ramseyCandidateModel a owl:ObjectProperty ; rdfs:domain e:RamseyBalancedGrowthCandidate ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyCandidateModel"@en ; rdfs:comment "Model containing the candidate balanced growth path."@en .
+
+e:ramseyClaimCandidate a owl:ObjectProperty ; rdfs:domain e:RamseyComparativeStaticClaim ; rdfs:range e:RamseyBalancedGrowthCandidate ; rdfs:label "ramseyClaimCandidate"@en ; rdfs:comment "Candidate equilibria addressed by the theoretical result."@en .
+
+e:ramseyTransferClaim a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:RamseyComparativeStaticClaim ; rdfs:label "ramseyTransferClaim"@en ; rdfs:comment "The theoretical proposition proposed for empirical use."@en .
+
+e:ramseyTransferEvidence a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:EvidenceItem ; rdfs:label "ramseyTransferEvidence"@en ; rdfs:comment "Direct empirical evidence relevant to the proposed transfer."@en .
+
+e:ramseyTransferWarrant a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:GuardianInferenceWarrant ; rdfs:label "ramseyTransferWarrant"@en ; rdfs:comment "Inference warrant linking theoretical premise and empirical conclusion."@en .
+
+e:ramseyTransferContext a owl:ObjectProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range e:EpistemicEvaluationContext ; rdfs:label "ramseyTransferContext"@en ; rdfs:comment "Context for evaluating external validity."@en .
+
+e:ramseyComparisonRamsey a owl:ObjectProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range e:RamseyCassKoopmansModel ; rdfs:label "ramseyComparisonRamsey"@en ; rdfs:comment "Ramsey specification being compared."@en .
+
+e:ramseyComparisonSolow a owl:ObjectProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range e:SolowSwanModel ; rdfs:label "ramseyComparisonSolow"@en ; rdfs:comment "Solow specification being compared."@en .
+
+e:ramseyEquationText a owl:DatatypeProperty ; rdfs:domain e:RamseyDynamicEquation ; rdfs:range xsd:string ; rdfs:label "ramseyEquationText"@en ; rdfs:comment "A symbolic equation with stated units and conventions, not machine-checked."@en .
+
+e:ramseyEulerText a owl:DatatypeProperty ; rdfs:domain e:RamseyEulerCondition ; rdfs:range xsd:string ; rdfs:label "ramseyEulerText"@en ; rdfs:comment "The necessary Euler first-order condition, not an optimality guarantee."@en .
+
+e:ramseyBoundaryText a owl:DatatypeProperty ; rdfs:domain e:RamseyTransversalityCondition ; rdfs:range xsd:string ; rdfs:label "ramseyBoundaryText"@en ; rdfs:comment "The stated transversality or boundary condition."@en .
+
+e:ramseyFeasibilityText a owl:DatatypeProperty ; rdfs:domain e:RamseyFeasibilityConstraint ; rdfs:range xsd:string ; rdfs:label "ramseyFeasibilityText"@en ; rdfs:comment "Feasibility and nonnegative capital restrictions."@en .
+
+e:ramseyPreferenceText a owl:DatatypeProperty ; rdfs:domain e:RamseyPreferenceSpecification ; rdfs:range xsd:string ; rdfs:label "ramseyPreferenceText"@en ; rdfs:comment "Preference specification and discounting assumptions."@en .
+
+e:ramseyHouseholdObjective a owl:DatatypeProperty ; rdfs:domain e:RamseyHouseholdProblem ; rdfs:range xsd:string ; rdfs:label "ramseyHouseholdObjective"@en ; rdfs:comment "The household objective and intertemporal budget set."@en .
+
+e:ramseyFirmObjective a owl:DatatypeProperty ; rdfs:domain e:RamseyFirmProblem ; rdfs:range xsd:string ; rdfs:label "ramseyFirmObjective"@en ; rdfs:comment "The competitive firm maximisation objective."@en .
+
+e:ramseyParameterName a owl:DatatypeProperty ; rdfs:domain e:RamseyParameter ; rdfs:range xsd:string ; rdfs:label "ramseyParameterName"@en ; rdfs:comment "A model-specific parameter name."@en .
+
+e:ramseyOptimalityStatus a owl:DatatypeProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyOptimalityStatus"@en ; rdfs:comment "An epistemic checking status, not an objectively established truth value."@en .
+
+e:ramseyOptimalityLimitations a owl:DatatypeProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyOptimalityLimitations"@en ; rdfs:comment "Limitations of a reported optimality assessment."@en .
+
+e:ramseyTransferStatus a owl:DatatypeProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyTransferStatus"@en ; rdfs:comment "Current qualified empirical transfer assessment."@en .
+
+e:ramseyTransferLimitations a owl:DatatypeProperty ; rdfs:domain e:RamseyEmpiricalTransferAssessment ; rdfs:range xsd:string ; rdfs:label "ramseyTransferLimitations"@en ; rdfs:comment "Limitations and threats to empirical transfer."@en .
+
+e:ramseyComparisonScope a owl:DatatypeProperty ; rdfs:domain e:RamseySolowComparison ; rdfs:range xsd:string ; rdfs:label "ramseyComparisonScope"@en ; rdfs:comment "The precise modelling difference and validity conditions of comparison."@en .
+
+e:ramseyClaimScope a owl:DatatypeProperty ; rdfs:domain e:RamseyComparativeStaticClaim ; rdfs:range xsd:string ; rdfs:label "ramseyClaimScope"@en ; rdfs:comment "Assumptions necessary for a conditional result."@en .
+
+e:ramseyCandidateStatus a owl:DatatypeProperty ; rdfs:domain e:RamseyBalancedGrowthCandidate ; rdfs:range xsd:string ; rdfs:label "ramseyCandidateStatus"@en ; rdfs:comment "Status of a proposed balanced growth path."@en .
+
+e:ramseyOptimalityDerivation a owl:ObjectProperty ; rdfs:domain e:RamseyOptimalityAssessment ; rdfs:range e:MacroModelDerivationAssessment ; rdfs:label "ramseyOptimalityDerivation"@en ; rdfs:comment "Independently recorded mathematical derivation review used when claiming a fully reviewed optimal trajectory; a mere record does not itself establish validity."@en .

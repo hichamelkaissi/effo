@@ -1,0 +1,34 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/statistical-evaluation> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/statistical-evaluation/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/effo> ;
+  rdfs:comment "Optional, method-neutral evaluation semantics for statistical and scientific applications."@en .
+
+e:StatisticalEvaluation a owl:Class ;
+  rdfs:subClassOf e:EvidenceAssessment, e:InformationContent ;
+  owl:disjointWith e:Occurrence ;
+  rdfs:label "Statistical evaluation"@en ;
+  rdfs:comment "Attributed assessment record concerning a method, model, result or other target in a statistical or scientific task. May record competing, incomplete, negative or inconclusive evaluations; not the execution of an evaluation or a certificate of truth."@en .
+
+e:statEvaluationCriterion a owl:ObjectProperty ;
+  rdfs:domain e:StatisticalEvaluation ; rdfs:range e:InformationContent ;
+  rdfs:label "statEvaluationCriterion"@en ; rdfs:comment "Specification of the criterion, metric or objective used in this evaluation, not a universal ranking rule."@en .
+
+e:statEvaluationDataset a owl:ObjectProperty ;
+  rdfs:domain e:StatisticalEvaluation ; rdfs:range e:StatisticalDataset ;
+  rdfs:label "statEvaluationDataset"@en ; rdfs:comment "Dataset used for evaluation, including observed, synthetic or held-out data; does not establish independence or representativeness."@en .
+
+e:statEvaluationCondition a owl:ObjectProperty ;
+  rdfs:domain e:StatisticalEvaluation ; rdfs:range e:Proposition ;
+  rdfs:label "statEvaluationCondition"@en ; rdfs:comment "Condition or assumption under which the evaluation is interpreted; its presence does not assert its truth."@en .
+
+e:statEvaluationReference a owl:ObjectProperty ;
+  rdfs:domain e:StatisticalEvaluation ; rdfs:range e:Entity ;
+  rdfs:label "statEvaluationReference"@en ; rdfs:comment "Explicit benchmark, comparator or reference, without implying equivalence, superiority or ground truth."@en .
+
+e:statEvaluationConclusionRecord a owl:ObjectProperty ;
+  rdfs:domain e:StatisticalEvaluation ; rdfs:range e:AssertionRecord ;
+  rdfs:label "statEvaluationConclusionRecord"@en ; rdfs:comment "Attributed evaluation conclusion; provenance and stance remain on the assertion record, and the conclusion is not endorsed automatically."@en .

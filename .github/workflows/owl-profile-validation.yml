@@ -1,0 +1,68 @@
+name: OWL profile validation
+on:
+  workflow_call:
+  schedule:
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  isolated-owl-profiles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        vocabulary: [active, legacy]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - id: effo_java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+          cache-dependency-path: |
+            tools/owl-validation/pom.xml
+            tools/owl-validation/settings.xml
+      - name: Restore compatible Maven cache on a changed dependency key
+        if: ${{ steps.effo_java.outputs['cache-hit'] != 'true' }}
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ steps.effo_java.outputs['cache-primary-key'] }}
+          restore-keys: |
+            setup-java-Linux-x64-maven-
+      - name: Plan standalone ontology import closures
+        run: |
+          python -m pip install -r requirements-dev.txt
+          ontology_root="$GITHUB_WORKSPACE"
+          if [[ "${{ matrix.vocabulary }}" == legacy ]]; then
+            ontology_root="$RUNNER_TEMP/effo-legacy"
+            python -m scripts.general_consolidation_source "$ontology_root"
+          fi
+          python -m scripts.prepare_owl_sweep --repo "$ontology_root" --output validation-results
+          printf 'EFFO_OWL_ROOT=%s\n' "$ontology_root" >> "$GITHUB_ENV"
+      - name: Validate OWL 2 DL and run HermiT for every planned entry point
+        shell: bash
+        run: |
+          set -o pipefail
+          mvn -B -ntp -C -s tools/owl-validation/settings.xml -f tools/owl-validation/pom.xml \
+            compile org.codehaus.mojo:exec-maven-plugin:3.5.0:exec -Dexec.executable=java \
+            "-Dexec.args=-classpath %classpath org.effo.validation.OwlProfileSweep $EFFO_OWL_ROOT $GITHUB_WORKSPACE/validation-results/owl-ontology-catalogue.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-plan.tsv $GITHUB_WORKSPACE/validation-results/owl-profile-results.tsv" \
+            2>&1 | tee validation-results/owl-profile-sweep.log
+      - name: Upload isolated profile results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: owl-profile-results-${{ matrix.vocabulary }}
+          path: validation-results/
+          if-no-files-found: error

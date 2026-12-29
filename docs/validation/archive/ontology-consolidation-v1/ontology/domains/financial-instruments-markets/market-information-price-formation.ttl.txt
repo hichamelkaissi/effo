@@ -1,0 +1,43 @@
+# EFFO FIM5: reuse-first bridge, NOT a new pricing theory or market-data ontology.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-information-price-formation>
+    a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-information-price-formation/0.1.0-alpha.1> ;
+    owl:imports <https://w3id.org/effo/ontology/domains/asset-pricing-mechanisms> ,
+                <https://w3id.org/effo/ontology/domains/financial-instruments-markets/market-trading> ,
+                <https://w3id.org/effo/ontology/core/measurement> ;
+    rdfs:label "EFFO reusable market information and price-formation links"@en ;
+    rdfs:comment "Reuses PricingMechanismRecord, EconomicMechanismRecord and their existing claims, assumptions, evidence, competing mechanisms, assessment, model and market links. Adds six optional links to subjects, trading accounts, attributed information, measurement records, independently identified transactions and versions of sources. Price formation may be conventional, behavioural, institutional, novel or disputed. No universal price law, equilibrium, actual trade, factual price, market efficiency, causality or truth is inferred. No populated knowledge graph is imported."@en .
+
+e:pricingSubject a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:Entity ;
+    rdfs:label "Pricing or allocation subject"@en ;
+    rdfs:comment "Financial instrument, resource, right, allocation entitlement or unfamiliar subject. Not an assertion of asset type, exchangeability or legal ownership."@en .
+
+e:pricingTradingAccount a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:MarketTradingSpecification ;
+    rdfs:label "Associated market trading description"@en ;
+    rdfs:comment "Optional link to a FIM3 account of an order, quote, proposed or actual trade. Does not imply that a transaction took place."@en .
+
+e:pricingInformation a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:InformationContent ;
+    rdfs:label "Relevant information for price formation"@en ;
+    rdfs:comment "Order-flow summary, disclosure, belief, observation, attributed news or other information used in a scoped explanation. Neither its availability to any participant nor its correctness is inferred."@en .
+
+e:pricingMeasurement a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:EconomicMeasurementRecord ;
+    rdfs:label "Related measurement record"@en ;
+    rdfs:comment "An explicitly identified reported or assessed numerical magnitude with its own basis, time and context. It may be a quote, model value or independently sourced transaction measure; not automatically a realised market price."@en .
+
+e:pricingTransaction a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:MarketTransaction ;
+    rdfs:label "Independently identified market transaction"@en ;
+    rdfs:comment "Use only when an actual economic market transaction is independently identified. Its RDFS range entails MarketTransaction for the object: never attach an order, tentative match or hypothetical trade here. It does not assert settlement or an empirically verified transaction price."@en .
+
+e:pricingSource a owl:ObjectProperty ;
+    rdfs:domain e:PricingMechanismRecord ; rdfs:range e:SourceVersion ;
+    rdfs:label "Versioned source of the pricing account"@en ;
+    rdfs:comment "Documentary attribution, not proof that the mechanism is explanatory, valid, applicable, or known true."@en .

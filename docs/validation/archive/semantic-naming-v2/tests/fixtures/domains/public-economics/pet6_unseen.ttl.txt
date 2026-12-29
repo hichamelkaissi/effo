@@ -1,0 +1,21 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:pet6:unseen:> .
+u:habitat_council_cycle a e:Context . u:old_cycle a e:Context .
+u:allocation a e:PublicFinanceArrangementSpecification ; e:publicFinanceContext u:habitat_council_cycle .
+u:resource_outlook a e:FiscalPositionAssessmentSpecification ; e:fiscalPositionFiscalAccount u:allocation ; e:fiscalPositionContext u:habitat_council_cycle .
+u:oversight a e:InstitutionalOversightSpecification ; e:oversightDecision u:collective_vote ; e:oversightContext u:habitat_council_cycle ; e:oversightRule u:rotation_rule .
+u:collective_vote a e:DecisionSituation ; e:decisionScope u:habitat_council_cycle .
+u:reuse_water a e:SocialAlternativeSpecification ; e:wfAlternativeModel u:ecology_model .
+u:other_allocation a e:SocialAlternativeSpecification ; e:wfAlternativeModel u:ecology_model .
+u:appraisal a e:WelfareEvaluationSpecification ; e:wfEvaluationAlternative u:reuse_water ; e:wfEvaluationModel u:ecology_model .
+u:collective_review a e:FiscalGovernanceEvaluationSpecification ;
+ e:fiscalGovernanceFiscalAccount u:allocation ; e:fiscalGovernancePositionAccount u:resource_outlook ;
+ e:fiscalGovernanceOversightAccount u:oversight ; e:fiscalGovernanceDecision u:collective_vote ;
+ e:fiscalGovernanceAlternative u:reuse_water, u:other_allocation ; e:fiscalGovernanceWelfareAccount u:appraisal ;
+ e:fiscalGovernanceRule u:rotation_rule ; e:fiscalGovernanceContext u:habitat_council_cycle ;
+ e:fiscalGovernanceSource u:study_version ; e:fiscalGovernanceModel u:ecology_model ;
+ e:fiscalGovernanceProposition u:claim_support, u:claim_opposition ;
+ e:fiscalGovernanceEvidenceAssessment u:uncertain_assessment .
+u:rotation_rule a e:InstitutionalRule . u:ecology_model a e:ModelSpecification . u:study_version a e:SourceVersion .
+u:claim_support a e:Proposition . u:claim_opposition a e:Proposition . u:uncertain_assessment a e:EvidenceAssessment .
+u:future_transfer a e:ActivityPlan .

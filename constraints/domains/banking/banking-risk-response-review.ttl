@@ -1,0 +1,73 @@
+# B5 opt-in documentary review; not an OWL theorem or universal closed-world rule.
+# Only explicit p:ReadyForRiskResponseReview nodes activate this shape.
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:banking-b5:review:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+p:RiskResponseInspectionShape a sh:NodeShape ;
+    sh:targetClass p:ReadyForRiskResponseReview ;
+    sh:property [ sh:path p:response ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:RiskResponseSpecification ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:context ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:Context ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path p:source ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:class e:SourceVersion ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:sparql [
+        sh:message "A reviewed response must match its selected context and source version." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b5:review:>
+SELECT $this WHERE {
+  $this p:response ?response ; p:context ?context ; p:source ?source .
+  FILTER NOT EXISTS {
+    ?response e:responseContext ?context ; e:responseSource ?source .
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "Every optionally selected review component must occur in the particular response being reviewed." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b5:review:>
+SELECT DISTINCT $this WHERE {
+  $this p:response ?response .
+  {
+    $this p:subject ?item .
+    FILTER NOT EXISTS { ?response e:responseSubject ?item }
+  } UNION {
+    $this p:trigger ?item .
+    FILTER NOT EXISTS { ?response e:responseTrigger ?item }
+  } UNION {
+    $this p:situation ?item .
+    FILTER NOT EXISTS { ?response e:responseSituation ?item }
+  } UNION {
+    $this p:alternative ?item .
+    FILTER NOT EXISTS { ?response e:responseAlternative ?item }
+  } UNION {
+    $this p:plan ?item .
+    FILTER NOT EXISTS { ?response e:responsePlan ?item }
+  } UNION {
+    $this p:condition ?item .
+    FILTER NOT EXISTS { ?response e:responseCondition ?item }
+  } UNION {
+    $this p:effect ?item .
+    FILTER NOT EXISTS { ?response e:responseExpectedEffect ?item }
+  } UNION {
+    $this p:assessment ?item .
+    FILTER NOT EXISTS { ?response e:responseAssessment ?item }
+  } UNION {
+    $this p:model ?item .
+    FILTER NOT EXISTS { ?response e:responseModel ?item }
+  }
+}"""
+    ] ;
+    sh:sparql [
+        sh:message "A specifically reviewed alternative must belong to the reviewed decision situation in its stated context." ;
+        sh:select """PREFIX e: <https://w3id.org/effo/>
+PREFIX p: <urn:effo:banking-b5:review:>
+SELECT $this WHERE {
+  $this p:situation ?decision ; p:alternative ?alternative ; p:context ?context .
+  FILTER NOT EXISTS {
+    ?decision a e:DecisionSituation ; e:decisionScope ?context ;
+              e:feasibleAlternative ?alternative .
+  }
+}"""
+    ] .

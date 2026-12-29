@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+e:CoreEconomicActivityShape a sh:NodeShape ; sh:targetClass e:EconomicActivity ; sh:targetSubjectsOf e:activityParticipant, e:activityContext, e:activityTime, e:activityAgreement, e:realisesActivityPlan ; sh:nodeKind sh:IRI ; sh:class e:EconomicActivity ;
+ sh:property [ sh:path e:activityParticipant ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ] ;
+ sh:property [ sh:path e:activityContext ; sh:nodeKind sh:IRI ; sh:class e:Context ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:activityTime ; sh:nodeKind sh:IRI ; sh:class e:TemporalContext ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:activityAgreement ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgreement ; sh:minCount 0 ] ;
+ sh:property [ sh:path e:realisesActivityPlan ; sh:nodeKind sh:IRI ; sh:class e:ActivityPlan ; sh:minCount 0 ] .
+e:CoreProductionActivityShape a sh:NodeShape ; sh:targetClass e:ProductionActivity ; sh:targetSubjectsOf e:productionOutput ; sh:nodeKind sh:IRI ; sh:class e:ProductionActivity ;
+ sh:property [ sh:path e:productionOutput ; sh:nodeKind sh:IRI ; sh:class e:EconomicResource ; sh:minCount 1 ] .
+e:CoreResourceTransferShape a sh:NodeShape ; sh:targetClass e:ResourceTransfer ; sh:targetSubjectsOf e:transferResource, e:transferFrom, e:transferTo ; sh:nodeKind sh:IRI ; sh:class e:ResourceTransfer ;
+ sh:property [ sh:path e:transferResource ; sh:nodeKind sh:IRI ; sh:class e:EconomicResource ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:transferFrom ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:transferTo ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CorePaymentActivityShape a sh:NodeShape ; sh:targetClass e:PaymentActivity ; sh:targetSubjectsOf e:paymentFrom, e:paymentTo, e:paymentAmount, e:paymentRelatedObligation ; sh:nodeKind sh:IRI ; sh:class e:PaymentActivity ;
+ sh:property [ sh:path e:paymentFrom ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:paymentTo ; sh:nodeKind sh:IRI ; sh:class e:EconomicAgent ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:paymentAmount ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:paymentRelatedObligation ; sh:nodeKind sh:IRI ; sh:class e:EconomicObligation ; sh:minCount 0 ] .
+e:CoreSettlementActivityShape a sh:NodeShape ; sh:targetClass e:SettlementActivity ; sh:targetSubjectsOf e:settlementPayment ; sh:nodeKind sh:IRI ; sh:class e:SettlementActivity ;
+ sh:property [ sh:path e:settlementPayment ; sh:nodeKind sh:IRI ; sh:class e:PaymentActivity ; sh:minCount 0 ] .
+e:CoreOutputObservationShape a sh:NodeShape ; sh:targetClass e:OutputObservation ; sh:targetSubjectsOf e:outputActivity, e:outputMagnitude, e:revisesOutputObservation ; sh:nodeKind sh:IRI ; sh:class e:OutputObservation ;
+ sh:property [ sh:path e:outputActivity ; sh:nodeKind sh:IRI ; sh:class e:ProductionActivity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:outputMagnitude ; sh:nodeKind sh:IRI ; sh:class e:QuantityValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:revisesOutputObservation ; sh:nodeKind sh:IRI ; sh:class e:OutputObservation ; sh:minCount 0 ; sh:maxCount 1 ] .
+e:CoreMarketShape a sh:NodeShape ; sh:targetClass e:Market ; sh:targetSubjectsOf e:marketClearingAssessment, e:marketEfficiencyAssessment, e:marketNoArbitrageAssessment ; sh:nodeKind sh:IRI ; sh:class e:Market ;
+ sh:property [ sh:path e:marketClearingAssessment ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 0 ] ;
+ sh:property [ sh:path e:marketEfficiencyAssessment ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 0 ] ;
+ sh:property [ sh:path e:marketNoArbitrageAssessment ; sh:nodeKind sh:IRI ; sh:class e:Proposition ; sh:minCount 0 ] .
+e:CoreMarketTransactionShape a sh:NodeShape ; sh:targetClass e:MarketTransaction ; sh:targetSubjectsOf e:transactionMarket ; sh:nodeKind sh:IRI ; sh:class e:MarketTransaction ;
+ sh:property [ sh:path e:transactionMarket ; sh:nodeKind sh:IRI ; sh:class e:Market ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreModelEquilibriumSolutionShape a sh:NodeShape ; sh:targetClass e:ModelEquilibriumSolution ; sh:targetSubjectsOf e:equilibriumSpecification ; sh:nodeKind sh:IRI ; sh:class e:ModelEquilibriumSolution ;
+ sh:property [ sh:path e:equilibriumSpecification ; sh:nodeKind sh:IRI ; sh:class e:ModelSpecification ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreActivityOutcomeRecordShape a sh:NodeShape ; sh:targetClass e:ActivityOutcomeRecord ; sh:targetSubjectsOf e:outcomeActivity, e:activityOutcomeKind ; sh:nodeKind sh:IRI ; sh:class e:ActivityOutcomeRecord ;
+ sh:property [ sh:path e:outcomeActivity ; sh:nodeKind sh:IRI ; sh:class e:EconomicActivity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+ sh:property [ sh:path e:activityOutcomeKind ; sh:nodeKind sh:IRI ; sh:class e:ActivityOutcomeKind ; sh:minCount 1 ; sh:maxCount 1 ] .
+e:CoreEconomicActivityActivityPlanBoundary a sh:NodeShape ; sh:targetClass e:EconomicActivity ; sh:not [ sh:class e:ActivityPlan ] .
+e:CoreEconomicActivityOutputObservationBoundary a sh:NodeShape ; sh:targetClass e:EconomicActivity ; sh:not [ sh:class e:OutputObservation ] .
+e:CoreEconomicActivityEconomicAgreementBoundary a sh:NodeShape ; sh:targetClass e:EconomicActivity ; sh:not [ sh:class e:EconomicAgreement ] .
+e:CoreMarketModelEquilibriumSolutionBoundary a sh:NodeShape ; sh:targetClass e:Market ; sh:not [ sh:class e:ModelEquilibriumSolution ] .
+e:CoreOutputObservationQuantityValueBoundary a sh:NodeShape ; sh:targetClass e:OutputObservation ; sh:not [ sh:class e:QuantityValue ] .

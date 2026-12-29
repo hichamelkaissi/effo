@@ -1,0 +1,143 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/effo/ontology/domains/microeconomics-production> a owl:Ontology ;
+  owl:versionIRI <https://w3id.org/effo/ontology/domains/microeconomics-production/0.1.0-alpha.1> ;
+  owl:imports <https://w3id.org/effo/ontology/domains/microeconomics-consumer> ;
+  rdfs:label "EFFO Phase 3.3 model-dependent production theory"@en ;
+  rdfs:comment "Conditional firm technologies, cost and profit problems and theoretical dualities. Includes the epistemic evaluation profile transitively. Descriptions are not evidence of empirical truth or mathematical proof."@en .
+
+# No universal convexity, free disposal, closedness, continuity, profit maximisation,
+# price taking, homogeneous technology, finite optimum or differentiability is asserted.
+
+e:ProductionTechnologySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionTechnology specification"@en ;
+  rdfs:comment "A model-relative representation of a feasible input-output production relation, including possibly non-convex or non-closed technologies; not an observed fact."@en .
+e:ProductionSetSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionSet specification"@en ;
+  rdfs:comment "An explicitly scoped model of technologically feasible net-output vectors or input-output combinations; not necessarily non-empty, convex, free-disposal or closed."@en .
+e:ProductionFunctionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionFunction specification"@en ;
+  rdfs:comment "A model-dependent functional representation of maximal output under specified conditions; not every technology admits one."@en .
+e:FirmCostMinimisation a owl:Class ; rdfs:subClassOf e:OptimisationProblemDescription ;
+  rdfs:label "FirmCostMinimisation"@en ;
+  rdfs:comment "Model-indexed cost minimisation over a declared technology and production target; a minimum need not be attained."@en .
+e:FirmProfitMaximisation a owl:Class ; rdfs:subClassOf e:OptimisationProblemDescription ;
+  rdfs:label "FirmProfitMaximisation"@en ;
+  rdfs:comment "Model-indexed profit maximisation over a declared technology and prices; a finite maximiser need not exist."@en .
+e:ConditionalFactorDemandSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ConditionalFactorDemand specification"@en ;
+  rdfs:comment "Model-scoped cost-minimising input correspondence; may be multivalued or empty."@en .
+e:FirmSupplyCorrespondenceSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "FirmSupplyCorrespondence specification"@en ;
+  rdfs:comment "Model-scoped profit-maximising supply or net-output correspondence; existence and uniqueness require separate conditions."@en .
+e:CostFunctionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "CostFunction specification"@en ;
+  rdfs:comment "Conditional value-function specification for cost minimisation; its domain and finite values are model-specific."@en .
+e:ProfitFunctionSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProfitFunction specification"@en ;
+  rdfs:comment "Conditional value-function specification for profit maximisation; infinite or unattained supremum is not ruled out."@en .
+e:ProductionDualitySpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionDuality specification"@en ;
+  rdfs:comment "A model-indexed proposed relationship between production and cost/profit representations, with individually assessed hypotheses."@en .
+e:ReturnsToScaleSpecification a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ReturnsToScale specification"@en ;
+  rdfs:comment "A statement classifying returns to scale on a specified domain and model, not an unconditional technological characteristic."@en .
+e:ProductionTheoryRule a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionTheoryRule"@en ;
+  rdfs:comment "A conditional production theorem schema with enumerated premises, conclusion and source, not itself a proof or empirically corroborated law."@en .
+e:ProductionRuleApplication a owl:Class ; rdfs:subClassOf e:InformationContent ;
+  rdfs:label "ProductionRuleApplication"@en ;
+  rdfs:comment "One assessment of a production-theory rule in a named model and epistemic context; status concerns premise assessment, not truth or proof."@en .
+
+# Reuse existing e:optimisationModel, e:optimisationFeasibleSet,
+# e:optimisationObjective and e:optimisationCharacterisation.
+
+e:productionTechnologyModel a owl:ObjectProperty ; rdfs:domain e:ProductionTechnologySpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "productionTechnologyModel"@en ; rdfs:comment "The model in which the technology is defined."@en .
+e:productionTechnologySet a owl:ObjectProperty ; rdfs:domain e:ProductionTechnologySpecification ; rdfs:range e:ProductionSetSpecification ;
+  rdfs:label "productionTechnologySet"@en ; rdfs:comment "Feasible production-set description in the identified model."@en .
+e:productionTechnologyClaim a owl:ObjectProperty ; rdfs:domain e:ProductionTechnologySpecification ; rdfs:range e:Proposition ;
+  rdfs:label "productionTechnologyClaim"@en ; rdfs:comment "Claim about the scoped production technology."@en .
+e:productionSetModel a owl:ObjectProperty ; rdfs:domain e:ProductionSetSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "productionSetModel"@en ; rdfs:comment "Model in which net-output feasibility is specified."@en .
+e:productionSetMapping a owl:ObjectProperty ; rdfs:domain e:ProductionSetSpecification ; rdfs:range e:MathematicalSet ;
+  rdfs:label "productionSetMapping"@en ; rdfs:comment "Mathematical feasible set, not a physical asset."@en .
+e:productionFunctionModel a owl:ObjectProperty ; rdfs:domain e:ProductionFunctionSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "productionFunctionModel"@en ; rdfs:comment "Model governing a functional production representation."@en .
+e:productionFunctionTechnology a owl:ObjectProperty ; rdfs:domain e:ProductionFunctionSpecification ; rdfs:range e:ProductionTechnologySpecification ;
+  rdfs:label "productionFunctionTechnology"@en ; rdfs:comment "Underlying technology whose representation is proposed."@en .
+e:productionFunctionMapping a owl:ObjectProperty ; rdfs:domain e:ProductionFunctionSpecification ; rdfs:range e:MathematicalFunction ;
+  rdfs:label "productionFunctionMapping"@en ; rdfs:comment "Mathematical function attributed to the model."@en .
+e:productionFunctionClaim a owl:ObjectProperty ; rdfs:domain e:ProductionFunctionSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "productionFunctionClaim"@en ; rdfs:comment "Conditional claim about the functional representation."@en .
+e:firmOptimisationTechnology a owl:ObjectProperty ; rdfs:domain e:OptimisationProblemDescription ; rdfs:range e:ProductionTechnologySpecification ;
+  rdfs:label "firmOptimisationTechnology"@en ; rdfs:comment "Technology linked to the optimisation problem."@en .
+e:costFunctionModel a owl:ObjectProperty ; rdfs:domain e:CostFunctionSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "costFunctionModel"@en ; rdfs:comment "Model in which cost value function is specified."@en .
+e:costFunctionOptimisation a owl:ObjectProperty ; rdfs:domain e:CostFunctionSpecification ; rdfs:range e:FirmCostMinimisation ;
+  rdfs:label "costFunctionOptimisation"@en ; rdfs:comment "Cost-minimisation problem associated with this value function."@en .
+e:costFunctionMapping a owl:ObjectProperty ; rdfs:domain e:CostFunctionSpecification ; rdfs:range e:MathematicalFunction ;
+  rdfs:label "costFunctionMapping"@en ; rdfs:comment "Mathematical cost value mapping."@en .
+e:costFunctionClaim a owl:ObjectProperty ; rdfs:domain e:CostFunctionSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "costFunctionClaim"@en ; rdfs:comment "Proposition about the cost function under model premises."@en .
+e:profitFunctionModel a owl:ObjectProperty ; rdfs:domain e:ProfitFunctionSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "profitFunctionModel"@en ; rdfs:comment "Model in which the profit function is specified."@en .
+e:profitFunctionOptimisation a owl:ObjectProperty ; rdfs:domain e:ProfitFunctionSpecification ; rdfs:range e:FirmProfitMaximisation ;
+  rdfs:label "profitFunctionOptimisation"@en ; rdfs:comment "Profit-maximisation problem associated with this value function."@en .
+e:profitFunctionMapping a owl:ObjectProperty ; rdfs:domain e:ProfitFunctionSpecification ; rdfs:range e:MathematicalFunction ;
+  rdfs:label "profitFunctionMapping"@en ; rdfs:comment "Mathematical profit value mapping."@en .
+e:profitFunctionClaim a owl:ObjectProperty ; rdfs:domain e:ProfitFunctionSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "profitFunctionClaim"@en ; rdfs:comment "Proposition about profit value under model premises."@en .
+e:conditionalFactorDemandModel a owl:ObjectProperty ; rdfs:domain e:ConditionalFactorDemandSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "conditionalFactorDemandModel"@en ; rdfs:comment "Model used for conditional input demand."@en .
+e:conditionalFactorDemandOptimisation a owl:ObjectProperty ; rdfs:domain e:ConditionalFactorDemandSpecification ; rdfs:range e:FirmCostMinimisation ;
+  rdfs:label "conditionalFactorDemandOptimisation"@en ; rdfs:comment "Cost optimisation corresponding to input demand."@en .
+e:conditionalFactorDemandClaim a owl:ObjectProperty ; rdfs:domain e:ConditionalFactorDemandSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "conditionalFactorDemandClaim"@en ; rdfs:comment "Claim about the conditional factor demand correspondence."@en .
+e:firmSupplyModel a owl:ObjectProperty ; rdfs:domain e:FirmSupplyCorrespondenceSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "firmSupplyModel"@en ; rdfs:comment "Model used for firm supply."@en .
+e:firmSupplyOptimisation a owl:ObjectProperty ; rdfs:domain e:FirmSupplyCorrespondenceSpecification ; rdfs:range e:FirmProfitMaximisation ;
+  rdfs:label "firmSupplyOptimisation"@en ; rdfs:comment "Profit optimisation corresponding to supply."@en .
+e:firmSupplyClaim a owl:ObjectProperty ; rdfs:domain e:FirmSupplyCorrespondenceSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "firmSupplyClaim"@en ; rdfs:comment "Claim about firm supply correspondence."@en .
+e:productionDualityModel a owl:ObjectProperty ; rdfs:domain e:ProductionDualitySpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "productionDualityModel"@en ; rdfs:comment "Model to which a proposed production duality applies."@en .
+e:productionDualityCost a owl:ObjectProperty ; rdfs:domain e:ProductionDualitySpecification ; rdfs:range e:CostFunctionSpecification ;
+  rdfs:label "productionDualityCost"@en ; rdfs:comment "Cost representation within the claimed duality."@en .
+e:productionDualityProfit a owl:ObjectProperty ; rdfs:domain e:ProductionDualitySpecification ; rdfs:range e:ProfitFunctionSpecification ;
+  rdfs:label "productionDualityProfit"@en ; rdfs:comment "Profit representation within the claimed duality."@en .
+e:productionDualityClaim a owl:ObjectProperty ; rdfs:domain e:ProductionDualitySpecification ; rdfs:range e:Proposition ;
+  rdfs:label "productionDualityClaim"@en ; rdfs:comment "Conditional duality proposition."@en .
+e:returnsToScaleModel a owl:ObjectProperty ; rdfs:domain e:ReturnsToScaleSpecification ; rdfs:range e:ModelSpecification ;
+  rdfs:label "returnsToScaleModel"@en ; rdfs:comment "Model in which a returns-to-scale classification is assessed."@en .
+e:returnsToScaleTechnology a owl:ObjectProperty ; rdfs:domain e:ReturnsToScaleSpecification ; rdfs:range e:ProductionTechnologySpecification ;
+  rdfs:label "returnsToScaleTechnology"@en ; rdfs:comment "Technology being classified."@en .
+e:returnsToScaleClaim a owl:ObjectProperty ; rdfs:domain e:ReturnsToScaleSpecification ; rdfs:range e:Proposition ;
+  rdfs:label "returnsToScaleClaim"@en ; rdfs:comment "Scoped proposition on returns to scale."@en .
+e:productionRuleRequires a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule ; rdfs:range e:Proposition ;
+  rdfs:label "productionRuleRequires"@en ; rdfs:comment "A premise explicitly required for applying the registered conditional rule."@en .
+e:productionRuleConclusion a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule ; rdfs:range e:Proposition ;
+  rdfs:label "productionRuleConclusion"@en ; rdfs:comment "Conditional conclusion, not entailed as an unconditional world fact."@en .
+e:productionRuleSource a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule ; rdfs:range e:SourceVersion ;
+  rdfs:label "productionRuleSource"@en ; rdfs:comment "Bibliographic source version for the formulation."@en .
+e:productionRuleFormula a owl:ObjectProperty ; rdfs:domain e:ProductionTheoryRule ; rdfs:range e:MathematicalNotation ;
+  rdfs:label "productionRuleFormula"@en ; rdfs:comment "Displayed mathematical notation; not executable proof."@en .
+e:productionApplicationModel a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:ModelSpecification ;
+  rdfs:label "productionApplicationModel"@en ; rdfs:comment "Model being evaluated."@en .
+e:productionApplicationRule a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:ProductionTheoryRule ;
+  rdfs:label "productionApplicationRule"@en ; rdfs:comment "The rule schema evaluated."@en .
+e:productionApplicationAssessment a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:AssumptionAssessment ;
+  rdfs:label "productionApplicationAssessment"@en ; rdfs:comment "Premise assessment used in the applicability evaluation."@en .
+e:productionApplicationClaim a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:Proposition ;
+  rdfs:label "productionApplicationClaim"@en ; rdfs:comment "A conclusion proposition consistent with the registered rule."@en .
+e:productionApplicationEpistemicContext a owl:ObjectProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range e:EpistemicEvaluationContext ;
+  rdfs:label "productionApplicationEpistemicContext"@en ; rdfs:comment "Epistemic scope and question for assessing the application."@en .
+e:productionApplicationStatus a owl:DatatypeProperty ; rdfs:domain e:ProductionRuleApplication ; rdfs:range xsd:string ;
+  rdfs:label "productionApplicationStatus"@en ; rdfs:comment "Allowed values: assumptions-satisfied, assumptions-violated, unresolved. These do not certify a proof or empirical truth."@en .
+
+# Theoretical descriptions are not physical observations; open-world OWL cannot
+# determine the truth or empirical adequacy of a claim or its premises.
+e:ProductionRuleApplication owl:disjointWith e:ObservedChoiceRecord .

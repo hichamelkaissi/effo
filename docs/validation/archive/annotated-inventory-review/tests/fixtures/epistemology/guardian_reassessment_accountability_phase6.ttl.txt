@@ -1,0 +1,88 @@
+# Hypothetical follow-on to guardian_evidence_review_phase5.ttl.
+# This is an additive fixture, parsed alongside the Phase 5 data in tests.
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix x: <urn:effo:guardian-review-phase5-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:reviewOfficer a e:EconomicAgent .
+x:reviewAppointment a e:SourceVersion .
+x:reviewProcedure a e:AssessmentMethod .
+x:reviewResponseSource a e:SourceVersion .
+x:dependencyMethod a e:AssessmentMethod .
+x:reassessmentProof a e:EvidenceItem ; e:evidenceSource x:independentAudit .
+
+# The earlier, previously supported *belief* was never asserted as economic truth.
+x:previousDisposition a e:GuardianEpistemicDisposition ;
+    e:guardianDispositionProposition x:systemResilienceClaim ;
+    e:guardianDispositionContext x:reviewContext ;
+    e:guardianDispositionStatus "supported"^^xsd:string ;
+    e:guardianDispositionWarrant x:inference .
+x:revisedDisposition a e:GuardianEpistemicDisposition ;
+    e:guardianDispositionProposition x:systemResilienceClaim ;
+    e:guardianDispositionContext x:reviewContext ;
+    e:guardianDispositionStatus "unresolved"^^xsd:string ;
+    e:guardianDispositionWarrant x:inference .
+x:beliefRevision a e:GuardianBeliefRevision ;
+    e:guardianRevisionEarlier x:previousDisposition ;
+    e:guardianRevisionLater x:revisedDisposition ;
+    e:guardianRevisionEvidence x:auditedEvidence ;
+    e:guardianRevisionExplanation "Reassessed exposure evidence calls the earlier resilience belief into question; no ground-truth classification is made."^^xsd:string .
+
+x:sourceObjection a a:ObjectionRecord ;
+    a:objectionProposition x:systemResilienceClaim ;
+    a:objectionSource x:ratingPublication ;
+    a:objectionRationale "The rating and the originating loan records may share untested assumptions."^^xsd:string ;
+    a:objectionStatus "addressed"^^xsd:string ;
+    a:responseRationale "The reviewer documented the shared-source risk; this does not make the original rating false."^^xsd:string ;
+    a:responseSource x:reviewResponseSource ;
+    a:responseEvidence x:reassessmentProof .
+
+x:sharedInputsInvestigation a a:DependencyInvestigation ;
+    a:investigatedDependence x:sharedRatingInputs ;
+    a:investigationSource x:independentAudit ;
+    a:investigationMethod x:dependencyMethod ;
+    a:investigationStatus "examined"^^xsd:string ;
+    a:investigationFinding "Auditor documented the common input lineage; no independence or soundness is certified."^^xsd:string ;
+    a:investigationEvidence x:reassessmentProof .
+
+x:completedReassessment a a:ReassessmentRecord ;
+    a:priorReview x:holdReview ;
+    a:resultingReview x:readyReview ;
+    a:reviewer x:reviewOfficer ;
+    a:reviewerAppointmentSource x:reviewAppointment ;
+    a:reviewMethod x:reviewProcedure ;
+    a:reviewedAt "2026-12-10"^^xsd:date ;
+    a:reassessmentRationale "The reviewer recorded the evidence conflict, response and source dependence."^^xsd:string ;
+    a:previousDisposition x:previousDisposition ;
+    a:revisedDisposition x:revisedDisposition ;
+    a:revisionRecord x:beliefRevision ;
+    a:reviewedObjection x:sourceObjection ;
+    a:dependencyInvestigation x:sharedInputsInvestigation ;
+    a:accountabilityStatus "documented-for-human-review"^^xsd:string .
+
+# Incomplete investigations can be archived without inventing a revision,
+# a resolution, an independence certificate or an assertion of objective truth.
+x:openObjection a a:ObjectionRecord ;
+    a:objectionProposition x:systemResilienceClaim ;
+    a:objectionSource x:bankDisclosure ;
+    a:objectionRationale "Loan-level source independence has not been investigated."^^xsd:string ;
+    a:objectionStatus "open"^^xsd:string .
+x:unresolvedInvestigation a a:DependencyInvestigation ;
+    a:investigatedDependence x:sharedRatingInputs ;
+    a:investigationSource x:bankDisclosure ;
+    a:investigationMethod x:dependencyMethod ;
+    a:investigationStatus "unresolved"^^xsd:string ;
+    a:investigationFinding "Original inputs are declared to overlap; independent examination has not occurred."^^xsd:string .
+x:incompleteReassessment a a:ReassessmentRecord ;
+    a:priorReview x:holdReview ;
+    a:resultingReview x:holdReview ;
+    a:reviewer x:reviewOfficer ;
+    a:reviewerAppointmentSource x:reviewAppointment ;
+    a:reviewMethod x:reviewProcedure ;
+    a:reviewedAt "2026-12-10"^^xsd:date ;
+    a:reassessmentRationale "The objections remain open; no new belief revision was recorded."^^xsd:string ;
+    a:reviewedObjection x:openObjection ;
+    a:dependencyInvestigation x:unresolvedInvestigation ;
+    a:accountabilityStatus "incomplete"^^xsd:string .

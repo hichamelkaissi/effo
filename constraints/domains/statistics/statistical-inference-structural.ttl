@@ -1,0 +1,23 @@
+# Optional structural profile: present links only; no completeness or truth test.
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <urn:effo:statistics:e4:shape:> .
+
+s:StatisticalInferenceShape a sh:NodeShape ;
+  sh:targetClass e:StatisticalInference ;
+  sh:property [ sh:path e:statisticalInferenceHypothesis ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:Proposition ] .
+
+s:StatisticalInferenceResultShape a sh:NodeShape ;
+  sh:targetClass e:StatisticalInferenceResult ;
+  sh:not [ sh:class e:Occurrence ] ;
+  sh:property [ sh:path e:statisticalInferenceResultProcedure ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalInference ] ;
+  sh:property [ sh:path e:statisticalInferenceResultApplication ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:ModelApplication ] ;
+  sh:property [ sh:path e:statisticalInferenceResultAssertion ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:AssertionRecord ] ;
+  sh:property [ sh:path e:statisticalInferenceResultRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:statisticalInferenceResultSource ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] .
+
+s:UncertaintyDescriptionShape a sh:NodeShape ;
+  sh:targetClass e:UncertaintyDescription ;
+  sh:property [ sh:path e:uncertaintyDescriptionProcedure ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:StatisticalInference ] ;
+  sh:property [ sh:path e:uncertaintyDescriptionRepresentation ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:InformationContent ] ;
+  sh:property [ sh:path e:uncertaintyDescriptionSource ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] .

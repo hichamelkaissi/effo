@@ -1,0 +1,372 @@
+{
+  "phase": "PET3",
+  "title": "Taxation, statutory and economic incidence, behavioural responses",
+  "version": "0.1.0-alpha.1",
+  "status": "locally-validated-pending-full-repository-CI",
+  "base_commit": "3fa9866682",
+  "design_principles": [
+    "Ontology not KG: all fictional examples in fixture files.",
+    "Statutory incidence versus economic burden versus actual payments versus model predictions remain separate.",
+    "No legal or economic effect is inferred from a cited document alone.",
+    "No universally imposed jurisdiction, tax classification, price elasticity, or normative welfare conclusion.",
+    "Open world: absent evidence does not establish an exemption or absence of tax.",
+    "Unknown and non-financial collective levies remain representable."
+  ],
+  "sources": {
+    "OECD2026": {
+      "work": "OECD Revenue Statistics 2026, Tax Classification and Interpretative Guide",
+      "location": "A.2 coverage, paras 1-10; treatment of compulsory unrequited revenue and social contributions",
+      "url": "https://www.oecd.org/en/publications/revenue-statistics-2026_a8a96038-en/full-report/the-oecd-classification-of-taxes-and-interpretative-guide_45f83967.html",
+      "supports": "Tax classification is scheme-specific; statutory categorisation is not economic burden."
+    },
+    "IMF_GFSM2014": {
+      "work": "IMF Government Finance Statistics Manual 2014",
+      "location": "Chapter 5 paras 5.2-5.4, 5.23-5.24 and 5.94-5.96",
+      "url": "https://www.elibrary.imf.org/view/book/9781498343763/ch005.xml",
+      "supports": "Separate taxes, social contributions, and economic recording conventions; source-version dependence."
+    },
+    "HMRC_TII": {
+      "work": "HMRC Tax Information and Impact Notes",
+      "location": "Policy objectives, exchequer, economic, individuals and business impacts",
+      "url": "https://www.gov.uk/government/collections/tax-information-and-impact-notes-tiins",
+      "supports": "Policy impacts are evidence- and policy-context-dependent; a costing note does not prove incidence."
+    },
+    "HMT_GREENBOOK2026": {
+      "work": "HM Treasury The Green Book 2026",
+      "location": "Economic transfers; Chapter 7 distributional analysis",
+      "url": "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026",
+      "supports": "Economic transfers, distributional and welfare effects require different appraisal assumptions."
+    },
+    "NAGEL": {
+      "work": "Jennifer Nagel, Knowledge: A Very Short Introduction (uploaded)",
+      "location": "Discussion of evidence, testimony, knowledge and justification",
+      "supports": "Knowledge is not established by bare testimony or source citation."
+    },
+    "GODFREYSMITH": {
+      "work": "Peter Godfrey-Smith, Theory and Reality (2nd ed., uploaded)",
+      "location": "Discussion of scientific models, observation, theories and evidence",
+      "supports": "Models and hypotheses require source-specific and potentially rival empirical evaluation."
+    },
+    "EFFO_REUSE": {
+      "work": "EFFO PET1, PET2 and microeconomic welfare ontology",
+      "location": "ontology/domains/public-economics; ontology/domains/microeconomics/microeconomics-welfare-social-choice.ttl",
+      "supports": "Economic, fiscal, information and welfare vocabulary is reused without duplication."
+    }
+  },
+  "competency_questions": [
+    {
+      "id": "PET3-CQ-01",
+      "question": "Can PET3 identity?",
+      "test": "test_pet3_identity",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-02",
+      "question": "Can PET3 imports pet2?",
+      "test": "test_pet3_imports_pet2",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-03",
+      "question": "Can PET3 exact class count?",
+      "test": "test_pet3_exact_class_count",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-04",
+      "question": "Can PET3 exact property count?",
+      "test": "test_pet3_exact_property_count",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-05",
+      "question": "Can PET3 subclass?",
+      "test": "test_pet3_subclass",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-06",
+      "question": "Can PET3 property contracts?",
+      "test": "test_pet3_property_contracts",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-07",
+      "question": "Can PET3 no rigid taxonomy?",
+      "test": "test_pet3_no_rigid_taxonomy",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-08",
+      "question": "Can PET3 no population in tbox?",
+      "test": "test_pet3_no_population_in_tbox",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-09",
+      "question": "Can PET3 positive domain range inference?",
+      "test": "test_pet3_positive_domain_range_inference",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-10",
+      "question": "Can PET3 positive information content?",
+      "test": "test_pet3_positive_information_content",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-11",
+      "question": "Can PET3 financial join?",
+      "test": "test_pet3_financial_join",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-12",
+      "question": "Can PET3 unseen join?",
+      "test": "test_pet3_unseen_join",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-13",
+      "question": "Can PET3 old context isolation?",
+      "test": "test_pet3_old_context_isolation",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-14",
+      "question": "Can PET3 unknown context isolation?",
+      "test": "test_pet3_unknown_context_isolation",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-15",
+      "question": "Can PET3 remove fiscal link?",
+      "test": "test_pet3_remove_fiscal_link",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-16",
+      "question": "Can PET3 remove legal party?",
+      "test": "test_pet3_remove_legal_party",
+      "sources": [
+        "HMRC_TII",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET3-CQ-17",
+      "question": "Can PET3 remove all economic parties?",
+      "test": "test_pet3_remove_all_economic_parties",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-18",
+      "question": "Can PET3 wrong account context?",
+      "test": "test_pet3_wrong_account_context",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-19",
+      "question": "Can PET3 remove account context?",
+      "test": "test_pet3_remove_account_context",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-20",
+      "question": "Can PET3 remove review context?",
+      "test": "test_pet3_remove_review_context",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-21",
+      "question": "Can PET3 separate statutory and economic parties?",
+      "test": "test_pet3_separate_statutory_and_economic_parties",
+      "sources": [
+        "HMRC_TII",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET3-CQ-22",
+      "question": "Can PET3 rival economic shares?",
+      "test": "test_pet3_rival_economic_shares",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-23",
+      "question": "Can PET3 unseen rival response?",
+      "test": "test_pet3_unseen_rival_response",
+      "sources": [
+        "GODFREYSMITH",
+        "HMRC_TII"
+      ]
+    },
+    {
+      "id": "PET3-CQ-24",
+      "question": "Can PET3 legal claim does not establish liability?",
+      "test": "test_pet3_legal_claim_does_not_establish_liability",
+      "sources": [
+        "HMRC_TII",
+        "NAGEL"
+      ]
+    },
+    {
+      "id": "PET3-CQ-25",
+      "question": "Can PET3 incidence is not payment?",
+      "test": "test_pet3_incidence_is_not_payment",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-26",
+      "question": "Can PET3 model not evidence?",
+      "test": "test_pet3_model_not_evidence",
+      "sources": [
+        "GODFREYSMITH",
+        "HMRC_TII"
+      ]
+    },
+    {
+      "id": "PET3-CQ-27",
+      "question": "Can PET3 proposal not observed activity?",
+      "test": "test_pet3_proposal_not_observed_activity",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-28",
+      "question": "Can PET3 unseen not government?",
+      "test": "test_pet3_unseen_not_government",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-29",
+      "question": "Can PET3 no welfare conclusion?",
+      "test": "test_pet3_no_welfare_conclusion",
+      "sources": [
+        "HMT_GREENBOOK2026",
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-30",
+      "question": "Can PET3 distinct source versions?",
+      "test": "test_pet3_distinct_source_versions",
+      "sources": [
+        "NAGEL",
+        "OECD2026"
+      ]
+    },
+    {
+      "id": "PET3-CQ-31",
+      "question": "Can PET3 hypothesis not observed response?",
+      "test": "test_pet3_hypothesis_not_observed_response",
+      "sources": [
+        "GODFREYSMITH",
+        "HMRC_TII"
+      ]
+    },
+    {
+      "id": "PET3-CQ-32",
+      "question": "Can PET3 advisory review shapes?",
+      "test": "test_pet3_advisory_review_shapes",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-33",
+      "question": "Can PET3 fixture roundtrip?",
+      "test": "test_pet3_fixture_roundtrip",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-34",
+      "question": "Can PET3 competency registry?",
+      "test": "test_pet3_competency_registry",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-35",
+      "question": "Can PET3 source support?",
+      "test": "test_pet3_source_support",
+      "sources": [
+        "NAGEL",
+        "OECD2026"
+      ]
+    },
+    {
+      "id": "PET3-CQ-36",
+      "question": "Can PET3 oecd imf classification not equivalence?",
+      "test": "test_pet3_oecd_imf_classification_not_equivalence",
+      "sources": [
+        "OECD2026",
+        "IMF_GFSM2014"
+      ]
+    },
+    {
+      "id": "PET3-CQ-37",
+      "question": "Can PET3 optional pyshacl?",
+      "test": "test_pet3_optional_pyshacl",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    },
+    {
+      "id": "PET3-CQ-38",
+      "question": "Can PET3 optional full import planner?",
+      "test": "test_pet3_optional_full_import_planner",
+      "sources": [
+        "EFFO_REUSE"
+      ]
+    }
+  ]
+}

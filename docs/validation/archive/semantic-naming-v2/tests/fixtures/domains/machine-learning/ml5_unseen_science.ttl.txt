@@ -1,0 +1,41 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix u: <urn:effo:ml5:unseen:> .
+# Hypothetical ecological research, not a claim of a real experiment.
+u:work a e:SourceWork . u:revisionA a e:SourceVersion ; e:sourceWork u:work .
+u:revisionB a e:SourceVersion ; e:sourceWork u:work .
+u:lake a e:Entity . u:waterMonitoring a e:InformationContent .
+u:waterQualityModel a e:ModelSpecification . u:alternativeModel a e:ModelSpecification .
+u:task a e:LearningTaskSpecification ; e:taskInformation u:waterMonitoring ;
+ e:taskTarget u:estimateEcosystem ; e:taskAssumption u:stableCalibration .
+u:estimateEcosystem a e:InformationContent . u:stableCalibration a e:Proposition .
+u:sensorData a e:StatisticalDataset ; e:statDatasetSource u:revisionA .
+u:heldoutSimulation a e:StatisticalDataset ; e:statDatasetSource u:revisionB .
+u:plan a e:LearningValidationPlan ; e:validationTask u:task ;
+ e:validationTrainingData u:sensorData ; e:validationAssessmentData u:heldoutSimulation ;
+ e:validationEvaluation u:evaluation .
+u:activity a e:MachineLearningActivity ; e:learningTask u:task ;
+ e:learningInput u:sensorData ; e:learningOutput u:waterQualityModel .
+u:evaluation a e:StatisticalEvaluation ; e:assessmentTarget u:waterQualityModel ;
+ e:statEvaluationDataset u:heldoutSimulation ; e:assessmentConclusion e:Inconclusive ;
+ e:hasEvidence u:evidence .
+u:evidence a e:EvidenceItem ; e:evidenceSource u:revisionB .
+u:claim a e:Proposition .
+u:reportOld a e:AssertionRecord ; e:assertsContent u:claim ; e:hasProvenance u:oldProv .
+u:reportNew a e:AssertionRecord ; e:assertsContent u:claim ;
+ e:supersedes u:reportOld ; e:hasProvenance u:newProv .
+u:oldProv a e:ProvenanceRecord ; e:sourceVersion u:revisionA .
+u:newProv a e:ProvenanceRecord ; e:sourceVersion u:revisionB .
+u:assumptionReview a e:DefeaterAssessment ; e:assessmentTarget u:stableCalibration ;
+ e:defeaterTargetAssessment u:evaluation ; e:hasEvidence u:evidence .
+u:comparison a e:ModelComparison ; e:comparisonBaseline u:waterQualityModel ;
+ e:comparisonTarget u:alternativeModel ; e:comparisonCondition u:stableCalibration .
+u:surveyCondition a e:Proposition . u:feedbackCondition a e:Proposition .
+u:surveyPossible a e:Proposition . u:conditionalChange a e:Proposition .
+u:context a e:Context .
+u:ruleSurvey a e:ScopedInferenceRule ; e:rulePremise u:surveyCondition, u:feedbackCondition ;
+ e:ruleConclusion u:surveyPossible ; e:ruleSpecification u:waterQualityModel ; e:ruleContext u:context .
+u:ruleChange a e:ScopedInferenceRule ; e:rulePremise u:surveyPossible ;
+ e:ruleConclusion u:conditionalChange ; e:ruleSpecification u:waterQualityModel ; e:ruleContext u:context .
+u:application a e:ModelApplication ; e:usesSpecification u:waterQualityModel ;
+ e:applicationContext u:context ; e:applicationPremise u:surveyCondition, u:feedbackCondition ;
+ e:applicationRule u:ruleSurvey, u:ruleChange .

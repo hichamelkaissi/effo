@@ -1,0 +1,136 @@
+# EFFO Guardian Phase 10: opt-in, non-generative cross-phase acceptance profile.
+# A complete documentary chain is neither a truth value nor a causal certificate.
+@prefix z: <urn:effo:guardian-integration:phase10:> .
+@prefix p: <urn:effo:guardian-review-policy:phase5:> .
+@prefix a: <urn:effo:guardian-accountability:phase6:> .
+@prefix c: <urn:effo:guardian-consequences:phase7:> .
+@prefix i: <urn:effo:guardian-identification:phase8:> .
+@prefix t: <urn:effo:guardian-transmission:phase9:> .
+@prefix e: <https://w3id.org/effo/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+z:GuardianIntegrationReviewShape a sh:NodeShape ;
+  sh:targetClass z:GuardianIntegrationReview ;
+  sh:property [ sh:path z:evidenceReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class p:EvidenceReview ] ;
+  sh:property [ sh:path z:reassessment ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class a:ReassessmentRecord ] ;
+  sh:property [ sh:path z:consequenceReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class c:DecisionConsequenceReview ] ;
+  sh:property [ sh:path z:identificationReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class i:CausalIdentificationReview ] ;
+  sh:property [ sh:path z:networkReview ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class t:NetworkTransmissionReview ] ;
+  sh:property [ sh:path z:reviewer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:EconomicAgent ] ;
+  sh:property [ sh:path z:reviewSource ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:SourceVersion ] ;
+  sh:property [ sh:path z:reviewMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class e:AssessmentMethod ] ;
+  sh:property [ sh:path z:asOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+  sh:property [ sh:path z:limitations ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+  sh:property [ sh:path z:integrationStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                sh:in ( "incomplete"^^xsd:string "documented-for-human-review"^^xsd:string ) ] ;
+  sh:sparql [
+    sh:message "Integrated evidence review must be the recorded result of the linked reassessment." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+SELECT $this WHERE {
+ $this z:evidenceReview ?review ; z:reassessment ?reassessment .
+ FILTER NOT EXISTS { ?reassessment a:resultingReview ?review }
+}""" ] ;
+  sh:sparql [
+    sh:message "The consequence review must cite the exact same reassessment record." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+SELECT $this WHERE {
+ $this z:reassessment ?reassessment ; z:consequenceReview ?consequence .
+ FILTER NOT EXISTS { ?consequence c:accountabilityRecord ?reassessment }
+}""" ] ;
+  sh:sparql [
+    sh:message "The causal identification must cite the exact same consequence review." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+SELECT $this WHERE {
+ $this z:consequenceReview ?consequence ; z:identificationReview ?identification .
+ FILTER NOT EXISTS { ?identification i:consequenceReview ?consequence }
+}""" ] ;
+  sh:sparql [
+    sh:message "The network review must cite this identification AND this consequence review." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX t: <urn:effo:guardian-transmission:phase9:>
+SELECT $this WHERE {
+ $this z:networkReview ?network ; z:identificationReview ?identification ; z:consequenceReview ?consequence .
+ FILTER NOT EXISTS { ?network t:identificationReview ?identification ; t:consequenceReview ?consequence }
+}""" ] ;
+  sh:sparql [
+    sh:message "The accountable reviewer, method and source must match the linked reassessment and identification review." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+SELECT $this WHERE {
+ $this z:reviewer ?reviewer ; z:reviewMethod ?method ; z:reviewSource ?source ;
+       z:reassessment ?reassessment ; z:identificationReview ?identification .
+ FILTER NOT EXISTS {
+  ?reassessment a:reviewer ?reviewer ; a:reviewMethod ?method .
+  ?identification i:reviewSource ?source .
+ }
+}""" ] ;
+  sh:sparql [
+    sh:message "The evidence warrant and the consequence review must concern the same proposition." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX e: <https://w3id.org/effo/>
+SELECT $this WHERE {
+ $this z:evidenceReview ?review ; z:consequenceReview ?consequence .
+ FILTER NOT EXISTS {
+  ?review p:reviewWarrant ?warrant .
+  ?warrant a e:GuardianInferenceWarrant ; e:guardianWarrantConclusion ?claim .
+  ?consequence c:reviewedProposition ?claim .
+ }
+}""" ] ;
+  sh:sparql [
+    sh:message "The integration date must not precede any recorded predecessor review date." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX t: <urn:effo:guardian-transmission:phase9:>
+SELECT $this WHERE {
+ $this z:asOf ?date ; z:evidenceReview ?review ; z:reassessment ?reassessment ;
+       z:consequenceReview ?consequence ; z:identificationReview ?identification ; z:networkReview ?network .
+ FILTER NOT EXISTS {
+  ?review p:asOf ?d5 . ?reassessment a:reviewedAt ?d6 .
+  ?consequence c:asOf ?d7 . ?identification i:asOf ?d8 . ?network t:asOf ?d9 .
+  FILTER (?date >= ?d5 && ?date >= ?d6 && ?date >= ?d7 && ?date >= ?d8 && ?date >= ?d9)
+ }
+}""" ] ;
+  sh:sparql [
+    sh:message "Documented-for-human-review requires the complete five-stage status chain; none of these statuses certifies truth." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX p: <urn:effo:guardian-review-policy:phase5:>
+PREFIX a: <urn:effo:guardian-accountability:phase6:>
+PREFIX c: <urn:effo:guardian-consequences:phase7:>
+PREFIX i: <urn:effo:guardian-identification:phase8:>
+PREFIX t: <urn:effo:guardian-transmission:phase9:>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT $this WHERE {
+ $this z:integrationStatus "documented-for-human-review"^^xsd:string .
+ FILTER NOT EXISTS {
+  $this z:evidenceReview ?review ; z:reassessment ?reassessment ; z:consequenceReview ?consequence ;
+        z:identificationReview ?identification ; z:networkReview ?network .
+  ?review p:reviewOutcome "ready-for-human-review"^^xsd:string .
+  ?reassessment a:accountabilityStatus "documented-for-human-review"^^xsd:string .
+  ?consequence c:assessmentStatus "causal-hypothesis-under-review"^^xsd:string .
+  ?identification i:identificationStatus "conditionally-identified"^^xsd:string .
+  ?network t:assessmentStatus "simulation-conditional"^^xsd:string .
+ }
+}""" ] ;
+  sh:sparql [
+    sh:message "A Guardian integration record cannot assert direct causation, identity with a world outcome, or actualised financial loss." ;
+    sh:select """PREFIX z: <urn:effo:guardian-integration:phase10:>
+PREFIX e: <https://w3id.org/effo/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT $this WHERE {
+ { $this e:causes ?other }
+ UNION { ?other e:causes $this }
+ UNION { $this owl:sameAs ?other }
+ UNION { ?other owl:sameAs $this }
+ UNION { $this a e:FinancialLossEvent }
+ UNION { $this a e:RealisedOutcomeRecord }
+}""" ] .

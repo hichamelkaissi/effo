@@ -1,0 +1,95 @@
+@prefix e: <https://w3id.org/effo/> .
+@prefix ex: <urn:effo:cf5:firm:> .
+@prefix p: <urn:effo:cf5:review:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Hypothetical; all institutional claims are propositions, not enacted law.
+ex:firm a e:Firm .
+ex:management a e:Person .
+ex:board a e:CollectiveAgent .
+ex:investors a e:CollectiveAgent .
+ex:creditors a e:CollectiveAgent .
+ex:originalContext a e:Context .
+ex:revisedContext a e:Context .
+ex:policyDraft a e:SourceVersion .
+ex:revisedMinutes a e:SourceVersion .
+ex:managerType a e:RoleType .
+ex:oversightType a e:RoleType .
+ex:investorType a e:RoleType .
+ex:managerRole a e:EconomicRoleAssignment ; e:roleBearer ex:management ;
+    e:roleType ex:managerType ; e:assignmentContext ex:originalContext .
+ex:boardRole a e:EconomicRoleAssignment ; e:roleBearer ex:board ;
+    e:roleType ex:oversightType ; e:assignmentContext ex:originalContext .
+ex:investorRole a e:EconomicRoleAssignment ; e:roleBearer ex:investors ;
+    e:roleType ex:investorType ; e:assignmentContext ex:originalContext .
+ex:revisedBoardRole a e:EconomicRoleAssignment ; e:roleBearer ex:board ;
+    e:roleType ex:oversightType ; e:assignmentContext ex:revisedContext .
+ex:investmentDecision a e:DecisionSituation ; e:decisionMaker ex:management ;
+    e:decisionScope ex:originalContext ; e:feasibleAlternative ex:longProject, ex:shortProject .
+ex:revisedDecision a e:DecisionSituation ; e:decisionMaker ex:management ;
+    e:decisionScope ex:revisedContext ; e:feasibleAlternative ex:longProject, ex:shortProject .
+ex:longProject a e:DecisionAlternative .
+ex:shortProject a e:DecisionAlternative .
+ex:shortTermBonus a e:IncentiveDescription ;
+    e:incentiveSituation ex:investmentDecision ; e:incentiveAlternative ex:shortProject ;
+    e:incentiveContent ex:bonusMayInfluenceChoice .
+ex:revisedBonus a e:IncentiveDescription ;
+    e:incentiveSituation ex:revisedDecision ; e:incentiveAlternative ex:longProject ;
+    e:incentiveContent ex:revisedPayMayInfluenceChoice .
+ex:bonusMayInfluenceChoice a e:Proposition .
+ex:revisedPayMayInfluenceChoice a e:Proposition .
+ex:monitoringMayReduceConflict a e:Proposition .
+ex:monitoringIsEffective a e:Proposition .
+ex:managerActuallyChoseShortTerm a e:Proposition .
+ex:originalRule a e:InstitutionalRule .
+ex:revisedRule a e:InstitutionalRule .
+ex:initialArrangement a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant ex:firm, ex:management, ex:board, ex:investors, ex:creditors ;
+    e:governanceRole ex:managerRole, ex:boardRole, ex:investorRole ;
+    e:governanceDecision ex:investmentDecision ;
+    e:governanceIncentive ex:shortTermBonus ;
+    e:governanceRule ex:originalRule ;
+    e:governanceContent ex:bonusMayInfluenceChoice, ex:monitoringMayReduceConflict ;
+    e:governanceContext ex:originalContext ;
+    e:governanceSource ex:policyDraft .
+ex:revisedArrangement a e:GovernanceArrangementSpecification ;
+    e:governanceParticipant ex:firm, ex:management, ex:board, ex:investors ;
+    e:governanceRole ex:revisedBoardRole ;
+    e:governanceDecision ex:revisedDecision ;
+    e:governanceIncentive ex:revisedBonus ;
+    e:governanceRule ex:revisedRule ;
+    e:governanceContent ex:revisedPayMayInfluenceChoice ;
+    e:governanceContext ex:revisedContext ;
+    e:governanceSource ex:revisedMinutes .
+ex:investmentAllocation a e:ResourceAllocationSpecification ;
+    e:allocationDecision ex:investmentDecision ;
+    e:allocationUse ex:longProject, ex:shortProject .
+ex:strategicGame a e:GameSpecification ;
+    e:gtGameClaim ex:bonusMayInfluenceChoice .
+ex:commentaryEvidence a e:EvidenceItem ; e:evidenceSource ex:policyDraft .
+ex:independentEvidence a e:EvidenceItem ; e:evidenceSource ex:revisedMinutes .
+ex:uncertainOriginal a e:EvidenceAssessment ;
+    e:assessmentTarget ex:monitoringMayReduceConflict ;
+    e:hasEvidence ex:commentaryEvidence ; e:assessmentConclusion e:Inconclusive .
+ex:independentClaimAssessment a e:EvidenceAssessment ;
+    e:assessmentTarget ex:monitoringIsEffective ;
+    e:hasEvidence ex:independentEvidence ; e:assessmentConclusion e:Supports .
+
+ex:reviewInitial a p:ReadyForGovernanceReview ;
+    p:reviewArrangement ex:initialArrangement ;
+    p:reviewParticipant ex:management ;
+    p:reviewRole ex:managerRole ;
+    p:reviewContext ex:originalContext ;
+    p:reviewClaim ex:bonusMayInfluenceChoice ;
+    p:reviewSource ex:policyDraft ;
+    p:reviewDecision ex:investmentDecision ;
+    p:reviewIncentive ex:shortTermBonus .
+ex:reviewRevised a p:ReadyForGovernanceReview ;
+    p:reviewArrangement ex:revisedArrangement ;
+    p:reviewParticipant ex:board ;
+    p:reviewRole ex:revisedBoardRole ;
+    p:reviewContext ex:revisedContext ;
+    p:reviewClaim ex:revisedPayMayInfluenceChoice ;
+    p:reviewSource ex:revisedMinutes ;
+    p:reviewDecision ex:revisedDecision ;
+    p:reviewIncentive ex:revisedBonus .

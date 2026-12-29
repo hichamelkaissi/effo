@@ -1,0 +1,77 @@
+# Wholly synthetic Phase 2 companion to Phase 1's two-paper illustrations.
+# Load with financial_network_cross_domain_phase1.ttl; no real bank or payment alleged.
+@prefix e: <https://w3id.org/effo/> .
+@prefix x: <urn:effo:financial-network-phase1-fixture:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+x:networkWindow a e:FinancialNetworkSettlementWindow ;
+ e:financialNetworkSettlementWindowSource x:strategicPaper ;
+ e:financialNetworkSettlementWindowOpen "2026-11-01T08:00:00Z"^^xsd:dateTime ;
+ e:financialNetworkSettlementWindowEarlyCutoff "2026-11-01T10:00:00Z"^^xsd:dateTime ;
+ e:financialNetworkSettlementWindowFinalCutoff "2026-11-02T10:00:00Z"^^xsd:dateTime .
+
+# L_AB = 80: A is debtor, B is creditor; link semantics are NOT the
+# direction of stress transmission, and 80 is model-local GBP millions.
+x:networkEntryAB a e:FinancialNetworkLiabilityEntry ;
+ e:financialNetworkLiabilityEntryDebtor x:bankA ; e:financialNetworkLiabilityEntryCreditor x:bankB ;
+ e:financialNetworkLiabilityEntryObligation x:obligationAB ; e:financialNetworkLiabilityEntryClaim x:claimAB ;
+ e:financialNetworkLiabilityEntryScheduledFlow x:promisedAtoB ; e:financialNetworkLiabilityEntrySource x:strategicPaper ;
+ e:financialNetworkLiabilityEntryWindow x:networkWindow ;
+ e:financialNetworkLiabilityEntryNominalAmount "80"^^xsd:decimal ;
+ e:financialNetworkLiabilityEntryCurrency "GBP-millions"^^xsd:string ;
+ e:financialNetworkLiabilityEntryStatus "model-assumed"^^xsd:string .
+
+# L_BC = 100: B is simultaneously creditor in AB and debtor in BC.
+x:networkEntryBC a e:FinancialNetworkLiabilityEntry ;
+ e:financialNetworkLiabilityEntryDebtor x:bankB ; e:financialNetworkLiabilityEntryCreditor x:bankC ;
+ e:financialNetworkLiabilityEntryObligation x:obligationBC ; e:financialNetworkLiabilityEntryClaim x:claimBC ;
+ e:financialNetworkLiabilityEntryScheduledFlow x:promisedBtoC ; e:financialNetworkLiabilityEntrySource x:strategicPaper ;
+ e:financialNetworkLiabilityEntryWindow x:networkWindow ;
+ e:financialNetworkLiabilityEntryNominalAmount "100"^^xsd:decimal ;
+ e:financialNetworkLiabilityEntryCurrency "GBP-millions"^^xsd:string ;
+ e:financialNetworkLiabilityEntryStatus "model-assumed"^^xsd:string .
+
+x:canonicalNetworkSnapshot a e:FinancialNetworkSnapshot ;
+ e:financialNetworkSnapshotModel x:mechanicalSettlementModel ;
+ e:financialNetworkSnapshotSource x:strategicPaper ;
+ e:financialNetworkSnapshotMember x:bankA, x:bankB, x:bankC ;
+ e:financialNetworkSnapshotEntry x:networkEntryAB, x:networkEntryBC ;
+ e:financialNetworkSnapshotAsOf "2026-12-10"^^xsd:date ;
+ e:financialNetworkSnapshotUnit "GBP-millions"^^xsd:string ;
+ e:financialNetworkSnapshotLimitations "A two-link, model-conditional excerpt; other banks and claims are deliberately excluded; source does not verify obligations."^^xsd:string .
+
+# B's 100m contractual obligation can be paid at early or final cutoff.
+# Deferral is NOT synonymous with terminal default or a realised loss event.
+x:modelFullBC a e:FinancialNetworkSettlementRecord ;
+ e:financialNetworkSettlementRecordEntry x:networkEntryBC ; e:financialNetworkSettlementRecordWindow x:networkWindow ;
+ e:financialNetworkSettlementRecordSource x:strategicPaper ;
+ e:financialNetworkSettlementRecordEarlyPaid "100"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordDeferred "0"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordFinalPaid "100"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordDefault "0"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordStatus "model-only"^^xsd:string .
+
+x:modelDeferredBC a e:FinancialNetworkSettlementRecord ;
+ e:financialNetworkSettlementRecordEntry x:networkEntryBC ; e:financialNetworkSettlementRecordWindow x:networkWindow ;
+ e:financialNetworkSettlementRecordSource x:strategicPaper ;
+ e:financialNetworkSettlementRecordEarlyPaid "20"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordDeferred "80"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordFinalPaid "100"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordDefault "0"^^xsd:decimal ;
+ e:financialNetworkSettlementRecordStatus "model-only"^^xsd:string .
+
+x:reportedExposureBC a e:FinancialNetworkExposureAssessment ;
+ e:financialNetworkExposureAssessmentEntry x:networkEntryBC ;
+ e:financialNetworkExposureAssessmentExposure x:exposureBC ;
+ e:financialNetworkExposureAssessmentSource x:strategicPaper ;
+ e:financialNetworkExposureAssessmentStatus "model-assumed"^^xsd:string .
+
+# Stress may travel B -> A (funding pressure on debtor) although A -> B
+# is the legal liability arrow. The directions must remain distinct.
+x:reverseStressHypothesis a e:FinancialNetworkStressTransmissionHypothesis ;
+ e:financialNetworkStressTransmissionHypothesisEntry x:networkEntryAB ;
+ e:financialNetworkStressTransmissionHypothesisFrom x:bankB ; e:financialNetworkStressTransmissionHypothesisTo x:bankA ;
+ e:financialNetworkStressTransmissionHypothesisModel x:mechanicalSettlementModel ;
+ e:financialNetworkStressTransmissionHypothesisSource x:strategicPaper ;
+ e:financialNetworkStressTransmissionHypothesisChannel "funding"^^xsd:string ;
+ e:financialNetworkStressTransmissionHypothesisLimitations "Hypothetical feedback to the debtor from the creditor; no causal identification or observed stress transmission."^^xsd:string .

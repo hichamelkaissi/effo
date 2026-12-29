@@ -1,0 +1,261 @@
+# EFFO FT2: digital payments, wallet arrangements, routing, clearing and settlement.
+# Opt-in semantics; an instruction, account or claim never by itself establishes actual payment, discharge, finality or compliance.
+@prefix e: <https://w3id.org/effo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-payments> a owl:Ontology ;
+ owl:versionIRI <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-payments/0.1.0-alpha.1> ;
+ owl:imports <https://w3id.org/effo/ontology/domains/financial-technology-digital-finance-foundations> ;
+ rdfs:label "EFFO FT2: digital payments and settlement"@en ;
+ rdfs:comment "Reusable, open-world payment semantics for digital or hybrid systems, separating instructions, authentication, authorisation, routing, clearing, settlement, finality assessments, wallet representations and realised economic activities. No prescribed rail, money form, issuer, central operator, netting algorithm, legal classification or empirically verified outcome."@en ;
+ rdfs:seeAlso <https://www.bis.org/committees/cpmi/glossary>,
+              <https://www.bis.org/committees/cpmi/pfmi/overview>,
+              <https://www.fca.org.uk/firms/payment-services-regulations-e-money-regulations>,
+              <https://www.fca.org.uk/firms/emi-payment-institutions-safeguarding-requirements> .
+
+
+e:DigitalPaymentArrangementAccount a owl:Class ;
+ rdfs:subClassOf e:DigitalFinancialArrangementAccount ;
+ rdfs:label "DigitalPaymentArrangementAccount"@en ;
+ rdfs:comment "Source- and context-qualified account of a digital payment arrangement, independent of the legal and operational form of its rails."@en .
+
+e:PaymentInstructionAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentInstructionAccount"@en ;
+ rdfs:comment "Attributed instruction, order, message or intent to transfer value; neither acceptance nor an actual transfer follows."@en .
+
+e:PaymentAuthenticationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentAuthenticationAccount"@en ;
+ rdfs:comment "Representation of authentication signals, procedures or decisions; authentication is not necessarily authorisation."@en .
+
+e:PaymentAuthorisationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentAuthorisationAccount"@en ;
+ rdfs:comment "Description of a proposed, granted, refused, conditional or disputed payment authorisation; not proof of funds movement."@en .
+
+e:PaymentRoutingAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentRoutingAccount"@en ;
+ rdfs:comment "Description of a possible or recorded path through payment actors and systems, including rerouting, delegation and unknown intermediaries."@en .
+
+e:PaymentClearingAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentClearingAccount"@en ;
+ rdfs:comment "Account of validation, matching, aggregation or netting of payment instructions or claims; not settlement or discharge."@en .
+
+e:PaymentSettlementAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentSettlementAccount"@en ;
+ rdfs:comment "Attributed record or model of settlement, potentially prospective, partial, contested, reversible or conditional; not an actual settlement event by itself."@en .
+
+e:PaymentFinalityAssessment a owl:Class ;
+ rdfs:subClassOf e:EvidenceAssessment ;
+ rdfs:label "PaymentFinalityAssessment"@en ;
+ rdfs:comment "Jurisdiction-, rules-, transaction- and time-qualified assessment of settlement finality or irrevocability, not a legal determination."@en .
+
+e:DigitalWalletArrangementAccount a owl:Class ;
+ rdfs:subClassOf e:DigitalFinancialArrangementAccount ;
+ rdfs:label "DigitalWalletArrangementAccount"@en ;
+ rdfs:comment "Description of an interface or arrangement for credential, payment access or value representation; does not require stored value, custody or a bank account."@en .
+
+e:WalletCredentialAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "WalletCredentialAccount"@en ;
+ rdfs:comment "Account of identifiers, tokens, permissions or other wallet-associated credentials, independent of possession of funds."@en .
+
+e:WalletValueRepresentationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "WalletValueRepresentationAccount"@en ;
+ rdfs:comment "Account of value displayed, represented, redeemable, transferable or referenced by a wallet; not necessarily e-money or an asset balance."@en .
+
+e:PaymentAccountLinkageAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentAccountLinkageAccount"@en ;
+ rdfs:comment "Description of relationships among payment accounts, wallets, participants, providers and/or access credentials; not ownership."@en .
+
+e:DigitalPaymentNetworkAccount a owl:Class ;
+ rdfs:subClassOf e:FinancialTechnologyInfrastructureAccount ;
+ rdfs:label "DigitalPaymentNetworkAccount"@en ;
+ rdfs:comment "Account of interconnected payment participants, rules and technical or institutional rails; no universal topology or settlement asset."@en .
+
+e:PaymentIntermediaryRoleAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentIntermediaryRoleAccount"@en ;
+ rdfs:comment "Describes a role in payment service provision, issuance, acquiring, processing, agency or another payment chain; not proof of licensing."@en .
+
+e:PaymentReconciliationAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentReconciliationAccount"@en ;
+ rdfs:comment "Attributed reconciliation or discrepancy-matching record for payment messages, value positions or obligations; not proof of correctness."@en .
+
+e:PaymentExceptionAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentExceptionAccount"@en ;
+ rdfs:comment "Account of a reported or possible failed, delayed, rejected, reversed or anomalous payment state; not an actual failure without independent support."@en .
+
+e:PaymentDisputeAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentDisputeAccount"@en ;
+ rdfs:comment "Account of complaint, chargeback, return, refund claim or payment contestation; does not imply liability or completed reversal."@en .
+
+e:PaymentSafeguardingArrangementAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentSafeguardingArrangementAccount"@en ;
+ rdfs:comment "Jurisdiction- and time-specific description of proposed or maintained protection for relevant payment or e-money funds; not certification of compliance."@en .
+
+e:ElectronicMoneyClassificationAssessment a owl:Class ;
+ rdfs:subClassOf e:EvidenceAssessment ;
+ rdfs:label "ElectronicMoneyClassificationAssessment"@en ;
+ rdfs:comment "Qualified assessment of whether monetary value or an arrangement satisfies an applicable electronic-money definition; classification is not universal."@en .
+
+e:CrossBorderPaymentAccount a owl:Class ;
+ rdfs:subClassOf e:DigitalPaymentArrangementAccount ;
+ rdfs:label "CrossBorderPaymentAccount"@en ;
+ rdfs:comment "Description of a payment chain connecting different jurisdictions, currencies or payment arrangements, with no mandated FX leg."@en .
+
+e:DigitalPaymentRiskAssessment a owl:Class ;
+ rdfs:subClassOf e:EvidenceAssessment ;
+ rdfs:label "DigitalPaymentRiskAssessment"@en ;
+ rdfs:comment "Evidence-qualified analysis of fraud, liquidity, settlement, operational, cyber or consumer risks of a payment arrangement."@en .
+
+e:DigitalPaymentActivity a owl:Class ;
+ rdfs:subClassOf e:PaymentActivity ;
+ rdfs:label "DigitalPaymentActivity"@en ;
+ rdfs:comment "Independently evidenced payment occurrence mediated by digital means; no necessary finality, authorisation or discharge of obligation."@en .
+
+e:DigitalPaymentSettlementActivity a owl:Class ;
+ rdfs:subClassOf e:SettlementActivity ;
+ rdfs:label "DigitalPaymentSettlementActivity"@en ;
+ rdfs:comment "Independently evidenced technology-mediated settlement occurrence; does not on its own establish finality or full discharge."@en .
+
+e:PaymentProcessingOccurrence a owl:Class ;
+ rdfs:subClassOf e:TechnologyMediatedFinancialProcess ;
+ rdfs:label "PaymentProcessingOccurrence"@en ;
+ rdfs:comment "Actual identifiable step in payment processing; not necessarily a transfer, clearing or settlement."@en .
+
+e:PaymentTraceAccount a owl:Class ;
+ rdfs:subClassOf e:InformationContent ;
+ rdfs:label "PaymentTraceAccount"@en ;
+ rdfs:comment "Partial or complete attributable trace of relevant payment records and events with provenance and uncertainty preserved."@en .
+
+e:PaymentLiquidityExposureAssessment a owl:Class ;
+ rdfs:subClassOf e:EvidenceAssessment ;
+ rdfs:label "PaymentLiquidityExposureAssessment"@en ;
+ rdfs:comment "Conditional assessment of funding or liquidity exposure due to payment processing, delay, settlement or associated obligations."@en .
+
+e:hasDigitalPaymentInstruction a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentInstructionAccount ;
+ rdfs:label "hasDigitalPaymentInstruction"@en ;
+ rdfs:comment "Associates a payment arrangement account with a proposed or reported instruction, without execution."@en .
+
+e:hasPaymentAuthenticationAccount a owl:ObjectProperty ;
+ rdfs:domain e:PaymentInstructionAccount ; rdfs:range e:PaymentAuthenticationAccount ;
+ rdfs:label "hasPaymentAuthenticationAccount"@en ;
+ rdfs:comment "Associates an instruction with an authentication account; no actual identification or mandate follows."@en .
+
+e:hasPaymentAuthorisationAccount a owl:ObjectProperty ;
+ rdfs:domain e:PaymentInstructionAccount ; rdfs:range e:PaymentAuthorisationAccount ;
+ rdfs:label "hasPaymentAuthorisationAccount"@en ;
+ rdfs:comment "Associates a payment instruction with authorisation content; does not entail authorisation or execution."@en .
+
+e:hasPaymentRoutingAccount a owl:ObjectProperty ;
+ rdfs:domain e:PaymentInstructionAccount ; rdfs:range e:PaymentRoutingAccount ;
+ rdfs:label "hasPaymentRoutingAccount"@en ;
+ rdfs:comment "Identifies a described routing path without implying transmission."@en .
+
+e:hasPaymentClearingAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentClearingAccount ;
+ rdfs:label "hasPaymentClearingAccount"@en ;
+ rdfs:comment "Describes clearing in a payment arrangement without implying netting or settled funds."@en .
+
+e:hasPaymentSettlementAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentSettlementAccount ;
+ rdfs:label "hasPaymentSettlementAccount"@en ;
+ rdfs:comment "Links an arrangement to an account of settlement rather than an actual settlement event."@en .
+
+e:assessesPaymentFinalityOf a owl:ObjectProperty ;
+ rdfs:domain e:PaymentFinalityAssessment ; rdfs:range e:PaymentSettlementAccount ;
+ rdfs:label "assessesPaymentFinalityOf"@en ;
+ rdfs:comment "Identifies the settlement description assessed for possible finality, without granting finality."@en .
+
+e:walletCredentialAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalWalletArrangementAccount ; rdfs:range e:WalletCredentialAccount ;
+ rdfs:label "walletCredentialAccount"@en ;
+ rdfs:comment "Identifies described credential material, which does not establish funds ownership."@en .
+
+e:walletValueRepresentationAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalWalletArrangementAccount ; rdfs:range e:WalletValueRepresentationAccount ;
+ rdfs:label "walletValueRepresentationAccount"@en ;
+ rdfs:comment "Identifies an attributed value representation without inferring issued e-money."@en .
+
+e:walletAccountLinkage a owl:ObjectProperty ;
+ rdfs:domain e:DigitalWalletArrangementAccount ; rdfs:range e:PaymentAccountLinkageAccount ;
+ rdfs:label "walletAccountLinkage"@en ;
+ rdfs:comment "Identifies an account-link description without assuming that any account exists."@en .
+
+e:paymentNetworkAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:DigitalPaymentNetworkAccount ;
+ rdfs:label "paymentNetworkAccount"@en ;
+ rdfs:comment "Identifies the network account, which can be incomplete, planned or disputed."@en .
+
+e:paymentIntermediaryAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentIntermediaryRoleAccount ;
+ rdfs:label "paymentIntermediaryAccount"@en ;
+ rdfs:comment "Associates described intermediary role without automatically inferring regulated status."@en .
+
+e:paymentReconciliationAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentReconciliationAccount ;
+ rdfs:label "paymentReconciliationAccount"@en ;
+ rdfs:comment "Describes any identified reconciliation evidence without proving successful reconciliation."@en .
+
+e:paymentExceptionAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentExceptionAccount ;
+ rdfs:label "paymentExceptionAccount"@en ;
+ rdfs:comment "Relates an arrangement to a reported or prospective exception; no event is inferred."@en .
+
+e:paymentDisputeAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentDisputeAccount ;
+ rdfs:label "paymentDisputeAccount"@en ;
+ rdfs:comment "Associates dispute accounts without assuming a reversal, refund or established fault."@en .
+
+e:paymentSafeguardingAccount a owl:ObjectProperty ;
+ rdfs:domain e:DigitalPaymentArrangementAccount ; rdfs:range e:PaymentSafeguardingArrangementAccount ;
+ rdfs:label "paymentSafeguardingAccount"@en ;
+ rdfs:comment "Describes purported safeguarding arrangements without compliance inference."@en .
+
+e:assessesElectronicMoneyStatusOf a owl:ObjectProperty ;
+ rdfs:domain e:ElectronicMoneyClassificationAssessment ; rdfs:range e:DigitalPaymentArrangementAccount ;
+ rdfs:label "assessesElectronicMoneyStatusOf"@en ;
+ rdfs:comment "Identifies a payment arrangement for a contextual e-money perimeter assessment."@en .
+
+e:recordsActualDigitalPayment a owl:ObjectProperty ;
+ rdfs:domain e:PaymentTraceAccount ; rdfs:range e:DigitalPaymentActivity ;
+ rdfs:label "recordsActualDigitalPayment"@en ;
+ rdfs:comment "Links a trace to an independently established actual digital payment; do not use for proposed or contested activity."@en .
+
+e:recordsActualDigitalSettlement a owl:ObjectProperty ;
+ rdfs:domain e:PaymentTraceAccount ; rdfs:range e:DigitalPaymentSettlementActivity ;
+ rdfs:label "recordsActualDigitalSettlement"@en ;
+ rdfs:comment "Links a trace to independently established settlement activity, without finality inference."@en .
+
+e:recordsProcessingOccurrence a owl:ObjectProperty ;
+ rdfs:domain e:PaymentTraceAccount ; rdfs:range e:PaymentProcessingOccurrence ;
+ rdfs:label "recordsProcessingOccurrence"@en ;
+ rdfs:comment "Links trace to an independently established processing occurrence; no transfer implied."@en .
+
+e:assessesPaymentLiquidityExposureOf a owl:ObjectProperty ;
+ rdfs:domain e:PaymentLiquidityExposureAssessment ; rdfs:range e:DigitalPaymentArrangementAccount ;
+ rdfs:label "assessesPaymentLiquidityExposureOf"@en ;
+ rdfs:comment "Identifies an arrangement considered in a contextual liquidity exposure analysis."@en .
+
+e:paymentTraceInstruction a owl:ObjectProperty ;
+ rdfs:domain e:PaymentTraceAccount ; rdfs:range e:PaymentInstructionAccount ;
+ rdfs:label "paymentTraceInstruction"@en ;
+ rdfs:comment "Identifies a trace-associated instruction description; no completion follows."@en .
+
+e:paymentTraceSettlementAccount a owl:ObjectProperty ;
+ rdfs:domain e:PaymentTraceAccount ; rdfs:range e:PaymentSettlementAccount ;
+ rdfs:label "paymentTraceSettlementAccount"@en ;
+ rdfs:comment "Identifies an attributed settlement account within a trace; it may be planned or disputed."@en .
