@@ -67,3 +67,28 @@ def test_custom_target_positive_and_negative():
     assert not validate(graph, shacl_graph=shapes, advanced=True)[0]
     graph.add((URIRef("urn:focus:item"), URIRef("urn:focus:required"), Literal("present")))
     assert validate(graph, shacl_graph=shapes, advanced=True)[0]
+
+
+def test_all_audited_roles_round_trip():
+    from collections import Counter
+    from rdflib import Dataset
+    roles = {URIRef(role) for entry in profiles.inventory()
+             for role in entry["retired_roles"]}
+    registry = effo_migrate.mappings()
+    assert Counter(registry[p]["status"] for p in roles) == {
+        "record": 576, "proposed": 517, "broader": 153}
+    assert len({registry[p]["designator"] for p in roles}) == 1246
+    dataset = Dataset()
+    graph = effo_migrate.graph_at(dataset, effo_migrate.DEFAULT)
+    expected = {(S, p, O) for p in roles}
+    for triple in expected:
+        graph.add(triple)
+    counts = effo_migrate.migrate_workbook(dataset, preserve_exact_roles=True)
+    assert counts["qualified_records"] == 1246
+    assert not (set(graph.predicates()) & roles)
+    view = profiles.exact_role_view(graph)
+    assert {t for t in view if t[1] in roles} == expected
+    # Removing every current role record must remove every reconstructed edge.
+    for record in list(graph.subjects(RDF.type, E.QualifiedRelationRecord)):
+        graph.remove((record, RDF.type, E.QualifiedRelationRecord))
+    assert not (set(profiles.exact_role_view(graph).predicates()) & roles)
