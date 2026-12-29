@@ -192,7 +192,7 @@ def record_triple(metadata, entry_type, graph_id, triple):
         metadata.add((row, key, term))
 
 
-def migrate_workbook(dataset, roots=(), accepted=frozenset()):
+def migrate_workbook(dataset, roots=(), accepted=frozenset(), *, preserve_exact_roles=False):
     """Rewrite every retired edge and report projections withheld by policy."""
     rules = mappings()
     scope = Projection(tuple(roots), accepted)
@@ -254,7 +254,7 @@ def migrate_workbook(dataset, roots=(), accepted=frozenset()):
         record_triple(metadata, META.RemovedTriple, g, (s, p, o))
         counts["replaced"] += 1
         collision = replacement is not None and len(roles_by_subject[(g, s, replacement)]) > 1
-        if replacement is None or collision:
+        if replacement is None or collision or preserve_exact_roles:
             record = BNode()
             designator = URIRef(row["designator"])
             for triple in (
@@ -346,14 +346,14 @@ def generalise(dataset):
     return {"retired_type_assertions": len(removals), "retired_relation_assertions": 0}
 
 
-def migrate(dataset, roots=(), accepted=frozenset()):
+def migrate(dataset, roots=(), accepted=frozenset(), *, preserve_exact_roles=False):
     """Apply the original workbook, then normalise the resulting authoring assertions."""
     historic = graph_at(dataset, METADATA_GRAPH)
     if historic and (META.manifest, META.version, Literal(1)) not in historic:
         raise ValueError("The dataset already uses the migration metadata graph")
     if historic or graph_at(dataset, AUTHORING_LEDGER):
         return generalise(dataset)
-    counts = migrate_workbook(dataset, roots, accepted)
+    counts = migrate_workbook(dataset, roots, accepted, preserve_exact_roles=preserve_exact_roles)
     try:
         counts.update(generalise(dataset))
     except ValueError:
